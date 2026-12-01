@@ -36,7 +36,8 @@
           let sols = query(label("sol-" + id))
           if sols.len() > 0 {
             let loc = sols.first().location()
-            link(loc, text(size: 0.75em, style: "italic")[（解答见第 #loc.page() 页）])
+            link(loc, text(size: 0.75em, style: "italic",
+              if target() == "html" [（查看解答）] else [（解答见第 #loc.page() 页）]))
           }
         }
       }
@@ -84,6 +85,9 @@
 // Premises may themselves be rules (derivation trees).
 
 #let rule-name(n) = text(size: 0.7em, fill: luma(90), smallcaps(n))
+#let web-drawing(body) = context {
+  if target() == "html" { html.frame(body) } else { body }
+}
 #let rule(name: none, ..args) = {
   let a = args.pos()
   let concl = a.last()
@@ -91,7 +95,7 @@
   let top = if prems.len() == 0 { none } else {
     grid(columns: prems.len(), column-gutter: 1.6em, align: bottom, ..prems)
   }
-  box(baseline: 0.25em, context {
+  web-drawing(box(baseline: 0.25em, context {
     let wb = measure(concl).width
     let wt = if top == none { 0pt } else { measure(top).width }
     let w = calc.max(wb, wt) + 0.4em
@@ -112,7 +116,7 @@
           body)
       }
     }
-  })
+  }))
 }
 // A row of rules, bottom aligned, centered, wrapping when too wide.
 #let rules(..rs, gutter: 2.5em) = align(center, block(above: 1em, below: 1em, {
@@ -153,13 +157,13 @@
 #let anchor(id) = [#metadata(id)#label(id)]
 #let pref(id) = context {
   let r = query(label(id))
-  if r.len() > 0 { let loc = r.first().location(); link(loc, str(loc.page())) } else [??]
+  if r.len() > 0 { let loc = r.first().location(); link(loc, if target() == "html" [此处] else [第 #loc.page() 页]) } else [??]
 }
-#let details(id) = [#h(1fr) #box(text(size: 0.8em)[（证明细节见第 #pref(id) 页）])]
+#let details(id) = [#h(1fr) #box(text(size: 0.8em)[（证明细节见#pref(id)）])]
 
 // Tiny diagram helper: place content and arrows on a canvas (coordinates in cm).
-#let diagram(width, height, ..items) = box(width: width * 1cm, height: height * 1cm,
-  items.pos().join())
+#let diagram(width, height, ..items) = web-drawing(box(width: width * 1cm, height: height * 1cm,
+  items.pos().join()))
 #let dnode(x, y, body) = context {
   let sz = measure(body)
   place(top + left, dx: x * 1cm - sz.width / 2, dy: y * 1cm - sz.height / 2, body)

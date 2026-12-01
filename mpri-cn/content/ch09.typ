@@ -188,7 +188,7 @@ $ ((f : gt_3 -> gt_7), space gt_3 -> gt_3 -> gt_7 times gt_7) $
   $phi tack cg(Gamma tack a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。
 ]
 
-换句话说，假定 $dom(Gamma) = fv(a)$，$phi$ 满足约束 $cg(Gamma tack a : tau)$ 当且仅当 $(phi Gamma, phi tau)$ 是 $a$ 的一个 ground typing。正向蕴涵是可靠性；逆向蕴涵是完备性。证明是对 $a$ 进行结构归纳。#h(1fr) #text(size: 0.8em)[（证明见第 #pref("proof-cg-sound") 页）]
+换句话说，假定 $dom(Gamma) = fv(a)$，$phi$ 满足约束 $cg(Gamma tack a : tau)$ 当且仅当 $(phi Gamma, phi tau)$ 是 $a$ 的一个 ground typing。正向蕴涵是可靠性；逆向蕴涵是完备性。证明是对 $a$ 进行结构归纳。#h(1fr) #text(size: 0.8em)[（证明见#pref("proof-cg-sound")）]
 
 #exercise(name: "推荐")[写出证明的细节。]
 

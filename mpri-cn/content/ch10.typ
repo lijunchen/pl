@@ -263,7 +263,7 @@ $ q ::= u | z | q space tau | q space q $
 变量 $u$ 和 $z$ 只是变量 $x$ 的特例。变量 $u$ 用于方法（以及访问子字典），而变量 $z$ 用于字典参数和类实例，_即_字典或构建字典的函数。
 
 表达式的 elaboration 规则见#ref(<fig-mh-elab>)。其中大多数规则只是把子表达式的 elaboration 包装起来。在规则 #rule-name("Let") 中，我们要求 $sigma$ 是规范的，_即_具有形式
-$forall arrow(alpha). arrow(P) => T$，其中 $arrow(P)$ 为空或满足第 #pref("mh-canonical-context") 页的规范性条件。规则 #rule-name("App") 和 #rule-name("Abs") 不适用于类型为 $sigma$ 的被重载表达式，而只适用于类型为 $tau$ 的简单表达式。
+$forall arrow(alpha). arrow(P) => T$，其中 $arrow(P)$ 为空或满足#pref("mh-canonical-context")的规范性条件。规则 #rule-name("App") 和 #rule-name("Abs") 不适用于类型为 $sigma$ 的被重载表达式，而只适用于类型为 $tau$ 的简单表达式。
 
 值得关注的规则是重载表达式的 elaboration 规则，特别是补出源程序中省略的字典抽象（规则 #rule-name("OAbs")）和字典应用（规则 #rule-name("OApp")）的规则。规则
 #rule-name("OAbs") 按期望类型的要求，把字典抽象压入上下文 $Gamma$。相反，规则 #rule-name("OApp") 寻找一个合适的构建字典的函数，并把它应用于所需的子字典。

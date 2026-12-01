@@ -757,7 +757,7 @@ $Gamma tack M : tau$ 成立的显式类型项 $M$，下面两条性质都成立�
 $delta$-归约的投影更大，因为它按值的形状进行模式匹配而忽略类型。然而，如果我们把 $delta$-归约限制在隐式类型的项上，它通常就与显式类型项归约的投影一致。
 
 #exercise(id: "pairs-bisim")[
-  考虑习题 24（第 #pref("ex-pairs-cst") 页）中带序对的显式类型 System #sf[F]。在无类型 $lambda$-演算中添加序对。证明无类型
+  考虑习题 24（#pref("ex-pairs-cst")）中带序对的显式类型 System #sf[F]。在无类型 $lambda$-演算中添加序对。证明无类型
   $lambda$-演算中的 $delta$-归约关系严格包含#footnote[译注　原文作“更大”（larger）。]显式类型演算中 $delta$-归约在类型擦除下的像。验证类型擦除对 $delta$-归约是一个双模拟。
 ]
 
@@ -802,7 +802,7 @@ $delta$-归约的投影更大，因为它按值的形状进行模式匹配而忽
     $ceil(M_1)$ 等于 $a_1$，$ceil(V)$ 等于 $v$。
   - 若 $a$ 是完全应用 $c space v_1 dots space v_n$，则 $M$ 具有形式
     $cal(R)[c space arrow(tau) space V_1 dots space V_n]$，且 $ceil(V_i) = v_i$。
-  #h(1fr) #text(size: 0.8em, style: "normal")[（证明见第 #pref("proof-cor-erasure") 页）]
+  #h(1fr) #text(size: 0.8em, style: "normal")[（证明见#pref("proof-cor-erasure")）]
 ]
 
 现在我们可以证明逆向模拟。只需在 $M$ 为 $iota$-范式时证明它即可。一般情形随之得出：可以先把 $M$ 经
