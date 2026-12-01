@@ -23,22 +23,36 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Restore reader build tools
+        id: tools
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/reader-tools
+          key: reader-tools-ubuntu24-${{ runner.arch }}-shiroa-0.4.0-rc2-noto-cjk-20230817-3
+
       - name: Install shiroa and Chinese fonts
+        if: steps.tools.outputs.cache-hit != 'true'
         working-directory: ${{ runner.temp }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          apt-get download 'fonts-noto-cjk=1:20230817+repack1-3'
+          dpkg-deb -x fonts-noto-cjk_*.deb noto
+          mkdir -p reader-tools/bin
+          mv noto/usr/share/fonts/opentype/noto reader-tools/fonts
           archive=shiroa-x86_64-unknown-linux-gnu.tar.gz
           curl --fail --location --retry 3 --output "$archive" \
             "https://github.com/Myriad-Dreamin/shiroa/releases/download/v0.4.0-rc2/$archive"
           echo "363758a6747eeacdb638634dccee177bb9cc8d2e8301bc6ec1d48fa241792f0f  $archive" | sha256sum --check
           tar -xzf "$archive"
-          echo "$PWD/shiroa-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
+          mv shiroa-x86_64-unknown-linux-gnu/shiroa reader-tools/bin/
 
       - name: Build the catalog and Chinese reader
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: python3 scripts/pages/build.py --base-path "$BASE_PATH" --output _site
+          TYPST_FONT_PATHS: ${{ runner.temp }}/reader-tools/fonts
+        run: |
+          python3 scripts/pages/build.py --shiroa "$RUNNER_TEMP/reader-tools/bin/shiroa" \
+            --base-path "$BASE_PATH" --output _site
 
       - uses: actions/upload-pages-artifact@v4
         with:
