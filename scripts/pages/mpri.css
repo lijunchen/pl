@@ -1,0 +1,11 @@
+body { margin: 0 auto; max-width: 48rem; padding: 1.4rem clamp(1rem, 4vw, 3rem) 4rem; }
+nav { display: flex; gap: 1.25rem; flex-wrap: wrap; padding-block: .8rem; border-bottom: 1px solid var(--reader-line); font-family: system-ui, sans-serif; }
+nav a { color: var(--reader-accent); }
+.mpri-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(min-content, 1fr)); gap: .5em 1em; overflow-x: auto; }
+figure, table, div.tapl-math { max-width: 100%; margin-inline: 0; overflow-x: auto; }
+table { display: block; border-collapse: collapse; }
+td, th { padding: .35em .6em; border: 1px solid var(--reader-line); }
+figcaption { text-align: center; }
+.sl-markdown-content span.tapl-math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+.sl-markdown-content svg:not(.math-ink svg) { max-width: 100%; height: auto !important; }
+main { position: relative; overflow-x: auto; }

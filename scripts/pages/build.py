@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL reader with shiroa. Run from the repository root."""
+"""Build the Chinese TAPL and MPRI readers with shiroa. Run from the repository root."""
 
 import argparse
 import html
@@ -124,6 +124,10 @@ def polish(path):
                 break
     text = "\n".join(lines)
 
+    path.write_text(deduplicate_glyphs(text))
+
+
+def deduplicate_glyphs(text):
     # Keep one copy of each glyph even when the same symbol occurs in many equations.
     glyphs = {}
     def collect(match):
@@ -132,7 +136,92 @@ def polish(path):
     text = re.sub(r'<symbol id="([^"]+)".*?</symbol>', collect, text, flags=re.S)
     defs = '<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>'
     text = text.replace("</body>", defs + "".join(glyphs.values()) + "</defs></svg></body>")
-    path.write_text(text)
+    return text
+
+
+def render_mpri(args, project, output):
+    source = Path("mpri-cn")
+    main = (source / "mpri-cn.typ").read_text()
+    shutil.copytree(source / "content", project / "content")
+    shutil.copy(source / "common.typ", project)
+    lecture = (TEMPLATE / "mpri.typ").read_text()
+    for path in CHAPTER.findall(main):
+        name = Path(path).stem
+        lecture += f'\n#html.elem("hr", attrs: ("data-chapter": "{name}"))\n#include "{path}"\n'
+    (project / "lecture.typ").write_text(lecture)
+    title = "程序设计语言的类型系统"
+    (project / "book.typ").write_text(
+        '#import "@preview/shiroa:0.4.0": *\n#show: book\n'
+        f'#book-meta(title: "{title}", language: "zh-CN", authors: ("Didier Rémy",), summary: [\n'
+        '#prefix-chapter("lecture.typ")[目录]\n])'
+    )
+    rendered = project / output.name
+    build_book(args, project, rendered)
+    write_mpri_pages((rendered / "lecture.html").read_text(), title, output)
+
+
+def write_mpri_pages(text, title, output):
+    head, body = text.split("<body>", 1)
+    body = body.split("</body>", 1)[0]
+    body, _, notes = body.partition('<section role="doc-endnotes">')
+    parts = re.split(r'<hr data-chapter="([\w-]+)">', body)
+    chapters = dict(zip(parts[1::2], parts[2::2]))
+    # Return each native endnote to the chapter containing its reference.
+    entries = dict(re.findall(r'<li id="([^"]+)">(.*?)</li>', notes, re.S))
+    for name, content in chapters.items():
+        refs = re.findall(r'role="doc-noteref"><a href="#([^"]+)">', content)
+        if refs:
+            local = "".join(f'<li id="{ref}">{entries.pop(ref)}</li>' for ref in refs)
+            chapters[name] += f'<section role="doc-endnotes"><h2>注释</h2><ul>{local}</ul></section>'
+    if entries:
+        raise ValueError("MPRI endnotes without a chapter reference")
+    owners = {anchor: name for name, content in chapters.items()
+              for anchor in re.findall(r' id="([^"]+)"', content)}
+    output.mkdir(parents=True, exist_ok=True)
+    for css in ("reader.css", "mpri.css"):
+        shutil.copy(TEMPLATE / css, output)
+    head = head.replace("</head>", '<link rel="stylesheet" href="reader.css">'
+                        '<link rel="stylesheet" href="mpri.css"></head>')
+
+    def page(filename, heading, nav, content):
+        markup = head.replace("</head>", f"<title>{heading}</title></head>")
+        markup += f'<body><nav>{nav}</nav><main class="sl-markdown-content">{content}</main></body></html>'
+        (output / filename).write_text(deduplicate_glyphs(markup))
+
+    catalog = '<a href="../">程序设计语言书目</a>'
+    contents = '<a href="index.html">全书目录</a>'
+    items = []
+    names = list(chapters)
+    for i, (name, content) in enumerate(chapters.items()):
+        # Keep SVG glyph references local. Only rewrite reader-facing links.
+        def chapter_link(match):
+            anchor = match[1]
+            owner = owners[anchor]
+            dest = "" if owner == name else owner + ".html"
+            return f'<a href="{dest}#{anchor}"'
+
+        content = re.sub(r'<a href="#([^"]+)"', chapter_link, content)
+        heading = re.search(r"<h2[^>]*>(.*?)</h2>", content, re.S)[1]
+        # Keep semantic math (including superscripts) in the table of contents.
+        label = re.sub(r'<span class="math-ink".*?</svg>\s*</span>', "", heading, flags=re.S)
+        label = re.sub(r'<span[^>]*>|</span>', "", label)
+        plain = re.sub("<[^>]+>", "", label).strip()
+        items.append(f'<li><a href="{name}.html">{label}</a></li>')
+        nav = [catalog, contents]
+        if i:
+            nav.append(f'<a rel="prev" href="{names[i-1]}.html">上一章</a>')
+        if i + 1 < len(names):
+            nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
+        page(name + ".html", plain + " · " + title, "".join(nav), content)
+    page("index.html", title, catalog, f"<h1>{title}</h1><p>Didier Rémy · MPRI 讲义</p>"
+         + "<ul>" + "".join(items) + "</ul>")
+
+
+def build_book(args, project, output):
+    subprocess.run([args.shiroa, "build", str(project), "--mode", "static-html",
+                    "--package-path", str(project / "packages"),
+                    "--path-to-root", args.base_path.rstrip("/") + f"/{output.name}/",
+                    "--dest-dir", str(output)], check=True)
 
 
 def main():
@@ -146,10 +235,7 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         project = Path(temp)
         prepare(project)
-        subprocess.run([args.shiroa, "build", str(project), "--mode", "static-html",
-                        "--package-path", str(project / "packages"),
-                        "--path-to-root", args.base_path.rstrip("/") + "/tapl-cn/",
-                        "--dest-dir", str(output)], check=True)
+        build_book(args, project, output)
     for path in output.glob("*.html"):
         polish(path)
         # Preserve existing chapter bookmarks when moving the reader below the catalog.
@@ -164,6 +250,9 @@ def main():
             )
     (output / "assets").mkdir(exist_ok=True)
     shutil.copy(TEMPLATE / "reader.css", output / "assets")
+    with tempfile.TemporaryDirectory() as temp:
+        project = Path(temp)
+        render_mpri(args, project, site / "mpri-cn")
     shutil.copy(TEMPLATE / "index.html", site / "index.html")
 
 
