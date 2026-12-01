@@ -183,14 +183,36 @@ def write_mpri_pages(text, title, output):
     head = head.replace("</head>", '<link rel="stylesheet" href="reader.css">'
                         '<link rel="stylesheet" href="mpri.css"></head>')
 
-    def page(filename, heading, nav, content):
+    def toc_label(heading):
+        # Keep semantic math (including superscripts) in navigation labels.
+        label = re.sub(r'<span class="math-ink".*?</svg>\s*</span>', "", heading, flags=re.S)
+        return re.sub(r'</?(?:span|a)\b[^>]*>', "", label)
+
+    labels = {name: toc_label(re.search(r"<h2[^>]*>(.*?)</h2>", content, re.S)[1])
+              for name, content in chapters.items()}
+
+    def chapter_items(current=None, sections=""):
+        items = []
+        for name, label in labels.items():
+            active = ' aria-current="page"' if name == current else ""
+            children = f"<ul>{sections}</ul>" if active and sections else ""
+            items.append(f'<li><a href="{name}.html"{active}>{label}</a>{children}</li>')
+        return "<ul>" + "".join(items) + "</ul>"
+
+    def page(name, heading, nav, content, sections=""):
         markup = head.replace("</head>", f"<title>{heading}</title></head>")
-        markup += f'<body><nav>{nav}</nav><main class="sl-markdown-content">{content}</main></body></html>'
-        (output / filename).write_text(deduplicate_glyphs(markup))
+        sidebar = ('<nav class="book-sidebar" aria-label="全书目录"><details open>'
+                   '<summary>全书目录</summary>' + chapter_items(name, sections) + '</details></nav>')
+        markup += (f'<body>{sidebar}<div class="reading-column"><nav class="page-nav">{nav}</nav>'
+                   f'<main class="sl-markdown-content">{content}</main></div>'
+                   '<script>const menu = document.querySelector(".book-sidebar details");'
+                   'const desktop = matchMedia("(min-width: 60rem)");'
+                   'function fitMenu() { menu.open = desktop.matches; }'
+                   'fitMenu(); desktop.addEventListener("change", fitMenu);</script></body></html>')
+        (output / f"{name}.html").write_text(deduplicate_glyphs(markup))
 
     catalog = '<a href="../">程序设计语言书目</a>'
     contents = '<a href="index.html">全书目录</a>'
-    items = []
     names = list(chapters)
     for i, (name, content) in enumerate(chapters.items()):
         # Keep SVG glyph references local. Only rewrite reader-facing links.
@@ -201,20 +223,27 @@ def write_mpri_pages(text, title, output):
             return f'<a href="{dest}#{anchor}"'
 
         content = re.sub(r'<a href="#([^"]+)"', chapter_link, content)
-        heading = re.search(r"<h2[^>]*>(.*?)</h2>", content, re.S)[1]
-        # Keep semantic math (including superscripts) in the table of contents.
-        label = re.sub(r'<span class="math-ink".*?</svg>\s*</span>', "", heading, flags=re.S)
-        label = re.sub(r'<span[^>]*>|</span>', "", label)
-        plain = re.sub("<[^>]+>", "", label).strip()
-        items.append(f'<li><a href="{name}.html">{label}</a></li>')
+        sections = []
+
+        def section_link(match):
+            attrs, heading = match.groups()
+            existing = re.search(r' id="([^"]+)"', attrs)
+            anchor = existing[1] if existing else f"mpri-section-{len(sections) + 1}"
+            sections.append(f'<li><a href="#{anchor}">{toc_label(heading)}</a></li>')
+            if existing:
+                return match[0]
+            return f'<h3{attrs} id="{anchor}">{heading}</h3>'
+
+        content = re.sub(r'<h3\b([^>]*)>(.*?)</h3>', section_link, content, flags=re.S)
+        plain = re.sub("<[^>]+>", "", labels[name]).strip()
         nav = [catalog, contents]
         if i:
             nav.append(f'<a rel="prev" href="{names[i-1]}.html">上一章</a>')
         if i + 1 < len(names):
             nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
-        page(name + ".html", plain + " · " + title, "".join(nav), content)
-    page("index.html", title, catalog, f"<h1>{title}</h1><p>Didier Rémy · MPRI 讲义</p>"
-         + "<ul>" + "".join(items) + "</ul>")
+        page(name, plain + " · " + title, "".join(nav), content, "".join(sections))
+    page("index", title, catalog, f"<h1>{title}</h1><p>Didier Rémy · MPRI 讲义</p>"
+         + chapter_items())
 
 
 def build_book(args, project, output):
