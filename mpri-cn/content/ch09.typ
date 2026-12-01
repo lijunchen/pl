@@ -1,0 +1,1199 @@
+#import "../common.typ": *
+
+= 类型重建
+
+#let cg(..x) = {
+  let p = x.pos()
+  let body = if p.any(a => type(a) == array) {
+    p.map(a => if type(a) == array { a.join($, $) } else { a }).join($; $)
+  } else { p.join($, $) }
+  $lr(⟪ #body ⟫)$
+}
+#let hl(x) = box(fill: rgb("#d4f7d4"), inset: 3pt, x)
+
+== 引言
+
+我们把类型系统看作关于类型环境、项和类型的三元_谓词_。到目前为止，我们关心的是类型系统的_逻辑_性质，即主体归约和进展性。然而，还应当研究它的_算法_性质：给定一个项，能否判定它是否良类型？
+
+我们已经看到了三个表达力递增的类型系统：简单类型 $lambda$-演算、ML 和 System #sf[F]。在每种情况下，我们都给出了语言的显式类型版本和隐式类型版本，并借助类型擦除语义展示了两种观点之间的密切对应。
+
+我们论证过，显式类型版本对于研究语言的元理论性质往往更方便。那么检查良类型性时应当使用哪一个？也就是说，应当用哪种语言来编写程序？
+
+类型判断是_归纳定义的_，因此，为了证明某个特定实例成立，需要给出一个_类型推导_。类型推导本质上是程序的一个版本，其中_每个_结点都标注了类型。_检查_一个类型推导是否正确通常很容易：它基本上相当于检查类型之间的等式。然而，类型推导过于冗长，人难以驾驭！要求每个结点都有类型标注是不切实际的。
+
+一种更实用、更常见的做法是只要求足以_自底向上_重建类型的标注。换句话说，人们寻求类型规则的一种_算法解读_：在判断 $Gamma tack M : tau$ 中，参数 $Gamma$ 和 $M$ 是_输入_，而参数 $tau$ 是_输出_。此外，类型规则应当满足：结论中作为输出出现的类型，要么在某个前提中作为输出出现，要么在结论中作为输入出现；而前提中的输入应当来自结论的输入或其他前提的输出。
+
+这样就永远不需要猜测类型，只需在类型上下文中查找、实例化或检查相等。类型规则的显式类型表述正是如此。这也是 Pascal、C、C++、Java _等_语言的传统做法：过程的形式参数和局部变量都显式给出类型，表达式的类型则自底向上合成。
+
+然而，这带来大量冗余：_所有_函数的参数都需要标注，即使它们的类型从上下文看显而易见。原语 let 绑定、递归定义以及和类型的注入也都需要标注。随着语言的增长，越来越多的构造需要类型标注，_例如_类型应用和类型抽象。类型标注很快就会使代码变得晦涩，大型的显式类型项也冗长得让人难以驾驭！因此，用隐式类型版本编程更有吸引力。
+
+对于简单类型 $lambda$-演算和 ML，事实证明这是可能的：_即使不提供任何类型标注，一个项是否良类型也是可判定的_！我们首先介绍简单类型 $lambda$-演算的类型推断，借助其简单性引入类型约束——它是连接类型规则与类型推断算法的一个有用的中间层。然后扩展类型约束，用于 #sf[ML] 的类型推断。
+
+对于 System #sf[F]，类型推断是不可判定的。由于用显式类型 System #sf[F] 编程在实践中不可行，仍然必须进行一定程度的类型重建。通常这种算法是不完备的，_即_它会拒绝某些可能良类型的项，但用户总可以补充更多标注——至少完全标注的版本只要良类型就一定会被接受。我们将非常简要地介绍 System #sf[F] 中类型重建的几种技术。
+
+== 简单类型 $lambda$-演算的类型推断
+
+简单类型 $lambda$-演算的类型推断算法源自 Hindley。算法背后的思想很简单。由于简单类型 $lambda$-演算是_语法制导的_类型系统，一个未标注的项决定了一个与之同构的_候选类型推导_，其中所有类型都是未知的：它们是互不相同的_类型变量_。要使候选类型推导成为一个实际有效的类型推导，每个类型变量都必须被实例化为一个类型，并满足类型上的某些_相等约束_。例如，在应用结点处，实参的类型必须与函数的定义域类型相匹配。#footnote[译注　原文作“the type of the operator must match the domain type of the operator”（算子的类型必须与算子的定义域类型相匹配），显系笔误，此处按文意译出。]
+
+因此，简单类型 $lambda$-演算的类型推断分解为_约束生成_和随后的_约束求解_。简单类型是_一阶项_。因此，求解一组简单类型之间的等式就是_一阶合一_。一阶合一可以在拟线性时间内增量地完成，并具有特别简单的 #emph[solved form]。
+
+=== 约束 <gloss-ground-type>
+
+约束生成阶段与约束求解阶段之间的接口是_约束语言_。它是一种_逻辑_：一套_语法_，加上在某个模型中的_解释_。
+
+有两个语法类别：_类型_和_约束_。
+$
+  tau & ::= alpha | F space g \
+  C & ::= tru | fls | tau = tau | C and C | exists alpha. C
+$
+类型要么是_类型变量_ $alpha$，要么是_类型构造子_ $F$ 的应用，其中 $g$ 是长度等于 $F$ 的元数的类型序列。类型构造子有 #sf[unit]、$times$、$+$、$->$ 等。原子约束是真、假，或类型之间的_等式_。复合约束通过_合取_和对类型变量的_存在量化_在原子约束之上构造。
+
+#fig(caption: [简单类型 $lambda$-演算的约束生成])[
+  $
+    cg(Gamma tack x : tau) & = quad Gamma(x) = tau \
+    cg(Gamma tack lambda x. a : tau) & = quad exists alpha_1 alpha_2. (cg(Gamma, x : alpha_1 tack a : alpha_2) and tau = alpha_1 -> alpha_2) && quad "若" alpha_1, alpha_2 fresh Gamma, tau \
+    cg(Gamma tack a_1 space a_2 : tau) & = quad exists alpha. (cg(Gamma tack a_1 : alpha -> tau) and cg(Gamma tack a_2 : alpha)) && quad "若" alpha fresh Gamma, tau
+  $
+] <fig-cg-stlc>
+
+约束在 Herbrand 全域中解释，也就是在所有 #emph[ground types] 构成的集合中解释：
+$ gt ::= F space arrow(gt) $
+ground type 不含变量。这一定义中的基础情形是 $F$ 的元数为零时。我们假定至少有一个元数为零的构造子，从而模型非空。#emph[ground assignment] $phi$ 是从类型变量到 ground type 的全映射。ground assignment 可以同态地扩展为从类型到 ground type 的全映射。
+
+约束的解释采取判断的形式 $phi tack C$，读作：_$phi$ 满足 $C$_，或 _$phi$ 是 $C$ 的一个解_。这一判断归纳定义如下：
+#rules(
+  rule($phi tack tru$),
+  rule($phi tau_1 = phi tau_2$, $phi tack tau_1 = tau_2$),
+  rule($phi tack C_1$, $phi tack C_2$, $phi tack C_1 and C_2$),
+  rule($phi[alpha |-> gt] tack C$, $phi tack exists alpha. C$),
+)
+约束 $C$ 是_可满足的_，当且仅当存在一个满足 $C$ 的 ground assignment $phi$。当 $C_1$ 和 $C_2$ 具有相同的解时，我们写 $C_1 equiv C_2$。问题_“给定约束 $C$，$C$ 可满足吗？”_就是_一阶合一_。
+
+通过定义一个从_候选判断_到约束的映射 $cg(Gamma tack a : tau)$（如#ref(<fig-cg-stlc>) 所示），类型推断被归约为约束求解。由于使用了存在量化，$cg(Gamma tack a : tau)$ 中自由出现的名字都在 $Gamma$ 或 $tau$ 中自由出现。这使新鲜性附加条件保持_局部_——不必非形式地要求类型变量“全局新鲜”。
+
+=== 一个详细的例子 <gloss-ground-typing>
+
+我们来对闭项 $lambda f x y. (f space x, space f space y)$ 进行类型推断。问题是_构造_并_求解_约束
+$cg(emptyset tack lambda f x y. (f space x, space f space y) : alpha_0)$，记为 $C$。可以把这两项任务交织进行（人这样做更容易）。然而，机器可以分成先后两个阶段来生成和求解。这样做有几个好处：代码更简单、更易于维护，因为源语言的复杂性由约束生成处理，求解可以不必理会；此外，向语言添加新的构造（一般而言）不需要新的约束形式，因而可以不加改变地复用求解算法。
+
+求解约束意味着找出满足约束的 $alpha_0$ 的所有可能 ground assignment。通常的做法是把约束依次变换为一系列等价约束，直到得到一个显然可满足、并能直接读出解的约束。
+
+对三个 $lambda$-抽象进行约束生成，我们得到：
+$
+  C quad = quad exists alpha_1 alpha_2. lr(( mat(delim: #none, align: #left,
+    exists alpha_3 alpha_4. lr(( mat(delim: #none, align: #left,
+      exists alpha_5 alpha_6. lr(( mat(delim: #none, align: #left,
+        cg(f : alpha_1; x : alpha_3; y : alpha_5 tack (f space x, space f space y) : alpha_6);
+        alpha_4 = alpha_5 -> alpha_6) ));
+      alpha_2 = alpha_3 -> alpha_4) ));
+    alpha_0 = alpha_1 -> alpha_2) ))
+$
+下面，令 $Gamma$ 代表 $(f : alpha_1; x : alpha_3; y : alpha_5)$。我们可以用如下规则把存在量词向上提：
+#tagged([若 $alpha fresh C_2$], hl($(exists alpha. C_1) and C_2 quad equiv quad exists alpha. (C_1 and C_2)$))
+因此，提升 $alpha_3$ 和 $alpha_4$，再两次提升 $alpha_5$ 和 $alpha_6$，我们得到：
+$
+  C equiv exists alpha_1 alpha_2 alpha_3 alpha_4 alpha_5 alpha_6. lr(( mat(delim: #none, align: #left,
+    cg(Gamma tack (f space x, space f space y) : alpha_6);
+    alpha_4 = alpha_5 -> alpha_6 quad and quad alpha_2 = alpha_3 -> alpha_4 quad and quad alpha_0 = alpha_1 -> alpha_2) ))
+$
+对于有定义等式的类型变量，我们可以用如下规则消去它：
+#tagged([若 $alpha fresh tau$], hl($exists alpha. (C and alpha = tau) quad equiv quad [alpha |-> tau] C$))
+依次消去 $alpha_4$ 和 $alpha_2$，我们得到：
+$
+  C equiv exists alpha_1 alpha_3 alpha_5 alpha_6. lr(( mat(delim: #none, align: #left,
+    cg(Gamma tack (f space x, space f space y) : alpha_6);
+    alpha_0 = alpha_1 -> alpha_3 -> alpha_5 -> alpha_6) ))
+$
+现在我们对序对进行约束生成，提升得到的存在量词，并消去一个类型变量（$alpha_6$）。
+$
+  C equiv exists lr({ mat(delim: #none, alpha_1 alpha_3 alpha_5; alpha_6 alpha_7 alpha_8) }). lr(( mat(delim: #none, align: #left,
+    cg(Gamma tack f space x : alpha_7);
+    cg(Gamma tack f space y : alpha_8);
+    alpha_7 times alpha_8 = #text(fill: red, $alpha_6$) ;
+    alpha_1 -> alpha_3 -> alpha_5 -> #text(fill: red, $alpha_6$) = alpha_0) ))
+  equiv exists lr({ mat(delim: #none, alpha_1 alpha_3 alpha_5; alpha_7 alpha_8) }). lr(( mat(delim: #none, align: #left,
+    cg(Gamma tack f space x : alpha_7);
+    cg(Gamma tack f space y : alpha_8);
+    alpha_1 -> alpha_3 -> alpha_5;
+    quad -> alpha_7 times alpha_8 = alpha_0) ))
+$
+我们来关注第一个应用，对变量 $f$ 和 $x$ 进行约束生成（回想 $Gamma$ 代表 $(f : alpha_1; x : alpha_3; y : alpha_5)$），并消去一个类型变量（$alpha_9$）：
+$
+  C_1 = cg(Gamma tack f space x : alpha_7) = exists alpha_9. lr(( mat(delim: #none, align: #left,
+    cg(Gamma tack f : alpha_9 -> alpha_7); cg(Gamma tack x : alpha_9)) ))
+  = exists alpha_9. lr(( mat(delim: #none, align: #left,
+    alpha_1 = alpha_9 -> alpha_7; alpha_3 = alpha_9) ))
+  equiv alpha_1 = alpha_3 -> alpha_7 = C_2
+$
+用如下规则在上下文之下应用这一化简：
+#align(center, hl($C_1 equiv C_2 quad => quad cal(R)[C_1] equiv cal(R)[C_2]$))
+我们得到：
+$
+  C equiv exists alpha_1 alpha_3 alpha_5 alpha_7 alpha_8. lr(( mat(delim: #none, align: #left,
+    alpha_1 = alpha_3 -> alpha_7;
+    cg(Gamma tack f space y : alpha_8);
+    alpha_0 = alpha_1 -> alpha_3 -> alpha_5 -> alpha_7 times alpha_8) ))
+$
+我们可以类似地化简右边的应用。
+$
+  C equiv exists alpha_1 alpha_3 alpha_5 alpha_7 alpha_8. lr(( mat(delim: #none, align: #left,
+    alpha_1 = alpha_3 -> alpha_7 quad and quad alpha_1 = alpha_5 -> alpha_8;
+    alpha_0 = alpha_1 -> alpha_3 -> alpha_5 -> alpha_7 times alpha_8) ))
+$
+我们可以在 $alpha_1$ 处应用传递性和结构分解，并消去三个类型变量（$alpha_1$、$alpha_5$、$alpha_8$）：
+$
+  C & equiv exists alpha_1 alpha_3 alpha_5 alpha_7 alpha_8. lr(( mat(delim: #none, align: #left,
+    alpha_1 = alpha_3 -> alpha_7 quad and quad alpha_3 = alpha_5 quad and quad alpha_7 = alpha_8;
+    alpha_0 = alpha_1 -> alpha_3 -> alpha_5 -> alpha_7 times alpha_8) )) \
+  & equiv exists alpha_3 alpha_7. (alpha_0 = (alpha_3 -> alpha_7) -> alpha_3 -> alpha_3 -> alpha_7 times alpha_7)
+$
+（译注　原文此式末尾有一个多余的字符“$z$”，已删去。）现在我们得到了一个 #emph[solved form]。总结一下，我们检查了如下等价成立：
+$
+  cg(emptyset tack lambda f x y. (f space x, space f space y) : alpha_0) equiv exists alpha_3 alpha_7. ((alpha_3 -> alpha_7) -> alpha_3 -> alpha_3 -> alpha_7 times alpha_7 = alpha_0)
+$
+因此，$lambda f x y. (f space x, space f space y)$ 的 ground type 恰好具有如下形式：
+$ (gt_3 -> gt_7) -> gt_3 -> gt_3 -> gt_7 times gt_7 $
+换句话说，$(alpha_3 -> alpha_7) -> alpha_3 -> alpha_3 -> alpha_7 times alpha_7$ 是
+$lambda f x y. (f space x, space f space y)$ 的一个_主类型_。
+
+语言 #sf[OCaml] 实现了这一类型推断算法的一种形式：
+```ocaml
+# fun f x y -> (f x, f y);;
+- : ('a -> 'b) -> 'a -> 'a -> 'b * 'b = <fun>
+```
+#sf[Standard ML] 和 #sf[Haskell] 也使用这一技术。
+
+在简单类型 $lambda$-演算中，类型推断对_开_项同样有效。例如，项 $lambda x y. (f space x, space f space y)$ 有一个自由变量，即
+$f$。类型推断问题是_构造_并_求解_约束 $cg(f : alpha_1 tack lambda x y. (f space x, space f space y) : alpha_2)$。这其实已经做过了……只有一点细微差别：$alpha_1$ 和 $alpha_2$ 现在是自由的，所以不能消去。
+
+可以检验如下等价：
+$
+  cg(f : alpha_1 tack lambda x y. (f space x, space f space y) : alpha_2) equiv exists alpha_3 alpha_7. (alpha_1 = alpha_3 -> alpha_7 quad and quad alpha_2 = alpha_3 -> alpha_3 -> alpha_7 times alpha_7)
+$
+换句话说，$lambda x y. (f space x, space f space y)$ 的 ground typing 恰好具有如下形式：
+$ ((f : gt_3 -> gt_7), space gt_3 -> gt_3 -> gt_7 times gt_7) $
+回想一下，一个 typing 是由一个环境和一个类型组成的对。
+
+=== 类型推断的可靠性与完备性
+
+#definition(name: "Typing")[
+  _一对 $(Gamma, tau)$ 是 $a$ 的一个 typing，当且仅当 $dom(Gamma) = fv(a)$ 且判断 $Gamma tack a : tau$ 有效。_
+]
+
+类型推断问题是判断一个项 $a$ 是否有 typing，并在有解时描述所有这样的 typings。
+
+只要适当变换全域，问题就归结为寻找一个项的 #emph[ground typing]。（对每个类型变量引入一个零元类型构造子。于是扩展全域中的 ground typing 与原全域中的 typing 一一对应。）
+
+#theorem(name: "可靠性与完备性")[
+  $phi tack cg(Gamma tack a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。
+]
+
+换句话说，假定 $dom(Gamma) = fv(a)$，$phi$ 满足约束 $cg(Gamma tack a : tau)$ 当且仅当 $(phi Gamma, phi tau)$ 是 $a$ 的一个 ground typing。正向蕴涵是可靠性；逆向蕴涵是完备性。证明是对 $a$ 进行结构归纳。#h(1fr) #text(size: 0.8em)[（证明见第 #pref("proof-cg-sound") 页）]
+
+#exercise(name: "推荐")[写出证明的细节。]
+
+#corollary[
+  令 $fv(a) = {x_1, dots, x_n}$，其中 $n >= 0$。令 $alpha_0, dots, alpha_n$ 为两两不同的类型变量。则 $a$ 的 ground typing 由
+  $((x_i : phi alpha_i)_(i in 1..n), phi alpha_0)$ 描述，其中 $phi$ 取遍 $cg((x_i : alpha_i)_(i in 1..n) tack a : alpha_0)$ 的所有解。
+]
+
+#corollary[
+  令 $fv(a) = emptyset$。则 $a$ 是良类型的，当且仅当 $exists alpha. cg(emptyset tack a : alpha) equiv tru$。
+]
+
+#fig(caption: [求解合一约束])[
+  #let g(x) = text(fill: luma(140), x)
+  $
+    (exists macron(alpha). U_1) and U_2 & --> exists macron(alpha). (U_1 and U_2) && #h(4em) "（extrusion）" \
+    & quad "若" macron(alpha) fresh U_2 \
+    alpha = epsilon and alpha = epsilon' & --> alpha = epsilon = epsilon' && #h(4em) "（fusion）" \
+    F space arrow(alpha) = F space g = epsilon & --> arrow(alpha) = g and F space arrow(alpha) = epsilon && #h(4em) "（decomposition）" \
+    F space tau_1 space dots space tau_i space dots space tau_n = epsilon & --> exists alpha. (alpha = tau_i and F space tau_1 space dots space alpha space dots space tau_n = epsilon) && #h(4em) "（naming）" \
+    & quad "若" tau_i "不是变量" and alpha fresh tau_1, dots, tau_n, epsilon \
+    F space g = F' space g' = epsilon & --> fls && #h(4em) "（clash）" \
+    & quad "若" F != F' \
+    U & --> fls && #h(4em) "（occurs check）" \
+    & quad "若" U "是循环的" \
+    cal(U)[fls] & --> fls && #h(4em) "（error propag.）" \
+    #g($alpha = alpha = epsilon$) & #g($--> alpha = epsilon$) && #h(4em) #g("（elim dupl.）") \
+    #g($F space g$) & #g($--> tru$) && #h(4em) #g("（elim triv.）") \
+    #g($U and tru$) & #g($--> U$) && #h(4em) #g("（elim true）")
+  $
+] <fig-unif>
+
+=== 约束求解 <gloss-solved-form>
+
+约束求解算法通常表述为一个（非确定性的）_约束重写规则_系统，它必须满足：归约保持意义，_即_ $C_1 --> C_2$ 蕴涵 $C_1 equiv C_2$；归约终止；并且每个范式要么是（字面上的）“#sf[false]”，要么是可满足的。范式称为 #emph[solved form]。
+
+我们的约束是一阶项上的等式。它们可以用一阶合一求解。合一算法本身也可以描述为约束求解。不过，为了描述高效的算法，我们先扩展约束的语法，按照 Pottier 和 Rémy (2005, §10.6) 的做法，用 _multi-equation_ 取代普通的二元等式：
+$ U ::= tru | fls | epsilon | U and U | exists macron(alpha). U $
+multi-equation $epsilon$ 是类型的多重集。其解释由下式给出
+#rules(rule($forall tau in epsilon, quad phi tau = gt$, $phi tack epsilon$))
+也就是说，$phi$ 满足 $epsilon$ 当且仅当 $phi$ 把 $epsilon$ 的所有成员映射到同一个 ground type。
+
+化简规则见#ref(<fig-unif>)。（详细表述参见 Pottier 和 Rémy (2005, §10.6)。）最后三条灰色规则是 administrative rules，用来消去重复项和平凡约束。
+
+occurs check 定义如下：我们说 $alpha$（相对于 $U$）_支配_ $beta$，如果 $U$ 包含一个形如 $F space tau_1 dots beta dots tau_n = alpha = dots$
+的 multi-equation。约束 $U$ 是_循环的_，当且仅当它的支配关系是循环的。循环约束是不可满足的：事实上，如果 $phi$ 满足 $U$ 且 $alpha$ 是一个循环的成员，那么 ground type $phi alpha$ 必定是它自身的真子项，矛盾。因此，occurs check 重写规则是保持意义的。
+
+#emph[solved form] 要么是 #sf[false]，要么是 $exists macron(alpha). U$，其中 $U$ 是 multi-equation 的合取，每个 multi-equation 至多包含一个非变量项，没有两个 multi-equation 共享变量，并且支配关系是无环的。每个不是 #sf[false] 的 solved form 都是可满足的。事实上，通过对支配关系进行良基递归，很容易构造出一个解。
+
+#[*说明*] 把合一算法看作重写规则系统，便于解释和推理。
+
+在实践中，按照 Huet (1976) 的做法，一阶合一是在高效的_并查集_数据结构（Tarjan, 1975）之上实现的。其时间复杂度是拟线性的（_即_
+额外因子按 Ackermann 函数的反函数增长）。
+
+一阶项上的合一也可以在线性时间内完成，但算法更复杂、常数更大，实际表现反而不如拟线性时间算法。此外，拟线性时间算法在类型是正则树时同样适用——只需去掉 occurs check——而线性时间算法只适用于有限树，因此不能用于有等价递归类型时的类型推断。
+
+#[*结束语*] 借助类型推断，_简洁_与_静态安全_可以兼得。此外，推断出的类型有时比程序员心中所想的_更一般_：类型推断有助于揭示意料之外的一般性。
+
+== ML 的类型推断
+
+#let wo = sym.without
+#let bin = $binom(phi, psi)$
+#let kd = math.sans("def")
+#let kl = math.sans("let")
+#let ki = math.sans("in")
+#let fresh-kw = math.sans("fresh")
+#let List = math.sans("List")
+Damas 和 Milner 类型系统的类型推断有两种可能的表述：一种是 Milner 的经典算法 $cal(W)$ 或 $cal(J)$（Milner, 1978），细节参见 Pottier 的旧讲义（Pottier, 2002, §3.3）；另一种是基于约束的表述（Pottier and Rémy, 2005）。我们偏爱后者，但先简要回顾前者。
+
+=== Milner 的算法 $cal(J)$ <gloss-most-general-unifier>
+
+Milner 的算法 $cal(J)$ 接受一对 $Gamma tack a$，产生一个类型 $tau$，并使用两个全局变量 $cal(V)$ 和 $theta$。变量 $cal(V)$ 保存着无限多个可供取用的_新鲜类型变量_；$theta$ 是一个（以类型代换类型变量的）_幂等代换_，初始为恒等代换。原语 #sf[fresh] 定义为：
+$
+  fresh-kw quad = quad sans("do") alpha in cal(V); quad sans("do") cal(V) <- cal(V) wo {alpha}; quad sans("return") alpha
+$
+算法 $cal(J)$ 以单子风格在#ref(<fig-algoj>) 中给出。该算法把等式的_生成_与_求解_混在一起。缺乏模块化带来若干弱点：证明更困难；正确性与效率的考虑没有清楚地分开（如果照字面实现，该算法在实践中是指数级的）；每添加一个语言构造都要重复处理等式求解；推广（例如引入子类型）也不容易。此外，算法 $cal(J)$ 使用的是_代换_，而不是_约束_。代换只是合一约束的 solved form 的一种近似表示。使用代换意味着使用 #emph[most general unifier]（MGU）、_复合_和
+_限制_。使用约束意味着使用_等式_、_合取_和_存在量化_。
+
+#fig(caption: [#sf[ML] 的类型推断算法])[
+  #set align(left)
+  $
+    cal(J)(Gamma tack x) & = kl forall alpha_1 dots alpha_n. tau = Gamma(x) \
+    & quad sans("do") alpha'_1, dots, alpha'_n = fresh-kw, dots, fresh-kw \
+    & quad sans("return") [alpha_i |-> alpha'_i]_(i=1)^n (tau) quad #emph[– 取一个新鲜实例] \
+    cal(J)(Gamma tack lambda x. a_1) & = sans("do") alpha = fresh-kw \
+    & quad sans("do") tau_1 = cal(J)(Gamma; x : alpha tack a_1) \
+    & quad sans("return") alpha -> tau_1 quad #emph[– 构成箭头类型] \
+    cal(J)(Gamma tack a_1 space a_2) & = sans("do") tau_1 = cal(J)(Gamma tack a_1) \
+    & quad sans("do") tau_2 = cal(J)(Gamma tack a_2) \
+    & quad sans("do") alpha = fresh-kw \
+    & quad sans("do") theta <- sans("mgu")(theta(tau_1) = theta(tau_2 -> alpha)) compose theta \
+    & quad sans("return") alpha quad #emph[– 求解] tau_1 = tau_2 -> alpha \
+    cal(J)(Gamma tack kl x = a_1 ki a_2) & = sans("do") tau_1 = cal(J)(Gamma tack a_1) \
+    & quad kl sigma = forall wo ftv(theta(Gamma)). theta(tau_1) quad #emph[– 泛化] \
+    & quad sans("return") cal(J)(Gamma; x : sigma tack a_2)
+  $
+  （$forall wo macron(alpha). tau$ 对_除_ $macron(alpha)$ _之外_的所有类型变量进行量化。）
+] <fig-algoj>
+
+=== 基于约束的 ML 类型推断 <gloss-ground-instance>
+
+Damas 和 Milner 类型系统的类型推断比一阶合一稍多一些：还涉及类型模式的_泛化_和_实例化_。因此必须丰富约束语言。我们分两步进行：先在简单类型 $lambda$-演算之内给出约束语言的一个变体，再在这一变体的基础上引入多态。
+
+如果让约束求解器而不是约束生成器来处理_环境的访问_和_构造_，会怎样？也就是说，约束的语法如下：
+$ C ::= dots | x = tau | kd x : tau ki C $
+其思想是这样解释约束，使如下等价律成立：
+$ kd x : tau ki C quad equiv quad [x |-> tau] C $
+#sf[def] 形式是一种_显式代换_形式。更确切地说，下面是约束的新解释。与之前一样，赋值 $phi$ 把类型变量 $alpha$ 映射到 ground type。此外，赋值 $psi$ 把项变量 $x$ 映射到 ground type。满足判断现在具有形式 $phi, psi tack C$。我们关心的新规则是：
+#rules(
+  rule($psi x = phi tau$, $phi, psi tack x = tau$),
+  rule($phi, psi[x |-> phi tau] tack C$, $phi, psi tack kd x : tau ki C$),
+)
+（其余规则只需在前提和结论中传递同一个 $psi$。）约束生成变为从表达式 $a$ 和类型 $tau$ 到约束 $cg(a : tau)$ 的映射。不再需要参数 $Gamma$。约束生成定义在#ref(<fig-cg-def>) 中。
+
+#theorem(name: "可靠性与完备性")[
+  设 $fv(a) = dom(Gamma)$。则 $phi, phi Gamma tack cg(a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。
+]
+
+#fig(caption: [带程序变量的约束])[
+  $
+    cg(x : tau) & = x = tau \
+    cg(lambda x. a : tau) & = exists alpha_1 alpha_2. (kd x : alpha_1 ki cg(a : alpha_2) and alpha_1 -> alpha_2 = tau) \
+    & quad "若" alpha_1, alpha_2 fresh a, tau \
+    cg(a_1 space a_2 : tau) & = exists alpha. (cg(a_1 : alpha -> tau) and cg(a_2 : alpha)) \
+    & quad "若" alpha fresh a_1, a_2, tau
+  $
+] <fig-cg-def>
+
+#corollary[
+  设 $fv(a) = emptyset$。则 $a$ 是良类型的，当且仅当 $exists alpha. cg(a : alpha) equiv tru$。
+]
+
+这一变体表明，约束语言的设计有一定_自由度_：改变设计，可以把工作从约束生成器_转移_到约束求解器，或者反过来。
+
+#[*丰富约束*] 为了允许多态，我们必须扩展约束的语法，使变量 $x$ 表示的不只是一个 ground type，而是#emph[一组 ground types]。
+
+然而，不能把这些集合表示为类型模式 $forall macron(alpha). tau$，因为构造这种化简形式需要约束求解。为了避免把约束生成与约束求解混在一起，我们使用包含约束的类型模式，称为_约束类型模式_。_约束_和_约束类型模式_的语法为：
+$
+  C & ::= #text(fill: luma(140), $tau = tau | C and C | exists alpha. C$) | x prec.eq tau | sigma prec.eq tau | kd x : sigma ki C \
+  sigma & ::= forall macron(alpha)[C]. tau
+$
+$x prec.eq tau$ 和 $sigma prec.eq tau$ 都是_实例化约束_。引入后一种形式是为了使语法在用约束类型模式代换变量时保持稳定。与之前一样，$kd x : sigma ki C$ 是一种_显式代换_形式。
+
+其思想是这样解释约束，使如下等价律成立：
+$
+  kd x : sigma ki C equiv [x |-> sigma] C #h(4em)
+  (forall macron(alpha)[C]. tau) prec.eq tau' equiv exists macron(alpha). (C and tau = tau') quad "若" macron(alpha) fresh tau'
+$
+利用这些定律，一个闭约束可以重写为一个合一约束（大小可能指数增长）。新的构造并没有增加多少表达力，它们增加的东西恰好足以让约束生成独立地表述。
+
+约束的解释必须重新定义，因为环境 $psi$ 现在把程序变量映射到 ground type 的集合。环境 $phi$ 仍把类型变量映射到 ground type。因此，类型变量 $alpha$
+仍表示一个 ground type。变量 $x$ 现在表示由 ground types 构成的一个_集合_。实例化约束被解释为_集合成员关系_。新形式约束的规则为：
+#rules(
+  rule($phi tau in psi x$, $phi, psi tack x prec.eq tau$),
+  rule($phi tau in bin sigma$, $phi, psi tack sigma prec.eq tau$),
+  rule($phi, psi[x |-> bin sigma] tack C$, $phi, psi tack kd x : sigma ki C$),
+)
+$forall macron(alpha)[C]. tau$ 在 $phi$ 和 $psi$ 下的解释，记作 $bin (forall macron(alpha)[C]. tau)$，是所有 $phi' tau$ 组成的集合，其中 $phi$ 和 $phi'$ 在 $macron(alpha)$ 之外一致，并且 $phi'$ 和 $psi$ 满足 $C$：
+$
+  bin (forall macron(alpha)[C]. tau) eq.delta {phi' tau | (phi' wo macron(alpha) = phi wo macron(alpha)) and (phi', psi tack C)}
+$
+若 $C$ 为空，则 $bin (forall macron(alpha)[C]. tau)$ 是 ${(phi[macron(alpha) |-> overline(gt)]) tau}$（其中 $overline(gt)$ 取遍与 $macron(alpha)$ 等长的 ground type 序列）。若 $macron(alpha)$ 和 $C$ 都为空，则 $bin tau$ 是 $phi tau$。#footnote[译注　严格说来应为单元素集 ${phi tau}$，原文在这个特例中把单元素集简记为它的元素。]
+
+例如，$forall alpha[exists beta. alpha = beta -> gamma]. alpha -> alpha$ 在 $phi$ 和 $psi$ 下的解释，是所有形如
+$(t -> phi gamma) -> (t -> phi gamma)$ 的 ground type 的集合，其中 $t$ 取遍 ground type。这也是一个无约束类型模式
+$forall beta. (beta -> gamma) -> (beta -> gamma)$ 的解释。事实上，这是一种普遍的情形：
+
+#lemma[每个约束类型模式都等价于一个标准类型模式。#footnote[译注　这里须排除无解的情形。例如 $forall alpha[fls]. alpha$ 表示空集，而普通 ML 类型模式至少有一个 ground instance。]]
+
+这一结果成立，是因为约束可以归约为合一约束，而合一约束要么无解，要么有主解。这是一个重要的性质，因为它意味着类型推断问题有主解，可定型的程序有主类型。对于更一般的约束（例如子类型约束），这一性质不成立。然而，这时可以把类型模式推广为约束类型模式，借此把若干可能的类型归并在一起，从而恢复类型推断的 principality：类型推断可以得到主_约束类型模式_。
+
+注意，如果 $x$ 不在 $C$ 中自由出现，$kd x : sigma ki C$ 就等价于 $C$——无论 $sigma$ 中出现的约束是否可解。为了强制 $sigma$ 中的约束可解，我们使用 #sf[def] 构造的一个变体：
+$ kl x : sigma ki C quad eq.delta quad kd x : sigma ki ((exists alpha. x prec.eq alpha) and C) $
+展开形如 $forall macron(alpha)[C]. tau$ 的约束类型模式 $sigma$ 并化简，一个等价的定义是：
+$
+  kl x : forall macron(alpha)[C]. tau ki C' quad eq.delta quad exists macron(alpha). C and kd x : forall macron(alpha)[C]. tau ki C'
+$
+这等价于为 let 绑定直接提供如下解释：
+#rules(rule($bin sigma != emptyset$, $phi, psi[x |-> bin sigma] tack C$,
+  $phi, psi tack kl x : sigma ki C$))
+#sf[ML] 的约束生成定义在#ref(<fig-cg-ml>) 中。缩写 $sch(a)$ 是 $a$ 的一个_主约束类型模式_：它的预期解释是 $a$ 所容许的所有 ground type 的集合。
+
+#fig(caption: [ML 的约束生成])[
+  #let g(x) = text(fill: luma(140), x)
+  $
+    cg(x : tau) & = x prec.eq tau \
+    #g($cg(lambda x. a : tau)$) & #g($= exists alpha_1 alpha_2. (kd x : alpha_1 ki cg(a : alpha_2) and alpha_1 -> alpha_2 = tau)$) \
+    & quad #g($"若" alpha_1, alpha_2 fresh a, tau$) \
+    #g($cg(a_1 space a_2 : tau)$) & #g($= exists alpha. (cg(a_1 : alpha -> tau) and cg(a_2 : alpha))$) \
+    & quad #g($"若" alpha fresh a_1, a_2, tau$) \
+    cg(kl x = a_1 ki a_2 : tau) & = kl x : sch(a_1) ki cg(a_2 : tau) \
+    sch(a) & = forall alpha[cg(a : alpha)]. alpha
+  $
+] <fig-cg-ml>
+
+#lemma(name: "约束等价")[
+  如下等价成立：
+  #grid(columns: (auto, 1fr, auto, 1fr, auto), column-gutter: 1em, row-gutter: 0.6em,
+    [(1)], align(right, $exists alpha. (cg(a : alpha) and alpha = tau)$), $equiv$, $cg(a : tau)$, [若 $alpha fresh tau$],
+    [(2)], align(right, $sch(a) prec.eq tau$), $equiv$, $cg(a : tau)$, [],
+    [(3)], align(right, $[x |-> sch(a_1)] cg(a_2 : tau)$), $equiv$, $cg([x |-> a_1] a_2 : tau)$, [])
+]
+
+#proof[
+  (1) 通过对 $cg(a : tau)$ 的定义进行归纳；(2) 由 $sch(a)$ 的定义、实例化约束的展开和 (1)；(3) 通过对 $cg(a_2 : tau)$#footnote[译注　原文误作 $cg(a : tau)$。]进行归纳并使用 (2)。
+]
+
+另一个关键性质是，与 let 构造相关联的约束_等价于_与其 let-范式相关联的约束。
+
+#lemma(name: "let 展开")[
+  $cg(kl x = a_1 ki a_2 : tau) quad equiv quad cg(a_1; [x |-> a_1] a_2 : tau)$。
+]
+
+let 绑定的展开会终止，因为它可以看作在归约一族被标记为 let 绑定的可约式。得到的表达式没有 let 绑定，其约束也没有 def 约束。#footnote[译注　严格说来，按#ref(<fig-cg-def>)，$lambda$ 抽象仍会产生单态的 def 约束，展开消去的是多态的 let 约束。]因此，它的解释与简单类型 $lambda$-演算的约束相同。这给出了 #sf[ML] 的另一种规范：_一个闭程序在 #sf[ML] 中是良类型的，当且仅当它的
+let 展开可以用简单类型定型。_
+
+#sf[ML] 的约束生成仍然可以在线性时间和空间内完成。
+
+#lemma[$cg(a : tau)$ 的大小关于 $a$ 和 $tau$ 的大小之和是线性的。]
+
+可靠性与完备性的陈述形式不变，只是 $Gamma$ 现在包含 Damas-Milner 类型模式。由于 $Gamma$ 把变量绑定到类型模式，我们把 $phi(Gamma)$
+定义为把 $binom(phi, emptyset)$ 逐点作用于 $Gamma$。
+
+#theorem(name: "可靠性与完备性")[
+  设 $fv(a) = dom(Gamma)$。则 $phi, phi Gamma tack cg(a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。
+]
+
+#[*要点*] 注意约束生成具有_线性复杂度_；约束生成与约束求解是_分离的_。因此约束适合于高效且模块化的实现。特别地，随着程序设计语言不断扩充，约束语言仍能保持_小巧_。
+
+=== 约束求解示例
+
+#let assoc = math.italic("assoc")
+#let assocx = math.italic("assocx")
+#let bl(x) = text(fill: blue, x)
+作为贯穿本节的例子，设_初始环境_ $Gamma_0$ 代表 $assoc : forall alpha beta. alpha -> List (alpha times beta) -> beta$。也就是说，下面考虑的约束都隐式地包裹在上下文 $kd Gamma_0 ki [thin]$ 之中。令 $a$ 代表项：
+$
+  lambda x. lambda l_1. lambda l_2. kl assocx = assoc space x ki (assocx space l_1, assocx space l_2)
+$
+可以预料 _assocx_ 会得到一个多态类型模式，并在不同类型上被实例化两次。令 $Gamma$ 代表 $x : alpha_0; l_1 : alpha_1; l_2 : alpha_2$。那么约束 $cg(a : alpha)$ 在若干次小的化简之后为：
+$
+  exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
+    alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
+    kd Gamma ki;
+    quad kl assocx : forall gamma_1 lr([ exists gamma_2. lr(( mat(delim: #none, align: #left, assoc prec.eq gamma_2 -> gamma_1; x prec.eq gamma_2) )) ]). gamma_1 ki;
+    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+      beta = beta_1 times beta_2;
+      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)) ))) ))
+$
+约束求解可以看作利用_等价律_的_重写过程_。由于等价按构造是_同余_，可以在任意上下文中进行重写。例如，环境访问依据的是如下定律
+$ kl x : sigma ki cal(R)[x prec.eq tau] quad equiv quad kl x : sigma ki cal(R)[sigma prec.eq tau] $
+其中 $cal(R)$ 是一个不绑定 $x$ 的上下文。因此，在上下文 $kd Gamma_0; Gamma ki [thin]$ 之中，我们有如下等价：
+$
+  assoc prec.eq gamma_2 -> gamma_1 and x prec.eq gamma_2 quad equiv quad
+  exists alpha beta. (alpha -> List (alpha times beta) -> beta = gamma_2 -> gamma_1) and alpha_0 = gamma_2
+$
+通过一阶合一，我们有如下化简序列：
+$
+  & exists gamma_2. (exists alpha beta. quad (alpha #bl($->$) List (alpha times beta) -> beta = gamma_2 #bl($->$) gamma_1) and alpha_0 = gamma_2) \
+  equiv & exists gamma_2. (exists alpha beta. (#bl($alpha = gamma_2$) and List (alpha times beta) -> beta = gamma_1) and alpha_0 = gamma_2) \
+  equiv & exists gamma_2. (exists beta. (List (gamma_2 times beta) -> beta = gamma_1) and #bl($alpha_0 = gamma_2$)) \
+  equiv & exists beta. (List (alpha_0 times beta) -> beta = gamma_1)
+$
+因此，
+$
+  forall gamma_1 [exists gamma_2. (assoc prec.eq gamma_2 -> gamma_1 and x prec.eq gamma_2)]. gamma_1 & equiv forall gamma_1 [#bl($exists beta.$) (List (alpha_0 times beta) -> beta = gamma_1)]. gamma_1 \
+  & equiv forall gamma_1 #bl($beta$) [List (alpha_0 times beta) -> beta = gamma_1]. gamma_1 \
+  & equiv forall beta. List (alpha_0 times beta) -> beta
+$
+我们使用了规则：
+#tagged([若 $beta fresh tau$], $forall alpha [exists beta. C]. tau equiv forall alpha beta [C]. tau$)
+初始约束现在已化简为：
+$
+  exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
+    alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
+    kd Gamma ki;
+    quad kl assocx : forall beta. List (alpha_0 times beta) -> beta ki;
+    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+      beta = beta_1 times beta_2;
+      forall i in {1, 2}\, quad #bl($exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)$)) ))) ))
+$
+在 _assocx_ 的类型模式上花费的化简工作是值得的，因为接下来要_复制_化简后的类型模式。
+
+子约束 $exists gamma_2. (#bl($assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2$))$（其中 $i in {1, 2}$）被重写为：
+$
+  & exists gamma_2. (exists beta. #bl($(List (alpha_0 times beta) -> beta = gamma_2 -> beta_i) and alpha_i = gamma_2$)) \
+  equiv & exists beta. (#bl($List (alpha_0 times beta) -> beta = alpha_i -> beta_i$)) \
+  equiv & exists beta. (List (alpha_0 times beta) = alpha_i and #bl($beta = beta_i$)) \
+  equiv & List (alpha_0 times beta_i) = alpha_i
+$
+
+初始约束现在已化简为：
+$
+  exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
+    alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
+    kd Gamma ki kl assocx : forall beta. List (alpha_0 times beta) -> beta ki exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+      beta = beta_1 times beta_2;
+      forall i in {1, 2}\, List (alpha_0 times beta_i) = alpha_i) ))) ))
+$
+现在可以去掉上下文 $kd Gamma ki kl assocx : dots ki [thin]$，因为它所作用的约束中已不含 $x$、$l_1$、$l_2$ 或 _assocx_ 的出现。约束变为：
+$
+  exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
+    alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
+    exists #bl($beta_1 beta_2$). lr(( mat(delim: #none, align: #left,
+      beta = beta_1 times beta_2;
+      forall i in {1, 2}\, quad List (alpha_0 times beta_i) = alpha_i) ))) ))
+$
+应用 extrusion 规则，将量词外提：
+$
+  exists alpha_0 alpha_1 alpha_2 beta #bl($beta_1 beta_2$). lr(( mat(delim: #none, align: #left,
+    alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
+    beta = beta_1 times beta_2;
+    forall i in {1, 2}\, quad List (alpha_0 times beta_i) = alpha_i) ))
+$
+最后，消去几个辅助变量：
+$
+  exists alpha_0 beta_1 beta_2. (alpha = alpha_0 -> List (alpha_0 times beta_1) -> List (alpha_0 times beta_2) -> beta_1 times beta_2)
+$
+我们证明了约束之间的如下等价：
+$
+  kd Gamma_0 ki cg(a : alpha) quad equiv quad
+  exists alpha_0 beta_1 beta_2. (alpha = alpha_0 -> List (alpha_0 times beta_1) -> List (alpha_0 times beta_2) -> beta_1 times beta_2)
+$
+也就是说，$a$ 相对于 $Gamma_0$ 的_主类型模式_是
+$
+  sch(a) quad = quad forall alpha [cg(a : alpha)]. alpha quad equiv quad
+  forall alpha_0 beta_1 beta_2. quad alpha_0 -> List (alpha_0 times beta_1) -> List (alpha_0 times beta_2) -> beta_1 times beta_2
+$
+同样，约束求解可以用_小步重写系统_来解释；同样需要检查每一步都保持意义、系统是规范化的，并且每个范式要么是字面上的“#sf[false]”，要么是可满足的。
+
+#[*重写策略*] 不同的约束求解_策略_在复杂度、错误解释等方面表现各异。约束求解的细节参见 Pottier 和 Rémy (2005)。在
+#sf[Haskell] 的背景下，类型推断的另一种表述参见 Jones (1999b)。
+
+所有合理的策略都会在展开 let 形式_之前_先化简 let 约束的左侧。这对应于算法 $cal(J)$ 中先计算主类型模式、再考察 let 构造的右侧。
+
+#[*复杂度*] #sf[ML] 的类型推断是 DEXPTIME-完全的（Kfoury et al., 1990; Mairson, 1990），因此任何约束求解器都具有指数复杂度。这里假定类型以树的形式输出；如果允许以有向无环图（dag）而非树的形式返回类型，复杂度就是 EXPTIME-完全的。
+
+当然，这是最坏情况复杂度，与“#sf[ML] 类型推断_在实践中表现良好_”这一观察并不矛盾。
+
+事实上，这种良好表现可以用 McAllester (2003) 的结果来解释：在_类型大小有界_、let 形式的左嵌套深度有界的假设下，约束可以在线性时间内求解，如果允许递归类型，则在拟线性时间内求解。
+
+#fig(caption: [用主约束类型模式进行约束生成])[
+  $
+    sch(x) & = forall alpha[x prec.eq alpha]. alpha \
+    sch(lambda x. a) & = forall alpha_1 alpha_2 [kd x : alpha_2 ki sch(a) prec.eq alpha_1]. alpha_2 -> alpha_1 \
+    & quad "若" alpha_1, alpha_2 fresh a \
+    sch(a_1 space a_2) & = forall alpha_1 alpha_2 [sch(a_1) prec.eq alpha_2 -> alpha_1 and sch(a_2) prec.eq alpha_2]. alpha_1 \
+    & quad "若" alpha_1, alpha_2 fresh a_1, a_2 \
+    sch(kl x = a_1 ki a_2) & = forall alpha[kl x : sch(a_1) ki sch(a_2) prec.eq alpha]. alpha
+  $
+] <fig-cg-sch>
+
+当类型的大小无界时，即使 let 绑定只向右嵌套，也可能达到最坏情况复杂度，Mairson 的原始例子便是如此：
+```ocaml
+let mairson =
+  let f = fun x -> (x, x) in
+  (* ... n times ... *)
+  let f = fun x -> f (f x) in
+  f (fun z -> z)
+```
+可以把这个项放进上下文 `let x = ... in ()` 的空位，以排除输出结果类型所花的时间。
+
+然而，如果类型保持有界，这种 let 绑定的右嵌套就不成问题，因为每个 let 绑定的表达式在被复制之前都可以化简为一个有界大小的类型。
+
+相反，在 let 绑定的左嵌套中，局部变量可能必须从内层绑定逐层外提到外围绑定，有时一直到根；当嵌套深度与程序大小成正比时，这会导致平方复杂度。
+
+#[*主约束类型模式*] 在约束生成中，我们引入了主约束类型模式 $sch(a)$ 作为 $forall alpha[cg(a : alpha)]. alpha$ 的缩写。然而，利用
+$cg(a : tau)$ 与 $sch(a) prec.eq tau$ 之间的等价，反过来也可以用主约束类型模式代替程序约束。这导出了#ref(<fig-cg-sch>) 所描述的约束生成的另一种表述。（与#ref(<fig-cg-ml>) 中的前一个定义比较。）
+
+=== 类型重建 <gloss-principal>
+
+类型推断不应只返回表达式的主类型；它还应进行类型重建，_即_把隐式类型的输入项 elaborate 为显式类型的项。
+
+elaboration 得到的项不是唯一的，因为总可以加入冗余的类型抽象和类型应用。此外，局部的 let 绑定也可能使用非主的类型模式——即使最终类型是主类型。
+
+例如，隐式类型的项 $kl x = lambda y. y ki x space 1$ 可以被显式定型为以下两者之一
+$
+  kl x : sans("int") -> sans("int") = lambda y : sans("int"). y ki x space 1 #h(3em)
+  kl x : forall alpha. alpha -> alpha = Lambda alpha. lambda y : alpha. y ki x space sans("int") space 1
+$
+（译注　原文右式写作 $Lambda x. lambda x : sans("int"). x$，此处按文意改正。）哪一个更好？单态的项可以编译得更高效，因此去掉无用的多态可能有好处。
+
+不过，通常推断的是更一般的显式类型项。给定具有相同类型擦除的显式类型项 $M$ 和 $M'$，如果 $M$ 中所有 let 绑定都被赋予了比 $M'$ 中更一般的类型模式，我们就说 $M$ 比 $M'$ _更一般_，_即_：
+#block(inset: (left: 2em, right: 2em))[
+  对于 $M$ 的任一分解 $C[kl x : sigma = M_1 ki M_2]$，$M'$ 都有相应的分解 $C'[kl x : sigma' = M'_1 ki M'_2]$，其中上下文 $C$ 与 $C'$ 的擦除相同，且 $sigma$ 比 $sigma'$ 更一般。
+]
+如果一个_类型重建_比同一项的任何其他类型重建都更一般，就称该重建为 #emph[principal]。_核心 ML_ 具有主类型重建。主类型推导可以在 §4.6.2 定义的规范形式中寻找。
+
+给定各个被绑定的程序变量的类型模式及其实例化方式，规范形式的项就唯一确定了（允许调整类型抽象和类型应用的次序）。求解时，可以用原始约束跟踪这些信息。绑定约束 $kd x : sigma ki C$ 及其导出形式 $kl x : sigma ki C$#footnote[译注　原文误作 $kd x : C ki C$ 与 $kl x : C ki C$。]，连同实例化约束 $x prec.eq tau$，在求解后也予以保留。我们称之为 #emph[persistent constraint]，并相应地限制约束的等价：不允许去掉 persistent constraint，也不允许把它们外提。
+
+用于约束求解的重写规则可以很容易地修改为保留 persistent constraint——从而保持受限的等价概念。于是，约束的绑定结构在化简过程中保持不变，并与它所来自的表达式的绑定结构同构。（这类结点实际上可以用原始表达式中的相应结点来标注。）
+
+在实践中，如果某个 persistent constraint 的结点在正常求解中本可以去掉，就把它标记为 #emph[resolved]——这样求解时就不必再考虑它。例如，我们使用规则
+$
+  kd x : sigma ki cal(R)[x prec.eq tau] quad equiv quad kd x : sigma ki cal(R)[#bl($x prec.eq tau$) and sigma prec.eq tau]
+$
+来进行环境访问，其中原始约束 #bl($x prec.eq tau$) 被保留并标记为 resolved，而不是去掉。类似地，只要 $x$ 只在 $C$ 中可去除的约束里自由出现，约束 $kd x : sigma ki C$ 可以被标记为 resolved，我们写作 #bl($kd x : sigma ki$) $C$。约束的 resolved form 是一个等价的 persistent constraint，使得去掉所有 persistent 结点后得到一个处于 solved form 的等价约束。
+
+例如，沿用上一节的例子和记号，我们来找一个项 $M$，其擦除 $a$ 定义为：
+$
+  lambda x. lambda l_1. lambda l_2. kl assocx = assoc space x ki (assocx space l_1, assocx space l_2)
+$
+主类型模式 $sch(a)$ 按定义为：
+$
+  forall alpha lr([ exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
+    alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
+    kd Gamma ki;
+    quad kl assocx : forall gamma_1 lr([ exists gamma_2. lr(( mat(delim: #none, align: #left, assoc prec.eq gamma_2 -> gamma_1; x prec.eq gamma_2) )) ]). gamma_1 ki;
+    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+      beta = beta_1 times beta_2;
+      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)) ))) )) ]). alpha
+$
+由于 $x : alpha_0$ 在 $Gamma$ 中（译注　原文误作 $alpha_9$），内层约束可以如下求解：
+$
+  & exists gamma_2. (assoc prec.eq gamma_2 -> gamma_1 and x prec.eq gamma_2) \
+  equiv & exists gamma_2. (assoc prec.eq gamma_2 -> gamma_1 and #bl($x prec.eq gamma_2$) and alpha_0 prec.eq gamma_2) quad equiv quad assoc prec.eq alpha_0 -> gamma_1 and #bl($x prec.eq alpha_0$)
+$
+另一个实例化可以类似地求解，得到等价的约束：
+$
+  & #bl($assoc prec.eq alpha_0 -> gamma_1$) and forall alpha beta. alpha -> List (alpha times beta) -> beta prec.eq alpha_0 -> gamma_1 and #bl($x prec.eq alpha_0$) \
+  equiv & #bl($assoc prec.eq alpha_0 -> gamma_1$) and exists alpha beta. (alpha = alpha_0 and List (alpha times beta) -> beta = gamma_1) and #bl($x prec.eq alpha_0$) \
+  equiv & exists beta. (#bl($assoc prec.eq alpha_0 -> List (alpha_0 times beta) -> beta$) and List (alpha_0 times beta) -> beta = gamma_1 and #bl($x prec.eq alpha_0$))
+$
+因此，_assocx_ 的类型模式等价于
+$
+  forall beta [#bl($assoc prec.eq alpha_0 -> List (alpha_0 times beta) -> beta$) and #bl($x prec.eq alpha_0$)]. List (alpha_0 times beta) -> beta
+$
+而 $sch(a)$ 等价于：
+$
+  forall alpha lr([ exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
+    alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
+    kd Gamma ki;
+    quad kl assocx : forall beta lr([ #bl($assoc prec.eq alpha_0 -> List (alpha_0 times beta) -> beta$) and #bl($x prec.eq alpha_0$) ]).;
+    quad quad quad List (alpha_0 times beta) -> beta ki;
+    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+      beta = beta_1 times beta_2;
+      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)) ))) )) ]). alpha
+$
+以类似的方式化简其余的实例化约束，我们最终得到 $sch(a)$ 的如下类型模式，它已是 resolved form：
+$
+  forall alpha_0 beta_1 beta_2 lr([ mat(delim: #none, align: #left,
+    #bl($kd Gamma ki$) ;
+    quad #bl($kl assocx :$) forall gamma lr([ mat(delim: #none, align: #left, #bl($assoc prec.eq alpha_0 -> List (alpha_0 times gamma) -> gamma$) ; #bl($x prec.eq alpha_0$)) ]). List (alpha_0 times gamma) -> gamma #bl($ki$) ;
+    quad forall i in {1, 2}\, quad #bl($assocx prec.eq List (alpha_0 times beta_i) -> beta_i$) and #bl($l_i prec.eq List (alpha_0 times beta_i)$)) ]). \
+  alpha_0 -> List (alpha_0 times beta_1) -> List (alpha_0 times beta_2) -> beta_1 times beta_2
+$
+这是一个 resolved form，由此可以构造 $a$ 的 elaboration：
+$
+  & #bl($Lambda alpha_0 beta_1 beta_2.$) lambda x : #bl($alpha_0$). lambda l_1 : #bl($List (alpha_0 times beta_1)$). lambda l_2 : #bl($List (alpha_0 times beta_2)$). \
+  & quad kl assocx = #bl($Lambda gamma.$) assoc space #bl($alpha_0 space gamma$) space x ki (assocx space #bl($beta_1$) space l_1, assocx space #bl($beta_2$) space l_2)
+$
+处于 resolved form 的约束中的相应类型模式决定了类型抽象所绑定的变量。例如，let 绑定变量 _assocx_ 对应的类型抽象绑定 $gamma$，顶层的类型抽象绑定 $alpha_0$、$beta_1$ 和 $beta_2$。抽象上的类型标注由 $Gamma$ 决定，这里它包含
+$x : alpha_0; l_1 : List (alpha_0 times beta_1); l_2 : List (alpha_0 times beta_2)$。#footnote[译注　原文在这段推导中有几处混写了 _assoc_ 与 _assocx_、$a$ 与 $a_1$，以及 $alpha_i$ 与 $beta_i$（例如顶层类型抽象写作 $alpha_0 alpha_1 beta_2$，$Gamma$ 中写作 $l_1 : List (alpha_0 times alpha_1); l_2 : List (alpha_0 times alpha_2)$）。这里按起始项和最终类型统一记号，统一为 $alpha_0 beta_1 beta_2$。]类型应用通过查看处于 resolved form 的约束中相应的类型实例化在局部推断。例如，我们从约束中读出 _assocx_ 是以类型模式 $forall gamma. List (alpha_0 times gamma) -> gamma$ let 绑定的（我们去掉了已求解、等价于 #sf[true] 的约束），并且它的第 $i$ 次出现以类型 $List (alpha_0 times beta_i) -> beta_i$ 使用。把前者与后者匹配，得到代换 $gamma |-> beta_i$。因此，_assocx_ 的第 $i$ 次出现以 $beta_i$ 为类型实参。
+
+#[*模块化的类型重建*] 这种方法的一个缺点是，类型重建机制还依赖于记录_程序定型_过程的约束，单靠_类型_约束不够，因此关注点没有清晰地分离。要实现模块化，可以逐个处理语言构造，分别规定如何生成约束，以及在约束求解后如何构造它的 elaboration。详见 Pottier (2014)。
+
+#[*主类型重建*] 注意，尽管约束框架保证推断出主类型（因为它把原始约束变换为_等价约束_），却不保证重建结果也是 principal。事实上，在约束
+$exists alpha. C$ 中，由存在量词绑定的类型变量 $alpha$ 可以被实例化为满足约束 $C$ 的_任何_类型，而不一定是最一般的那个。
+
+然而有趣的是，约束求解的默认_策略_总是_返回主类型重建_：尽管规范允许，变量却从不被任意实例化。
+
+#exercise(id: "minimal-deriv", name: "极小推导")[
+  反过来，人们也许会寻找不那么一般的类型推导，让每个 let 绑定都尽可能特化。这样的推导存在吗？其实不一定：有的例子有两个极小且不可比较的类型重建，还有的例子有越来越小的类型重建却没有最小的。找出这两类例子。
+]
+
+#exercise(id: "closed-types", name: "闭类型")[
+  解释为什么 ML 模块与值限制结合会破坏主类型性质：即，存在可定型但没有主类型的程序。提示：ML 模块的 ML 签名必须是闭的。
+]
+
+== 类型标注
+
+Damas 和 Milner 的类型系统具有_主类型_：至少在核心语言中，不需要任何类型信息。这非常轻便，但有点极端：有时写下类型、把它们当作
+_由机器检查的文档_是有用的。因此，我们允许程序员用类型_标注_项：
+$ a ::= dots | (a : tau) $
+定型和约束生成是显然的：
+#rules(
+  rule(name: "Annot", $Gamma tack a : tau$, $Gamma tack (a : tau) : tau$),
+  $cg((a : tau) : tau') = cg(a : tau) and tau = tau'$,
+)
+类型标注在运行之前被_擦除_，因此操作语义不受影响。特别地，它仍然是类型擦除的。
+
+注意这里的标注并不能让更多的项通过类型检查，因为擦除类型标注保持良类型性：事实上，约束 $cg((a : tau) : tau')$ _蕴涵_约束 $cg(a : tau')$。也就是说，就类型推断而言，_类型标注只起限制作用_：它们可能导致较不一般的主类型，甚至导致类型错误。例如，$lambda x. x$ 具有主类型模式 $forall alpha. alpha -> alpha$，而 $(lambda x. x : sans("int") -> sans("int"))$ 具有主类型模式 $sans("int") -> sans("int")$，$(lambda x. x : sans("int") -> sans("bool"))$ 则是类型错误的。
+
+=== 类型变量的显式绑定
+
+对于类型标注中的类型变量，我们必须小心，例如：
+$
+  (lambda x. x : alpha -> alpha) #h(3em) (lambda x. x + 1 : alpha -> alpha) #h(3em)
+  kl f = (lambda x. x : alpha -> alpha) ki (f space 0, space f space sans("true"))
+$
+这有意义吗？如果有，是什么意思？简短的回答是_它没有任何意义，因为 $alpha$ 是未绑定的。_“不存在所谓的自由变量”（Alan Perlis）。要回答得更完整，就必须指明变量以_何种方式_、在_何处_被绑定。
+
+$alpha$ _如何_被绑定？如果 $alpha$ 是_存在_绑定的，或称_灵活的_，那么 $(lambda x. x : alpha -> alpha)$ 和
+$(lambda x. x + 1 : alpha -> alpha)$ 都应当是良类型的。如果它是_全称_绑定的，或称_刚性的_，那么只有前者应当是良类型的。
+
+$alpha$ 在_哪里_被绑定？如果 $alpha$ 在这个 let 绑定的_定义表达式内部_被绑定，那么
+$kl f = (lambda x. x : alpha -> alpha) ki (f space 0, space f space sans("true"))$ 应当是良类型的。另一方面，如果 $alpha$ 在整个 let 表达式_之外_被绑定，那么这段代码应当是类型错误的，因为找不到一个 ground type 赋给 $alpha$，使 $f$ 的两次调用都能通过类型检查。#footnote[译注　原文仅作“since no single ground value of $alpha$ is suitable”（因为 $alpha$ 没有哪一个取值能同时满足两次调用的要求），此处稍作展开译出。]
+
+程序员应当_显式绑定_类型变量。我们把表达式的语法扩展如下：
+$ a ::= dots | exists macron(alpha). a | forall macron(alpha). a $
+现在，类型标注 $(a : tau)$ 包含自由类型变量就有意义了——只要这些类型变量已在某个外围项中引入。
+
+由于项现在可以包含自由类型变量，某些附加条件必须更新（例如 #rule-name("Gen") 中的 $macron(alpha) fresh Gamma, a$）。新的（以及更新后的）类型规则如下：
+#rules(
+  rule(name: "Exists", $Gamma tack [arrow(alpha) |-> g] a : tau$, $Gamma tack exists macron(alpha). a : tau$),
+  rule(name: "Forall", $Gamma tack a : tau$, $macron(alpha) fresh Gamma$,
+    $Gamma tack forall macron(alpha). a : forall macron(alpha). tau$),
+  $lr(( #rule(name: "Gen", $Gamma tack a : tau$, $macron(alpha) fresh Gamma, a$, $Gamma tack a : forall macron(alpha). tau$) ))$,
+)
+与类型标注一样，类型变量的引入在运行之前被擦除。
+
+#exercise[
+  定义隐式类型项的擦除，并证明良类型项的擦除是良类型的。据此证明，在 #sf[ML] 中加入允许显式引入类型变量的类型标注后，类型系统仍然可靠。
+]
+
+存在形式的约束生成是直接的：
+#tagged([若 $macron(alpha) fresh tau$], $cg((exists macron(alpha). a) : tau) = exists macron(alpha). cg(a : tau)$)
+$a$ 内部的类型标注包含 $macron(alpha)$ 的自由出现。因此，约束 $cg(a : tau)$ 也包含这些出现，它们被存在量词所绑定。
+
+例如，表达式 $lambda x_1. lambda x_2. exists alpha. ((x_1 : alpha), (x_2 : alpha))$ 具有主类型模式
+$forall alpha. alpha -> alpha -> alpha times alpha$。事实上，生成的约束具有形式
+$exists alpha. (cg(x_1 : alpha) and cg(x_2 : alpha) and dots)$，它要求 $x_1$ 和 $x_2$ 具有_同一个_尚未指定的类型。
+
+也许令人意外，全称情形的约束生成更难。一个项 $a$ 具有类型模式，比如 $forall alpha. alpha -> alpha$，当且仅当 $a$ _对 $alpha$ 的每个实例_都具有类型 $alpha -> alpha$，或者等价地，对一个抽象的 $alpha$ 具有该类型。为了用约束表达这一点，我们在约束语言中引入_全称量化_：
+$ C ::= dots | forall alpha. C $
+其解释符合预期：
+#rules(rule($forall gt, quad phi[alpha |-> gt], psi tack C$, $phi, psi tack forall alpha. C$))
+（为了求解这些约束，我们将使用合一算法的一个扩展，称为混合前缀下的合一——见 §9.4.3。）
+
+当多态由程序员_要求_、而不是由系统_推断_时，就需要约束中的全称量化。全称形式的约束生成有些微妙，朴素的定义_行不通_：
+#tagged(text(fill: blue, style: "italic")[错误！],
+  $cg(forall macron(alpha). a : tau) = forall macron(alpha). cg(a : tau) #h(3em) "若" macron(alpha) fresh tau$)
+这要求 $tau$ 同时等于 $macron(alpha)$ 变化时 $a$ 所取的_所有_类型。例如，用这个错误的定义，会有：
+$
+  & cg(forall alpha. (lambda x. x : alpha -> alpha) : sans("int") -> sans("int")) \
+  = & forall alpha. cg((lambda x. x : alpha -> alpha) : sans("int") -> sans("int")) \
+  equiv & forall alpha. (cg(lambda x. x : alpha -> alpha) and alpha = sans("int")) quad equiv quad forall alpha. (tru and alpha = sans("int")) quad equiv quad fls
+$
+一个正确的定义是：#footnote[译注　原文此式写作 $cg(forall macron(alpha). a : tau) = forall macron(alpha). exists gamma. cg(a : gamma) and exists macron(alpha). cg(a : tau)$，未加括号；此处补出括号以标明量词的辖域。]
+$ cg(forall macron(alpha). a : tau) = (forall macron(alpha). exists gamma. cg(a : gamma)) and (exists macron(alpha). cg(a : tau)) $
+这要求 $a$ 对 $macron(alpha)$ 的_所有_实例都是良类型的，并要求 $tau$ 在 $macron(alpha)$ 的_某个_实例下是 $a$ 的一个有效类型。
+
+然而，这一定义复制了项 $a$，可能导致指数复杂度。幸运的是，只需对约束语言稍作扩展就能避免这一点（Pottier and Rémy,
+2003, p. 112）。扩展后的约束生成规则如下：
+$ cg(forall macron(alpha). a : tau) = kl x : forall arrow(alpha), beta [#bl($cg(a : beta)$)]. beta ki x prec.eq tau $
+其中新的约束形式满足如下等价：
+$
+  kl x : forall arrow(alpha), arrow(beta) [#bl($C_1$)]. tau ki C_2 equiv forall arrow(alpha). exists arrow(beta). #bl($C_1$) and kd x : forall arrow(alpha), arrow(beta) [#bl($C_1$)]. tau ki C_2
+$
+用_类型模式_（而不只是类型）来标注项，现在只是语法糖：
+#tagged([若 $macron(alpha) fresh a$], $(a : forall macron(alpha). tau) quad eq.delta quad forall macron(alpha). (a : tau)$)
+在这种特殊情况下，约束生成实际上更简单：#footnote[译注　原文此式写作 $cg((a : forall macron(alpha). tau) : tau') equiv forall macron(alpha). cg(a : tau) and (forall macron(alpha). tau) prec.eq tau'$，未加括号；此处补出括号以标明量词的辖域。]
+$
+  cg((a : forall macron(alpha). tau) : tau') quad equiv quad (forall macron(alpha). cg(a : tau)) and (forall macron(alpha). tau) prec.eq tau'
+$
+
+#exercise[检验这一等价。]
+
+#[*例*] 考虑如下两个例子：
+#grid(columns: (1fr, 1fr), column-gutter: 1em,
+$
+  & cg((exists alpha. (lambda x. x + 1 : alpha -> alpha)) : sans("int") -> sans("int")) \
+  equiv & exists alpha. cg((lambda x. x + 1 : alpha -> alpha) : sans("int") -> sans("int")) \
+  equiv & exists alpha. (alpha = sans("int")) \
+  equiv & tru
+$,
+$
+  & cg((forall alpha. (lambda x. x + 1 : alpha -> alpha)) : sans("int") -> sans("int")) \
+  forces & forall alpha. exists gamma. cg((lambda x. x + 1 : alpha -> alpha) : gamma) \
+  equiv & forall alpha. exists gamma. (alpha = sans("int") and alpha -> alpha = gamma) \
+  equiv & forall alpha. alpha = sans("int") \
+  equiv & fls
+$)
+左边的例子是良类型的：系统_推断出_ $alpha$ 必须是 #sf[int]。由于 $alpha$ 是局部类型变量，它不出现在最终约束中。右边的例子是类型错误的：系统_检查_ $alpha$ 是否被抽象地使用，而这里并非如此，因为代码隐含地假定 $alpha$ 是 #sf[int]。相比之下，下面的例子是良类型的：
+$
+  & cg((forall alpha. (lambda x. x : alpha -> alpha)) : sans("int") -> sans("int")) \
+  = & forall alpha. exists gamma. cg((lambda x. x : alpha -> alpha) : gamma) and exists alpha. cg((lambda x. x : alpha -> alpha) : sans("int") -> sans("int")) \
+  equiv & forall alpha. exists gamma. alpha -> alpha = gamma and exists alpha. alpha = sans("int") \
+  equiv & tru
+$
+系统_检查_ $alpha$ 是否被抽象地使用，这里确实如此。它还检查：$alpha$ 适当实例化后，代码具有预期的类型
+$sans("int") -> sans("int")$。
+
+接下来的两个例子很相似，说明了存在变量的作用域的重要性。在第一个例子中，变量 $alpha$ 在 let 构造_之外_绑定：
+$
+  & cg(exists alpha. (kl f = (lambda x. x : alpha -> alpha) ki (f space 0, space f space sans("true"))) : gamma) \
+  equiv & exists alpha. (kl f : alpha -> alpha ki exists gamma_1 gamma_2. (f prec.eq sans("int") -> gamma_1 and f prec.eq sans("bool") -> gamma_2 and gamma_1 times gamma_2 = gamma)) \
+  equiv & exists alpha gamma_1 gamma_2. (alpha -> alpha = sans("int") -> gamma_1 and alpha -> alpha = sans("bool") -> gamma_2 and gamma_1 times gamma_2 = gamma) \
+  forces & exists alpha. (alpha = sans("int") and alpha = sans("bool")) \
+  equiv & fls
+$
+此时 $f$ 获得单态类型 $alpha -> alpha$，例子是类型错误的。在另一个例子中，$alpha$ 在 let 构造_之内_被绑定：
+$
+  & cg(kl f = exists alpha. (lambda x. x : alpha -> alpha) ki (f space 0, space f space sans("true")) : gamma) \
+  equiv & kl f : forall beta [exists alpha. (alpha -> alpha = beta)]. beta ki exists gamma_1 gamma_2. (f prec.eq sans("int") -> gamma_1 and f prec.eq sans("bool") -> gamma_2 and gamma_1 times gamma_2 = gamma) \
+  equiv & kl f : forall alpha. alpha -> alpha ki exists gamma_1 gamma_2. (dots) \
+  equiv & exists gamma_1 gamma_2. (sans("int") = gamma_1 and sans("bool") = gamma_2 and gamma_1 times gamma_2 = gamma) \
+  equiv & sans("int") times sans("bool") = gamma
+$
+这里，项 $exists alpha. (lambda x. x : alpha -> alpha)$ 与 $lambda x. x$ 具有相同的主类型模式，即 $forall alpha. alpha -> alpha$，这正是
+$f$ 所获得的类型模式。
+
+#[*现实世界中的类型标注*] 由于历史原因，#sf[OCaml] 中的类型变量不是显式绑定的。（事后看来，这是_糟糕的_设计！）它们隐式地在最近的外围顶层 let 构造处被_存在_绑定。在 Standard ML 中，类型变量隐式地在最近的外围顶层 let 构造处被_全称_绑定。在 Glasgow #sf[Haskell] 中，类型变量隐式地在模式内部被存在绑定：_“模式类型签名会把签名中出现的、尚未在作用域中的任何自由类型变量引入作用域”_ (Peyton Jones and Shields, 2004)。借助约束，可以统一地理解这些不同的设计选择。
+
+=== 多态递归 <gloss-semi-unification>
+
+回顾下面的递归函数类型规则 #rule-name("FixAbs")，它导出递归定义的类型规则 #rule-name("LetRec")：
+#rules(
+  rule(name: "FixAbs", $Gamma, f : tau tack lambda x. a : tau$, $Gamma tack mu f. lambda x. a : tau$),
+  rule(name: "LetRec", $Gamma, f : #bl($tau_1$) tack lambda x. a_1 : tau_1$,
+    $macron(alpha) fresh Gamma, a_1$, $Gamma, f : #bl($forall macron(alpha). tau_1$) tack a_2 : tau_2$,
+    $Gamma tack kl sans("rec") f space x = a_1 ki a_2 : tau_2$),
+)
+这些规则要求 $f$ 在递归定义内部（即在 $lambda x. a_1$ 内部）的出现具有_单态类型_。这在类型推断上也是可见的，因为如下两个约束是等价的：
+$
+  cg(kl sans("rec") f space x = a_1 ki a_2 : tau) quad equiv quad
+  kl f : forall alpha beta [#bl($kl f : alpha -> beta; x : alpha ki cg(a_1 : beta)$)]. alpha -> beta ki cg(a_2 : tau)
+$
+在右侧，$a_1$ 内 $f$ 的所有出现都具有相同的类型 $alpha -> beta$。这在某些情况下会出问题，尤其是定义_嵌套代数数据类型_上的函数时（Bird and Meertens, 1998; Okasaki, 1999）。
+
+解决办法是引入_多态递归_，即允许由 $mu$ 绑定的变量获得多态类型模式，类型规则如下：
+#rules(
+  rule(name: "FixAbsPoly", $Gamma, f : #bl($sigma$) tack lambda x. a : #bl($sigma$)$,
+    $Gamma tack mu f. lambda x. a : #bl($sigma$)$),
+  rule(name: "LetRecPoly", $Gamma, f : #bl($sigma$) tack lambda x. a_1 : #bl($sigma$)$,
+    $Gamma, f : #bl($sigma$) tack a_2 : tau$, $Gamma tack kl sans("rec") f space x = a_1 ki a_2 : tau$),
+)
+#sf[ML] 的这一扩展源自 Mycroft (1984)。
+
+在 System #sf[F] 中，这一问题根本不存在，无须扩展。多态递归在一定程度上改变了 Damas 和 Milner 的类型系统。现在，由 _let 绑定_的变量和由 _$mu$ 绑定_的变量都可以获得多态类型模式。把程序归约为 let-范式后，其可定型性与简单类型 $lambda$-演算中的可定型性已不再等价。这有两个显著的后果：某些
+#sf[ML] 编译器 (Tolmach and Oliva, 1998; Cejtin et al., 2007) 所采用的_单态化_技术不再可行；此外，_类型推断_变得有问题！
+
+带多态递归的 #sf[ML] 的类型推断是不可判定的 (Henglein, 1993)，它等价于不可判定的 #emph[semi-unification] 问题。然而，只要要求_强制性的类型标注_，存在多态递归时的类型推断就会变得简单。递归定义的语法和类型规则变为：
+#rules(
+  rule(name: "FixAbsPoly", $Gamma, f : sigma tack lambda x. a : sigma$,
+    $Gamma tack mu(#bl($f : sigma$)). lambda x. a : sigma$),
+  rule(name: "LetRecPoly", $Gamma, f : sigma tack lambda x. a_1 : sigma$, $Gamma, f : sigma tack a_2 : tau$,
+    $Gamma tack kl sans("rec") #bl($(f : sigma)$) = lambda x. a_1 ki a_2 : tau$),
+)
+类型模式 $sigma$ 不再需要猜测。有了这一特性，与前面（§9.4 开头）所说的相反，#footnote[译注　原文作“contrary to what was said earlier (p. 177)”，此处把页码改为相应的章节位置。]_类型标注不只起限制作用_：有时它们是类型推断成功所必需的。约束生成规则变为：
+$
+  cg(kl sans("rec") (f : sigma) = lambda x. a_1 ki a_2 : tau) quad = quad
+  kl f : sigma ki (cg(lambda x. a_1 : sigma) and cg(a_2 : tau))
+$
+显然 $f$ 在递归定义的_内部和外部_都获得类型模式 $sigma$。
+
+=== 混合前缀下的合一
+
+_混合前缀下的合一_是指同时有存在量词和全称量词时的合一。我们扩展基本的合一算法以支持全称量化。solved form 保持不变：全称量词总会被_消去_。
+
+简言之，为了把 $forall macron(alpha). C$（其中 $C$ 本身是一个 solved form）归约为 solved form——细节见（Pottier and Rémy, 2003, p. 109）：
+- 如果一个刚性变量被等同于一个构造类型，失败。\
+  例如，$forall alpha. exists beta gamma. (alpha = beta -> gamma)$ 为假。
+- 如果两个不同的刚性变量被等同，失败。#footnote[译注　原文作“If two rigid variables are equated”，未说“不同”；此处按文意补出（同一个刚性变量与自身相等显然不应失败）。]\
+  例如，$forall alpha beta. (alpha = beta)$ 为假。
+- 如果一个自由变量支配一个刚性变量，失败。\
+  例如，$forall alpha. exists beta. (gamma = alpha -> beta)$ 为假。
+- 否则，可以把 $C$ 分解为 $exists macron(beta). (C_1 and C_2)$，其中 $macron(alpha) macron(beta) fresh C_1$ 且
+  $exists macron(beta). C_2 equiv tru$；在这种情况下，$forall macron(alpha). C$ 归约为 $C_1$。
+
+  例如，$forall alpha. exists beta gamma_1 gamma_2. (beta = alpha -> gamma and gamma = gamma_1 -> gamma_2)$ 归约为 $exists gamma_1 gamma_2. (gamma = gamma_1 -> gamma_2)$。约束 $forall alpha. exists beta. (beta = alpha -> gamma)$ 等价于 $tru$。
+
+#sf[OCaml] 实现了一种形式的混合前缀下的合一。如下 #sf[OCaml] 交互会话说明了这一点：
+```ocaml
+let module M : sig val id : 'a -> 'a end = struct let id x = x + 1 end in M.id
+```
+#text(fill: red, style: "italic")[Values do not match: val id : int → int\
+is not included in val id : α → α]
+
+这产生一个形如 $forall alpha. alpha = sans("int")$ 的约束，而下面的例子产生一个形如 $exists beta. forall alpha. alpha = beta$ 的约束：
+```ocaml
+let r = ref (fun x -> x) in
+let module M : sig val id : 'a -> 'a end = struct let id = !r end in M.id;;
+```
+#text(fill: red, style: "italic")[Values do not match: val id : '\_a → '\_a\
+is not included in val id : α → α]
+
+== 等价递归类型与同构递归类型
+
+#let unit = math.sans("unit")
+单靠积类型和和类型无法描述_无界大小_的_数据结构_，例如列表和树。事实上，如果类型文法是 $tau ::= unit | tau times tau | tau + tau$，那么显然每个类型都只描述_有限_个值。对每个 $k$，长度至多为 $k$ 的列表的类型都可以用这个文法表达，但长度无界的列表的类型却不能：“一个列表要么为空，要么是一个元素与一个列表组成的对。”我们需要类似这样的东西：
+$ List alpha quad #text(fill: blue, $diamond.small$) quad unit + alpha times List alpha $
+但 #text(fill: blue, $diamond.small$) 代表什么？是_相等_，还是某种_同构_？
+
+递归类型有两种标准方法，称为_等价递归_方法和_同构递归_方法。在等价递归方法中，递归类型_等于_其展开。在同构递归方法中，递归类型与其展开之间通过显式的_强制转换_相互转换。
+
+=== 等价递归类型 <gloss-partial-occurs-check>
+
+在等价递归方法中，通常的类型语法：
+$ tau ::= alpha | F space g $
+不再作归纳的解释，而是把类型解释为由这些类型构造子生成的_正则树_。如果需要，可以为递归类型使用_有限语法_：
+$ tau ::= alpha | mu alpha. (F space g) $
+我们不允许看似更一般的 $mu alpha. tau$，因为 $mu alpha. alpha$ 没有意义，而 $mu alpha. beta$ 或 $mu alpha. mu beta. tau$ 是无用的。如果我们写 $mu alpha. tau$，应当理解为 $tau$ 满足 #emph[contractive] 条件，即 $tau$ 的最外层是类型构造子应用。例如，元素类型为 $alpha$ 的列表的类型是：
+$ mu beta. (unit + alpha times beta) $
+这一语法中的每个类型都表示一个唯一的正则树，有时称为其_无限展开_。反过来，每个正则树都可以用这一记号表达（可能不止一种方式）。
+
+如果在这一有限语法之上构建类型检查器，就必须能够_判定_两个类型是否_相等_，即是否具有相同的无限展开。
+
+这可以高效地完成：既可以用判定两个确定有限自动机（DFA）是否等价的算法，也可以用合一。（后一种方法更简单、更快，并能扩展到类型推断问题。）
+
+还可以证明 (Brandt and Henglein, 1998)，相等是由如下两条规则生成的最小同余：
+#rules(
+  rule(name: "Fold/Unfold", $mu alpha. tau = [alpha |-> mu alpha. tau] tau$),
+  rule(name: "Uniqueness", $tau_1 = [alpha |-> tau_1] tau$, $tau_2 = [alpha |-> tau_2] tau$,
+    $tau_1 = tau_2$),
+)
+在两条规则中，$tau$ 都必须满足 contractive 条件。不过，这一公理化并不直接导出判定相等的高效算法。存在等价递归类型时，不能再对类型进行结构归纳——不过_我们从未用过它_。$F space g_1 = F space g_2$ 蕴涵 $g_1 = g_2$ 仍然成立——这在我们的主体归约证明中用到了。$F_1 space g_1 = F_2 space g_2$
+蕴涵 $F_1 = F_2$ 仍然成立——这在我们的进展性证明中用到了。因此，导出_类型可靠性_的推理不受影响。
+
+#exercise[
+  在 Coq 中证明简单类型 $lambda$-演算的类型可靠性。再把类型的语法从 `Inductive` 改为 `CoInductive`。
+]
+
+类型推断如何适应等价递归类型？约束的_语法_不变：它们仍是有限一阶类型之间的等式组，不含 $mu$。改变的是它们的_解释_：现在在正则树的全域中解释它们。因此，约束生成_不变_；约束求解只需 #emph[去掉 occurs check]。
+
+#exercise[
+  描述 solved form，并证明每个 solved form 要么是 #text(style: "normal")[#sf[false]]，要么是可满足的。
+]
+
+下面是一个计算列表长度的函数：
+$
+  mu(italic("length")). lambda x. sans("case") x sans("of") lambda(). 0 diamond.small lambda(y, z). 1 + italic("length") space z
+$
+类型推断产生_循环等式_ $beta = unit + alpha times beta$，其中 _length_ 的类型为 $beta -> sans("int")$。也就是说，_length_ 具有_主类型模式_：$forall alpha. (mu beta. unit + alpha times beta) -> sans("int")$，或者等价地，主约束类型模式：$forall alpha beta [beta = unit + alpha times beta]. beta -> sans("int")$。#footnote[译注　原式漏量化 $beta$。这里的模式同时量化元素类型 $alpha$ 和满足递归方程的列表类型 $beta$。下面的 OCaml 原例在 `length` 后多写了一个形参 `x`，这里也已删去。]刻画列表的循环等式并非由程序员给出，而是推断出来的。
+
+#sf[OCaml] 在显式要求时支持等价递归类型。可以用 `ocaml -rectypes` 启动交互会话：
+```ocaml
+type ('a, 'b) sum = Left of 'a | Right of 'b
+(* type ('a, 'b) sum = Left of 'a | Right of 'b *)
+let rec length = function Left () -> 0 | Right (y, z) -> 1 + length z
+(* val length : ((unit, 'b * 'a) sum as 'a) -> int = <fun> *)
+```
+注意 `-rectypes` 只是一个默认不开启的选项。等价递归类型简单而强大，但在实践中也许_表达力过强_。继续使用 `-rectypes` 选项：
+```ocaml
+let rec map f = function [] -> [] | y :: z -> map f y :: map f z
+(* val map : 'a -> ('b list as 'b) -> ('c list as 'c) = <fun> *)
+map (fun x -> x + 1) [ 1; 2 ]
+(* This expression has type int but is used with type 'a list as 'a *)
+map () [[]; [[]]]
+(* - : 'a list as 'a = [[]; [[]]] *)
+```
+等价递归类型使这个荒谬版本的 map 也被接受，从而推迟了对程序员错误的发现。因此，#sf[OCaml] 类型检查器默认拒绝不经过对象类型或变体类型的类型循环。不过，在普通的 #sf[OCaml] 会话中（不使用 `-rectypes`），下面的代码仍被接受：
+```ocaml
+let f x = x#hello x;;
+(* val f : (< hello : 'a -> 'b; .. > as 'a) -> 'b = <fun> *)
+```
+#sf[OCaml] 实现了一种在对象类型和变体类型处停止的 partial occurs check：只要每条无限路径都穿过一个对象类型或变体类型，就允许等价递归类型。
+
+=== 同构递归类型
+
+在同构递归方法中，允许用户通过（可能相互递归的）_声明_引入新的_类型构造子_ $D$：
+$ D space arrow(alpha) approx tau #h(3em) ("其中" ftv(tau) subset.eq macron(alpha)) $
+每个这样的声明都添加一个一元构造子 $sans("fold") D$ 和一个一元析构子 #bl($sans("unfold") D$)，具有如下类型和新的归约规则：
+$
+  sans("fold") D : forall macron(alpha). tau -> D space arrow(alpha) #h(3em)
+  #bl($sans("unfold") D$) : forall macron(alpha). D space arrow(alpha) -> tau #h(3em)
+  #bl($sans("unfold") D$) space (sans("fold") D space v) --> v
+$
+理想情况下，同构递归类型不应带来任何运行时开销。一种解决方案是把构造子和析构子编译掉，变成使用等价递归类型的目标语言。另一种解决方案是把同构递归类型看作等价递归类型的一种限制：源语言中没有等价递归类型，而是有两个语义均为恒等函数的一元析构子 $sans("fold") D$ 和
+#bl($sans("unfold") D$)。主体归约在源语言中不成立，只在允许等价递归类型的完整语言中成立。#footnote[译注　原文此处写作 iso-recursive。把折叠或展开擦除为恒等函数，需要在目标语言中将递归类型与其展开视为相等。]析构子的应用也可以在编译期归约掉。
+
+注意同构递归类型的表达力不如等价递归类型，因为没有与类型规则 #rule-name("Uniqueness") 相对应的机制。
+
+例如，同构递归列表可以定义如下。一个参数化的同构递归列表类型是：$List alpha approx unit + alpha times List alpha$。空列表是：
+#bl($sans("foldlist")$) $(sans("inj")_1 ()) : forall alpha. List alpha$。计算列表长度的函数是：
+$
+  mu(italic("length")). lambda italic("xs"). sans("case") (#bl($sans("unfold list")$) italic("xs")) sans("of") lambda(). 0 diamond.small lambda(x, italic("xs")). 1 + italic("length") space italic("xs") quad : quad forall alpha. List alpha -> sans("int")
+$
+_构造时折叠_，_析构时展开_。
+
+在同构递归方法中，_类型保持有限。_类型 $List alpha$ 只是一个类型构造子对一个类型变量的应用。因此，_类型推断不受影响。_ occurs check 仍然保留。
+
+=== 代数数据类型
+
+_代数数据类型_把同构递归类型与带标签的结构化积类型、和类型结合起来。这消除了显式折叠和展开的_冗长_，以及数字下标的_脆弱性_和不便——取而代之的是使用具名的_记录字段_和_数据构造子_。例如，
+$
+  sans("foldlist") (sans("inj")_1 ()) quad "被替换为" quad italic("Nil") ()
+$
+代数数据类型构造子 $D$ 通过_记录类型_或_变体类型_定义引入：
+$
+  D space arrow(alpha) approx product_(ell in L) ell : tau_ell #h(5em) "或" #h(5em)
+  D space arrow(alpha) approx sum_(ell in L) ell : tau_ell
+$
+集合 $L$ 是一个有限的记录标签或数据构造子集合 ${ell_1 dots ell_n}$，对给定的定义它是固定的。代数数据类型定义可以是相互递归的。
+
+记录类型定义 $D space arrow(alpha) approx product_(ell in L) ell : tau_ell$ 引入一个 $n$ 元记录_构造子_和 $n$ 个一元记录_析构子_，具有如下类型：
+$
+  C & ::= dots | {ell_1 = dot, dots ell_n = dot} & #h(4em) d & ::= dots | (dot. ell_1) | dots | (dot. ell_n) \
+  {ell_1 = dot, dots ell_n = dot} & : forall arrow(alpha). tau_(ell_1) -> dots tau_(ell_n) -> D space arrow(alpha) & dot. ell & : forall arrow(alpha). D space arrow(alpha) -> tau_ell
+$
+变体类型定义 $D space arrow(alpha) approx sum_(ell in L) ell : tau_ell$ 引入一元变体构造子和元数为 $n + 1$ 的变体析构子，具有如下类型：
+$
+  C ::= dots | (ell dot) #h(3em) d ::= dots | sans("case") dot sans("of") [ell_1 : dot diamond.small dots ell_n : dot] #h(3em) ell : forall arrow(alpha). tau_ell -> D space arrow(alpha) \
+  sans("case") dot sans("of") [ell_1 : dot diamond.small dots ell_n : dot] : forall arrow(alpha) beta. D space arrow(alpha) -> (tau_(ell_1) -> beta) -> dots (tau_(ell_n) -> beta) -> beta
+$
+例如，列表的代数数据类型 $List alpha approx italic("Nil") : unit + italic("Cons") : alpha times List alpha$ 产生#footnote[译注　原文此处的列表析构子误留有一般形式中的省略号 $dots$，已删去。]：
+$
+  sans("case") dot sans("of") [italic("Nil") : dot diamond.small italic("Cons") : dot] & : quad forall alpha beta. List alpha -> (unit -> beta) -> ((alpha times List alpha) -> beta) -> beta \
+  italic("Nil") & : quad forall alpha. unit -> List alpha \
+  italic("Cons") & : quad forall alpha. (alpha times List alpha) -> List alpha
+$
+计算列表长度的函数是：
+$
+  mu(italic("length")). lambda x. sans("case") x sans("of") italic("Nil") : lambda(). 0 diamond.small italic("Cons") : lambda(y, z). 1 + italic("length") space z quad : quad forall alpha. List alpha -> sans("int")
+$
+
+#[*可变记录字段*] 在 #sf[OCaml] 中，记录字段可以声明为_可变的_。这为写入该字段引入一个额外的二元析构子：类型为
+$forall arrow(alpha). D space arrow(alpha) -> tau_ell -> unit$ 的 $(dot. ell <- dot)$。#footnote[译注　原文这里把 $D$ 的参数写作 $g$，此处按记录类型定义改为 $arrow(alpha)$。]然而，这也使记录构造变成析构子，因为它完全应用时
+_不是值_，而是分配一块存储并返回其位置。因此，根据值限制，这类表达式的类型不能泛化。
+
+== #sf[HM(X)]
+
+如果像 Odersky et al. (1999) 引入的语言 #sf[HM(X)] 那样，采用_基于约束的_类型系统规范，类型推断的可靠性与完备性其实更容易证明。
+
+在 #sf[HM(X)] 中，判断具有形式 $C, Gamma tack a : tau$，称为带约束的类型判断。读作_在假设 $C$ 和类型环境 $Gamma$ 之下，程序 $a$ 具有类型 $tau$。_这里 $C$ 约束判断的自由类型变量，而 $Gamma$ 提供 $a$ 的自由程序变量的类型。约束 $C$ 取遍一阶类型约束——只是要求类型约束不含自由程序变量。#footnote[译注　原文此后还有半句“In a constrained typing judgment $C, Gamma tack a : tau$,”，句子不完整（原文到此中断），此处略去。]
+
+#fig(caption: [HM(X) 的类型规则])[
+  #rules(
+    rule(name: "hm-Var", $sigma = Gamma(x)$, $C forces exists sigma$, $C, Gamma tack x : sigma$),
+    rule(name: "hm-Abs", $C, (Gamma, x : tau_0) tack a : tau$, $C, Gamma tack lambda x. a : tau_0 -> tau$),
+    rule(name: "hm-App", $C, Gamma tack a_1 : tau_2 -> tau_1$, $C, Gamma tack a_2 : tau_2$,
+      $C, Gamma tack a_1 space a_2 : tau_1$),
+  )
+  #rules(
+    rule(name: "hm-Let", $C, Gamma tack a_1 : sigma$, $C, (Gamma, x : sigma) tack a_2 : tau$,
+      $C, Gamma tack kl x = a_1 ki a_2 : tau$),
+    rule(name: "hm-Gen", $C and C_0, Gamma tack a : tau$, $arrow(alpha) fresh C, Gamma$,
+      $C and exists arrow(alpha). C_0, Gamma tack a : forall macron(alpha)[C_0]. tau$),
+  )
+  #rules(
+    rule(name: "hm-Inst", $C, Gamma tack a : forall arrow(alpha)[C_0]. tau$, $C and C_0, Gamma tack a : tau$),
+    rule(name: "hm-Sub", $C, Gamma tack a : tau_1$, $C forces tau_1 <= tau_2$, $C, Gamma tack a : tau_2$),
+    rule(name: "hm-Exists", $C, Gamma tack a : tau$, $arrow(alpha) fresh Gamma, tau$,
+      $exists arrow(alpha). C, Gamma tack a : tau$),
+  )
+] <fig-hmx>
+
+#sf[HM(X)] 中的参数 #sf[X] 代表约束语言的逻辑。到目前为止，我们只考虑了带相等谓词的约束。不过，也可以把相等换成非对称的子类型谓词 $<=$，使约束语言更加丰富。
+
+类型规则还用到约束之间的蕴涵谓词 $C forces C'$，它比约束等价更一般。蕴涵的定义符合预期：$C forces C'$ 当且仅当每个满足 $C$ 的 ground assignment 也满足 $C'$。
+
+#sf[HM(X)] 的类型规则见#ref(<fig-hmx>)。此外，判断是在约束等价的意义下理解的。规则 #rule-name("hm-Var") 前提中的约束 $exists sigma$ 是
+$exists macron(alpha). C_0$ 的缩写，其中 $sigma$ 是 $forall macron(alpha)[C_0]. tau$。有效判断是用这些类型规则可以推导的判断。在有效判断中，$C$ 可以是不可满足的。一个程序在环境 $Gamma$ 中是良类型的，如果它对某个 $tau$ 和某个_可满足的_约束 $C$ 有一个有效判断
+$C, Gamma tack a : tau$。
+
+当只考虑相等约束时，#sf[HM(=)] 实际上等价于 #sf[ML]：如果 $Gamma$ 和 $tau$ 只包含 Damas-Milner 类型模式，那么 $Gamma tack a : tau$ 在 #sf[ML] 中成立当且仅当 $tru, Gamma tack a : tau$ 在 #sf[HM(X)] 中成立。此外，如果 $C, Gamma tack a : tau$ 在 #sf[HM(X)] 中成立，且 $theta$ 是 $C$ 的一个幂等解，那么在 #sf[HM(X)] 中有 $tru, Gamma_theta tack a : tau_theta$，其中 $(dot)_theta$ 在把 #sf[HM(X)] 的类型模式翻译为 #sf[ML] 类型模式的同时施加代换 $theta$。#footnote[译注　本段中后几处原文写作 #sf[HM(X)]，在只考虑相等约束的上下文中即指 #sf[HM(=)]。]
+
+与 #sf[ML] 一样，这些类型规则有等价的语法制导表述。不过，还可以利用约束中的程序变量更进一步，把约束 $C$（不含自由程序变量）和类型环境 $Gamma$ 合并为一个可能含有自由程序变量的单一约束 $C$。判断具有形式 $C tack a : tau$，其中 $C$ 约束类型变量，并为程序变量指派约束类型模式。这个类型系统称为 #sf[PCB(X)]，见#ref(<fig-pcbx>)#footnote[译注　原图 #rule-name("pcb-Abs") 的结论漏写了 $lambda x.$，这里依上面的恒等函数推导补出。]。它等价于 #sf[HM(X)]——精确的比较参见（Pottier and Rémy, 2005）。
+
+作为 #sf[PCB(X)] 中推导的一个例子，令 $a$ 为 $kl y = lambda x. x ki y space y$：
+#{
+  set text(size: 0.88em)
+  rules(rule(name: "Exists",
+    rule(name: "Let",
+      rule(name: "Fun", rule(name: "Var", $x prec.eq alpha tack x : alpha$),
+        $kl x : alpha_0 ki x prec.eq alpha tack lambda x. x : alpha_0 -> alpha$),
+      rule(name: "App",
+        rule(name: "Var", $y prec.eq beta_2 -> beta_1 tack y : beta_2 -> beta_1$),
+        rule(name: "Var", $y prec.eq beta_2 tack y : beta_2$),
+        $y prec.eq beta_2 -> beta_1 and y prec.eq beta_2 tack y space y : beta_1$),
+      $C tack a : beta_1$),
+    $exists beta_2. C tack a : beta_1$))
+}
+其中 $C$ 为
+$ kl y : forall alpha alpha_0 [kl x : alpha_0 ki x prec.eq alpha]. alpha_0 -> alpha ki y prec.eq beta_2 -> beta_1 and y prec.eq beta_2 $
+
+#fig(caption: [PCB(X) 的类型规则])[
+  #rules(
+    rule(name: "pcb-Var", $C forces x prec.eq tau$, $C tack x : tau$),
+    rule(name: "pcb-Abs", $C tack a : tau$, $kl x : tau_0 ki C tack lambda x. a : tau_0 -> tau$),
+    rule(name: "pcb-App", $C_1 tack a_1 : tau_2 -> tau_1$, $C_2 tack a_2 : tau_2$,
+      $C_1 and C_2 tack a_1 space a_2 : tau_1$),
+  )
+  #rules(
+    rule(name: "pcb-Let", $C_1 tack a_1 : tau_1$, $C_2 tack a_2 : tau_2$,
+      $kl x : forall cal(V)[C_1]. tau_1 ki C_2 tack kl x = a_1 ki a_2 : tau_2$),
+    rule(name: "pcb-Sub", $C tack a : tau_1$, $C and tau_1 <= tau_2 tack a : tau_2$),
+    rule(name: "pcb-Exists", $C tack a : tau$, $alpha fresh tau$, $exists alpha. C tack a : tau$),
+  )
+] <fig-pcbx>
+
+约束 $exists beta_2. C$ 可以化简如下：
+$
+  exists beta_2. C & = exists beta_2. kl y : forall alpha alpha_0 [alpha_0 = alpha]. alpha_0 -> alpha ki y prec.eq beta_2 -> beta_1 and y prec.eq beta_2 \
+  & equiv exists beta_2. kl y : forall alpha. alpha -> alpha ki y prec.eq beta_2 -> beta_1 and y prec.eq beta_2 \
+  & equiv exists beta_2 alpha_1 alpha_2. quad alpha_1 -> alpha_1 = beta_2 -> beta_1 quad and quad alpha_2 -> alpha_2 = beta_2 \
+  & equiv exists alpha. space beta_1 = alpha -> alpha
+$
+因此，我们也有 $exists alpha. space beta_1 = alpha -> alpha tack a : beta_1$。这是一个有效的判断。它的约束可满足，但并非对每个 $beta_1$ 都成立。#footnote[译注　原文称该判断“not a satisfiable one”，混淆了约束可满足（对某个赋值成立）与恒成立（等价于 $tru$）。令 $beta_1$ 取任一形如 $gt -> gt$ 的 ground type，该约束即有解。]然而，由规则 #rule-name("pcb-Sub") 和 #rule-name("pcb-Exists")，我们有 $exists beta_1. ((exists alpha. space beta_1 = alpha -> alpha) and beta_1 = beta -> beta) tack a : beta -> beta$（译注　原文漏掉了“$=$”和一个括号），它等价于 $tru tack a : beta -> beta$，既有效又对所有 $beta$ 恒成立（原文作“both valid and satisfiable”）。
+
+#sf[ML] 的类型推断算法对 #sf[PCB(X)] 是可靠且完备的：
+- _可靠性：_ $cg(a : tau) tack a : tau$。推断出的约束足以导出相应的类型判断。
+- _完备性：_若 $C tack a : tau$，则 $C forces cg(a : tau)$。任何足以导出该类型判断的约束都蕴涵推断出的约束。
+
+#[*注*] 我们对 #sf[HM(X)] 的介绍并不完整。#sf[HM(X)] 的较新表述另见 Skalka 和 Pottier (2002)，#sf[HM(X)] 若干变体的详细表述见 Pottier 和 Rémy (2005)。
+
+我们对 #sf[ML] 类型可靠性的证明只适用于 #sf[HM(=)]。对于一般的逻辑 #sf[X]，只要满足“箭头类型构造子在子类型下对参数逆变”这一公理，就可以证明 #sf[HM(X)] 的类型可靠性。参见 Pottier 和 Rémy (2005)。
+
+== System #sf[F] 中的类型重建
+
+显式类型 System #sf[F] 中的类型检查很容易，不过实现中应用类型代换时必须仔细处理变量绑定和重命名。然而，正如我们所见，用完全显式的类型编程是不切实际的。
+
+System #sf[F] 中的完全类型推断长期悬而未决，直到 Wells (1999) 证明它不可判定：他证明了它等价于早先已被证明不可判定的 semi-unification 问题。（注意完全类型推断问题与二阶合一并无直接关系，而是与 semi-unification 相关。）
+
+因此，我们必须在 System #sf[F] 中进行_部分类型推断_。要么类型推断是不完备的，要么必须提供一定数量的类型标注。实践中采用了几种方案，它们减少了对大量冗余类型标注的需求。
+
+=== 基于二阶合一的类型推断
+
+完全类型推断等价于 semi-unification。然而，如果类型抽象和类型应用的所有位置都是显式的，而类型本身是隐式的，类型推断就等价于二阶合一。此时项的语法为
+$ M ::= x | lambda x : ?. M | M space M | Lambda ?. M | M space ? $
+其中问号代表待推断的类型变量和类型。尽管二阶合一问题不可判定，但有一些半算法在常见情况下通常表现良好。这一方法由 Pfenning
+(1988) 提出。
+
+事实上，基于二阶合一的部分类型推断可以与类型检查混合使用。显式多态可以像显式类型 System #sf[F] 中那样重新引入，而在显式控制下的隐式实例化可以像上面那样通过二阶合一完成。源语言为：
+$
+  M ::= x | lambda x : tau. M | M space M | Lambda alpha. M | M space tau | lambda x : ?. M | M space ? | kl f = Lambda^? alpha_1. dots Lambda^? alpha_n. M ki M
+$
+新的 let 绑定形式用于声明将被隐式化的类型参数。这样，每次使用绑定的变量 $f$ 时，都会在相应位置自动插入类型应用空位，并用二阶合一推断其中省略的类型实参。这相当于把新的 let 绑定形式理解如下：
+$
+  kl f = Lambda^? alpha_1. dots Lambda^? alpha_n. M_1 ki M_2 quad eq.delta quad
+  kl f = Lambda alpha_1. dots Lambda alpha_n. M_1 ki [f |-> f space ? dots ?] M_2
+$
+这一语言中的类型推断仍然归约为二阶合一。
+
+=== 双向类型推断
+
+#let up = sym.arrow.t.double
+#let dn = sym.arrow.b.double
+显式的简单类型 $lambda$-演算中的类型检查很容易，因为类型规则有算法解读：它们是语法制导的，而且判断可以读作函数，部分参数是输入，其余是输出。在隐式演算中，规则仍是语法制导的，但其中一些没有显而易见的算法解读。通常，在判断 $Gamma tack a : tau$ 中，$Gamma$ 和
+$a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tack a^arrow.t : tau^arrow.b$。然而，在抽象的规则中：
+#rules(rule(name: "Abs", $Gamma, x : tau_0 tack a : tau$, $Gamma tack lambda x. a : tau_0 -> tau$))
+类型 $tau_0$ 既用作输入（在前提中），又用作结论中的输出。因此，对隐式简单类型 $lambda$-演算进行类型检查并不简单。在某些情况下，函数的类型是已知的，_例如_该函数作为参数传给一个类型已知的表达式时。这时只需检查给定的类型确实正确即可。
+
+#fig(caption: [简单类型 $lambda$-演算的双向类型检查])[
+  #rules(
+    rule(name: "Var-I", $tau = Gamma(x)$, $Gamma tack x up tau$),
+    rule(name: "Abs-C", $Gamma, x : tau_0 tack a dn tau$, $Gamma tack lambda x. a dn tau_0 -> tau$),
+    rule(name: "App-I", $Gamma tack a_1 up tau_2 -> tau_1$, $Gamma tack a_2 dn tau_2$,
+      $Gamma tack a_1 space a_2 up tau_1$),
+    rule(name: "I-C", $Gamma tack a up tau$, $Gamma tack a dn tau$),
+  )
+  #rules(
+    rule(name: "Annot-I", $Gamma tack a dn tau$, $Gamma tack (a : tau) up tau$),
+    rule(name: "Abs-I", $Gamma, x : tau_0 tack a up tau$, $Gamma tack lambda x : tau_0. a up tau_0 -> tau$),
+  )
+] <fig-bidir>
+
+#fig(caption: [双向推导的例子])[
+  #rules(rule(name: "Abs-C",
+    rule(name: "I-C",
+      rule(name: "App-I",
+        rule(name: "Var-I", $Gamma tack f up tau$),
+        rule(name: "Abs-C",
+          rule(name: "I-C", rule(name: "Var-I", $Gamma, x : tau_1 tack x up tau_1$),
+            $Gamma, x : tau_1 tack x dn tau_1$),
+          $Gamma tack lambda x. x dn tau_1 -> tau_1$),
+        $Gamma tack f space (lambda x. x) up tau_2$),
+      $Gamma tack f space (lambda x. x) dn tau_2$),
+    $emptyset tack lambda f. f space (lambda x. x) dn tau -> tau_2$))
+] <fig-bidir-ex>
+
+形式上，需要根据返回类型已知还是未知，对类型判断作不同的算法解读。我们可以把类型判断 $Gamma tack a : tau$ 拆分为两个判断：$Gamma tack a dn tau$ 用于检查 $a$ 可以被赋予类型 $tau$，$Gamma tack a up tau$ 用于推断 $a$ 的类型 $tau$（或者带信息流地写作 $Gamma^arrow.t tack a^arrow.t dn tau^arrow.t$ 和 $Gamma^arrow.t tack a^arrow.t up tau^arrow.b$）。两个判断都由#ref(<fig-bidir>) 的规则递归定义：检查模式在需要时可以调用推断模式；反过来，标注可以把推断模式切换为检查模式。（作为特例，抽象上的类型标注可以启用推断模式。）
+
+#ref(<fig-bidir-ex>) 给出了一个双向推导的例子。类型 $tau$ 代表 $(tau_1 -> tau_1) -> tau_2$，环境 $Gamma$ 是 $f : tau$。#footnote[译注　按#ref(<fig-bidir>)，内层从推断转为检查的规则名为 I-C，最外层的 Abs-C 检查未标注形参的抽象。原图分别写作 C-I 和 $lambda f : tau$。]
+
+双向方法可以扩展到处理多态类型，但更复杂。这一思想源自 Cardelli (1993)，由 Pierce 和 Turner (2000) 以及 Odersky et al. (2001) 推广，Dunfield (2009) 仍在继续改进。
+
+#[*直谓多态*] 存在直谓多态时的双向类型推断是一个有趣的子情形。直谓多态是对 System #sf[F] 中非直谓多态的一种限制：在直谓多态中，类型是分层的，多态类型只能用简单类型实例化。
+
+有趣的是，此时部分类型推断仍可归结为混合前缀下的类型约束（Rémy, 2005; Jones et al., 2006）。遗憾的是，直谓多态对程序设计语言来说限制太强：多态值常常需要放进构造子为多态的数据结构中，而直谓多态不允许用多态类型隐式地实例化多态构造子（译注　原文此处作“impredicative”，按文意应为“predicative”）。
+
+也可以使用类型层级：秩为 $n$ 的多态类型可以用秩严格更低的多态类型实例化。这提高了表达力，但 #sf[F] 仍比所有 $sans(F)^n$ 的并更有表达力。
+
+基于一阶约束的类型推断不适用于更高的秩。
+
+#[*局部类型推断*] 比_全局_双向类型推断更简单的一种方法，是 Pierce 和 Turner 提出、Odersky et al. 改进的方法：_局部地_进行双向类型推断，_即_对每个结点只考察其邻近的一小段上下文。
+
+#[*子类型*] 有趣的是，双向类型推断很容易扩展到有子类型的情形，而基于二阶合一的方法则不然。
+
+=== #sf[MLF] 中的部分类型推断 <gloss-mlf>
+
+语言 #sf[MLF]（Le Botlan and Rémy, 2009; Rémy and Yakobowski, 2008）是 System #sf[F] 的一个扩展，专为部分类型推断而设计——实际上是为在 System #sf[F] 中进行 #sf[ML] 风格的类型推断。也就是说，推断算法执行一阶合一和积极的 #sf[ML] 风格 let 泛化，只不过是在有二阶类型的情况下。有趣的是，在 #sf[MLF] 中只有被多态地使用的函数参数需要标注；类型抽象和类型应用总是隐式的（译注　原文作“type abstractions and type annotation”，按文意应为类型应用）。然而，为了类型推断，#sf[MLF] 引入了更丰富的类型，用原文的话说，可以写出“more principal types”，但这些类型也更难读懂。#sf[MLF] 的类型推断方法可以看作把 #sf[ML] 基于约束的类型推断推广到多态类型。
+
+#pagebreak(weak: true)
+== 证明与习题解答
+
+#proofsec("proof-cg-sound")[定理 22 的证明]
+
+我们通过对 $a$ 归纳证明 $phi tack cg(Gamma tack a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。我们分别证明两个方向的蕴涵，因为直接用等价推理容易出错：两个方向的论证相似，但往往不完全相同。因此证明有些冗长，但所有情形都很容易。#footnote[译注　原文在应用与抽象两种情形中混用了若干类型和赋值记号。这里依#ref(<fig-cg-stlc>) 对 $Gamma$ 和 $tau$ 选取新鲜类型变量，保证更新赋值后两者的解释不变。]
+
+_情形 $a$ 为 $x$_：设 $phi Gamma tack a : phi tau$。由定型的反演，这个判断必定由规则 #rule-name("Var") 推出。因此
+$phi tau = phi Gamma(x)$。由满足关系的定义，这蕴涵 $phi tack tau = Gamma(x)$。由类型约束的定义，这就是 $phi tack cg(Gamma tack a : tau)$。
+
+反过来，设 $phi tack cg(Gamma tack a : tau)$。由类型约束的定义，这就是 $phi tack tau = Gamma(x)$。由满足关系的反演，必有
+$phi tau = phi Gamma(x)$。因此，由规则 #rule-name("Var")，有 $phi Gamma tack a : phi tau$。
+
+_情形 $a$ 为 $a_1 space a_2$_：设 $phi Gamma tack a : phi tau$。由规则 #rule-name("App")，可取 ground type $tau_2$ 使得 $phi Gamma tack a_1 : tau_2 -> phi tau$ 且 $phi Gamma tack a_2 : tau_2$。选取 $beta fresh Gamma, tau$，令 $phi' = phi[beta |-> tau_2]$。我们有 $phi' Gamma tack a_1 : phi' beta -> phi' tau$ 且 $phi' Gamma tack a_2 : phi' beta$。因此，由归纳假设，$phi' tack cg(Gamma tack a_1 : beta -> tau)$ 且 $phi' tack cg(Gamma tack a_2 : beta)$。于是，$phi tack exists beta. (cg(Gamma tack a_1 : beta -> tau) and cg(Gamma tack a_2 : beta))$，_即_ $phi tack cg(Gamma tack a : tau)$。
+
+反过来，设 $phi tack cg(Gamma tack a : tau)$。我们有 $phi tack exists beta. (cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau))$。根据约束生成的条件可取 $beta fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_2$，使更新后的指派 $phi' = phi[beta |-> tau_2]$ 满足 $cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau)$。由归纳假设，这蕴涵 $phi' Gamma tack a_2 : phi' beta$ 且 $phi' Gamma tack a_1 : phi' beta -> phi' tau$，_即_ $phi Gamma tack a_2 : tau_2$ 且 $phi Gamma tack a_1 : tau_2 -> phi tau$。由规则 #rule-name("App")，有 $phi Gamma tack a_1 space a_2 : phi tau$。
+
+_情形 $a$ 为 $lambda x. a_1$_：设 $phi Gamma tack a : phi tau$。_不失一般性_地可以假定 $x fresh Gamma$。由抽象规则 #rule-name("Abs")（原文在此称作 #rule-name("Fun")），必定存在 $tau_1$ 和 $tau_2$ 使得 $phi Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi tau = tau_2 -> tau_1$。选取相异的 $beta_1, beta_2 fresh Gamma, tau$，令 $phi' = phi[beta_2 |-> tau_2, beta_1 |-> tau_1]$。则 $phi'(Gamma, x : beta_2) tack a_1 : phi' beta_1$ 和 $phi' tau = phi'(beta_2 -> beta_1)$ 都成立。前者由归纳假设给出 $phi' tack cg(Gamma, x : beta_2 tack a_1 : beta_1)$，后者给出 $phi' tack tau = beta_2 -> beta_1$。因此，$phi tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。即 $phi tack cg(Gamma tack a : tau)$。
+
+反过来，设 $phi tack cg(Gamma tack a : tau)$。由约束的定义，对某个不在 $Gamma$ 的定义域中的 $x$，有 $phi tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。可以选取相异的 $beta_1, beta_2 fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_1$、$tau_2$，使更新后的指派 $phi' = phi[beta_2 |-> tau_2, beta_1 |-> tau_1]$ 同时满足 $cg(Gamma, x : beta_2 tack a_1 : beta_1)$ 和 $tau = beta_2 -> beta_1$。由归纳假设，$phi'(Gamma, x : beta_2) tack a_1 : phi' beta_1$ 且 $phi' tau = phi'(beta_2 -> beta_1)$。即 $phi Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi tau = tau_2 -> tau_1$。因此，由规则 #rule-name("Abs")，有 $phi Gamma tack a : phi tau$。
+
+#solution(id: "minimal-deriv")[参见 Bjørner (1994)。]
+
+#solution(id: "closed-types")[
+  考虑模块 $kw("struct") f = kl f = lambda x. x ki f space f kw("end")$。在核心 ML 中，表达式具有主类型 $alpha -> alpha$——但 $alpha$ 不能被泛化。因此，$kw("sig") f : forall alpha. alpha -> alpha kw("end")$ 不是该模块的签名；$kw("sig") f : alpha -> alpha kw("end")$ 也不是，因为它不是良构的。对任意闭类型 $tau$，#footnote[译注　原文作“for any $tau$”，此处补出“闭”字：签名中的 $tau$ 须是不含类型变量的类型，签名才是良构的。]一个正确的签名是 $kw("sig") f : tau -> tau kw("end")$，但这些签名中没有最一般的。
+]
