@@ -461,7 +461,7 @@ Cardelli（1993）提出了一种更简单、但行为较难预测的贪心类�
 + 若系统 F 的一个项是变量、抽象 `λx:T.t` 或应用 `t s`（即最外层既非类型抽象也非类型应用），就称它为显露项。证明若 $t$ 在某上下文中良类型且 `erase(t) = m`，则存在显露项 $s$，使得 `erase(s) = m` 且 $s$ 良类型（上下文可能不同）。
 + 用 `λX̄.t` 简写嵌套类型抽象 `λX₁.…λXₙ.t`，同样用 `t[Ā]` 简写嵌套类型应用 `((t[A₁])…[Aₙ₋₁])[Aₙ]`，用 `∀X̄.T` 简写嵌套多态类型 `∀X₁.…∀Xₙ.T`。序列允许为空。例如 $overline(X)$ 为空序列时，`∀X̄.T` 就是 $T$。证明若 `erase(t) = m` 且 $Γ ⊢ t : T$，则存在形如 `λX̄.(u[Ā])` 的 $s$，使得 `erase(s) = m` 且 $Γ ⊢ s : T$，其中 $overline(X)$ 是类型变量序列，$overline(A)$ 是类型序列，$u$ 是显露项。
 + 证明若 $t$ 是 $Γ$ 下类型为 $T$ 的显露项且 `erase(t) = m n`，则 $t$ 形如 `s u`，其中 `erase(s) = m`，`erase(u) = n`，且对某个 $U$ 有 $Γ ⊢ s : U → T$ 和 $Γ ⊢ u : U$。
-+ 设 $x : T ∈ Γ$。证明若 $Γ ⊢ u : U$ 且 `erase(u) = x x`，则或者 ($a$) $T = ∀ overline(X) . X_i$，其中 $X_i ∈ overline(X)$，或者 ($b$) $T = ∀ overline(X)_1 overline(X)_2 . T_1 → T_2$，且存在类型序列 $overline(A)$、$overline(B)$ 和类型变量序列 $overline(Z)$，满足 $bar.v overline(A) bar.v = bar.v overline(X)_1 overline(X)_2 bar.v$，$bar.v overline(B) bar.v = bar.v overline(X)_1 bar.v$ 及 $[ overline(X)_1 overline(X)_2 ↦ overline(A) ] T_1 = [ overline(X)_1 ↦ overline(B) ] ( ∀ overline(Z) . T_1 → T_2 )$。
++ 设 $x : T ∈ Γ$。证明若 $Γ ⊢ u : U$ 且 `erase(u) = x x`，则或者 (a) $T = ∀ overline(X) . X_i$，其中 $X_i ∈ overline(X)$，或者 (b) $T = ∀ overline(X)_1 overline(X)_2 . T_1 → T_2$，且存在类型序列 $overline(A)$、$overline(B)$ 和类型变量序列 $overline(Z)$，满足 $bar.v overline(A) bar.v = bar.v overline(X)_1 overline(X)_2 bar.v$，$bar.v overline(B) bar.v = bar.v overline(X)_1 bar.v$ 及 $[ overline(X)_1 overline(X)_2 ↦ overline(A) ] T_1 = [ overline(X)_1 ↦ overline(B) ] ( ∀ overline(Z) . T_1 → T_2 )$。
 + 证明若 `erase(s) = λx.m` 且 $Γ ⊢ s : S$，则存在 $overline(X)$、$S_1$、$S_2$，使得 $S$ 形如 `∀X̄.S₁→S₂`。
 + 定义类型 $T$ 的最左叶子如下。
   ```
