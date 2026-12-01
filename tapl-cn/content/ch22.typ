@@ -1,16 +1,16 @@
-= 第 22 章　type reconstruction <tapl-22>
+= 第 22 章　类型重构 <tapl-22>
 
-到目前为止，各种演算的类型检查算法都依赖显式类型标注。特别是，它们要求在 λ 抽象上标明参数的类型。本章给出一个更强的 type reconstruction 算法。即使省略部分乃至全部标注，只要有一种补全方式能让项通过类型检查，算法就能求出它的一个 principal type。ML、Haskell 等语言的核心就有类似算法。#footnote[本章研究的系统是简单类型 λ 演算（图 9-1），带有布尔值（图 8-1）、自然数（图 8-2）和无穷多个基类型（图 11-1）。对应的 OCaml 实现是 `recon` 和 `fullrecon`。]
+到目前为止，各种演算的类型检查算法都依赖显式类型标注。特别是，它们要求在 λ 抽象上标明参数的类型。本章给出一个更强的类型重构算法。即使省略部分乃至全部标注，只要有一种补全方式能让项通过类型检查，算法就能求出它的一个主类型。ML、Haskell 等语言的核心就有类似算法。#footnote[本章研究的系统是简单类型 λ 演算（图 9-1），带有布尔值（图 8-1）、自然数（图 8-2）和无穷多个基类型（图 11-1）。对应的 OCaml 实现是 `recon` 和 `fullrecon`。]
 
-把 type reconstruction 与其他语言特性结合起来常常需要格外小心，尤其是记录和子类型都会带来很大困难。为简单起见，这里只讨论简单类型系统中的 type reconstruction。§22.8 提供了关于其他组合的参考文献。
+把类型重构与其他语言特性结合起来常常需要格外小心，尤其是记录和子类型都会带来很大困难。为简单起见，这里只讨论简单类型系统中的类型重构。§22.8 提供了关于其他组合的参考文献。
 
 == 22.1　类型变量与代换 <tapl-22-1>
 
 在前面几章的某些演算里，我们假设类型的集合包含无穷多个未解释的基类型（§11.1）。这些类型没有相应的引入和消去运算，`Bool`、`Nat` 等有解释的基类型则有。直观地说，它们只是某些特定类型的占位符，我们并不关心那些类型究竟是什么。本章要问这样的问题：“若把项 $t$ 中的占位符 $X$ 实例化为具体类型 Bool，所得项可定型吗？”也就是说，我们会把未解释的基类型看作*类型变量*，可以用其他类型替换它们，也可以把它们实例化。
 
-为了便于本章的技术论述，我们把用类型替换类型变量的操作分为两部分。一部分描述从类型变量到类型的映射 $sigma$，称为 *type substitution*。另一部分将这个映射作用于具体的类型 $T$，得到实例 $sigma T$。例如，可以定义 $sigma=[X |-> "Bool"]$，再把它作用于 $X -> X$，得到 $sigma(X -> X)="Bool" -> "Bool"$。
+为了便于本章的技术论述，我们把用类型替换类型变量的操作分为两部分。一部分描述从类型变量到类型的映射 $sigma$，称为*类型代换*。另一部分将这个映射作用于具体的类型 $T$，得到实例 $sigma T$。例如，可以定义 $sigma=[X |-> "Bool"]$，再把它作用于 $X -> X$，得到 $sigma(X -> X)="Bool" -> "Bool"$。
 
-*22.1.1　定义*　形式上，type substitution（上下文清楚时简称代换）是从类型变量到类型的有限映射。例如，$[X |-> T,Y |-> U]$ 表示分别将 $X,Y$ 映到 $T,U$ 的代换。记 $"dom"(sigma)$ 为出现在各对左端的类型变量的集合，记 $"range"(sigma)$ 为出现在右端的类型的集合。同一变量可以既在定义域出现，又在值域中的类型里出现。和项代换一样，这种情况下各个代换子句应当同时应用。例如 $[X |-> "Bool",Y |-> X -> X]$ 把 $X$ 映到 Bool，把 $Y$ 映到 $X -> X$，而不会把 $Y$ 映到 $"Bool" -> "Bool"$。
+*22.1.1　定义*　形式上，类型代换（上下文清楚时简称代换）是从类型变量到类型的有限映射。例如，$[X |-> T,Y |-> U]$ 表示分别将 $X,Y$ 映到 $T,U$ 的代换。记 $"dom"(sigma)$ 为出现在各对左端的类型变量的集合，记 $"range"(sigma)$ 为出现在右端的类型的集合。同一变量可以既在定义域出现，又在值域中的类型里出现。和项代换一样，这种情况下各个代换子句应当同时应用。例如 $[X |-> "Bool",Y |-> X -> X]$ 把 $X$ 映到 Bool，把 $Y$ 映到 $X -> X$，而不会把 $Y$ 映到 $"Bool" -> "Bool"$。
 
 在类型上应用代换的定义很直观：
 
@@ -19,7 +19,7 @@ $ sigma(X) &= cases(T "　若" (X |-> T) in sigma,X "　若" X in.not "dom"(sigm
   sigma("Bool") &= "Bool" \
   sigma(T_1 -> T_2) &= sigma T_1 -> sigma T_2. $
 
-执行 type substitution 时无需为避免变量捕获采取特别措施，因为这里的类型表达式语言还没有能绑定类型变量的构造（第 23 章会引入这样的构造）。同一个 type substitution 也可以逐点作用于上下文。
+执行类型代换时无需为避免变量捕获采取特别措施，因为这里的类型表达式语言还没有能绑定类型变量的构造（第 23 章会引入这样的构造）。同一个类型代换也可以逐点作用于上下文。
 
 $ sigma (x_1:T_1,…,x_n:T_n)=(x_1:sigma T_1,…,x_n:sigma T_n). $
 
@@ -32,9 +32,9 @@ $ sigma (x_1:T_1,…,x_n:T_n)=(x_1:sigma T_1,…,x_n:sigma T_n). $
 
 注意 $(sigma compose gamma)S=sigma(gamma S)$。□
 
-type substitution 保持类型断言的有效性。若一个含有类型变量的项可定型，对它作任意 type substitution，所得实例也都可定型。
+类型代换保持类型断言的有效性。若一个含有类型变量的项可定型，对它作任意类型代换，所得实例也都可定型。
 
-*22.1.2　定理（type substitution 保持类型指派）*　若 $sigma$ 是任意 type substitution，且 $Gamma tack.r t:T$，则 $sigma Gamma tack.r sigma t:sigma T$。□
+*22.1.2　定理〔类型代换保持类型指派〕*　若 $sigma$ 是任意类型代换，且 $Gamma tack.r t:T$，则 $sigma Gamma tack.r sigma t:sigma T$。□
 
 *证明*　直接对类型推导作归纳。□
 
@@ -61,9 +61,9 @@ type substitution 保持类型断言的有效性。若一个含有类型变量�
 
 按原样无法定型，但若用 `Nat→Nat` 替换 Y，用 Nat 替换 X，就得到 `λf:Nat→Nat. λa:Nat. f (f a)`，其类型为 `(Nat→Nat)→Nat→Nat`。或者，只用 `X→X` 替换 Y，得到的 `λf:X→X. λa:X. f (f a)` 虽然仍含有类型变量，却已可以定型。事实上，它是原项的一个*最一般实例*：在能得到良类型项的前提下，它对类型变量的取值作了最少的限定。
 
-寻找类型变量的有效实例化，就引出了 *type reconstruction*（有时称为*类型推断*）的思想，即由编译器帮助补全程序员省略的类型信息。走到极致，我们可以像 ML 那样允许程序员省略全部类型标注，以纯粹的无类型 λ 演算语法写程序。语法分析时，给每个无标注的抽象 $lambda x.t$ 标上类型变量，得到 $lambda x:X.t$，其中 $X$ 与程序里所有其他抽象的类型变量都不同。然后执行 type reconstruction，为这些变量找出能使项通过类型检查的最一般取值。（加入 ML 的 let 多态后，事情会复杂一些，见 §22.6、§22.7。）
+寻找类型变量的有效实例化，就引出了*类型重构*（有时称为*类型推断*）的思想，即由编译器帮助补全程序员省略的类型信息。走到极致，我们可以像 ML 那样允许程序员省略全部类型标注，以纯粹的无类型 λ 演算语法写程序。语法分析时，给每个无标注的抽象 $lambda x.t$ 标上类型变量，得到 $lambda x:X.t$，其中 $X$ 与程序里所有其他抽象的类型变量都不同。然后执行类型重构，为这些变量找出能使项通过类型检查的最一般取值。（加入 ML 的 let 多态后，事情会复杂一些，见 §22.6、§22.7。）
 
-为使 type reconstruction 形式化，我们需要一种简练的说法，描述在项及其上下文中用类型替换变量以得到有效类型断言的种种可能。#footnote[这些基本定义也有别的组织方式。一种是使用 Kirchner 和 Jouannaud（1990）提出的通用机制“存在合一对象”，取代图 22-1 约束生成规则中分别给出的新鲜性条件。另一种可能的改进由 Rémy（1992a、1992b 长版、1998 第 5 章）采用，把类型断言本身当作合一对象。从三元组 $(Gamma,t,T)$ 出发，三个分量都可含类型变量，寻找使 $sigma Gamma tack.r sigma(t):sigma(T)$ 成立的代换 $sigma$，也就是使模式断言 $Gamma tack.r t:T$ 合一的代换。]
+为使类型重构形式化，我们需要一种简练的说法，描述在项及其上下文中用类型替换变量以得到有效类型断言的种种可能。#footnote[这些基本定义也有别的组织方式。一种是使用 Kirchner 和 Jouannaud（1990）提出的通用机制“存在合一对象”，取代图 22-1 约束生成规则中分别给出的新鲜性条件。另一种可能的改进由 Rémy（1992a、1992b 长版、1998 第 5 章）采用，把类型断言本身当作合一对象。从三元组 $(Gamma,t,T)$ 出发，三个分量都可含类型变量，寻找使 $sigma Gamma tack.r sigma(t):sigma(T)$ 成立的代换 $sigma$，也就是使模式断言 $Gamma tack.r t:T$ 合一的代换。]
 
 *22.2.1　定义*　设 $Gamma$ 是上下文，$t$ 是项。$(Gamma,t)$ 的一个解是满足 $sigma Gamma tack.r sigma t:T$ 的对 $(sigma,T)$。□
 
@@ -75,15 +75,15 @@ type substitution 保持类型断言的有效性。若一个含有类型变量�
 ([X ↦ Nat→Nat, Y ↦ Nat], Nat)
 ```
 
-*22.2.3　习题［★ ↛］*　在空上下文中，为项 `λx:X. λy:Y. λz:Z. (x z) (y z)` 找出三个不同的解。□
+*22.2.3　习题〔★，↛〕*　在空上下文中，为项 `λx:X. λy:Y. λz:Z. (x z) (y z)` 找出三个不同的解。□
 
-== 22.3　constraint-based typing <tapl-22-3>
+== 22.3　基于约束的定型 <tapl-22-3>
 
 现在给出一个算法，输入项 $t$ 和上下文 $Gamma$，计算出一组约束。约束是类型表达式之间的等式（可能包含类型变量），$(Gamma,t)$ 的任何解都必须满足它们。其思想与普通类型检查算法基本相同，唯一的区别在于它只记录约束，留到以后处理。例如，遇到应用 $t_1 thin t_2$，已知 $Gamma tack.r t_1:T_1$、$Gamma tack.r t_2:T_2$，普通算法会检查函数的类型是否形如 $T_2 -> T_(12)$ 并返回 $T_(12)$。这里则选择一个新鲜类型变量 $X$，记录约束 $T_1=T_2 -> X$，并返回 $X$ 作为应用的类型。
 
 *22.3.1　定义*　*约束集* $C$ 是一组等式 ${S_i=T_i bar.v i in 1..n}$。若代换实例 $sigma S$、$sigma T$ 相同，则称代换 $sigma$ 使方程 $S=T$ *合一*。若它使 $C$ 中每个方程合一，则称 $sigma$ 使 $C$ 合一（或满足 $C$），也称 $sigma$ 为 $C$ 的*合一子*。□
 
-*22.3.2　定义*　图 22-1 的规则定义 *constraint typing* 关系 $Gamma tack.r t:T bar.v_cal(X) C$。非形式地说，该判断可以读作“每当约束 $C$ 得到满足时，在假设 $Gamma$ 下，项 $t$ 的类型就是 $T$”。在 CT-App 中，用 $"FV"(T)$ 表示 $T$ 中提及的所有类型变量组成的集合。
+*22.3.2　定义*　图 22-1 的规则定义*约束定型*关系 $Gamma tack.r t:T bar.v_cal(X) C$。非形式地说，该判断可以读作“每当约束 $C$ 得到满足时，在假设 $Gamma$ 下，项 $t$ 的类型就是 $T$”。在 CT-App 中，用 $"FV"(T)$ 表示 $T$ 中提及的所有类型变量组成的集合。
 
 下标 $cal(X)$ 记录各子推导引入的类型变量，确保不同子推导创建的新鲜变量确实互不相同。初读时，不妨先忽略这些下标和涉及它们的所有前提。重读时请注意，这些标注和前提保证两点。其一，每当某个推导的末条规则选择一个类型变量，它必与子推导中选取过的变量都不同。其二，当一条规则具有多个子推导时，各子推导选取的变量集合必须互不相交。还要注意，这些条件决不会妨碍我们为给定项建立某个推导，它们只禁止构造在两处把同一个名字用作“新鲜”变量的推导。由于类型变量名有无穷多个，总能满足新鲜性要求。实际生成约束时，可以让所有新引入的名字都避开整个输入 $Gamma,t$ 中出现过的类型变量。
 
@@ -114,12 +114,12 @@ $ frac(
     Gamma tack.r "if" t_1 "then" t_2 "else" t_3:T_2 bar.v_(cal(X)_1 union cal(X)_2 union cal(X)_3) C'
   ) quad "(CT-If)" $
 ]
-#align(center)[*图 22-1　constraint typing 规则*]
+#align(center)[*图 22-1　约束定型规则*]
 ]
 
-从下往上读，constraint typing 规则给出一个直接的过程：输入 $Gamma,t$，计算 $T,C$（以及 $cal(X)$），使 $Gamma tack.r t:T bar.v_cal(X) C$。与简单类型 λ 演算的普通定型算法不同，这个算法不会失败。意思是对每个 $Gamma,t$（自由变量有绑定），总存在这样的 $T,C$，而且 $Gamma,t$ 唯一确定它们。严格地说，只有在不区分新鲜名字的选择时，算法才是确定的。习题 22.3.9 将再次讨论这一点。为使以下记号简便，有时会略去 $cal(X)$，只写 $Gamma tack.r t:T bar.v C$。□
+从下往上读，约束定型规则给出一个直接的过程：输入 $Gamma,t$，计算 $T,C$（以及 $cal(X)$），使 $Gamma tack.r t:T bar.v_cal(X) C$。与简单类型 λ 演算的普通定型算法不同，这个算法不会失败。意思是对每个 $Gamma,t$（自由变量有绑定），总存在这样的 $T,C$，而且 $Gamma,t$ 唯一确定它们。严格地说，只有在不区分新鲜名字的选择时，算法才是确定的。习题 22.3.9 将再次讨论这一点。为使以下记号简便，有时会略去 $cal(X)$，只写 $Gamma tack.r t:T bar.v C$。□
 
-*22.3.3　习题［★ ↛］*　构造一个 constraint typing 推导，其结论对某些 $S,cal(X),C$ 为
+*22.3.3　习题〔★，↛〕*　构造一个约束定型推导，其结论对某些 $S,cal(X),C$ 为
 $ tack.r lambda x:X.lambda y:Y.lambda z:Z.(x thin z)(y thin z):S bar.v_cal(X) C. $ □
 
 这个关系的想法是：给定 $t,Gamma$，要检查 $t$ 在 $Gamma$ 下能否定型，可以先收集使它具有类型所必须满足的约束 $C$，连同一个结果类型 $S$。$S$ 与 $C$ 共享变量，以这些变量描述 $t$ 的可能类型。接着，要为 $t$ 找解，只需找满足 $C$ 的代换 $sigma$（即让 $C$ 中所有方程都成为恒等式）。对于每个这样的 $sigma$，$sigma S$ 都是 $t$ 的一个可能类型。若没有满足 $C$ 的代换，就知道无法把 $t$ 实例化成可定型的项。
@@ -128,35 +128,35 @@ $ tack.r lambda x:X.lambda y:Y.lambda z:Z.(x thin z)(y thin z):S bar.v_cal(X) C.
 
 *22.3.4　定义*　设 $Gamma tack.r t:S bar.v C$。$(Gamma,t,S,C)$ 的一个解是一个对 $(sigma,T)$，使 $sigma$ 满足 $C$ 且 $sigma S=T$。□
 
-下一节将从算法角度研究怎样求出使给定约束集 $C$ 合一的代换。首先应检验，constraint typing 算法在适当意义上确实与原来的 declarative typing 对应。
+下一节将从算法角度研究怎样求出使给定约束集 $C$ 合一的代换。首先应检验，约束定型算法在适当意义上确实与原来的声明式定型对应。
 
 给定上下文 $Gamma$ 和项 $t$，有两种方法刻画如何把 $Gamma,t$ 中的类型变量实例化成一个有效的类型判断：
 
 + ［声明式］取定义 22.2.1 意义下 $(Gamma,t)$ 的全部解。
-+ ［算法化］通过 constraint typing 关系，先找到满足 $Gamma tack.r t:S bar.v C$ 的 $S,C$，然后取 $(Gamma,t,S,C)$ 的解集。
++ ［算法化］通过约束定型关系，先找到满足 $Gamma tack.r t:S bar.v C$ 的 $S,C$，然后取 $(Gamma,t,S,C)$ 的解集。
 
 我们分两步证明两种刻画等价。首先证明 $(Gamma,t,S,C)$ 的每个解都是 $(Gamma,t)$ 的解（定理 22.3.5）。其次证明，只需给生成约束时引入的那些类型变量赋值，$(Gamma,t)$ 的每个解都可扩充成 $(Gamma,t,S,C)$ 的解（定理 22.3.7）。
 
-*22.3.5　定理（constraint typing 的 soundness）*　设 $Gamma tack.r t:S bar.v C$。若 $(sigma,T)$ 是 $(Gamma,t,S,C)$ 的解，则它也是 $(Gamma,t)$ 的解。□
+*22.3.5　定理〔约束定型的可靠性〕*　设 $Gamma tack.r t:S bar.v C$。若 $(sigma,T)$ 是 $(Gamma,t,S,C)$ 的解，则它也是 $(Gamma,t)$ 的解。□
 
 在论证的这个方向，新鲜变量集 $cal(X)$ 并不重要，可以略去。
 
-*证明*　对给定的 $Gamma tack.r t:S bar.v C$ 的 constraint typing 推导作归纳，按最后使用的规则分类。
+*证明*　对给定的 $Gamma tack.r t:S bar.v C$ 的约束定型推导作归纳，按最后使用的规则分类。
 
 - CT-Var。$t=x$，$x:S in Gamma$，$C={}$。已知 $(sigma,T)$ 是 $(Gamma,t,S,C)$ 的解，由于 $C$ 为空，这只是说 $sigma S=T$。用 T-Var 立即得 $sigma Gamma tack.r x:T$，即所要证。
 - CT-Abs。$t=lambda x:T_1.t_2$，$S=T_1 -> S_2$，$Gamma,x:T_1 tack.r t_2:S_2 bar.v C$。由已知，$sigma$ 合一 $C$，且 $T=sigma S=sigma T_1 -> sigma S_2$。于是 $(sigma,sigma S_2)$ 是主体在扩充上下文中的约束问题的解。由归纳假设，$(sigma,sigma S_2)$ 是 $((Gamma,x:T_1),t_2)$ 的解，即 $sigma Gamma,x:sigma T_1 tack.r sigma t_2:sigma S_2$。用 T-Abs 得 $sigma Gamma tack.r lambda x:sigma T_1.sigma t_2:sigma T_1 -> sigma S_2=sigma(T_1 -> S_2)=T$。
 - CT-App。$t=t_1 thin t_2$，$S=X$，$Gamma tack.r t_1:S_1 bar.v C_1$，$Gamma tack.r t_2:S_2 bar.v C_2$，且 $C=C_1 union C_2 union {S_1=S_2 -> X}$。依定义，$sigma$ 合一 $C_1,C_2$，且 $sigma S_1=sigma(S_2 -> X)$。因此 $(sigma,sigma S_1)$ 是 $(Gamma,t_1,S_1,C_1)$ 的解，$(sigma,sigma S_2)$ 是 $(Gamma,t_2,S_2,C_2)$ 的解。由归纳假设，$sigma Gamma tack.r sigma t_1:sigma S_1$ 且 $sigma Gamma tack.r sigma t_2:sigma S_2$。因为 $sigma S_1=sigma S_2 -> sigma X$，所以 $sigma Gamma tack.r sigma t_1:sigma S_2 -> sigma X$，再用 T-App 得 $sigma Gamma tack.r sigma(t_1 thin t_2):sigma X=T$。
 - 其余情形类似。□
 
-证明 constraint typing 相对于通常的 typing relation 的完备性要困难一些，因为此处必须仔细处理新鲜名。
+证明约束定型相对于通常的定型关系的完备性要困难一些，因为此处必须仔细处理新鲜名。
 
 *22.3.6　定义*　以 $sigma without cal(X)$ 表示在 $cal(X)$ 中的每个变量上都无定义、在其他地方与 $sigma$ 相同的代换。□
 
-*22.3.7　定理（constraint typing 的完备性）*　设 $Gamma tack.r t:S bar.v_cal(X) C$。若 $(sigma,T)$ 是 $(Gamma,t)$ 的解，且 $"dom"(sigma) inter cal(X)=emptyset$，则存在 $(Gamma,t,S,C)$ 的解 $(sigma',T)$，使 $sigma' without cal(X)=sigma$。□
+*22.3.7　定理〔约束定型的完备性〕*　设 $Gamma tack.r t:S bar.v_cal(X) C$。若 $(sigma,T)$ 是 $(Gamma,t)$ 的解，且 $"dom"(sigma) inter cal(X)=emptyset$，则存在 $(Gamma,t,S,C)$ 的解 $(sigma',T)$，使 $sigma' without cal(X)=sigma$。□
 
-*证明*　对给定的 constraint typing 推导作归纳。
+*证明*　对给定的约束定型推导作归纳。
 
-- CT-Var。$t=x$，$x:S in Gamma$。已知 $(sigma,T)$ 是 $(Gamma,x)$ 的解，由 typing relation 的反演引理（9.3.1）得 $T=sigma S$。因此它也是 $(Gamma,x,S,{})$ 的解。
+- CT-Var。$t=x$，$x:S in Gamma$。已知 $(sigma,T)$ 是 $(Gamma,x)$ 的解，由定型关系的反演引理（9.3.1）得 $T=sigma S$。因此它也是 $(Gamma,x,S,{})$ 的解。
 - CT-Abs。$t=lambda x:T_1.t_2$，$Gamma,x:T_1 tack.r t_2:S_2 bar.v_cal(X) C$，$S=T_1 -> S_2$。由 $(sigma,T)$ 是 $(Gamma,lambda x:T_1.t_2)$ 的解以及反演引理可得，对某个 $T_2$，有 $sigma Gamma,x:sigma T_1 tack.r sigma t_2:T_2$ 且 $T=sigma T_1 -> T_2$。由归纳假设，存在 $((Gamma,x:T_1),t_2,S_2,C)$ 的解 $(sigma',T_2)$，其 $sigma' without cal(X)$ 与 $sigma$ 一致。现在，$cal(X)$ 不能包含 $T_1$ 中任何类型变量。故 $sigma'T_1=sigma T_1$，并且 $sigma'S=sigma'(T_1 -> S_2)=sigma T_1 -> sigma'S_2=sigma T_1 -> T_2=T$。因此 $(sigma',T)$ 是 $(Gamma,lambda x:T_1.t_2,T_1 -> S_2,C)$ 的解。
 - CT-App。$t=t_1 thin t_2$，$Gamma tack.r t_i:S_i bar.v_(cal(X)_i) C_i$（$i=1,2$）。两新鲜变量集不交，$cal(X)_1$ 与 $"FV"(S_2)$ 不交，$cal(X)_2$ 与 $"FV"(S_1)$ 不交。$X$ 不在 $cal(X)_1,cal(X)_2,S_1,S_2,C_1,C_2,Gamma,t_1,t_2$ 中出现。$S=X$，$cal(X)=cal(X)_1 union cal(X)_2 union {X}$，$C=C_1 union C_2 union {S_1=S_2 -> X}$。
   
@@ -173,11 +173,11 @@ $ tack.r lambda x:X.lambda y:Y.lambda z:Z.(x thin z)(y thin z):S bar.v_cal(X) C.
 
 *证明*　设 $(sigma,T)$ 是 $(Gamma,t)$ 的解。由于 $cal(X)$ 中的变量均不出现在 $Gamma,t$ 中，从 $sigma$ 中删去这些变量的映射仍得到 $(Gamma,t)$ 的解。对这个解应用定理 22.3.7 即得 $(Gamma,t,S,C)$ 的一个解。反方向由定理 22.3.5 即得。□
 
-*22.3.9　习题［推荐，★★★］*　在生产用编译器中，CT-App 里非确定地选择新鲜类型变量名的操作，通常会换成调用一个新变量生成函数。它每次返回一个与此前生成的所有名字不同、也与待检查项及上下文中显式提到的所有类型变量不同的新名字。这样的全局 gensym 操作靠修改隐藏的全局变量工作，难以做形式推理。不过，可以把一串未用过的变量名依次“穿”过约束生成规则，相当准确地模拟其行为，数学上也更易处理。
+*22.3.9　习题〔推荐，★★★〕*　在生产用编译器中，CT-App 里非确定地选择新鲜类型变量名的操作，通常会换成调用一个新变量生成函数。它每次返回一个与此前生成的所有名字不同、也与待检查项及上下文中显式提到的所有类型变量不同的新名字。这样的全局 gensym 操作靠修改隐藏的全局变量工作，难以做形式推理。不过，可以把一串未用过的变量名依次“穿”过约束生成规则，相当准确地模拟其行为，数学上也更易处理。
 
 以 $F$ 表示一串互异的类型变量名。把约束生成关系 $Gamma tack.r t:T bar.v_cal(X) C$ 改记为 $Gamma tack.r_F t:T bar.v_(F') C$。$Gamma,F,t$ 是输入，$T,F',C$ 是输出。每当需要新鲜类型变量，就取走 $F$ 的第一个元素，将剩余序列作为 $F'$ 返回。请写出算法的各条规则，并证明它们在适当意义上等价于原来的约束生成规则。□
 
-*22.3.10　习题［推荐，★★］*　用 ML 实现习题 22.3.9 的算法。用以下数据类型表示类型，
+*22.3.10　习题〔推荐，★★〕*　用 ML 实现习题 22.3.9 的算法。用以下数据类型表示类型，
 
 ```ocaml
 type ty =
@@ -200,7 +200,7 @@ let uvargen =
 
 调用 `uvargen ()` 得到形如 `NextUVar(x,f)` 的值，其中 `x` 是一个新鲜的类型变量名，`f` 是同样形式的函数，可继续生成下一个名字。□
 
-*22.3.11　习题［★★］*　说明如何扩充约束生成算法，以处理一般递归函数定义（§11.11）。□
+*22.3.11　习题〔★★〕*　说明如何扩充约束生成算法，以处理一般递归函数定义（§11.11）。□
 
 == 22.4　合一 <tapl-22-4>
 
@@ -208,9 +208,9 @@ let uvargen =
 
 *22.4.1　定义*　若存在代换 $gamma$ 使 $sigma'=gamma compose sigma$，则称代换 $sigma$ 比 $sigma'$ *更一般*（也称*较不具体*），记作 $sigma ⊑ sigma'$。这里按代换的作用判断相等：若两个代换作用于任一类型都得到同一结果，就视为相等。□
 
-*22.4.2　定义*　约束集 $C$ 的 *principal unifier*（也称 *most general unifier*）是满足 $C$ 的一个代换 $sigma$，使每个满足 $C$ 的代换 $sigma'$ 都有 $sigma ⊑ sigma'$。□
+*22.4.2　定义*　约束集 $C$ 的*主合一子*（也称*最一般合一子*）是满足 $C$ 的一个代换 $sigma$，使每个满足 $C$ 的代换 $sigma'$ 都有 $sigma ⊑ sigma'$。□
 
-*22.4.3　习题［★］*　写出下列约束集的 principal unifier（若存在）。
+*22.4.3　习题〔★〕*　写出下列约束集的主合一子（若存在）。
 
 ```
 {X=Nat, Y=X→X}              {Nat→Nat=X→Y}
@@ -235,7 +235,7 @@ unify(C) =
 
 检验 $X in.not "FV"(T)$ 与 $X in.not "FV"(S)$ 的附加条件称为*出现检查*。它们防止算法生成像 $X |-> X -> X$ 那样的循环代换解。对于有限的类型表达式，这样的解没有意义。（如果扩充语言，容许无限类型表达式，即第 20、21 章意义下的递归类型，那么就可以略去出现检查。）
 
-*22.4.5　定理*　算法 unify 总会终止。输入不可合一的约束集时，它报告失败，否则返回一个 principal unifier。更形式地说：
+*22.4.5　定理*　算法 unify 总会终止。输入不可合一的约束集时，它报告失败，否则返回一个主合一子。更形式地说：
 
 + 对任意 $C$，$"unify"(C)$ 都停机，要么失败，要么返回一个代换。
 + 若 $"unify"(C)=sigma$，则 $sigma$ 是 $C$ 的合一子。
@@ -254,17 +254,17 @@ unify(C) =
 
 若以上分支均不适用，算法失败。原因只有两类：外层类型构造子不同（例如 $S$ 为 Nat 而 $T$ 是箭头，或相反），或 $S=X$ 且 $X$ 出现在不同于 $X$ 的 $T$ 中（或相反）。第一类显然与 $C$ 可合一矛盾。对第二类，假设给出 $delta S=delta T$，但若 $X$ 出现在 $T$ 内部，则 $delta T$ 总严格大于 $delta S$。于是，unify 若失败则 $C$ 不可合一，与已有合一子 $delta$ 矛盾，此情形不可能发生。□
 
-*22.4.6　习题［推荐，★★★］*　实现合一算法。□
+*22.4.6　习题〔推荐，★★★〕*　实现合一算法。□
 
-== 22.5　principal type <tapl-22-5>
+== 22.5　主类型 <tapl-22-5>
 
 我们前面指出，只要能把项中的类型变量实例化，使之可定型，就有一种最一般的实例化方式。现在形式化这一观察。
 
-*22.5.1　定义*　设 $(sigma,T)$ 是 $(Gamma,t,S,C)$ 的一个解。若对任何其他解 $(sigma',T')$ 都有 $sigma ⊑ sigma'$，就称 $(sigma,T)$ 为 *principal solution*。此时称 $T$ 为 $t$ 在 $Gamma$ 下的一个 *principal type*。#footnote[principal type 和 principal typing 是不同的概念，见#link(<tapl-22-8>)[原书第 337 页]。] □
+*22.5.1　定义*　设 $(sigma,T)$ 是 $(Gamma,t,S,C)$ 的一个解。若对任何其他解 $(sigma',T')$ 都有 $sigma ⊑ sigma'$，就称 $(sigma,T)$ 为*主解*。此时称 $T$ 为 $t$ 在 $Gamma$ 下的一个*主类型*。#footnote[主类型和主定型是不同的概念，见#link(<tapl-22-8>)[原书第 337 页]。] □
 
-*22.5.2　习题［★ ↛］*　在空上下文中求 `λx:X. λy:Y. λz:Z. (x z) (y z)` 的一个 principal type。□
+*22.5.2　习题〔★，↛〕*　在空上下文中求 `λx:X. λy:Y. λz:Z. (x z) (y z)` 的一个主类型。□
 
-*22.5.3　定理（principal type）*　若 $(Gamma,t,S,C)$ 有解，就有 principal solution。图 22-2 的合一算法能判定它是否有解，并在有解时算出一个 principal solution。□
+*22.5.3　定理〔主类型〕*　若 $(Gamma,t,S,C)$ 有解，就有主解。图 22-2 的合一算法能判定它是否有解，并在有解时算出一个主解。□
 
 *证明*　由 $(Gamma,t,S,C)$ 的解的定义和合一的性质即得。□
 
@@ -272,7 +272,7 @@ unify(C) =
 
 *证明*　由推论 22.3.8 与定理 22.5.3。□
 
-*22.5.5　习题［推荐，★★★ ↛］*　以 `reconbase` 检查器为起点，将习题 22.3.10 和 22.4.6 的约束生成算法与合一算法结合起来，实现一个计算 principal type 的类型检查器。典型的交互如下：
+*22.5.5　习题〔推荐，★★★，↛〕*　以 `reconbase` 检查器为起点，将习题 22.3.10 和 22.4.6 的约束生成算法与合一算法结合起来，实现一个计算主类型的类型检查器。典型的交互如下：
 
 ```
 λx:X. x;
@@ -285,15 +285,15 @@ unify(C) =
 
 名字形如 `?X0` 的类型变量由检查器自动生成。□
 
-*22.5.6　习题［★★★］*　将上述定义（22.3.2 等）扩展到记录时会遇到哪些困难？如何应对？□
+*22.5.6　习题〔★★★〕*　将上述定义（22.3.2 等）扩展到记录时会遇到哪些困难？如何应对？□
 
-principal type 的思想还可用来建立一个比本章算法更具增量性的 type reconstruction 算法。可以交替执行约束生成与求解，这样，算法每一步都会返回一个 principal type。因为类型总是 principal type，算法不会需要重新分析子项：每一步对类型变量的限定都恰好足以保证 typability。这样做的主要好处之一是能更精确地指出用户程序中的错误。
+主类型的思想还可用来建立一个比本章算法更具增量性的类型重构算法。可以交替执行约束生成与求解，这样，算法每一步都会返回一个主类型。因为类型总是主类型，算法不会需要重新分析子项：每一步对类型变量的限定都恰好足以保证可定型性。这样做的主要好处之一是能更精确地指出用户程序中的错误。
 
-*22.5.7　习题［★★★ ↛］*　修改习题 22.5.5 的解答，使它增量地执行合一并返回 principal type。□
+*22.5.7　习题〔★★★，↛〕*　修改习题 22.5.5 的解答，使它增量地执行合一并返回主类型。□
 
 == 22.6　隐式类型标注 <tapl-22-6>
 
-支持 type reconstruction 的语言通常允许把 λ 抽象上的类型标注全部省略。一种做法（§22.2 曾提到）是让语法分析器用新生成的类型变量补全省略的标注。更好的办法是在项的语法中加入无标注抽象，并为 constraint typing 关系增加相应的规则。
+支持类型重构的语言通常允许把 λ 抽象上的类型标注全部省略。一种做法（§22.2 曾提到）是让语法分析器用新生成的类型变量补全省略的标注。更好的办法是在项的语法中加入无标注抽象，并为约束定型关系增加相应的规则。
 
 $ frac(X in.not cal(X) quad (Gamma,x:X) tack.r t_1:T bar.v_cal(X) C,
 Gamma tack.r lambda x.t_1:X -> T bar.v_(cal(X) union {X}) C) quad "(CT-AbsInf)" $
@@ -302,7 +302,7 @@ Gamma tack.r lambda x.t_1:X -> T bar.v_(cal(X) union {X}) C) quad "(CT-AbsInf)" 
 
 == 22.7　let 多态 <tapl-22-7>
 
-*多态*泛指允许同一段程序在不同上下文中以不同类型使用的一类语言机制（§23.2 将详细讨论几种多态）。上述 type reconstruction 算法可推广为一种简单的多态，称为 *let 多态*（也称 ML 风格多态或 Damas–Milner 多态）。这种特性最初出现在 ML 的原始方言中（Milner，1978），后来被若干成功的语言设计吸收，成为常用结构的强大泛型库的基础。这些结构包括列表、数组、树、散列表、流和用户界面控件等。
+*多态*泛指允许同一段程序在不同上下文中以不同类型使用的一类语言机制（§23.2 将详细讨论几种多态）。上述类型重构算法可推广为一种简单的多态，称为 *let 多态*（也称 ML 风格多态或 Damas–Milner 多态）。这种特性最初出现在 ML 的原始方言中（Milner，1978），后来被若干成功的语言设计吸收，成为常用结构的强大泛型库的基础。这些结构包括列表、数组、树、散列表、流和用户界面控件等。
 
 下面这个例子说明为什么需要 let 多态。定义一个简单函数 double，将它的第一个参数连续两次应用于第二个参数：
 
@@ -347,7 +347,7 @@ $ frac(Gamma tack.r t_1:T_1 quad (Gamma,x:T_1) tack.r t_2:T_2,Gamma tack.r "let"
 
 $ frac(Gamma tack.r [x |-> t_1]t_2:T_2,Gamma tack.r "let" x=t_1 "in" t_2:T_2) quad "(T-LetPoly)". $
 
-用同样的方式可以写出 let 的 constraint typing 规则：
+用同样的方式可以写出 let 的约束定型规则：
 
 $ frac(Gamma tack.r [x |-> t_1]t_2:T_2 bar.v_cal(X) C,Gamma tack.r "let" x=t_1 "in" t_2:T_2 bar.v_cal(X) C) quad "(CT-LetPoly)". $
 
@@ -372,9 +372,9 @@ $ frac(Gamma tack.r [x |-> t_1]t_2:T_2 quad Gamma tack.r t_1:T_1,Gamma tack.r "l
 
 为避免重复检查，具有 let 多态的语言在实际实现中采用了一种更巧妙（但形式上等价）的规则表述。大致说来，在上下文 $Gamma$ 中检查项 `let x=t₁ in t₂` 分以下几步。
 
-+ 用 constraint typing 规则为右侧 $t_1$ 算出类型 $S_1$ 及相关的约束集 $C_1$。
-+ 用合一找出约束集 $C_1$ 的一个 most general unifier $sigma$，把它作用于 $S_1$（也作用于 $Gamma$），得到 $t_1$ 的 principal type $T_1$。
-+ *泛化* $T_1$ 中剩余的变量。若这些变量是 $X_1,…,X_n$，则记 $t_1$ 的 *principal type scheme* 为 $forall X_1 … X_n.T_1$。这里要小心，不能泛化在 $sigma Gamma$ 中自由出现的变量，这些变量仍把 $t_1$ 的类型与周围环境联系在一起。例如在 `λf:X→X. λx:X. let g=f in g(x)` 中，不应泛化 `g` 的类型 `X→X` 中的 $X$，否则便会允许下面这样错误的程序：
++ 用约束定型规则为右侧 $t_1$ 算出类型 $S_1$ 及相关的约束集 $C_1$。
++ 用合一找出约束集 $C_1$ 的一个最一般合一子 $sigma$，把它作用于 $S_1$（也作用于 $Gamma$），得到 $t_1$ 的主类型 $T_1$。
++ *泛化* $T_1$ 中剩余的变量。若这些变量是 $X_1,…,X_n$，则记 $t_1$ 的*主类型方案*为 $forall X_1 … X_n.T_1$。这里要小心，不能泛化在 $sigma Gamma$ 中自由出现的变量，这些变量仍把 $t_1$ 的类型与周围环境联系在一起。例如在 `λf:X→X. λx:X. let g=f in g(x)` 中，不应泛化 `g` 的类型 `X→X` 中的 $X$，否则便会允许下面这样错误的程序：
   ```
   (λf:X→X. λx:X. let g=f in g(0))
     (λx:Bool. if x then true else false)
@@ -405,7 +405,7 @@ let r = ref (λx. x) in
  (!r)true);
 ```
 
-按上面的算法，let 右侧的 principal type 是 `Ref(X→X)`。因为 X 没有在别处出现，这个类型可泛化为 `∀X.Ref(X→X)`，把 r 加入上下文时便给它这个类型方案。检查赋值时，将它实例化为 `Ref(Nat→Nat)`；检查解引用后的应用时，又实例化为 `Ref(Bool→Bool)`。这破坏了类型系统的 soundness，因为求值最后会把 succ 应用于 true。
+按上面的算法，let 右侧的主类型是 `Ref(X→X)`。因为 X 没有在别处出现，这个类型可泛化为 `∀X.Ref(X→X)`，把 r 加入上下文时便给它这个类型方案。检查赋值时，将它实例化为 `Ref(Nat→Nat)`；检查解引用后的应用时，又实例化为 `Ref(Bool→Bool)`。这破坏了类型系统的可靠性，因为求值最后会把 succ 应用于 true。
 
 这里的问题是类型规则与求值规则脱了节。本节的类型规则说，见到 let 表达式就立即把右侧代入主体。求值规则却要等右侧归约到值才允许代换。类型规则看见 ref 构造子的两次使用，在不同的假设下分别分析它们，运行时却只实际分配了一个引用。
 
@@ -426,26 +426,26 @@ $ "let" x=t_1 "in" t_2 --> [x |-> t_1]t_2 quad "(E-Let)". $
 
 值限制解决了类型安全问题，表达力上付出了一定代价。我们再也不能在 let 右侧既做实质性的计算、又让该表达式获得多态类型方案。令人意外的是，这项限制在实践中几乎没有影响。Wright（1995）考察了大量用 1990 年版 Standard ML（Milner、Tofte 和 Harper，1990）编写的代码。该方言借助弱类型变量，允许更灵活的 let 类型规则。Wright 却发现，样本中除极少数例外，let 绑定的右侧本来就是语法值。这一观察大致平息了争论。到本书写作时，采用 ML 风格 let 多态的主要语言都已接受值限制。
 
-*22.7.1　习题［★★★ ↛］*　实现本节概述的算法。□
+*22.7.1　习题〔★★★，↛〕*　实现本节概述的算法。□
 
-== 22.8　文献说明 <tapl-22-8>
+== 22.8　注记 <tapl-22-8>
 
-λ 演算的 principal type 概念至少可以追溯至 Curry 在 20 世纪 50 年代的工作（Curry 和 Feys，1958）。Hindley（1969）根据 Curry 的想法给出了计算 principal type 的算法。Morris（1968）和 Milner（1978）也独立发现了类似算法。在命题逻辑中，这些想法出现得更早，或许可以追溯到 20 年代的 Tarski，至少肯定可以追溯到 50 年代的 Meredith 堂兄弟（Lemmon、Meredith、Meredith、Prior 和 Thomas，1957）。David Meredith 于 1957 年首次在计算机上实现了它们。更多历史评述见 Hindley（1997）。
+λ 演算的主类型概念至少可以追溯至 Curry 在 20 世纪 50 年代的工作（Curry 和 Feys，1958）。Hindley（1969）根据 Curry 的想法给出了计算主类型的算法。Morris（1968）和 Milner（1978）也独立发现了类似算法。在命题逻辑中，这些想法出现得更早，或许可以追溯到 20 年代的 Tarski，至少肯定可以追溯到 50 年代的 Meredith 堂兄弟（Lemmon、Meredith、Meredith、Prior 和 Thomas，1957）。David Meredith 于 1957 年首次在计算机上实现了它们。更多历史评述见 Hindley（1997）。
 
 合一（Robinson，1971）是计算机科学许多领域的基本工具。详尽的导论如 Baader 和 Nipkow（1998）、Baader 和 Siekmann（1994）、Lassez 和 Plotkin（1991）。
 
-Milner（1978）首次描述了 ML 风格的 let 多态。人们提出了多种 type reconstruction 算法，以 Damas 和 Milner（1982）的经典算法 W 尤为著名（另见 Lee 和 Yi，1998）。算法 W 与本章表述的主要差别在于，前者专门针对“纯 type reconstruction”，也就是给完全无类型的 λ 项指派 principal type；我们则混合类型检查和 type reconstruction，允许项中出现显式类型标注，其中可以含有变量，也可以没有。这使技术表述略为复杂，尤其在完备性定理 22.3.7 的证明中，必须仔细区分程序员的类型变量和约束生成规则引入的变量，但也使本章与其他章节的风格更为契合。
+Milner（1978）首次描述了 ML 风格的 let 多态。人们提出了多种类型重构算法，以 Damas 和 Milner（1982）的经典算法 W 尤为著名（另见 Lee 和 Yi，1998）。算法 W 与本章表述的主要差别在于，前者专门针对“纯类型重构”，也就是给完全无类型的 λ 项指派主类型；我们则混合类型检查和类型重构，允许项中出现显式类型标注，其中可以含有变量，也可以没有。这使技术表述略为复杂，尤其在完备性定理 22.3.7 的证明中，必须仔细区分程序员的类型变量和约束生成规则引入的变量，但也使本章与其他章节的风格更为契合。
 
-Cardelli（1987）的经典论文阐述了许多实现问题。对 type reconstruction 算法的其他讲解见 Appel（1998）、Aho 等（1986）及 Reade（1989）。一个称为 mini-ML 的核心系统有特别优雅的表述（Clement、Despeyroux、Despeyroux 和 Kahn，1986），常被用作理论讨论的基础。Tiuryn（1990）综述了多种 type reconstruction 问题。
+Cardelli（1987）的经典论文阐述了许多实现问题。对类型重构算法的其他讲解见 Appel（1998）、Aho 等（1986）及 Reade（1989）。一个称为 mini-ML 的核心系统有特别优雅的表述（Clement、Despeyroux、Despeyroux 和 Kahn，1986），常被用作理论讨论的基础。Tiuryn（1990）综述了多种类型重构问题。
 
-不要把 *principal type* 和相近的 *principal typing* 混淆。计算 principal type 时，上下文 $Gamma$ 和项 $t$ 都是输入，principal type $T$ 是输出。计算 principal typing 的算法只将 $t$ 作为输入，同时输出 $Gamma$ 和 $T$。换言之，算法还会求出为 $t$ 定型时对其自由变量所需的最弱类型假设。principal typing 可用于支持分离编译和“最智能的重编译”，执行增量类型推断，以及精确定位类型错误。可惜有不少语言，特别是 ML，具有 principal type 却没有 principal typing。见 Jim（1996）。
+不要把*主类型*和相近的*主定型*混淆。计算主类型时，上下文 $Gamma$ 和项 $t$ 都是输入，主类型 $T$ 是输出。计算主定型的算法只将 $t$ 作为输入，同时输出 $Gamma$ 和 $T$。换言之，算法还会求出为 $t$ 定型时对其自由变量所需的最弱类型假设。主定型可用于支持分离编译和“最智能的重编译”，执行增量类型推断，以及精确定位类型错误。可惜有不少语言，特别是 ML，具有主类型却没有主定型。见 Jim（1996）。
 
-ML 风格多态兼具强大的能力与简单的形式，在语言设计的诸多选择中恰到好处。将它与其他复杂的类型特性混合，却往往十分微妙。这方面最大的成功也许是对记录的 type reconstruction 的简洁处理，由 Wand（1987）提出，又由 Wand（1988、1989b）、Rémy（1989、1990、1992a、1992b、1998）及许多人进一步发展。其想法是引入一种叫作*行变量*的新变量，取值范围为由字段标签及相关类型组成的整“行”。利用简单形式的等式合一求解含行变量的约束集，见习题 22.5.6。Garrigue（1994）等人发展了处理变体类型的相关方法。这些技术又扩展到一般的类型类（Kaes，1988；Wadler 和 Blott，1989）、约束类型（Odersky、Sulzmann 和 Wehr，1999）与限定类型（Jones，1994b、1994a）。这些工作构成了 Haskell 类型类系统的基础（Hall 等，1996；Hudak 等，1992；Thompson，1999），Mercury（Somogyi、Henderson 和 Conway，1996）和 Clean（Plasmeijer，1998）也有类似的思想。
+ML 风格多态兼具强大的能力与简单的形式，在语言设计的诸多选择中恰到好处。将它与其他复杂的类型特性混合，却往往十分微妙。这方面最大的成功也许是对记录的类型重构的简洁处理，由 Wand（1987）提出，又由 Wand（1988、1989b）、Rémy（1989、1990、1992a、1992b、1998）及许多人进一步发展。其想法是引入一种叫作*行变量*的新变量，取值范围为由字段标签及相关类型组成的整“行”。利用简单形式的等式合一求解含行变量的约束集，见习题 22.5.6。Garrigue（1994）等人发展了处理变体类型的相关方法。这些技术又扩展到一般的类型类（Kaes，1988；Wadler 和 Blott，1989）、约束类型（Odersky、Sulzmann 和 Wehr，1999）与限定类型（Jones，1994b、1994a）。这些工作构成了 Haskell 类型类系统的基础（Hall 等，1996；Hudak 等，1992；Thompson，1999），Mercury（Somogyi、Henderson 和 Conway，1996）和 Clean（Plasmeijer，1998）也有类似的思想。
 
-Wells（1994）证明，第 23 章中更强的 impredicative polymorphism 的 type reconstruction 不可判定。实际上，这个系统的若干种 partial type reconstruction 也不可判定。§23.6 和 §23.8 将进一步讨论这些结果，以及把 ML 风格 type reconstruction 和 rank-2 polymorphism 等更强的多态形式结合起来的方法。
+Wells（1994）证明，第 23 章中更强的非直谓多态的类型重构不可判定。实际上，这个系统的若干种部分类型重构也不可判定。§23.6 和 §23.8 将进一步讨论这些结果，以及把 ML 风格类型重构和秩 2 多态等更强的多态形式结合起来的方法。
 
-对于 ML 风格 type reconstruction 与子类型的结合，已有一些可喜的初步结果（Aiken 和 Wimmers，1993；Eifrig、Smith 和 Trifonov，1995；Jagannathan 和 Wright，1995；Trifonov 和 Smith，1996；Odersky、Sulzmann 和 Wehr，1999；Flanagan 和 Felleisen，1997；Pottier，1997），但实用的检查器尚未广泛应用。
+对于 ML 风格类型重构与子类型的结合，已有一些可喜的初步结果（Aiken 和 Wimmers，1993；Eifrig、Smith 和 Trifonov，1995；Jagannathan 和 Wright，1995；Trifonov 和 Smith，1996；Odersky、Sulzmann 和 Wehr，1999；Flanagan 和 Felleisen，1997；Pottier，1997），但实用的检查器尚未广泛应用。
 
-已有工作表明，将 ML 风格 type reconstruction 扩展到递归类型（第 20 章）并没有重大困难（Huet，1975、1976）。相对于本章的算法，唯一显著的差别在合一的定义中，需要省略出现检查（它原本确保合一算法返回无环代换）。这样一来，为保证终止，还需修改合一算法所用的数据表示，使其保留共享，例如使用能够原地修改的指针结构（其中可能有环）。高性能实现中常用这类表示。
+已有工作表明，将 ML 风格类型重构扩展到递归类型（第 20 章）并没有重大困难（Huet，1975、1976）。相对于本章的算法，唯一显著的差别在合一的定义中，需要省略出现检查（它原本确保合一算法返回无环代换）。这样一来，为保证终止，还需修改合一算法所用的数据表示，使其保留共享，例如使用能够原地修改的指针结构（其中可能有环）。高性能实现中常用这类表示。
 
-另一方面，type reconstruction 与递归定义的项结合时，会遇到一个棘手问题，称为*多态递归*。ML 中递归函数定义有一条简单且没有问题的类型规则：在自身定义的主体中，递归函数只能单态使用（即所有递归调用都必须具有相同的参数类型和结果类型），但在程序的其余部分可以多态使用（以不同的参数和结果类型调用）。Mycroft（1984）和 Meertens（1983）为递归定义提出了多态类型规则，允许一个递归函数在自身主体中以不同类型实例化来递归调用。这个扩展常称为 Milner–Mycroft 演算。Henglein（1993）及独立工作的 Kfoury、Tiuryn 和 Urzyczyn（1993a）证明其 type reconstruction 问题不可判定。两份证明都依赖于（不受限制的）半合一问题的不可判定性，后者由 Kfoury、Tiuryn 和 Urzyczyn（1993b）证明。
+另一方面，类型重构与递归定义的项结合时，会遇到一个棘手问题，称为*多态递归*。ML 中递归函数定义有一条简单且没有问题的类型规则：在自身定义的主体中，递归函数只能单态使用（即所有递归调用都必须具有相同的参数类型和结果类型），但在程序的其余部分可以多态使用（以不同的参数和结果类型调用）。Mycroft（1984）和 Meertens（1983）为递归定义提出了多态类型规则，允许一个递归函数在自身主体中以不同类型实例化来递归调用。这个扩展常称为 Milner–Mycroft 演算。Henglein（1993）及独立工作的 Kfoury、Tiuryn 和 Urzyczyn（1993a）证明其类型重构问题不可判定。两份证明都依赖于（不受限制的）半合一问题的不可判定性，后者由 Kfoury、Tiuryn 和 Urzyczyn（1993b）证明。

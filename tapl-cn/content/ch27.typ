@@ -41,11 +41,11 @@ InstrCounterRep = {x: Ref Nat, a: Ref Nat};
 ▶ instrCounterClass : InstrCounterRep → (Source InstrCounter) → InstrCounter
 ```
 
-这里 self 参数的类型为 Source InstrCounter。为在构造 super 时把它传给 setCounterClass 充作 self，必须能将 Source InstrCounter 转换成 Source SetCounter。协变的构造子 Source 允许这种 coercion，不变的 Ref 则不允许。
+这里 self 参数的类型为 Source InstrCounter。为在构造 super 时把它传给 setCounterClass 充作 self，必须能将 Source InstrCounter 转换成 Source SetCounter。协变的构造子 Source 允许这种强制转换，不变的 Ref 则不允许。
 
 不过正如第 18.12 节末尾所说，此类模型的效率仍未达到最佳。同一个类的各个实例共用一套方法，因此希望在创建类时构造一次方法表，以后每次创建对象都能复用它。这样更贴近现实中面向对象语言的实现惯例。对象可通过一个指针访问所属类的数据结构，方法就存储在这个结构中。#footnote[实际上，现实中的面向对象语言还会更进一步。有一种实现只在每个类中保存本类新增的方法以及本类重新定义的父类方法。这样就不必为每个类构造一张完整的方法表。调用方法时，概念上可以从接收对象所属的实际类沿继承层次向上查找，直至找到方法定义。这样的动态查找给静态类型分析带来了难题，本章不再讨论。译注：作者在勘误中指出，这只是理解方法查找的简化模型，实际实现常用更高效的机制。]
 
-换个说法，上面各类的参数顺序（先实例变量，再 self）颠倒了。构造类的方法表需要 self，而实例变量记录 r 直到实际调用方法时才会用到。若把 self 放在首位，就能在收到 r 之前计算方法表。设想先对类作一次部分应用，把 self 传入，让这部分计算只发生一次。此后，只须分别传入各对象的实例变量记录，即可得到各自的方法记录。具体地说，希望将 setCounterClass 改写如下。
+换个说法，上面各类的参数顺序（先实例变量，再 self）颠倒了。构造类的方法表需要 self，而实例变量记录 $r$ 直到实际调用方法时才会用到。若把 self 放在首位，就能在收到 $r$ 之前计算方法表。设想先对类作一次部分应用，把 self 传入，让这部分计算只发生一次。此后，只须分别传入各对象的实例变量记录，即可得到各自的方法记录。具体地说，希望将 setCounterClass 改写如下。
 
 ```
    setCounterClass =
@@ -57,7 +57,7 @@ InstrCounterRep = {x: Ref Nat, a: Ref Nat};
 ▶ setCounterClass : (Source (CounterRep→SetCounter)) → CounterRep → SetCounter
 ```
 
-这个版本有三处显著变化。首先，它先接受 self，再接受 r。其次，self 所指向的值原是 SetCounter，现在则是类型为 CounterRep→SetCounter 的函数。这是第一处变化的必然结果，因为它必须与类返回的方法表的类型相同。第三，类体中每处 `!self` 都变成了 `(!self r)`，这是第二处变化的必然结果。
+这个版本有三处显著变化。首先，它先接受 self，再接受 $r$。其次，self 所指向的值原是 SetCounter，现在则是类型为 CounterRep→SetCounter 的函数。这是第一处变化的必然结果，因为它必须与类返回的方法表的类型相同。第三，类体中每处 `!self` 都变成了 `(!self r)`，这是第二处变化的必然结果。
 
 新计数器的实例化函数如下。
 
@@ -70,7 +70,7 @@ InstrCounterRep = {x: Ref Nat, a: Ref Nat};
 ▶ newSetCounter : Unit → SetCounter
 ```
 
-注意定义的前三行只在定义 newSetCounter 时求值一次。求值在末行的简单抽象处停下，此后可反复应用该抽象以创建对象。每次调用都为新的实例变量记录 r 分配存储，然后用 r 实例化方法表 m′，产生新对象。#footnote[译注：作者在第 411–416 页的勘误中修正了本章对效率的判断。每个类只计算一次的 m′ 是一个从状态到方法记录的函数。每次进行形如 `(!self r)` 的开放递归调用，仍会重新构造方法记录。因此这一编码实现了所需的类型与行为，开销却可能比第 18.12 节更高。]
+注意定义的前三行只在定义 newSetCounter 时求值一次。求值在末行的简单抽象处停下，此后可反复应用该抽象以创建对象。每次调用都为新的实例变量记录 $r$ 分配存储，然后用 $r$ 实例化方法表 $m'$，产生新对象。#footnote[译注：作者在第 411–416 页的勘误中修正了本章对效率的判断。每个类只计算一次的 $m'$ 是一个从状态到方法记录的函数。每次进行形如 `(!self r)` 的开放递归调用，仍会重新构造方法记录。因此这一编码实现了所需的类型与行为，开销却可能比第 18.12 节更高。]
 
 可惜经过这种重排，状态类型 CounterRep 出现在了逆变位置。试图定义 setCounterClass 的子类时，这一变化就会带来麻烦。
 
@@ -86,7 +86,7 @@ InstrCounterRep = {x: Ref Nat, a: Ref Nat};
 ▶ 错误：参数类型不匹配
 ```
 
-不匹配发生在 super 的定义处。我们用传给子类的同一个 self 来实例化超类 setCounterClass。然而当前的 self 引用的函数类型是 InstrCounterRep→InstrCounter，它不是 CounterRep→SetCounter 的子类型，因为函数参数类型逆变，此处本应有 `CounterRep <: InstrCounterRep`，而带有额外字段 a 的 InstrCounterRep 才是 CounterRep 的子类型。
+不匹配发生在 super 的定义处。我们用传给子类的同一个 self 来实例化超类 setCounterClass。然而当前的 self 引用的函数类型是 InstrCounterRep→InstrCounter，它不是 CounterRep→SetCounter 的子类型，因为函数参数类型逆变，此处本应有 `CounterRep <: InstrCounterRep`，而带有额外字段 $a$ 的 InstrCounterRep 才是 CounterRep 的子类型。
 
 再改写一次 setCounterClass，这次利用有界量化，就能解决这一难题。
 
@@ -101,7 +101,7 @@ InstrCounterRep = {x: Ref Nat, a: Ref Nat};
 ▶ setCounterClass : ∀R<:CounterRep. (Source (R→SetCounter)) → R → SetCounter
 ```
 
-这一改动放宽了 setCounterClass 对传入的 self 参数的要求。用拟人的说法，旧版 setCounterClass 向环境提出的要求是：“请传给我一个 self 参数，使它能接受 CounterRep 作为参数，我将用它构造一张同样要求 CounterRep 参数的方法表。”新版则说：“请告诉我正在构造的对象的表示类型 R。该类型至少要有 x 字段，因为我要使用它。再给我一个 self 的引用，使 self 接受 R 参数并返回一张方法表，其中至少要有 SetCounter 接口中的方法。这样我就会构造并返回另一张同类的方法表。”
+这一改动放宽了 setCounterClass 对传入的 self 参数的要求。用拟人的说法，旧版 setCounterClass 向环境提出的要求是：“请传给我一个 self 参数，使它能接受 CounterRep 作为参数，我将用它构造一张同样要求 CounterRep 参数的方法表。”新版则说：“请告诉我正在构造的对象的表示类型 $R$。该类型至少要有 $x$ 字段，因为我要使用它。再给我一个 self 的引用，使 self 接受 $R$ 参数并返回一张方法表，其中至少要有 SetCounter 接口中的方法。这样我就会构造并返回另一张同类的方法表。”
 
 在定义子类 instrCounterClass 时，这一改变的作用最为明显。
 
@@ -151,4 +151,4 @@ Source(InstrCounterRep→InstrCounter) <: Source(CounterRep→SetCounter)
 ▶ 1 : Nat
 ```
 
-*27.1　习题（推荐，★★★）*　新的类编码依赖于类型构造子 Source 的协变性。如果语言只有有界量化和不变的构造子 Ref，能否获得同样的效率，即给出操作行为相同且良类型的类编码？
+*27.1　习题〔推荐，★★★〕*　新的类编码依赖于类型构造子 Source 的协变性。如果语言只有有界量化和不变的构造子 Ref，能否获得同样的效率，即给出操作行为相同且良类型的类编码？□

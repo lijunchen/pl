@@ -66,7 +66,7 @@ $scripts(arrow.t)^d (dot)$　移位　#link(<tapl-6-2>)[79]
 
 \_　通配绑定子　#link(<tapl-4-1>)[46]、#link(<tapl-11-3>)[121]
 
-α-conversion，见 alpha-conversion　#link(<tapl-5-3>)[71]
+α-conversion，见 α 转换　#link(<tapl-5-3>)[71]
 
 缩写（abbreviations），另见派生形式
 
@@ -116,7 +116,7 @@ Algol-68　#link(<tapl-1-4>)[11]
 
 算法式子类型（algorithmic subtyping）　#link(<tapl-16>)[209]–#link(<tapl-16-1>)[213]、#link(<tapl-28-1>)[417]–#link(<tapl-28-8>)[436]
 
-algorithmic typing　#link(<tapl-16-2>)[213]–#link(<tapl-16-2>)[218]
+算法式定型（algorithmic typing）　#link(<tapl-16-2>)[213]–#link(<tapl-16-2>)[218]
 
 别名（aliasing）　#link(<tapl-13-1>)[155]–#link(<tapl-13-1>)[157]
 
@@ -126,7 +126,7 @@ algorithmic typing　#link(<tapl-16-2>)[213]–#link(<tapl-16-2>)[218]
 
 allsome 实现（allsome implementation）　#link(<tapl-25-1>)[381]–#link(<tapl-25-5>)[387]
 
-alpha-conversion　#link(<tapl-5-3>)[71]
+α 转换（alpha-conversion）　#link(<tapl-5-3>)[71]
 
 Amadio–Cardelli 递归子类型算法（Amadio-Cardelli algorithm for recursive subtyping）　#link(<tapl-21-10>)[309]–#link(<tapl-21-10>)[311]
 
@@ -164,7 +164,7 @@ arith 实现（arith implementation）　#link(<tapl-3-1>)[23]–#link(<tapl-4-2
 
 箭头类型（arrow types）　#link(<tapl-9-1>)[99]–#link(<tapl-9-1>)[100]
 
-type ascription，另见 cast　#link(<tapl-11-4>)[121]–#link(<tapl-11-4>)[123]、#link(<tapl-15-5>)[193]
+type ascription，另见类型转换　#link(<tapl-11-4>)[121]–#link(<tapl-11-4>)[123]、#link(<tapl-15-5>)[193]
 
 #h(1em)与子类型　#link(<tapl-15-5>)[193]–#link(<tapl-15-5>)[196]
 
@@ -272,7 +272,7 @@ c0、c1、c2 等（Church 数）　#link(<tapl-5-2>)[60]
 
 按名调用求值（call-by-name evaluation）　#link(<tapl-5-1>)[57]
 
-call-by-need 求值　#link(<tapl-5-1>)[57]
+按需调用求值　#link(<tapl-5-1>)[57]
 
 按值调用求值（call-by-value evaluation）　#link(<tapl-5-1>)[57]
 
@@ -288,7 +288,7 @@ call/cc，见 continuation
 
 笛卡尔积类型（cartesian product type）　#link(<tapl-11-6>)[126]–#link(<tapl-11-6>)[127]
 
-cast，另见 type ascription、coercion　#link(<tapl-15-5>)[193]–#link(<tapl-15-5>)[196]、#link(<tapl-19-1>)[247]–#link(<tapl-19-7>)[264]、#link(<tapl-23-7>)[357]
+类型转换（cast），另见 type ascription、强制转换　#link(<tapl-15-5>)[193]–#link(<tapl-15-5>)[196]、#link(<tapl-19-1>)[247]–#link(<tapl-19-7>)[264]、#link(<tapl-23-7>)[357]
 
 #h(1em)与抽象　#link(<tapl-15-5>)[194]
 
@@ -356,7 +356,7 @@ CLU　#link(<tapl-1-4>)[11]、#link(<tapl-26-6>)[408]
 
 关系的陪域（codomain of a relation）　#link(<tapl-2-1>)[16]
 
-子类型的 coercion 语义　#link(<tapl-15-6>)[200]–#link(<tapl-15-6>)[206]、#link(<tapl-17-3>)[224]
+子类型的强制转换语义　#link(<tapl-15-6>)[200]–#link(<tapl-15-6>)[206]、#link(<tapl-17-3>)[224]
 
 coherence　#link(<tapl-15-6>)[204]–#link(<tapl-15-6>)[206]
 
@@ -370,7 +370,7 @@ coherence　#link(<tapl-15-6>)[204]–#link(<tapl-15-6>)[206]
 
 组合子（combinator）　#link(<tapl-5-1>)[55]
 
-combinatory logic　#link(<tapl-6>)[76]
+组合子逻辑（combinatory logic）　#link(<tapl-6>)[76]
 
 完全归纳法（complete induction）　#link(<tapl-2-4>)[19]
 
@@ -380,7 +380,7 @@ completely bounded quantification　#link(<tapl-28-5>)[431]
 
 代换的复合（composition of substitutions）　#link(<tapl-22-1>)[318]
 
-compositionality　#link(<tapl-1-1>)[2]
+组合性（compositionality）　#link(<tapl-1-1>)[2]
 
 集合的描述法（comprehension notation for sets）　#link(<tapl-2-1>)[15]
 
@@ -402,7 +402,7 @@ $F$-consistent 集合（consistent set）　#link(<tapl-21-1>)[282]
 
 约束类型（constraint types）　#link(<tapl-22-8>)[337]
 
-constraint-based typing 的规则　#link(<tapl-22-3>)[321]–#link(<tapl-22-3>)[326]
+基于约束的定型的规则　#link(<tapl-22-3>)[321]–#link(<tapl-22-3>)[326]
 
 构造逻辑（constructive logic）　#link(<tapl-9-4>)[108]
 
@@ -472,9 +472,9 @@ Damas–Milner 多态（Damas-Milner polymorphism）　#link(<tapl-22-7>)[331]
 
 de Bruijn
 
-#h(1em)de Bruijn index　#link(<tapl-6>)[75]–#link(<tapl-6-3>)[81]、#link(<tapl-7-1>)[83]–#link(<tapl-7-4>)[88]、#link(<tapl-25-1>)[381]–#link(<tapl-25-5>)[387]
+#h(1em)de Bruijn 索引（de Bruijn index）　#link(<tapl-6>)[75]–#link(<tapl-6-3>)[81]、#link(<tapl-7-1>)[83]–#link(<tapl-7-4>)[88]、#link(<tapl-25-1>)[381]–#link(<tapl-25-5>)[387]
 
-#h(1em)de Bruijn level　#link(<tapl-6-3>)[81]
+#h(1em)de Bruijn 层级（de Bruijn level）　#link(<tapl-6-3>)[81]
 
 #h(1em)发音　#link(<tapl-6-1>)[76]
 
@@ -486,7 +486,7 @@ de Bruijn
 
 #h(1em)kernel $F_(<:)$ 子类型的可判定性　#link(<tapl-28-3>)[423]
 
-声明式子类型关系与 declarative typing　#link(<tapl-16-1>)[210]
+声明式子类型关系与声明式定型　#link(<tapl-16-1>)[210]
 
 下降链（decreasing chain）　#link(<tapl-2-2>)[18]
 
@@ -556,7 +556,7 @@ divergeT　#link(<tapl-11-11>)[145]
 
 域论（domain theory）　#link(<tapl-3-4>)[33]
 
-down-cast，见 cast
+向下转换（down-cast），见类型转换
 
 Dylan　#link(<tapl-18-1>)[226]
 
@@ -564,7 +564,7 @@ Dynamic 类型（Dynamic type）　#link(<tapl-11-11>)[142]
 
 动态分派（dynamic dispatch）　#link(<tapl-18-1>)[226]
 
-动态类型测试（dynamic type testing），见 cast
+动态类型测试（dynamic type testing），见类型转换
 
 动态类型（dynamic typing）　#link(<tapl-1-1>)[2]
 
@@ -656,7 +656,7 @@ subject expansion（expansion）　#link(<tapl-8-3>)[98]、#link(<tapl-9-3>)[108
 
 显式类型语言（explicitly typed languages）　#link(<tapl-9-2>)[101]
 
-ML 中 type reconstruction 的指数行为　#link(<tapl-22-7>)[334]
+ML 中类型重构的指数行为　#link(<tapl-22-7>)[334]
 
 type exposure　#link(<tapl-28-1>)[417]–#link(<tapl-28-1>)[418]
 
@@ -916,7 +916,7 @@ Haskell　#link(<tapl-1-2>)[6]、#link(<tapl-4>)[45]
 
 隐式类型语言（implicitly typed languages）　#link(<tapl-9-2>)[101]
 
-impredicative polymorphism　#link(<tapl-23-2>)[340]、#link(<tapl-23-10>)[360]–#link(<tapl-23-11>)[361]
+非直谓多态（impredicative polymorphism）　#link(<tapl-23-2>)[340]、#link(<tapl-23-10>)[360]–#link(<tapl-23-11>)[361]
 
 非纯语言特性（impure language features）　#link(<tapl-13-1>)[153]
 
@@ -936,7 +936,7 @@ impredicative polymorphism　#link(<tapl-23-2>)[340]、#link(<tapl-23-10>)[360]�
 
 归纳定义（inductive definitions）　#link(<tapl-3>)[23]–#link(<tapl-3-2>)[29]
 
-推断（inference），见 type reconstruction
+推断（inference），见类型重构
 
 推理规则（inference rules）　#link(<tapl-3-2>)[26]
 
@@ -1070,7 +1070,7 @@ $lambda_(<:)$，见带子类型的简单类型 λ 演算
 
 纯语言特性（language features, pure）　#link(<tapl-13>)[153]
 
-late binding，见对象的开放递归
+晚绑定（late binding），见对象的开放递归
 
 潜在类型系统（latent type system）　#link(<tapl-1-1>)[2]
 
@@ -1088,7 +1088,7 @@ let 多态（let-polymorphism）　#link(<tapl-22-7>)[331]–#link(<tapl-22-7>)[
 
 #h(1em)指数行为　#link(<tapl-22-7>)[334]
 
-de Bruijn level　#link(<tapl-6-3>)[81]
+de Bruijn 层级（de Bruijn level）　#link(<tapl-6-3>)[81]
 
 词法分析（lexical analysis）　#link(<tapl-5-1>)[53]
 
@@ -1136,7 +1136,7 @@ lfp 算法（lfp algorithm）　#link(<tapl-21-5>)[294]
 
 递归类型的 μ 记法（μ notation for recursive types）　#link(<tapl-21-8>)[299]–#link(<tapl-21-8>)[304]
 
-marshaling　#link(<tapl-19-3>)[252]、#link(<tapl-23-2>)[341]
+编组（marshaling）　#link(<tapl-19-3>)[252]、#link(<tapl-23-2>)[341]
 
 Martin-Löf 类型论（Martin-Löf type theory），见构造类型论
 
@@ -1174,13 +1174,13 @@ Mercury　#link(<tapl-22-8>)[338]
 
 #h(1em)多分派方法，见“多方法”词条
 
-#h(1em)method overriding　#link(<tapl-18-7>)[233]、#link(<tapl-19-7>)[264]
+#h(1em)方法覆盖（method overriding）　#link(<tapl-18-7>)[233]、#link(<tapl-19-7>)[264]
 
 Milner–Mycroft 演算（Milner-Mycroft Calculus）　#link(<tapl-22-8>)[338]
 
 最小类型（minimal types）　#link(<tapl-16-2>)[218]、#link(<tapl-28-2>)[418]–#link(<tapl-28-2>)[420]
 
-minimal typing
+最小定型（minimal typing）
 
 #h(1em)定理　#link(<tapl-28-2>)[419]
 
@@ -1232,7 +1232,7 @@ Modula-3　#link(<tapl-1-2>)[7]
 
 单型（monotype）　#link(<tapl-23-8>)[359]
 
-most general unifier，见 principal unifier　#link(<tapl-22-4>)[327]
+最一般合一子（most general unifier），见主合一子　#link(<tapl-22-4>)[327]
 
 主要采用函数式风格的语言（mostly functional languages）　#link(<tapl-13-1>)[153]
 
@@ -1254,7 +1254,7 @@ most general unifier，见 principal unifier　#link(<tapl-22-4>)[327]
 
 ν，见最大不动点
 
-无名形式（nameless form），见 de Bruijn index
+无名形式（nameless form），见 de Bruijn 索引
 
 命名上下文（naming context）　#link(<tapl-6-1>)[77]
 
@@ -1282,7 +1282,7 @@ NextGen　#link(<tapl-15-5>)[196]
 
 #h(1em)唯一性　#link(<tapl-3-5>)[39]
 
-normal order　#link(<tapl-5-1>)[56]
+正规序（normal order）　#link(<tapl-5-1>)[56]
 
 正规化（normalization）　#link(<tapl-12-1>)[149]–#link(<tapl-12-1>)[152]
 
@@ -1366,7 +1366,7 @@ Option 类型（Option type）　#link(<tapl-11-10>)[137]–#link(<tapl-11-10>)[
 
 #h(1em)有限重载　#link(<tapl-15-7>)[206]
 
-method overriding　#link(<tapl-18-7>)[233]
+方法覆盖（method overriding）　#link(<tapl-18-7>)[233]
 
 P(S)，S 的幂集（P(S)powerset of S）　#link(<tapl-2-1>)[15]
 
@@ -1386,7 +1386,7 @@ P(S)，S 的幂集（P(S)powerset of S）　#link(<tapl-2-1>)[15]
 
 #h(1em)多态　#link(<tapl-22-2>)[319]、#link(<tapl-23-2>)[340]
 
-parametricity　#link(<tapl-23-9>)[359]–#link(<tapl-23-9>)[360]
+参数性（parametricity）　#link(<tapl-23-9>)[359]–#link(<tapl-23-9>)[360]
 
 括号与抽象语法（parentheses and abstract syntax）　#link(<tapl-3-1>)[25]、#link(<tapl-5-1>)[52]
 
@@ -1462,7 +1462,7 @@ PolyJ　#link(<tapl-15-5>)[195]
 
 #h(1em)高阶多态　#link(<tapl-30-1>)[449]–#link(<tapl-30-5>)[466]
 
-#h(1em)predicativity 与 impredicativity　#link(<tapl-23-10>)[360]–#link(<tapl-23-11>)[361]
+#h(1em)直谓性与非直谓性　#link(<tapl-23-10>)[360]–#link(<tapl-23-11>)[361]
 
 #h(1em)内涵多态　#link(<tapl-23-2>)[340]
 
@@ -1470,13 +1470,13 @@ PolyJ　#link(<tapl-15-5>)[195]
 
 #h(1em)参数多态　#link(<tapl-23-1>)[339]–#link(<tapl-23-11>)[361]
 
-#h(1em)parametricity　#link(<tapl-23-9>)[359]–#link(<tapl-23-9>)[360]
+#h(1em)参数性（parametricity）　#link(<tapl-23-9>)[359]–#link(<tapl-23-9>)[360]
 
-#h(1em)predicative polymorphism　#link(<tapl-23-10>)[360]
+#h(1em)直谓多态（predicative polymorphism）　#link(<tapl-23-10>)[360]
 
 #h(1em)前束多态　#link(<tapl-23-8>)[359]
 
-#h(1em)rank-2 polymorphism　#link(<tapl-23-8>)[359]
+#h(1em)秩 2 多态　#link(<tapl-23-8>)[359]
 
 #h(1em)与引用共存的安全性问题　#link(<tapl-22-7>)[335]–#link(<tapl-22-7>)[336]
 
@@ -1504,7 +1504,7 @@ Church 数的前驱（predecessor for Church numerals）　#link(<tapl-5-2>)[62]
 
 谓词（predicate）　#link(<tapl-2-1>)[15]
 
-predicative polymorphism　#link(<tapl-23-10>)[360]–#link(<tapl-23-11>)[361]
+直谓多态（predicative polymorphism）　#link(<tapl-23-10>)[360]–#link(<tapl-23-11>)[361]
 
 前束多态（prenex polymorphism）　#link(<tapl-23-8>)[359]
 
@@ -1516,19 +1516,19 @@ predicative polymorphism　#link(<tapl-23-10>)[360]–#link(<tapl-23-11>)[361]
 
 求值时类型的保持（preservation of types during evaluation）　#link(<tapl-8-3>)[95]–#link(<tapl-8-3>)[98]、#link(<tapl-9-3>)[107]、#link(<tapl-13-5>)[168]、#link(<tapl-14-2>)[173]、#link(<tapl-15-3>)[189]、#link(<tapl-19-5>)[261]、#link(<tapl-23-5>)[353]、#link(<tapl-26-4>)[404]、#link(<tapl-30-3>)[457]
 
-type substitution 保持类型判断（preservation of typing under type substitution）　#link(<tapl-22-1>)[318]
+类型代换保持类型判断（preservation of typing under type substitution）　#link(<tapl-22-1>)[318]
 
 principal
 
-#h(1em)principal type　#link(<tapl-22-1>)[317]、#link(<tapl-22-5>)[329]–#link(<tapl-22-5>)[330]
+#h(1em)主类型（principal type）　#link(<tapl-22-1>)[317]、#link(<tapl-22-5>)[329]–#link(<tapl-22-5>)[330]
 
-#h(1em)principal type 定理　#link(<tapl-22-5>)[329]
+#h(1em)主类型定理　#link(<tapl-22-5>)[329]
 
-#h(1em)principal typing　#link(<tapl-22-8>)[337]
+#h(1em)主定型（principal typing）　#link(<tapl-22-8>)[337]
 
-#h(1em)principal unifier　#link(<tapl-22-4>)[327]
+#h(1em)主合一子（principal unifier）　#link(<tapl-22-4>)[327]
 
-principal solution　#link(<tapl-22-5>)[329]
+主解（principal solution）　#link(<tapl-22-5>)[329]
 
 安全替换原则（principle of safe substitution）　#link(<tapl-15-2>)[182]
 
@@ -1654,7 +1654,7 @@ Quest　#link(<tapl-1-4>)[11]、#link(<tapl-26-6>)[409]
 
 关系的值域（range of a relation）　#link(<tapl-2-1>)[16]
 
-rank-2 polymorphism　#link(<tapl-23-8>)[359]
+秩 2 多态　#link(<tapl-23-8>)[359]
 
 原始类型（raw type）　#link(<tapl-19-1>)[248]
 
@@ -1666,7 +1666,7 @@ recon 实现（recon implementation）　#link(<tapl-22-1>)[317]–#link(<tapl-2
 
 reconbase 实现（reconbase implementation）　#link(<tapl-22-6>)[330]
 
-reconstruction，见 type reconstruction
+reconstruction，见类型重构
 
 record kind　#link(<tapl-29-1>)[445]
 
@@ -1706,11 +1706,11 @@ record kind　#link(<tapl-29-1>)[445]
 
 #h(1em)子类型　#link(<tapl-21>)[281]–#link(<tapl-21-4>)[290]、#link(<tapl-21-7>)[298]–#link(<tapl-21-12>)[313]
 
-#h(1em)type reconstruction　#link(<tapl-21-12>)[313]、#link(<tapl-22-8>)[338]
+#h(1em)类型重构（type reconstruction）　#link(<tapl-21-12>)[313]、#link(<tapl-22-8>)[338]
 
 通过递归类型构造递归值（recursive values from recursive types）　#link(<tapl-20-1>)[273]
 
-redex　#link(<tapl-5-1>)[56]
+可约式（redex）　#link(<tapl-5-1>)[56]
 
 reduce 函数（reduce function）　#link(<tapl-5-2>)[63]
 
@@ -1736,7 +1736,7 @@ reduce 函数（reduce function）　#link(<tapl-5-2>)[63]
 
 反射（reflection）　#link(<tapl-15-5>)[196]、#link(<tapl-19-3>)[252]
 
-#h(1em)与 cast　#link(<tapl-15-5>)[196]
+#h(1em)与类型转换　#link(<tapl-15-5>)[196]
 
 自反闭包（reflexive closure）　#link(<tapl-2-2>)[17]
 
@@ -2384,13 +2384,13 @@ singleton kind　#link(<tapl-29-1>)[441]、#link(<tapl-29-1>)[445]、#link(<tapl
 
 Smalltalk　#link(<tapl-18-1>)[226]
 
-soundness，见安全性
+可靠性（soundness），见安全性
 
-soundness 与完备性　#link(<tapl-16-1>)[212]
+可靠性与完备性　#link(<tapl-16-1>)[212]
 
 #h(1em)算法式子类型关系　#link(<tapl-28-3>)[423]
 
-#h(1em)constraint typing　#link(<tapl-22-3>)[325]
+#h(1em)约束定型（constraint typing）　#link(<tapl-22-3>)[325]
 
 Source 和 Sink 构造子（Source and Sink constructors）　#link(<tapl-15-5>)[199]
 
@@ -2406,7 +2406,7 @@ Standard ML　#link(<tapl-preface-background>)[xvii]、#link(<tapl-1-2>)[7]、#l
 
 存储（store）　#link(<tapl-13>)[153]
 
-store typing　#link(<tapl-13-4>)[162]–#link(<tapl-13-4>)[165]
+存储定型（store typing）　#link(<tapl-13-4>)[162]–#link(<tapl-13-4>)[165]
 
 分层多态（stratified polymorphism）　#link(<tapl-23-10>)[360]
 
@@ -2448,11 +2448,11 @@ subject reduction，见保持性
 
 #h(1em)ML 实现　#link(<tapl-7-2>)[85]–#link(<tapl-7-2>)[87]
 
-#h(1em)type substitution　#link(<tapl-22-1>)[317]
+#h(1em)类型代换（type substitution）　#link(<tapl-22-1>)[317]
 
 替换引理（substitution lemma）　#link(<tapl-9-3>)[106]、#link(<tapl-13-5>)[168]、#link(<tapl-15-3>)[189]、#link(<tapl-30-3>)[453]
 
-类型中的 type substitution（substitution on types）　#link(<tapl-23-3>)[342]
+类型中的类型代换（substitution on types）　#link(<tapl-23-3>)[342]
 
 #h(1em)ML 实现　#link(<tapl-25-2>)[382]
 
@@ -2482,13 +2482,13 @@ Church 数的减法（subtraction of Church numerals）　#link(<tapl-5-2>)[62]
 
 #h(1em)与引用　#link(<tapl-15-5>)[199]–#link(<tapl-15-5>)[200]
 
-#h(1em)与 type reconstruction　#link(<tapl-22-8>)[338]、#link(<tapl-23-6>)[355]
+#h(1em)与类型重构　#link(<tapl-22-8>)[338]、#link(<tapl-23-6>)[355]
 
 #h(1em)与变体类型　#link(<tapl-15-5>)[196]–#link(<tapl-15-5>)[197]
 
 #h(1em)数组　#link(<tapl-15-5>)[198]–#link(<tapl-15-5>)[199]
 
-#h(1em)coercion 语义　#link(<tapl-15-6>)[200]–#link(<tapl-15-6>)[206]
+#h(1em)强制转换语义　#link(<tapl-15-6>)[200]–#link(<tapl-15-6>)[206]
 
 #h(1em)深度子类型　#link(<tapl-15-2>)[183]
 
@@ -2616,7 +2616,7 @@ Tarski–Knaster 不动点定理（Tarski-Knaster fixed point theorem）　#link
 
 #h(1em)ML 实现　#link(<tapl-4-1>)[46]、#link(<tapl-7>)[83]–#link(<tapl-7-1>)[85]
 
-#h(1em)无名形式，见 de Bruijn index
+#h(1em)无名形式，见 de Bruijn 索引
 
 #h(1em)大小　#link(<tapl-3-3>)[29]
 
@@ -2672,7 +2672,7 @@ treeof　#link(<tapl-21-8>)[300]
 
 tyarith 实现（tyarith implementation）　#link(<tapl-8-1>)[91]–#link(<tapl-8-3>)[98]
 
-typability　#link(<tapl-8-2>)[93]、#link(<tapl-9-5>)[109]–#link(<tapl-9-5>)[110]、#link(<tapl-23-6>)[354]–#link(<tapl-23-6>)[357]
+可定型性（typability）　#link(<tapl-8-2>)[93]、#link(<tapl-9-5>)[109]–#link(<tapl-9-5>)[110]、#link(<tapl-23-6>)[354]–#link(<tapl-23-6>)[357]
 
 类型抽象（type abstraction）　#link(<tapl-23-3>)[342]
 
@@ -2698,7 +2698,7 @@ typability　#link(<tapl-8-2>)[93]、#link(<tapl-9-5>)[109]–#link(<tapl-9-5>)[
 
 type exposure　#link(<tapl-28-1>)[417]–#link(<tapl-28-1>)[418]
 
-类型推断（type inference），见 type reconstruction
+类型推断（type inference），见类型重构
 
 类型名称（type names）　#link(<tapl-19-3>)[251]
 
@@ -2716,7 +2716,7 @@ type exposure　#link(<tapl-28-1>)[417]–#link(<tapl-28-1>)[418]
 
 #h(1em)子类型　#link(<tapl-31-1>)[467]–#link(<tapl-31-4>)[473]
 
-type reconstruction　#link(<tapl-22>)[317]–#link(<tapl-22-8>)[338]、#link(<tapl-23-6>)[354]–#link(<tapl-23-6>)[357]
+类型重构（type reconstruction）　#link(<tapl-22>)[317]–#link(<tapl-22-8>)[338]、#link(<tapl-23-6>)[354]–#link(<tapl-23-6>)[357]
 
 #h(1em)着色的局部类型推断　#link(<tapl-23-6>)[355]
 
@@ -2734,7 +2734,7 @@ type reconstruction　#link(<tapl-22>)[317]–#link(<tapl-22-8>)[338]、#link(<t
 
 类型方案（type scheme）　#link(<tapl-23-8>)[359]
 
-type substitution　#link(<tapl-22-1>)[317]
+类型代换（type substitution）　#link(<tapl-22-1>)[317]
 
 #h(1em)ML 实现　#link(<tapl-25-2>)[382]
 
@@ -2800,7 +2800,7 @@ typecase　#link(<tapl-23-2>)[341]
 
 #h(1em)在推导上定义的语义　#link(<tapl-9-7>)[111]、#link(<tapl-15-6>)[200]–#link(<tapl-15-6>)[206]
 
-typing relation　#link(<tapl-8-2>)[92]–#link(<tapl-8-2>)[95]、#link(<tapl-9-2>)[100]–#link(<tapl-9-2>)[103]
+定型关系（typing relation）　#link(<tapl-8-2>)[92]–#link(<tapl-8-2>)[95]、#link(<tapl-9-2>)[100]–#link(<tapl-9-2>)[103]
 
 #h(1em)算法　#link(<tapl-16-2>)[213]–#link(<tapl-16-2>)[218]
 
@@ -2810,9 +2810,9 @@ typing relation　#link(<tapl-8-2>)[92]–#link(<tapl-8-2>)[95]、#link(<tapl-9-
 
 不可判定性（undecidability）
 
-#h(1em)系统 F 的 full type reconstruction　#link(<tapl-23-6>)[354]
+#h(1em)系统 F 的完全类型重构　#link(<tapl-23-6>)[354]
 
-#h(1em)系统 F 的 partial type reconstruction　#link(<tapl-23-6>)[354]
+#h(1em)系统 F 的部分类型重构　#link(<tapl-23-6>)[354]
 
 #h(1em)系统 $F_(<:)$ 的子类型判定　#link(<tapl-28-5>)[427]–#link(<tapl-28-5>)[431]
 
@@ -2854,7 +2854,7 @@ untyped 实现（untyped implementation）　#link(<tapl-7-1>)[83]–#link(<tapl
 
 #h(1em)用递归类型表示　#link(<tapl-20-1>)[273]–#link(<tapl-20-1>)[275]
 
-up-cast，见 cast
+向上转换（up-cast），见类型转换
 
 多态更新（update, polymorphic）　#link(<tapl-32-7>)[482]–#link(<tapl-32-7>)[485]
 

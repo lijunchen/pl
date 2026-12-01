@@ -100,7 +100,7 @@ s := 82;
 
 称引用 `r` 和 `s` 是同一单元的*别名*。
 
-*13.1.1　习题［★］*　画出类似的图，展示表达式 `a = {ref 0, ref 0}` 和 `b = (λx:Ref Nat. {x,x}) (ref 0)` 的求值效果。
+*13.1.1　习题〔★〕*　画出类似的图，展示表达式 `a = {ref 0, ref 0}` 和 `b = (λx:Ref Nat. {x,x}) (ref 0)` 的求值效果。□
 
 === 共享状态
 
@@ -171,12 +171,13 @@ update = λa:NatArray. λm:Nat. λv:Nat.
 ▶ update : NatArray → Nat → Nat → Unit
 ```
 
-*13.1.2　习题［★★］*　若用下面这种更紧凑的写法定义 `update`，它的行为还会相同吗？
+*13.1.2　习题〔★★〕*　若用下面这种更紧凑的写法定义 `update`，它的行为还会相同吗？
 
 ```
 update = λa:NatArray. λm:Nat. λv:Nat.
            a := (λn:Nat. if equal m n then v else (!a) n);
 ```
+□
 
 如果被引用的值本身又含有其他引用，这种引用也很有用，可用来定义可变列表和可变树等数据结构。（这种结构通常还涉及第 20 章将介绍的递归类型。）
 
@@ -184,7 +185,7 @@ update = λa:NatArray. λm:Nat. λv:Nat.
 
 在着手形式化之前，我们还应当谈一谈存储释放。我们没有提供在引用单元用完后将其释放的原语。和 ML、Java 等许多现代语言一样，我们依靠运行时系统执行垃圾回收，收集并重新利用程序已经无法到达的单元。这不仅仅是语言设计上的偏好。有了显式的释放操作，类型安全极难保证。原因就是人们熟知的悬空引用问题。分配一个存数的单元，将指向它的引用保存在某个数据结构中，使用一段时间后释放它，然后又分配一个存布尔值的新单元，这时两次分配就可能用到同一块存储。现在我们对同一存储单元可能有两个名字，一个具有类型 `Ref Nat`，另一个具有类型 `Ref Bool`。
 
-*13.1.3　习题［★★］*　说明这样做如何导致类型安全遭到破坏。
+*13.1.3　习题〔★★〕*　说明这样做如何导致类型安全遭到破坏。□
 
 == 13.2　定型 <tapl-13-2>
 
@@ -267,11 +268,11 @@ $ frac(l in.not op("dom")(mu), "ref" space v_1 bar.v mu arrow.long l bar.v (mu, 
 
 注意，这些求值规则没有执行任何垃圾回收。我们允许存储随着求值的进行而无限增长。这不会影响求值结果的正确性（毕竟，“垃圾”的定义正是再也无法到达、因而无法再对求值起作用的存储部分）。不过，朴素实现的求值器有时会耗尽内存，而设计更精良的求值器可以重新利用其内容已变成垃圾的位置，从而继续运行。
 
-*13.3.1　习题［★★★］*　怎样细化求值规则来模拟垃圾回收？为论证这项改动是正确的，还需要证明什么定理？
+*13.3.1　习题〔★★★〕*　怎样细化求值规则来模拟垃圾回收？为论证这项改动是正确的，还需要证明什么定理？□
 
-== 13.4　store typing <tapl-13-4>
+== 13.4　存储定型 <tapl-13-4>
 
-为了容纳引用，我们已经扩展了语法和求值规则。接下来要为新构造写出定型规则，并验证这些规则满足 soundness。核心问题自然是，“位置的类型是什么？”
+为了容纳引用，我们已经扩展了语法和求值规则。接下来要为新构造写出定型规则，并验证这些规则满足可靠性。核心问题自然是，“位置的类型是什么？”
 
 求值一个包含具体位置的项时，结果的类型依赖于初始存储的内容。例如，在存储 $(l_1 arrow.bar "unit", l_2 arrow.bar "unit")$ 中求值 $!l_2$，结果是 `unit`。若在存储 $(l_1 arrow.bar "unit", l_2 arrow.bar lambda x : "Unit" . x)$ 中求值同一项，结果则是 `λx:Unit.x`。对于前一个存储，位置 $l_2$ 中的值具有类型 `Unit`，对于后一个，它具有类型 `Unit→Unit`。由此，自然可以先尝试写出如下位置定型规则。
 
@@ -279,7 +280,7 @@ $ frac(Gamma tack.r mu(l) : T_1, Gamma tack.r l : "Ref" space T_1) $
 
 也就是说，若要求位置 $l$ 的类型，先在存储中查出 $l$ 的当前内容，再算出这个内容的类型 $T_1$，位置的类型随即为 `Ref` $T_1$。
 
-从这里出发，还需再走一步才能使整个系统一致。项的类型一旦依赖于存储，typing relation 就从上下文、项、类型三者间的三元关系变成了上下文、存储、项、类型四者间的四元关系。直观地说，计算项的类型时，存储也是环境的一部分，因此将它写在转门符号的左边，记作 $Gamma bar.v mu tack.r t : T$。此时引用的定型规则变为
+从这里出发，还需再走一步才能使整个系统一致。项的类型一旦依赖于存储，定型关系就从上下文、项、类型三者间的三元关系变成了上下文、存储、项、类型四者间的四元关系。直观地说，计算项的类型时，存储也是环境的一部分，因此将它写在转门符号的左边，记作 $Gamma bar.v mu tack.r t : T$。此时引用的定型规则变为
 
 $ frac(Gamma bar.v mu tack.r mu(l) : T_1, Gamma bar.v mu tack.r l : "Ref" space T_1), $
 
@@ -306,25 +307,25 @@ $ frac(Gamma bar.v mu tack.r mu(l) : T_1, Gamma bar.v mu tack.r l : "Ref" space 
 
 因为求 $l_2$ 的类型需要先求 $l_1$ 的类型，而这又涉及 $l_2$，如此循环。循环引用结构确实会在实践中出现（例如构造双向链表时），我们希望类型系统能够处理它们。
 
-*13.4.1　习题［★］*　能否找到一个项，使其求值过程恰好创建出上述循环存储？
+*13.4.1　习题〔★〕*　能否找到一个项，使其求值过程恰好创建出上述循环存储？□
 
-两个问题有同一个起因。按这条规则，项中每次提到一个位置，都要重算它的类型。直观而言，这应当是多余的。创建位置时，我们知道存入的初值的类型。此后尽管可能会向这个位置存入别的值，它们却总是与初值同型。换句话说，对于存储中的每个位置，我们心中都有一个唯一确定的类型，在分配该位置时就已固定。把这些预期的类型汇集起来，就得到一个 *store typing*，即从位置到类型的有限映射。用元变量 $Sigma$ 表示这样的映射。
+两个问题有同一个起因。按这条规则，项中每次提到一个位置，都要重算它的类型。直观而言，这应当是多余的。创建位置时，我们知道存入的初值的类型。此后尽管可能会向这个位置存入别的值，它们却总是与初值同型。换句话说，对于存储中的每个位置，我们心中都有一个唯一确定的类型，在分配该位置时就已固定。把这些预期的类型汇集起来，就得到一个*存储定型*，即从位置到类型的有限映射。用元变量 $Sigma$ 表示这样的映射。
 
-假设给定 store typing $Sigma$，它描述某项 $t$ 所要在其中求值的存储 $mu$。我们就可以仅用 $Sigma$ 算出 $t$ 的结果类型，而不必直接查看 $mu$。例如，若 $Sigma$ 为 $(l_1 arrow.bar "Unit", l_2 arrow.bar "Unit" arrow "Unit")$，就能立即推断 $!l_2$ 的类型为 `Unit→Unit`。更一般地，可以用 store typing 重新表述位置的定型规则。
+假设给定存储定型 $Sigma$，它描述某项 $t$ 所要在其中求值的存储 $mu$。我们就可以仅用 $Sigma$ 算出 $t$ 的结果类型，而不必直接查看 $mu$。例如，若 $Sigma$ 为 $(l_1 arrow.bar "Unit", l_2 arrow.bar "Unit" arrow "Unit")$，就能立即推断 $!l_2$ 的类型为 `Unit→Unit`。更一般地，可以用存储定型重新表述位置的定型规则。
 
 $ frac(Sigma(l) = T_1, Gamma bar.v Sigma tack.r l : "Ref" space T_1) quad ("T-Loc") $
 
-typing relation 仍是四元关系，只是原来表示存储的参数现在改为 store typing。其余定型规则也要加上这一参数。
+定型关系仍是四元关系，只是原来表示存储的参数现在改为存储定型。其余定型规则也要加上这一参数。
 
-当然，只有求值时使用的具体存储确实符合类型检查时假定的 store typing，这些规则才能准确预言求值的结果。这一前提与此前各个演算中自由变量的情形完全对应。替换引理（9.3.8）保证，若 $Gamma tack.r t : T$，则可以用 $Gamma$ 中所列类型的值代替 $t$ 中的自由变量，从而得到类型为 $T$ 的闭项。根据类型保持性定理（9.3.9），该闭项只要能求出最终结果，其类型就是 $T$。§13.5 将说明如何对存储与 store typing 形式化类似的直观认识。
+当然，只有求值时使用的具体存储确实符合类型检查时假定的存储定型，这些规则才能准确预言求值的结果。这一前提与此前各个演算中自由变量的情形完全对应。替换引理（9.3.8）保证，若 $Gamma tack.r t : T$，则可以用 $Gamma$ 中所列类型的值代替 $t$ 中的自由变量，从而得到类型为 $T$ 的闭项。根据类型保持性定理（9.3.9），该闭项只要能求出最终结果，其类型就是 $T$。§13.5 将说明如何对存储与存储定型形式化类似的直观认识。
 
-最后请注意，对程序员实际写下的项做类型检查时，无需费力猜测该使用哪一个 store typing。如前所述，具体的位置常量只会出现在求值的中间结果，而程序员编写程序的语言没有这些常量。因此，对程序员的项做类型检查时，store typing 取空即可。求值过程中每创建一个新位置，只要查看写入新单元的初值类型，总能看出应该怎样扩展 store typing。下面的类型保持性定理（13.5.3）把这一直观认识形式化。
+最后请注意，对程序员实际写下的项做类型检查时，无需费力猜测该使用哪一个存储定型。如前所述，具体的位置常量只会出现在求值的中间结果，而程序员编写程序的语言没有这些常量。因此，对程序员的项做类型检查时，存储定型取空即可。求值过程中每创建一个新位置，只要查看写入新单元的初值类型，总能看出应该怎样扩展存储定型。下面的类型保持性定理（13.5.3）把这一直观认识形式化。
 
 处理了位置，其他新语法形式的定型规则就很直接了。创建指向类型为 $T_1$ 的值的引用时，引用本身的类型为 `Ref` $T_1$。
 
 $ frac(Gamma bar.v Sigma tack.r t_1 : T_1, Gamma bar.v Sigma tack.r "ref" space t_1 : "Ref" space T_1) quad ("T-Ref") $
 
-这条规则沿用原来的 store typing，因为新位置的名字要到运行时才能确定，而 $Sigma$ 只记录已经分配的单元及其类型之间的关联。
+这条规则沿用原来的存储定型，因为新位置的名字要到运行时才能确定，而 $Sigma$ 只记录已经分配的单元及其类型之间的关联。
 
 反过来，若 $t_1$ 求值为类型是 `Ref` $T_11$ 的位置，则对 $t_1$ 解引用一定得到一个类型为 $T_11$ 的值。
 
@@ -346,7 +347,7 @@ $ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma ta
   [$T ::= $], [类型], [$T arrow T$], [函数类型], [`Unit`], [单位类型], [`Ref` $T$], [引用单元类型],
   [$Gamma ::= $], [上下文], [$emptyset$], [空上下文], [$Gamma, x : T$], [项变量绑定],
   [$mu ::= $], [存储], [$emptyset$], [空存储], [$mu, l = v$], [位置绑定],
-  [$Sigma ::= $], [store typing], [$emptyset$], [空的 store typing], [$Sigma, l : T$], [给位置指定类型],
+  [$Sigma ::= $], [存储定型], [$emptyset$], [空的存储定型], [$Sigma, l : T$], [给位置指定类型],
 )
 
 *求值*　$t bar.v mu arrow.long t' bar.v mu'$
@@ -377,46 +378,46 @@ $ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma ta
 
 本章最后要检查，在带引用的演算中，标准的类型安全性质依然成立。进展性定理（“良类型项不会卡住”）的表述和证明几乎与原先相同（参见 13.5.7），只需在证明中增加几个处理新构造的简单情形。保持性定理更有意思，先来看它。
 
-我们已经给求值关系增添了初始和最终存储，又给 typing relation 增添了 store typing，保持性的表述也必须加入这些参数。不过，光加上存储和 store typing，丝毫不提它们之间的关系，显然行不通。
+我们已经给求值关系增添了初始和最终存储，又给定型关系增添了存储定型，保持性的表述也必须加入这些参数。不过，光加上存储和存储定型，丝毫不提它们之间的关系，显然行不通。
 
 #quote[若 $Gamma bar.v Sigma tack.r t : T$ 且 $t bar.v mu arrow.long t' bar.v mu'$，则 $Gamma bar.v Sigma tack.r t':T$。（错！）]
 
 如果依据关于存储中各值类型的一组假设检查类型，求值时的存储却违反这些假设，后果将是灾难性的。我们需要的约束如下。
 
-*13.5.1　定义*　若 $op("dom")(mu) = op("dom")(Sigma)$ 且对每个 $l in op("dom")(mu)$ 有 $Gamma bar.v Sigma tack.r mu(l) : Sigma(l)$，就称存储 $mu$ 相对于定型上下文 $Gamma$ 和 store typing $Sigma$ 是良类型的，记作 $Gamma bar.v Sigma tack.r mu$。
+*13.5.1　定义*　若 $op("dom")(mu) = op("dom")(Sigma)$ 且对每个 $l in op("dom")(mu)$ 有 $Gamma bar.v Sigma tack.r mu(l) : Sigma(l)$，就称存储 $mu$ 相对于定型上下文 $Gamma$ 和存储定型 $Sigma$ 是良类型的，记作 $Gamma bar.v Sigma tack.r mu$。□
 
-直观地说，若存储中每个位置上的值都具有 $Sigma$ 为该位置指定的类型，存储 $mu$ 就与 store typing $Sigma$ 一致。
+直观地说，若存储中每个位置上的值都具有 $Sigma$ 为该位置指定的类型，存储 $mu$ 就与存储定型 $Sigma$ 一致。
 
-*13.5.2　习题［★★］*　能否找到一个上下文 $Gamma$、一个存储 $mu$ 和两个不同的 store typing $Sigma_1, Sigma_2$，使得 $Gamma bar.v Sigma_1 tack.r mu$ 和 $Gamma bar.v Sigma_2 tack.r mu$ 都成立？
+*13.5.2　习题〔★★〕*　能否找到一个上下文 $Gamma$、一个存储 $mu$ 和两个不同的存储定型 $Sigma_1, Sigma_2$，使得 $Gamma bar.v Sigma_1 tack.r mu$ 和 $Gamma bar.v Sigma_2 tack.r mu$ 都成立？□
 
 现在可以表述一个更接近所需保持性性质的命题。
 
 #quote[若 $Gamma bar.v Sigma tack.r t : T$，$t bar.v mu arrow.long t' bar.v mu'$，且 $Gamma bar.v Sigma tack.r mu$，则 $Gamma bar.v Sigma tack.r t':T$。（接近了。）]
 
-除了分配规则 E-RefV，这一命题适用于所有求值规则。问题在于，分配会产生一个定义域更大的存储，使上述结论失效。E-RefV 为新位置 $l$ 在 $mu'$ 中建立绑定，求值结果 $t'$ 就是 $l$。由于 $l$ 不在原 store typing $Sigma$ 的定义域中，无法用 $Sigma$ 为这个结果定型。
+除了分配规则 E-RefV，这一命题适用于所有求值规则。问题在于，分配会产生一个定义域更大的存储，使上述结论失效。E-RefV 为新位置 $l$ 在 $mu'$ 中建立绑定，求值结果 $t'$ 就是 $l$。由于 $l$ 不在原存储定型 $Sigma$ 的定义域中，无法用 $Sigma$ 为这个结果定型。
 
-显然，既然存储的规模在求值时可能增大，store typing 也应获准增大。这样便得到类型保持性的最终表述。
+显然，既然存储的规模在求值时可能增大，存储定型也应获准增大。这样便得到类型保持性的最终表述。
 
-*13.5.3　定理［保持性］*　若 $Gamma bar.v Sigma tack.r t : T$，$Gamma bar.v Sigma tack.r mu$，且 $t bar.v mu arrow.long t' bar.v mu'$，则存在 $Sigma' supset.eq Sigma$ 使得
-$ Gamma bar.v Sigma' tack.r t':T quad "且" quad Gamma bar.v Sigma' tack.r mu'. $
+*13.5.3　定理〔保持性〕*　若 $Gamma bar.v Sigma tack.r t : T$，$Gamma bar.v Sigma tack.r mu$，且 $t bar.v mu arrow.long t' bar.v mu'$，则存在 $Sigma' supset.eq Sigma$ 使得
+$ Gamma bar.v Sigma' tack.r t':T quad "且" quad Gamma bar.v Sigma' tack.r mu'. $ □
 
 注意，保持性定理仅断言存在某个 $Sigma' supset.eq Sigma$（即它在所有旧位置上都与 $Sigma$ 一致），使新项 $t'$ 相对于 $Sigma'$ 良类型，并没有准确给出 $Sigma'$ 的取值。当然，直观上很清楚，$Sigma'$ 要么就是 $Sigma$，要么恰好是 $(Sigma, l arrow.bar T_1)$，其中 $l$ 是新分配的位置（$mu'$ 的定义域中的新元素），$T_1$ 是扩展存储 $(mu, l arrow.bar v_1)$ 中绑定到 $l$ 的初值的类型。但把这一点明写出来会让定理更复杂，而无助于应用它。上面较弱的形式已经足以反复使用（因为它的结论蕴含下一次所需的假设），从而推出任何求值步骤序列都保持良类型性。再结合进展性，就得到通常的保证，即“良类型程序不会出错”。
 
 要证保持性，还需几个技术性引理。第一条只需对标准替换引理（9.3.8）稍加扩展。
 
-*13.5.4　引理［替换］*　若 $Gamma, x : S bar.v Sigma tack.r t : T$ 且 $Gamma bar.v Sigma tack.r s : S$，则 $Gamma bar.v Sigma tack.r [x arrow.bar s]t : T$。
+*13.5.4　引理〔替换〕*　若 $Gamma, x : S bar.v Sigma tack.r t : T$ 且 $Gamma bar.v Sigma tack.r s : S$，则 $Gamma bar.v Sigma tack.r [x arrow.bar s]t : T$。□
 
 *证明*　同引理 9.3.8。□
 
-下一条说明，用类型恰当的新值替换存储中某单元的内容，得到的存储仍然符合原来的 store typing。
+下一条说明，用类型恰当的新值替换存储中某单元的内容，得到的存储仍然符合原来的存储定型。
 
-*13.5.5　引理*　若 $Gamma bar.v Sigma tack.r mu$，$Sigma(l) = T$，且 $Gamma bar.v Sigma tack.r v : T$，则 $Gamma bar.v Sigma tack.r [l arrow.bar v]mu$。
+*13.5.5　引理*　若 $Gamma bar.v Sigma tack.r mu$，$Sigma(l) = T$，且 $Gamma bar.v Sigma tack.r v : T$，则 $Gamma bar.v Sigma tack.r [l arrow.bar v]mu$。□
 
 *证明*　由 $Gamma bar.v Sigma tack.r mu$ 的定义即得。□
 
-最后需要一条关于存储的弱化引理。若扩充 store typing，为新位置指定类型，原先可定型的项仍具有原来的类型。
+最后需要一条关于存储的弱化引理。若扩充存储定型，为新位置指定类型，原先可定型的项仍具有原来的类型。
 
-*13.5.6　引理*　若 $Gamma bar.v Sigma tack.r t : T$ 且 $Sigma' supset.eq Sigma$，则 $Gamma bar.v Sigma' tack.r t : T$。
+*13.5.6　引理*　若 $Gamma bar.v Sigma tack.r t : T$ 且 $Sigma' supset.eq Sigma$，则 $Gamma bar.v Sigma' tack.r t : T$。□
 
 *证明*　容易用归纳法证明。□
 
@@ -424,15 +425,15 @@ $ Gamma bar.v Sigma' tack.r t':T quad "且" quad Gamma bar.v Sigma' tack.r mu'. 
 
 *13.5.3 的证明*　对求值推导直接做归纳，使用上述引理和定型规则的反演性质（对 9.3.1 的直接扩展）。□
 
-进展性定理（9.3.5）的表述也必须扩展，以容纳存储和 store typing。
+进展性定理（9.3.5）的表述也必须扩展，以容纳存储和存储定型。
 
-*13.5.7　定理［进展性］*　设 $t$ 是良类型闭项（即对某些 $T$ 和 $Sigma$ 有 $emptyset bar.v Sigma tack.r t : T$）。则 $t$ 或者是值，或者对任意满足 $emptyset bar.v Sigma tack.r mu$ 的存储 $mu$，都存在项 $t'$ 和存储 $mu'$ 使得 $t bar.v mu arrow.long t' bar.v mu'$。
+*13.5.7　定理〔进展性〕*　设 $t$ 是良类型闭项（即对某些 $T$ 和 $Sigma$ 有 $emptyset bar.v Sigma tack.r t : T$）。则 $t$ 或者是值，或者对任意满足 $emptyset bar.v Sigma tack.r mu$ 的存储 $mu$，都存在项 $t'$ 和存储 $mu'$ 使得 $t bar.v mu arrow.long t' bar.v mu'$。□
 
 *证明*　仿照 9.3.5，对定型推导直接做归纳。（典范形式引理 9.3.4 需增加两个情形，说明 `Ref T` 类型的值全都是位置，以及 `Unit` 类型的值全都是 `unit`。）□
 
-*13.5.8　习题［推荐，★★★］*　本章演算中的每个良类型项都可正规化吗？若是，请证明。若否，请在当前的演算中（再加上数和布尔值）写出一个良类型的阶乘函数。
+*13.5.8　习题〔推荐，★★★〕*　本章演算中的每个良类型项都可正规化吗？若是，请证明。若否，请在当前的演算中（再加上数和布尔值）写出一个良类型的阶乘函数。□
 
-== 13.6　文献说明 <tapl-13-6>
+== 13.6　注记 <tapl-13-6>
 
 本章的表述改编自 Harper（1994，1996）。Wright 和 Felleisen（1994）采用了相近的叙述方式。
 

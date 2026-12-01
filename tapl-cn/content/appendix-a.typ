@@ -52,11 +52,11 @@ $ frac(t --> t', t -->^* t') quad quad t -->^* t quad quad frac(t -->^* t' quad 
 
 *3.5.14　解*<tapl-sol-3-5-14>　对 $t$ 的结构作归纳。
 
-*情形　$t$ 是值。* 每个值都是正规形，故此情形不可能发生。
+*情形　$t$ 是值。*每个值都是正规形，故此情形不可能发生。
 
-*情形　$t="succ" t_1$。* 查看求值规则，只有 E-Succ 可能推出 $t --> t'$ 和 $t --> t''$。其余规则左侧的最外层构造子都不是 `succ`。因此必有两个子推导，其结论分别为 $t_1 --> t'_1$ 和 $t_1 --> t''_1$。因为 $t_1$ 是 $t$ 的子项，归纳假设给出 $t'_1=t''_1$，所以 $"succ" t'_1="succ" t''_1$，即所要证。
+*情形　$t="succ" t_1$。*查看求值规则，只有 E-Succ 可能推出 $t --> t'$ 和 $t --> t''$。其余规则左侧的最外层构造子都不是 `succ`。因此必有两个子推导，其结论分别为 $t_1 --> t'_1$ 和 $t_1 --> t''_1$。因为 $t_1$ 是 $t$ 的子项，归纳假设给出 $t'_1=t''_1$，所以 $"succ" t'_1="succ" t''_1$，即所要证。
 
-*情形　$t="pred" t_1$。* 有三条求值规则可能将 $t$ 归约到 $t'$ 和 $t''$，即 E-Pred、E-PredZero 和 E-PredSucc。但这三条规则互不重叠。如果 $t$ 匹配一条规则的左侧，就一定不匹配另两条。例如，若可以使用 E-Pred，则 $t_1$ 一定不是值，特别地，它不是 $0$ 或 $"succ" v$。于是，$t --> t'$ 和 $t --> t''$ 必定用的是同一条规则。若用 E-Pred，和上一种情形一样应用归纳假设即可。若用 E-PredZero 或 E-PredSucc，则结论立即成立。
+*情形　$t="pred" t_1$。*有三条求值规则可能将 $t$ 归约到 $t'$ 和 $t''$，即 E-Pred、E-PredZero 和 E-PredSucc。但这三条规则互不重叠。如果 $t$ 匹配一条规则的左侧，就一定不匹配另两条。例如，若可以使用 E-Pred，则 $t_1$ 一定不是值，特别地，它不是 $0$ 或 $"succ" v$。于是，$t --> t'$ 和 $t --> t''$ 必定用的是同一条规则。若用 E-Pred，和上一种情形一样应用归纳假设即可。若用 E-PredZero 或 E-PredSucc，则结论立即成立。
 
 其余情形类似。
 
@@ -76,15 +76,15 @@ $ frac(t --> t', t -->^* t') quad quad t -->^* t quad quad frac(t -->^* t' quad 
 
 *证明*　对 $g$ 的结构作归纳。
 
-*情形　$g$ 是 `true`、`false` 或 0。* 不可能，因为假设了 $g$ 已卡住。
+*情形　$g$ 是 `true`、`false` 或 0。*不可能，因为假设了 $g$ 已卡住。
 
-*情形　$g="if" g_1 "then" g_2 "else" g_3$。* 由于 $g$ 已卡住，$g_1$ 必为正规形，否则可以应用 E-If。它显然也不可能是 `true` 或 `false`，否则可以应用 E-IfTrue 或 E-IfFalse，$g$ 就没有卡住。考虑其余情况。
+*情形　$g="if" g_1 "then" g_2 "else" g_3$。*由于 $g$ 已卡住，$g_1$ 必为正规形，否则可以应用 E-If。它显然也不可能是 `true` 或 `false`，否则可以应用 E-IfTrue 或 E-IfFalse，$g$ 就没有卡住。考虑其余情况。
 
 - 若 $g_1="if" g_(11) "then" g_(12) "else" g_(13)$，则由于 $g_1$ 是正规形且显然不是值，它也已卡住。归纳假设给出 $g_1 (arrow.r^w)^* "wrong"$。借此可构造 $g (arrow.r^w)^* "if wrong then" g_2 "else" g_3$ 的推导。最后应用一次 E-If-Wrong，即得所需的 $g (arrow.r^w)^* "wrong"$。
 - 若 $g_1="succ" g_(11)$ 且 $g_(11)$ 是数值，则 $g_1$ 属于 `badbool`，由 E-If-Wrong 立即得到 $g arrow.r^w "wrong"$。否则，按定义 $g_1$ 已卡住，归纳假设给出 $g_1 (arrow.r^w)^* "wrong"$。将这些步骤逐一提升到条件位置，可得 $g (arrow.r^w)^* "if wrong then" g_2 "else" g_3$。再用 E-If-Wrong 即得 $g (arrow.r^w)^* "wrong"$。#footnote[原书误将中间项写作 `succ wrong`，并在末步使用 E-Succ-Wrong。]
 - 其余子情形类似。
 
-*情形　$g="succ" g_1$。* 由于 $g$ 已卡住，根据值的定义，$g_1$ 必为正规形且不是数值。可能有两种情况：$g_1$ 是 `true` 或 `false`，或者 $g_1$ 自身不是值，因而也已卡住。第一种情况下，E-Succ-Wrong 立即给出 $g arrow.r^w "wrong"$。第二种情况下，由归纳假设得到 $g_1 (arrow.r^w)^* "wrong"$，其后论证同前。
+*情形　$g="succ" g_1$。*由于 $g$ 已卡住，根据值的定义，$g_1$ 必为正规形且不是数值。可能有两种情况：$g_1$ 是 `true` 或 `false`，或者 $g_1$ 自身不是值，因而也已卡住。第一种情况下，E-Succ-Wrong 立即给出 $g arrow.r^w "wrong"$。第二种情况下，由归纳假设得到 $g_1 (arrow.r^w)^* "wrong"$，其后论证同前。
 
 其余情形类似。□
 
@@ -128,9 +128,9 @@ $ "if" t_1 "then" t_2 "else" t_3 -->^* "if true then" t_2 "else" t_3. $
 
 *证明*　设给定序列 $t -->^* v$ 长为 $n$。对 $(n,"size"(t))$ 作字典序归纳。若用了零步，则 $t=v$，由 B-Value 即得结论。否则按 $t$ 的形式分类。
 
-*情形　$t="if" t_1 "then" t_2 "else" t_3$。* 由引理 A.8，或者（1）$t_1 -->^* "true"$ 且 $t_2 -->^* v$，或者（2）$t_1 -->^* "false"$ 且 $t_3 -->^* v$。两种情况类似，以下考虑（1）。引理 A.8 还告诉我们，从 $t_1$ 到 `true`、从 $t_2$ 到 $v$ 的求值序列都短于给定的 $t$ 的序列。因此归纳假设适用，得到 $t_1 arrow.b.double "true"$ 和 $t_2 arrow.b.double v$。由 B-IfTrue 推出 $t arrow.b.double v$。
+*情形　$t="if" t_1 "then" t_2 "else" t_3$。*由引理 A.8，或者（1）$t_1 -->^* "true"$ 且 $t_2 -->^* v$，或者（2）$t_1 -->^* "false"$ 且 $t_3 -->^* v$。两种情况类似，以下考虑（1）。引理 A.8 还告诉我们，从 $t_1$ 到 `true`、从 $t_2$ 到 $v$ 的求值序列都短于给定的 $t$ 的序列。因此归纳假设适用，得到 $t_1 arrow.b.double "true"$ 和 $t_2 arrow.b.double v$。由 B-IfTrue 推出 $t arrow.b.double v$。
 
-*情形　$t="succ" t_1$。* 若整个项经 $n$ 步到达值，这 $n$ 步都发生在 $t_1$ 中。于是 $v="succ" italic("nv")_1$，且 $t_1$ 经 $n$ 步到达数值 $italic("nv")_1$。步数相同，但 $t_1$ 比 $t$ 小，仍可用归纳假设得 $t_1 arrow.b.double italic("nv")_1$。再用 B-Succ 即得结论。其余情形类似。#footnote[原书只对步数归纳，无法处理 `succ` 情形。]□
+*情形　$t="succ" t_1$。*若整个项经 $n$ 步到达值，这 $n$ 步都发生在 $t_1$ 中。于是 $v="succ" italic("nv")_1$，且 $t_1$ 经 $n$ 步到达数值 $italic("nv")_1$。步数相同，但 $t_1$ 比 $t$ 小，仍可用归纳假设得 $t_1 arrow.b.double italic("nv")_1$。再用 B-Succ 即得结论。其余情形类似。#footnote[原书只对步数归纳，无法处理 `succ` 情形。]□
 
 *4.2.1　解*<tapl-sol-4-2-1>　`eval` 每次调用自身，都会在调用栈上添一个 `try` 处理器。每一步求值都有一次递归调用，所以求值步数足够多时，栈就会溢出。把看似尾调用的 `eval` 递归调用包在 `try` 里面，实际上就使它失去了尾调用性质。下面的版本好一些，但也难读一些。
 
@@ -248,7 +248,7 @@ $ frac(t_2 --> t'_2, t_1 thin t_2 --> t_1 thin t'_2) quad "(E-App2)" $
 $ frac(t_1 --> t'_1, lambda x.t_1 --> lambda x.t'_1) quad "(E-Abs)" $
 $ (lambda x.t_(12)) thin t_2 --> [x |-> t_2]t_(12) quad "(E-AppAbs)" $
 
-注意，这里没有用到值这一语法范畴。normal order 策略的规则可以写成
+注意，这里没有用到值这一语法范畴。正规序策略的规则可以写成
 
 $ frac("na"_1 --> t'_1, "na"_1 thin t_2 --> t'_1 thin t_2) quad "(E-App1)" $
 $ frac(t_2 --> t'_2, "nanf"_1 thin t_2 --> "nanf"_1 thin t'_2) quad "(E-App2)" $
@@ -263,7 +263,7 @@ nanf ::= x | nanf nf         （非抽象的正规形）
 na   ::= x | t₁ t₂           （非抽象项）
 ```
 
-相较于其他策略，这个定义略显笨拙。通常只需说“与完全 β 归约一样，只是总选取最左最外的 redex 优先归约”，就定义了 normal order 归约。
+相较于其他策略，这个定义略显笨拙。通常只需说“与完全 β 归约一样，只是总选取最左最外的可约式优先归约”，就定义了正规序归约。
 
 惰性策略与按值调用一样，把任意抽象都定义为值。求值规则是
 
@@ -326,7 +326,7 @@ $ "removenames"_Gamma ([x |-> s]t) = [Gamma(x) |-> "removenames"_Gamma (s)]("rem
 
 *6.3.1　解*<tapl-sol-6-3-1>　向下移一位时，只有指向刚撤去的那个绑定的变量才可能出问题。在 $d$ 层抽象之下，这样的变量索引为 $d$，在最外层则为 0。前一步替换已经消去了这样的变量的所有自由出现，而代入的项事先向上移过一位，也不会重新引入它们。内层抽象自己绑定的变量不受这次移位影响。
 
-*6.3.2　解*<tapl-sol-6-3-2>　de Bruijn index 与 de Bruijn level 这两种表示法的等价性证明见 Lescanne 和 Rouyer-Degli（1995）。de Bruijn（1972）及 Filinski（1999，第 5.2 节）也讨论了 de Bruijn level。
+*6.3.2　解*<tapl-sol-6-3-2>　de Bruijn 索引与 de Bruijn 层级这两种表示法的等价性证明见 Lescanne 和 Rouyer-Degli（1995）。de Bruijn（1972）及 Filinski（1999，第 5.2 节）也讨论了 de Bruijn 层级。
 
 *8.3.5　解*<tapl-sol-8-3-5>　不能，去掉这条规则就破坏了进展性。如果确实不想定义 0 的前驱，就得换一种处理方式。例如，程序试图这么做时抛出异常（第 14 章），或者细化 `pred` 的类型以表明它只能合法地作用于严格正数，或许可用交类型（§15.7）或依赖类型（§30.5）。
 
@@ -342,7 +342,7 @@ $ "removenames"_Gamma ([x |-> s]t) = [Gamma(x) |-> "removenames"_Gamma (s)]("rem
 
 *9.2.3　解*<tapl-sol-9-2-3>　一个可用的上下文是
 $ Gamma=f:"Bool" -> "Bool" -> "Bool", x:"Bool", y:"Bool". $
-更一般地，形如 $Gamma=f:S -> T -> "Bool", x:S,y:T$ 的上下文都满足要求，其中 $S,T$ 可以是任意类型。这种推理正是第 22 章所研究的 type reconstruction 算法的核心。
+更一般地，形如 $Gamma=f:S -> T -> "Bool", x:S,y:T$ 的上下文都满足要求，其中 $S,T$ 可以是任意类型。这种推理正是第 22 章所研究的类型重构算法的核心。
 
 *9.3.2　解*<tapl-sol-9-3-2>　反设项 `x x` 有类型 $T$。由反演引理，左边子项 $x$ 必有类型 $T_1 -> T_2$，右边子项（也是 $x$）必有类型 $T_1$。由引理关于变量的情形，$x:T_1 -> T_2$ 和 $x:T_1$ 都必须是 $Gamma$ 中的假设。由于 $Gamma$ 里对 $x$ 只能有一个绑定，这就意味着 $T_1 -> T_2=T_1$。但 $T_1$ 是 $T_1 -> T_2$ 的真子表达式，大小严格小于整个箭头类型，矛盾。
 
@@ -367,7 +367,7 @@ $ Gamma=f:"Bool" -> "Bool" -> "Bool", x:"Bool", y:"Bool". $
 
 *9.3.10　解*<tapl-sol-9-3-10>　例如，`(λx:Bool. λy:Bool. y) (λz:Bool. z)` 的实参是一个值，故由 E-AppAbs 一步归约到良类型项 `λy:Bool. y`。原项却没有类型，因为形参要求 Bool，实参的类型却是 Bool→Bool。#footnote[原书用 `true true` 作实参。按本章的按值调用规则，该实参会卡住，因而不能作此反例。]
 
-*9.4.1　解*<tapl-sol-9-4-1>　T-True 和 T-False 是引入规则，T-If 是消去规则。T-Zero 和 T-Succ 是引入规则，T-Pred 和 T-IsZero 是消去规则。要判定 `succ` 和 `pred` 各属哪类，得略作思考，因为两者都既可看作创建数，也可看作使用数。关键在于 `pred` 碰到 `succ` 就构成一个 redex。`iszero` 也类似。
+*9.4.1　解*<tapl-sol-9-4-1>　T-True 和 T-False 是引入规则，T-If 是消去规则。T-Zero 和 T-Succ 是引入规则，T-Pred 和 T-IsZero 是消去规则。要判定 `succ` 和 `pred` 各属哪类，得略作思考，因为两者都既可看作创建数，也可看作使用数。关键在于 `pred` 碰到 `succ` 就构成一个可约式。`iszero` 也类似。
 
 *11.2.1　解*<tapl-sol-11-2-1>
 
@@ -415,12 +415,12 @@ let rec typeof ctx t = match t with
 
 *11.5.2　解*<tapl-sol-11-5-2>　这个定义不太合适。首先，它改变了求值次序。规则 E-LetV 和 E-Let 指定按值调用的次序，`let x=t₁ in t₂` 中的 $t_1$ 必须先归约到值，才能代入 $x$ 并开始处理 $t_2$。其次，虽然翻译保留了类型规则 T-Let 的有效性（这由替换引理 9.3.8 直接得出），却没有保留项的类型错误。例如，类型有误的 `let x = unit(unit) in unit` 会被翻译为良类型项 `unit`。因为主体 `unit` 中没有出现 $x$，类型有误的子项 `unit(unit)` 就消失了。
 
-*11.8.2　解*<tapl-sol-11-8-2>　为记录模式加入类型的一种方案见图 A-1。一般化的 `let` 构造的类型规则 T-Let 用到一个独立的 pattern typing 判断。从算法角度看，它输入一个模式和一个类型，成功时返回一个上下文，为模式中的变量给出适当的绑定。T-Let 检查主体 $t_2$ 时，把这个上下文添加到当前上下文 $Gamma$。我们始终假设，同一记录模式的不同字段绑定的变量集合两两不交。
+*11.8.2　解*<tapl-sol-11-8-2>　为记录模式加入类型的一种方案见图 A-1。一般化的 `let` 构造的类型规则 T-Let 用到一个独立的模式定型判断。从算法角度看，它输入一个模式和一个类型，成功时返回一个上下文，为模式中的变量给出适当的绑定。T-Let 检查主体 $t_2$ 时，把这个上下文添加到当前上下文 $Gamma$。我们始终假设，同一记录模式的不同字段绑定的变量集合两两不交。
 
 #block(stroke: 0.5pt, inset: 8pt, width: 100%)[
 *有类型的记录模式*（扩充图 11-8）
 
-pattern typing 规则
+模式定型规则
 
 $ tack.r x:T => x:T quad "(P-Var)" $
 $ frac("对每个" i quad tack.r p_i:T_i => Delta_i,
@@ -441,7 +441,7 @@ $ frac(forall i in 1..n. exists j in 1..m. l_i=k_j and (tack.r p_i:T_j => Delta_
 
 采用这条规则后，记录投影就可以去掉，因为能把它当作语法糖：`t.l ≜ let {l=x}=t in x`。
 
-扩充后的系统与简单类型 λ 演算的保持性证明几乎相同。只需增加一个联系 pattern typing 与运行时匹配操作的引理。若 $sigma$ 为代换，且上下文 $Delta$ 与其定义域相同，则 $Gamma tack.r sigma models Delta$ 表示对于每个 $x in "dom"(Delta)$，都有 $Gamma tack.r sigma(x):Delta(x)$。
+扩充后的系统与简单类型 λ 演算的保持性证明几乎相同。只需增加一个联系模式定型与运行时匹配操作的引理。若 $sigma$ 为代换，且上下文 $Delta$ 与其定义域相同，则 $Gamma tack.r sigma models Delta$ 表示对于每个 $x in "dom"(Delta)$，都有 $Gamma tack.r sigma(x):Delta(x)$。
 
 *引理*　若 $v$ 是值，$Gamma tack.r v:T$ 且 $tack.r p:T => Delta$，则存在代换 $sigma$，使 $"match"(p,v)=sigma$ 且 $Gamma tack.r sigma models Delta$。
 
@@ -500,7 +500,7 @@ factorial 5;
 
 *11.12.2　解*<tapl-sol-11-12-2>　不能全去掉。若擦除 `nil` 上的标注，就失去了类型唯一性定理。具体来说，类型检查器见到 `nil` 时，知道应当为某个 $T$ 指派类型 `List T`，却得做某种猜测才能选出 $T$。当然，像 OCaml 编译器所用的更精细的类型算法所做的正是这种猜测。第 22 章会回到这个问题。
 
-*12.1.1　解*<tapl-sol-12-1-1>　证明在应用的情形遇到困难。设要证明 $t_1 thin t_2$ 可以正规化。由归纳假设知 $t_1,t_2$ 都可正规化，设其正规形为 $v_1,v_2$。由 typing relation 的反演引理（9.3.1）知 $t_1$ 具有箭头类型，再由保持性知 $v_1$ 同样具有这个类型。把它记作 $T_(11) -> T_(12)$，再由典范形式引理（9.3.4）知 $v_1$ 必形如 $lambda x:T_(11).t_(12)$。然而将 $t_1 thin t_2$ 归约到 $(lambda x:T_(11).t_(12)) thin v_2$ 还未得到正规形，因为 E-AppAbs 此时适用，给出 $[x |-> v_2]t_(12)$。要完成证明，还须证明这个项可正规化。这里无法再用归纳假设。替换会在 $t_(12)$ 中每个自由出现的 $x$ 处放入一份 $v_2$，所得项可能比原项 $t_1 thin t_2$ 还大。
+*12.1.1　解*<tapl-sol-12-1-1>　证明在应用的情形遇到困难。设要证明 $t_1 thin t_2$ 可以正规化。由归纳假设知 $t_1,t_2$ 都可正规化，设其正规形为 $v_1,v_2$。由定型关系的反演引理（9.3.1）知 $t_1$ 具有箭头类型，再由保持性知 $v_1$ 同样具有这个类型。把它记作 $T_(11) -> T_(12)$，再由典范形式引理（9.3.4）知 $v_1$ 必形如 $lambda x:T_(11).t_(12)$。然而将 $t_1 thin t_2$ 归约到 $(lambda x:T_(11).t_(12)) thin v_2$ 还未得到正规形，因为 E-AppAbs 此时适用，给出 $[x |-> v_2]t_(12)$。要完成证明，还须证明这个项可正规化。这里无法再用归纳假设。替换会在 $t_(12)$ 中每个自由出现的 $x$ 处放入一份 $v_2$，所得项可能比原项 $t_1 thin t_2$ 还大。
 
 *12.1.7　解*<tapl-sol-12-1-7>　在定义 12.1.2 中补上两条。
 
@@ -549,7 +549,7 @@ succ (!s)
   - （a）若允许回收的求值到达 $t' bar.v mu''$，普通求值也能到达相应的项和存储。把 $mu''$ 中的位置一一映入普通存储的定义域后，两边的项相同，存储在这些位置上的内容也相同。普通存储中可以另有已经成为垃圾的位置。
   - （b）反过来，给定普通语义中的一段求值，有限内存的语义可以逐步模拟它，并按需回收。模拟要么到达相应的结果，要么在需要分配新位置时耗尽内存。后一种情形中，当前项可达的位置已经占满 $cal(L)$，即使立即回收也无济于事。
 
-#footnote[原书第（5）点漏写了普通语义可使用无限多个位置的条件。这里按勘误补明比较的对象。证明带回收语义的保持性时，回收存储还须相应地将 store typing 限制到保留下来的位置。]
+#footnote[原书第（5）点漏写了普通语义可使用无限多个位置的条件。这里按勘误补明比较的对象。证明带回收语义的保持性时，回收存储还须相应地将存储定型限制到保留下来的位置。]
 
 这个简单模型忽略了真实存储的若干方面，例如存放不同种类的值通常需要不同大小的空间。它也忽略了一些较高级的语言特性，如终结器（附在数据结构上的代码，在运行时系统即将回收该结构时执行）和弱指针（不算作对数据结构的“真正引用”，因此即使仍有弱指针指向它，该结构也可被回收）。关于垃圾回收更精细的操作语义处理，见 Morrisett 等（1995）。
 
@@ -561,7 +561,7 @@ let r₂ = ref (λx:Nat.(!r₁)x) in
 (r₁ := (λx:Nat.(!r₂)x); r₂);
 ```
 
-*13.5.2　解*<tapl-sol-13-5-2>　取只含位置 $l$ 的存储 $mu=(l |-> lambda x:"Unit".(!l)(x))$，令 $Gamma$ 为空上下文。则对于以下两个 store typing，$mu$ 都是良类型的。
+*13.5.2　解*<tapl-sol-13-5-2>　取只含位置 $l$ 的存储 $mu=(l |-> lambda x:"Unit".(!l)(x))$，令 $Gamma$ 为空上下文。则对于以下两个存储定型，$mu$ 都是良类型的。
 
 $ Sigma_1 = l:"Unit" -> "Unit" quad Sigma_2 = l:"Unit" -> ("Unit" -> "Unit"). $
 
@@ -629,7 +629,7 @@ t₂ = ref (λx:Unit. x);
 
 *15.2.4　解*<tapl-sol-15-2-4>　（1）没有。若有，则它必定是箭头类型或记录类型（显然不能是 Top）。但记录不可能是任何箭头类型的子类型，反过来也一样。（2）也没有。若存在这样的箭头类型 $T_1 -> T_2$，它的定义域 $T_1$ 必须是其他每个类型 $S_1$ 的子类型。上一问已说明这不可能。
 
-*15.2.5　解*<tapl-sol-15-2-5>　若想保留现有的求值语义，增加这条规则并不妥当。例如它允许推出 `Nat×Bool <: Nat`，使卡住的项 `succ (5,true)` 成为良类型项，破坏进展定理。在“coercion 语义”（§15.6）中这条规则是安全的，不过即使在那里，它也会给子类型检查算法带来困难。
+*15.2.5　解*<tapl-sol-15-2-5>　若想保留现有的求值语义，增加这条规则并不妥当。例如它允许推出 `Nat×Bool <: Nat`，使卡住的项 `succ (5,true)` 成为良类型项，破坏进展定理。在“强制转换语义”（§15.6）中这条规则是安全的，不过即使在那里，它也会给子类型检查算法带来困难。
 
 *15.3.1　解*<tapl-sol-15-3-1>　向子类型关系加入不合理的类型对，既能破坏保持性，也能破坏进展性。例如，加入公理 `{x:{}} <: {x:Top→Top}` 便可对项 `t = ({x={}}.x){}` 推出 $Gamma tack.r t:"Top"$。但它一步就走到不可定型的 `{}{}`，违背保持性。又如加入公理 `{} <: Top→Top`，则 `{}{}` 可以定型，但它卡住了又不是值，违背进展性。
 
@@ -940,7 +940,7 @@ sameObject =
 
 *19.4.1　解*<tapl-sol-19-4-1>　每个类声明都必须包含 extends 子句，而这些子句不允许成环，所以从任一类出发，extends 链最终一定以 Object 结束。
 
-*19.4.2　解*<tapl-sol-19-4-2>　一个明显的简化是把 cast 的三条类型规则合成一条，
+*19.4.2　解*<tapl-sol-19-4-2>　一个明显的简化是把类型转换的三条类型规则合成一条，
 $ frac(Gamma tack.r t_0:D, Gamma tack.r (C)t_0:C) quad "(T-Cast)" $
 并去掉 stupid cast 这一概念。另一个简化是省去构造器，反正它们什么也不做。
 
@@ -960,7 +960,7 @@ $ frac(Gamma tack.r t_0:D, Gamma tack.r (C)t_0:C) quad "(T-Cast)" $
   Java 使用以下受限规则：
   $ frac(Gamma tack.r t_1:"boolean" quad Gamma tack.r t_2:E_2 quad Gamma tack.r t_3:E_3 quad Gamma tack.r E_2 "<:" E_3, Gamma tack.r t_1 ? t_2 : t_3 : E_3) $
   $ frac(Gamma tack.r t_1:"boolean" quad Gamma tack.r t_2:E_2 quad Gamma tack.r t_3:E_3 quad Gamma tack.r E_3 "<:" E_2, Gamma tack.r t_1 ? t_2 : t_3 : E_2). $
-  凭直觉，这些规则似乎满足 soundness。用 FJ 的小步操作语义来检验，却很容易构造出违反类型保持性的例子。
+  凭直觉，这些规则似乎满足可靠性。用 FJ 的小步操作语义来检验，却很容易构造出违反类型保持性的例子。
 
 *19.4.7　解*<tapl-sol-19-4-7>　出人意料的是，处理 super 比处理 self 更难，因为得有办法记住“当前正在执行的方法体”来自哪个类。至少有以下两种做法。
 
@@ -971,7 +971,7 @@ $ frac(Gamma tack.r t_0:D, Gamma tack.r (C)t_0:C) quad "(T-Cast)" $
 
 *引理 A.13*　若 $"mtype"(m,D)=overline(C) -> C_0$，则对一切 $C "<:" D$，都有 $"mtype"(m,C)=overline(C) -> C_0$。□
 
-*证明*　直接对 $C "<:" D$ 的推导作归纳。注意，无论 $m$ 是否定义在 $"CT"(C)$ 中，若 $"CT"(C)="class" C "extends" E {…}$，且超类 $E$ 已有方法 $m$，则继承规则和对 method overriding 的检查保证 $"mtype"(m,C)$ 与 $"mtype"(m,E)$ 相同。□
+*证明*　直接对 $C "<:" D$ 的推导作归纳。注意，无论 $m$ 是否定义在 $"CT"(C)$ 中，若 $"CT"(C)="class" C "extends" E {…}$，且超类 $E$ 已有方法 $m$，则继承规则和对方法覆盖的检查保证 $"mtype"(m,C)$ 与 $"mtype"(m,E)$ 相同。□
 
 *引理 A.14（项替换保持定型）*　若 $Gamma,overline(x):overline(B) tack.r t:D$，且 $Gamma tack.r overline(s):overline(A)$，其中 $overline(A) "<:" overline(B)$，则对某个 $C "<:" D$ 有 $Gamma tack.r [overline(x) |-> overline(s)]t:C$。□
 
@@ -1244,8 +1244,8 @@ $ frac(Gamma tack.r_F t_1:T_1 bar.v_(F') C_1 quad Gamma tack.r_(F') t_2:T_2 bar.
 
 其余规则类似。原规则和算法式表述的等价性可以表述如下。
 
-+ *soundness。* 若 $Gamma tack.r_F t:T bar.v_(F') C$，且 $Gamma,t$ 中提到的变量不在 $F$ 中出现，则 $Gamma tack.r t:T bar.v_(F without F') C$。
-+ *完备性。* 若 $Gamma tack.r t:T bar.v_cal(X) C$，则存在 $cal(X)$ 中各名字的一个排列 $F$，使 $Gamma tack.r_F t:T bar.v_emptyset C$。
++ *可靠性。*若 $Gamma tack.r_F t:T bar.v_(F') C$，且 $Gamma,t$ 中提到的变量不在 $F$ 中出现，则 $Gamma tack.r t:T bar.v_(F without F') C$。
++ *完备性。*若 $Gamma tack.r t:T bar.v_cal(X) C$，则存在 $cal(X)$ 中各名字的一个排列 $F$，使 $Gamma tack.r_F t:T bar.v_emptyset C$。
 
 两点都可直接对推导作归纳。证明（1）的应用情形可用下述引理：若 $Gamma,t$ 中提到的类型变量不在 $F$ 中出现，且 $Gamma tack.r_F t:T bar.v_(F') C$，则 $T$ 或 $C$ 中的每个类型变量都来自 $Gamma,t$ 或 $F without F'$。特别地，剩余名字 $F'$ 均未用到。#footnote[原书误称 $T,C$ 中的变量不在 $F without F'$ 中出现。这个差集恰好包含计算已取用的名字。例如，CT-App 新取的名字 $X$ 会出现在结果类型和约束中。]证明（2）的相应情形要用另一引理：若 $Gamma tack.r_F t:T bar.v_(F') C$，则 $Gamma tack.r_(F,G) t:T bar.v_(F',G) C$，其中 $G$ 是任意新鲜变量名序列。
 
@@ -1376,9 +1376,9 @@ let unify fi ctx msg constr =
     u constr
 ```
 
-教学用的这个合一器没有在错误消息上费太多工夫。在实践中，为带有 type reconstruction 的语言开发生产用编译器时，“解释”类型错误可能是最困难的任务之一。见 Wand（1986）。
+教学用的这个合一器没有在错误消息上费太多工夫。在实践中，为带有类型重构的语言开发生产用编译器时，“解释”类型错误可能是最困难的任务之一。见 Wand（1986）。
 
-*22.5.6　解*<tapl-sol-22-5-6>　将 type reconstruction 算法扩展到记录并不简单，但做得到。主要困难是不清楚记录投影应当生成什么约束。最初也许会想到
+*22.5.6　解*<tapl-sol-22-5-6>　将类型重构算法扩展到记录并不简单，但做得到。主要困难是不清楚记录投影应当生成什么约束。最初也许会想到
 $ frac(Gamma tack.r t:T bar.v_cal(X) C,Gamma tack.r t.l_i:X bar.v_(cal(X) union {X}) C union {T={l_i:X}}). $
 这条规则实质上只允许从恰有 $l_i$ 一个字段的记录中投影 $l_i$，令人不满意。
 
@@ -1554,7 +1554,7 @@ Reynolds（1985）漂亮地展示了可以在系统 F 中实现良类型的排�
 + 利用类型反演引理，直接对 $t$ 作归纳。
 + 对 $r$ 最外层连续出现的类型抽象和类型应用的总数作归纳，证明如下结论。若对某些 $overline(Y),overline(B),r$，有 $t=lambda overline(Y).(r [overline(B)])$，其中 $r$ 未必是显露项，且 $"erase"(t)=m$、$Gamma tack.r t:T$，则有项 $s=lambda overline(X).(u[overline(A)])$，满足 $"erase"(s)=m$ 和 $Gamma tack.r s:T$，且 $u$ 是显露项。
   
-  基本情形没有外层类型抽象或应用，即 $r$ 本身就是显露项，结论成立。归纳情形中 $r$ 的最外构造子要么是类型抽象，要么是类型应用。若 $r=r_1[R]$，把 $R$ 加入序列 $overline(B)$，应用归纳假设即可。若 $r=lambda Z.r_1$，又分两种情况。（a）若应用序列 $overline(B)$ 为空，把 $Z$ 加入抽象序列 $overline(Y)$，应用归纳假设。（b）否则令 $overline(B)=B_0 overline(B)'$，则 $t=lambda overline(Y).((lambda Z.r_1)[B_0][overline(B)'])$。收缩其中的类型 redex（E-TappTabs），得到 $t'=lambda overline(Y).(([Z |-> B_0]r_1)[overline(B)'])$，其中 $[Z |-> B_0]r_1$ 的外层类型抽象和应用严格少于 $r$。由 subject reduction，这次收缩保持内层类型应用的类型，外层的类型规则仍然适用，所以 $t'$ 与 $t$ 同型。被消去的构造在擦除时本来就会消失，故擦除所得的项也不变。再用归纳假设即得结论。
+  基本情形没有外层类型抽象或应用，即 $r$ 本身就是显露项，结论成立。归纳情形中 $r$ 的最外构造子要么是类型抽象，要么是类型应用。若 $r=r_1[R]$，把 $R$ 加入序列 $overline(B)$，应用归纳假设即可。若 $r=lambda Z.r_1$，又分两种情况。（a）若应用序列 $overline(B)$ 为空，把 $Z$ 加入抽象序列 $overline(Y)$，应用归纳假设。（b）否则令 $overline(B)=B_0 overline(B)'$，则 $t=lambda overline(Y).((lambda Z.r_1)[B_0][overline(B)'])$。收缩其中的类型可约式（E-TappTabs），得到 $t'=lambda overline(Y).(([Z |-> B_0]r_1)[overline(B)'])$，其中 $[Z |-> B_0]r_1$ 的外层类型抽象和应用严格少于 $r$。由 subject reduction，这次收缩保持内层类型应用的类型，外层的类型规则仍然适用，所以 $t'$ 与 $t$ 同型。被消去的构造在擦除时本来就会消失，故擦除所得的项也不变。再用归纳假设即得结论。
 + 由反演引理立即得到。
 + 先用（2）显露外层的应用，再用（3）分解应用，最后对两个子项各用一次（2），比较所得类型即可。
 + 由（2）和反演引理立即得出。
@@ -1662,7 +1662,7 @@ c = {*Ref Nat,
 
 *24.3.3　解*<tapl-sol-24-3-3>　我不知道哪里写出过这样的变换。看起来应该可行，但它不会是局部语法糖，而需要一次作用于整个程序。
 
-*25.2.1　解*<tapl-sol-25-2-1>　对类型 $T$ 中的索引，以 $c$ 为 cutoff，将大于等于 $c$ 的索引移位 $d$ 个位置，记作 $scripts(arrow.t)_c^d (T)$，定义如下。
+*25.2.1　解*<tapl-sol-25-2-1>　对类型 $T$ 中的索引，以 $c$ 为截断值，将大于等于 $c$ 的索引移位 $d$ 个位置，记作 $scripts(arrow.t)_c^d (T)$，定义如下。
 
 $ scripts(arrow.t)_c^d (k) = cases(k "　若" k<c,k+d "　若" k>=c) $
 $ scripts(arrow.t)_c^d (T_1 -> T_2)=scripts(arrow.t)_c^d (T_1) -> scripts(arrow.t)_c^d (T_2) $
@@ -1813,7 +1813,7 @@ newInstrCounter =
 ▶ newInstrCounter : Unit →InstrCounter
 ```
 
-*28.2.3　解*<tapl-sol-28-2-3>　在 T-TAbs 情形中，增加一次平凡的 S-Refl，为 S-All 提供额外的前提。在 T-TApp 情形中，full $F_("<:")$ 的子类型反演引理说明 $N_1=forall X "<:" N_(11).N_(12)$，且 $Gamma tack.r T_(11) "<:" N_(11)$，$Gamma,X "<:" T_(11) tack.r N_(12) "<:" T_(12)$。结合原推导的前提 $Gamma tack.r T_2 "<:" T_(11)$，由传递性可知 $Gamma tack.r T_2 "<:" N_(11)$，从而可以应用 TA-TApp 得到 $Gamma "⊢▶" t_1[T_2]:[X |-> T_2]N_(12)$。最后和先前一样，利用 type substitution 保持子类型关系这一性质（引理 26.4.8）得到 $Gamma tack.r [X |-> T_2]N_(12) "<:" [X |-> T_2]T_(12)=T$。
+*28.2.3　解*<tapl-sol-28-2-3>　在 T-TAbs 情形中，增加一次平凡的 S-Refl，为 S-All 提供额外的前提。在 T-TApp 情形中，full $F_("<:")$ 的子类型反演引理说明 $N_1=forall X "<:" N_(11).N_(12)$，且 $Gamma tack.r T_(11) "<:" N_(11)$，$Gamma,X "<:" T_(11) tack.r N_(12) "<:" T_(12)$。结合原推导的前提 $Gamma tack.r T_2 "<:" T_(11)$，由传递性可知 $Gamma tack.r T_2 "<:" N_(11)$，从而可以应用 TA-TApp 得到 $Gamma "⊢▶" t_1[T_2]:[X |-> T_2]N_(12)$。最后和先前一样，利用类型代换保持子类型关系这一性质（引理 26.4.8）得到 $Gamma tack.r [X |-> T_2]N_(12) "<:" [X |-> T_2]T_(12)=T$。
 
 *28.5.1　解*<tapl-sol-28-5-1>　定理 28.3.5 的度量在 full $F_("<:")$ 的 S-All 情形失效。
 
@@ -1864,7 +1864,7 @@ table.header([*输入*], [*$R$ 的结果*], [*$L$ 的结果*]),
 
 *29.1.2　解*<tapl-sol-29-1-2>　$"Nat" -> "Nat"$ 是一个 proper type。它给项层的函数分类，自身的 kind 是 `*`。
 
-*30.3.3　解*<tapl-sol-30-3-3>　引理 30.3.3 的证明中，T-Abs、T-TApp 和 T-Eq 情形用到引理 30.3.1。T-Var 情形用到引理 30.3.2。
+*30.3.3　解*<tapl-sol-30-3-3>#footnote[译注：原书未给出这道小题的解答，此处为译者补充。]　引理 30.3.3 的证明中，T-Abs、T-TApp 和 T-Eq 情形用到引理 30.3.1。T-Var 情形用到引理 30.3.2。
 
 *30.3.8　解*<tapl-sol-30-3-8>　对两个给定推导的总大小归纳，按两者的末条规则分类。若有一个以 QR-Refl 结束，另一个就是所需的推导。若有一个以 QR-Abs、QR-Arrow 或 QR-All 结束，则由规则的形式，两者必以同一条规则结束，直接用归纳假设即可。如果两者都以 QR-App 结束，也直接用归纳假设。其余情形较有意思。
 
@@ -1917,7 +1917,7 @@ tl   : ∀X. Πn:Nat. List X (succ n) → List X n
 Γ ⊢ Top[*⇒*] <: Top[*⇒*⇒*]                                   否
 ```
 
-*32.5.1　解*<tapl-sol-32-5-1>　要注意 Object M 是存在类型。Object 是算子 `λM::*⇒*. {∃X, {state:X, methods:M X}}` 的缩写，应用于 M 就得到一个 redex，可归约到存在类型 `{∃X, {state:X, methods:M X}}`。这项变换没有用到 subsumption，因此没有损失信息。
+*32.5.1　解*<tapl-sol-32-5-1>　要注意 Object M 是存在类型。Object 是算子 `λM::*⇒*. {∃X, {state:X, methods:M X}}` 的缩写，应用于 M 就得到一个可约式，可归约到存在类型 `{∃X, {state:X, methods:M X}}`。这项变换没有用到 subsumption，因此没有损失信息。
 
 *32.5.2　解*<tapl-sol-32-5-2>
 
@@ -1933,7 +1933,7 @@ sendreset =
         methods = b.methods}} as Object M;
 ```
 
-*32.7.2　解*<tapl-sol-32-7-2>　按目前的定义，演算不满足 minimal typing。例如项 `{#x={a=5,b=7}}` 既可给类型 `{#x:{a:Nat}}`，也可给类型 `{#x:{a:Nat,b:Nat}}`，但两者不可比。一个合理的修补办法是让程序员给记录项中的每个不变字段显式标出预期的类型，从而把在上述两个类型间选择的责任交给程序员。
+*32.7.2　解*<tapl-sol-32-7-2>　按目前的定义，演算不满足最小定型。例如项 `{#x={a=5,b=7}}` 既可给类型 `{#x:{a:Nat}}`，也可给类型 `{#x:{a:Nat,b:Nat}}`，但两者不可比。一个合理的修补办法是让程序员给记录项中的每个不变字段显式标出预期的类型，从而把在上述两个类型间选择的责任交给程序员。
 
 *32.9.1　解*<tapl-sol-32-9-1>
 

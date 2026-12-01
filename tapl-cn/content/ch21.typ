@@ -13,7 +13,7 @@
 
 假定已经固定某个全集 $cal(U)$ 作为归纳与余归纳定义的论域。$cal(U)$ 表示“世界上的一切”组成的集合，而归纳或余归纳定义的作用，就是从中挑选出一个子集。（稍后我们将取所有类型对构成的集合为 $cal(U)$，于是其子集就是类型上的关系。当前的讨论只需任意集合 $cal(U)$。）
 
-*21.1.1　定义*　若 $X subset.eq Y$ 蕴含 $F(X) subset.eq F(Y)$，则称函数 $F in cal(P)(cal(U)) arrow cal(P)(cal(U))$ 为*单调*函数。（$cal(P)(cal(U))$ 是 $cal(U)$ 的所有子集组成的集合。）
+*21.1.1　定义*　若 $X subset.eq Y$ 蕴含 $F(X) subset.eq F(Y)$，则称函数 $F in cal(P)(cal(U)) arrow cal(P)(cal(U))$ 为*单调*函数。（$cal(P)(cal(U))$ 是 $cal(U)$ 的所有子集组成的集合。）□
 
 下文假定 $F$ 是 $cal(P)(cal(U))$ 上的某个单调函数。我们常称 $F$ 为*生成函数*。
 
@@ -21,7 +21,7 @@
 
 + 若 $F(X) subset.eq X$，则称 $X$ 是 *$F$-closed* 的。
 + 若 $X subset.eq F(X)$，则称 $X$ 是 *$F$-consistent* 的。
-+ 若 $F(X) = X$，则称 $X$ 是 $F$ 的一个*不动点*。
++ 若 $F(X) = X$，则称 $X$ 是 $F$ 的一个*不动点*。□
 
 可以把 $cal(U)$ 的元素想成断言。给定一组断言作前提，$F$ 告诉我们，这些前提支持哪些断言作为结论。于是，$F$-closed 集合就是包含其成员按 $F$ 能推出的一切结论的集合。另一方面，$F$-consistent 的集合中，每个断言都能从该集合自身取得依据。$F$ 的不动点则既是 $F$-closed 的，又是 $F$-consistent 的，它包括其成员所需的一切依据、由其成员可推出的一切结论，而且仅此而已。
 
@@ -39,27 +39,27 @@ $ frac(#none, c) quad frac(c,b) quad frac(b quad c,a) $
 
 每条规则说，若横线上方的元素全在输入集合中，则下方的元素就在输出集合中。□
 
-*21.1.4　定理［Knaster–Tarski（Tarski，1955）］*
+*21.1.4　定理〔Knaster–Tarski（Tarski，1955）〕*
 
 + 所有 $F$-closed 集合的交集是 $F$ 的最小不动点。
-+ 所有 $F$-consistent 集合的并集是 $F$ 的最大不动点。
++ 所有 $F$-consistent 集合的并集是 $F$ 的最大不动点。□
 
 *证明*　只证（2），（1）的证明与之对称。令 $cal(C) = lr(\{X bar.v X subset.eq F(X)\})$ 为所有 $F$-consistent 集合的集合，$P$ 为所有这些集合的并。考虑 $F$ 的单调性，以及对任一 $X in cal(C)$，$X$ 既为 $F$-consistent 集合又满足 $X subset.eq P$，便有 $X subset.eq F(X) subset.eq F(P)$。从而 $P = union.big_(X in cal(C)) X subset.eq F(P)$，即 $P$ 为 $F$-consistent 集合。并且根据定义，$P$ 是最大的 $F$-consistent 集合。再利用一次 $F$ 的单调性，就有 $F(P) subset.eq F(F(P))$，这按 $cal(C)$ 的定义意味着 $F(P) in cal(C)$。于是，如同对 $cal(C)$ 的任意成员一样，有 $F(P) subset.eq P$，即 $P$ 也是 $F$-closed 的。既然 $P$ 是最大的 $F$-consistent 集合，又是 $F$ 的不动点，它就是最大不动点。□
 
-*21.1.5　定义*　$F$ 的最小不动点记作 $mu F$。最大不动点记作 $nu F$。
+*21.1.5　定义*　$F$ 的最小不动点记作 $mu F$。最大不动点记作 $nu F$。□
 
-*21.1.6　例*　对上述生成函数 $E_1$，有 $mu E_1 = nu E_1 = lr(\{a,b,c\})$。
+*21.1.6　例*　对上述生成函数 $E_1$，有 $mu E_1 = nu E_1 = lr(\{a,b,c\})$。□
 
-*21.1.7　习题［★］*　设全集 $lr(\{a,b,c\})$ 上的生成函数 $E_2$ 由以下推理规则定义：
+*21.1.7　习题〔★〕*　设全集 $lr(\{a,b,c\})$ 上的生成函数 $E_2$ 由以下推理规则定义：
 $ frac(#none,a) quad frac(c,b) quad frac(a quad b,c) $
-如上面对 $E_1$ 所做的那样，显式写出关系 $E_2$ 中的所有有序对。列出所有 $E_2$-closed 集合及 $E_2$-consistent 集合。$mu E_2$ 和 $nu E_2$ 是什么？
+如上面对 $E_1$ 所做的那样，显式写出关系 $E_2$ 中的所有有序对。列出所有 $E_2$-closed 集合及 $E_2$-consistent 集合。$mu E_2$ 和 $nu E_2$ 是什么？□
 
 注意，$mu F$ 自身是 $F$-closed 的（因而它是最小的 $F$-closed 集合），而 $nu F$ 是 $F$-consistent 的（因而它是最大的 $F$-consistent 集合）。这一观察给出两项基本的推理工具。
 
-*21.1.8　推论［由 21.1.4］*
+*21.1.8　推论〔由 21.1.4〕*
 
-+ *归纳原理。* 若 $X$ 为 $F$-closed 集合，则 $mu F subset.eq X$。
-+ *余归纳原理。* 若 $X$ 为 $F$-consistent 集合，则 $X subset.eq nu F$。
++ *归纳原理。*若 $X$ 为 $F$-closed 集合，则 $mu F subset.eq X$。
++ *余归纳原理。*若 $X$ 为 $F$-consistent 集合，则 $X subset.eq nu F$。□
 
 要直观理解这两条原理，可将集合 $X$ 看作一个谓词的特征集合，即 $cal(U)$ 中使该谓词为真的那些元素。证明某元素 $x$ 具有性质 $X$，就等于说明 $x$ 属于集合 $X$。归纳原理说，任何性质，只要其特征集合对 $F$ 封闭（即 $F$ 保持该性质），就对归纳定义的集合 $mu F$ 的一切元素都成立。
 
@@ -67,7 +67,7 @@ $ frac(#none,a) quad frac(c,b) quad frac(a quad b,c) $
 
 归纳与余归纳原理贯穿本章。我们不会将每个归纳论证都写成生成函数和谓词的形式。为简洁起见，常用结构归纳等熟悉的简写。余归纳论证则会写得更明确一些。
 
-*21.1.9　习题［推荐，★★★］*　证明自然数上的普通归纳原理（2.4.1）和数对上的字典序归纳原理（2.4.4）可由 21.1.8 的归纳原理推出。
+*21.1.9　习题〔推荐，★★★〕*　证明自然数上的普通归纳原理（2.4.1）和数对上的字典序归纳原理（2.4.4）可由 21.1.8 的归纳原理推出。□
 
 == 21.2　有限类型与无穷类型 <tapl-21-2>
 
@@ -84,7 +84,7 @@ $ frac(#none,a) quad frac(c,b) quad frac(a quad b,c) $
 - 若 $T(pi) = arrow$ 或 $T(pi) = times$，则 $T(pi,1)$ 和 $T(pi,2)$ 均有定义。
 - 若 $T(pi) = "Top"$，则 $T(pi,1)$ 和 $T(pi,2)$ 均无定义。
 
-若 $op("dom")(T)$ 有限，就称树类型 $T$ 有限。所有树类型组成的集合记作 $cal(T)$，其中所有有限树类型组成的子集记为 $cal(T)_f$。
+若 $op("dom")(T)$ 有限，就称树类型 $T$ 有限。所有树类型组成的集合记作 $cal(T)$，其中所有有限树类型组成的子集记为 $cal(T)_f$。□
 
 为方便书写，用 `Top` 表示满足 $T(bullet) = "Top"$ 的树 $T$。若 $T_1$、$T_2$ 为树，用 $T_1 times T_2$ 表示满足 $(T_1 times T_2)(bullet) = times$ 且 $(T_1 times T_2)(i,pi) = T_(i)(pi)$ 的树；以 $T_1 arrow T_2$ 表示满足 $(T_1 arrow T_2)(bullet) = arrow$ 且 $(T_1 arrow T_2)(i,pi) = T_(i)(pi)$ 的树，其中 $i = 1,2$。例如，$("Top" times "Top") arrow "Top"$ 表示有限树类型 $T$，它满足 $T(bullet) = arrow$、$T(1) = times$ 和 $T(2) = T(1,1) = T(1,2) = "Top"$。非正式地使用省略号描述无穷树类型。例如，$"Top" arrow ("Top" arrow ("Top" arrow dots))$ 对应于类型 $T$，其中对所有 $k >= 0$ 有 $T(2^k) = arrow$ 且 $T(2^k,1) = "Top"$。图 21-1 展示了这些约定。
 
@@ -96,13 +96,13 @@ $ T ::= "Top" bar.v T times T bar.v T arrow T $
 
 形式上，$cal(T)_f$ 是该文法描述的生成函数的最小不动点。该生成函数的全集是所有以 $"Top", arrow, times$ 标记的有限树和无穷树的集合（即去掉定义 21.2.1 的最后两个条件后得到的集合）。对于同一个生成函数，取其最大不动点即可得到整个集合 $cal(T)$。
 
-*21.2.2　习题［推荐，★★］*　沿着上一段的思路，给出一个全集 $cal(U)$ 和一个生成函数 $F in cal(P)(cal(U)) arrow cal(P)(cal(U))$，使有限树类型的集合 $cal(T)_f$ 是 $F$ 的最小不动点，所有树类型的集合 $cal(T)$ 是其最大不动点。
+*21.2.2　习题〔推荐，★★〕*　沿着上一段的思路，给出一个全集 $cal(U)$ 和一个生成函数 $F in cal(P)(cal(U)) arrow cal(P)(cal(U))$，使有限树类型的集合 $cal(T)_f$ 是 $F$ 的最小不动点，所有树类型的集合 $cal(T)$ 是其最大不动点。□
 
 == 21.3　子类型 <tapl-21-3>
 
 分别取某些全集上的单调函数的最小和最大不动点，就可以定义有限树类型上的子类型关系和一般树类型上的子类型关系。对有限树类型，全集是由有限树类型对组成的集合 $cal(T)_f times cal(T)_f$。生成函数将这个全集的子集，即 $cal(T)_f$ 上的关系，映到其他子集，其不动点也都是 $cal(T)_f$ 上的关系。对任意（有限或无穷的）树，全集则为 $cal(T) times cal(T)$。下文用花体 $cal(S)$ 表示生成函数，以区别于表示类型的 $S$。
 
-*21.3.1　定义［有限子类型关系］*　对有限树类型 $S$ 和 $T$，称 $S$ 是 $T$ 的子类型，当且仅当 $(S,T) in mu cal(S)_f$。其中单调函数 $cal(S)_f in cal(P)(cal(T)_f times cal(T)_f) arrow cal(P)(cal(T)_f times cal(T)_f)$ 定义如下。
+*21.3.1　定义〔有限子类型关系〕*　对有限树类型 $S$ 和 $T$，称 $S$ 是 $T$ 的子类型，当且仅当 $(S,T) in mu cal(S)_f$。其中单调函数 $cal(S)_f in cal(P)(cal(T)_f times cal(T)_f) arrow cal(P)(cal(T)_f times cal(T)_f)$ 定义如下。
 #let genlines(name,univ) = math.equation(block:true, $
  #name (R) &= lr(\{(T, "Top") bar.v T in #univ\}) \
  &union lr(\{(S_1 times S_2, T_1 times T_2) bar.v (S_1,T_1),(S_2,T_2) in R\}) \
@@ -114,25 +114,25 @@ $)
 $ T "<:" "Top" quad frac(S_1 "<:" T_1 quad S_2 "<:" T_2, S_1 times S_2 "<:" T_1 times T_2) quad frac(T_1 "<:" S_1 quad S_2 "<:" T_2, S_1 arrow S_2 "<:" T_1 arrow T_2) $
 第二、三条规则横线之上的 $S "<:" T$ 应读作“若有序对 $(S,T)$ 在 $cal(S)_f$ 的实参中”，横线之下则读作“那么 $(S,T)$ 在结果中”。□
 
-*21.3.2　定义［无穷子类型关系］*　对任意两个树类型 $S$ 和 $T$（有限或无穷），称 $S$ 是 $T$ 的子类型，当且仅当 $(S,T) in nu cal(S)$，其中 $cal(S) in cal(P)(cal(T) times cal(T)) arrow cal(P)(cal(T) times cal(T))$ 定义如下。
+*21.3.2　定义〔无穷子类型关系〕*　对任意两个树类型 $S$ 和 $T$（有限或无穷），称 $S$ 是 $T$ 的子类型，当且仅当 $(S,T) in nu cal(S)$，其中 $cal(S) in cal(P)(cal(T) times cal(T)) arrow cal(P)(cal(T) times cal(T))$ 定义如下。
 #genlines($cal(S)$, $cal(T)$)
 注意，这个关系的推理规则表述与上面的归纳关系完全相同。差别仅在于考虑的类型全集更大，并且取最大不动点。□
 
-*21.3.3　习题［★］*　举出一个不在 $nu cal(S)$ 中的有序对 $(S,T)$，以核实 $nu cal(S)$ 并非整个 $cal(T) times cal(T)$。
+*21.3.3　习题〔★〕*　举出一个不在 $nu cal(S)$ 中的有序对 $(S,T)$，以核实 $nu cal(S)$ 并非整个 $cal(T) times cal(T)$。□
 
-*21.3.4　习题［★］*　是否存在由 $nu cal(S)$ 联系起来、却不由 $mu cal(S)$ 联系起来的一对类型 $(S,T)$？若将 $nu cal(S)$ 和 $mu cal(S)$ 换为 $nu cal(S)_f$ 和 $mu cal(S)_f$ 呢？
+*21.3.4　习题〔★〕*　是否存在由 $nu cal(S)$ 联系起来、却不由 $mu cal(S)$ 联系起来的一对类型 $(S,T)$？若将 $nu cal(S)$ 和 $mu cal(S)$ 换为 $nu cal(S)_f$ 和 $mu cal(S)_f$ 呢？□
 
 无穷树类型上的子类型关系有一项基本性质应当立即核实：它是传递的。（§16.1 已经看到有限类型上的子类型关系具有传递性。）如果不传递，求值保持类型这一关键性质将立即失效。假设有类型 $S,T,U$ 满足 $S "<:" T$ 和 $T "<:" U$，但不满足 $S "<:" U$。设 $s$ 是 $S$ 型值，$f$ 是类型为 $U arrow "Top"$ 的函数。项 $(lambda x : T . f space x) space s$ 可定型，每个应用处各用一次 subsumption 规则即可。然而，这个项一步就归约为类型不正确的项 $f space s$。
 
-*21.3.5　定义*　若关系 $R subset.eq cal(U) times cal(U)$ 对单调函数 $op("TR")(R) = lr(\{(x,y) bar.v exists z in cal(U) . (x,z),(z,y) in R\})$ 封闭，即 $op("TR")(R) subset.eq R$，则称 $R$ 是传递的。
+*21.3.5　定义*　若关系 $R subset.eq cal(U) times cal(U)$ 对单调函数 $op("TR")(R) = lr(\{(x,y) bar.v exists z in cal(U) . (x,z),(z,y) in R\})$ 封闭，即 $op("TR")(R) subset.eq R$，则称 $R$ 是传递的。□
 
-*21.3.6　引理*　设 $F in cal(P)(cal(U) times cal(U)) arrow cal(P)(cal(U) times cal(U))$ 为单调函数。若对每个 $R subset.eq cal(U) times cal(U)$ 都有 $op("TR")(F(R)) subset.eq F(op("TR")(R))$，则 $nu F$ 具有传递性。
+*21.3.6　引理*　设 $F in cal(P)(cal(U) times cal(U)) arrow cal(P)(cal(U) times cal(U))$ 为单调函数。若对每个 $R subset.eq cal(U) times cal(U)$ 都有 $op("TR")(F(R)) subset.eq F(op("TR")(R))$，则 $nu F$ 具有传递性。□
 
 *证明*　因为 $nu F$ 是不动点，有 $nu F = F(nu F)$，故 $op("TR")(nu F) = op("TR")(F(nu F))$。于是，由引理的假设得 $op("TR")(nu F) subset.eq F(op("TR")(nu F))$，即 $op("TR")(nu F)$ 是 $F$-consistent 的。由余归纳原理得 $op("TR")(nu F) subset.eq nu F$，依定义 21.3.5，这就等价于 $nu F$ 具有传递性。□
 
 这条引理让人想起证明推理系统中传递性规则冗余的传统技术，常称为“切消证明”（见 §16.1）。条件 $op("TR")(F(R)) subset.eq F(op("TR")(R))$ 对应于该技术的关键一步。设某判断是从 $R$ 中一些判断出发，先应用 $F$ 中的规则，再应用传递性规则 $op("TR")$ 得到的。要论证翻转这两步，先应用传递规则再应用 $F$ 中的规则，也可以得到该判断。下面用这条引理证明子类型关系的传递性。
 
-*21.3.7　定理*　$nu cal(S)$ 具有传递性。
+*21.3.7　定理*　$nu cal(S)$ 具有传递性。□
 
 *证明*　根据引理 21.3.6，只需对任意 $R subset.eq cal(T) times cal(T)$ 证明 $op("TR")(cal(S)(R)) subset.eq cal(S)(op("TR")(R))$。设 $(S,T) in op("TR")(cal(S)(R))$。由 $op("TR")$ 的定义，存在 $U in cal(T)$，使 $(S,U),(U,T) in cal(S)(R)$。目标是证明 $(S,T) in cal(S)(op("TR")(R))$。按 $U$ 可能的形状分情况。
 
@@ -142,7 +142,7 @@ $ T "<:" "Top" quad frac(S_1 "<:" T_1 quad S_2 "<:" T_2, S_1 times S_2 "<:" T_1 
 
 *情形*　$U = U_1 arrow U_2$。类似。□
 
-*21.3.8　习题［推荐，★★］*　证明无穷树类型的子类型关系也是自反的。
+*21.3.8　习题〔推荐，★★〕*　证明无穷树类型的子类型关系也是自反的。□
 
 下一节继续讨论传递性，比较有限类型的标准子类型理论与本章无穷树类型的子类型理论如何处理它。初读可以跳过或略读。
 
@@ -156,15 +156,15 @@ $ T "<:" "Top" quad frac(S_1 "<:" T_1 quad S_2 "<:" T_2, S_1 times S_2 "<:" T_1 
 
 有些出人意料的是，能给出含传递性规则的声明式表述，原来有赖于一个适用于归纳定义、却不适用于余归纳定义的“窍门”。为理解原因，观察传递性其实是一个封闭性质，它要求子类型关系对传递规则封闭。有限类型的子类型关系本来就定义为一组规则的闭包，所以将传递性加入其他规则便能使关系对其封闭。这是归纳定义与封闭性质的一般特征：将两组规则取并，再以归纳方式应用，生成的就是分别对两组规则都封闭的最小关系。可以用生成函数更抽象地表述这一点。
 
-*21.4.1　命题*　设 $F$、$G$ 都是单调函数，令 $H(X) = F(X) union G(X)$。则 $mu H$ 是同时满足 $F$-closed 和 $G$-closed 两个条件的最小集合。
+*21.4.1　命题*　设 $F$、$G$ 都是单调函数，令 $H(X) = F(X) union G(X)$。则 $mu H$ 是同时满足 $F$-closed 和 $G$-closed 两个条件的最小集合。□
 
 *证明*　先证 $mu H$ 对 $F$ 和 $G$ 都封闭。依定义，$mu H = H(mu H) = F(mu H) union G(mu H)$，于是 $F(mu H) subset.eq mu H$ 且 $G(mu H) subset.eq mu H$。其次证明它是对二者均封闭的最小集合。设 $X$ 满足 $F(X) subset.eq X$、$G(X) subset.eq X$，则 $H(X) = F(X) union G(X) subset.eq X$，即 $X$ 为 $H$-closed 集合。由 Knaster–Tarski 定理，$mu H$ 是最小的 $H$-closed 集合，因此 $mu H subset.eq X$。□
 
 可惜在余归纳定义中，用这个窍门取得传递闭包行不通。如下题所示，向生成余归纳关系的规则中加入传递性，总会得到一个退化的关系。
 
-*21.4.2　习题［★］*　设 $F$ 是全集 $cal(U)$ 上关系的生成函数。证明生成函数
+*21.4.2　习题〔★〕*　设 $F$ 是全集 $cal(U)$ 上关系的生成函数。证明生成函数
 $ F^("TR")(R) = F(R) union op("TR")(R) $
-的最大不动点 $nu F^("TR")$ 是 $cal(U) times cal(U)$ 上的全关系。
+的最大不动点 $nu F^("TR")$ 是 $cal(U) times cal(U)$ 上的全关系。□
 
 因此，在余归纳背景下，我们舍去声明式表述，只使用算法式表述。
 
@@ -188,11 +188,11 @@ $ supf_(F)(x) = cases(X quad &"若" X in cal(G)_x "且对所有" X' in cal(G)_x 
 $ supf_(F)(X) = cases(union.big_(x in X) supf_(F)(x) quad &"若对所有" x in X "都有" supf_(F)(x)arrow.b, arrow.t &"其余情形") $
 当上下文明确给出了 $F$ 时，经常省去 $supf_F$（及下文由 $F$ 定义的类似函数）的下标。□
 
-*21.5.2　习题［★★］*　核实定义 21.3.1 与 21.3.2 中子类型关系的生成函数 $cal(S)_f$ 和 $cal(S)$ 均可逆，并给出其支撑函数。
+*21.5.2　习题〔★★〕*　核实定义 21.3.1 与 21.3.2 中子类型关系的生成函数 $cal(S)_f$ 和 $cal(S)$ 均可逆，并给出其支撑函数。□
 
 目标是建立算法，检查元素是否属于生成函数 $F$ 的最小与最大不动点。其基本步骤将涉及“反向运行 $F$”：检查元素 $x$ 的成员资格，需要问 $F$ 怎样才能生成 $x$。可逆 $F$ 的好处是生成给定 $x$ 的极小方式至多一种。不可逆的 $F$ 可以用多种方式生成元素，算法必须探索的路径数会发生组合爆炸。下文将只考虑可逆生成函数。
 
-*21.5.3　定义*　若 $supf_(F)(x)arrow.b$，称元素 $x$ *有 $F$ 支撑*；否则称它*无 $F$ 支撑*。若有支撑元素满足 $supf_(F)(x) = emptyset$，就称它为 *$F$ 基础元素*。
+*21.5.3　定义*　若 $supf_(F)(x)arrow.b$，称元素 $x$ *有 $F$ 支撑*；否则称它*无 $F$ 支撑*。若有支撑元素满足 $supf_(F)(x) = emptyset$，就称它为 *$F$ 基础元素*。□
 
 注意，无支撑元素 $x$ 对任何 $X$ 都不出现在 $F(X)$ 中，而基础元素 $x$ 对每个 $X$ 都在 $F(X)$ 中。
 
@@ -201,7 +201,7 @@ $ supf_(F)(X) = cases(union.big_(x in X) supf_(F)(x) quad &"若对所有" x in X
 #fit(60%, trees.support)
 #align(center)[*图 21-2　一个支撑函数*]
 
-*21.5.4　习题［★］*　仿照例 21.1.3 给出对应这一函数的推理规则。核实 $E(lr(\{b,c\})) = lr(\{g,a,d\})$、$E(lr(\{a,i\})) = lr(\{g,h\})$，并检查图中标为 $mu E$、$nu E$ 的元素集合确为 $E$ 的最小和最大不动点。
+*21.5.4　习题〔★〕*　仿照例 21.1.3 给出对应这一函数的推理规则。核实 $E(lr(\{b,c\})) = lr(\{g,a,d\})$、$E(lr(\{a,i\})) = lr(\{g,h\})$，并检查图中标为 $mu E$、$nu E$ 的元素集合确为 $E$ 的最小和最大不动点。□
 
 观察图 21-2 可以想到，$x$ 在最大不动点中，当且仅当支撑图上从 $x$ 无法到达任何无支撑元素。这就给出了检验 $x$ 是否属于 $nu F$ 的算法思路。枚举从 $x$ 出发经支撑函数可达的所有元素；枚举中只要出现无支撑元素就报告失败，否则成功。不过，元素间可能循环可达，枚举过程必须设法避免陷入死循环。本节余下部分将展开这一想法。
 
@@ -213,15 +213,15 @@ gfp(X) = 若 support(X)↑，返回 false
 ```
 直观地说，$gfp$ 从 $X$ 开始不断用 $supf$ 扩充它，直到它成为 $F$-consistent 集合或发现无支撑元素。取 $gfp(x) = gfp(lr(\{x\}))$，便把 $gfp$ 扩展到单个元素。□
 
-*21.5.6　习题［★］*　图 21-2 还提示，若 $nu F$ 的元素 $x$ 在支撑图的某个环上（或有一条从 $x$ 到环上某元素的路径），它就不属于 $mu F$。反命题成立吗？也就是说，若 $x$ 属于 $nu F$ 却不属于 $mu F$，它是否一定能通向某个环？
+*21.5.6　习题〔★〕*　图 21-2 还提示，若 $nu F$ 的元素 $x$ 在支撑图的某个环上（或有一条从 $x$ 到环上某元素的路径），它就不属于 $mu F$。反命题成立吗？也就是说，若 $x$ 属于 $nu F$ 却不属于 $mu F$，它是否一定能通向某个环？□
 
 本节余下部分证明 $gfp$ 的正确性与终止性。（初读可以略过，直接阅读下一节。）先观察支撑函数的两个性质。
 
-*21.5.7　引理*　$X subset.eq F(Y)$ 当且仅当 $supf_(F)(X)arrow.b$ 且 $supf_(F)(X) subset.eq Y$。
+*21.5.7　引理*　$X subset.eq F(Y)$ 当且仅当 $supf_(F)(X)arrow.b$ 且 $supf_(F)(X) subset.eq Y$。□
 
 *证明*　只须证明 $x in F(Y)$ 当且仅当 $supf(x)arrow.b$ 且 $supf(x) subset.eq Y$。先设 $x in F(Y)$。则 $Y in cal(G)_x = lr(\{X subset.eq cal(U) bar.v x in F(X)\})$，即 $cal(G)_x != emptyset$。因为 $F$ 可逆，$cal(G)_x$ 的最小集合 $supf(x)$ 存在，并且 $supf(x) subset.eq Y$。反之，若 $supf(x) subset.eq Y$，由单调性有 $F(supf(x)) subset.eq F(Y)$。根据支撑的定义，$x in F(supf(x))$，故 $x in F(Y)$。□
 
-*21.5.8　引理*　设 $P$ 是 $F$ 的一个不动点，则 $X subset.eq P$ 当且仅当 $supf_(F)(X)arrow.b$ 且 $supf_(F)(X) subset.eq P$。
+*21.5.8　引理*　设 $P$ 是 $F$ 的一个不动点，则 $X subset.eq P$ 当且仅当 $supf_(F)(X)arrow.b$ 且 $supf_(F)(X) subset.eq P$。□
 
 *证明*　注意 $P = F(P)$，应用引理 21.5.7。□
 
@@ -230,7 +230,7 @@ gfp(X) = 若 support(X)↑，返回 false
 *21.5.9　定理*
 
 + 若 $gfp_(F)(X) = "true"$，则 $X subset.eq nu F$。
-+ 若 $gfp_(F)(X) = "false"$，则 $X ⊈ nu F$。
++ 若 $gfp_(F)(X) = "false"$，则 $X ⊈ nu F$。□
 
 *证明*　两个命题都对算法一次运行的递归结构做归纳。
 
@@ -245,17 +245,17 @@ $ pred(x) = cases(emptyset quad &"若" supf(x)arrow.t, supf(x) &"若" supf(x)arr
 $ pred(X) = union.big_(x in X) pred(x). $
 从集合 $X$ 出发经 $supf$ *可达*的所有元素的集合记作 $reach_(F)(X)$（简称 $reach(X)$），定义为
 $ reach(X) = union.big_(n >= 0) pred^(n)(X). $
-在单个元素 $x in cal(U)$ 上的扩展为 $reach(x) = reach(lr(\{x\}))$。若 $y in reach(x)$，则称从 $x$ 可达元素 $y in cal(U)$。
+在单个元素 $x in cal(U)$ 上的扩展为 $reach(x) = reach(lr(\{x\}))$。若 $y in reach(x)$，则称从 $x$ 可达元素 $y in cal(U)$。□
 
-*21.5.11　定义*　若对每个 $x in cal(U)$，$reach(x)$ 都有限，则称可逆生成函数 $F$ 是*有限状态*的。
+*21.5.11　定义*　若对每个 $x in cal(U)$，$reach(x)$ 都有限，则称可逆生成函数 $F$ 是*有限状态*的。□
 
 对有限状态的生成函数，$gfp$ 探索的搜索空间有限，因此总能终止。
 
-*21.5.12　定理*　若 $reach_(F)(X)$ 有限，则 $gfp_(F)(X)$ 有定义。因此，若 $F$ 是有限状态的，则 $gfp_(F)(X)$ 对任意有限集 $X subset.eq cal(U)$ 都会终止。
+*21.5.12　定理*　若 $reach_(F)(X)$ 有限，则 $gfp_(F)(X)$ 有定义。因此，若 $F$ 是有限状态的，则 $gfp_(F)(X)$ 对任意有限集 $X subset.eq cal(U)$ 都会终止。□
 
 *证明*　对初始调用 $gfp(X)$ 产生的调用图中的每个递归调用 $gfp(Y)$，都有 $Y subset.eq reach(X)$，且 $Y$ 在每次调用时严格增大。因为 $reach(X)$ 有限，$m(Y) = abs(reach(X)) - abs(Y)$ 可作为 $gfp$ 的终止度量。□
 
-*21.5.13　习题［★★★］*　设 $F$ 是可逆生成函数，定义函数 $lfp_F$（简称 $lfp$）如下。
+*21.5.13　习题〔★★★〕*　设 $F$ 是可逆生成函数，定义函数 $lfp_F$（简称 $lfp$）如下。
 ```
 lfp(X) = 若 support(X)↑，返回 false
          否则若 X = ∅，返回 true
@@ -264,7 +264,7 @@ lfp(X) = 若 support(X)↑，返回 false
 直观上，$lfp$ 从集合 $X$ 出发，用支撑关系逐步归约它，直至变空。证明算法在如下意义上是部分正确的。
 
 + 若 $lfp_(F)(X) = "true"$，则 $X subset.eq mu F$。
-+ 若 $lfp_(F)(X) = "false"$，则 $X ⊈ mu F$。
++ 若 $lfp_(F)(X) = "false"$，则 $X ⊈ mu F$。□
 
 能否找出一类生成函数，使 $lfp_F$ 对一切有限输入必定终止？
 
@@ -303,7 +303,7 @@ gfpᵃ(∅,{a})
 *21.6.2　定理*
 
 + 若 $supf_(F)(A) subset.eq A union X$ 且 $gfp_F^(a)(A,X) = "true"$，则 $A union X subset.eq nu F$。
-+ 若 $gfp_F^(a)(A,X) = "false"$，则 $X ⊈ nu F$。
++ 若 $gfp_F^(a)(A,X) = "false"$，则 $X ⊈ nu F$。□
 
 *证明*　类似于 21.5.9。□
 
@@ -317,7 +317,7 @@ gfpˢ(A,X) = 若 X = ∅，返回 true
               否则若 support(x)↑，返回 false
               否则返回 gfpˢ(A ∪ {x}, (X ∪ support(x)) ∖ (A ∪ {x}))
 ```
-该算法的正确性命题（即递归“循环”的不变式）与定理 21.6.2 完全相同。
+该算法的正确性命题（即递归“循环”的不变式）与定理 21.6.2 完全相同。□
 
 许多现有的递归子类型算法只取单个候选元素作为参数。对算法再做一点修改，就可以与它们更接近。修改后的算法要用调用栈记住尚待检查的子目标，因此不再是尾递归的。#footnote[尾递归调用（或尾调用）是调用函数执行的最后一个动作，也就是说，递归调用的结果直接成为调用者的结果。尾调用之所以有意思，是因为大多数函数式语言编译器将它实现为一个简单的跳转，复用调用者的栈空间而无需为递归调用分配新栈帧。这意味着，用尾递归函数实现的循环与等价的 while 循环编译成相同的机器代码。]另一项改动是，算法既取一组假设 $A$ 作实参，也返回一组新的假设。它由此可以记录已完成的递归调用所生成的子类型假设，并在随后的调用中复用。实际上，假设集在递归调用图中依次“穿行”（threaded），这就解释了算法名 $gfp^t$。
 
@@ -339,7 +339,7 @@ gfpᵗ(A,x) = 若 x ∈ A，返回 A
 *21.6.5　引理*
 
 + 若 $gfp_F^(t)(A,x) = A'$，则 $A union lr(\{x\}) subset.eq A'$。
-+ 对所有 $X$，若 $supf_(F)(A) subset.eq A union X union lr(\{x\})$ 且 $gfp_F^(t)(A,x) = A'$，则 $supf_(F)(A') subset.eq A' union X$。
++ 对所有 $X$，若 $supf_(F)(A) subset.eq A union X union lr(\{x\})$ 且 $gfp_F^(t)(A,x) = A'$，则 $supf_(F)(A') subset.eq A' union X$。□
 
 *证明*　（1）直接对算法一次运行的递归结构做归纳。
 
@@ -354,7 +354,7 @@ $ supf(A_0) &= supf(A) union supf(x) \
 *21.6.6　定理*
 
 + 若 $gfp_F^(t)(emptyset,x) = A'$，则 $x in nu F$。
-+ 若 $gfp_F^(t)(emptyset,x) = "fail"$，则 $x in.not nu F$。
++ 若 $gfp_F^(t)(emptyset,x) = "fail"$，则 $x in.not nu F$。□
 
 *证明*　对（1），由引理 21.6.5（1）有 $x in A'$。令该引理（2）中的 $X = emptyset$，得 $supf(A') subset.eq A'$，由引理 21.5.7，$A'$ 是 $F$-consistent 的，因此余归纳给出 $A' subset.eq nu F$。对（2），使用引理 21.5.8，对 $gfp_F^t$ 的一次运行的深度做简单归纳，即可说明若对于某个 $A$ 有 $gfp_F^(t)(A,x) = "fail"$，就有 $x in.not nu F$。□
 
@@ -364,9 +364,9 @@ $ supf(A_0) &= supf(A) union supf(x) \
 
 至此，我们已经建立了检查元素是否属于生成函数 $F$ 的最大不动点的一般算法，假设 $F$ 可逆且为有限状态。另一方面，也已经用特定生成函数 $cal(S)$ 的最大不动点定义了无穷树之间的子类型关系。自然的下一步，就是用 $cal(S)$ 将这些算法之一实例化。当然，所得具体算法并非对一切输入都终止，因为一般而言，从给定一对无穷类型可达的状态集合可能是无穷的。但本节将看到，只需把无穷类型限制为具有某种良好性质的*正则类型*，就能保证可达状态集合有限，使子类型检查算法总能终止。
 
-*21.7.1　定义*　若对某个 $pi$ 有 $S = lambda sigma . T(pi, sigma)$，则称树类型 $S$ 是树类型 $T$ 的*子树*。即，对传给 $T$ 的路径参数统一加上固定前缀 $pi$，就从函数 $T$ 得到了将路径映到符号的函数 $S$。前缀 $pi$ 对应于从 $T$ 的根到 $S$ 的根的路径。以 $op("subtrees")(T)$ 表示 $T$ 的所有子树的集合。
+*21.7.1　定义*　若对某个 $pi$ 有 $S = lambda sigma . T(pi, sigma)$，则称树类型 $S$ 是树类型 $T$ 的*子树*。即，对传给 $T$ 的路径参数统一加上固定前缀 $pi$，就从函数 $T$ 得到了将路径映到符号的函数 $S$。前缀 $pi$ 对应于从 $T$ 的根到 $S$ 的根的路径。以 $op("subtrees")(T)$ 表示 $T$ 的所有子树的集合。□
 
-*21.7.2　定义*　若 $op("subtrees")(T)$ 有限，即 $T$ 只有有限多个互异子树，则称树类型 $T in cal(T)$ 是*正则的*。正则树类型的集合记为 $cal(T)_r$。
+*21.7.2　定义*　若 $op("subtrees")(T)$ 有限，即 $T$ 只有有限多个互异子树，则称树类型 $T in cal(T)$ 是*正则的*。正则树类型的集合记为 $cal(T)_r$。□
 
 *21.7.3　例*
 
@@ -376,7 +376,7 @@ $ supf(A_0) &= supf(A) union supf(x) \
   $ T = B times (A times (B times (A times (A times (B times (A times (A times (A times (B times dots))))))))) $
   的相邻两个 $B$ 之间隔着的 $A$ 越来越多，因而不正则。正因为它不正则，包含为判断 $T "<:" T$ 提供依据所需的所有子类型对的集合 $reach_(cal(S))(T,T)$ 也是无穷的。□
 
-*21.7.4　命题*　将生成函数 $cal(S)$ 限制在正则树类型上所得的 $cal(S)_r$ 是有限状态的。
+*21.7.4　命题*　将生成函数 $cal(S)$ 限制在正则树类型上所得的 $cal(S)_r$ 是有限状态的。□
 
 *证明*　须证对任一对正则树类型 $(S,T)$，集合 $reach_(cal(S)_r)(S,T)$ 有限。观察每个可达对的分量都来自 $S$、$T$ 的子树：两个分量分别在 $op("subtrees")(S)$ 与 $op("subtrees")(T)$ 中，或因箭头定义域逆变而顺序互换。这两个子树集均有限，故两种顺序的笛卡尔积之并也有限。□
 
@@ -389,7 +389,7 @@ $ supf(A_0) &= supf(A) union supf(x) \
 *21.8.1　定义*　令 $X$ 遍历固定的可数类型变量集 $lr(\{X_1,X_2,dots\})$。*原始 μ 类型*的集合 $cal(T)_m^("raw")$ 是如下文法定义的表达式集合：
 $ T ::= X bar.v "Top" bar.v T times T bar.v T arrow T bar.v mu X . T $
 
-语法算子 $mu$ 绑定类型变量，依照惯例可区分绑定变量和自由变量，也可定义闭的原始 μ 类型。只差绑定变量名称的原始 μ 类型视为等价。$op("FV")(T)$ 表示原始 μ 类型 $T$ 的自由变量集合。type substitution $[X arrow.bar S]T$ 按通常方式定义，用原始 μ 类型 $S$ 替换原始 μ 类型 $T$ 中 $X$ 的各处自由出现，并避免变量捕获。□
+语法算子 $mu$ 绑定类型变量，依照惯例可区分绑定变量和自由变量，也可定义闭的原始 μ 类型。只差绑定变量名称的原始 μ 类型视为等价。$op("FV")(T)$ 表示原始 μ 类型 $T$ 的自由变量集合。类型代换 $[X arrow.bar S]T$ 按通常方式定义，用原始 μ 类型 $S$ 替换原始 μ 类型 $T$ 中 $X$ 的各处自由出现，并避免变量捕获。□
 
 为了与正则树紧密对应，还需稍稍限制原始 μ 类型。我们希望通过无穷地展开给定 μ 类型来“读出”树类型，但有些原始 μ 类型无法合理地解释为树类型的表示。这些类型含有形如 $mu X . mu X_1 dots mu X_n . X$ 的子表达式，其中 $X_1$ 到 $X_n$ 均不同于 $X$。例如，考虑 $T = mu X . X$。将 $T$ 展开仍得 $T$，因此无法靠展开读出任何树。这引出以下限制。
 
@@ -436,7 +436,7 @@ $ cal(S)_(m)(R) &= lr(\{(S,"Top") bar.v S in cal(T)_m\}) \
 
 注意，该定义没有原样实现上面的 μ 折叠规则。我们让最后两个分句不对称，以使函数可逆（否则分句会重叠）。不过，下一道习题将表明，$cal(S)_m$ 所生成的子类型关系与更自然的生成函数 $cal(S)_d$ 相同。#footnote[$cal(S)_d$ 中的 d 提醒我们该函数以 μ 折叠的声明式规则为基础，而 $cal(S)_m$ 用的是算法式版本。]$cal(S)_d$ 的各个分句恰好对应于推理规则。□
 
-*21.8.5　习题［★★★］*　写出上述函数 $cal(S)_d$，说明它不可逆，并证明 $nu cal(S)_d = nu cal(S)_m$。
+*21.8.5　习题〔★★★〕*　写出上述函数 $cal(S)_d$，说明它不可逆，并证明 $nu cal(S)_d = nu cal(S)_m$。□
 
 生成函数 $cal(S)_m$ 是可逆的，因为对应的支撑函数定义良好：
 $ supf_(cal(S)_m)(S,T) = cases(
@@ -449,11 +449,11 @@ $ supf_(cal(S)_m)(S,T) = cases(
 
 到这里，我们已经分别定义了 μ 类型之间和树类型之间的子类型关系。既然我们把 μ 类型看作正则类型的有限表示，就必须保证两种子类型概念彼此对应。下面的定理（21.8.7）建立这种对应关系。首先需要一条技术引理。以下凡用到 $tr$，都只考虑闭 μ 类型，如定义 21.8.3 所要求的那样。
 
-*21.8.6　引理*　设 $R subset.eq cal(T)_m times cal(T)_m$ 是 $cal(S)_m$-consistent 的。对任何 $(S,T) in R$，存在 $(S',T') in R$，使 $tr(S',T') = tr(S,T)$，并满足以下两个条件之一：$T' = "Top"$，或 $S',T'$ 均不以 μ 开头。#footnote[译注：原书的结论要求两项均不以 μ 开头。按定义 21.8.4，若 $R$ 仅含 $(mu X . "Top","Top")$，则 $R$ 是 $cal(S)_m$-consistent 的，但左项无法在 $R$ 中展开。这里补入右项为 Top 的情形，它由定义的首个分句直接支持。这个较弱的结论足以证明定理 21.8.7。]
+*21.8.6　引理*　设 $R subset.eq cal(T)_m times cal(T)_m$ 是 $cal(S)_m$-consistent 的。对任何 $(S,T) in R$，存在 $(S',T') in R$，使 $tr(S',T') = tr(S,T)$，并满足以下两个条件之一：$T' = "Top"$，或 $S',T'$ 均不以 μ 开头。#footnote[译注：原书的结论要求两项均不以 μ 开头。按定义 21.8.4，若 $R$ 仅含 $(mu X . "Top","Top")$，则 $R$ 是 $cal(S)_m$-consistent 的，但左项无法在 $R$ 中展开。这里补入右项为 Top 的情形，它由定义的首个分句直接支持。这个较弱的结论足以证明定理 21.8.7。]□
 
 *证明*　对 $S$ 和 $T$ 开头的 μ 的总数做归纳。若 $T = "Top"$，或二者均不以 μ 开头，取 $(S',T') = (S,T)$ 即可。若 $(S,T) = (S,mu X . T_1)$，则由 $R$ 是 $cal(S)_m$-consistent 的这一性质，$(S,T) in cal(S)_(m)(R)$，因而 $(S'',T'') = (S,[X arrow.bar mu X . T_1]T_1) in R$。因为 $T$ 收缩，其展开结果 $T''$ 开头的 μ 比 $T$ 少一个。由归纳假设，存在满足所需条件的 $(S',T') in R$，且 $tr(S'',T'') = tr(S',T')$。由 $tr$ 的定义，$tr(S,T) = tr(S'',T'')$，故 $(S',T')$ 即为所求。若 $S = mu X . S_1$，而 $T != "Top"$ 且不以 μ 开头，则用定义 21.8.4 的最后一个分句展开左项，论证同上。□
 
-*21.8.7　定理*　设 $(S,T) in cal(T)_m times cal(T)_m$。则 $(S,T) in nu cal(S)_m$ 当且仅当 $tr(S,T) in nu cal(S)$。
+*21.8.7　定理*　设 $(S,T) in cal(T)_m times cal(T)_m$。则 $(S,T) in nu cal(S)_m$ 当且仅当 $tr(S,T) in nu cal(S)$。□
 
 *证明*　先证正向蕴涵，即由 $(S,T) in nu cal(S)_m$ 推出 $tr(S,T) in nu cal(S)$。令 $(A,B) = tr(S,T) in cal(T) times cal(T)$。依据余归纳原理，若能展示一个 $cal(S)$-consistent 的集合 $Q subset.eq cal(T) times cal(T)$ 使 $(A,B) in Q$，即得结论。取 $Q = tr(nu cal(S)_m)$，即把 $nu cal(S)_m$ 中每一对 μ 类型分别展开成树所得的类型对集合。为验证之，需要对每个 $(A',B') in Q$ 证明 $(A',B') in cal(S)(Q)$。
 
@@ -473,7 +473,7 @@ $ supf_(cal(S)_m)(S,T) = cases(
 - *情形*　$(S',T')=(S',mu X . T_1)$。令 $T''=[X arrow.bar mu X . T_1]T_1$。按定义 $tr(T'')=tr(T')$，因此由 $R$ 的定义得 $(S',T'') in R$，再由 $cal(S)_m$ 的定义得 $(S',T') in cal(S)_(m)(R)$。
 - *情形*　$(S',T')=(mu X . S_1,T')$。若 $T'="Top"$ 或 $T'$ 以 μ 开头，就适用上述某一情形；否则论证与上一情形相似。□
 
-这一定理说明，只要把无穷树类型的子类型关系限于能用有限 μ 表达式表示的树，本节定义的 μ 类型子类型关系相对于该关系就满足 soundness 与完备性。
+这一定理说明，只要把无穷树类型的子类型关系限于能用有限 μ 表达式表示的树，本节定义的 μ 类型子类型关系相对于该关系就满足可靠性与完备性。
 
 == 21.9　子表达式计数 <tapl-21-9>
 
@@ -507,19 +507,19 @@ subtype(A,S,T) =
  &union #end .
 $)
 *21.9.1　定义*　若 $(S,T)$ 属于下列生成函数的最小不动点，则称 μ 类型 $S$ 是 μ 类型 $T$ 的*自顶向下的子表达式*，记作 $S ⊑ T$。
-#subgen(td, $lr(\{(S,mu X . T) bar.v (S,[X arrow.bar mu X . T]T) in R\})$)
+#subgen(td, $lr(\{(S,mu X . T) bar.v (S,[X arrow.bar mu X . T]T) in R\})$)□
 
-*21.9.2　习题［★］*　用一组推理规则给出关系 $S ⊑ T$ 的等价定义。
+*21.9.2　习题〔★〕*　用一组推理规则给出关系 $S ⊑ T$ 的等价定义。□
 
 由 $supf_(cal(S)_m)$ 的定义易见，对于任意 μ 类型 $S,T$，$supf_(cal(S)_m)(S,T)$ 中的所有有序对都是由 $S,T$ 的自顶向下子表达式构成的。
 
-*21.9.3　引理*　若 $(S',T') in supf_(cal(S)_m)(S,T)$，则 $S' ⊑ S$ 或 $S' ⊑ T$，并且 $T' ⊑ S$ 或 $T' ⊑ T$。
+*21.9.3　引理*　若 $(S',T') in supf_(cal(S)_m)(S,T)$，则 $S' ⊑ S$ 或 $S' ⊑ T$，并且 $T' ⊑ S$ 或 $T' ⊑ T$。□
 
 *证明*　直接检视 $supf_(cal(S)_m)$ 的定义即得。□
 
 自顶向下子表达式关系还具有传递性。
 
-*21.9.4　引理*　若 $S ⊑ U$ 且 $U ⊑ T$，则 $S ⊑ T$。
+*21.9.4　引理*　若 $S ⊑ U$ 且 $U ⊑ T$，则 $S ⊑ T$。□
 
 *证明*　引理等价于 $forall U,T . U ⊑ T => (forall S . S ⊑ U => S ⊑ T)$。即须证明 $mu(td) subset.eq R$，其中 $R = lr(\{(U,T) bar.v forall S . S ⊑ U => S ⊑ T\})$。根据归纳原理，只需说明 $R$ 是 $td$-closed 的，即 $td(R) subset.eq R$。设 $(U,T) in td(R)$，依 $td$ 定义中的各个分句分情况讨论。
 
@@ -529,7 +529,7 @@ $)
 
 合并前两条引理便得到当初引入自顶向下子表达式的目的。
 
-*21.9.5　命题*　若 $(S',T') in reach_(cal(S)_m)(S,T)$，则 $S' ⊑ S$ 或 $S' ⊑ T$，并且 $T' ⊑ S$ 或 $T' ⊑ T$。
+*21.9.5　命题*　若 $(S',T') in reach_(cal(S)_m)(S,T)$，则 $S' ⊑ S$ 或 $S' ⊑ T$，并且 $T' ⊑ S$ 或 $T' ⊑ T$。□
 
 *证明*　对 $reach_(cal(S)_m)$ 的定义做归纳，使用 $⊑$ 的传递性。□
 
@@ -538,15 +538,15 @@ $)
 另一种概念，即自底向上的子表达式，通过先计算子表达式再用 μ 类型替换递归变量，避开了这个问题。这样的改动会带来一个简单的有限性证明。
 
 *21.9.6　定义*　若有序对 $(S,T)$ 属于以下生成函数的最小不动点，则称 μ 类型 $S$ 是 μ 类型 $T$ 的*自底向上的子表达式*，记作 $S ≼ T$。
-#subgen(bu, $lr(\{([X arrow.bar mu X . T]S,mu X . T) bar.v (S,T) in R\})$)
+#subgen(bu, $lr(\{([X arrow.bar mu X . T]S,mu X . T) bar.v (S,T) in R\})$)□
 
 子表达式的新旧定义只在处理以 μ 绑定子开头的类型的分句上不同。为了得到自顶向下的子表达式，要先展开类型，再收集展开结果的子表达式。为了得到自底向上的子表达式，则先收集主体的（未必闭合的）子表达式，然后应用展开替换将它们闭合。
 
-*21.9.7　习题［★★］*　用一组推理规则给出 $S ≼ T$ 的等价定义。
+*21.9.7　习题〔★★〕*　用一组推理规则给出 $S ≼ T$ 的等价定义。□
 
 一个表达式只有有限多个自底向上的子表达式，这很容易证明。
 
-*21.9.8　引理*　对每个 $T$，$lr(\{S bar.v S ≼ T\})$ 都有限。
+*21.9.8　引理*　对每个 $T$，$lr(\{S bar.v S ≼ T\})$ 都有限。□
 
 *证明*　对 $T$ 直接做结构归纳，利用下列由 $bu$ 和 $≼$ 的定义得到的观察：
 
@@ -556,7 +556,7 @@ $)
 
 为了证明自底向上的子表达式包含自顶向下的子表达式，还需要以下引理描述自底向上的子表达式与替换的关系。
 
-*21.9.9　引理*　若 $S ≼ [X arrow.bar Q]T$，则或者 $S ≼ Q$，或者存在 $S' ≼ T$ 使 $S=[X arrow.bar Q]S'$。
+*21.9.9　引理*　若 $S ≼ [X arrow.bar Q]T$，则或者 $S ≼ Q$，或者存在 $S' ≼ T$ 使 $S=[X arrow.bar Q]S'$。□
 
 *证明*　对 $T$ 做结构归纳。
 
@@ -585,13 +585,13 @@ $)
 
 证明的最后一步是说明，μ 类型的所有自顶向下子表达式都能在其自底向上的子表达式中找到。
 
-*21.9.10　命题*　若 $S ⊑ T$，则 $S ≼ T$。
+*21.9.10　命题*　若 $S ⊑ T$，则 $S ≼ T$。□
 
 *证明*　我们要证明 $mu td subset.eq mu bu$。根据归纳原理，只需证明 $mu bu$ 为 $td$-closed 的，即 $td(mu bu) subset.eq mu bu$。换言之，要证明 $(A,B) in td(mu bu)$ 蕴含 $(A,B) in mu bu = bu(mu bu)$。若 $td$ 中每个可能从 $mu bu$ 生成 $(A,B)$ 的分句，都有一个同样能从 $mu bu$ 生成 $(A,B)$ 的 $bu$ 分句与之对应，后者就成立。除最后一条外，$td$ 的分句都与 $bu$ 相应的分句完全相同，结论显然。最后一条中，有 $(A,B)=(S,mu X . T) in td(mu bu)$ 且 $(S,[X arrow.bar mu X . T]T) in mu bu$，等价地，$S ≼ [X arrow.bar mu X . T]T$。根据引理 21.9.9，或者 $S ≼ mu X . T$，这正是所需的 $(S,mu X . T) in mu bu$；或者存在 $(S',T) in mu bu$ 使 $S=[X arrow.bar mu X . T]S'$。后一种情形由 $bu$ 的最后一个分句给出 $(S,mu X . T) in bu(mu bu)=mu bu$。□
 
 综合本节所得的事实，得到最终的结果。
 
-*21.9.11　命题*　对任意 μ 类型 $S,T$，集合 $reach_(cal(S)_m)(S,T)$ 有限。
+*21.9.11　命题*　对任意 μ 类型 $S,T$，集合 $reach_(cal(S)_m)(S,T)$ 有限。□
 
 *证明*　令 $op("Td")$ 为 $S,T$ 的所有自顶向下子表达式组成的集合，$op("Bu")$ 为其所有自底向上子表达式组成的集合。根据命题 21.9.5，$reach_(cal(S)_m)(S,T) subset.eq op("Td") times op("Td")$。由命题 21.9.10，$op("Td") times op("Td") subset.eq op("Bu") times op("Bu")$。由引理 21.9.8，最后一个集合有限，故 $reach_(cal(S)_m)(S,T)$ 有限。□
 
@@ -654,9 +654,9 @@ $ frac((X "<:" Y) in Sigma, Sigma tack.r X "<:" Y) quad ("S-Assumption") $
 
 名义类型系统（例如第 19 章的 Featherweight Java）里的子类型规则与 Amber 规则关系密切。
 
-*21.11.1　习题［推荐，★★］*　找出递归类型 $S$ 与 $T$，使 equi-recursive 定义下 $S "<:" T$ 成立，用 Amber 规则却不能推出。
+*21.11.1　习题〔推荐，★★〕*　找出递归类型 $S$ 与 $T$，使 equi-recursive 定义下 $S "<:" T$ 成立，用 Amber 规则却不能推出。□
 
-== 21.12　文献说明 <tapl-21-12>
+== 21.12　注记 <tapl-21-12>
 
 本章基于 Gapeyev、Levin 和 Pierce（2000）的教程性文章。
 
@@ -666,12 +666,12 @@ $ frac((X "<:" Y) in Sigma, Sigma tack.r X "<:" Y) quad ("S-Assumption") $
 
 Amadio 和 Cardelli（1993）给出了递归类型的第一个子类型算法。他们的论文定义了三种关系，即无穷树的包含关系、检查 μ 类型间子类型关系的算法，以及在 μ 类型上由一组声明式推理规则的最小不动点定义的参照子类型关系。他们证明这三者等价，并将其与基于部分等价关系的模型构造联系起来。他们没有使用余归纳，而是引入无穷树的有限近似来推理。这一概念在许多证明中起关键作用。
 
-Brandt 和 Henglein（1997）揭示了 Amadio 和 Cardelli 系统内在的余归纳本质，给出子类型关系的一种新的归纳公理化，相对于 Amadio 和 Cardelli 的关系满足 soundness 与完备性。该公理化中所谓 Arrow/Fix 规则体现了系统的余归纳性质。论文介绍了一种为天然由余归纳定义的关系导出归纳公理化的一般方法，并详细证明了一个子类型算法的终止性。本章 §21.9 紧随该证明。Brandt 和 Henglein 证明其算法的复杂度为 $O(n^2)$。
+Brandt 和 Henglein（1997）揭示了 Amadio 和 Cardelli 系统内在的余归纳本质，给出子类型关系的一种新的归纳公理化，相对于 Amadio 和 Cardelli 的关系满足可靠性与完备性。该公理化中所谓 Arrow/Fix 规则体现了系统的余归纳性质。论文介绍了一种为天然由余归纳定义的关系导出归纳公理化的一般方法，并详细证明了一个子类型算法的终止性。本章 §21.9 紧随该证明。Brandt 和 Henglein 证明其算法的复杂度为 $O(n^2)$。
 
 Kozen、Palsberg 和 Schwartzbach（1993）观察到正则递归类型对应于带标号状态的自动机，由此得到一个优雅的二次时间子类型算法。他们定义了两个自动机的积，所得常规的词自动机接受某个词当且仅当原自动机对应的两个类型不满足子类型关系。此时用线性时间的判空测试即可解决子类型问题。结合积构造的二次复杂度，以及从类型到自动机的线性时间转换，总复杂度为二次。
 
 Hosoya、Vouillon 和 Pierce（2001）使用一种相关的自动机理论方法，在为 XML 处理应用设计的子类型算法中，将带并的递归类型与树自动机关联起来。
 
-Jim 和 Palsberg（1999）研究带子类型与递归类型的语言的 type reconstruction（见第 22 章）。与本章一样，他们以余归纳看待无穷树上的子类型关系，并将子类型检查算法解释成从给定类型对出发构造最小模拟（用我们的术语即 consistent set）的过程。他们定义了类型上关系的 consistency 与 $P_1$ 闭包，分别对应这里的 consistency 和可达集。
+Jim 和 Palsberg（1999）研究带子类型与递归类型的语言的类型重构（见第 22 章）。与本章一样，他们以余归纳看待无穷树上的子类型关系，并将子类型检查算法解释成从给定类型对出发构造最小模拟（用我们的术语即 consistent set）的过程。他们定义了类型上关系的一致性与 $P_1$ 闭包，分别对应这里的一致性和可达集。
 
 #quote[只要想得足够久，你就会看出这是显然的。——Saul Gorn]
