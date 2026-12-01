@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="908" height="560" viewBox="0 0 908 560" role="img">
+  <title>自然数列表类型的无穷展开</title>
+  <desc>每个变体节点的 nil 分支给出 Unit，cons 分支给出二元组。二元组的首项是 Nat，次项又是同一列表类型。</desc>
+  <defs>
+    <g id="variant">
+      <text x="0" y="0">&lt;nil:</text>
+      <text x="107" y="0">,cons:</text>
+      <text x="235" y="0">&gt;</text>
+    </g>
+    <g id="pair">
+      <text x="0" y="0">{</text>
+      <text x="48" y="0">,</text>
+      <text x="96" y="0">}</text>
+    </g>
+  </defs>
+  <g fill="none" stroke="black" stroke-width="2">
+    <path d="M125 31 L82 102 M249 32 L309 103"/>
+    <path d="M289 132 L241 203 M334 132 L403 207"/>
+    <path d="M417 231 L375 303 M542 236 L601 304"/>
+    <path d="M580 329 L532 399 M625 329 L694 405"/>
+    <path d="M708 429 L666 501 M833 433 L886 505"/>
+  </g>
+  <g fill="black" font-family="DejaVu Sans Mono, monospace" font-size="30">
+    <use x="25" y="39" xlink:href="#variant"/>
+    <text x="26" y="132">Unit</text>
+    <use x="255" y="137" xlink:href="#pair"/>
+    <text x="184" y="236">Nat</text>
+    <use x="317" y="240" xlink:href="#variant"/>
+    <text x="319" y="334">Unit</text>
+    <use x="546" y="335" xlink:href="#pair"/>
+    <text x="475" y="433">Nat</text>
+    <use x="608" y="438" xlink:href="#variant"/>
+    <text x="610" y="532">Unit</text>
+    <text x="872" y="544">⋮</text>
+  </g>
+</svg>
