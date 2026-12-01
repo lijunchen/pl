@@ -35,7 +35,7 @@ jobs:
           tar -xzf "$archive"
           echo "$PWD/shiroa-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
 
-      - name: Build the Chinese reader
+      - name: Build the catalog and Chinese reader
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: python3 scripts/pages/build.py --base-path "$BASE_PATH" --output _site

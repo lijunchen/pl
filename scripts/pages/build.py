@@ -141,18 +141,30 @@ def main():
     parser.add_argument("--base-path", default="")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    output = args.output.resolve()
+    site = args.output.resolve()
+    output = site / "tapl-cn"
     with tempfile.TemporaryDirectory() as temp:
         project = Path(temp)
         prepare(project)
         subprocess.run([args.shiroa, "build", str(project), "--mode", "static-html",
                         "--package-path", str(project / "packages"),
-                        "--path-to-root", args.base_path.rstrip("/") + "/",
+                        "--path-to-root", args.base_path.rstrip("/") + "/tapl-cn/",
                         "--dest-dir", str(output)], check=True)
     for path in output.glob("*.html"):
         polish(path)
+        # Preserve existing chapter bookmarks when moving the reader below the catalog.
+        if path.name != "index.html":
+            target = f"tapl-cn/{path.name}"
+            (site / path.name).write_text(
+                '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+                '<title>章节已迁移</title>'
+                f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+                f'<meta http-equiv="refresh" content="0;url={target}">'
+                f'<a href="{target}">前往章节</a></html>'
+            )
     (output / "assets").mkdir(exist_ok=True)
     shutil.copy(TEMPLATE / "reader.css", output / "assets")
+    shutil.copy(TEMPLATE / "index.html", site / "index.html")
 
 
 if __name__ == "__main__":
