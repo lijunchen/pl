@@ -1,3 +1,6 @@
+#import "figures/drawing.typ": fit
+#import "figures/reductions.typ"
+
 = 第 30 章　高阶多态 <tapl-30>
 
 第 29 章说明了怎样在简单类型 λ 演算中加入类型算子，自然的下一步就是将它与本书讨论过的其他类型特性相结合。本章将类型算子与系统 F 的多态结合，得到系统 $F_omega$（Girard，1972）。第 31 章再为它加入子类型，得到系统 $F^omega_(<:)$，供第 32 章最后一个关于纯函数式对象的案例研究使用。#footnote[本章例子是具有记录、布尔值和存在类型（图 30-2）的 $F_omega$ 项（图 30-1）。配套的 OCaml 实现为 fullomega。第 30.5 节提到的依赖类型没有配套实现。]
@@ -207,11 +210,11 @@ S₁₂ ⇛ T₁₂, S₂ ⇛ T₂
 
 *证明*　若从 S 到 T 和从 S 到 U 的各归约步骤画出来如下，
 
-#align(center, image("figures/ch30-diagram-1.png", width: 40%))
+#fit(40%, reductions.confluence())
 
 就可以反复使用引理 30.3.8 将图的内部铺满，得到一个大菱形。它的两条下边正是所求的归约。
 
-#align(center, image("figures/ch30-diagram-2.png", width: 40%))
+#fit(40%, reductions.confluence(filled: true))
 
 *30.3.10　命题*　若 `S ⇚⇛* T`，则存在 U，使得 `S ⇛* U` 且 `T ⇛* U`。
 
@@ -392,6 +395,6 @@ Cardelli（1988b）首次考察结合依赖类型与子类型的系统。Aspinal
 
 本节所述的四种抽象形式可以整齐地概括在下图中，即著名的 Barendregt 立方体。#footnote[Barendregt（1991）称之为 λ 立方体。]
 
-#align(center, image("figures/ch30-diagram-3.png", width: 29%))
+#fit(29%, reductions.cube)
 
 立方体中的所有系统都含普通的项抽象。上表面表示有多态的系统（由类型索引的项族），后表面表示有类型算子的系统，右表面表示有依赖类型的系统。右后上角是包含四种抽象形式的构造演算 CC。前面还提到过另一个角 LF，即带依赖类型的简单类型 λ 演算。Barendregt 立方体中的所有系统，以及许多其他系统，都可表述为纯类型系统一般框架的实例（Terlouw，1989；Berardi，1988；Barendregt，1991，1992；Jutting、McKinna 和 Pollack，1994；McKinna 和 Pollack，1993；Pollack，1994）。

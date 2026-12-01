@@ -1,3 +1,6 @@
+#import "figures/drawing.typ": fit
+#import "figures/levels.typ"
+
 = 第 29 章　类型算子与 kinding <tapl-29>
 
 前面各章常用 `CBool = ∀X. X → X → X;` 和 `Pair Y Z = ∀X. (Y→Z→X) → X;` 一类缩写来使例子更易读。例如，写成 `λx:Pair Nat Bool. x` 比写成冗长的 `λx:∀X.(Nat→Bool→X)→X. x` 方便得多。#footnote[本章引入的系统是带类型算子的纯简单类型 λ 演算 $lambda_omega$（图 29-1）。例子还用到数与布尔值（图 8-2）以及全称类型（图 23-1）。配套的 OCaml 实现为 fullomega。]
@@ -56,25 +59,25 @@ Pair = λA::*. λB::*. ∀X. (A→B→X) → X;
 
 几张图或许能说明得更清楚。现在语言中的表达式分为三个独立的类别：项、类型和 kind。项层次包含基本数据值（整数、浮点数）、复合数据值（记录等）、值层次的抽象与应用，以及类型抽象和类型应用。
 
-#align(center, image("figures/ch29-levels-1.png", width: 88%))
+#fit(88%, levels.levels(1))
 
 类型层次有两类表达式。第一类是 proper type，如 Nat、Nat→Nat、`Pair Nat Bool` 和 `∀X.X→X`，它们的元素都是项。当然，并非所有项都有类型，例如 `(λx:Nat.x) true` 就没有。
 
-#align(center, image("figures/ch29-levels-2.png", width: 88%))
+#fit(88%, levels.levels(2))
 
 第二类是 Pair 与 `λX.X→X` 等类型算子。它们自身不对项分类，问“什么项的类型为 `λX.X→X`”没有意义，但它们可以应用于类型实参，构成 `(λX.X→X) Nat` 这样能对项分类的 proper type。
 
-#align(center, image("figures/ch29-levels-3.png", width: 88%))
+#fit(88%, levels.levels(3))
 
 注意，proper type（即 kind 为 `*` 的类型表达式）可以包含 kind 阶数较高的类型算子作为子表达式，例如 `(λX.X→X) Nat` 与 `Pair Nat Bool`。这就像属于 Nat 等基类型的项也可以含 λ 抽象作为子表达式，例如 `(λx:Nat.x) 5`。
 
 图中最上层是 kind 层次。最简单的 kind 为 `*`，所有 proper type 都是它的成员。
 
-#align(center, image("figures/ch29-levels-4.png", width: 88%))
+#fit(88%, levels.levels(4))
 
 `λX.X→X` 和 Pair 等类型算子属于 `*⇒*`、`*⇒*⇒*` 等 arrow kind。不良构的类型层表达式，如 `Pair Pair`，不属于任何 kind。
 
-#align(center, image("figures/ch29-levels-5.png", width: 88%))
+#fit(88%, levels.levels(5))
 
 *29.1.1　习题（★）*　类型层表达式 `∀X.X→X` 与 `λX.X→X` 在含义上有什么区别？
 

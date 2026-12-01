@@ -1,3 +1,6 @@
+#import "figures/drawing.typ": fit
+#import "figures/dependencies.typ"
+
 = 前言 <tapl-preface>
 
 研究类型系统，并从类型论的角度考察程序设计语言，已成为一个活跃的研究方向，成果广泛应用于软件工程、语言设计、高性能编译器的实现和计算机安全。本书系统介绍这一领域的基本定义、成果与方法。
@@ -28,7 +31,7 @@
 
 图 P-1 给出了各章之间的主要依赖关系。灰色箭头表示后一章中只有部分内容依赖前一章。
 
-#align(center)[#image("dependencies.svg", width: 74%) \
+#align(center)[#fit(74%, dependencies.dependencies) \
 *图 P-1　章节之间的依赖关系*]
 
 全书用相同的次序讲解各项语言特性。先用例子说明动机，再给出形式定义，然后证明类型安全等基本性质。接下来深入研究元理论（通常单列一章），导出类型检查算法，并证明其 soundness、完备性和终止性。最后用 OCaml（Objective Caml）程序具体实现这些算法，这也通常独立成章。

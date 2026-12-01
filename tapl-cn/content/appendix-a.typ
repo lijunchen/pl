@@ -1,3 +1,7 @@
+#import "figures/drawing.typ": fit
+#import "figures/proofs.typ"
+#import "figures/reductions.typ"
+
 = 附录 A　部分习题解答 <tapl-solutions>
 
 *3.2.4　解*<tapl-sol-3-2-4>　$abs(S_(i+1))=abs(S_i)^3+abs(S_i) times 3+3$，且 $abs(S_0)=0$。所以 $abs(S_3)=59439$。
@@ -34,15 +38,15 @@ $ frac(t --> t', t -->^* t') quad quad t -->^* t quad quad frac(t -->^* t' quad 
 
 接下来沿归约图即可证明结果的唯一性。允许图中的每条边表示零步或一步，这样，上述三种汇合方式都能画成菱形。设 $r -->^* s$ 且 $r -->^* t$。
 
-#align(center, image("diamond-1.svg", width: 45%))
+#fit(45%, reductions.diamond(1))
 
 先用引理 A.1 让 $s_1$ 和 $t_1$ 汇合。
 
-#align(center, image("diamond-2.svg", width: 45%))
+#fit(45%, reductions.diamond(2))
 
 再用同一引理让 $s_2$ 和 $u_2$ 汇合，再让 $u_2$ 和 $t_2$ 汇合。
 
-#align(center, image("diamond-3.svg", width: 45%))
+#fit(45%, reductions.diamond(3))
 
 如此继续，直至 $s$ 和 $t$ 汇合，用这些小菱形拼出一个大菱形。于是，若 $r$ 既能求值为 $v$，也能求值为 $w$，则这两个值必定相同。菱形性质保证二者还能经零步或多步求值到达同一项，但值已经是正规形，都只能走零步，故 $v=w$。
 
@@ -516,7 +520,7 @@ factorial 5;
 
 *13.1.1　解*<tapl-sol-13-1-1>
 
-#align(center, image("store-pair.svg", width: 55%))
+#fit(55%, proofs.store-pair)
 
 *13.1.2　解*<tapl-sol-13-1-2>　不行。此后以传给 `update` 的索引以外的任何索引调用 `lookup` 都会发散。必须先取出存在 $a$ 中的值，再用新函数覆盖它。否则，到我们真正执行查找时，读到的就已经是新函数了。
 
@@ -605,15 +609,15 @@ t₂ = ref (λx:Unit. x);
 
 *15.2.1　解*<tapl-sol-15-2-1>
 
-#align(center, image("deriv15a.svg", width: 85%))
+#fit(85%, proofs.deriv-a)
 
 *15.2.2　解*<tapl-sol-15-2-2>　还有很多结论相同的推导。例如：
 
-#align(center, image("deriv15b.svg", width: 92%))
+#fit(92%, proofs.deriv-b)
 
 又如：
 
-#align(center, image("deriv15c.svg", width: 92%))
+#fit(92%, proofs.deriv-c)
 
 事实上，正如第二个例子所暗示的，对本演算中每一个可推导的断言，都有无穷多棵类型推导树。
 
@@ -631,11 +635,11 @@ t₂ = ref (λx:Unit. x);
 
 反过来，漏掉本演算的一条子类型规则，并不会破坏进展性。进展性只要求良类型项能继续求值或已是值，而删去规则只会缩小可定型项的范围。对于保持性，最值得细看的是传递规则 S-Trans。即使删去它，仍可连续两次使用 subsumption 规则 T-Sub，得到相同的定型判断。例如，我们总可以把下面的推导
 
-#align(center, image("deriv15d.svg", width: 48%))
+#fit(48%, proofs.deriv-d)
 
 改写成
 
-#align(center, image("deriv15e.svg", width: 52%))
+#fit(52%, proofs.deriv-e)
 
 *15.3.2　解*<tapl-sol-15-3-2>
 
@@ -1187,7 +1191,7 @@ $ "support"(S,T) = cases(
 
 *21.5.4　解*<tapl-sol-21-5-4>
 
-#align(center, image("support-tree.svg", width: 76%))
+#fit(76%, proofs.support-rules)
 
 *21.5.6　解*<tapl-sol-21-5-6>　不一定。$x in nu F without mu F$ 在支撑图中也可能导出一条无穷链。例如定义 $F in cal(P)(NN) -> cal(P)(NN)$ 为 $F(X)={0} union {n bar.v n+1 in X}$。则 $mu F={0}$，$nu F=NN$。对每个 $n in nu F without mu F$（即 $n>0$），有 $"support"(n)={n+1}$，从而生成无穷链。
 
@@ -1874,11 +1878,11 @@ $ S=(lambda X::K_(11).S_(12))S_2 quad T=(lambda X::K_(11).T_(12))T_2 quad U=[X |
 
 *30.3.10　解*<tapl-sol-30-3-10>　任何 $S ⇚⇛^* T$ 的推导都能重新整理，使对称规则实例的子推导中既不使用对称性，也不使用传递性。也就是说，从 $S$ 到 $T$ 可以用 QR-Trans 拼接一连串步骤，每一步为一次单步归约，后面可以再用一次对称性。可将这串步骤画成如下图形。
 
-#align(center, image("parallel-zigzag.svg", width: 58%))
+#fit(58%, reductions.zigzag())
 
 从右指向左的箭头是最后使用了对称性的归约，从左指向右的则未使用对称性。现在反复应用引理 30.3.8，在图的下方不断补上小菱形，直至 $S$ 和 $T$ 到达一个公共归约结果。
 
-#align(center, image("parallel-diamonds.svg", width: 58%))
+#fit(58%, reductions.zigzag(filled: true))
 
 同一论证也可以用标准的归纳形式来写，不必诉诸图形，但恐怕只会使它更难懂，无助于提高说服力。
 

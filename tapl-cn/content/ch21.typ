@@ -1,3 +1,6 @@
+#import "figures/drawing.typ": fit
+#import "figures/trees.typ"
+
 = 第 21 章　递归类型的元理论 <tapl-21>
 
 第 20 章介绍了两种递归类型。equi-recursive 类型按定义等价于自己的展开；对 iso-recursive 类型，这一等价关系则由 `fold` 和 `unfold` 项显式见证。本章建立 equi-recursive 类型检查器的理论基础。（iso-recursive 类型的实现相对直接。）由于递归类型与子类型在实践中经常一起使用，我们将研究同时具备二者的系统。#footnote[本章研究带子类型（图 15-1）、积（图 11-5）和 equi-recursive 类型的简单类型演算。对应检查器为 `equirec`。]即使只使用 equi-recursive 类型，没有子类型，也简单不了多少，因为仍须检查递归类型的等价性。
@@ -85,7 +88,7 @@ $ frac(#none,a) quad frac(c,b) quad frac(a quad b,c) $
 
 为方便书写，用 `Top` 表示满足 $T(bullet) = "Top"$ 的树 $T$。若 $T_1$、$T_2$ 为树，用 $T_1 times T_2$ 表示满足 $(T_1 times T_2)(bullet) = times$ 且 $(T_1 times T_2)(i,pi) = T_(i)(pi)$ 的树；以 $T_1 arrow T_2$ 表示满足 $(T_1 arrow T_2)(bullet) = arrow$ 且 $(T_1 arrow T_2)(i,pi) = T_(i)(pi)$ 的树，其中 $i = 1,2$。例如，$("Top" times "Top") arrow "Top"$ 表示有限树类型 $T$，它满足 $T(bullet) = arrow$、$T(1) = times$ 和 $T(2) = T(1,1) = T(1,2) = "Top"$。非正式地使用省略号描述无穷树类型。例如，$"Top" arrow ("Top" arrow ("Top" arrow dots))$ 对应于类型 $T$，其中对所有 $k >= 0$ 有 $T(2^k) = arrow$ 且 $T(2^k,1) = "Top"$。图 21-1 展示了这些约定。
 
-#align(center, image("figures/ch21-trees.png", width: 90%))
+#fit(90%, trees.trees)
 #align(center)[*图 21-1　树类型举例*]
 
 有限树类型集合可以用文法定义得更紧凑。
@@ -195,7 +198,7 @@ $ supf_(F)(X) = cases(union.big_(x in X) supf_(F)(x) quad &"若对所有" x in X
 
 可逆函数可以用*支撑图*表示。例如图 21-2 给出了全集 $lr(\{a,b,c,d,e,f,g,h,i\})$ 上的函数 $E$，图中标出支撑给定元素所需的其他元素。对给定的 $x$，$supf_(E)(x)$ 恰由从 $x$ 发出的箭头所指的所有 $y$ 组成。带斜线的圆圈表示无支撑元素。本例中 $i$ 是唯一的无支撑元素，$g$ 是唯一的基础元素。（注意，按我们的定义，$h$ 是有支撑的，尽管其支撑集中包含一个无支撑元素。）
 
-#align(center, image("figures/ch21-support.png", width: 60%))
+#fit(60%, trees.support)
 #align(center)[*图 21-2　一个支撑函数*]
 
 *21.5.4　习题［★］*　仿照例 21.1.3 给出对应这一函数的推理规则。核实 $E(lr(\{b,c\})) = lr(\{g,a,d\})$、$E(lr(\{a,i\})) = lr(\{g,h\})$，并检查图中标为 $mu E$、$nu E$ 的元素集合确为 $E$ 的最小和最大不动点。
@@ -416,7 +419,7 @@ $ tr("Top")(bullet) &= "Top" \
 
 图 21-3 给出了将 $tr$ 应用于某个 μ 类型的例子。
 
-#align(center, image("figures/ch21-treeof.png", width: 76%))
+#fit(76%, trees.treeof)
 #align(center)[*图 21-3　treeof 的应用举例*]
 
 §21.3 将树类型上的子类型关系定义为生成函数 $cal(S)$ 的最大不动点。本节将类型语法扩展为 μ 类型，其行为可由下列（分别在右侧与左侧）μ 折叠规则直观地描述：
