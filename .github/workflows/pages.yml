@@ -1,0 +1,59 @@
+name: Deploy TAPL reader to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Get Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install shiroa and Chinese fonts
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          archive=shiroa-x86_64-unknown-linux-gnu.tar.gz
+          curl --fail --location --retry 3 --output "$archive" \
+            "https://github.com/Myriad-Dreamin/shiroa/releases/download/v0.4.0-rc2/$archive"
+          echo "363758a6747eeacdb638634dccee177bb9cc8d2e8301bc6ec1d48fa241792f0f  $archive" | sha256sum --check
+          tar -xzf "$archive"
+          echo "$PWD/shiroa-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
+
+      - name: Build the Chinese reader
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: python3 scripts/pages/build.py --base-path "$BASE_PATH" --output _site
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
