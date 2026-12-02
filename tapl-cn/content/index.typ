@@ -22,15 +22,15 @@
 
 $op("dom")(Gamma)$　$Gamma$ 的定义域　#link(<tapl-9-2>)[§9.2]
 
-★　即时自测题　#link(<tapl-preface-exercises>)[xviii]
+★　即时自测题　#link(<tapl-preface-exercises>)[前言]
 
-★★　容易的习题　#link(<tapl-preface-exercises>)[xviii]
+★★　容易的习题　#link(<tapl-preface-exercises>)[前言]
 
-★★★　中等难度的习题　#link(<tapl-preface-exercises>)[xviii]
+★★★　中等难度的习题　#link(<tapl-preface-exercises>)[前言]
 
-★★★★　有挑战性的习题　#link(<tapl-preface-exercises>)[xviii]
+★★★★　有挑战性的习题　#link(<tapl-preface-exercises>)[前言]
 
-↛　未附解答的习题　#link(<tapl-preface-exercises>)[xviii]
+↛　未附解答的习题　#link(<tapl-preface-exercises>)[前言]
 
 →　函数类型　#link(<tapl-9-2>)[§9.2]
 
@@ -732,7 +732,7 @@ fold 函数（fold function）　#link(<tapl-5-2>)[§5.2]
 
 fomsub 实现（fomsub implementation）　#link(<tapl-31-1>)[§31.1]–#link(<tapl-31-4>)[§31.4]
 
-轻量级形式方法（formal methods, lightweight）　#link(<tapl-1-1>)[§1.1]
+轻量级形式化方法（formal methods, lightweight）　#link(<tapl-1-1>)[§1.1]
 
 Forsythe　#link(<tapl-1-4>)[§1.4]、#link(<tapl-15-5>)[§15.5]
 
@@ -1038,9 +1038,9 @@ Knaster–Tarski 不动点定理（Knaster-Tarski fixed point theorem）　#link
 
 $lambda_arrow.r$，见简单类型 λ 演算
 
-$lambda_omega$，见系统 $lambda_omega$
+$lambda_omega$，见 System $lambda_omega$
 
-$lambda_(<:)$，见带子类型的简单类型 λ 演算
+$lambda_(<:)$，见子类型
 
 标签（label）　#link(<tapl-11-8>)[§11.8]
 
@@ -1096,7 +1096,7 @@ LF　#link(<tapl-1-4>)[§1.4]、#link(<tapl-30-5>)[§30.5]
 
 lfp 算法（lfp algorithm）　#link(<tapl-21-5>)[§21.5]
 
-轻量级形式方法（lightweight formal methods）　#link(<tapl-1-1>)[§1.1]
+轻量级形式化方法（lightweight formal methods）　#link(<tapl-1-1>)[§1.1]
 
 线性逻辑与类型系统（linear logic and type systems）　#link(<tapl-1-4>)[§1.4]、#link(<tapl-9-4>)[§9.4]
 
@@ -1128,7 +1128,7 @@ lfp 算法（lfp algorithm）　#link(<tapl-21-5>)[§21.5]
 
 逻辑关系（logical relations）　#link(<tapl-12>)[第 12 章]
 
-μ，见最小不动点
+μ，见生成函数的最小不动点
 
 递归类型的 μ 记法（μ notation for recursive types）　#link(<tapl-21-8>)[§21.8]
 
@@ -1212,7 +1212,7 @@ ML 风格的多态（ML-style polymorphism）　#link(<tapl-23-2>)[§23.2]
 
 模态逻辑（modal logics）　#link(<tapl-9-4>)[§9.4]
 
-模型检测（model checking）　#link(<tapl-1-1>)[§1.1]、#link(<tapl-21-2>)[§21.2]
+模型检查（model checking）　#link(<tapl-1-1>)[§1.1]、#link(<tapl-21-2>)[§21.2]
 
 Modula-3　#link(<tapl-1-2>)[§1.2]
 
@@ -1222,13 +1222,13 @@ Modula-3　#link(<tapl-1-2>)[§1.2]
 
 单子（monads）　#link(<tapl-13-1>)[§13.1]
 
-运行时监视（monitoring, run-time）　#link(<tapl-1-1>)[§1.1]
+运行时监控（monitoring, run-time）　#link(<tapl-1-1>)[§1.1]
 
 单调函数（monotone function）　#link(<tapl-21-1>)[§21.1]
 
 单型（monotype）　#link(<tapl-23-8>)[§23.8]
 
-最一般合一子（most general unifier），另见主合一子　#link(<tapl-22-4>)[§22.4]
+最一般合一子（most general unifier），另见 principal：主合一子　#link(<tapl-22-4>)[§22.4]
 
 主要采用函数式风格的语言（mostly functional languages）　#link(<tapl-13-1>)[§13.1]
 
@@ -1248,9 +1248,9 @@ Modula-3　#link(<tapl-1-2>)[§1.2]
 
 #h(1em)类型　#link(<tapl-19-3>)[§19.3]
 
-ν，见最大不动点
+ν，见生成函数的最大不动点
 
-无名形式（nameless form），见 de Bruijn 索引
+无名形式（nameless form），见 de Bruijn：de Bruijn 索引
 
 命名上下文（naming context）　#link(<tapl-6-1>)[§6.1]
 
@@ -2294,9 +2294,9 @@ row kind　#link(<tapl-29-1>)[§29.1]
 
 运行时错误（run-time error）　#link(<tapl-3-5>)[§3.5]
 
-#h(1em)截获与未截获　#link(<tapl-1-2>)[§1.2]
+#h(1em)被截获与未被截获　#link(<tapl-1-2>)[§1.2]
 
-运行时监视（run-time monitoring）　#link(<tapl-1-1>)[§1.1]
+运行时监控（run-time monitoring）　#link(<tapl-1-1>)[§1.1]
 
 安全性（safety）　#link(<tapl-1-1>)[§1.1]、#link(<tapl-1-2>)[§1.2]、#link(<tapl-8-3>)[§8.3]
 
@@ -2578,7 +2578,7 @@ syntactic control of interference　#link(<tapl-13-6>)[§13.6]
 
 语法制导性（syntax-directedness）　#link(<tapl-16>)[第 16 章]
 
-系统 $lambda_omega$（System $lambda_omega$）　#link(<tapl-29-2>)[§29.2]
+System $lambda_omega$　#link(<tapl-29-2>)[§29.2]
 
 $cal(T)$，见项
 
@@ -2616,7 +2616,7 @@ Tarski–Knaster 不动点定理（Tarski-Knaster fixed point theorem）　#link
 
 #h(1em)ML 实现　#link(<tapl-4-1>)[§4.1]、#link(<tapl-7>)[第 7 章]–#link(<tapl-7-1>)[§7.1]
 
-#h(1em)无名形式，见 de Bruijn 索引
+#h(1em)无名形式，见 de Bruijn：de Bruijn 索引
 
 #h(1em)大小　#link(<tapl-3-3>)[§3.3]
 
@@ -2652,7 +2652,7 @@ $"Top"[K]$（kind 为 $K$ 的最大元素）　#link(<tapl-31-1>)[§31.1]
 
 半透明类型（translucent types）　#link(<tapl-1-4>)[§1.4]
 
-截获错误与未截获错误（trapped vs. untrapped errors）　#link(<tapl-1-2>)[§1.2]
+被截获与未被截获的错误（trapped vs. untrapped errors）　#link(<tapl-1-2>)[§1.2]
 
 树（tree）　#link(<tapl-sol-21-2-2>)[习题 21.2.2 解答]
 

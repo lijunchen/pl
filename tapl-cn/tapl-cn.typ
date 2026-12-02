@@ -4,6 +4,8 @@
 #set page(paper: "a4", margin: (x: 26mm, y: 25mm), numbering: "1")
 #set par(justify: true, leading: 0.78em)
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.86em)
+// 西文里的撇号（如 d’équations、Pierce’s）仍用西文字体，不随中文标点改用全角字形。
+#show regex("[A-Za-z]’|’[A-Za-z0-9]"): set text(font: "Libertinus Serif")
 #show emph: upright-han
 #show strong: upright-han
 #show heading: set text(font: ((name: "Libertinus Serif", covers: "latin-in-cjk"), heiti-font))
