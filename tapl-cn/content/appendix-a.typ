@@ -1,5 +1,5 @@
 #import "figures/drawing.typ": fit
-#import "figures/rules.typ": rule-figure, section
+#import "figures/rules.typ": grammar, rule-figure, section
 #import "figures/proofs.typ"
 #import "figures/reductions.typ"
 
@@ -258,11 +258,11 @@ $ (lambda x.t_(12)) thin t_2 --> [x |-> t_2]t_(12) quad "(E-AppAbs)" $
 
 其中“正规形”“非抽象的正规形”和“非抽象项”三个语法范畴定义如下：
 
-```
-nf   ::= λx.nf | nanf        （正规形）
-nanf ::= x | nanf nf         （非抽象的正规形）
-na   ::= x | t₁ t₂           （非抽象项）
-```
+#grammar(
+  ($italic("nf")$, $lambda x . italic("nf") | italic("nanf")$, [正规形]),
+  ($italic("nanf")$, $x | italic("nanf") thin italic("nf")$, [非抽象的正规形]),
+  ($italic("na")$, $x | t_1 thin t_2$, [非抽象项]),
+)
 
 相较于其他策略，这个定义略显笨拙。通常只需说“与完全 β 归约一样，只是总优先选取最左最外的可约式”，就定义了正规序归约。
 

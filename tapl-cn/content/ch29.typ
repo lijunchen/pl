@@ -36,9 +36,7 @@ Id Nat→Bool       Id (Nat→Bool)    Id (Id (Id Nat→Bool))
 
 为使这一直觉精确化，我们在类型上引入*定义等价*关系，记作 $S ≡ T$。该定义中最核心的一条规则为：
 
-```
-(λX::K₁₁.T₁₂) T₂ ≡ [X ↦ T₂]T₁₂     (Q-AppAbs)
-```
+$ (lambda X :: K_11 . T_12) thin T_2 equiv [X |-> T_2] T_12 quad ("Q-AppAbs") $
 
 它表明，将类型层抽象应用于实参，等价于在抽象体中以实参代换形参。类型检查借助如下新规则利用定义等价：
 

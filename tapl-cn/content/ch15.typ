@@ -1,4 +1,4 @@
-#import "figures/rules.typ": added, derivation, grammar, infer, rule-figure, section
+#import "figures/rules.typ": added, derivation, elided, grammar, infer, rule-figure, section
 
 = 第 15 章　子类型 <tapl-15>
 
@@ -44,15 +44,13 @@ $ frac(S "<:" U quad U "<:" T, S "<:" T) quad ("S-Trans") $
 对于记录类型，前面已经看到，当 $T$ 的字段比 $S$ 少时，我们希望将类型 $S = lr(\{k_1 : S_1, dots, k_m : S_m\})$ 视作 $T = lr(\{l_1 : T_1, dots, l_n : T_n\})$ 的子类型。特别是，可以安全地“忘记”记录类型末尾的若干字段。所谓*宽度子类型*规则刻画了这一直觉：
 
 #let fields(k, value, count) = $lr(\{#k : #value^(i in 1 dots #count)\})$
-#let width = $fields(l_i,T_i,n+k) "<:" fields(l_i,T_i,n) quad ("S-RcdWidth")$
-#align(center, width)
+$ fields(l_i,T_i,n+k) "<:" fields(l_i,T_i,n) quad ("S-RcdWidth") $
 
 “较小”的类型（即子类型）反而有更多字段，乍看或许有些出人意料。理解这一点最简单的办法，就是比 §11.8 更宽泛地看待记录类型：将 `{x:Nat}` 视作描述“所有至少带有 `Nat` 型字段 `x` 的记录之集合”。`{x=3}` 和 `{x=5}` 这样的值属于这一类型，`{x=3,y=100}` 和 `{x=3,a=true,b=true}` 也同样属于它。类似地，记录类型 `{x:Nat,y:Nat}` 描述的是至少含有 `x` 和 `y` 两个字段、且两者均为 `Nat` 型的记录。`{x=3,y=100}` 和 `{x=3,y=100,z=true}` 是该类型的成员，`{x=3}` 和 `{x=3,a=true,b=true}` 则不是。因此，属于第二种类型的值集合是属于第一种类型的值集合的真子集。更长的记录构成更苛刻（即信息量更大）的规格说明，从而描述的值集合也更小。
 
 宽度子类型规则仅适用于公共字段完全相同的记录类型。只要两个记录中各对应字段的类型处于子类型关系，也可以安全地允许个别字段的类型发生变化。*深度子类型*规则表达了这一直觉：
 
-#let depth = $frac("对每个" i quad S_i "<:" T_i, fields(l_i,S_i,n) "<:" fields(l_i,T_i,n)) quad ("S-RcdDepth")$
-#align(center, depth)
+$ frac("对每个" i quad S_i "<:" T_i, fields(l_i,S_i,n) "<:" fields(l_i,T_i,n)) quad ("S-RcdDepth") $
 
 下面的子类型推导同时使用 S-RcdWidth 和 S-RcdDepth，说明嵌套记录类型 `{x:{a:Nat,b:Nat},y:{m:Nat}}` 是 `{x:{a:Nat},y:{}}` 的子类型。
 
@@ -72,17 +70,16 @@ $ frac(S "<:" U quad U "<:" T, S "<:" T) quad ("S-Trans") $
 
 还可以通过传递规则 S-Trans 结合宽度和深度子类型。例如，提升一个字段的类型、丢弃另一个字段，就可以得到超类型。
 
-```
-① {x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat,b:Nat}}  (S-RcdWidth)
-② {a:Nat,b:Nat} <: {a:Nat}                          (S-RcdWidth)
-③ {x:{a:Nat,b:Nat}} <: {x:{a:Nat}}                  (S-RcdDepth，②)
-   {x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat}}        (S-Trans，①③)
-```
+#derivation(
+  infer([`{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat}}`], name: [S-Trans],
+    infer([`{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat,b:Nat}}`], name: [S-RcdWidth]),
+    infer([`{x:{a:Nat,b:Nat}} <: {x:{a:Nat}}`], name: [S-RcdDepth],
+      infer([`{a:Nat,b:Nat} <: {a:Nat}`], name: [S-RcdWidth])))
+)
 
 最后一条记录子类型规则源于如下观察：记录一旦构造完成，我们能对它做的唯一操作就是投影其字段，而字段投影与字段顺序无关；因此，字段的顺序并不影响我们如何安全地使用该记录。
 
-#let perm = $frac(lr(\{k_j : S_j^(j in 1 dots n)\}) space "是" space fields(l_i,T_i,n) space "的一个排列", lr(\{k_j : S_j^(j in 1 dots n)\}) "<:" fields(l_i,T_i,n)) quad ("S-RcdPerm")$
-#align(center, perm)
+$ frac(lr(\{k_j : S_j^(j in 1 dots n)\}) space "是" space fields(l_i,T_i,n) space "的一个排列", lr(\{k_j : S_j^(j in 1 dots n)\}) "<:" fields(l_i,T_i,n)) quad ("S-RcdPerm") $
 
 例如，由 S-RcdPerm 知 `{c:Top,b:Bool,a:Nat}` 是 `{a:Nat,b:Bool,c:Top}` 的子类型，反之亦然。（这意味着子类型关系*不*具有反对称性。）
 
@@ -106,21 +103,18 @@ $ S "<:" "Top" quad ("S-Top") $
 
 在结束对子类型关系的讨论之前，来验证本章开头的例子现在确实能通过类型检查。为免推导超出页面，采用如下缩写。
 
-```
-f  ≜ λr:{x:Nat}. r.x       Rₓ  ≜ {x:Nat}
-xy ≜ {x=0,y=1}              Rₓᵧ ≜ {x:Nat,y:Nat}
-```
+$ f eq.def lambda r : {x : "Nat"} . r.x wide R_x eq.def {x : "Nat"} \
+  italic("xy") eq.def {x = 0, y = 1} wide R_(x y) eq.def {x : "Nat", y : "Nat"} $
 
 假设数值常量使用通常的定型规则，即可如下构造判断 `⊢ f xy : Nat` 的推导。
 
-```
-① ⊢ f : Rₓ→Nat                       (略)
-② ⊢ 0 : Nat      ③ ⊢ 1 : Nat
-④ ⊢ xy : Rₓᵧ                         (T-Rcd，②③)
-⑤ Rₓᵧ <: Rₓ                          (S-RcdWidth)
-⑥ ⊢ xy : Rₓ                          (T-Sub，④⑤)
-   ⊢ f xy : Nat                       (T-App，①⑥)
-```
+#derivation(
+  infer($tack f thin italic("xy") : "Nat"$, name: [T-App],
+    elided($tack f : R_x -> "Nat"$),
+    infer($tack italic("xy") : R_x$, name: [T-Sub],
+      infer($tack italic("xy") : R_(x y)$, name: [T-Rcd], elided($tack 0 : "Nat"$), elided($tack 1 : "Nat"$)),
+      infer($R_(x y) "<:" R_x$, name: [S-RcdWidth])))
+)
 
 #rule-figure("15-1", [带子类型的简单类型 λ 演算（$lambda_("<:")$）], [$-> "<:" "Top"$], basis: [基于 $lambda_arrow$（图 9-1）])[
 #section[语法]
@@ -305,7 +299,7 @@ $ "Bot" "<:" T quad ("S-Bot") $
 
 #derivation(
   infer($Gamma tack t "as" T : T$, name: [T-Ascribe],
-    infer($Gamma tack t : T$, name: [T-Sub], $Gamma tack t : S$, $S "<:" T$))
+    infer($Gamma tack t : T$, name: [T-Sub], elided($Gamma tack t : S$), $S "<:" T$))
 )
 
 这里所用的 type ascription 规则是：

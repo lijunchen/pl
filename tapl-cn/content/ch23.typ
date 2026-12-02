@@ -50,10 +50,8 @@ System F 是简单类型 λ 演算 $lambda_arrow$ 的直接扩展。在 $lambda_
 
 求值时，一旦类型抽象遇到类型应用，二者便构成一个可约式，情形与 $lambda_arrow$ 中相同。为此我们新增一条归约规则，与普通抽象和应用的归约规则相对应：
 
-```
-(λX.t₁₂) [T₂]  ⟶  [X ↦ T₂]t₁₂          (E-TappTabs)
-(λx:T₁₁.t₁₂) v₂  ⟶  [x ↦ v₂]t₁₂        (E-AppAbs)
-```
+$ (lambda X . t_12) thin [T_2] --> [X |-> T_2] t_12 quad ("E-TappTabs") $
+$ (lambda x : T_11 . t_12) thin v_2 --> [x |-> v_2] t_12 quad ("E-AppAbs") $
 
 例如，将多态恒等函数 `id = λX. λx:X. x;` 应用于 `Nat`（写作 `id [Nat]`），所得结果是 $[X |-> "Nat"](lambda x:X. x)$，即自然数上的恒等函数 `λx:Nat.x`。
 

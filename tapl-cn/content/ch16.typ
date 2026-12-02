@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": derivation, elided, grammar, infer, rule-figure, section
 
 = 第 16 章　子类型的元理论 <tapl-16>
 
@@ -113,73 +113,69 @@ subtype(S, T) =
 
 例如，设给定一棵以 T-Abs 收尾的定型推导，其直接子推导以 T-Sub 收尾：
 
-```
-① Γ,x:S₁ ⊢ s₂ : S₂        ② S₂ <: T₂
-③ Γ,x:S₁ ⊢ s₂ : T₂                       (T-Sub，①②)
-④ Γ ⊢ λx:S₁.s₂ : S₁→T₂                   (T-Abs，③)
-```
+#derivation(
+  infer($Gamma tack lambda x : S_1 . s_2 : S_1 -> T_2$, name: [T-Abs],
+    infer($Gamma, x : S_1 tack s_2 : T_2$, name: [T-Sub],
+      elided($Gamma, x : S_1 tack s_2 : S_2$), elided($S_2 "<:" T_2$)))
+)
 
 这样的推导可以重排，使 subsumption 用在抽象规则*之后*，从而得出相同结论：
 
-```
-① Γ,x:S₁ ⊢ s₂ : S₂        ② S₂ <: T₂
-③ Γ ⊢ λx:S₁.s₂ : S₁→S₂                   (T-Abs，①)
-④ S₁ <: S₁                               (S-Refl)
-⑤ S₁→S₂ <: S₁→T₂                         (S-Arrow，④②)
-⑥ Γ ⊢ λx:S₁.s₂ : S₁→T₂                   (T-Sub，③⑤)
-```
+#derivation(
+  infer($Gamma tack lambda x : S_1 . s_2 : S_1 -> T_2$, name: [T-Sub],
+    infer($Gamma tack lambda x : S_1 . s_2 : S_1 -> S_2$, name: [T-Abs], elided($Gamma, x : S_1 tack s_2 : S_2$)),
+    infer($S_1 -> S_2 "<:" S_1 -> T_2$, name: [S-Arrow],
+      infer($S_1 "<:" S_1$, name: [S-Refl]), elided($S_2 "<:" T_2$)))
+)
 
 更有意思的情形是应用规则 T-App。它有两个子推导，任一个都可能以 T-Sub 收尾。先看 subsumption 出现在左子推导末尾的情形：
 
-```
-① Γ ⊢ s₁ : S₁₁→S₁₂        ② S₁₁→S₁₂ <: T₁₁→T₁₂
-③ Γ ⊢ s₁ : T₁₁→T₁₂                               (T-Sub，①②)
-④ Γ ⊢ s₂ : T₁₁
-⑤ Γ ⊢ s₁ s₂ : T₁₂                                (T-App，③④)
-```
+#derivation(
+  infer($Gamma tack s_1 thin s_2 : T_12$, name: [T-App],
+    infer($Gamma tack s_1 : T_11 -> T_12$, name: [T-Sub],
+      elided($Gamma tack s_1 : S_11 -> S_12$), elided($S_11 -> S_12 "<:" T_11 -> T_12$)),
+    elided($Gamma tack s_2 : T_11$))
+)
 
 由上一节的结论，可假定 $S_11 arrow S_12 "<:" T_11 arrow T_12$ 的推导既不以 S-Refl 也不以 S-Trans 收尾。鉴于其结论的形式，最后一条规则便只能是 S-Arrow：
 
-```
-① Γ ⊢ s₁ : S₁₁→S₁₂        ② T₁₁ <: S₁₁        ③ S₁₂ <: T₁₂
-④ S₁₁→S₁₂ <: T₁₁→T₁₂                             (S-Arrow，②③)
-⑤ Γ ⊢ s₁ : T₁₁→T₁₂                               (T-Sub，①④)
-⑥ Γ ⊢ s₂ : T₁₁
-⑦ Γ ⊢ s₁ s₂ : T₁₂                                (T-App，⑤⑥)
-```
+#derivation(
+  infer($Gamma tack s_1 thin s_2 : T_12$, name: [T-App],
+    infer($Gamma tack s_1 : T_11 -> T_12$, name: [T-Sub],
+      elided($Gamma tack s_1 : S_11 -> S_12$),
+      infer($S_11 -> S_12 "<:" T_11 -> T_12$, name: [S-Arrow], elided($T_11 "<:" S_11$), elided($S_12 "<:" T_12$))),
+    elided($Gamma tack s_2 : T_11$))
+)
 
 改写以消去这次 T-Sub 会产生一个有趣的效果：
 
-```
-① Γ ⊢ s₁ : S₁₁→S₁₂        ② Γ ⊢ s₂ : T₁₁
-③ T₁₁ <: S₁₁
-④ Γ ⊢ s₂ : S₁₁                                   (T-Sub，②③)
-⑤ Γ ⊢ s₁ s₂ : S₁₂                                (T-App，①④)
-⑥ S₁₂ <: T₁₂
-⑦ Γ ⊢ s₁ s₂ : T₁₂                                (T-Sub，⑤⑥)
-```
+#derivation(
+  infer($Gamma tack s_1 thin s_2 : T_12$, name: [T-Sub],
+    infer($Gamma tack s_1 thin s_2 : S_12$, name: [T-App],
+      elided($Gamma tack s_1 : S_11 -> S_12$),
+      infer($Gamma tack s_2 : S_11$, name: [T-Sub], elided($Gamma tack s_2 : T_11$), elided($T_11 "<:" S_11$))),
+    elided($S_12 "<:" T_12$))
+)
 
 原来 S-Arrow 的右子推导（$S_12 "<:" T_12$）被推到了整棵树的底部，在那里由一次新的 T-Sub 提升整个应用节点的类型。另一方面，S-Arrow 的左子推导（$T_11 "<:" S_11$）则被*向上*推入了实参 $s_2$ 的推导之中（由 T-Sub 先将 $s_2$ 的类型从 $T_11$ 提升到 $S_11$）。
 
 现在改设待移动的 T-Sub 出现在 T-App 右子推导的末尾：
 
-```
-① Γ ⊢ s₁ : T₁₁→T₁₂        ② Γ ⊢ s₂ : T₂
-③ T₂ <: T₁₁
-④ Γ ⊢ s₂ : T₁₁                                   (T-Sub，②③)
-⑤ Γ ⊢ s₁ s₂ : T₁₂                                (T-App，①④)
-```
+#derivation(
+  infer($Gamma tack s_1 thin s_2 : T_12$, name: [T-App],
+    elided($Gamma tack s_1 : T_11 -> T_12$),
+    infer($Gamma tack s_2 : T_11$, name: [T-Sub], elided($Gamma tack s_2 : T_2$), elided($T_2 "<:" T_11$)))
+)
 
 对这次 T-Sub，我们唯一能做的便是将其移入左子推导——这在一定程度上逆转了前一项变换：
 
-```
-① Γ ⊢ s₁ : T₁₁→T₁₂        ② T₂ <: T₁₁
-③ T₁₂ <: T₁₂                                     (S-Refl)
-④ T₁₁→T₁₂ <: T₂→T₁₂                              (S-Arrow，②③)
-⑤ Γ ⊢ s₁ : T₂→T₁₂                                (T-Sub，①④)
-⑥ Γ ⊢ s₂ : T₂
-⑦ Γ ⊢ s₁ s₂ : T₁₂                                (T-App，⑤⑥)
-```
+#derivation(
+  infer($Gamma tack s_1 thin s_2 : T_12$, name: [T-App],
+    infer($Gamma tack s_1 : T_2 -> T_12$, name: [T-Sub],
+      elided($Gamma tack s_1 : T_11 -> T_12$),
+      infer($T_11 -> T_12 "<:" T_2 -> T_12$, name: [S-Arrow], elided($T_2 "<:" T_11$), infer($T_12 "<:" T_12$, name: [S-Refl]))),
+    elided($Gamma tack s_2 : T_2$))
+)
 
 由此可见，用于提升应用结果类型的 subsumption 可以越过 T-App 向下移动，但用于匹配实参类型与函数定义域类型的 subsumption 却无法消去。它可以从一个前提挪到另一个前提——既可以提升实参类型以匹配函数定义域，也可以提升函数类型（通过降低其参数类型）使之期待我们实际打算传入的实参类型——但我们无法彻底摆脱 subsumption。这一观察恰与我们前面的直觉吻合：这种用于弥合类型差异的 subsumption，正是赋予该系统表达能力的关键所在。
 
