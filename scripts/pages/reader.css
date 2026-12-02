@@ -157,7 +157,8 @@ main { position: relative; overflow-x: auto; }
 .sl-markdown-content li::marker { color: var(--muted); font-family: var(--sans); font-size: .9em; }
 .sl-markdown-content hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 
-.heiti { font-family: var(--sans); font-style: normal; }
+/* Hei glyphs are as tall as Song but heavier and fuller, so they read larger; scale to match (see heiti-scale in mpri-cn/common.typ). */
+.heiti { font-family: var(--sans); font-style: normal; font-size: .92em; }
 
 /* Epigraphs. */
 .sl-markdown-content blockquote {

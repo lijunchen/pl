@@ -1,10 +1,12 @@
 // 西文沿用斜体，汉字和中文标点用直立的黑体。
+// 黑体与宋体的字面高度相同，但笔画更重、字面更满，同字号下显得偏大；缩到 0.92 倍后与正文协调。
+#let heiti-scale = 0.92
 #let upright-han(body) = {
   show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”‘’—…]+"): it => context {
     if target() == "html" {
       html.elem("span", attrs: (class: "heiti"), it)
     } else {
-      text(font: "Noto Sans CJK SC", style: "normal", it)
+      text(font: "Noto Sans CJK SC", style: "normal", size: heiti-scale * 1em, it)
     }
   }
   body
