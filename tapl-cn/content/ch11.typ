@@ -1,4 +1,4 @@
-#import "figures/rules.typ": rule-figure, section, grammar
+#import "figures/rules.typ": derivation, elided, grammar, infer, rule-figure, section
 
 = 第 11 章　简单扩展 <tapl-11>
 
@@ -62,11 +62,9 @@ $ t_1 ; t_2 quad eq.def quad (lambda x : "Unit" . t_2) thin t_1 quad "其中" x 
 在有副作用的语言中，依次求值两个或更多表达式往往很有用。*顺序执行*记号 `t₁;t₂` 的效果是先求值 $t_1$，丢弃其平凡结果，再接着求值 $t_2$。
 
 顺序执行其实有两种形式化方式。一种是沿用其他语法形式的惯例：把 `t₁;t₂` 作为新分支加入项的语法，再添上两条求值规则和一条定型规则，刻画 `;` 的预期行为。
-```
-t₁ → t₁′              ⇒ t₁;t₂ → t₁′;t₂               (E-Seq)
-                         v₁;t₂ → t₂                   (E-SeqNext)
-Γ ⊢ t₁ : Unit, Γ ⊢ t₂ : T₂   ⇒ Γ ⊢ t₁;t₂ : T₂       (T-Seq)
-```
+$ frac(t_1 --> t'_1, t_1 ";" t_2 --> t'_1 ";" t_2) quad ("E-Seq") $
+$ v_1 ; t_2 --> t_2 quad ("E-SeqNext") $
+$ frac(Gamma tack t_1 : "Unit" quad Gamma tack t_2 : T_2, Gamma tack t_1 ";" t_2 : T_2) quad ("T-Seq") $
 对于良类型的顺序表达式，左侧的值 $v_1$ 只能是 `unit`。
 
 另一种方式则是直接把 `t₁;t₂` 视为项 `(λx:Unit.t₂) t₁` 的*缩写*，其中变量 $x$ 取*新鲜*变量——即不同于 $t_2$ 中所有自由变量的变量。
@@ -164,21 +162,16 @@ let x=t₁ in t₂ ≝ (λx:T₁.t₂) t₁
 但请注意，缩写右端出现了左端所没有的类型标注 $T_1$。倘若设想编译器在语法分析阶段就对派生形式脱糖，我们就要问：语法分析器从何得知，应当为脱糖后内部语言项中的 λ 生成类型标注 $T_1$？
 
 答案自然来自类型检查器！只需计算 $t_1$ 的类型，就能得知所需的类型标注。更形式化地说，这意味着 `let` 构造是一种与此前所见略有不同的派生形式：不应将其视为项上的脱糖变换，而应视为*定型推导*上的变换（或者说，对经类型检查器以其分析结果装饰后的项所作的变换），把涉及 `let` 的推导
-```
-   ⋮                  ⋮
-Γ ⊢ t₁ : T₁      Γ,x:T₁ ⊢ t₂ : T₂
-─────────────────────────────── (T-Let)
-       Γ ⊢ let x=t₁ in t₂ : T₂
-```
+#derivation(
+  infer($Gamma tack "let" x = t_1 "in" t_2 : T_2$, name: [T-Let],
+    elided($Gamma tack t_1 : T_1$), elided($Gamma, x : T_1 tack t_2 : T_2$))
+)
 映射为使用抽象和应用的推导：
-```
-          ⋮
-    Γ,x:T₁ ⊢ t₂ : T₂
-───────────────────── (T-Abs)       ⋮
-Γ ⊢ λx:T₁.t₂ : T₁→T₂           Γ ⊢ t₁ : T₁
-────────────────────────────────────── (T-App)
-          Γ ⊢ (λx:T₁.t₂) t₁ : T₂
-```
+#derivation(
+  infer($Gamma tack (lambda x : T_1 . t_2) thin t_1 : T_2$, name: [T-App],
+    infer($Gamma tack lambda x : T_1 . t_2 : T_1 -> T_2$, name: [T-Abs], elided($Gamma, x : T_1 tack t_2 : T_2$)),
+    elided($Gamma tack t_1 : T_1$))
+)
 因此，`let` 的“派生程度”比先前的派生形式略低：它的求值行为可以通过脱糖导出，但定型行为必须内建于内部语言之中。
 
 第 22 章还将看到不把 `let` 当作派生形式的另一个原因：在带有 Hindley–Milner 多态（即基于合一的多态）的语言中，类型检查器会对 `let` 构造作特殊处理，利用它来*泛化*多态定义，从而获得普通 λ 抽象和应用无法模拟的定型。

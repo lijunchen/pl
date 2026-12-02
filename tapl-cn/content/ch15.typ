@@ -1,4 +1,4 @@
-#import "figures/rules.typ": added, grammar, rule-figure, section
+#import "figures/rules.typ": added, derivation, grammar, infer, rule-figure, section
 
 = 第 15 章　子类型 <tapl-15>
 
@@ -56,21 +56,19 @@ $ frac(S "<:" U quad U "<:" T, S "<:" T) quad ("S-Trans") $
 
 下面的子类型推导同时使用 S-RcdWidth 和 S-RcdDepth，说明嵌套记录类型 `{x:{a:Nat,b:Nat},y:{m:Nat}}` 是 `{x:{a:Nat},y:{}}` 的子类型。
 
-```
-{a:Nat,b:Nat} <: {a:Nat}   (S-RcdWidth)
-{m:Nat} <: {}              (S-RcdWidth)
-───────────────────────────────────────────────── S-RcdDepth
-{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat},y:{}}
-```
+#derivation(
+  infer([`{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat},y:{}}`], name: [S-RcdDepth],
+    infer([`{a:Nat,b:Nat} <: {a:Nat}`], name: [S-RcdWidth]),
+    infer([`{m:Nat} <: {}`], name: [S-RcdWidth]))
+)
 
 若只想用 S-RcdDepth 细化一个记录字段的类型（上例细化了所有字段），可以用 S-Refl 给其他字段提供平凡的子类型推导。
 
-```
-{a:Nat,b:Nat} <: {a:Nat}   (S-RcdWidth)
-{m:Nat} <: {m:Nat}         (S-Refl)
-────────────────────────────────────────────────────── S-RcdDepth
-{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat},y:{m:Nat}}
-```
+#derivation(
+  infer([`{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat},y:{m:Nat}}`], name: [S-RcdDepth],
+    infer([`{a:Nat,b:Nat} <: {a:Nat}`], name: [S-RcdWidth]),
+    infer([`{m:Nat} <: {m:Nat}`], name: [S-Refl]))
+)
 
 还可以通过传递规则 S-Trans 结合宽度和深度子类型。例如，提升一个字段的类型、丢弃另一个字段，就可以得到超类型。
 
@@ -305,13 +303,10 @@ $ "Bot" "<:" T quad ("S-Bot") $
 
 向上转换是标准 type ascription 算子的实例，它为项指派类型检查器自然所给类型的某个超类型。我们给出项 $t$ 以及打算“看待”$t$ 时所取的类型 $T$；类型检查器利用 $t$ 的“自然”定型、subsumption 规则 T-Sub 以及 §11.4 的 type ascription 规则，尝试构造如下推导，以核实 $T$ 确实是 $t$ 的类型之一：
 
-```
-Γ ⊢ t : S      S <: T
-───────────────────── T-Sub
-       Γ ⊢ t : T
-───────────────────── T-Ascribe
-    Γ ⊢ t as T : T
-```
+#derivation(
+  infer($Gamma tack t "as" T : T$, name: [T-Ascribe],
+    infer($Gamma tack t : T$, name: [T-Sub], $Gamma tack t : S$, $S "<:" T$))
+)
 
 这里所用的 type ascription 规则是：
 $ frac(Gamma tack.r t_1 : T, Gamma tack.r t_1 space "as" space T : T) quad ("T-Ascribe") $

@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": derivation, elided, grammar, infer, rule-figure, section
 
 = 第 28 章　有界量化的元理论 <tapl-28>
 
@@ -86,13 +86,11 @@ $ Gamma tack.r X "<:" X $
 
 类似地，要消去 S-Trans，须先明确它的哪些用法必不可少。这里值得留意的是它与规则 S-TVar 的相互作用，后者允许利用上下文中关于类型变量的假设来推导子类型陈述。例如，若 $Γ = W "<:" "Top" , X "<:" W , Y "<:" X , Z "<:" Y$，从系统中去掉 S-Trans 后，$Γ ⊢ Z "<:" W$ 便无法证明。一般而言，凡是左子推导为公理 S-TVar 之实例的 S-Trans 应用，如下面所示：
 
-```
-Z<:Y ∈ Γ                       ⋮
-────────── (S-TVar)       ──────────
-Γ ⊢ Z <: Y                Γ ⊢ Y <: W
-──────────────────────────────────── (S-Trans)
-             Γ ⊢ Z <: W
-```
+#derivation(
+  infer($Gamma tack Z "<:" W$, name: [S-Trans],
+    infer($Gamma tack Z "<:" Y$, name: [S-TVar], $Z "<:" Y in Gamma$),
+    elided($Gamma tack Y "<:" W$))
+)
 
 通常都无法消去。
 
@@ -386,12 +384,7 @@ $ frac(Gamma tack t_1 : { exists X "<:" T_(11)","T_(12)} quad Gamma"," X "<:" T_
 
 现在可以写出存在消去的算法式定型规则。以下将 $R_(X,Gamma) (T)$ 的三个参数写作 `R(X, Γ, T)`。
 
-```
-Γ ⊢▶ t₁:T₁                    Γ ⊢▶ T₁ ⇑ {∃X<:T₁₁,T₁₂}
-Γ,X<:T₁₁,x:T₁₂ ⊢▶ t₂:T₂       R(X, (Γ,X<:T₁₁,x:T₁₂), T₂) = T₂′
-───────────────────────────────────────────────────────── (TA-Unpack)
-                Γ ⊢▶ let {X,x}=t₁ in t₂ : T₂′
-```
+$ frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double {exists X "<:" T_11, T_12} quad Gamma"," X "<:" T_11"," x : T_12 "⊢▶" t_2 : T_2 quad R(X, (Gamma, X "<:" T_11, x : T_12), T_2) = T'_2, Gamma "⊢▶" "let" {X, x} = t_1 "in" t_2 : T'_2) quad ("TA-Unpack") $
 
 正如预料，对带有界存在类型的 *full* $F_(<:)$ 而言，情况更为棘手。Ghelli 和 Pierce（1998）构造了一个由类型 $T$、上下文 $Γ$ 与变量 $X$ 组成的例子：在 $Γ$ 下，$T$ 的所有不含 $X$ 的超类型之集合没有最小元素。由此立即可知，该系统的定型关系不存在最小类型。
 

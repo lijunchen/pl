@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": derivation, grammar, infer, rule-figure, section
 
 = 第 31 章　高阶子类型 <tapl-31>
 
@@ -114,14 +114,12 @@ $ frac(Gamma tack t : S quad Gamma tack S "<:" T quad Gamma tack T "::" *, Gamma
 
 例如，在上下文 $Γ = X "<:" "Top" , F "<:" λ Y . Y$ 中，$Γ ⊢ F thin X "<:" X$ 可如下证明（省略 kinding）：
 
-```
-─────────── (S-TVar)
-Γ ⊢ F <: λY.Y
-──────────────── (S-App)   ─────────────── (S-Eq)
-Γ ⊢ F X <: (λY.Y) X        Γ ⊢ (λY.Y) X <: X
-────────────────────────────────────────── (S-Trans)
-               Γ ⊢ F X <: X
-```
+#derivation(
+  infer($Gamma tack F thin X "<:" X$, name: [S-Trans],
+    infer($Gamma tack F thin X "<:" (lambda Y . Y) thin X$, name: [S-App],
+      infer($Gamma tack F "<:" lambda Y . Y$, name: [S-TVar])),
+    infer($Gamma tack (lambda Y . Y) thin X "<:" X$, name: [S-Eq]))
+)
 
 此外，简单地将所有类型表达式归约到正规形，也无法绕开这种相互作用，因为表达式 $F thin X$ 本身并非可约式——只有在子类型检查期间对变量 $F$ 执行 *promotion*、将其代换为上界 $λ Y . Y$ 时，它才变成可约式 $(λ Y . Y) thin X$。解决之道是在子类型检查伊始先对类型表达式做一次正规化，随后在 promotion 操作期间按需重新正规化。
 

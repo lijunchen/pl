@@ -115,3 +115,6 @@
     block(width: 100%, above: 1em, below: 1em, align(center, body))
   }
 }
+
+// 推导中省略的子推导：在前提上方加竖省略号。
+#let elided(body) = stack(dir: ttb, spacing: 4pt, align(center, $dots.v$), body)
