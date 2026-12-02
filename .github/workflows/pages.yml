@@ -45,12 +45,17 @@ jobs:
           tar -xJf "$archive"
           mv typst-x86_64-unknown-linux-musl/typst reader-tools/bin/
 
+      - name: Install the font subsetter
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet fonttools==4.69.1 brotli==1.2.1
+
       - name: Build the catalog and Chinese readers
         env:
           TYPST_FONT_PATHS: ${{ runner.temp }}/reader-tools/fonts
         run: |
           export PATH="$RUNNER_TEMP/reader-tools/bin:$PATH"
-          python3 scripts/pages/build.py --output _site
+          "$RUNNER_TEMP/venv/bin/python" scripts/pages/build.py --output _site
 
       - uses: actions/upload-pages-artifact@v4
         with:
