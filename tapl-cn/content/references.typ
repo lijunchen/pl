@@ -66,7 +66,7 @@ Baader, Franz and Tobias Nipkow. #emph[Term Rewriting and All That]. Cambridge U
 
 Baader, Franz and Jörg Siekmann. Unification theory. 载于 D. M. Gabbay, C. J. Hogger, and J. A. Robinson 编，#emph[Handbook of Logic in Artificial Intelligence and Logic Programming]，第 2 卷，Deduction Methodologies，第 41–125 页。Oxford University Press, Oxford, UK, 1994.
 
-Backus, John. Can programming be liberated from the von Neumann style? A functional style and its algebra of programs. #emph[Communications of the ACM], 21(8):613–641，1978 年 8 月。转载于 #emph[Selected Reprints on Dataflow and Reduction Architectures]（S. S. Thakkar 编，IEEE，1987 年），第 215–243 页；亦载于 #emph[ACM Turing Award Lectures: The First Twenty Years], ACM Press, 1987，第 63–130 页。
+Backus, John. Can programming be liberated from the von Neumann style? A functional style and its algebra of programs. #emph[Communications of the ACM], 21(8):613–641，1978 年 8 月。转载于 #emph[Selected Reprints on Dataflow and Reduction Architectures]（S. S. Thakkar 编，IEEE，1987 年），第 215–243 页；亦载于 #emph[ACM Turing Award Lectures: The First Twenty Years], ACM Press，1987 年，第 63–130 页。
 
 Backus, John. The history of Fortran I, II, and III. 载于 Wexelblat 编，#emph[History of Programming Languages]，第 25–45 页。Academic Press, 1981.
 
@@ -74,7 +74,7 @@ Bainbridge, E. Stewart, Peter J. Freyd, Andre Scedrov, and Philip J. Scott. Func
 
 Baldan, Paolo, Giorgio Ghelli, and Alessandra Raffaetà. Basic theory of F-bounded quantification. #emph[Information and Computation], 153(1):173–237, 1999.
 
-Barendregt, Henk P. #emph[The Lambda Calculus]. North Holland, 修订版，1984 年。
+Barendregt, Henk P. #emph[The Lambda Calculus]. North Holland，修订版，1984 年。
 
 Barendregt, Henk P. Functional programming and lambda calculus. 载于 Jan van Leeuwen 编，#emph[Handbook of Theoretical Computer Science]，B 卷，第 7 章，第 321–364 页。Elsevier / MIT Press, 1990.
 
@@ -124,9 +124,9 @@ Bruce, Kim B. #emph[Foundations of Object-Oriented Languages: Types and Semantic
 
 Bruce, Kim B., Luca Cardelli, Giuseppe Castagna, the Hopkins Objects Group (Jonathan Eifrig, Scott Smith, Valery Trifonov), Gary T. Leavens, and Benjamin Pierce. On binary methods. #emph[Theory and Practice of Object Systems], 1(3):221–242, 1996.
 
-Bruce, Kim B., Luca Cardelli, and Benjamin C. Pierce. Comparing object encodings. #emph[Information and Computation], 155(1/2):108–133，1999 年 11 月。本期专辑收录了下列会议的论文： #emph[Theoretical Aspects of Computer Software (TACS 1997)]。早期版本曾作为特邀报告在 Third International Workshop on Foundations of Object Oriented Languages (FOOL 3) 上发表（1996 年 7 月）。
+Bruce, Kim B., Luca Cardelli, and Benjamin C. Pierce. Comparing object encodings. #emph[Information and Computation], 155(1/2):108–133，1999 年 11 月。系 #emph[Theoretical Aspects of Computer Software (TACS 1997)] 会议论文专辑。早期版本曾作为特邀报告发表于 Third International Workshop on Foundations of Object Oriented Languages (FOOL 3)（1996 年 7 月）。
 
-Bruce, Kim B. and Giuseppe Longo. A modest model of records, inheritance, and bounded quantification. #emph[Information and Computation], 87:196–240, 1990. 亦载于 Carl A. Gunter and John C. Mitchell 编，#emph[Theoretical Aspects of Object-Oriented Programming: Types, Semantics, and Language Design] (MIT Press, 1994). 早期版本载于会议论文集 IEEE Symposium on Logic in Computer Science, 1988.
+Bruce, Kim B. and Giuseppe Longo. A modest model of records, inheritance, and bounded quantification. #emph[Information and Computation], 87:196–240, 1990. 亦载于 Carl A. Gunter and John C. Mitchell 编，#emph[Theoretical Aspects of Object-Oriented Programming: Types, Semantics, and Language Design] (MIT Press, 1994). 早期版本载于 IEEE Symposium on Logic in Computer Science 会议论文集，1988 年。
 
 Bruce, Kim B. and John Mitchell. PER models of subtyping, recursive types and higher-order polymorphism. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), Albuquerque, New Mexico]，1992 年 1 月。
 
@@ -142,7 +142,7 @@ Canning, Peter, William Cook, Walter Hill, and Walter Olthoff. Interfaces for st
 
 Canning, Peter, William Cook, Walter Hill, Walter Olthoff, and John Mitchell. F-bounded polymorphism for object-oriented programming. 载于 #emph[ACM Symposium on Functional Programming Languages and Computer Architecture (FPCA)]，第 273–280 页，1989 年 9 月（1989b）。
 
-Canning, Peter, Walt Hill, and Walter Olthoff. Towards a kernel language for object-oriented programming. 技术报告 STL-88-21, Hewlett-Packard Labs, 1988.#footnote[译校注：原书题名以“A kernel language”起首。Pierce 的勘误据该论文作者及他人所列的书目，将其订为“Towards a kernel language”。]
+Canning, Peter, Walt Hill, and Walter Olthoff. Towards a kernel language for object-oriented programming. 技术报告 STL-88-21, Hewlett-Packard Labs, 1988.#footnote[译注：原书题名以“A kernel language”起首；据作者勘误及该论文作者与他人所列书目，此处订正为“Towards a kernel language”。]
 
 Cardelli, Luca. A semantics of multiple inheritance. 载于 G. Kahn, D. MacQueen, and G. Plotkin 编，#emph[Semantics of Data Types], #emph[Lecture Notes in Computer Science] 第 173 卷，第 51–67 页。Springer-Verlag, 1984. 完整版见 #emph[Information and Computation], 76(2/3):138–164, 1988.
 
@@ -156,11 +156,11 @@ Cardelli, Luca. Typechecking dependent types and subtypes. 载于 M. Boscarol, L
 
 Cardelli, Luca. Notes about $F_(<:)^ω$. 未刊手稿，1990 年 10 月。
 
-Cardelli, Luca. Typeful programming. 载于 E. J. Neuhold and M. Paul 编，#emph[Formal Description of Programming Concepts]. Springer-Verlag, 1991. 早期版本另以报告形式发表，见 DEC/Compaq Systems Research Center 研究报告 \#45，1989 年 2 月。
+Cardelli, Luca. Typeful programming. 载于 E. J. Neuhold and M. Paul 编，#emph[Formal Description of Programming Concepts]. Springer-Verlag, 1991. 早期版本见 DEC/Compaq Systems Research Center 研究报告 \#45，1989 年 2 月。
 
 Cardelli, Luca. Extensible records in a pure calculus of subtyping. 研究报告 81, DEC/Compaq Systems Research Center，1992 年 1 月。亦载于 Carl A. Gunter and John C. Mitchell 编，#emph[Theoretical Aspects of Object-Oriented Programming: Types, Semantics, and Language Design] (MIT Press, 1994).
 
-Cardelli, Luca. An implementation of F\<:. 研究报告 97, DEC/Compaq Systems Research Center，1993 年 2 月。
+Cardelli, Luca. An implementation of $F_(<:)$. 研究报告 97, DEC/Compaq Systems Research Center，1993 年 2 月。
 
 Cardelli, Luca. Type systems. 载于 Allen B. Tucker 编，#emph[Handbook of Computer Science and Engineering]. CRC Press, 1996.
 
@@ -170,9 +170,9 @@ Cardelli, Luca and Xavier Leroy. Abstract types and the dot notation. 载于 #em
 
 Cardelli, Luca and Giuseppe Longo. A semantic basis for Quest. #emph[Journal of Functional Programming], 1(4):417–458，1991 年 10 月。摘要见 ACM Conference on Lisp and Functional Programming，1990 年 6 月。另见 DEC/Compaq SRC 研究报告 55，1990 年 2 月。
 
-Cardelli, Luca, Simone Martini, John C. Mitchell, and Andre Scedrov. An extension of System F with subtyping. #emph[Information and Computation], 109(1–2):4–56, 1994. 摘要见 TACS ’91 （Sendai, Japan，第 750–770 页）。
+Cardelli, Luca, Simone Martini, John C. Mitchell, and Andre Scedrov. An extension of System F with subtyping. #emph[Information and Computation], 109(1–2):4–56, 1994. 摘要见 TACS ’91（Sendai, Japan，第 750–770 页）。
 
-Cardelli, Luca and John Mitchell. Operations on records. #emph[Mathematical Structures in Computer Science], 1:3–48, 1991. 亦载于 Carl A. Gunter and John C. Mitchell 编，#emph[Theoretical Aspects of Object-Oriented Programming: Types, Semantics, and Language Design] (MIT Press, 1994)，另见 DEC/Compaq Systems Research Center 研究报告 \#48，1989 年 8 月，亦载于 MFPS ’89 会议论文集，Springer LNCS 第 442 卷。
+Cardelli, Luca and John Mitchell. Operations on records. #emph[Mathematical Structures in Computer Science], 1:3–48, 1991. 亦载于 Carl A. Gunter and John C. Mitchell 编，#emph[Theoretical Aspects of Object-Oriented Programming: Types, Semantics, and Language Design] (MIT Press, 1994)；另见 DEC/Compaq Systems Research Center 研究报告 \#48，1989 年 8 月，亦载于 MFPS ’89 会议论文集，Springer LNCS 第 442 卷。
 
 Cardelli, Luca and Peter Wegner. On understanding types, data abstraction, and polymorphism. #emph[Computing Surveys], 17(4):471–522，1985 年 12 月。
 
@@ -214,7 +214,7 @@ Compagnoni, Adriana and Healfdene Goguen. Typed operational semantics for higher
 
 Compagnoni, Adriana B. Decidability of higher-order subtyping with intersection types. 载于 #emph[Computer Science Logic]，1994 年 9 月。Kazimierz, Poland. Springer #emph[Lecture Notes in Computer Science] 933，1995 年 6 月。另见 University of Edinburgh, LFCS 技术报告 ECS-LFCS-94-281，题为“Subtyping in $F_(∧)^ω$ is decidable”。
 
-Compagnoni, Adriana B. and Benjamin C. Pierce. Intersection types and multiple inheritance. #emph[Mathematical Structures in Computer Science], 6(5):469–501，1996 年 10 月。初稿见 University of Edinburgh 技术报告 ECS-LFCS-93-275 及 Catholic University Nijmegen 的计算机科学技术报告 93-18，1993 年 8 月，题为“Multiple Inheritance via Intersection Types”。
+Compagnoni, Adriana B. and Benjamin C. Pierce. Intersection types and multiple inheritance. #emph[Mathematical Structures in Computer Science], 6(5):469–501，1996 年 10 月。初稿见 University of Edinburgh 技术报告 ECS-LFCS-93-275 及 Catholic University Nijmegen 计算机科学技术报告 93-18，1993 年 8 月，题为“Multiple Inheritance via Intersection Types”。
 
 Constable, Robert L. Types in computer science, philosophy, and logic. 载于 Samuel R. Buss 编，#emph[Handbook of Proof Theory], #emph[Studies in Logic and the Foundations of Mathematics] 第 137 卷，第 683–786 页。Elsevier, 1998.
 
@@ -266,11 +266,11 @@ Davies, Rowan. A refinement-type checker for Standard ML. 载于 #emph[Internati
 
 Davies, Rowan and Frank Pfenning. A modal analysis of staged computation. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), St. Petersburg Beach, Florida]，第 258–270 页，1996 年。
 
-de Bruijn, Nicolas G. Lambda-calculus notation with nameless dummies: a tool for automatic formula manipulation with application to the Church-Rosser theorem. #emph[Indag. Math]., 34(5):381–392, 1972.
+de Bruijn, Nicolas G. Lambda-calculus notation with nameless dummies: a tool for automatic formula manipulation with application to the Church-Rosser theorem. #emph[Indag. Math.], 34(5):381–392, 1972.
 
 de Bruijn, Nicolas G. A survey of the project AUTOMATH. 载于 J. P. Seldin and J. R. Hindley 编，#emph[To H. B. Curry: Essays in Combinatory Logic, Lambda Calculus, and Formalism]，第 589–606 页。Academic Press, 1980.
 
-De Millo, Richard A., Richard J. Lipton, and Alan J. Perlis. Social processes and proofs of theorems and programs. #emph[Communications of the ACM], 22(5):271–280，1979 年 5 月。早期版本载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), Los Angeles, California], 1977 年，第 206–214 页。
+De Millo, Richard A., Richard J. Lipton, and Alan J. Perlis. Social processes and proofs of theorems and programs. #emph[Communications of the ACM], 22(5):271–280，1979 年 5 月。早期版本载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), Los Angeles, California]，1977 年，第 206–214 页。
 
 Detlefs, David L., K. Rustan M. Leino, Greg Nelson, and James B. Saxe. Extended static checking. 技术报告 159, Compaq Systems Research Center (SRC), 1998. 另见 #link("http://research.compaq.com/SRC/esc/overview.html").
 
@@ -292,7 +292,7 @@ Feinberg, Neal, Sonya E. Keene, Robert O. Mathews, and P. Tucker Withington. #em
 
 Felleisen, Matthias and Daniel P. Friedman. #emph[A Little Java, A Few Patterns]. MIT Press, Cambridge, Massachusetts, 1998.
 
-Felty, Amy, Elsa Gunter, John Hannan, Dale Miller, Gopalan Nadathur, and Andre Scedrov. λProlog: An extended logic programming language. 载于 E. Lusk 与 R. Overbeek 编，#emph[Proceedings on the 9th International Conference on Automated Deduction], #emph[LNCS] 第 310 卷，第 754–755 页，Berlin，1988 年 5 月。Springer.
+Felty, Amy, Elsa Gunter, John Hannan, Dale Miller, Gopalan Nadathur, and Andre Scedrov. λProlog: An extended logic programming language. 载于 E. Lusk and R. Overbeek 编，#emph[Proceedings on the 9th International Conference on Automated Deduction], #emph[LNCS] 第 310 卷，第 754–755 页，Berlin，1988 年 5 月。Springer.
 
 Filinski, Andrzej. A semantic account of type-directed partial evaluation. 载于 Gopalan Nadathur 编，#emph[Proceedings of the International Conference on Principles and Practice of Declarative Programming], Lecture Notes in Computer Science 第 1702 卷，第 378–395 页，Paris, France，1999 年 9 月。Springer-Verlag. 扩充版见技术报告 BRICS RS-99-17.
 
@@ -302,7 +302,7 @@ Fisher, Kathleen. Classes = objects + data abstraction. 载于 Kim Bruce and Giu
 
 Fisher, Kathleen. #emph[Type Systems for object-oriented programming languages]. 博士论文，Stanford University, 1996b. STAN-CS-TR-98-1602.
 
-Fisher, Kathleen, Furio Honsell, and John C. Mitchell. A lambda calculus of objects and method specialization. #emph[Nordic Journal of Computing]（前身为 #emph[BIT]）， 1:3–37, 1994. 摘要见 #emph[Proc. IEEE Symp. on Logic in Computer Science], 1993 年，第 26–38 页。
+Fisher, Kathleen, Furio Honsell, and John C. Mitchell. A lambda calculus of objects and method specialization. #emph[Nordic Journal of Computing]（前身为 #emph[BIT]），1:3–37, 1994. 摘要见 #emph[Proc. IEEE Symp. on Logic in Computer Science]，1993 年，第 26–38 页。
 
 Fisher, Kathleen and John Mitchell. The development of type systems for object-oriented languages. #emph[Theory and Practice of Object Systems], 1(3):189–220, 1996.
 
@@ -324,7 +324,7 @@ Frege, Gottlob. #emph[Begriffsschrift, eine der arithmetischen nachgebildete For
 
 Friedman, Daniel P. and Matthias Felleisen. #emph[The Little Schemer]. MIT Press, 1996.
 
-Friedman, Daniel P., Mitchell Wand, and Christopher T. Haynes. #emph[Essentials of Programming Languages]，第 2 版。MIT Press, Cambridge, MA, 2001.#footnote[译校注：原书列作 McGraw-Hill，此处据#link("https://mitpress.mit.edu/9780262062176/essentials-of-programming-languages/")[第 2 版出版记录]订正。]
+Friedman, Daniel P., Mitchell Wand, and Christopher T. Haynes. #emph[Essentials of Programming Languages]，第 2 版。MIT Press, Cambridge, MA, 2001.#footnote[译注：原书出版社误列为 McGraw-Hill，此处据#link("https://mitpress.mit.edu/9780262062176/essentials-of-programming-languages/")[第 2 版出版记录]订正。]
 
 Friedman, Harvey. Equality between functionals. 载于 Rohit Parikh 编，#emph[Logic Colloquium], #emph[Lecture Notes in Mathematics] 第 453 卷，第 22–37 页，Berlin, 1975. Springer-Verlag.
 
@@ -410,9 +410,9 @@ Henglein, Fritz. Dynamic typing: syntax and proof theory. #emph[Science of Compu
 
 Henglein, Fritz and Harry G. Mairson. The complexity of type inference for higher-order typed lambda-calculi. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), Orlando, Florida]，第 119–130 页，1991 年 1 月。
 
-Hennessy, Matthew. #emph[The Semantics of Programming Languages: An Elementary Introduction Using Structural Operational Semantics]. John Wiley and Sons, 1990. 原书出版时已绝版，部分章节见#link("https://www.scss.tcd.ie/Matthew.Hennessy/splexternal2015/resources/sembookWiley.pdf")[作者的修订稿]。
+Hennessy, Matthew. #emph[The Semantics of Programming Languages: An Elementary Introduction Using Structural Operational Semantics]. John Wiley and Sons, 1990. 该书已绝版，部分章节见#link("https://www.scss.tcd.ie/Matthew.Hennessy/splexternal2015/resources/sembookWiley.pdf")[作者修订稿]。
 
-Hennessy, Matthew and James Riely. Resource access control in systems of mobile agents. 载于 Uwe Nestmann and Benjamin C. Pierce 编，#emph[HLCL ’98: High-Level Concurrent Languages]（Nice, France，1998 年 9 月 12 日），#emph[Electronic Notes in Theoretical Computer Science] 第 16 卷第 3 期，第 174–188 页。Elsevier Science Publishers, 1998.#footnote[译校注：原书列为第 3–17 页。此处依#link("https://doi.org/10.1016/S1571-0661(04)00141-0")[期刊版]著录。]完整版见 CogSci Report 2/98, University of Sussex, Brighton.
+Hennessy, Matthew and James Riely. Resource access control in systems of mobile agents. 载于 Uwe Nestmann and Benjamin C. Pierce 编，#emph[HLCL ’98: High-Level Concurrent Languages]（Nice, France，1998 年 9 月 12 日），#emph[Electronic Notes in Theoretical Computer Science] 第 16 卷第 3 期，第 174–188 页。Elsevier Science Publishers, 1998.#footnote[译注：原书列为第 3–17 页，此处依#link("https://doi.org/10.1016/S1571-0661(04)00141-0")[期刊版]著录。]完整版见 CogSci Report 2/98, University of Sussex, Brighton.
 
 Hindley, J. Roger. The principal type-scheme of an object in combinatory logic. #emph[Transactions of the American Mathematical Society], 146:29–60, 1969.
 
@@ -430,7 +430,7 @@ Hofmann, Martin. Syntax and semantics of dependent types. 载于 #emph[Semantics
 
 Hofmann, Martin and Benjamin Pierce. Positive subtyping. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), San Francisco, California]，第 186–197 页，1995 年 1 月（1995a）。完整版见 #emph[Information and Computation]，第 126 卷第 1 期，1996 年 4 月。另见 University of Edinburgh 技术报告 ECS-LFCS-94-303，1994 年 9 月。
 
-Hofmann, Martin and Benjamin Pierce. A unifying type-theoretic framework for objects. #emph[Journal of Functional Programming], 5(4):593–635，1995 年 10 月（1995b）。早期版本见 Symposium on Theoretical Aspects of Computer Science，1994 年，第 251–262 页，另以“An Abstract View of Objects and Subtyping (Preliminary Report)”为题发表于 University of Edinburgh, LFCS 技术报告 ECS-LFCS-92-226, 1992.
+Hofmann, Martin and Benjamin Pierce. A unifying type-theoretic framework for objects. #emph[Journal of Functional Programming], 5(4):593–635，1995 年 10 月（1995b）。早期版本载于 Symposium on Theoretical Aspects of Computer Science，1994 年，第 251–262 页；另见 University of Edinburgh, LFCS 技术报告 ECS-LFCS-92-226（1992 年），题为“An Abstract View of Objects and Subtyping (Preliminary Report)”。
 
 Hofmann, Martin and Benjamin C. Pierce. Type destructors. 载于 Didier Rémy 编，#emph[Informal proceedings of the Fourth International Workshop on Foundations of Object-Oriented Languages (FOOL)]，1998 年 1 月。完整版待刊于 #emph[Information and Computation].
 
@@ -446,7 +446,7 @@ Hosoya, Haruo and Benjamin C. Pierce. XDuce: A typed XML processing language (pr
 
 Hosoya, Haruo, Jérôme Vouillon, and Benjamin C. Pierce. Regular expression types for XML. #emph[ACM Transactions on Programming Languages and Systems (TOPLAS)], 2001. 待刊。短版见 ICFP 2000.
 
-Howard, William A. Hereditarily majorizable functionals of finite type. 载于 Anne Sjerp Troelstra 编，#emph[Metamathematical Investigation of Intuitionistic Arithmetic and Analysis], #emph[Lecture Notes in Mathematics] 第 344 卷，第 454–461 页。Springer-Verlag, Berlin, 1973，附录。
+Howard, William A. Hereditarily majorizable functionals of finite type. 载于 Anne Sjerp Troelstra 编，#emph[Metamathematical Investigation of Intuitionistic Arithmetic and Analysis], #emph[Lecture Notes in Mathematics] 第 344 卷，第 454–461 页。Springer-Verlag, Berlin, 1973. 附录。
 
 Howard, William A. The formulas-as-types notion of construction. 载于 J. P. Seldin and J. R. Hindley 编，#emph[To H. B. Curry: Essays on Combinatory Logic, Lambda Calculus, and Formalism]，第 479–490 页。Academic Press, New York, 1980. 1969 年论文的重印本。
 
@@ -456,7 +456,7 @@ Hudak, Paul, S. Peyton Jones, P. Wadler, B. Boutel, J. Fairbairn, J. Fasel, M. M
 
 Huet, Gérard. A unification algorithm for typed λ-calculus. #emph[Theoretical Computer Science], 1:27–57, 1975.
 
-Huet, Gérard. #emph[Résolution d’équations dans les langages d’ordre 1,2],…,ω. 国家博士论文，Université de Paris 7 (France), 1976.
+Huet, Gérard. #emph[Résolution d’équations dans les langages d’ordre 1, 2, …, $ω$]. 国家博士论文，Université de Paris 7 (France), 1976.
 
 Huet, Gérard 编，#emph[Logical Foundations of Functional Programming]. University of Texas at Austin Year of Programming Series. Addison-Wesley, 1990.
 
@@ -464,11 +464,11 @@ Hyland, J. Martin E. and C.-H. Luke Ong. On full abstraction for PCF: I, II, and
 
 Igarashi, Atsushi, Benjamin Pierce, and Philip Wadler. Featherweight Java: A minimal core calculus for Java and GJ. 载于 #emph[ACM Symposium on Object Oriented Programming: Systems, Languages, and Applications (OOPSLA)]，1999 年 10 月。完整版待刊于 ACM Transactions on Programming Languages and Systems (TOPLAS), 2001.
 
-Igarashi, Atsushi and Benjamin C. Pierce. On inner classes. 载于 #emph[European Conference on Object-Oriented Programming (ECOOP)], 2000. 亦载于非正式论文集 Seventh International Workshop on Foundations of Object-Oriented Languages (FOOL). 待刊于 #emph[Information and Computation].
+Igarashi, Atsushi and Benjamin C. Pierce. On inner classes. 载于 #emph[European Conference on Object-Oriented Programming (ECOOP)], 2000. 亦载于 Seventh International Workshop on Foundations of Object-Oriented Languages (FOOL) 非正式论文集。待刊于 #emph[Information and Computation].
 
 Igarashi, Atsushi, Benjamin C. Pierce, and Philip Wadler. A recipe for raw types. 载于 #emph[Workshop on Foundations of Object-Oriented Languages (FOOL)], 2001.
 
-Ishtiaq, Samin and Peter O’Hearn. Bi as an assertion language for mutable data structures. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), London, England], 2001.
+Ishtiaq, Samin and Peter O’Hearn. BI as an assertion language for mutable data structures. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), London, England], 2001.
 
 Jacobs, Bart. #emph[Categorical Logic and Type Theory]. Studies in Logic and the Foundations of Mathematics 第 141 卷。North Holland, Elsevier, 1999.
 
@@ -522,7 +522,7 @@ Kfoury, Assaf J., Jerzy Tiuryn, and Paweł Urzyczyn. The undecidability of the s
 
 Kfoury, Assaf J., Jerzy Tiuryn, and Paweł Urzyczyn. An analysis of ML typability. #emph[Journal of the ACM], 41(2):368–398，1994 年 3 月。
 
-Kfoury, Assaf J. and Joe B. Wells. #link("https://doi.org/10.1145/182590.182456")[A direct algorithm for type inference in the rank-2 fragment of the second-order λ-calculus]. 载于 #emph[Proceedings of the 1994 ACM Conference on LISP and Functional Programming]，1994 年，第 196–207 页。#footnote[译校增补：第 23.8 节依据作者勘误改引此文。]
+Kfoury, Assaf J. and Joe B. Wells. #link("https://doi.org/10.1145/182590.182456")[A direct algorithm for type inference in the rank-2 fragment of the second-order λ-calculus]. 载于 #emph[Proceedings of the 1994 ACM Conference on LISP and Functional Programming]，第 196–207 页，1994 年。#footnote[译注：§23.8 依据作者勘误改引此文，故增补此条。]
 
 Kfoury, Assaf J. and Joe B. Wells. Principality and decidable type inference for finite-rank intersection types. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), San Antonio, Texas]，第 161–174 页，New York, NY，1999 年 1 月。ACM.
 
@@ -538,7 +538,7 @@ Kozen, Dexter, Jens Palsberg, and Michael I. Schwartzbach. Efficient recursive s
 
 Laan, Twan Dismas Laurens. #emph[The Evolution of Type Theory in Logic and Mathematics]. 博士论文，Techn. Univ. Eindhoven, 1997.
 
-Landin, Peter J. The mechanical evaluation of expressions. #emph[Computer Journal], 6: 308–320，1964 年 1 月。
+Landin, Peter J. The mechanical evaluation of expressions. #emph[Computer Journal], 6:308–320，1964 年 1 月。
 
 Landin, Peter J. A correspondence between ALGOL 60 and Church’s lambda-notation: Parts I and II. #emph[Communications of the ACM], 8(2–3):89–101, 158–165，1965 年 2–3 月。
 
@@ -558,7 +558,7 @@ Lee, Oukseh and Kwangkeun Yi. Proofs about a folklore let-polymorphic type infer
 
 Leivant, Daniel. Polymorphic type inference. 载于 #emph[Proceedings of the 10th Annual ACM Symposium on Principles of Programming Languages]. ACM, 1983.
 
-Lemmon, E. John, Carew A. Meredith, David Meredith, Arthur N. Prior, and Ivo Thomas. Calculi of pure strict implication, 1957. 1957 年油印本，后发表于 #emph[Philosophical Logic]，主编为 Davis, Hockney, and Wilson, D. Reidel Co., Netherlands, 1969，第 215–250 页。
+Lemmon, E. John, Carew A. Meredith, David Meredith, Arthur N. Prior, and Ivo Thomas. Calculi of pure strict implication, 1957. 1957 年油印本，后发表于 Davis, Hockney, and Wilson 编，#emph[Philosophical Logic]，D. Reidel Co., Netherlands，1969 年，第 215–250 页。
 
 Leroy, Xavier. Manifest types, modules and separate compilation. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), Portland, Oregon]，第 109–122 页，Portland, OR，1994 年 1 月。
 
@@ -574,7 +574,7 @@ Leroy, Xavier and Pierre Weis. Polymorphic type inference and assignment. 载于
 
 Lescanne, Pierre and Jocelyn Rouyer-Degli. Explicit substitutions with de Bruijn’s levels. 载于 J. Hsiang 编，#emph[Proceedings of the 6th Conference on Rewriting Techniques and Applications (RTA), Kaiserslautern (Germany)]，第 914 卷，第 294–308 页，1995 年。
 
-Levin, Michael Y. and Benjamin C. Pierce. TinkerType: A language for playing with formal systems. #emph[Journal of Functional Programming], 2001（原书列为待刊）。#footnote[译校注：期刊版于 2003 年刊出，见#link("https://doi.org/10.1017/S0956796802004550")[Journal of Functional Programming, 13(2):295–316]。]初稿曾作为特邀报告在 #emph[Logical Frameworks and Metalanguages Workshop (LFM)] 上发表（2000 年 6 月）。
+Levin, Michael Y. and Benjamin C. Pierce. TinkerType: A language for playing with formal systems. #emph[Journal of Functional Programming], 2001（原书列为待刊）。#footnote[译注：期刊版已于 2003 年刊出，见 #link("https://doi.org/10.1017/S0956796802004550")[#emph[Journal of Functional Programming], 13(2):295–316]。]初稿曾作为特邀报告发表于 #emph[Logical Frameworks and Metalanguages Workshop (LFM)]（2000 年 6 月）。
 
 Lillibridge, Mark. #emph[Translucent Sums: A Foundation for Higher-Order Module Systems]. 博士论文，School of Computer Science, Carnegie Mellon University, Pittsburgh, PA，1997 年 5 月。
 
@@ -608,7 +608,7 @@ Martin-Löf, Per. #emph[Intuitionistic Type Theory]. Bibliopolis, 1984.
 
 Martini, Simone. Bounded quantifiers have interval models. 载于 #emph[Proceedings of the ACM Conference on Lisp and Functional Programming]，第 174–183 页，Snowbird, Utah，1988 年 7 月。ACM.
 
-McCarthy, John. History of LISP. 载于 R. L. Wexelblatt 编，#emph[History of Programming Languages]，第 173–197 页。Academic Press, New York, 1981.
+McCarthy, John. History of LISP. 载于 R. L. Wexelblat 编，#emph[History of Programming Languages]，第 173–197 页。Academic Press, New York, 1981.
 
 McCarthy, John, S. R. Russell, D. Edwards, et al. #emph[LISP Programmer’s Manual]. Massachusetts Institute of Technology, A.I. Lab., Cambridge, Massachusetts，1959 年 11 月。手写初稿及打字稿。
 
@@ -622,7 +622,7 @@ Milner, Robin. #emph[A Calculus of Communicating Systems], #emph[Lecture Notes i
 
 Milner, Robin. #emph[Communication and Concurrency]. Prentice Hall, 1989.
 
-Milner, Robin. The polyadic π-calculus: a tutorial. 技术报告 ECS–LFCS–91–180, Laboratory for Foundations of Computer Science, Department of Computer Science, University of Edinburgh, UK，1991 年 10 月。发表于 #emph[Proceedings of the International Summer School on Logic and Algebra of Specification], Marktoberdorf，1991 年 8 月。重印于 #emph[Logic and Algebra of Specification]，主编为 F. L. Bauer, W. Brauer, and H. Schwichtenberg, Springer-Verlag, 1993.
+Milner, Robin. The polyadic π-calculus: a tutorial. 技术报告 ECS–LFCS–91–180, Laboratory for Foundations of Computer Science, Department of Computer Science, University of Edinburgh, UK，1991 年 10 月。载于 #emph[Proceedings of the International Summer School on Logic and Algebra of Specification], Marktoberdorf，1991 年 8 月。重印于 F. L. Bauer, W. Brauer, and H. Schwichtenberg 编，#emph[Logic and Algebra of Specification]，Springer-Verlag, 1993.
 
 Milner, Robin. #emph[Communicating and Mobile Systems: the Pi-Calculus]. Cambridge University Press, 1999.
 
@@ -638,7 +638,7 @@ Milner, Robin, Mads Tofte, Robert Harper, and David MacQueen. #emph[The Definiti
 
 Mitchell, John C. Coercion and type inference (summary). 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), Salt Lake City, Utah]，第 175–185 页，1984 年 1 月（1984a）。
 
-Mitchell, John C. Type inference and type containment. 载于 #emph[Proc. Int. Symp. on Semantics of Data Types, Sophia-Antipolis (France)]，第 257–278 页，Berlin，1984 年 6 月（1984b）。Springer LNCS 173. 完整版见 #emph[Information and Computation]，第 76 卷第 2–3 期，1988 年，第 211–249 页。重印于 G. Huet 编的 #emph[Logical Foundations of Functional Programming]，Addison-Wesley，1990 年，第 153–194 页。
+Mitchell, John C. Type inference and type containment. 载于 #emph[Proc. Int. Symp. on Semantics of Data Types, Sophia-Antipolis (France)]，第 257–278 页，Berlin，1984 年 6 月（1984b）。Springer LNCS 173. 完整版见 #emph[Information and Computation]，第 76 卷第 2–3 期，1988 年，第 211–249 页。重印于 G. Huet 编，#emph[Logical Foundations of Functional Programming]，Addison-Wesley，1990 年，第 153–194 页。
 
 Mitchell, John C. Representation independence and data abstraction (preliminary version). 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), St. Petersburg Beach, Florida]，第 263–276 页，1986 年。
 
@@ -680,7 +680,7 @@ Necula, George C. and Peter Lee. Safe, untrusted agents using proof-carrying cod
 
 Nelson, Greg 编，#emph[Systems Programming with Modula-3]. Prentice-Hall, 1991.
 
-Nipkow, Tobias and David von Oheimb. Javalight is type-safe — definitely. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), San Diego, California]，第 161–170 页，1998 年 1 月。
+Nipkow, Tobias and David von Oheimb. Java#sub[light] is type-safe — definitely. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), San Diego, California]，第 161–170 页，1998 年 1 月。
 
 O’Callahan, Robert and Daniel Jackson. Lackwit: A program understanding tool based on type inference. 载于 #emph[Proceedings of the 1997 International Conference on Software Engineering]，第 338–348 页。ACM Press, 1997.
 
@@ -728,7 +728,7 @@ Pfenning, Frank. The practice of logical frameworks. 载于 Hélène Kirchner �
 
 Pfenning, Frank. Logical frameworks. 载于 Alan Robinson and Andrei Voronkov 编，#emph[Handbook of Automated Reasoning]. Elsevier, 1999.
 
-Pfenning, Frank. #emph[Computation and Deduction]. Cambridge University Press, 2001.#footnote[译校注：作者在 2001 年的课程网页上将本书列为编写中，并提供了#link("https://www.cs.cmu.edu/~fp/courses/comp-ded/handouts/cd.pdf")[3 月 6 日的讲义稿]。]
+Pfenning, Frank. #emph[Computation and Deduction]. Cambridge University Press, 2001.#footnote[译注：作者在 2001 年的课程网页上将该书列为编写中，并提供了 #link("https://www.cs.cmu.edu/~fp/courses/comp-ded/handouts/cd.pdf")[3 月 6 日的讲义稿]。]
 
 Pfenning, Frank and Peter Lee. Metacircularity in the polymorphic λ-calculus. #emph[Theoretical Computer Science], 89(1):137–159，1991 年 10 月 21 日。摘要见 #emph[TAPSOFT ’89, Proceedings of the International Joint Conference on Theory and Practice in Software Development, Barcelona, Spain]，第 345–359 页，Springer-Verlag LNCS 352，1989 年 3 月。
 
@@ -792,7 +792,7 @@ Pottinger, Garrell. A type assignment for the strongly normalizable λ-terms. �
 
 Quine, Willard V. #emph[Quiddities: An Intermittently Philosophical Dictionary]. Harvard University Press, Cambridge, MA, 1987.
 
-Ramsey, Frank P. The foundations of mathematics. #emph[Proceedings of the London Mathematical Society, Series 2], 25(5):338–384, 1925. 重印于 (Braithwaite, 1931).
+Ramsey, Frank P. The foundations of mathematics. #emph[Proceedings of the London Mathematical Society, Series 2], 25(5):338–384, 1925. 重印于 Braithwaite（1931）。
 
 Ranta, Aarne. #emph[Type-Theoretical Grammar]. Clarendon Press, Oxford, 1995.
 
@@ -822,7 +822,7 @@ Reynolds, John. Three approaches to type structure. 载于 #emph[Mathematical Fo
 
 Reynolds, John C. Towards a theory of type structure. 载于 #emph[Proc. Colloque sur la Programmation]，第 408–425 页，New York, 1974. Springer-Verlag LNCS 19.
 
-Reynolds, John C. User-defined types and procedural data structures as complementary approaches to data abstraction. 载于 Stephen A. Schuman 编，#emph[New Directions in Algorithmic Languages 1975]，第 157–168 页，Rocquencourt, France, 1975. IFIP Working Group 2.1 on Algol, INRIA. 重印于（Gries, 1978，第 309–317 页）及（Gunter and Mitchell, 1994，第 13–23 页）。
+Reynolds, John C. User-defined types and procedural data structures as complementary approaches to data abstraction. 载于 Stephen A. Schuman 编，#emph[New Directions in Algorithmic Languages 1975]，第 157–168 页，Rocquencourt, France, 1975. IFIP Working Group 2.1 on Algol, INRIA. 重印于 Gries（1978，第 309–317 页）及 Gunter 和 Mitchell（1994，第 13–23 页）。
 
 Reynolds, John C. Syntactic control of interference. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), Tucson, Arizona]，第 39–46 页，1978 年。重印于 O’Hearn and Tennent, #emph[ALGOL-like Languages]，第 1 卷，第 273–286 页，Birkhäuser, 1997.
 
@@ -842,7 +842,7 @@ Reynolds, John C. Introduction to part II, polymorphic lambda calculus. 载于 G
 
 Reynolds, John C. The coherence of languages with intersection types. 载于 T. Ito and A. R. Meyer 编，#emph[Theoretical Aspects of Computer Software (Sendai, Japan)], Lecture Notes in Computer Science 第 526 卷，第 675–700 页。Springer-Verlag，1991 年 9 月。
 
-Reynolds, John C. Normalization and functor categories. 载于 Olivier Danvy and Peter Dybjer 编，#emph[Preliminary Proceedings of the 1998 APPSEM Workshop on Normalization by Evaluation, NBE ’98], (Chalmers, Sweden，1998 年 5 月 8–9 日), BRICS Note Series，编号 NS-98-1, Department of Computer Science, University of Aarhus，1998 年 5 月（1998a）。
+Reynolds, John C. Normalization and functor categories. 载于 Olivier Danvy and Peter Dybjer 编，#emph[Preliminary Proceedings of the 1998 APPSEM Workshop on Normalization by Evaluation, NBE ’98]（Chalmers, Sweden，1998 年 5 月 8–9 日），BRICS Note Series 第 NS-98-1 号，Department of Computer Science, University of Aarhus，1998 年 5 月（1998a）。
 
 Reynolds, John C. #emph[Theories of Programming Languages]. Cambridge University Press, 1998b.
 
@@ -852,7 +852,7 @@ Robinson, Edmund and Robert Tennent. Bounded quantification and record-update pr
 
 Robinson, J. Alan. Computational logic: The unification computation. #emph[Machine Intelligence], 6:63–72, 1971.
 
-Russell, Bertrand. Letter to Frege, 1902. 英文译本重印于 J. van Heijenoort 编，#emph[From Frege to Gödel: A Source Book in Mathematical Logic, 1879–1931]; Harvard University Press, Cambridge, MA, 1967，第 124–125 页。
+Russell, Bertrand. Letter to Frege, 1902. 英文译本重印于 J. van Heijenoort 编，#emph[From Frege to Gödel: A Source Book in Mathematical Logic, 1879–1931]，Harvard University Press, Cambridge, MA，1967 年，第 124–125 页。
 
 Schaffert, Justin Craig. A formal definition of CLU. 硕士论文，MIT，1978 年 1 月。MIT/LCS/TR-193.
 
@@ -928,7 +928,7 @@ Thompson, Simon. #emph[Type Theory and Functional Programming]. Addison-Wesley, 
 
 Thompson, Simon. #emph[Haskell: The Craft of Functional Programming]. Addison-Wesley, 1999.
 
-Tiuryn, Jerzy. Type inference problems: A survey. 载于 B. Rovan 编，#emph[Mathematical Foundations of Computer Science 1990, Banskà Bystrica, Czechoslovakia], #emph[Lecture Notes in Computer Science] 第 452 卷，第 105–120 页。Springer-Verlag, New York, NY, 1990.
+Tiuryn, Jerzy. Type inference problems: A survey. 载于 B. Rovan 编，#emph[Mathematical Foundations of Computer Science 1990, Banská Bystrica, Czechoslovakia], #emph[Lecture Notes in Computer Science] 第 452 卷，第 105–120 页。Springer-Verlag, New York, NY, 1990.
 
 Tofte and Birkedal. A region inference algorithm. #emph[ACMTOPLAS: ACM Transactions on Programming Languages and Systems], 20, 1998.
 
@@ -944,7 +944,7 @@ Turner, David N., Philip Wadler, and Christian Mossin. Once upon a type. 载于 
 
 Turner, Raymond. #emph[Constructive Foundations for Functional Languages]. McGraw-Hill, 1991.
 
-Ullman, Jeffrey D. #emph[Elements of ML Programming]. Prentice-Hall, ML97 版，1997 年。
+Ullman, Jeffrey D. #emph[Elements of ML Programming]. Prentice-Hall，ML97 版，1997 年。
 
 Ungar, David and Randall B. Smith. Self: The power of simplicity. 载于 #emph[ACM Symposium on Object Oriented Programming: Systems, Languages, and Applications (OOPSLA)]，第 227–241 页，1987 年。
 
@@ -1016,8 +1016,9 @@ XML 1998. Extensible markup language (XML™)，1998 年 2 月。XML 1.0, W3C �
 
 XS 2000. XML Schema Part 0: Primer, W3C 工作草案。#link("http://www.w3.org/TR/xmlschema-0/"), 2000.
 
-Yelick, Kathy, Luigi Semenzato, Geoff Pike, Carleton Miyamoto, Ben Liblit, Arvind Krishnamurthy, Paul Hilfinger, Susan Graham, David Gay, Phil Colella, and Alex Aiken. Titanium: A high-performance Java dialect. #emph[Concurrency: Practice and Experience], 10(11–13):825–836，1998 年 9 月。专辑题名为 Java for High-performance Network Computing.
+Yelick, Kathy, Luigi Semenzato, Geoff Pike, Carleton Miyamoto, Ben Liblit, Arvind Krishnamurthy, Paul Hilfinger, Susan Graham, David Gay, Phil Colella, and Alex Aiken. Titanium: A high-performance Java dialect. #emph[Concurrency: Practice and Experience], 10(11–13):825–836，1998 年 9 月。专辑题为“Java for High-performance Network Computing”。
 
 Zwanenburg, Jan. Pure type systems with subtyping. 载于 J.-Y. Girard 编，#emph[Typed Lambda Calculi and Applications (TLCA)]，第 381–396 页。Springer-Verlag, 1999. Lecture Notes in Computer Science 第 1581 卷。
 
-#quote(block: true, attribution: [Albert Einstein])[创造力的秘诀，在于懂得如何隐藏自己的灵感来源。]
+#set par(hanging-indent: 0pt, justify: true)
+#quote(block: true, attribution: [Albert Einstein])[创造力的秘诀，在于懂得如何隐藏出处。]
