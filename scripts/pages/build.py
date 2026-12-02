@@ -28,7 +28,7 @@ def format_rules(match):
         return match[0]
     rules = []
     for equation, name in zip(parts[::2], parts[1::2]):
-        equation = re.sub(r"^\s*quad\s+", "", equation).strip()
+        equation = re.sub(r"^\s*(?:quad|wide)\s+", "", equation).strip()
         rules.append(f'rule([$ {equation} $], "{name}")')
     return "#rule-row(" + ", ".join(rules) + ")"
 

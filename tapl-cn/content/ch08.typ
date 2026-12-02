@@ -1,3 +1,5 @@
+#import "figures/rules.typ": derivation, grammar, infer, rule-figure, section
+
 = 第 8 章　有类型算术表达式 <tapl-8>
 
 第 3 章用一门简单的布尔与算术表达式语言介绍了精确描述语法和求值的基本工具。现在我们回到这门简单语言，为它加上静态类型。同样，这个类型系统本身近乎平凡，却正好用来引入全书反复出现的若干概念。#footnote[本章研究布尔值和数的有类型演算（图 8-2）。相应的 OCaml 实现名为 `tyarith`。]
@@ -5,20 +7,22 @@
 == 8.1　类型 <tapl-8-1>
 
 回顾算术表达式的语法。
-```
-t ::= true                 常量真
-    | false                常量假
-    | if t then t else t   条件式
-    | 0                    常量零
-    | succ t               后继
-    | pred t               前驱
-    | iszero t             判零
-```
+#grammar(
+  ($t$, [项：], (
+    ($"true"$, [常量真]),
+    ($"false"$, [常量假]),
+    ($"if" t "then" t "else" t$, [条件式]),
+    ($0$, [常量零]),
+    ($"succ" t$, [后继]),
+    ($"pred" t$, [前驱]),
+    ($"iszero" t$, [判零]),
+  )),
+)
 我们在第 3 章看到，对项求值后，要么得到一个值，
-```
-v  ::= true | false | nv   值：真、假或数值
-nv ::= 0 | succ nv         数值：零或后继
-```
+#grammar(
+  ($v$, [值：], (($"true"$, [真值]), ($"false"$, [假值]), ($italic("nv")$, [数值]))),
+  ($italic("nv")$, [数值：], (($0$, [零值]), ($"succ" italic("nv")$, [后继值]))),
+)
 要么在某一步卡住，例如到达 `pred false`，此时再没有求值规则适用。
 
 卡住的项对应无意义或出错的程序。因此，我们希望无需实际求值就能判明，一个项的求值过程绝不会卡住。为此需要区分结果为数值的项（只有它们才应作为 `pred`、`succ` 和 `iszero` 的实参）以及结果为布尔值的项（只有它们才应作为条件式的条件）。我们引入 `Nat` 和 `Bool` 两个类型，借以对项作此分类。全书均以元变量 $S, T, U$ 等遍历类型。
@@ -29,26 +33,24 @@ nv ::= 0 | succ nv         数值：零或后继
 
 算术表达式的*定型关系*写作“$t : T$”，#footnote[也常以 $in$ 代替冒号。]由一组给项指派类型的推理规则定义，汇总见图 8-1 和图 8-2。与第 3 章一样，布尔值和数的规则分别列为两图，因为后面有时需要各自引用。
 
-#block(breakable: false)[
-*B（有类型），扩展 B（图 3-1）*
-
-新增语法形式：类型 $T ::= "Bool"$，即布尔值的类型。
-
-新增定型规则 $t : T$：
-$ "true" : "Bool" quad ("T-True") quad "false" : "Bool" quad ("T-False") $
-$ frac(t_1 : "Bool" quad t_2 : T quad t_3 : T,"if" t_1 "then" t_2 "else" t_3 : T) quad ("T-If") $
-#align(center)[图 8-1　布尔值的定型规则（B）]
+#rule-figure("8-1", [布尔值的定型规则（B）], [B（有类型）], basis: [扩展 B（图 3-1）])[
+#section[新增语法形式]
+#grammar(
+  ($T$, [类型：], (($"Bool"$, [布尔类型]),)),
+)
+#section[新增定型规则][$t : T$]
+$ "true" : "Bool" quad ("T-True") wide "false" : "Bool" quad ("T-False") $
+$ frac(t_1 : "Bool" quad t_2 : T quad t_3 : T, "if" t_1 "then" t_2 "else" t_3 : T) quad ("T-If") $
 ]
 
-#block(breakable: false)[
-*NB（有类型），扩展 NB（图 3-2）与图 8-1*
-
-新增语法形式：类型 $T ::= dots | "Nat"$，其中 `Nat` 为自然数类型。
-
-新增定型规则 $t : T$：
-$ 0 : "Nat" quad ("T-Zero") quad frac(t_1 : "Nat","succ" t_1 : "Nat") quad ("T-Succ") $
-$ frac(t_1 : "Nat","pred" t_1 : "Nat") quad ("T-Pred") quad frac(t_1 : "Nat","iszero" t_1 : "Bool") quad ("T-IsZero") $
-#align(center)[图 8-2　数的定型规则（NB）]
+#rule-figure("8-2", [数的定型规则（NB）], [NB（有类型）], basis: [扩展 NB（图 3-2）与图 8-1])[
+#section[新增语法形式]
+#grammar(
+  ($T$, [类型：], (($dots.h$, []), ($"Nat"$, [自然数类型]))),
+)
+#section[新增定型规则][$t : T$]
+$ 0 : "Nat" quad ("T-Zero") wide frac(t_1 : "Nat", "succ" t_1 : "Nat") quad ("T-Succ") $
+$ frac(t_1 : "Nat", "pred" t_1 : "Nat") quad ("T-Pred") wide frac(t_1 : "Nat", "iszero" t_1 : "Bool") quad ("T-IsZero") $
 ]
 
 图 8-1 中的规则 T-True 与 T-False 给布尔常量 `true` 和 `false` 指派类型 `Bool`。规则 T-If 根据子表达式的类型给条件式指派类型：条件 $t_1$ 须求值为布尔值，而 $t_2$ 和 $t_3$ 须求值为同一类型的值。规则用同一个元变量 $T$ 约束了 `if` 表达式的结果类型就是 `then` 与 `else` 两分支的共同类型，且该类型可以是任意类型（既可以是 `Nat` 或 `Bool`，而在类型集合更丰富的演算中也可以是任何其他类型）。
@@ -76,13 +78,12 @@ $ frac(t_1 : "Nat","pred" t_1 : "Nat") quad ("T-Pred") quad frac(t_1 : "Nat","is
 *8.2.3　习题〔★，↛〕*　证明良类型项的每个子项都是良类型的。□
 
 §3.5 引入了求值推导的概念。类似地，*类型推导*是由定型规则实例构成的树。属于定型关系的每一对 $(t, T)$，都有一棵以 $t : T$ 为结论的类型推导作为依据。例如，类型陈述 `if iszero 0 then 0 else pred 0 : Nat` 的推导树如下：
-```
-0 : Nat (T-Zero)                        0 : Nat (T-Zero)
-──────────────── (T-IsZero)             ───────────── (T-Pred)
-iszero 0 : Bool       0 : Nat (T-Zero)  pred 0 : Nat
-────────────────────────────────────────────────────── (T-If)
-        if iszero 0 then 0 else pred 0 : Nat
-```
+#derivation(
+  infer([`if iszero 0 then 0 else pred 0 : Nat`], name: [T-If],
+    infer([`iszero 0 : Bool`], name: [T-IsZero], infer([`0 : Nat`], name: [T-Zero])),
+    infer([`0 : Nat`], name: [T-Zero]),
+    infer([`pred 0 : Nat`], name: [T-Pred], infer([`0 : Nat`], name: [T-Zero])))
+)
 换言之，陈述是关于程序定型的形式断言，定型规则是陈述之间的蕴含，而推导则是依据定型规则所作的演绎。
 
 *8.2.4　定理〔类型的唯一性〕*　每个项 $t$ 至多有一个类型。也就是说，若 $t$ 可定型，则其类型唯一。此外，用图 8-1 和图 8-2 中的推理规则对这一定型所作的推导也唯一。□

@@ -15,7 +15,11 @@
 // 每条推理规则单独写成一行 `$ 规则 quad ("名称") $`，HTML 版会将其排成规则行。
 
 // 灰底标出相对所扩展系统新增的部分。
-#let added(body) = box(fill: luma(87%), inset: (x: 1pt, y: 1pt), body)
+// 文字按墨迹上下界计高，以免框内的分式（如整条定型规则）超出灰底、压到相邻的行。
+#let added(body) = box(fill: luma(87%), inset: (x: 1pt, y: 1pt), {
+  set text(top-edge: "bounds", bottom-edge: "bounds")
+  body
+})
 
 #let rule-figure(number, caption, title, basis: none, body) = context {
   let caption-text = [图 #number　#caption]

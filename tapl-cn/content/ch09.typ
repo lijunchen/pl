@@ -1,3 +1,5 @@
+#import "figures/rules.typ": added, derivation, grammar, infer, rule-figure, section
+
 = 第 9 章　简单类型 λ 演算 <tapl-9>
 
 本章介绍本书余下各章将要研究的有类型语言家族中最基本的一员：Church（1940）和 Curry（1958）的简单类型 λ 演算。#footnote[本章研究带布尔值（图 8-1）的简单类型 λ 演算（图 9-1）。相应的 OCaml 实现名为 `fullsimple`。]
@@ -67,44 +69,31 @@ if true then (λx:Bool. x) else (λx:Bool. not x);
 
 *9.2.1　习题〔★〕*　无基类型的纯简单类型 λ 演算实际上是退化的，其中根本没有良类型项。为什么？□
 
-#block(breakable: false)[
-  #let added(body) = box(fill: luma(87%), inset: (x: 1pt, y: 1pt), body)
-  *→ #added[有类型]，基于 λ（图 5-3）*
-
-  *语法*
-
-  #table(columns: (auto, 1fr), stroke: none, inset: (x: 3pt, y: 3pt),
-    [`t ::= x | λx`#added[`:T`]`.t | t t`], [项：变量、抽象、应用],
-    [`v ::= λx`#added[`:T`]`.t`], [值：抽象值],
-    [#added[`T ::= T → T`]], [类型：函数类型],
-    [#added[`Γ ::= ∅ | Γ, x:T`]], [上下文：空上下文、项变量绑定],
-  )
-
-  *求值*　$t --> t'$
-  $ frac(t_1 --> t'_1,t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") wide
-    frac(t_2 --> t'_2,v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
-  $ (lambda x #added[$: T_11$] "." t_12) v_2 --> [x ↦ v_2] t_12 quad ("E-AppAbs") $
-
-  *定型*　$Gamma tack t : T$
-  #align(center)[
-    #added[$display(frac(x : T in Gamma,Gamma tack x : T))$]　(T-Var) #h(1em)
-    #added[$display(frac(Gamma"," x : T_1 tack t_2 : T_2,Gamma tack lambda x : T_1.t_2 : T_1 -> T_2))$]　(T-Abs)
-
-    #added[$display(frac(Gamma tack t_1 : T_11 -> T_12 quad Gamma tack t_2 : T_11,Gamma tack t_1 thin t_2 : T_12))$]　(T-App)
-  ]
-  #align(center)[图 9-1　纯简单类型 λ 演算（$lambda_arrow$）]
+#rule-figure("9-1", [纯简单类型 λ 演算（$lambda_arrow$）], [$->$（有类型）], basis: [基于 λ（图 5-3）])[
+#section[语法]
+#grammar(
+  ($t$, [项：], (($x$, [变量]), ($lambda x #added[$class("normal", :) T$] . t$, [抽象]), ($t thin t$, [应用]))),
+  ($v$, [值：], (($lambda x #added[$class("normal", :) T$] . t$, [抽象值]),)),
+  (added($T$), added[类型：], ((added($T -> T$), added[函数类型]),)),
+  (added($Gamma$), added[上下文：], ((added($emptyset$), added[空上下文]), (added($Gamma, x : T$), added[项变量绑定]))),
+)
+#section[求值][$t --> t'$]
+$ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
+$ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
+$ (lambda x #added[$class("normal", :) T_11$] . t_12) thin v_2 --> [x |-> v_2] t_12 quad ("E-AppAbs") $
+#section[#added[定型]][#added[$Gamma tack t : T$]]
+$ #added[$display(frac(x : T in Gamma, Gamma tack x : T))$] quad ("T-Var") $
+$ #added[$display(frac(Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1 . t_2 : T_1 -> T_2))$] quad ("T-Abs") $
+$ #added[$display(frac(Gamma tack t_1 : T_11 -> T_12 quad Gamma tack t_2 : T_11, Gamma tack t_1 thin t_2 : T_12))$] quad ("T-App") $
 ]
 
 $lambda_arrow$ 的定型规则实例可以组合成推导树，与有类型算术表达式一样。例如，下列推导说明项 `(λx:Bool.x) true` 在空上下文中具有类型 `Bool`。
-```
-x:Bool ∈ x:Bool
-──────────────── (T-Var)
-x:Bool ⊢ x : Bool
-──────────────────────── (T-Abs)
-⊢ λx:Bool.x : Bool→Bool       ⊢ true : Bool (T-True)
-─────────────────────────────────────────── (T-App)
-           ⊢ (λx:Bool.x) true : Bool
-```
+#derivation(
+  infer([`⊢ (λx:Bool.x) true : Bool`], name: [T-App],
+    infer([`⊢ λx:Bool.x : Bool→Bool`], name: [T-Abs],
+      infer([`x:Bool ⊢ x : Bool`], name: [T-Var], [`x:Bool ∈ x:Bool`])),
+    infer([`⊢ true : Bool`], name: [T-True]))
+)
 
 *9.2.2　习题〔★，↛〕*　画出推导树，证明以下各项具有所示类型。
 ```
