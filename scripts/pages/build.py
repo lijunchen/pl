@@ -40,10 +40,11 @@ def prepare(project):
         for label in re.findall(r"(?<!\()" + LABEL, body)
     }
     shutil.copy(TEMPLATE / "style.typ", project)
+    shutil.copy(SOURCE / "heiti.typ", project)
     shutil.copytree(SOURCE / "content/figures", project / "figures")
 
     def page(name, body):
-        header = '#import "style.typ": web, rule-row, rule\n'
+        header = '#import "style.typ": web, rule-row, rule\n#import "heiti.typ": heiti-font\n'
         (project / f"{name}.typ").write_text(
             header + "#show: web\n" + body
         )

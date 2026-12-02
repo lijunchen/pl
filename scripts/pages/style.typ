@@ -1,3 +1,5 @@
+#import "heiti.typ": upright-han
+
 // Typst sizes an inline equation by its line box, so tall content such as a fraction
 // spills outside the HTML frame and gets clipped. Pad the frame to the real ink height.
 #let math-frame(it) = {
@@ -23,6 +25,8 @@
 
 #let web(body) = {
   show box: keep-fill
+  show emph: upright-han
+  show strong: upright-han
   set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
   show math.equation: it => context {
     if target() != "html" { return it }

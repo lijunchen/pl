@@ -37,7 +37,7 @@
   })
 #set text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 11pt, lang: "zh", region: "cn")
 #show emph: upright-han
-#show strong: set text(font: ("New Computer Modern", "Noto Sans CJK SC"))
+#show strong: upright-han
 #set par(justify: true, first-line-indent: (amount: 2em, all: false), spacing: 0.9em, leading: 0.8em)
 #show math.equation: set text(font: "New Computer Modern Math")
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.85em)

@@ -74,7 +74,7 @@ a:hover { color: var(--rule); }
 .book-sidebar { font-size: .9rem; line-height: 1.45; }
 .book-sidebar summary {
   cursor: pointer; padding: .55rem .6rem .7rem;
-  font: 600 .78rem/1 var(--mono); letter-spacing: .08em; color: var(--muted);
+  font: 700 .78rem/1 var(--sans); letter-spacing: .08em; color: var(--muted);
 }
 .book-sidebar summary::after { content: "  Γ"; color: var(--rule); font-style: italic; }
 .book-sidebar ul { list-style: none; margin: 0; padding: 0; }
@@ -84,7 +84,7 @@ a:hover { color: var(--rule); }
 }
 .book-sidebar a:hover { color: var(--type); background: var(--wash); }
 .book-sidebar [aria-current="page"] {
-  color: var(--type); font-weight: 650; background: var(--type-wash);
+  color: var(--type); font-weight: 700; background: var(--type-wash);
   box-shadow: inset 2px 0 var(--rule); border-radius: 0 3px 3px 0;
 }
 .book-sidebar ul ul {
@@ -96,7 +96,7 @@ a:hover { color: var(--rule); }
 .part-title {
   margin: 1.3rem 0 .3rem; padding: .5rem .6rem 0;
   border-top: 1px solid var(--line);
-  font: 600 .72rem/1.4 var(--sans); letter-spacing: .12em; color: var(--rule);
+  font: 700 .72rem/1.4 var(--sans); letter-spacing: .12em; color: var(--rule);
 }
 
 /* ── Top navigation: ← A → B ─────────────────────────────────── */
@@ -123,7 +123,8 @@ main { position: relative; overflow-x: auto; }
   hanging-punctuation: allow-end;
 }
 .sl-markdown-content p { margin-block: .8em; }
-.sl-markdown-content :is(h1, h2, h3, h4) { font-family: var(--serif); text-wrap: balance; line-height: 1.4; }
+/* 宋体 for reading, 黑体 for anything that stands out: headings, bold, emphasis, labels. Weights: 400 and 700 only. */
+.sl-markdown-content :is(h1, h2, h3, h4) { font-family: var(--sans); font-weight: 700; text-wrap: balance; line-height: 1.4; }
 .sl-markdown-content :is(h2, h3, h4)[id] { scroll-margin-top: 1.5rem; }
 
 /* Chapter title = an inference rule: the number above the bar, the title below. */
@@ -134,7 +135,7 @@ main { position: relative; overflow-x: auto; }
   display: block; width: fit-content; min-width: 7rem;
   margin-bottom: .45rem; padding: 0 2.5rem .35rem 0;
   border-bottom: var(--bar) solid var(--ink);
-  font: 500 .95rem/1.4 var(--mono); letter-spacing: .04em; color: var(--rule);
+  font: 400 .95rem/1.4 var(--mono); letter-spacing: .04em; color: var(--rule);
 }
 .sl-markdown-content h2 .chapter-title { display: block; }
 /* Secondary h2 (notes etc.) and h2 without a number stay quieter. */
@@ -148,7 +149,7 @@ main { position: relative; overflow-x: auto; }
 }
 .sl-markdown-content h4 { font-size: 1.16em; margin: 1.8em 0 .5em; }
 .section-number {
-  margin-inline-end: .7em; font: 500 .82em var(--mono); color: var(--type); letter-spacing: -.01em;
+  margin-inline-end: .7em; font: 400 .82em var(--mono); color: var(--type); letter-spacing: -.01em;
 }
 
 .sl-markdown-content sup { line-height: 0; font: .72em/0 var(--sans); }
@@ -213,7 +214,7 @@ span.wide-inline { display: inline-block; max-width: 100%; overflow-x: auto; ver
 .inference .tapl-math { margin: 0; }
 .sl-markdown-content .rule-name {
   flex: none; color: var(--rule);
-  font: 600 .74em/1.4 var(--sans); font-variant: small-caps; letter-spacing: .04em; white-space: nowrap;
+  font: 700 .74em/1.4 var(--sans); font-variant: small-caps; letter-spacing: .04em; white-space: nowrap;
 }
 .sl-markdown-content .rule-name::before { content: "("; font-weight: 400; color: var(--muted); }
 .sl-markdown-content .rule-name::after { content: ")"; font-weight: 400; color: var(--muted); }
@@ -227,7 +228,7 @@ span.wide-inline { display: inline-block; max-width: 100%; overflow-x: auto; ver
 .rule-box > p:first-child { margin: .55em 0 .8em; padding-bottom: .5em; border-bottom: 1px dashed var(--line); }
 .rule-box > p:first-child strong { color: var(--type); font-family: var(--sans); font-size: .92em; }
 .rule-box p > strong:only-child, .rule-box p > strong:first-child {
-  font: 650 .82em var(--sans); letter-spacing: .06em; color: var(--muted);
+  font: 700 .82em var(--sans); letter-spacing: .06em; color: var(--muted);
 }
 .rule-box > p:first-child > strong { font-size: .95em; color: var(--type); letter-spacing: 0; }
 .rule-box table { font-size: .93em; }
@@ -254,7 +255,6 @@ p.claim > strong:first-child::before {
   content: var(--mark); display: inline-block; min-width: 1.1em; margin-inline-end: .3em;
   font-weight: 400; color: var(--mark-color); text-align: center;
 }
-p.claim-proof > strong:first-child, p.claim-solution > strong:first-child { font-weight: 600; }
 
 /* MPRI: the whole statement is one block, so it becomes a ruled card. */
 .sl-markdown-content div.claim {
@@ -306,7 +306,7 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .sl-markdown-content > div[style*="text-align:center"]:first-child {
   margin: 2rem 0 3rem; padding: 2.5rem 1rem; border-block: var(--bar) solid var(--ink);
 }
-.sl-markdown-content > div[style*="text-align:center"]:first-child > p:first-child { font-size: 2rem; font-weight: 700; margin: 0; }
+.sl-markdown-content > div[style*="text-align:center"]:first-child > p:first-child { font: 700 2rem/1.4 var(--sans); margin: 0; }
 .sl-markdown-content > div[style*="text-align:center"]:first-child > p:nth-child(2) { font-style: italic; color: var(--muted); }
 
 @media (max-width: 50em) {

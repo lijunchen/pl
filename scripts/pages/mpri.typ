@@ -1,6 +1,7 @@
 #import "common.typ": upright-han
 #set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
 #show emph: upright-han
+#show strong: upright-han
 #set heading(numbering: "1.1.1")
 #show heading.where(level: 4): set heading(numbering: none)
 #show heading.where(level: 1): it => {
