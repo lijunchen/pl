@@ -118,3 +118,28 @@
 
 // 推导中省略的子推导：在前提上方加竖省略号。
 #let elided(body) = stack(dir: ttb, spacing: 4pt, align(center, $dots.v$), body)
+
+// 抽象语法树。tnode(标签, 子树…)；整棵树用 derivation(...) 包起来居中排出。
+#let tnode(label, ..kids) = context {
+  let ks = kids.pos().map(k => if type(k) == content and k.func() == box { k } else { box(k) })
+  let lab = box(inset: (x: 2pt), label)
+  if ks.len() == 0 { return lab }
+  let gap = 1.4em.to-absolute()
+  let vgap = 1.5em.to-absolute()
+  let ws = ks.map(k => measure(k).width)
+  let hs = ks.map(k => measure(k).height)
+  let total = ws.sum() + gap * (ks.len() - 1)
+  let lsize = measure(lab)
+  let W = calc.max(total, lsize.width)
+  let x0 = (W - total) / 2
+  let y1 = lsize.height + vgap
+  box(width: W, height: y1 + calc.max(..hs), {
+    place(top + left, dx: (W - lsize.width) / 2, lab)
+    let x = x0
+    for (k, w) in ks.zip(ws) {
+      place(top + left, line(start: (W / 2, lsize.height + 2pt), end: (x + w / 2, y1 - 2pt), stroke: 0.5pt))
+      place(top + left, dx: x, dy: y1, k)
+      x += w + gap
+    }
+  })
+}
