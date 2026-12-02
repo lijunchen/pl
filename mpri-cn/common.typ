@@ -1,13 +1,12 @@
 // 中文字体约定（与 tapl-cn/heiti.typ 相同）：正文宋体，凡需醒目之处用黑体。
 // 强调与加粗中的汉字和中文标点用直立的黑体，西文沿用正文字体的斜体或粗体。
-// 黑体与宋体的字面高度相同，但笔画更重、字面更满，同字号下显得偏大；缩到 0.92 倍后与正文协调。
-#let heiti-scale = 0.92
+// 黑体与宋体用同一字号（通行做法），以保持每个字占满同样的方格。
 #let upright-han(body) = {
   show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”‘’—…]+"): it => context {
     if target() == "html" {
       html.elem("span", attrs: (class: "heiti"), it)
     } else {
-      text(font: "Noto Sans CJK SC", style: "normal", size: heiti-scale * 1em, it)
+      text(font: "Noto Sans CJK SC", style: "normal", it)
     }
   }
   body

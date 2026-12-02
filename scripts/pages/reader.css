@@ -22,7 +22,7 @@
   --added: #e4dfd2;
 
   /* 宋体 and 黑体 from the same superfamily (思源 = Noto CJK, under each of its install names), so the
-     two faces share metrics and stroke design; the 0.92em .heiti scale is measured against this pair.
+     two faces share metrics and stroke design.
      Other systems fall back to their own Song and Hei. The UI keeps the system font. */
   --serif: "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --hei: "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
@@ -162,8 +162,8 @@ main { position: relative; overflow-x: auto; }
 .sl-markdown-content li::marker { color: var(--muted); font-family: var(--sans); font-size: .9em; }
 .sl-markdown-content hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 
-/* Hei glyphs are as tall as Song but heavier and fuller, so they read larger; scale to match (see heiti-scale in mpri-cn/common.typ). */
-.heiti { font-family: var(--hei); font-style: normal; font-size: .92em; }
+/* Same size as the Song text, as is usual, so every character keeps a full em square. */
+.heiti { font-family: var(--hei); font-style: normal; }
 
 /* Epigraphs. */
 .sl-markdown-content blockquote {
