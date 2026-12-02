@@ -23,6 +23,21 @@
   let spill = measure(math.equation(block: true, math.inline(it.body))).height - measure(it).height
   html.frame(if spill > 0.5pt { box(inset: (y: spill), it) } else { it })
 }
+// Typst's HTML export drops a box's fill; keep it as a highlight the theme can recolor.
+#let keep-fill(it) = context {
+  if target() != "html" or it.fill == none { return it }
+  if it.body != none and it.body.func() == math.equation and not it.body.block {
+    // An inline frame is only a line tall; lay the body out as a block so the fill covers all of it.
+    let full = math.equation(block: true, math.inline(it.body.body))
+    return html.elem("span", attrs: (class: "tapl-math"), {
+      html.elem("span", attrs: (class: "math-semantic"), it.body)
+      html.elem("span", attrs: (class: "math-ink", "aria-hidden": "true"),
+        html.frame(box(fill: it.fill, inset: it.inset, full)))
+    })
+  }
+  html.elem("span", attrs: (class: "hl", style: "--hl:" + it.fill.to-hex()), it.body)
+}
+#show box: keep-fill
 #show math.equation: it => context {
   if target() != "html" { return it }
   let tag = if it.block { "div" } else { "span" }

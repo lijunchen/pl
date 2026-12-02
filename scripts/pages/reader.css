@@ -19,6 +19,7 @@
   --rule: #a5401c;
   --type-wash: #e8eaf5;
   --rule-wash: #f6e8e1;
+  --added: #e4dfd2;
 
   --serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
   --sans: system-ui, -apple-system, "Noto Sans CJK SC", "PingFang SC", sans-serif;
@@ -37,6 +38,7 @@
     --rule: #f0956e;
     --type-wash: #232a45;
     --rule-wash: #36241e;
+    --added: #2e3240;
   }
 }
 
@@ -315,5 +317,34 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
   .book-sidebar, .page-nav { display: none; }
   body { display: block; max-width: none; background: none; }
 }
-/* Navigation labels keep their MathML; give it a math font. */
-.book-sidebar math, .page-nav math { font-family: "Libertinus Math", "STIX Two Math", "Latin Modern Math", math; }
+
+/* ── Highlights: "new in this system" (grey) and MPRI's green/red marks ── */
+
+.hl { background: var(--hl); border-radius: 2px; padding-inline: .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hl[style*="#dedede"] { --hl: var(--added) !important; }
+.hl:has(> svg, > .tapl-math, > .math-ink) { display: inline-block; vertical-align: middle; padding: 0; }
+.math-ink svg [fill="#dedede"] { fill: var(--added); }
+@media (prefers-color-scheme: dark) {
+  .hl { background: color-mix(in srgb, var(--hl) 22%, transparent); }
+  .hl[style*="#dedede"] { background: var(--added); }
+  .math-ink svg [fill="#d9f7d9"] { fill: #1f3a26; }
+  .math-ink svg [fill="#fbdcdc"] { fill: #4a2424; }
+}
+
+/* ── Footnotes opened in place ───────────────────────────────── */
+
+[role="doc-noteref"] a[aria-expanded="true"] { color: var(--rule); }
+.note-pop {
+  position: absolute; z-index: 10; box-sizing: border-box; max-height: 60vh; overflow-y: auto;
+  padding: .75rem 1rem; background: var(--raised); color: var(--ink);
+  border: 1px solid var(--line); border-top: var(--bar) solid var(--ink); border-radius: 0 0 4px 4px;
+  box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .14);
+  font: .92rem/1.75 var(--serif);
+}
+.note-pop-number { margin-inline-end: .6em; font-family: var(--mono); color: var(--rule); }
+.note-pop code { font-size: .86em; padding: .05em .25em; border-radius: 3px; background: var(--wash); }
+.note-pop span.tapl-math { white-space: nowrap; }
+.note-pop .math-semantic { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+.note-pop .math-ink svg { display: inline-block !important; vertical-align: middle; }
+:is(.book-sidebar, .book-contents) span.tapl-math svg { display: inline-block !important; vertical-align: middle; }
+:is(.book-sidebar, .book-contents) .math-ink svg [fill="#000000"] { fill: currentColor; }

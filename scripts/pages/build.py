@@ -217,14 +217,16 @@ def decorate(content, book):
 
 def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag=""):
     output.mkdir(parents=True, exist_ok=True)
-    shutil.copy(TEMPLATE / "reader.css", output)
+    for asset in ("reader.css", "reader.js"):
+        shutil.copy(TEMPLATE / asset, output)
     head = head.replace("</head>", '<meta name="color-scheme" content="light dark">'
                         '<link rel="stylesheet" href="reader.css"></head>')
 
     def toc_label(heading):
-        # Keep semantic math (including superscripts) in navigation labels.
-        label = re.sub(r'<span class="math-ink".*?</svg>\s*</span>', "", heading, flags=re.S)
-        return re.sub(r'</?(?:span|a)\b[^>]*>', "", label)
+        # Keep math as in the text: hidden MathML for the title and screen readers, drawn
+        # glyphs on screen, so labels do not depend on a math font. Drop links and anchors.
+        label = re.sub(r'<span id="[^"]*"></span>', "", heading)
+        return re.sub(r'</?a\b[^>]*>', "", label)
 
     labels = {name: "扉页" if name == "cover" else toc_label(re.search(r"<h2[^>]*>(.*?)</h2>", content, re.S)[1])
               for name, content in chapters.items()}
@@ -247,10 +249,7 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
                    '<summary>全书目录</summary>' + chapter_items(name, sections) + '</details></nav>')
         markup += (f'<body>{sidebar}<div class="reading-column"><nav class="page-nav">{nav}</nav>'
                    f'<main class="sl-markdown-content">{content}</main></div>'
-                   '<script>const menu = document.querySelector(".book-sidebar details");'
-                   'const desktop = matchMedia("(min-width: 60rem)");'
-                   'function fitMenu() { menu.open = desktop.matches; }'
-                   'fitMenu(); desktop.addEventListener("change", fitMenu);</script></body></html>')
+                   '<script src="reader.js"></script></body></html>')
         (output / f"{name}.html").write_text(deduplicate_glyphs(markup))
 
     catalog = '<a href="../index.html">程序设计语言书目</a>'
