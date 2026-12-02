@@ -105,7 +105,8 @@ def build_tapl(project, output):
     chapters = {}
     for name in groups:
         head, body = compile_chapter(project / f"{name}.typ")
-        chapters[name] = body
+        chapters[name] = body.replace('<section role="doc-endnotes">',
+                                      '<section role="doc-endnotes"><h3>注释</h3>')
     render_reader(head, chapters, "类型与程序设计语言", "Benjamin C. Pierce 著 · 中文译稿",
                   output, groups=groups, premise="Types and Programming Languages", tag="TAPL")
     return groups.keys()
@@ -196,6 +197,8 @@ def decorate(content, book):
             return match[0]
         return f'<p class="claim claim-{kind}">' + match[0][len("<p>"):]
 
+    # Typst splits code at markup boundaries (`λx`#added[`:T`]`.t`); rejoin the pieces.
+    content = content.replace("</code><code>", "")
     content = re.sub(r"(?P<div><div>(?P<p><p>)?(?:<strong>|<div>))"
                      r"|<p><strong>", block, content)
 

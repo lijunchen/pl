@@ -165,9 +165,7 @@ main { position: relative; overflow-x: auto; }
 /* Code: terms set in monospace, on a slightly raised sheet. */
 .sl-markdown-content code { font-family: var(--mono); font-size: .84em; }
 .sl-markdown-content :not(pre) > code {
-  /* Shadows instead of padding, so fragments such as `λx` `:T` `.t` join into one run. */
-  padding-block: .08em; background: var(--wash); box-shadow: -.22em 0 var(--wash), .22em 0 var(--wash);
-  margin-inline: .22em; white-space: break-spaces;
+  padding: .08em .3em; border-radius: 3px; background: var(--wash); white-space: break-spaces;
 }
 .sl-markdown-content pre {
   margin: 1.2em 0; padding: .9em 1.1em; overflow-x: auto;
@@ -269,9 +267,12 @@ div.claim > :last-child { margin-bottom: .3em; }
 
 /* ── Notes ───────────────────────────────────────────────────── */
 
-section[role="doc-endnotes"], .sl-markdown-content [id^="note-"] { font-size: .9em; line-height: 1.8; color: var(--muted); }
-section[role="doc-endnotes"] { margin-top: 3em; padding-top: 1em; border-top: var(--bar) solid var(--ink); }
-.sl-markdown-content [id^="note-"] > a:first-child { font-family: var(--mono); text-decoration: none; }
+section[role="doc-endnotes"] { margin-top: 3em; font-size: .9em; line-height: 1.8; color: var(--muted); }
+section[role="doc-endnotes"] > :is(h2, h3) { padding-top: .8em; border-top: var(--bar) solid var(--ink); font-size: 1.2rem; }
+section[role="doc-endnotes"] ol { padding: 0; }
+section[role="doc-endnotes"] li { margin-block: .5em; }
+section[role="doc-endnotes"] li:target { color: var(--ink); background: var(--type-wash); }
+section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; font-family: var(--mono); }
 
 /* ── Book title page ─────────────────────────────────────────── */
 
