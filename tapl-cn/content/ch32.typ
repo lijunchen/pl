@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": added, grammar, rule-figure, section
 
 = 第 32 章　案例研究：纯函数式对象 <tapl-32>
 
@@ -307,24 +307,24 @@ s←x={a=8} : {x:{a:Nat,b:Nat},y:Bool}
 #rule-figure("32-1", [多态更新], [$-> forall "<:" "Top" {} <-$], basis: [基于带记录（图 11-7）的 $F_(<:)$（图 26-1）], breakable: true)[
 #section[新增语法形式]
 #grammar(
-  ($t$, [项：], (($dots.h$, []), (${iota_i thin l_i = t_i^(i in 1..n)}$, [记录]), ($t <- l = t$, [字段更新]))),
-  ($T$, [类型：], (($dots.h$, []), (${iota_i thin l_i : T_i^(i in 1..n)}$, [记录类型]))),
-  ($iota$, [变性标签：], (($\#$, [不变（可更新）字段]), ([（省略）], [协变（固定）字段]))),
+  ($t$, [项：], (($dots.h$, []), (${#added[$iota_i$] thin l_i = t_i^(i in 1..n)}$, [记录]), (added($t <- l = t$), added[字段更新]))),
+  ($T$, [类型：], (($dots.h$, []), (${#added[$iota_i$] thin l_i : T_i^(i in 1..n)}$, [记录类型]))),
+  (added($iota$), added[变性标签：], ((added($\#$), added[不变（可更新）字段]), (added[（省略）], added[协变（固定）字段]))),
 )
 #section[新增求值规则][$t --> t'$]
-$ {iota_j thin l_j = v_j^(j in 1..n)} <- l_i = v --> {iota_j thin l_j = v_j^(j in 1..i-1)"," iota_i thin l_i = v"," iota_k thin l_k = v_k^(k in i+1..n)} quad ("E-UpdateV") $
-$ frac(t_1 --> t'_1, t_1 <- l_i = t_2 --> t'_1 <- l_i = t_2) $
-$ frac(t_2 --> t'_2, v_1 <- l_i = t_2 --> v_1 <- l_i = t'_2) $
-$ {iota_i thin l_i = v_i^(i in 1..n)}.l_j --> v_j quad ("E-ProjRcd") $
-$ frac(t_j --> t'_j, {iota_i thin l_i = v_i^(i in 1..j-1)"," iota_j thin l_j = t_j"," iota_k thin l_k = t_k^(k in j+1..n)} --> {iota_i thin l_i = v_i^(i in 1..j-1)"," iota_j thin l_j = t'_j"," iota_k thin l_k = t_k^(k in j+1..n)}) quad ("E-Rcd") $
+$ #added[$display({#added[$iota_j$] thin l_j = v_j^(j in 1..n)} <- l_i = v --> {#added[$iota_j$] thin l_j = v_j^(j in 1..i-1)"," #added[$iota_i$] thin l_i = v"," #added[$iota_k$] thin l_k = v_k^(k in i+1..n)})$] quad ("E-UpdateV") $
+$ #added[$display(frac(t_1 --> t'_1, t_1 <- l_i = t_2 --> t'_1 <- l_i = t_2))$] $
+$ #added[$display(frac(t_2 --> t'_2, v_1 <- l_i = t_2 --> v_1 <- l_i = t'_2))$] $
+$ {#added[$iota_i$] thin l_i = v_i^(i in 1..n)}.l_j --> v_j quad ("E-ProjRcd") $
+$ frac(t_j --> t'_j, {#added[$iota_i$] thin l_i = v_i^(i in 1..j-1)"," #added[$iota_j$] thin l_j = t_j"," #added[$iota_k$] thin l_k = t_k^(k in j+1..n)} --> {#added[$iota_i$] thin l_i = v_i^(i in 1..j-1)"," #added[$iota_j$] thin l_j = t'_j"," #added[$iota_k$] thin l_k = t_k^(k in j+1..n)}) quad ("E-Rcd") $
 #section[新增子类型规则][$Gamma tack S "<:" T$]
-$ Gamma tack {iota_i thin l_i : T_i^(i in 1..n+k)} "<:" {iota_i thin l_i : T_i^(i in 1..n)} quad ("S-RcdWidth") $
-$ frac("对每个" i quad Gamma tack S_i "<:" T_i quad "若" iota_i = \#"，则" Gamma tack T_i "<:" S_i, Gamma tack {iota_i thin l_i : S_i^(i in 1..n)} "<:" {iota_i thin l_i : T_i^(i in 1..n)}) quad ("S-RcdDepth") $
-$ Gamma tack {dots \# l_i : S_i dots} "<:" {dots l_i : S_i dots} quad ("S-RcdVariance") $
+$ Gamma tack {#added[$iota_i$] thin l_i : T_i^(i in 1..n+k)} "<:" {#added[$iota_i$] thin l_i : T_i^(i in 1..n)} quad ("S-RcdWidth") $
+$ frac("对每个" i quad Gamma tack S_i "<:" T_i quad #added[$"若" iota_i = \#"，则" Gamma tack T_i "<:" S_i$], Gamma tack {#added[$iota_i$] thin l_i : S_i^(i in 1..n)} "<:" {#added[$iota_i$] thin l_i : T_i^(i in 1..n)}) quad ("S-RcdDepth") $
+$ #added[$display(Gamma tack {dots \# l_i : S_i dots} "<:" {dots l_i : S_i dots})$] quad ("S-RcdVariance") $
 #section[新增定型规则][$Gamma tack t : T$]
-$ frac("对每个" i quad Gamma tack t_i : T_i, Gamma tack {iota_i thin l_i = t_i^(i in 1..n)} : {iota_i thin l_i : T_i^(i in 1..n)}) quad ("T-Rcd") $
-$ frac(Gamma tack t_1 : {iota_i thin l_i : T_i^(i in 1..n)}, Gamma tack t_1.l_j : T_j) quad ("T-Proj") $
-$ frac(Gamma tack r : R quad Gamma tack R "<:" {\# l_j : T_j} quad Gamma tack t : T_j, Gamma tack r <- l_j = t : R) quad ("T-Update") $
+$ frac("对每个" i quad Gamma tack t_i : T_i, Gamma tack {#added[$iota_i$] thin l_i = t_i^(i in 1..n)} : {#added[$iota_i$] thin l_i : T_i^(i in 1..n)}) quad ("T-Rcd") $
+$ frac(Gamma tack t_1 : {#added[$iota_i$] thin l_i : T_i^(i in 1..n)}, Gamma tack t_1.l_j : T_j) quad ("T-Proj") $
+$ #added[$display(frac(Gamma tack r : R quad Gamma tack R "<:" {\# l_j : T_j} quad Gamma tack t : T_j, Gamma tack r <- l_j = t : R))$] quad ("T-Update") $
 ]
 
 图 32-1 给出了这类“可更新记录”以及更新操作本身的规则。我们细化记录类型的语法，为每个字段附上一个*变性标签*，用以指明是否允许深度子类型：`#` 禁止在该字段上进行子类型变化，空字符串则允许（选用空字符串意味着无标记记录的行为与先前完全一致）。细化后的深度子类型规则 S-RcdDepth 仅在无标记字段上允许子类型变化。最后，新增的子类型规则 S-RcdVariance 允许将字段标记由 `#` 改为空字符串——换言之，“忘记”某个字段是可更新的。更新原语的定型规则要求被替换的字段带有 `#` 标记。规则 E-UpdateV 实现了两个操作数均为值时的更新步骤。#footnote[译注：依作者勘误，图中补入更新操作的两条同余规则，规定先求记录的值、再求新字段的值，随后才应用 E-UpdateV。配套程序 `fullupdate/core.ml` 的对应分支也须用 `when isval ctx v2` 检查新字段表达式是否已是值。]

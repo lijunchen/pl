@@ -121,7 +121,7 @@ $ f eq.def lambda r : {x : "Nat"} . r.x wide R_x eq.def {x : "Nat"} \
 #grammar(
   ($t$, [项：], (($x$, [变量]), ($lambda x : T . t$, [抽象]), ($t thin t$, [应用]))),
   ($v$, [值：], (($lambda x : T . t$, [抽象值]),)),
-  ($T$, [类型：], (($"Top"$, [最大类型]), ($T -> T$, [函数类型]))),
+  ($T$, [类型：], ((added($"Top"$), added[最大类型]), ($T -> T$, [函数类型]))),
   ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]))),
 )
 #section[求值][$t --> t'$]

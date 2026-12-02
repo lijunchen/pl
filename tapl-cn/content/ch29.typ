@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": added, grammar, rule-figure, section
 
 #import "figures/drawing.typ": fit
 #import "figures/levels.typ"
@@ -109,37 +109,37 @@ type 'a Tyop = tyoptag of ('a → 'a);
 
 图 29-1 给出了带类型算子的核心 λ 演算的完整定义。在项层次，该演算仅包含简单类型 λ 演算的变量、抽象和应用（因此称为*带类型算子的简单类型 λ 演算*）。类型层次包括通常的箭头类型和类型变量，另加算子抽象与算子应用。本系统略去了 `∀X.T` 这类量化类型，第 30 章将对此详加讨论。
 
-#rule-figure("29-1", [类型算子与 kinding（$lambda_omega$）], [$-> arrow.r.double$], basis: [扩展 $lambda_arrow$（图 9-1）], breakable: true)[
+#rule-figure("29-1", [类型算子与 kinding（$lambda_omega$）], [$-> #added[$arrow.r.double$]$], basis: [扩展 $lambda_arrow$（图 9-1）], breakable: true)[
 #section[语法]
 #grammar(
   ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]),)),
   ($v$, [值：], (($lambda x : T.t$, [抽象值]),)),
-  ($T$, [类型：], (($X$, [类型变量]), ($lambda X "::" K.T$, [算子抽象]), ($T thin T$, [算子应用]), ($T -> T$, [函数类型]),)),
-  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X "::" K$, [类型变量绑定]),)),
-  ($K$, [kind：], (($*$, [proper type 的 kind]), ($K => K$, [类型算子的 kind]),)),
+  ($T$, [类型：], ((added($X$), added[类型变量]), (added($lambda X "::" K.T$), added[算子抽象]), (added($T thin T$), added[算子应用]), ($T -> T$, [函数类型]),)),
+  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), (added($Gamma, X "::" K$), added[类型变量绑定]),)),
+  (added($K$), added[kind：], ((added($*$), added[proper type 的 kind]), (added($K => K$), added[类型算子的 kind]),)),
 )
 #section[求值][$t --> t'$]
 $ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
 $ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
 $ ( lambda x : T_(11).t_(12)) thin v_2 --> [x |-> v_2]t_(12) quad ("E-AppAbs") $
-#section[kinding][$Gamma tack T "::" K$]
-$ frac(X "::" K in Gamma, Gamma tack X "::" K) quad ("K-TVar") $
-$ frac(Gamma"," X "::" K_1 tack T_2 "::" K_2, Gamma tack lambda X "::" K_1.T_2 "::" K_1 => K_2) quad ("K-Abs") $
-$ frac(Gamma tack T_1 "::" K_(11) => K_(12) quad Gamma tack T_2 "::" K_(11), Gamma tack T_1 thin T_2 "::" K_(12)) quad ("K-App") $
-$ frac(Gamma tack T_1 "::" * quad Gamma tack T_2 "::" *, Gamma tack T_1 -> T_2 "::" *) quad ("K-Arrow") $
-#section[类型等价][$S equiv T$]
-$ T equiv T quad ("Q-Refl") $
-$ frac(T equiv S, S equiv T) quad ("Q-Symm") $
-$ frac(S equiv U quad U equiv T, S equiv T) quad ("Q-Trans") $
-$ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 -> S_2 equiv T_1 -> T_2) quad ("Q-Arrow") $
-$ frac(S_2 equiv T_2, lambda X "::" K_1.S_2 equiv lambda X "::" K_1.T_2) quad ("Q-Abs") $
-$ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 thin S_2 equiv T_1 thin T_2) quad ("Q-App") $
-$ ( lambda X "::" K_(11).T_(12)) thin T_2 equiv [X |-> T_2]T_(12) quad ("Q-AppAbs") $
+#section[#added[kinding]][#added[$Gamma tack T "::" K$]]
+$ #added[$display(frac(X "::" K in Gamma, Gamma tack X "::" K))$] quad ("K-TVar") $
+$ #added[$display(frac(Gamma"," X "::" K_1 tack T_2 "::" K_2, Gamma tack lambda X "::" K_1.T_2 "::" K_1 => K_2))$] quad ("K-Abs") $
+$ #added[$display(frac(Gamma tack T_1 "::" K_(11) => K_(12) quad Gamma tack T_2 "::" K_(11), Gamma tack T_1 thin T_2 "::" K_(12)))$] quad ("K-App") $
+$ #added[$display(frac(Gamma tack T_1 "::" * quad Gamma tack T_2 "::" *, Gamma tack T_1 -> T_2 "::" *))$] quad ("K-Arrow") $
+#section[#added[类型等价]][#added[$S equiv T$]]
+$ #added[$display(T equiv T)$] quad ("Q-Refl") $
+$ #added[$display(frac(T equiv S, S equiv T))$] quad ("Q-Symm") $
+$ #added[$display(frac(S equiv U quad U equiv T, S equiv T))$] quad ("Q-Trans") $
+$ #added[$display(frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 -> S_2 equiv T_1 -> T_2))$] quad ("Q-Arrow") $
+$ #added[$display(frac(S_2 equiv T_2, lambda X "::" K_1.S_2 equiv lambda X "::" K_1.T_2))$] quad ("Q-Abs") $
+$ #added[$display(frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 thin S_2 equiv T_1 thin T_2))$] quad ("Q-App") $
+$ #added[$display(( lambda X "::" K_(11).T_(12)) thin T_2 equiv [X |-> T_2]T_(12))$] quad ("Q-AppAbs") $
 #section[定型][$Gamma tack t : T$]
 $ frac(x : T in Gamma, Gamma tack x : T) quad ("T-Var") $
-$ frac(Gamma tack T_1 "::" * quad Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1.t_2 : T_1 -> T_2) quad ("T-Abs") $
+$ frac(#added[$Gamma tack T_1 "::" *$] quad Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1.t_2 : T_1 -> T_2) quad ("T-Abs") $
 $ frac(Gamma tack t_1 : T_(11) -> T_(12) quad Gamma tack t_2 : T_(11), Gamma tack t_1 thin t_2 : T_(12)) quad ("T-App") $
-$ frac(Gamma tack t : S quad S equiv T quad Gamma tack T "::" *, Gamma tack t : T) quad ("T-Eq") $
+$ #added[$display(frac(Gamma tack t : S quad S equiv T quad Gamma tack T "::" *, Gamma tack t : T))$] quad ("T-Eq") $
 ]
 
 该系统的表述从三个方面扩充了简单类型 λ 演算的框架。首先，我们新添一组 *kinding* 规则，规定如何将类型表达式组合为新的类型表达式。记号 $Γ ⊢ T "::" K$ 表示“在上下文 $Γ$ 中，类型 $T$ 具有 kind $K$”。注意这组 kinding 规则与原始简单类型 λ 演算的定型规则（图 9-1）十分相似。

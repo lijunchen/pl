@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": added, grammar, rule-figure, section
 
 #import "figures/drawing.typ": fit
 #import "figures/reductions.typ"
@@ -18,9 +18,9 @@ System $F_omega$ 将第 23 章的 System F 与第 29 章的 $lambda_omega$ 结�
 #rule-figure("30-1", [高阶多态 λ 演算（$F_omega$）], [$-> forall arrow.r.double$], basis: [扩展 $lambda_omega$（图 29-1）与 System F（图 23-1）], breakable: true)[
 #section[语法]
 #grammar(
-  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X "::" K.t$, [类型抽象]), ($t thin [T]$, [类型应用]),)),
-  ($v$, [值：], (($lambda x : T.t$, [抽象值]), ($lambda X "::" K.t$, [类型抽象值]),)),
-  ($T$, [类型：], (($X$, [类型变量]), ($T -> T$, [函数类型]), ($forall X "::" K.T$, [全称类型]), ($lambda X "::" K.T$, [算子抽象]), ($T thin T$, [算子应用]),)),
+  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X #added[$"::" K$] .t$, [类型抽象]), ($t thin [T]$, [类型应用]),)),
+  ($v$, [值：], (($lambda x : T.t$, [抽象值]), ($lambda X #added[$"::" K$] .t$, [类型抽象值]),)),
+  ($T$, [类型：], (($X$, [类型变量]), ($T -> T$, [函数类型]), ($forall X #added[$"::" K$] .T$, [全称类型]), ($lambda X "::" K.T$, [算子抽象]), ($T thin T$, [算子应用]),)),
   ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X "::" K$, [类型变量绑定]),)),
   ($K$, [kind：], (($*$, [proper type 的 kind]), ($K => K$, [类型算子的 kind]),)),
 )
@@ -29,19 +29,19 @@ $ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
 $ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
 $ ( lambda x : T_(11).t_(12)) thin v_2 --> [x |-> v_2]t_(12) quad ("E-AppAbs") $
 $ frac(t_1 --> t'_1, t_1 thin [T_2] --> t'_1 thin [T_2]) quad ("E-TApp") $
-$ ( lambda X "::" K_(11).t_(12))[T_2] --> [X |-> T_2]t_(12) quad ("E-TappTabs") $
+$ (lambda X #added[$"::" K_(11)$] .t_(12)) thin [T_2] --> [X |-> T_2]t_(12) quad ("E-TappTabs") $
 #section[kinding][$Gamma tack T "::" K$]
 $ frac(X "::" K in Gamma, Gamma tack X "::" K) quad ("K-TVar") $
 $ frac(Gamma"," X "::" K_1 tack T_2 "::" K_2, Gamma tack lambda X "::" K_1.T_2 "::" K_1 => K_2) quad ("K-Abs") $
 $ frac(Gamma tack T_1 "::" K_(11) => K_(12) quad Gamma tack T_2 "::" K_(11), Gamma tack T_1 thin T_2 "::" K_(12)) quad ("K-App") $
 $ frac(Gamma tack T_1 "::" * quad Gamma tack T_2 "::" *, Gamma tack T_1 -> T_2 "::" *) quad ("K-Arrow") $
-$ frac(Gamma"," X "::" K_1 tack T_2 "::" *, Gamma tack forall X "::" K_1.T_2 "::" *) quad ("K-All") $
+$ #added[$display(frac(Gamma"," X "::" K_1 tack T_2 "::" *, Gamma tack forall X "::" K_1.T_2 "::" *))$] quad ("K-All") $
 #section[类型等价][$S equiv T$]
 $ T equiv T quad ("Q-Refl") $
 $ frac(T equiv S, S equiv T) quad ("Q-Symm") $
 $ frac(S equiv U quad U equiv T, S equiv T) quad ("Q-Trans") $
 $ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 -> S_2 equiv T_1 -> T_2) quad ("Q-Arrow") $
-$ frac(S_2 equiv T_2, forall X "::" K_1.S_2 equiv forall X "::" K_1.T_2) quad ("Q-All") $
+$ #added[$display(frac(S_2 equiv T_2, forall X "::" K_1.S_2 equiv forall X "::" K_1.T_2))$] quad ("Q-All") $
 $ frac(S_2 equiv T_2, lambda X "::" K_1.S_2 equiv lambda X "::" K_1.T_2) quad ("Q-Abs") $
 $ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 thin S_2 equiv T_1 thin T_2) quad ("Q-App") $
 $ ( lambda X "::" K_(11).T_(12)) thin T_2 equiv [X |-> T_2]T_(12) quad ("Q-AppAbs") $
@@ -49,8 +49,8 @@ $ ( lambda X "::" K_(11).T_(12)) thin T_2 equiv [X |-> T_2]T_(12) quad ("Q-AppAb
 $ frac(x : T in Gamma, Gamma tack x : T) quad ("T-Var") $
 $ frac(Gamma tack T_1 "::" * quad Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1.t_2 : T_1 -> T_2) quad ("T-Abs") $
 $ frac(Gamma tack t_1 : T_(11) -> T_(12) quad Gamma tack t_2 : T_(11), Gamma tack t_1 thin t_2 : T_(12)) quad ("T-App") $
-$ frac(Gamma"," X "::" K_1 tack t_2 : T_2, Gamma tack lambda X "::" K_1.t_2 : forall X "::" K_1.T_2) quad ("T-TAbs") $
-$ frac(Gamma tack t_1 : forall X "::" K_(11).T_(12) quad Gamma tack T_2 "::" K_(11), Gamma tack t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
+$ frac(Gamma"," X #added[$"::" K_1$] tack t_2 : T_2, Gamma tack lambda X #added[$"::" K_1$] .t_2 : forall X #added[$"::" K_1$] .T_2) quad ("T-TAbs") $
+$ frac(Gamma tack t_1 : forall X #added[$"::" K_(11)$] .T_(12) quad #added[$Gamma tack T_2 "::" K_(11)$], Gamma tack t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
 $ frac(Gamma tack t : S quad S equiv T quad Gamma tack T "::" *, Gamma tack t : T) quad ("T-Eq") $
 ]
 

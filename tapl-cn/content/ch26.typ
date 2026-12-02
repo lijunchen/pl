@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": added, grammar, rule-figure, section
 
 = 第 26 章　有界量化 <tapl-26>
 
@@ -86,31 +86,31 @@ $F_(<:)$ 的子类型关系其实有两种合理的定义方式，区别在于�
 #rule-figure("26-1", [有界量化（kernel $F_(<:)$）], [$-> forall "<:" "Top"$], basis: [基于 System F（图 23-1）与简单子类型（图 15-1）], breakable: true)[
 #section[语法]
 #grammar(
-  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X "<:" T.t$, [有界类型抽象]), ($t thin [T]$, [类型应用]),)),
-  ($v$, [值：], (($lambda x : T.t$, [抽象值]), ($lambda X "<:" T.t$, [有界类型抽象值]),)),
-  ($T$, [类型：], (($X$, [类型变量]), ($"Top"$, [最大类型]), ($T -> T$, [函数类型]), ($forall X "<:" T.T$, [有界全称类型]),)),
-  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X "<:" T$, [类型变量绑定]),)),
+  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X #added[$"<:" T$] .t$, [有界类型抽象]), ($t thin [T]$, [类型应用]),)),
+  ($v$, [值：], (($lambda x : T.t$, [抽象值]), ($lambda X #added[$"<:" T$] .t$, [有界类型抽象值]),)),
+  ($T$, [类型：], (($X$, [类型变量]), ($"Top"$, [最大类型]), ($T -> T$, [函数类型]), ($forall X #added[$"<:" T$] .T$, [有界全称类型]),)),
+  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X #added[$"<:" T$]$, [类型变量绑定]),)),
 )
 #section[求值][$t --> t'$]
 $ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
 $ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
 $ frac(t_1 --> t'_1, t_1 thin [T_2] --> t'_1 thin [T_2]) quad ("E-TApp") $
-$ ( lambda X "<:" T_(11).t_(12))[T_2] --> [X |-> T_2]t_(12) quad ("E-TappTabs") $
+$ (lambda X #added[$"<:" T_(11)$] .t_(12)) thin [T_2] --> [X |-> T_2]t_(12) quad ("E-TappTabs") $
 $ ( lambda x : T_(11).t_(12)) thin v_2 --> [x |-> v_2]t_(12) quad ("E-AppAbs") $
-#section[子类型][$Gamma tack S "<:" T$]
-$ Gamma tack S "<:" S quad ("S-Refl") $
-$ frac(Gamma tack S "<:" U quad Gamma tack U "<:" T, Gamma tack S "<:" T) quad ("S-Trans") $
-$ Gamma tack S "<:" "Top" quad ("S-Top") $
-$ frac(X "<:" T in Gamma, Gamma tack X "<:" T) quad ("S-TVar") $
-$ frac(Gamma tack T_1 "<:" S_1 quad Gamma tack S_2 "<:" T_2, Gamma tack S_1 -> S_2 "<:" T_1 -> T_2) quad ("S-Arrow") $
-$ frac(Gamma"," X "<:" U_1 tack S_2 "<:" T_2, Gamma tack forall X "<:" U_1.S_2 "<:" forall X "<:" U_1.T_2) quad ("S-All") $
+#section[子类型][#added[$Gamma tack$] $S "<:" T$]
+$ #added[$Gamma tack$] S "<:" S quad ("S-Refl") $
+$ frac(#added[$Gamma tack$] S "<:" U quad #added[$Gamma tack$] U "<:" T, #added[$Gamma tack$] S "<:" T) quad ("S-Trans") $
+$ #added[$Gamma tack$] S "<:" "Top" quad ("S-Top") $
+$ #added[$display(frac(X "<:" T in Gamma, Gamma tack X "<:" T))$] quad ("S-TVar") $
+$ frac(#added[$Gamma tack$] T_1 "<:" S_1 quad #added[$Gamma tack$] S_2 "<:" T_2, #added[$Gamma tack$] S_1 -> S_2 "<:" T_1 -> T_2) quad ("S-Arrow") $
+$ #added[$display(frac(Gamma"," X "<:" U_1 tack S_2 "<:" T_2, Gamma tack forall X "<:" U_1.S_2 "<:" forall X "<:" U_1.T_2))$] quad ("S-All") $
 #section[定型][$Gamma tack t : T$]
 $ frac(x : T in Gamma, Gamma tack x : T) quad ("T-Var") $
 $ frac(Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1.t_2 : T_1 -> T_2) quad ("T-Abs") $
 $ frac(Gamma tack t_1 : T_(11) -> T_(12) quad Gamma tack t_2 : T_(11), Gamma tack t_1 thin t_2 : T_(12)) quad ("T-App") $
-$ frac(Gamma"," X "<:" T_1 tack t_2 : T_2, Gamma tack lambda X "<:" T_1.t_2 : forall X "<:" T_1.T_2) quad ("T-TAbs") $
-$ frac(Gamma tack t_1 : forall X "<:" T_(11).T_(12) quad Gamma tack T_2 "<:" T_(11), Gamma tack t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
-$ frac(Gamma tack t : S quad Gamma tack S "<:" T, Gamma tack t : T) quad ("T-Sub") $
+$ frac(Gamma"," X #added[$"<:" T_1$] tack t_2 : T_2, Gamma tack lambda X #added[$"<:" T_1$] .t_2 : forall X #added[$"<:" T_1$] .T_2) quad ("T-TAbs") $
+$ frac(Gamma tack t_1 : forall X #added[$"<:" T_(11)$] .T_(12) quad #added[$Gamma tack T_2 "<:" T_(11)$], Gamma tack t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
+$ frac(Gamma tack t : S quad #added[$Gamma tack$] S "<:" T, Gamma tack t : T) quad ("T-Sub") $
 ]
 
 === 有界量化与无界量化
