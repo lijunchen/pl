@@ -316,7 +316,7 @@ $ #added[$display({#added[$iota_j$] thin l_j = v_j^(j in 1..n)} <- l_i = v --> {
 $ #added[$display(frac(t_1 --> t'_1, t_1 <- l_i = t_2 --> t'_1 <- l_i = t_2))$] $
 $ #added[$display(frac(t_2 --> t'_2, v_1 <- l_i = t_2 --> v_1 <- l_i = t'_2))$] $
 $ {#added[$iota_i$] thin l_i = v_i^(i in 1..n)}.l_j --> v_j quad ("E-ProjRcd") $
-$ frac(t_j --> t'_j, {#added[$iota_i$] thin l_i = v_i^(i in 1..j-1)"," #added[$iota_j$] thin l_j = t_j"," #added[$iota_k$] thin l_k = t_k^(k in j+1..n)} --> {#added[$iota_i$] thin l_i = v_i^(i in 1..j-1)"," #added[$iota_j$] thin l_j = t'_j"," #added[$iota_k$] thin l_k = t_k^(k in j+1..n)}) quad ("E-Rcd") $
+$ frac(t_j --> t'_j, {#added[$iota_i$] thin l_i = v_i^(i in 1..j-1)"," #added[$iota_j$] thin l_j = t_j"," #added[$iota_k$] thin l_k = t_k^(k in j+1..n)} \ --> {#added[$iota_i$] thin l_i = v_i^(i in 1..j-1)"," #added[$iota_j$] thin l_j = t'_j"," #added[$iota_k$] thin l_k = t_k^(k in j+1..n)}) quad ("E-Rcd") $
 #section[新增子类型规则][$Gamma tack S "<:" T$]
 $ Gamma tack {#added[$iota_i$] thin l_i : T_i^(i in 1..n+k)} "<:" {#added[$iota_i$] thin l_i : T_i^(i in 1..n)} quad ("S-RcdWidth") $
 $ frac("对每个" i quad Gamma tack S_i "<:" T_i quad #added[$"若" iota_i = \#"，则" Gamma tack T_i "<:" S_i$], Gamma tack {#added[$iota_i$] thin l_i : S_i^(i in 1..n)} "<:" {#added[$iota_i$] thin l_i : T_i^(i in 1..n)}) quad ("S-RcdDepth") $

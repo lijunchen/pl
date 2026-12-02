@@ -28,6 +28,7 @@
   show emph: upright-han
   show strong: upright-han
   set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
+  show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
   show math.equation: it => context {
     if target() != "html" { return it }
     html.elem(if it.block { "div" } else { "span" }, attrs: (class: "tapl-math"), {

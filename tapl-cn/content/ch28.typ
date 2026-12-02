@@ -384,7 +384,7 @@ $ frac(Gamma tack t_1 : { exists X "<:" T_(11)","T_(12)} quad Gamma"," X "<:" T_
 
 现在可以写出存在消去的算法式定型规则。以下将 $R_(X,Gamma) (T)$ 的三个参数写作 `R(X, Γ, T)`。
 
-$ frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double {exists X "<:" T_11, T_12} quad Gamma"," X "<:" T_11"," x : T_12 "⊢▶" t_2 : T_2 quad R(X, (Gamma, X "<:" T_11, x : T_12), T_2) = T'_2, Gamma "⊢▶" "let" {X, x} = t_1 "in" t_2 : T'_2) quad ("TA-Unpack") $
+$ frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double {exists X "<:" T_11, T_12} \ Gamma"," X "<:" T_11"," x : T_12 "⊢▶" t_2 : T_2 quad R(X, (Gamma, X "<:" T_11, x : T_12), T_2) = T'_2, Gamma "⊢▶" "let" {X, x} = t_1 "in" t_2 : T'_2) quad ("TA-Unpack") $
 
 正如预料，对带有界存在类型的 *full* $F_(<:)$ 而言，情况更为棘手。Ghelli 和 Pierce（1998）构造了一个由类型 $T$、上下文 $Γ$ 与变量 $X$ 组成的例子：在 $Γ$ 下，$T$ 的所有不含 $X$ 的超类型之集合没有最小元素。由此立即可知，该系统的定型关系不存在最小类型。
 
