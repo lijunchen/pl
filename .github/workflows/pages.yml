@@ -20,7 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Get Pages configuration
-        id: pages
         uses: actions/configure-pages@v5
 
       - name: Restore reader build tools
@@ -28,9 +27,9 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/reader-tools
-          key: reader-tools-ubuntu24-${{ runner.arch }}-shiroa-0.4.0-rc2-noto-cjk-20230817-3
+          key: reader-tools-ubuntu24-${{ runner.arch }}-typst-0.15.1-noto-cjk-20230817-3
 
-      - name: Install shiroa and Chinese fonts
+      - name: Install Typst and Chinese fonts
         if: steps.tools.outputs.cache-hit != 'true'
         working-directory: ${{ runner.temp }}
         run: |
@@ -39,20 +38,19 @@ jobs:
           dpkg-deb -x fonts-noto-cjk_*.deb noto
           mkdir -p reader-tools/bin
           mv noto/usr/share/fonts/opentype/noto reader-tools/fonts
-          archive=shiroa-x86_64-unknown-linux-gnu.tar.gz
+          archive=typst-x86_64-unknown-linux-musl.tar.xz
           curl --fail --location --retry 3 --output "$archive" \
-            "https://github.com/Myriad-Dreamin/shiroa/releases/download/v0.4.0-rc2/$archive"
-          echo "363758a6747eeacdb638634dccee177bb9cc8d2e8301bc6ec1d48fa241792f0f  $archive" | sha256sum --check
-          tar -xzf "$archive"
-          mv shiroa-x86_64-unknown-linux-gnu/shiroa reader-tools/bin/
+            "https://github.com/typst/typst/releases/download/v0.15.1/$archive"
+          echo "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  $archive" | sha256sum --check
+          tar -xJf "$archive"
+          mv typst-x86_64-unknown-linux-musl/typst reader-tools/bin/
 
       - name: Build the catalog and Chinese readers
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
           TYPST_FONT_PATHS: ${{ runner.temp }}/reader-tools/fonts
         run: |
-          python3 scripts/pages/build.py --shiroa "$RUNNER_TEMP/reader-tools/bin/shiroa" \
-            --base-path "$BASE_PATH" --output _site
+          export PATH="$RUNNER_TEMP/reader-tools/bin:$PATH"
+          python3 scripts/pages/build.py --output _site
 
       - uses: actions/upload-pages-artifact@v4
         with:
