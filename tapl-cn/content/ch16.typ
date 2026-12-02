@@ -1,3 +1,5 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 = 第 16 章　子类型的元理论 <tapl-16>
 
 上一章为带子类型的简单类型 λ 演算给出的定义无法直接用于实现。#footnote[本章研究的演算是带子类型（图 15-1）和记录（图 15-3）的简单类型 λ 演算，对应的 OCaml 实现为 `rcdsub`。§16.3 还涉及布尔值和条件表达式（图 8-1），该节的 OCaml 实现为 `joinsub`。§16.4 将讨论扩展到 `Bot`，对应的实现为 `bot`。]与此前见过的演算不同，这个系统的规则并非*语法制导*——不能仅靠“自下而上阅读”便得到类型检查算法。症结主要在于定型关系中的 subsumption 规则（T-Sub）和子类型关系中的传递性规则（S-Trans）。
@@ -26,9 +28,9 @@ S-Refl 的结论同样与其他子类型规则的结论重叠。这带来的问�
 
 实现任何带子类型的语言，关键一环都是检查一个类型是否为另一类型子类型的算法。例如，当类型检查器遇到应用 $t_1 space t_2$，其中 $t_1$ 具有类型 $T arrow U$ 而 $t_2$ 具有类型 $S$ 时，便会调用这一子类型检查器。它的任务是判定 $S "<:" T$ 能否由图 15-1 和图 15-3 的子类型规则导出。具体做法是检查 $(S, T)$ 是否属于另一个关系，记作 $alg S "<:" T$（“$S$ 在算法意义上是 $T$ 的子类型”）：该关系的定义方式使我们只需依循类型的结构即可判定成员资格，且它包含的类型对与普通子类型关系完全相同。声明式关系与算法式关系最显著的差别，在于后者去掉了 S-Trans 和 S-Refl 规则。
 
-首先，我们需要对声明式系统稍作重组。如#link(<tapl-15-2>)[原书第 184 页]所见，涉及深度、宽度与排列子类型组合的记录子类型推导，必须借助传递性来“粘合”在一起。因此，在去掉 S-Trans 之前，必须先*添加*一条将深度、宽度和排列子类型合为一体的规则：
+首先，我们需要对声明式系统稍作重组。如 §15.2 所见，涉及深度、宽度与排列子类型组合的记录子类型推导，必须借助传递性来“粘合”在一起。因此，在去掉 S-Trans 之前，必须先*添加*一条将深度、宽度和排列子类型合为一体的规则：
 
-#align(center)[$recsub(#none) quad ("S-Rcd")$]
+$ display(recsub(#none)) quad ("S-Rcd") $
 
 *16.1.1　引理*　若 $S "<:" T$ 可由包含 S-RcdDepth、S-RcdWidth 和 S-RcdPerm（而不含 S-Rcd）的子类型规则推出，则它也可由 S-Rcd（而不用 S-RcdDepth、S-RcdWidth 或 S-RcdPerm）推出，反之亦然。□
 
@@ -36,12 +38,13 @@ S-Refl 的结论同样与其他子类型规则的结论重叠。这带来的问�
 
 引理 16.1.1 表明，可以删去规则 S-RcdDepth、S-RcdWidth 和 S-RcdPerm，代之以 S-Rcd。图 16-1 汇总了所得的系统。
 
-*图 16-1　带记录的子类型关系（紧凑形式）*　扩展图 15-1 和图 15-3。
+#rule-figure("16-1", [带记录的子类型关系（紧凑形式）], [$-> {} "<:"$], basis: [扩展图 15-1 和图 15-3])[
 $ S "<:" S quad ("S-Refl") $
 $ frac(S "<:" U quad U "<:" T, S "<:" T) quad ("S-Trans") $
 $ S "<:" "Top" quad ("S-Top") $
 $ frac(T_1 "<:" S_1 quad S_2 "<:" T_2, S_1 arrow S_2 "<:" T_1 arrow T_2) quad ("S-Arrow") $
-#align(center)[$recsub(#none) quad ("S-Rcd")$]
+$ display(recsub(#none)) quad ("S-Rcd") $
+]
 
 接下来证明，在图 16-1 的系统中，自反性与传递性规则都是非必需的。
 
@@ -58,10 +61,12 @@ $ frac(T_1 "<:" S_1 quad S_2 "<:" T_2, S_1 arrow S_2 "<:" T_1 arrow T_2) quad ("
 
 *16.1.4　定义*　*算法式子类型*关系是类型之间对图 16-2 的规则封闭的最小关系。□
 
-*图 16-2　算法式子类型*　$alg S "<:" T$
+#rule-figure("16-2", [算法式子类型], [$-> {} "<:"$])[
+#section[算法式子类型][$alg S "<:" T$]
 $ alg S "<:" "Top" quad ("SA-Top") $
-#align(center)[$recsub(alg) quad ("SA-Rcd")$]
+$ display(recsub(alg)) quad ("SA-Rcd") $
 $ frac(alg T_1 "<:" S_1 quad alg S_2 "<:" T_2, alg S_1 arrow S_2 "<:" T_1 arrow T_2) quad ("SA-Arrow") $
+]
 
 我们称这些算法式规则是*可靠的*，因为凡可由算法式规则推出的判断，也能由声明式规则推出（算法式规则并未证明任何新东西）；称它们是*完备的*，因为凡可由声明式规则推出的判断，也能由算法式规则推出（算法式规则足以证明此前能证明的一切）。
 
@@ -96,7 +101,7 @@ subtype(S, T) =
 
 == 16.2　算法式定型 <tapl-16-2>
 
-处理好子类型关系之后，我们还要以同样的方式处理定型关系。如#link(<tapl-16>)[原书第 209 页]所见，唯一非语法制导的定型规则是 T-Sub，因此它正是需要处理的规则。与上一节的 S-Trans 一样，我们不能直接删去 subsumption 规则，而须先考察它在定型的哪些环节起着关键作用，再充实其余定型规则，以更符合语法制导的方式实现同样的效果。
+处理好子类型关系之后，我们还要以同样的方式处理定型关系。如#link(<tapl-16>)[本章开头]所见，唯一非语法制导的定型规则是 T-Sub，因此它正是需要处理的规则。与上一节的 S-Trans 一样，我们不能直接删去 subsumption 规则，而须先考察它在定型的哪些环节起着关键作用，再充实其余定型规则，以更符合语法制导的方式实现同样的效果。
 
 显然，subsumption 的一个关键作用是弥合函数期待的类型与实参实际类型之间的差异。下面这样的项
 ```
@@ -205,12 +210,14 @@ $ frac(Gamma tack.r t_1 : T_11 arrow T_12 quad Gamma tack.r t_2 : T_2 quad T_2 "
 
 这一变换得到了一组语法制导的定型规则，可由它们赋予类型的项与原来的定型规则完全相同。下面的定义汇总了这些规则。与算法式子类型规则一样，我们用带特殊转门符号的 $Gamma alg t : T$ 表示算法式定型，以区别于声明式定型。
 
-*图 16-3　算法式定型*　$Gamma alg t : T$
+#rule-figure("16-3", [算法式定型], [$-> {} "<:"$])[
+#section[算法式定型][$Gamma alg t : T$]
 $ frac(x : T in Gamma, Gamma alg x : T) quad ("TA-Var") $
 $ frac(Gamma "," x : T_1 alg t_2 : T_2, Gamma alg lambda x : T_1 . t_2 : T_1 arrow T_2) quad ("TA-Abs") $
 $ frac(Gamma alg t_1 : T_1 quad T_1 = T_11 arrow T_12 quad Gamma alg t_2 : T_2 quad alg T_2 "<:" T_11, Gamma alg t_1 space t_2 : T_12) quad ("TA-App") $
 $ frac("对每个" i quad Gamma alg t_i : T_i, Gamma alg lr(\{l_1 = t_1 dots l_n = t_n\}) : lr(\{l_1 : T_1 dots l_n : T_n\})) quad ("TA-Rcd") $
 $ frac(Gamma alg t_1 : R_1 quad R_1 = lr(\{l_1 : T_1 dots l_n : T_n\}), Gamma alg t_1.l_i : T_i) quad ("TA-Proj") $
+]
 
 *16.2.2　定义*　*算法式定型*关系是对图 16-3 的规则封闭的最小关系。应用规则中的前提 $T_1 = T_11 arrow T_12$ 只是显式提醒类型检查时的操作顺序：先为 $t_1$ 算出类型 $T_1$，再检查 $T_1$ 是否具有形式 $T_11 arrow T_12$，依此类推。如果删去这一前提，而将第一个前提写作 $Gamma alg t_1 : T_11 arrow T_12$，规则的效力完全相同。TA-Proj 同理。此外，应用规则中的子类型前提也使用了特殊转门符号；既然已知子类型的算法式表述与声明式表述等价，这一选择纯属偏好问题。□
 
