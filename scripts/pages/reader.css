@@ -208,6 +208,7 @@ div.tapl-math { padding: .55em .15em; margin: .3em 0; font-size: 1.15em; }
 .sl-markdown-content svg:not(.math-ink svg) { max-width: 100%; height: auto !important; }
 .math-ink svg [fill="#000000"] { fill: var(--ink); }
 .math-ink svg [stroke="#000000"] { stroke: var(--ink); }
+.nobr { white-space: nowrap; }
 span.wide-inline { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; padding-block: .15em; }
 
 /* Inference rules: the judgment, with its name as a small-caps rubric. */
@@ -247,9 +248,12 @@ span.wide-inline { display: inline-block; max-width: 100%; overflow-x: auto; ver
 .rule-figure .rule-basis { font: .84em/1.5 var(--hei); color: var(--muted); }
 .rule-figure p.rule-section { margin: 1.1em 0 .3em; }
 .rule-figure p.rule-section > strong { font: 700 .82em var(--hei); letter-spacing: .06em; color: var(--muted); }
-.rule-figure table { display: table; margin: .2em 0 .4em; }
-.rule-figure :is(td, th) { border-bottom: 0; padding: .12em .5em; }
-.rule-figure td:first-child { text-align: end; white-space: nowrap; }
+.sl-markdown-content .grammar { margin: .8em 0; overflow-x: auto; }
+:is(.rule-figure, .grammar) table { display: table; margin: .2em 0 .4em; }
+:is(.rule-figure, .grammar) :is(td, th) { border-bottom: 0; padding: .05em .6em; line-height: 1.45; }
+.grammar td .tapl-math, .rule-figure td .tapl-math { vertical-align: baseline; }
+:is(.rule-figure, .grammar) td:last-child { color: var(--muted); font-size: .92em; }
+:is(.rule-figure, .grammar) td:first-child { text-align: end; white-space: nowrap; }
 .rule-figure > p.figure-caption { margin: 1em 0 .2em; padding-top: .6em; border-top: 1px solid var(--line); }
 
 /* Derivation trees, drawn as one SVG at their natural size. */

@@ -88,8 +88,9 @@
       cells += ([#lhs $::=$], rhs, text(size: 0.92em, note))
     }
   }
-  table(columns: (auto, auto, 1fr), stroke: none, inset: (x: 4pt, y: 2.2pt),
+  let t = table(columns: (auto, auto, 1fr), stroke: none, inset: (x: 4pt, y: 2.2pt),
     column-gutter: (0pt, 2em), align: (right, left, left), ..cells)
+  context if target() == "html" { html.elem("div", attrs: (class: "grammar"), t) } else { t }
 }
 
 // 推导树。infer(结论, 前提…, name: 规则名)；前提可以是公式，也可以是嵌套的 infer。

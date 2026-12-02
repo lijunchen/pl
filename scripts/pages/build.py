@@ -201,6 +201,10 @@ def decorate(content, book):
             return match[0]
         return f'<p class="claim claim-{kind}">' + match[0][len("<p>"):]
 
+    # Keep closing punctuation on the line of the formula before it, so no line starts with "，".
+    content = re.sub(r'(<span class="tapl-math"><span class="math-semantic"><math>(?:(?!</math>).)*</math></span>'
+                     r'<span class="math-ink"[^>]*>(?:(?!</svg>).)*</svg></span></span>)([，。、；：！？）”])',
+                     r'<span class="nobr">\1\2</span>', content, flags=re.S)
     # Typst splits code at markup boundaries (`λx`#added[`:T`]`.t`); rejoin the pieces.
     content = content.replace("</code><code>", "")
     content = re.sub(r"(?P<div><div>(?P<p><p>)?(?:<strong>|<div>))"
