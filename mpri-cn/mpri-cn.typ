@@ -1,3 +1,4 @@
+#import "common.typ": upright-han
 // 程序设计语言的类型系统 — Didier Rémy
 // mpri.typ（cours-mpri.pdf 的 Typst 转写，2025 年 12 月 17 日版本）的简体中文译本。
 
@@ -10,6 +11,7 @@
     let chs = query(selector(heading.where(level: 1)).before(here()))
     if chs.len() == 0 { return }
     let ch = chs.last()
+    show: upright-han
     set text(style: "italic", size: 0.9em)
     if calc.even(p) {
       let t = if ch.numbering != none [第 #counter(heading).at(ch.location()).first() 章　#ch.body] else { ch.body }
@@ -34,7 +36,7 @@
     }
   })
 #set text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 11pt, lang: "zh", region: "cn")
-#show emph: set text(font: ("New Computer Modern", "Noto Sans CJK SC"))
+#show emph: upright-han
 #show strong: set text(font: ("New Computer Modern", "Noto Sans CJK SC"))
 #set par(justify: true, first-line-indent: (amount: 2em, all: false), spacing: 0.9em, leading: 0.8em)
 #show math.equation: set text(font: "New Computer Modern Math")

@@ -472,6 +472,7 @@ $
 ]
 
 #[
+  #show: upright-han
   #set text(style: "italic")
   #underline[解答]：只需证明当 $V_0 approx_B V'_0$（*1*）、$V_1 approx_tau V'_1$（*2*）且 $V_2 approx_tau V'_2$（*3*）时，$M space V_0 space V_1 space V_2 tilde_tau M' space V'_0 space V'_1 space V'_2$。由逆归约，只需证明：$sans("if") italic("not") V_0 sans("then") V_1 sans("else") V_2 tilde_tau sans("if") V'_0 sans("then") V'_2 sans("else") V'_1$（*4*）。由 (1)，只有两种情形：
 

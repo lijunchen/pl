@@ -718,7 +718,7 @@ $ C ::= dots | forall alpha. C $
 （为了求解这些约束，我们将使用合一算法的一个扩展，称为混合前缀下的合一——见 §9.4.3。）
 
 当多态由程序员_要求_、而不是由系统_推断_时，就需要约束中的全称量化。全称形式的约束生成有些微妙，朴素的定义_行不通_：
-#tagged(text(fill: blue, style: "italic")[错误！],
+#tagged(text(fill: blue, upright-han[错误！]),
   $cg(forall macron(alpha). a : tau) = forall macron(alpha). cg(a : tau) #h(3em) "若" macron(alpha) fresh tau$)
 这要求 $tau$ 同时等于 $macron(alpha)$ 变化时 $a$ 所取的_所有_类型。例如，用这个错误的定义，会有：
 $

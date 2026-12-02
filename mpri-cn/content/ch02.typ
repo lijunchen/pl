@@ -66,9 +66,9 @@ box(width: 4.2cm, height: 4.6cm, {
   ```ocaml
   let h = PApp (PFun (fun f -> PApp (PVar f, PVar f)), PFun (fun x -> PVar x))
   ```
-  注意 $h$ 对项变量的类型是多态的。它表示 $lambda$-演算的哪个项？#h(1fr)#box(link(label("sol-hoas"), text(size: 0.75em, style: "italic")[（解答见#pref("sol-hoas")）]))
+  注意 $h$ 对项变量的类型是多态的。它表示 $lambda$-演算的哪个项？#h(1fr)#box(link(label("sol-hoas"), text(size: 0.75em, upright-han[（解答见#pref("sol-hoas")）])))
 
-  写一个函数 `to_term`，把以 HOAS 表示的项（类型为 `pterm`）转换成以具体语法表示的项（类型为 `term`）。#h(1fr)#box(link(label("sol-hoas-2"), text(size: 0.75em, style: "italic")[（解答见#pref("sol-hoas-2")）]))
+  写一个函数 `to_term`，把以 HOAS 表示的项（类型为 `pterm`）转换成以具体语法表示的项（类型为 `term`）。#h(1fr)#box(link(label("sol-hoas-2"), text(size: 0.75em, upright-han[（解答见#pref("sol-hoas-2")）])))
 ]
 
 == 语义

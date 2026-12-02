@@ -1,3 +1,15 @@
+// 西文沿用斜体，汉字和中文标点用直立的黑体。
+#let upright-han(body) = {
+  show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”‘’—…]+"): it => context {
+    if target() == "html" {
+      html.elem("span", attrs: (class: "heiti"), it)
+    } else {
+      text(font: "Noto Sans CJK SC", style: "normal", it)
+    }
+  }
+  body
+}
+
 // 引理与推论在原书中共用一套编号，其他环境各自连续编号。
 
 #let mk-thm(kind, body-style: "italic") = (name: none, body) => {
@@ -8,7 +20,8 @@
     strong[#kind #context thm-counter.display()]
     if name != none { strong[（#name）] }
     h(0.5em)
-    text(style: body-style, body)
+    set text(style: body-style)
+    if body-style == "italic" { upright-han(body) } else { body }
   })
 }
 #let lemma = mk-thm("引理")
@@ -42,10 +55,11 @@
           let sols = query(label("sol-" + id))
           if sols.len() > 0 {
             let loc = sols.first().location()
-            link(loc, text(size: 0.75em, style: "italic",
+            set text(size: 0.75em, style: "italic")
+            link(loc, upright-han(
               if target() == "html" [（查看解答）] else [（解答见第 #loc.page() 页）]))
           } else if chapter-pages {
-            chapter-ref("sol-" + id, "optional", [（查看解答）])
+            chapter-ref("sol-" + id, "optional", upright-han[（查看解答）])
           }
         }
       }

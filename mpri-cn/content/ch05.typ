@@ -101,7 +101,7 @@ $ tau ::= dots | exists alpha. tau $
   rule(name: "TApp", $Gamma tack M : forall alpha. tau$, $Gamma tack M space tau' : [alpha |-> tau'] tau$),
 )
 这提示了一种更简单的消去形式，大概像这样：
-#tagged(text(fill: blue, style: "italic")[错误！],
+#tagged(text(fill: blue, upright-han[错误！]),
   rule($Gamma tack M : exists alpha. tau$, $Gamma, alpha tack sans("unpack") M : tau$))
 非形式地，这可以表示：如果 $M$ 对某个_未知的_ $alpha$ 具有类型 $tau$，那么它就具有类型 $tau$，其中 $alpha$ 是“新鲜的”。遗憾的是，这是一条错误的规则，因为我们可以立即对 $alpha$ 进行_全称_量化，得出 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。这是荒谬的！这就把包中某个未知的见证类型当成了任意类型。#footnote[译注　原文此判断写作 $Gamma tack M : forall alpha. tau$，把整个项简写为 $M$，此处改为 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。“这就把……当成了任意类型”一句为译者所加。下句所讨论的前提 $Gamma, alpha tack M : exists alpha. tau$ 与上面规则所列的前提也有出入，此处照原文译出。]把前提 $Gamma, alpha tack M : exists alpha. tau$ 替换为 $Gamma tack M : exists alpha. tau$ 与
 $alpha in dom(Gamma)$ 的合取，只会使规则更加宽松，所以无济于事。
