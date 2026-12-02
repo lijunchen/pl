@@ -1,78 +1,58 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 #import "figures/drawing.typ": fit
 #import "figures/reductions.typ"
 
 = 第 30 章　高阶多态 <tapl-30>
 
-第 29 章说明了如何在简单类型 λ 演算 $lambda_(->)$ 中加入类型算子，自然的下一步便是将它们与本书讨论过的其他类型特性结合起来。本章将类型算子与System F 的多态结合，得到著名的System $F_omega$（Girard，1972）。第 31 章再为其加入子类型，得到System $F^omega_(<:)$，这正是第 32 章最后一个关于纯函数式对象的案例研究所用的背景框架。#footnote[本章示例采用带有记录、布尔值和存在类型（图 30-2）的 $F_omega$ 项（图 30-1）。配套的 OCaml 实现为 `fullomega`。§30.5 提到的依赖类型没有配套实现。]
+第 29 章说明了如何在简单类型 λ 演算 $lambda_(->)$ 中加入类型算子，自然的下一步便是将它们与本书讨论过的其他类型特性结合起来。本章将类型算子与 System F 的多态结合，得到著名的 System $F_omega$（Girard，1972）。第 31 章再为其加入子类型，得到 System $F^omega_(<:)$，这正是第 32 章最后一个关于纯函数式对象的案例研究所用的背景框架。#footnote[本章示例采用带有记录、布尔值和存在类型（图 30-2）的 $F_omega$ 项（图 30-1）。配套的 OCaml 实现为 `fullomega`。§30.5 提到的依赖类型没有配套实现。]
 
-$F_omega$ 的定义只是直接组合了 $lambda_omega$ 与System F 的特性。不过，证明它的基本性质（尤其是保持性与进展性）比此前大多数系统都要费力一些，因为如今类型检查需要在类型层次上进行求值。这些证明正是本章的主要任务。
+$F_omega$ 的定义只是直接组合了 $lambda_omega$ 与 System F 的特性。不过，证明它的基本性质（尤其是保持性与进展性）比此前大多数系统都要费力一些，因为如今类型检查需要在类型层次上进行求值。这些证明正是本章的主要任务。
 
 == 30.1　定义 <tapl-30-1>
 
-System $F_omega$ 将第 23 章的System F 与第 29 章的 $lambda_omega$ 结合，在绑定类型变量的位置（即类型抽象和量词中）加上 kinding 标注 $X "::" K$。图 30-1 给出了仅含全称量词（不含存在量词）的系统的形式定义。尽管与前面各系统的差异很小，我们仍将规则完整列出，以便在 §30.3 的证明中随时查阅。
+System $F_omega$ 将第 23 章的 System F 与第 29 章的 $lambda_omega$ 结合，在绑定类型变量的位置（即类型抽象和量词中）加上 kinding 标注 $X "::" K$。图 30-1 给出了仅含全称量词（不含存在量词）的系统的形式定义。尽管与前面各系统的差异很小，我们仍将规则完整列出，以便在 §30.3 的证明中随时查阅。
 
 我们约定将 $∀ X "::" ast . T$ 简写为 $∀ X . T$，将 $\{ ∃ X "::" ast , T \}$ 简写为 $\{ ∃ X , T \}$，如此一来，System F 的项便可直接读作 $F_omega$ 的项。类似地，将第 24 章存在类型定义中的绑定由 $X$ 推广为 $X "::" K$，即得其高阶变体；图 30-2 汇总了这一扩展。#footnote[译注：原书图中 T-Pack 漏查见证类型的 kind，这里补出 $Γ ⊢ U "::" K_1$。否则，若 $X$ 未在 $T_2$ 中出现，即使 $U$ 的 kind 不符，前两项检查也会通过。]
 
-*图 30-1　高阶多态 λ 演算（$F_omega$），扩充图 29-1 与图 23-1*
-
-```
-语法
-t ::=                         项
-    x                         变量
-    λx:T.t                    抽象
-    t t                       应用
-    λX::K.t                   类型抽象
-    t [T]                     类型应用
-v ::=                         值
-    λx:T.t                    抽象值
-    λX::K.t                   类型抽象值
-T ::=                         类型
-    X                         类型变量
-    T→T                       函数类型
-    ∀X::K.T                   全称类型
-    λX::K.T                   算子抽象
-    T T                       算子应用
-Γ ::=                         上下文
-    ∅                         空上下文
-    Γ,x:T                     项变量绑定
-    Γ,X::K                    类型变量绑定
-K ::=                         kind
-    *                         proper type 的 kind
-    K⇒K                       类型算子的 kind
-
-求值　t ⟶ t′
-t₁ ⟶ t₁′ ⇒ t₁ t₂ ⟶ t₁′ t₂                       (E-App1)
-t₂ ⟶ t₂′ ⇒ v₁ t₂ ⟶ v₁ t₂′                       (E-App2)
-(λx:T₁₁.t₁₂) v₂ ⟶ [x ↦ v₂]t₁₂                    (E-AppAbs)
-t₁ ⟶ t₁′ ⇒ t₁ [T₂] ⟶ t₁′ [T₂]                   (E-TApp)
-(λX::K₁₁.t₁₂)[T₂] ⟶ [X ↦ T₂]t₁₂                  (E-TappTabs)
-
-kinding　Γ ⊢ T :: K
-X::K∈Γ ⇒ Γ ⊢ X::K                                 (K-TVar)
-Γ,X::K₁ ⊢ T₂::K₂ ⇒ Γ ⊢ λX::K₁.T₂::K₁⇒K₂           (K-Abs)
-Γ ⊢ T₁::K₁₁⇒K₁₂, Γ ⊢ T₂::K₁₁ ⇒ Γ ⊢ T₁ T₂::K₁₂    (K-App)
-Γ ⊢ T₁::*, Γ ⊢ T₂::* ⇒ Γ ⊢ T₁→T₂::*               (K-Arrow)
-Γ,X::K₁ ⊢ T₂::* ⇒ Γ ⊢ ∀X::K₁.T₂::*                (K-All)
-
-类型等价　S ≡ T
-T ≡ T                                              (Q-Refl)
-T ≡ S ⇒ S ≡ T                                      (Q-Symm)
-S ≡ U, U ≡ T ⇒ S ≡ T                               (Q-Trans)
-S₁ ≡ T₁, S₂ ≡ T₂ ⇒ S₁→S₂ ≡ T₁→T₂                  (Q-Arrow)
-S₂ ≡ T₂ ⇒ ∀X::K₁.S₂ ≡ ∀X::K₁.T₂                    (Q-All)
-S₂ ≡ T₂ ⇒ λX::K₁.S₂ ≡ λX::K₁.T₂                    (Q-Abs)
-S₁ ≡ T₁, S₂ ≡ T₂ ⇒ S₁ S₂ ≡ T₁ T₂                  (Q-App)
-(λX::K₁₁.T₁₂) T₂ ≡ [X ↦ T₂]T₁₂                     (Q-AppAbs)
-
-定型　Γ ⊢ t : T
-x:T∈Γ ⇒ Γ ⊢ x:T                                    (T-Var)
-Γ ⊢ T₁::*, Γ,x:T₁ ⊢ t₂:T₂ ⇒ Γ ⊢ λx:T₁.t₂:T₁→T₂     (T-Abs)
-Γ ⊢ t₁:T₁₁→T₁₂, Γ ⊢ t₂:T₁₁ ⇒ Γ ⊢ t₁ t₂:T₁₂          (T-App)
-Γ,X::K₁ ⊢ t₂:T₂ ⇒ Γ ⊢ λX::K₁.t₂:∀X::K₁.T₂          (T-TAbs)
-Γ ⊢ t₁:∀X::K₁₁.T₁₂, Γ ⊢ T₂::K₁₁
-  ⇒ Γ ⊢ t₁ [T₂] : [X ↦ T₂]T₁₂                      (T-TApp)
-Γ ⊢ t:S, S ≡ T, Γ ⊢ T::* ⇒ Γ ⊢ t:T                 (T-Eq)
-```
+#rule-figure("30-1", [高阶多态 λ 演算（$F_omega$）], [$-> forall arrow.r.double$], basis: [扩展 $lambda_omega$（图 29-1）与 System F（图 23-1）], breakable: true)[
+#section[语法]
+#grammar(
+  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X "::" K.t$, [类型抽象]), ($t thin [T]$, [类型应用]),)),
+  ($v$, [值：], (($lambda x : T.t$, [抽象值]), ($lambda X "::" K.t$, [类型抽象值]),)),
+  ($T$, [类型：], (($X$, [类型变量]), ($T -> T$, [函数类型]), ($forall X "::" K.T$, [全称类型]), ($lambda X "::" K.T$, [算子抽象]), ($T thin T$, [算子应用]),)),
+  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X "::" K$, [类型变量绑定]),)),
+  ($K$, [kind：], (($*$, [proper type 的 kind]), ($K => K$, [类型算子的 kind]),)),
+)
+#section[求值][$t --> t'$]
+$ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
+$ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
+$ ( lambda x : T_(11).t_(12)) thin v_2 --> [x |-> v_2]t_(12) quad ("E-AppAbs") $
+$ frac(t_1 --> t'_1, t_1 thin [T_2] --> t'_1 thin [T_2]) quad ("E-TApp") $
+$ ( lambda X "::" K_(11).t_(12))[T_2] --> [X |-> T_2]t_(12) quad ("E-TappTabs") $
+#section[kinding][$Gamma tack T "::" K$]
+$ frac(X "::" K in Gamma, Gamma tack X "::" K) quad ("K-TVar") $
+$ frac(Gamma"," X "::" K_1 tack T_2 "::" K_2, Gamma tack lambda X "::" K_1.T_2 "::" K_1 => K_2) quad ("K-Abs") $
+$ frac(Gamma tack T_1 "::" K_(11) => K_(12) quad Gamma tack T_2 "::" K_(11), Gamma tack T_1 thin T_2 "::" K_(12)) quad ("K-App") $
+$ frac(Gamma tack T_1 "::" * quad Gamma tack T_2 "::" *, Gamma tack T_1 -> T_2 "::" *) quad ("K-Arrow") $
+$ frac(Gamma"," X "::" K_1 tack T_2 "::" *, Gamma tack forall X "::" K_1.T_2 "::" *) quad ("K-All") $
+#section[类型等价][$S equiv T$]
+$ T equiv T quad ("Q-Refl") $
+$ frac(T equiv S, S equiv T) quad ("Q-Symm") $
+$ frac(S equiv U quad U equiv T, S equiv T) quad ("Q-Trans") $
+$ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 -> S_2 equiv T_1 -> T_2) quad ("Q-Arrow") $
+$ frac(S_2 equiv T_2, forall X "::" K_1.S_2 equiv forall X "::" K_1.T_2) quad ("Q-All") $
+$ frac(S_2 equiv T_2, lambda X "::" K_1.S_2 equiv lambda X "::" K_1.T_2) quad ("Q-Abs") $
+$ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 thin S_2 equiv T_1 thin T_2) quad ("Q-App") $
+$ ( lambda X "::" K_(11).T_(12)) thin T_2 equiv [X |-> T_2]T_(12) quad ("Q-AppAbs") $
+#section[定型][$Gamma tack t : T$]
+$ frac(x : T in Gamma, Gamma tack x : T) quad ("T-Var") $
+$ frac(Gamma tack T_1 "::" * quad Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1.t_2 : T_1 -> T_2) quad ("T-Abs") $
+$ frac(Gamma tack t_1 : T_(11) -> T_(12) quad Gamma tack t_2 : T_(11), Gamma tack t_1 thin t_2 : T_(12)) quad ("T-App") $
+$ frac(Gamma"," X "::" K_1 tack t_2 : T_2, Gamma tack lambda X "::" K_1.t_2 : forall X "::" K_1.T_2) quad ("T-TAbs") $
+$ frac(Gamma tack t_1 : forall X "::" K_(11).T_(12) quad Gamma tack T_2 "::" K_(11), Gamma tack t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
+$ frac(Gamma tack t : S quad S equiv T quad Gamma tack T "::" *, Gamma tack t : T) quad ("T-Eq") $
+]
 
 *图 30-2　高阶存在类型，扩充图 30-1 与图 24-1*
 
@@ -172,18 +152,15 @@ PairSig = {∃Pair::*⇒*⇒*,
 
 为建立 $F_omega$ 的定型性质，使用类型等价关系的一种有向变体——称为*并行归约*（见图 30-3）——会颇为便利。它与类型等价的区别在于去掉了对称性与传递性规则，并且在 QR-AppAbs 规则中允许同时归约可约式的子表达式。去掉对称性赋予了归约关系更强的“计算”意味：$( λ X "::" K_(11) . T_(12) ) T_2$ 归约到 $[ X ↦ T_2 ] T_(12)$，反之则不然；这种有向性使关系更易于分析，例如下文引理 30.3.12 的证明。至于去掉传递性，以及允许在归约 λ 可约式的同时归约其各部分，则出于技术考量：作出这两项改动是为了让关系具备下文引理 30.3.8 所述的单步菱形性质。
 
-*图 30-3　类型上的并行归约*
-
-```
-并行归约　S ⇛ T
-T ⇛ T                                            (QR-Refl)
-S₁ ⇛ T₁, S₂ ⇛ T₂ ⇒ S₁→S₂ ⇛ T₁→T₂                (QR-Arrow)
-S₂ ⇛ T₂ ⇒ ∀X::K₁.S₂ ⇛ ∀X::K₁.T₂                  (QR-All)
-S₂ ⇛ T₂ ⇒ λX::K₁.S₂ ⇛ λX::K₁.T₂                  (QR-Abs)
-S₁ ⇛ T₁, S₂ ⇛ T₂ ⇒ S₁ S₂ ⇛ T₁ T₂                (QR-App)
-S₁₂ ⇛ T₁₂, S₂ ⇛ T₂
-  ⇒ (λX::K₁₁.S₁₂) S₂ ⇛ [X ↦ T₂]T₁₂               (QR-AppAbs)
-```
+#rule-figure("30-3", [类型上的并行归约], [])[
+#section[并行归约][$S arrow.r.triple T$]
+$ T arrow.r.triple T quad ("QR-Refl") $
+$ frac(S_1 arrow.r.triple T_1 quad S_2 arrow.r.triple T_2, S_1 -> S_2 arrow.r.triple T_1 -> T_2) quad ("QR-Arrow") $
+$ frac(S_2 arrow.r.triple T_2, forall X "::" K_1.S_2 arrow.r.triple forall X "::" K_1.T_2) quad ("QR-All") $
+$ frac(S_2 arrow.r.triple T_2, lambda X "::" K_1.S_2 arrow.r.triple lambda X "::" K_1.T_2) quad ("QR-Abs") $
+$ frac(S_1 arrow.r.triple T_1 quad S_2 arrow.r.triple T_2, S_1 thin S_2 arrow.r.triple T_1 thin T_2) quad ("QR-App") $
+$ frac(S_(12) arrow.r.triple T_(12) quad S_2 arrow.r.triple T_2, ( lambda X "::" K_(11).S_(12)) thin S_2 arrow.r.triple [X |-> T_2]T_(12)) quad ("QR-AppAbs") $
+]
 
 并行归约关系的一个关键性质是，其传递、对称闭包（记作 $⇚ ⇛^*$）与类型等价一致。
 
@@ -302,7 +279,7 @@ $ ( λ X "::" K_(11) . [ Y ↦ S ] T_(12) ) thin [ Y ↦ S ] T_2 ⇛ [ X ↦ [ Y
 
 === 可判定性
 
-限于篇幅，本书无法收录 $F_omega$ 可判定性的完整证明——即给出类型检查算法并证明其可靠性、完备性与终止性——但所需的思想几乎都已在第 28 章System $F_(<:)$ 的最小定型算法中见过。
+限于篇幅，本书无法收录 $F_omega$ 可判定性的完整证明——即给出类型检查算法并证明其可靠性、完备性与终止性——但所需的思想几乎都已在第 28 章 System $F_(<:)$ 的最小定型算法中见过。
 
 首先注意到，kinding 关系是可判定的，因为其规则都是语法制导的。这一点并不意外，我们早已看到，kinding 本质上是简单类型 λ 演算“向上移一层”的翻版。这就保证了定型规则中的各项 kind 合法性检查都可以有效实现。
 
@@ -319,17 +296,17 @@ $ ( λ X "::" K_(11) . [ Y ↦ S ] T_(12) ) thin [ Y ↦ S ] T_2 ⇛ [ X ↦ [ Y
 
 == 30.4　$F_omega$ 的片段 <tapl-30-4>
 
-直观上，简单类型 λ 演算 $lambda_(->)$ 与System F 都包含在 $F_omega$ 之中。要使这一直觉精确化，可以定义一系列层级System $F_1$、$F_2$、$F_3$ 等，其极限即为 $F_omega$。
+直观上，简单类型 λ 演算 $lambda_(->)$ 与 System F 都包含在 $F_omega$ 之中。要使这一直觉精确化，可以定义一系列层级 System $F_1$、$F_2$、$F_3$ 等，其极限即为 $F_omega$。
 
-*30.4.1　定义*　在System $F_1$ 中，唯一的 kind 是 `*`，且不允许对类型作量化（$∀$）或抽象（$λ$）。其余系统借助*第 $i$ 级的 kind* 层级来定义，各级的 kind 集合如下：
+*30.4.1　定义*　在 System $F_1$ 中，唯一的 kind 是 `*`，且不允许对类型作量化（$∀$）或抽象（$λ$）。其余系统借助*第 $i$ 级的 kind* 层级来定义，各级的 kind 集合如下：
 
 $ cal(K)_1 &= emptyset \
   cal(K)_(i+1) &= \{ast\} union \{J ⇒ K bar.v J in cal(K)_i "且" K in cal(K)_(i+1)\} \
   cal(K)_omega &= union.big_(1≤i) cal(K)_i $
 
-在System $F_2$ 中，仍只有 kind `*`，类型层次仍无 λ 抽象，但允许对 proper type（kind 为 `*`）作量化。在 $F_3$ 中，允许对类型算子作量化（即可写出形如 $∀ X "::" K . T$ 的类型表达式，其中 $K in cal(K)_3$），同时引入对 proper type 的抽象（即考虑形如 $λ X "::" ast . T$ 的类型表达式，使其具有 `*⇒*` 等 kind）。一般而言，$F_(i+1)$ 允许对 kind 属于 $cal(K)_(i+1)$ 的类型作量化，对 kind 属于 $cal(K)_i$ 的类型作抽象。□
+在 System $F_2$ 中，仍只有 kind `*`，类型层次仍无 λ 抽象，但允许对 proper type（kind 为 `*`）作量化。在 $F_3$ 中，允许对类型算子作量化（即可写出形如 $∀ X "::" K . T$ 的类型表达式，其中 $K in cal(K)_3$），同时引入对 proper type 的抽象（即考虑形如 $λ X "::" ast . T$ 的类型表达式，使其具有 `*⇒*` 等 kind）。一般而言，$F_(i+1)$ 允许对 kind 属于 $cal(K)_(i+1)$ 的类型作量化，对 kind 属于 $cal(K)_i$ 的类型作抽象。□
 
-$F_1$ 就是我们的简单类型 λ 演算 $lambda_(->)$。它的定义表面上比图 9-1 复杂，因为包含 kinding 与类型等价关系，但两者都是平凡的：每个语法良构的类型都具有合法 kind（即 `*`），与类型 $T$ 等价的只有 $T$ 本身。$F_2$ 就是System F，它在这一层级中的位置正说明了它为何常被称作*二阶 λ 演算*。$F_3$ 则是 kinding 与类型等价关系首次不再退化的系统。
+$F_1$ 就是我们的简单类型 λ 演算 $lambda_(->)$。它的定义表面上比图 9-1 复杂，因为包含 kinding 与类型等价关系，但两者都是平凡的：每个语法良构的类型都具有合法 kind（即 `*`），与类型 $T$ 等价的只有 $T$ 本身。$F_2$ 就是 System F，它在这一层级中的位置正说明了它为何常被称作*二阶 λ 演算*。$F_3$ 则是 kinding 与类型等价关系首次不再退化的系统。
 
 有趣的是，本书中的所有程序都可以放在 $F_3$ 中。（严格说来，第 32 章的类型算子 `Object` 属于 $F_4$，因为它的参数是 kind 为 `*⇒*` 的类型算子，因此 `Object` 自身的 kind 是 `(*⇒*)⇒*`；不过，我们可以像第 29 章之前处理 `Pair` 那样，把 `Object` 视为元语言中的缩写机制，而非演算中完备的表达式，因为在使用 `Object` 的例子中，我们无须对具有这种 kind 的类型作量化。）#footnote[译注：原书此处还提到类型算子 `Class`，并误称其参数的 kind 为 `(*⇒*)⇒*`。依作者勘误，第 32 章实际并未使用 `Class`，且 `(*⇒*)⇒*` 是 `Object` 自身的 kind。]另一方面，将程序设计语言限制在 $F_3$ 而非使用完整的 $F_omega$，无论在实现难度还是元理论复杂度上都不会简化多少，因为类型算子抽象与类型等价这两项核心机制在这一级都已经具备。
 
@@ -337,7 +314,7 @@ $F_1$ 就是我们的简单类型 λ 演算 $lambda_(->)$。它的定义表面�
 
 == 30.5　再进一步：依赖类型 <tapl-30-5>
 
-本书的大部分篇幅都在形式化各式各样的抽象机制。在简单类型 λ 演算中，我们形式化了将项中的子项抽象出来的操作，得到的函数之后可以通过应用于不同的项来实例化。在System F 中，我们考察了将项中出现的类型抽象出来的操作，得到的多态项可以通过应用于各种类型来实例化。到了 $lambda_omega$，我们在“高一层”重演了简单类型 λ 演算的机制，将类型中的子表达式抽象出来，得到之后可应用于不同类型来实例化的类型算子。
+本书的大部分篇幅都在形式化各式各样的抽象机制。在简单类型 λ 演算中，我们形式化了将项中的子项抽象出来的操作，得到的函数之后可以通过应用于不同的项来实例化。在 System F 中，我们考察了将项中出现的类型抽象出来的操作，得到的多态项可以通过应用于各种类型来实例化。到了 $lambda_omega$，我们在“高一层”重演了简单类型 λ 演算的机制，将类型中的子表达式抽象出来，得到之后可应用于不同类型来实例化的类型算子。
 
 理解所有这些抽象形式的一种便利方式，是将它们看成由其他表达式索引的表达式族。普通 λ 抽象 $λ x : T_1 . t_2$ 是由项 $s$ 索引的项族 $[ x ↦ s ] t_2$。类似地，类型抽象 $λ X "::" K_1 . t_2$ 是由类型索引的项族，类型算子则是由类型索引的类型族。
 

@@ -1,4 +1,4 @@
-#import "figures/rules.typ": rule-figure
+#import "figures/rules.typ": grammar, rule-figure, section
 
 = 第 28 章　有界量化的元理论 <tapl-28>
 
@@ -19,12 +19,10 @@ f = λX<:Nat→Nat. λy:X. y 5;
 
 形式上，记号 $Γ "⊢▶" S ⇑ T$ 读作“在 $Γ$ 下对 $S$ 作 type exposure 得到 $T$”，意为“$T$ 是 $S$ 的最小非变量超类型”。如图 28-1 所示，*type exposure* 正是通过反复对变量作 promotion 来定义的。
 
-*图 28-1　$F_(<:)$ 的 type exposure 算法*
-
-```
-X<:T ∈ Γ, Γ ⊢▶ T ⇑ T′ ⇒ Γ ⊢▶ X ⇑ T′       (XA-Promote)
-T 不是类型变量 ⇒ Γ ⊢▶ T ⇑ T                 (XA-Other)
-```
+#rule-figure("28-1", [$F_(<:)$ 的 type exposure 算法], [$-> forall "<:" "Top"$])[
+$ frac(X "<:" T in Gamma quad Gamma "⊢▶" T arrow.t.double T', Gamma "⊢▶" X arrow.t.double T') quad ("XA-Promote") $
+$ frac(T "不是类型变量", Gamma "⊢▶" T arrow.t.double T) quad ("XA-Other") $
+]
 
 不难看出，这些规则定义了一个全函数；而且对任一类型作 type exposure，所得结果总是其非变量超类型中最小的一个。例如，若 $Γ = X "<:" "Top" , Y "<:" "Nat" → "Nat" , Z "<:" Y , W "<:" Z$，则有：
 
@@ -46,17 +44,13 @@ T 不是类型变量 ⇒ Γ ⊢▶ T ⇑ T                 (XA-Other)
 
 现在便可沿用带子类型的简单类型 λ 演算的思路，构造计算最小类型的算法，仅多出一个额外步骤：对项应用作类型检查时，先算出左半部分的最小类型，再对其作 type exposure 以得到箭头类型（如图 28-2 所示）。若对左半部分作 type exposure 未能得到箭头类型，则规则 TA-App 不适用，该应用非良类型。类似地，检查类型应用时也要对其左半部分作 type exposure，以得到量化类型。
 
-*图 28-2　$F_(<:)$ 的算法式定型，扩充图 16-3*
-
-```
-x:T ∈ Γ ⇒ Γ ⊢▶ x:T                                  (TA-Var)
-Γ,x:T₁ ⊢▶ t₂:T₂ ⇒ Γ ⊢▶ λx:T₁.t₂ : T₁→T₂             (TA-Abs)
-Γ ⊢▶ t₁:T₁, Γ ⊢▶ T₁ ⇑ (T₁₁→T₁₂),
-Γ ⊢▶ t₂:T₂, Γ ⊢▶ T₂ <: T₁₁ ⇒ Γ ⊢▶ t₁ t₂:T₁₂          (TA-App)
-Γ,X<:T₁ ⊢▶ t₂:T₂ ⇒ Γ ⊢▶ λX<:T₁.t₂ : ∀X<:T₁.T₂       (TA-TAbs)
-Γ ⊢▶ t₁:T₁, Γ ⊢▶ T₁ ⇑ ∀X<:T₁₁.T₁₂, Γ ⊢▶ T₂ <: T₁₁
-  ⇒ Γ ⊢▶ t₁ [T₂] : [X ↦ T₂]T₁₂                       (TA-TApp)
-```
+#rule-figure("28-2", [$F_(<:)$ 的算法式定型], [$-> forall "<:" "Top"$], basis: [扩展 $lambda_(<:)$（图 16-3）])[
+$ frac(x : T in Gamma, Gamma "⊢▶" x : T) quad ("TA-Var") $
+$ frac(Gamma"," x : T_1 "⊢▶" t_2 : T_2, Gamma "⊢▶" lambda x : T_1.t_2 : T_1 -> T_2) quad ("TA-Abs") $
+$ frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double (T_(11) -> T_(12)) quad Gamma "⊢▶" t_2 : T_2 quad Gamma "⊢▶" T_2 "<:" T_(11), Gamma "⊢▶" t_1 thin t_2 : T_(12)) quad ("TA-App") $
+$ frac(Gamma"," X "<:" T_1 "⊢▶" t_2 : T_2, Gamma "⊢▶" lambda X "<:" T_1.t_2 : forall X "<:" T_1.T_2) quad ("TA-TAbs") $
+$ frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double forall X "<:" T_(11).T_(12) quad Gamma "⊢▶" T_2 "<:" T_(11), Gamma "⊢▶" t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("TA-TApp") $
+]
 
 该算法相对于原定型规则的可靠性与完备性都不难证明。下面以 kernel $F_(<:)$ 为例给出证明（full $F_(<:)$ 的论证类似，参见习题 28.2.3）。
 
@@ -110,15 +104,13 @@ $ frac(X "<:" U in Gamma quad Gamma tack.r U "<:" T, Gamma tack.r X "<:" T) $
 
 这些改动给出了 kernel $F_(<:)$ 的算法式子类型关系（如图 28-3 所示）。我们在算法式判断的断定符上加了一个箭头，以便在同时讨论两种关系时与原判断加以区分。下面两条引理表明，新的 SA-Refl-TVar 与 SA-Trans-TVar 规则足以替代原有的自反性与传递性规则。
 
-*图 28-3　kernel $F_(<:)$ 的算法式子类型，扩充图 16-2*
-
-```
-Γ ⊢▶ S <: Top                                         (SA-Top)
-Γ ⊢▶ X <: X                                           (SA-Refl-TVar)
-X<:U ∈ Γ, Γ ⊢▶ U <: T ⇒ Γ ⊢▶ X <: T                   (SA-Trans-TVar)
-Γ ⊢▶ T₁ <: S₁, Γ ⊢▶ S₂ <: T₂ ⇒ Γ ⊢▶ S₁→S₂ <: T₁→T₂    (SA-Arrow)
-Γ,X<:U₁ ⊢▶ S₂ <: T₂ ⇒ Γ ⊢▶ ∀X<:U₁.S₂ <: ∀X<:U₁.T₂     (SA-All)
-```
+#rule-figure("28-3", [kernel $F_(<:)$ 的算法式子类型], [$-> forall "<:" "Top"$], basis: [扩展 $lambda_(<:)$（图 16-2）])[
+$ Gamma "⊢▶" S "<:" "Top" quad ("SA-Top") $
+$ Gamma "⊢▶" X "<:" X quad ("SA-Refl-TVar") $
+$ frac(X "<:" U in Gamma quad Gamma "⊢▶" U "<:" T, Gamma "⊢▶" X "<:" T) quad ("SA-Trans-TVar") $
+$ frac(Gamma "⊢▶" T_1 "<:" S_1 quad Gamma "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" S_1 -> S_2 "<:" T_1 -> T_2) quad ("SA-Arrow") $
+$ frac(Gamma"," X "<:" U_1 "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:" U_1.S_2 "<:" forall X "<:" U_1.T_2) quad ("SA-All") $
+]
 
 *28.3.1　引理〔算法式子类型关系的自反性〕*　对任意 $Γ$ 和 $T$，均可证明 $Γ "⊢▶" T "<:" T$。□
 
@@ -161,20 +153,14 @@ $ op("weight")_Gamma (X) &= op("weight")_(Gamma_1) (U) + 1 quad "若" Gamma=Gamm
 
 图 28-4 概括了 full $F_(<:)$ 的子类型检查算法。它与 kernel $F_(<:)$ 的算法几乎相同，唯一的变化是将 SA-All 换为更灵活的版本。
 
-*图 28-4　full $F_(<:)$ 的算法式子类型，扩充图 28-3*
-
-```
-算法式子类型　Γ ⊢▶ S <: T
-
-Γ ⊢▶ S <: Top                                         (SA-Top)
-Γ ⊢▶ X <: X                                           (SA-Refl-TVar)
-X<:U ∈ Γ, Γ ⊢▶ U <: T ⇒ Γ ⊢▶ X <: T                   (SA-Trans-TVar)
-Γ ⊢▶ T₁ <: S₁, Γ ⊢▶ S₂ <: T₂ ⇒ Γ ⊢▶ S₁→S₂ <: T₁→T₂   (SA-Arrow)
-
-         Γ ⊢▶ T₁ <: S₁       Γ,X<:T₁ ⊢▶ S₂ <: T₂
-──────────────────────────────────────────────── (SA-All)
-             Γ ⊢▶ ∀X<:S₁.S₂ <: ∀X<:T₁.T₂
-```
+#rule-figure("28-4", [full $F_(<:)$ 的算法式子类型], [$-> forall "<:" "Top"$ full], basis: [扩展图 28-3])[
+#section[算法式子类型][$Gamma "⊢▶" S "<:" T$]
+$ Gamma "⊢▶" S "<:" "Top" quad ("SA-Top") $
+$ Gamma "⊢▶" X "<:" X quad ("SA-Refl-TVar") $
+$ frac(X "<:" U in Gamma quad Gamma "⊢▶" U "<:" T, Gamma "⊢▶" X "<:" T) quad ("SA-Trans-TVar") $
+$ frac(Gamma "⊢▶" T_1 "<:" S_1 quad Gamma "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" S_1 -> S_2 "<:" T_1 -> T_2) quad ("SA-Arrow") $
+$ frac(Gamma "⊢▶" T_1 "<:" S_1 quad Gamma"," X "<:" T_1 "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:" S_1.S_2 "<:" forall X "<:" T_1.T_2) quad ("SA-All") $
+]
 
 与 kernel $F_(<:)$ 一样，该算法式子类型关系相对于原声明式子类型关系的可靠性与完备性，可直接由算法式关系的自反性和传递性推出。自反性的论证完全不变，但传递性则微妙得多。回想上一节 kernel $F_(<:)$ 的传递性证明（引理 28.3.2）：拿到结论为 $Γ "⊢▶" S "<:" Q$ 与 $Γ "⊢▶" Q "<:" T$ 的两个推导后，我们设法重排并重组它们的子推导，在不使用传递规则的前提下构造出 $Γ "⊢▶" S "<:" T$ 的推导，而归纳假设保证对更小的推导对能够做到这一点。现在假设两个推导都以新的 SA-All 规则收尾，分别如下：
 
@@ -228,11 +214,7 @@ X<:U ∈ Γ, Γ ⊢▶ U <: T ⇒ Γ ⊢▶ X <: T                   (SA-Trans-T
 
 *28.4.3　习题〔★★★★，↛〕*　量词子类型规则还有一个合理变体，比 kernel $F_(<:)$ 的规则略灵活，又比 full $F_(<:)$ 的规则严格得多：
 
-```
-Γ ⊢ S₁ <: T₁     Γ ⊢ T₁ <: S₁     Γ,X<:T₁ ⊢ S₂ <: T₂
-──────────────────────────────────────────────────── (S-All)
-               Γ ⊢ ∀X<:S₁.S₂ <: ∀X<:T₁.T₂
-```
+$ frac(Gamma tack S_1 "<:" T_1 quad Gamma tack T_1 "<:" S_1 quad Gamma"," X "<:" T_1 tack S_2 "<:" T_2, Gamma tack forall X "<:" S_1.S_2 "<:" forall X "<:" T_1.T_2) quad ("S-All") $
 
 它接近 kernel $F_(<:)$ 变体，但不再要求两个量词的上界语法相同，只要求它们等价——即互为子类型。只有当我们为语言扩充某种其子类型规则会产生非平凡等价类的构造（如记录）时，才看得出它与 kernel 规则的差异。例如，在带记录的纯 kernel $F_(<:)$ 中，$∀ X "<:" \{ a : "Top" , b : "Top" \} . X$ 不是 $∀ X "<:" \{ b : "Top" , a : "Top" \} . X$ 的子类型，而采用上述规则时则是。采用这条规则的系统，其子类型关系是否可判定？□
 
@@ -394,11 +376,7 @@ full $F_(<:)$ 的不可判定性是否意味着它在实践中毫无用处？实
 
 将 kernel $F_(<:)$ 的类型检查算法扩充到带存在类型的语言，还须处理一个微妙之处。回顾存在类型的声明式消去规则：
 
-```
-Γ ⊢ t₁:{∃X<:T₁₁,T₁₂}     Γ,X<:T₁₁,x:T₁₂ ⊢ t₂:T₂
-──────────────────────────────────────────────── (T-Unpack)
-             Γ ⊢ let {X,x}=t₁ in t₂ : T₂
-```
+$ frac(Gamma tack t_1 : { exists X "<:" T_(11)","T_(12)} quad Gamma"," X "<:" T_(11)","x : T_(12) tack t_2 : T_2, Gamma tack "let" {X","x}=t_1 "in" t_2 : T_2) quad ("T-Unpack") $
 
 §24.1 曾指出，类型变量 $X$ 出现在第二前提计算 $t_2$ 类型的上下文中，却*不*出现在规则结论的上下文中。这意味着 $T_2$ 不能含有自由的 $X$，因为任何自由出现的 $X$ 到了结论都会超出作用域。§25.5 更详细地讨论了这一点：当用无名的 de Bruijn 表示法表示类型时，从前提到结论的上下文变化对应于对 $T_2$ 中变量索引的一次*负*移位；若 $T_2$ 恰好含有自由的 $X$，这次移位便会失败。
 

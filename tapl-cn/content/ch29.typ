@@ -1,3 +1,5 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 #import "figures/drawing.typ": fit
 #import "figures/levels.typ"
 
@@ -9,7 +11,7 @@
 
 我们也曾用到 `Array T` 和 `Ref T` 之类的类型层表达式，其中包含*类型构造子* `Array` 与 `Ref`。这些构造子虽由语言内置而非由程序员定义，本质上同样是类型层次的函数。例如，可以把 `Ref` 看作这样一个函数：对每个类型 $T$，给出存放 $T$ 型元素的引用单元的类型。
 
-本章和随后两章将更形式化地研究这些类型层函数，统称为*类型算子*。本章在类型层次引入基本的抽象与应用机制，精确刻画两个类型表达式何时应视为等价，并引入称为 *kinding* 的良构性关系，以防止写出无意义的类型表达式。第 30 章更进一步，将类型算子视作*一等公民*——即可以作为实参传入函数的实体——由此引入著名的System $F_omega$，将System F 中对类型的量化（第 23 章）推广为对类型算子的*高阶量化*。第 31 章将考察类型算子、高阶量化与子类型三者的结合。
+本章和随后两章将更形式化地研究这些类型层函数，统称为*类型算子*。本章在类型层次引入基本的抽象与应用机制，精确刻画两个类型表达式何时应视为等价，并引入称为 *kinding* 的良构性关系，以防止写出无意义的类型表达式。第 30 章更进一步，将类型算子视作*一等公民*——即可以作为实参传入函数的实体——由此引入著名的 System $F_omega$，将 System F 中对类型的量化（第 23 章）推广为对类型算子的*高阶量化*。第 31 章将考察类型算子、高阶量化与子类型三者的结合。
 
 == 29.1　直观认识 <tapl-29-1>
 
@@ -40,11 +42,7 @@ Id Nat→Bool       Id (Nat→Bool)    Id (Id (Id Nat→Bool))
 
 它表明，将类型层抽象应用于实参，等价于在抽象体中以实参代换形参。类型检查借助如下新规则利用定义等价：
 
-```
-Γ ⊢ t : S    S ≡ T
-────────────────── (T-Eq)
-     Γ ⊢ t : T
-```
+$ frac(Gamma tack t : S quad S equiv T, Gamma tack t : T) quad ("T-Eq") $
 
 这恰好刻画了以下直觉：若两个类型等价，则其中一个的所有成员也都是另一个的成员。
 
@@ -113,55 +111,38 @@ type 'a Tyop = tyoptag of ('a → 'a);
 
 图 29-1 给出了带类型算子的核心 λ 演算的完整定义。在项层次，该演算仅包含简单类型 λ 演算的变量、抽象和应用（因此称为*带类型算子的简单类型 λ 演算*）。类型层次包括通常的箭头类型和类型变量，另加算子抽象与算子应用。本系统略去了 `∀X.T` 这类量化类型，第 30 章将对此详加讨论。
 
-*图 29-1　类型算子与 kinding（$lambda_omega$），扩充图 9-1*
-
-```
-语法
-t ::=                         项
-    x                         变量
-    λx:T.t                    抽象
-    t t                       应用
-v ::=                         值
-    λx:T.t                    抽象值
-T ::=                         类型
-    X                         类型变量
-    λX::K.T                   算子抽象
-    T T                       算子应用
-    T→T                       函数类型
-Γ ::=                         上下文
-    ∅                         空上下文
-    Γ,x:T                     项变量绑定
-    Γ,X::K                    类型变量绑定
-K ::=                         kind
-    *                         proper type 的 kind
-    K⇒K                       类型算子的 kind
-
-求值　t ⟶ t′
-t₁ ⟶ t₁′ ⇒ t₁ t₂ ⟶ t₁′ t₂                (E-App1)
-t₂ ⟶ t₂′ ⇒ v₁ t₂ ⟶ v₁ t₂′                (E-App2)
-(λx:T₁₁.t₁₂) v₂ ⟶ [x ↦ v₂]t₁₂             (E-AppAbs)
-
-kinding　Γ ⊢ T :: K
-X::K∈Γ ⇒ Γ ⊢ X::K                         (K-TVar)
-Γ,X::K₁ ⊢ T₂::K₂ ⇒ Γ ⊢ λX::K₁.T₂::K₁⇒K₂   (K-Abs)
-Γ ⊢ T₁::K₁₁⇒K₁₂, Γ ⊢ T₂::K₁₁ ⇒ Γ ⊢ T₁ T₂::K₁₂  (K-App)
-Γ ⊢ T₁::*, Γ ⊢ T₂::* ⇒ Γ ⊢ T₁→T₂::*       (K-Arrow)
-
-类型等价　S ≡ T
-T ≡ T                                      (Q-Refl)
-T ≡ S ⇒ S ≡ T                              (Q-Symm)
-S ≡ U, U ≡ T ⇒ S ≡ T                       (Q-Trans)
-S₁ ≡ T₁, S₂ ≡ T₂ ⇒ S₁→S₂ ≡ T₁→T₂          (Q-Arrow)
-S₂ ≡ T₂ ⇒ λX::K₁.S₂ ≡ λX::K₁.T₂            (Q-Abs)
-S₁ ≡ T₁, S₂ ≡ T₂ ⇒ S₁ S₂ ≡ T₁ T₂          (Q-App)
-(λX::K₁₁.T₁₂) T₂ ≡ [X ↦ T₂]T₁₂             (Q-AppAbs)
-
-定型　Γ ⊢ t : T
-x:T∈Γ ⇒ Γ ⊢ x:T                            (T-Var)
-Γ ⊢ T₁::*, Γ,x:T₁ ⊢ t₂:T₂ ⇒ Γ ⊢ λx:T₁.t₂ : T₁→T₂  (T-Abs)
-Γ ⊢ t₁:T₁₁→T₁₂, Γ ⊢ t₂:T₁₁ ⇒ Γ ⊢ t₁ t₂:T₁₂        (T-App)
-Γ ⊢ t:S, S ≡ T, Γ ⊢ T::* ⇒ Γ ⊢ t:T         (T-Eq)
-```
+#rule-figure("29-1", [类型算子与 kinding（$lambda_omega$）], [$-> arrow.r.double$], basis: [扩展 $lambda_arrow$（图 9-1）], breakable: true)[
+#section[语法]
+#grammar(
+  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]),)),
+  ($v$, [值：], (($lambda x : T.t$, [抽象值]),)),
+  ($T$, [类型：], (($X$, [类型变量]), ($lambda X "::" K.T$, [算子抽象]), ($T thin T$, [算子应用]), ($T -> T$, [函数类型]),)),
+  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X "::" K$, [类型变量绑定]),)),
+  ($K$, [kind：], (($*$, [proper type 的 kind]), ($K => K$, [类型算子的 kind]),)),
+)
+#section[求值][$t --> t'$]
+$ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
+$ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
+$ ( lambda x : T_(11).t_(12)) thin v_2 --> [x |-> v_2]t_(12) quad ("E-AppAbs") $
+#section[kinding][$Gamma tack T "::" K$]
+$ frac(X "::" K in Gamma, Gamma tack X "::" K) quad ("K-TVar") $
+$ frac(Gamma"," X "::" K_1 tack T_2 "::" K_2, Gamma tack lambda X "::" K_1.T_2 "::" K_1 => K_2) quad ("K-Abs") $
+$ frac(Gamma tack T_1 "::" K_(11) => K_(12) quad Gamma tack T_2 "::" K_(11), Gamma tack T_1 thin T_2 "::" K_(12)) quad ("K-App") $
+$ frac(Gamma tack T_1 "::" * quad Gamma tack T_2 "::" *, Gamma tack T_1 -> T_2 "::" *) quad ("K-Arrow") $
+#section[类型等价][$S equiv T$]
+$ T equiv T quad ("Q-Refl") $
+$ frac(T equiv S, S equiv T) quad ("Q-Symm") $
+$ frac(S equiv U quad U equiv T, S equiv T) quad ("Q-Trans") $
+$ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 -> S_2 equiv T_1 -> T_2) quad ("Q-Arrow") $
+$ frac(S_2 equiv T_2, lambda X "::" K_1.S_2 equiv lambda X "::" K_1.T_2) quad ("Q-Abs") $
+$ frac(S_1 equiv T_1 quad S_2 equiv T_2, S_1 thin S_2 equiv T_1 thin T_2) quad ("Q-App") $
+$ ( lambda X "::" K_(11).T_(12)) thin T_2 equiv [X |-> T_2]T_(12) quad ("Q-AppAbs") $
+#section[定型][$Gamma tack t : T$]
+$ frac(x : T in Gamma, Gamma tack x : T) quad ("T-Var") $
+$ frac(Gamma tack T_1 "::" * quad Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1.t_2 : T_1 -> T_2) quad ("T-Abs") $
+$ frac(Gamma tack t_1 : T_(11) -> T_(12) quad Gamma tack t_2 : T_(11), Gamma tack t_1 thin t_2 : T_(12)) quad ("T-App") $
+$ frac(Gamma tack t : S quad S equiv T quad Gamma tack T "::" *, Gamma tack t : T) quad ("T-Eq") $
+]
 
 该系统的表述从三个方面扩充了简单类型 λ 演算的框架。首先，我们新添一组 *kinding* 规则，规定如何将类型表达式组合为新的类型表达式。记号 $Γ ⊢ T "::" K$ 表示“在上下文 $Γ$ 中，类型 $T$ 具有 kind $K$”。注意这组 kinding 规则与原始简单类型 λ 演算的定型规则（图 9-1）十分相似。
 

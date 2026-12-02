@@ -320,7 +320,7 @@ Church 编码（Church encodings）
 
 #h(1em)布尔值　#link(<tapl-5-2>)[58]–#link(<tapl-5-2>)[59]
 
-#h(1em)在System F 中　#link(<tapl-23-4>)[347]–#link(<tapl-23-4>)[353]
+#h(1em)在 System F 中　#link(<tapl-23-4>)[347]–#link(<tapl-23-4>)[353]
 
 #h(1em)自然数　#link(<tapl-5-2>)[60]–#link(<tapl-5-2>)[63]
 
@@ -674,13 +674,13 @@ type exposure　#link(<tapl-28-1>)[417]–#link(<tapl-28-1>)[418]
 
 外部语言（external language）　#link(<tapl-5-1>)[53]、#link(<tapl-11-3>)[120]
 
-F，见System F
+F，见 System F
 
-$F_omega$，见System $F_omega$
+$F_omega$，见 System $F_omega$
 
-$F^omega_(<:)$，见System $F^omega_(<:)$
+$F^omega_(<:)$，见 System $F^omega_(<:)$
 
-$F_(<:)$，见System $F_(<:)$
+$F_(<:)$，见 System $F_(<:)$
 
 F 有界量化（F-bounded quantification）　#link(<tapl-26-2>)[393]、#link(<tapl-26-6>)[408]
 
@@ -1008,7 +1008,7 @@ join 与 meet　#link(<tapl-2-2>)[17]
 
 #h(1em)计算算法　#link(<tapl-16-3>)[218]–#link(<tapl-16-3>)[220]
 
-#h(1em)在System $F_(<:)$ 中　#link(<tapl-28-6>)[432]–#link(<tapl-28-6>)[435]
+#h(1em)在 System $F_(<:)$ 中　#link(<tapl-28-6>)[432]–#link(<tapl-28-6>)[435]
 
 joinsub 实现（joinsub implementation）　#link(<tapl-16-3>)[218]–#link(<tapl-16-3>)[220]
 
