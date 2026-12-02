@@ -203,7 +203,7 @@ $lambda_arrow$ 的定型规则实例可以组合成推导树，与有类型算�
 
 依此观点，简单类型 λ 演算中的一个项就是与其类型相对应的逻辑命题的证明；而计算——即 λ 项的归约——对应于逻辑中通过切消来化简证明的操作。Curry–Howard 对应亦称*命题即类型*类比。关于这一对应的详尽讨论见诸诸多文献，包括 Girard、Lafont 和 Taylor（1989）、Gallier（1993）、Sørensen 和 Urzyczyn（1998）、Pfenning（2001）、Goubault-Larrecq 和 Mackie（1997）以及 Simmons（2000）等。
 
-Curry–Howard 对应之美在于它不局限于某一个类型系统和某一种相关逻辑——恰恰相反，它可以推广到形形色色的类型系统与逻辑。例如，系统 F（第 23 章）的参数多态涉及对类型量化，它恰好对应允许对命题量化的二阶构造逻辑；系统 $F_omega$（第 30 章）对应高阶逻辑。事实上，人们常借此对应将两个领域的新进展互相移植。于是，Girard 的线性逻辑（1987）引出了线性类型系统的思想（Wadler，1990，1991；Turner、Wadler 和 Mossin，1995；Hodas，1992；Mackie，1994；Chirimar、Gunter 和 Riecke，1996；Kobayashi、Pierce 和 Turner，1996 等），而模态逻辑也帮助设计了部分求值及运行时代码生成的框架（见 Davies 和 Pfenning，1996；Wickline、Lee、Pfenning 和 Davies，1998 以及其中所引文献）。
+Curry–Howard 对应之美在于它不局限于某一个类型系统和某一种相关逻辑——恰恰相反，它可以推广到形形色色的类型系统与逻辑。例如，System F（第 23 章）的参数多态涉及对类型量化，它恰好对应允许对命题量化的二阶构造逻辑；System $F_omega$（第 30 章）对应高阶逻辑。事实上，人们常借此对应将两个领域的新进展互相移植。于是，Girard 的线性逻辑（1987）引出了线性类型系统的思想（Wadler，1990，1991；Turner、Wadler 和 Mossin，1995；Hodas，1992；Mackie，1994；Chirimar、Gunter 和 Riecke，1996；Kobayashi、Pierce 和 Turner，1996 等），而模态逻辑也帮助设计了部分求值及运行时代码生成的框架（见 Davies 和 Pfenning，1996；Wickline、Lee、Pfenning 和 Davies，1998 以及其中所引文献）。
 
 == 9.5　擦除与可定型性 <tapl-9-5>
 

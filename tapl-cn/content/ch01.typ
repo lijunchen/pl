@@ -128,7 +128,7 @@ Cardelli（1996）从另一个角度阐述语言安全性，把运行时错误�
 [], [Algol-68], [van Wijngaarden 等（1975）],
 [1970 年代], [Pascal], [Wirth（1971）],
 [], [*Martin-Löf 类型论*], [Martin-Löf（1973，1982）],
-[], [*系统 F、$F^omega$*], [Girard（1972）],
+[], [*System F、$F^omega$*], [Girard（1972）],
 [], [多态 λ 演算], [Reynolds（1974）],
 [], [CLU], [Liskov 等（1981）],
 [], [多态类型推断], [Milner（1978），Damas 和 Milner（1982）],
@@ -165,6 +165,6 @@ Abadi 和 Cardelli 的《对象理论》（1996）探讨的材料有许多与本
 
 Gunter（1992）、Winskel（1993）和 Mitchell（1996）的教材深入探讨了无类型与有类型语言的语义基础。Hennessy（1990）也详细介绍了操作语义。在范畴论的数学框架内探讨类型语义基础的文献也很丰富，例如 Jacobs（1999）、Asperti 和 Longo（1991）和 Crole（1994）的著作；简明入门可读《面向计算机科学家的基础范畴论》（Pierce，1991a）。
 
-Girard、Lafont 和 Taylor 的《证明与类型》（1989）讨论类型系统的逻辑方面（Curry–Howard 对应等），其中还收录了系统 F 创立者本人对该系统的介绍，以及一篇介绍线性逻辑的附录。Pfenning 的《计算与演绎》（2001）进一步探讨了类型与逻辑的联系。Thompson 的《类型论与函数式编程》（1991）和 Turner 的《函数式语言的构造性基础》（1991）从逻辑角度着重考察函数式编程（取 Haskell 或 Miranda 的“纯函数式编程”之义）与构造类型论的联系。Goubault-Larrecq 和 Mackie 的《证明论与自动演绎》（1997）讨论了证明论中的若干相关专题。关于类型在逻辑学和哲学中的发展历程，更详细的论述可参阅 Constable（1998）、Wadler（2000）、Huet（1990）和 Pfenning（1999）的文章、Laan 的博士论文（1997），以及 Grattan-Guinness（2001）和 Sommaruga（2000）的著作。
+Girard、Lafont 和 Taylor 的《证明与类型》（1989）讨论类型系统的逻辑方面（Curry–Howard 对应等），其中还收录了System F 创立者本人对该系统的介绍，以及一篇介绍线性逻辑的附录。Pfenning 的《计算与演绎》（2001）进一步探讨了类型与逻辑的联系。Thompson 的《类型论与函数式编程》（1991）和 Turner 的《函数式语言的构造性基础》（1991）从逻辑角度着重考察函数式编程（取 Haskell 或 Miranda 的“纯函数式编程”之义）与构造类型论的联系。Goubault-Larrecq 和 Mackie 的《证明论与自动演绎》（1997）讨论了证明论中的若干相关专题。关于类型在逻辑学和哲学中的发展历程，更详细的论述可参阅 Constable（1998）、Wadler（2000）、Huet（1990）和 Pfenning（1999）的文章、Laan 的博士论文（1997），以及 Grattan-Guinness（2001）和 Sommaruga（2000）的著作。
 
 #quote(block: true, attribution: [Luca Cardelli（1996）])[事实证明，要避免对程序设计语言的类型可靠性作出错误而尴尬的断言，需要相当多的细致分析。因此，对类型系统的分类、刻画与研究已发展成一门正式的学科。]

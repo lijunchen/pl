@@ -320,7 +320,7 @@ Church 编码（Church encodings）
 
 #h(1em)布尔值　#link(<tapl-5-2>)[58]–#link(<tapl-5-2>)[59]
 
-#h(1em)在系统 F 中　#link(<tapl-23-4>)[347]–#link(<tapl-23-4>)[353]
+#h(1em)在System F 中　#link(<tapl-23-4>)[347]–#link(<tapl-23-4>)[353]
 
 #h(1em)自然数　#link(<tapl-5-2>)[60]–#link(<tapl-5-2>)[63]
 
@@ -482,7 +482,7 @@ de Bruijn
 
 可判定性（decidability），另见不可判定性
 
-#h(1em)系统 $F_omega$ 的可判定性　#link(<tapl-30-3>)[459]–#link(<tapl-30-3>)[460]
+#h(1em)System $F_omega$ 的可判定性　#link(<tapl-30-3>)[459]–#link(<tapl-30-3>)[460]
 
 #h(1em)kernel $F_(<:)$ 子类型的可判定性　#link(<tapl-28-3>)[423]
 
@@ -674,13 +674,13 @@ type exposure　#link(<tapl-28-1>)[417]–#link(<tapl-28-1>)[418]
 
 外部语言（external language）　#link(<tapl-5-1>)[53]、#link(<tapl-11-3>)[120]
 
-F，见系统 F
+F，见System F
 
-$F_omega$，见系统 $F_omega$
+$F_omega$，见System $F_omega$
 
-$F^omega_(<:)$，见系统 $F^omega_(<:)$
+$F^omega_(<:)$，见System $F^omega_(<:)$
 
-$F_(<:)$，见系统 $F_(<:)$
+$F_(<:)$，见System $F_(<:)$
 
 F 有界量化（F-bounded quantification）　#link(<tapl-26-2>)[393]、#link(<tapl-26-6>)[408]
 
@@ -737,10 +737,6 @@ fomsub 实现（fomsub implementation）　#link(<tapl-31-1>)[467]–#link(<tapl
 Forsythe　#link(<tapl-1-4>)[11]、#link(<tapl-15-5>)[199]
 
 Fortran　#link(<tapl-1-2>)[8]、#link(<tapl-1-4>)[11]
-
-系统 F 的片段（fragments of System F）　#link(<tapl-23-8>)[358]–#link(<tapl-23-8>)[359]
-
-系统 $F_omega$ 的片段（fragments of System $F_omega$）　#link(<tapl-30-4>)[461]
 
 自由变量（free variable）　#link(<tapl-5-1>)[55]、#link(<tapl-5-3>)[69]
 
@@ -1012,7 +1008,7 @@ join 与 meet　#link(<tapl-2-2>)[17]
 
 #h(1em)计算算法　#link(<tapl-16-3>)[218]–#link(<tapl-16-3>)[220]
 
-#h(1em)在系统 $F_(<:)$ 中　#link(<tapl-28-6>)[432]–#link(<tapl-28-6>)[435]
+#h(1em)在System $F_(<:)$ 中　#link(<tapl-28-6>)[432]–#link(<tapl-28-6>)[435]
 
 joinsub 实现（joinsub implementation）　#link(<tapl-16-3>)[218]–#link(<tapl-16-3>)[220]
 
@@ -1206,7 +1202,7 @@ ML 实现（ML implementations）
 
 #h(1em)子类型　#link(<tapl-17-2>)[221]–#link(<tapl-17-3>)[224]
 
-#h(1em)系统 F　#link(<tapl-25-1>)[381]–#link(<tapl-25-5>)[387]
+#h(1em)System F　#link(<tapl-25-1>)[381]–#link(<tapl-25-5>)[387]
 
 #h(1em)无类型算术表达式　#link(<tapl-4>)[45]–#link(<tapl-4-3>)[49]
 
@@ -2416,6 +2412,30 @@ Standard ML　#link(<tapl-preface-background>)[xvii]、#link(<tapl-1-2>)[7]、#l
 
 String 类型（String type）　#link(<tapl-11-1>)[117]
 
+System F　#link(<tapl-1-4>)[11]、#link(<tapl-23-1>)[339]–#link(<tapl-23-11>)[361]
+
+#h(1em)片段　#link(<tapl-23-8>)[358]–#link(<tapl-23-8>)[359]
+
+#h(1em)历史　#link(<tapl-23-3>)[341]
+
+#h(1em)ML 实现　#link(<tapl-25-1>)[381]–#link(<tapl-25-5>)[387]
+
+System $F_omega$　#link(<tapl-30-1>)[449]–#link(<tapl-30-5>)[466]
+
+#h(1em)与高阶逻辑　#link(<tapl-9-4>)[109]
+
+#h(1em)片段　#link(<tapl-30-4>)[461]
+
+System $F^omega_(<:)$　#link(<tapl-31-1>)[467]–#link(<tapl-31-4>)[473]
+
+System $F_(<:)$　#link(<tapl-26-1>)[389]–#link(<tapl-26-6>)[409]
+
+#h(1em)kernel 与 full 变体　#link(<tapl-26-2>)[391]
+
+System F 的片段（fragments of System F）　#link(<tapl-23-8>)[358]–#link(<tapl-23-8>)[359]
+
+System $F_omega$ 的片段（fragments of System $F_omega$）　#link(<tapl-30-4>)[461]
+
 强二元操作（strong binary operations）　#link(<tapl-24-2>)[376]
 
 强正规化（strong normalization）　#link(<tapl-12-2>)[152]、#link(<tapl-23-5>)[353]
@@ -2498,7 +2518,7 @@ Church 数的减法（subtraction of Church numerals）　#link(<tapl-5-2>)[62]
 
 #h(1em)iso-recursive 类型　#link(<tapl-21-11>)[311]–#link(<tapl-21-11>)[312]
 
-#h(1em)系统 $F_(<:)$ 的 join 与 meet　#link(<tapl-28-6>)[432]–#link(<tapl-28-6>)[435]
+#h(1em)System $F_(<:)$ 的 join 与 meet　#link(<tapl-28-6>)[432]–#link(<tapl-28-6>)[435]
 
 #h(1em)列表　#link(<tapl-15-5>)[197]
 
@@ -2526,7 +2546,7 @@ Church 数的减法（subtraction of Church numerals）　#link(<tapl-5-2>)[62]
 
 #h(1em)类型算子　#link(<tapl-31-1>)[467]–#link(<tapl-31-4>)[473]
 
-#h(1em)系统 $F_(<:)$ 的不可判定性　#link(<tapl-28-5>)[427]–#link(<tapl-28-5>)[431]
+#h(1em)System $F_(<:)$ 的不可判定性　#link(<tapl-28-5>)[427]–#link(<tapl-28-5>)[431]
 
 #h(1em)并类型　#link(<tapl-15-7>)[206]–#link(<tapl-15-7>)[207]
 
@@ -2557,26 +2577,6 @@ syntactic control of interference　#link(<tapl-13-6>)[170]
 #h(1em)ML 实现　#link(<tapl-4-1>)[46]–#link(<tapl-4-1>)[47]、#link(<tapl-25-3>)[383]–#link(<tapl-25-3>)[385]
 
 语法制导性（syntax-directedness）　#link(<tapl-16>)[209]
-
-系统 F（System F）　#link(<tapl-1-4>)[11]、#link(<tapl-23-1>)[339]–#link(<tapl-23-11>)[361]
-
-#h(1em)片段　#link(<tapl-23-8>)[358]–#link(<tapl-23-8>)[359]
-
-#h(1em)历史　#link(<tapl-23-3>)[341]
-
-#h(1em)ML 实现　#link(<tapl-25-1>)[381]–#link(<tapl-25-5>)[387]
-
-系统 $F_omega$（System $F_omega$）　#link(<tapl-30-1>)[449]–#link(<tapl-30-5>)[466]
-
-#h(1em)与高阶逻辑　#link(<tapl-9-4>)[109]
-
-#h(1em)片段　#link(<tapl-30-4>)[461]
-
-系统 $F^omega_(<:)$（System $F^omega_(<:)$）　#link(<tapl-31-1>)[467]–#link(<tapl-31-4>)[473]
-
-系统 $F_(<:)$（System $F_(<:)$）　#link(<tapl-26-1>)[389]–#link(<tapl-26-6>)[409]
-
-#h(1em)kernel 与 full 变体　#link(<tapl-26-2>)[391]
 
 系统 $lambda_omega$（System $lambda_omega$）　#link(<tapl-29-2>)[445]–#link(<tapl-29-2>)[447]
 
@@ -2810,11 +2810,11 @@ typecase　#link(<tapl-23-2>)[341]
 
 不可判定性（undecidability）
 
-#h(1em)系统 F 的完全类型重构　#link(<tapl-23-6>)[354]
+#h(1em)System F 的完全类型重构　#link(<tapl-23-6>)[354]
 
-#h(1em)系统 F 的部分类型重构　#link(<tapl-23-6>)[354]
+#h(1em)System F 的部分类型重构　#link(<tapl-23-6>)[354]
 
-#h(1em)系统 $F_(<:)$ 的子类型判定　#link(<tapl-28-5>)[427]–#link(<tapl-28-5>)[431]
+#h(1em)System $F_(<:)$ 的子类型判定　#link(<tapl-28-5>)[427]–#link(<tapl-28-5>)[431]
 
 未定义与失败（undefinedness vs. failure）　#link(<tapl-2-1>)[16]
 

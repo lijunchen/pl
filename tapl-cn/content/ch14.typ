@@ -1,3 +1,5 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 = 第 14 章　异常 <tapl-14>
 
 第 13 章展示了如何在纯简单类型 λ 演算的简单操作语义中加入可变引用，并考察了这一扩展对定型规则和类型安全证明的影响。本章探讨对原有计算模型的另一项扩展：抛出和处理异常。#footnote[本章研究的各个系统均以简单类型 λ 演算（图 9-1）为基础，扩充了抛出和处理异常的若干原语（图 14-1、图 14-2）。第一项扩展的 OCaml 实现是 `fullerror`。带携值异常的语言（图 14-3）未提供实现。]
@@ -10,8 +12,7 @@
 
 首先，我们在简单类型 λ 演算中加入最简单的异常报告机制：引入项 `error`，一旦对它求值，就会彻底中止它所在项的求值。所需扩展详见图 14-1。
 
-*图 14-1　错误*　对 $lambda_(arrow)$（图 9-1）的扩展。
-
+#rule-figure("14-1", [错误], [$-> "error"$], basis: [扩展 $lambda_arrow$（图 9-1）])[
 *新增语法形式*　$t ::= dots bar.v "error"$（运行时错误）
 
 *新增求值规则*　$t arrow.long t'$
@@ -20,6 +21,7 @@ $ v_1 space "error" arrow.long "error" quad ("E-AppErr2") $
 
 *新增定型规则*　$Gamma tack.r t : T$
 $ Gamma tack.r "error" : T quad ("T-Error") $
+]
 
 编写 `error` 的规则时，主要的设计抉择在于如何在操作语义中形式化“异常终止”。我们采取一种简便做法：直接让 `error` 本身作为中止程序的结果。规则 E-AppErr1 和 E-AppErr2 正是用来刻画这一行为的。E-AppErr1 表明，在试图将应用的左侧归约到值的过程中，一旦遇到项 `error`，就应立即以 `error` 作为该应用的结果。类似地，E-AppErr2 表明，在将应用的实参归约到值的过程中若遇到 `error`，也应放弃该应用，立即得出 `error`。
 
@@ -65,8 +67,7 @@ $ Gamma tack.r "error" : T quad ("T-Error") $
 
 在大多数支持异常的语言中，还可以在调用栈上安装*异常处理器*。抛出异常时，活动记录依次从调用栈中弹出，直到遇到异常处理器，随后转而由该处理器继续求值。换言之，异常起着非局部控制转移的作用，其目标是最近安装的异常处理器（即调用栈上最近的那个）。
 
-*图 14-2　错误处理*　对带错误的 $lambda_(arrow)$（图 14-1）的扩展。
-
+#rule-figure("14-2", [错误处理], [$-> "error" "try"$], basis: [扩展带错误的 $lambda_arrow$（图 14-1）])[
 *新增语法形式*　$t ::= dots bar.v "try" space t space "with" space t$（捕获错误）
 
 *新增求值规则*　$t arrow.long t'$
@@ -76,6 +77,7 @@ $ frac(t_1 arrow.long t'_1, "try" space t_1 space "with" space t_2 arrow.long "t
 
 *新增定型规则*　$Gamma tack.r t : T$
 $ frac(Gamma tack.r t_1 : T quad Gamma tack.r t_2 : T, Gamma tack.r "try" space t_1 space "with" space t_2 : T) quad ("T-Try") $
+]
 
 图 14-2 汇总了我们对异常处理器的形式化表述，它与 ML 和 Java 都很相似。表达式 `try t₁ with t₂` 的含义是：“返回 $t_1$ 的求值结果，除非它中止——此时转而求值处理器 $t_2$。”求值规则 E-TryV 表明，一旦 $t_1$ 归约到值 $v_1$，就可以丢弃 `try`，因为现在已经知道用不上它了。另一方面，E-TryError 表明，若对 $t_1$ 求值得到 `error`，就用 $t_2$ 取代整个 `try` 表达式并由此继续求值。E-Try 则告诉我们，在 $t_1$ 归约到值或 `error` 之前，只需继续对它求值，不要动 $t_2$。
 
@@ -89,8 +91,7 @@ $ frac(Gamma tack.r t_1 : T quad Gamma tack.r t_2 : T, Gamma tack.r "try" space 
 
 图 14-3 展示了如何扩充基本的异常处理构造，使每个异常都能携带一个值。该值的类型记作 $T_"exn"$。目前暂不限定这一类型的具体形态，下文将讨论几种可选方案。
 
-*图 14-3　携带值的异常*　对 $lambda_(arrow)$（图 9-1）的扩展。
-
+#rule-figure("14-3", [携带值的异常], [$->$ exceptions], basis: [扩展 $lambda_arrow$（图 9-1）])[
 *新增语法形式*　$t ::= dots bar.v "raise" space t bar.v "try" space t space "with" space t$（抛出异常，处理异常）
 
 *新增求值规则*　$t arrow.long t'$
@@ -105,6 +106,7 @@ $ frac(t_1 arrow.long t'_1, "try" space t_1 space "with" space t_2 arrow.long "t
 *新增定型规则*　$Gamma tack.r t : T$
 $ frac(Gamma tack.r t_1 : T_"exn", Gamma tack.r "raise" space t_1 : T) quad ("T-Exn") $
 $ frac(Gamma tack.r t_1 : T quad Gamma tack.r t_2 : T_"exn" arrow T, Gamma tack.r "try" space t_1 space "with" space t_2 : T) quad ("T-Try") $
+]
 
 原子项 `error` 由项构造子 `raise t` 取代，其中 $t$ 是要传给异常处理器的附加信息。`try` 的语法维持原样，而 `try t₁ with t₂` 中的处理器 $t_2$ 现在被解释为一个以附加信息为参数的*函数*。求值规则 E-TryRaise 实现这一行为：它从主体 $t_1$ 抛出的 `raise` 中取出附加信息，传给处理器 $t_2$。E-AppRaise1 和 E-AppRaise2 让异常穿过应用向外传播，与图 14-1 中的 E-AppErr1 和 E-AppErr2 类似。不过，这两条规则只允许传播附加信息已经是值的异常；若在求值 `raise` 时其附加信息本身还需进一步求值，这两条规则便不适用，迫使我们先用 E-Raise 对附加信息求值。如果在求值某个异常欲携带的附加信息*期间*又抛出了异常，E-RaiseRaise 就将内层异常向外传播。E-TryV 告诉我们，与 §14.2 一样，一旦主体归约到值，就可以丢弃 `try`。E-Try 则要求求值器继续处理 `try` 的主体，直到它成为值或 `raise`。
 

@@ -1,3 +1,5 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 = 第 13 章　引用 <tapl-13>
 
 至此，我们已经考察了多种*纯*语言特性，包括函数抽象、数和布尔值等基本类型，以及记录和变体等结构化类型。这些特性构成了绝大多数程序设计语言的骨架——无论是 Haskell 一类纯函数式语言、ML 一类“大体上是函数式”的语言、C 一类命令式语言，还是 Java 一类面向对象语言。
@@ -337,17 +339,16 @@ $ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma ta
 
 图 13-1 汇总了带引用的简单类型 λ 演算的定型规则（同时列出语法与求值规则以便查阅）。
 
-*图 13-1　引用*　扩展了带 `Unit` 的 $lambda_(arrow)$（图 9-1 和图 11-2）。
-
-*语法*
-
-#syntax-terms
-#table(columns: (auto, auto), stroke: none, align: left,
-  [$v ::= $], [值], [$lambda x : T.t$], [抽象值], [`unit`], [常量 `unit`], [$l$], [存储位置],
-  [$T ::= $], [类型], [$T arrow T$], [函数类型], [`Unit`], [单位类型], [`Ref` $T$], [引用单元类型],
-  [$Gamma ::= $], [上下文], [$emptyset$], [空上下文], [$Gamma, x : T$], [项变量绑定],
-  [$mu ::= $], [存储], [$emptyset$], [空存储], [$mu, l = v$], [位置绑定],
-  [$Sigma ::= $], [存储定型], [$emptyset$], [空存储定型], [$Sigma, l : T$], [位置定型],
+#rule-figure("13-1", [引用], [$-> "Unit" "Ref"$], basis: [扩展带 `Unit` 的 $lambda_arrow$（图 9-1 和图 11-2）], breakable: true)[
+#section[语法]
+#grammar(
+  ($t$, [项：], (($x$, [变量]), ($lambda x : T . t$, [抽象]), ($t thin t$, [应用]), ($"unit"$, [常量 unit]),
+    ($"ref" t$, [创建引用]), ($!t$, [解引用]), ($t := t$, [赋值]), ($l$, [存储位置]))),
+  ($v$, [值：], (($lambda x : T . t$, [抽象值]), ($"unit"$, [常量 unit]), ($l$, [存储位置]))),
+  ($T$, [类型：], (($T -> T$, [函数类型]), ($"Unit"$, [单元类型]), ($"Ref" T$, [引用单元类型]))),
+  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]))),
+  ($mu$, [存储：], (($emptyset$, [空存储]), ($mu, l = v$, [位置绑定]))),
+  ($Sigma$, [存储定型：], (($emptyset$, [空存储定型]), ($Sigma, l : T$, [位置定型]))),
 )
 
 *求值*　$t bar.v mu arrow.long t' bar.v mu'$
@@ -373,6 +374,7 @@ $ frac(Sigma(l) = T_1, Gamma bar.v Sigma tack.r l : "Ref" space T_1) quad ("T-Lo
 $ frac(Gamma bar.v Sigma tack.r t_1 : T_1, Gamma bar.v Sigma tack.r "ref" space t_1 : "Ref" space T_1) quad ("T-Ref") $
 $ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11, Gamma bar.v Sigma tack.r !t_1 : T_11) quad ("T-Deref") $
 $ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma tack.r t_2 : T_11, Gamma bar.v Sigma tack.r t_1 := t_2 : "Unit") quad ("T-Assign") $
+]
 
 == 13.5　安全性 <tapl-13-5>
 

@@ -21,7 +21,7 @@
   body
 })
 
-#let rule-figure(number, caption, title, basis: none, body) = context {
+#let rule-figure(number, caption, title, basis: none, breakable: false, body) = context {
   let caption-text = [图 #number　#caption]
   if target() == "html" {
     html.elem("div", attrs: (class: "rule-box rule-figure"), {
@@ -33,10 +33,11 @@
       html.elem("p", attrs: (class: "figure-caption"), caption-text)
     })
   } else {
-    block(breakable: false, width: 100%, above: 1.6em, below: 1.6em, {
+    // 原书中跨页的长图（如图 13-1）可设 breakable: true。
+    block(breakable: breakable, width: 100%, above: 1.6em, below: 1.6em, {
       set par(justify: false)
       show math.equation.where(block: true): set block(above: 0.75em, below: 0.75em)
-      block(width: 100%, stroke: (top: 1pt, bottom: 0.5pt), inset: (top: 5pt, bottom: 8pt), {
+      block(breakable: breakable, width: 100%, stroke: (top: 1pt, bottom: 0.5pt), inset: (top: 5pt, bottom: 8pt), {
         grid(columns: (auto, 1fr), column-gutter: 1em,
           strong(title),
           align(right, text(size: 0.9em, basis)))

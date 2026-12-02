@@ -20,7 +20,7 @@ S-Refl 的结论同样与其他子类型规则的结论重叠。这带来的问�
 
 == 16.1　算法式子类型 <tapl-16-1>
 
-#let rc(a, c, i, n) = $lr(\{overline(#a : #c)^(#i in 1 dots #n)\})$
+#let rc(a, c, i, n) = $lr(\{#a : #c^(#i in 1 dots #n)\})$
 #let recsub(a) = $frac(lr(\{l_1,dots,l_n\}) subset.eq lr(\{k_1,dots,k_m\}) quad k_j = l_i => #a S_j "<:" T_i, #a rc(k_j,S_j,j,m) "<:" rc(l_i,T_i,i,n))$
 #let alg = text("⊢▶")
 
