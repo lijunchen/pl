@@ -76,6 +76,9 @@ def prepare(project):
         body = re.sub(LABEL, r'#html.elem("span", attrs: (id: "\1"))[]', body)
         body = re.sub(r"^\$ (.+?) \$$", format_rules, body, flags=re.MULTILINE)
         body = body.replace('#import "figures/drawing.typ": fit', '#import "style.typ": web-figure as fit')
+        if name == "book-index":
+            # #h(1em) indents a sub-entry in the PDF; HTML drops it, so mark the entry instead.
+            body = re.sub(r"^#h\(1em\)", '#html.elem("span", attrs: (class: "idx-sub"))[]', body, flags=re.M)
         page(name, body)
 
     return groups
@@ -290,6 +293,8 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         levels = "[2-6]" if groups else "3"
         content = re.sub(rf'<h({levels})\b([^>]*)>(.*?)</h\1>', section_link, content, flags=re.S)
         content = decorate(content, "tapl" if groups else "mpri")
+        if name == "book-index":
+            content = f'<div class="book-index">{content}</div>'
         plain = re.sub("<[^>]+>", "", labels[name]).strip()
         nav = [catalog, contents]
         if i:

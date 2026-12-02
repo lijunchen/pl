@@ -378,3 +378,8 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .note-pop .math-ink svg { display: inline-block !important; vertical-align: middle; }
 :is(.book-sidebar, .book-contents) span.tapl-math svg { display: inline-block !important; vertical-align: middle; }
 :is(.book-sidebar, .book-contents) .math-ink svg [fill="#000000"] { fill: currentColor; }
+
+/* The index: one line per entry, set compactly in two columns on wide screens. */
+.book-index > p { margin: .1em 0; line-height: 1.55; }
+@media (min-width: 60rem) { .book-index { columns: 2; column-gap: 2.5rem; } .book-index > h2, .book-index > p:first-of-type { column-span: all; } }
+.book-index > p:has(> .idx-sub) { padding-inline-start: 1.6em; font-size: .96em; }
