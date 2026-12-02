@@ -162,7 +162,7 @@ main { position: relative; overflow-x: auto; }
 /* Epigraphs. */
 .sl-markdown-content blockquote {
   margin: 2em 0 .2em; padding: .2em 0 .2em 1.2em;
-  border-inline-start: 2px solid var(--rule); font-style: italic; color: var(--ink);
+  border-inline-start: 2px solid var(--rule); font-family: var(--sans); color: var(--ink);
 }
 .sl-markdown-content blockquote + p { margin-top: .2em; padding-inline-start: 1.2em; color: var(--muted); font-size: .92em; }
 
