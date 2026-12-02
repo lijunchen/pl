@@ -107,7 +107,7 @@ def build_tapl(project, output):
         head, body = compile_chapter(project / f"{name}.typ")
         chapters[name] = body
     render_reader(head, chapters, "类型与程序设计语言", "Benjamin C. Pierce 著 · 中文译稿",
-                  output, groups=groups)
+                  output, groups=groups, premise="Types and Programming Languages", tag="TAPL")
     return groups.keys()
 
 
@@ -154,15 +154,69 @@ def build_mpri(project, output):
     for name, body in chapters.items():
         chapters[name] = re.sub(r'<a data-mpri-target="([^"]+)" data-mpri-mode="([^"]+)">(.*?)</a>',
                                 resolve, body, flags=re.S)
-    render_reader(head, chapters, "程序设计语言的类型系统", "Didier Rémy · MPRI 讲义", output)
+    render_reader(head, chapters, "程序设计语言的类型系统", "Didier Rémy · MPRI 讲义", output,
+                  premise="Type systems for programming languages", tag="MPRI")
 
 
-def render_reader(head, chapters, title, credit, output, groups=None):
+CLAIM_KINDS = {
+    "习题": "exercise", "解": "solution", "证明": "proof",
+    "定理": "theorem", "引理": "theorem", "命题": "theorem", "推论": "theorem", "事实": "theorem", "公理": "theorem",
+    "定义": "definition", "例": "example", "注记": "remark", "说明": "remark",
+}
+CLAIM_LABEL = re.compile(r"(?:[A-Z]?[\d.]+[\s　])?(" + "|".join(CLAIM_KINDS) + r")(?=[\s　〔（(：:，,]|\d|$)")
+
+
+def claim_kind(label):
+    """Classify a statement by the keyword that opens its bold label (e.g. "9.3.1　引理〔…〕")."""
+    match = CLAIM_LABEL.match(label.strip())
+    if not match:
+        return None
+    if re.match(r"习题.{0,12}的解答", label.strip()):
+        return "solution"
+    return CLAIM_KINDS[match[1]]
+
+
+def decorate(content, book):
+    """Add the theme's hooks: claim kinds, figure boxes, chapter and section numbers."""
+    def label(match):
+        return re.sub(r"<[^>]+>", "", match.string[match.start():match.start() + 400])
+
+    def block(match):
+        if match["div"]:
+            kind = claim_kind(label(match))
+            if kind:
+                cls = f'claim claim-{kind}'
+            elif book == "tapl" and match["p"]:
+                cls = "rule-box"
+            else:
+                return match[0]
+            return f'<div class="{cls}">' + match[0][len("<div>"):]
+        kind = claim_kind(label(match))
+        if not kind:
+            return match[0]
+        return f'<p class="claim claim-{kind}">' + match[0][len("<p>"):]
+
+    content = re.sub(r"(?P<div><div>(?P<p><p>)?(?:<strong>|<div>))"
+                     r"|<p><strong>", block, content)
+
+    def chapter(match):
+        attrs, number, rest = match.groups()
+        if number.isdigit():
+            number = f"第 {number} 章"
+        return (f'<h2{attrs}><span class="chapter-number">{number}</span>'
+                f'<span class="chapter-title">{rest}</span></h2>')
+
+    content = re.sub(r"<h2([^>]*)>(第 \d+ 章|附录 [A-Z]|\d+)[\s　]+(.*?)</h2>", chapter, content,
+                     count=1, flags=re.S)
+    return re.sub(r"<h([34])([^>]*)>([A-Z]?\d+(?:\.\d+)+)[\s　]+",
+                  r'<h\1\2><span class="section-number">\3</span>', content)
+
+
+def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag=""):
     output.mkdir(parents=True, exist_ok=True)
-    for css in ("reader.css", "mpri.css"):
-        shutil.copy(TEMPLATE / css, output)
-    head = head.replace("</head>", '<link rel="stylesheet" href="reader.css">'
-                        '<link rel="stylesheet" href="mpri.css"></head>')
+    shutil.copy(TEMPLATE / "reader.css", output)
+    head = head.replace("</head>", '<meta name="color-scheme" content="light dark">'
+                        '<link rel="stylesheet" href="reader.css"></head>')
 
     def toc_label(heading):
         # Keep semantic math (including superscripts) in navigation labels.
@@ -221,6 +275,7 @@ def render_reader(head, chapters, title, credit, output, groups=None):
 
         levels = "[2-6]" if groups else "3"
         content = re.sub(rf'<h({levels})\b([^>]*)>(.*?)</h\1>', section_link, content, flags=re.S)
+        content = decorate(content, "tapl" if groups else "mpri")
         plain = re.sub("<[^>]+>", "", labels[name]).strip()
         nav = [catalog, contents]
         if i:
@@ -228,8 +283,11 @@ def render_reader(head, chapters, title, credit, output, groups=None):
         if i + 1 < len(names):
             nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
         page(name, plain + " · " + title, "".join(nav), content, "".join(sections))
-    page("index", title, catalog, f"<h1>{title}</h1><p>{credit}</p>"
-         + chapter_items())
+    # The title page reads as an inference rule: the original title over the bar, the translation below.
+    page("index", title, catalog,
+         f'<header class="book-title"><div class="inference-head"><p class="premise" lang="en">{premise}</p>'
+         f'<h1>{title}</h1></div><span class="rule-name">{tag}</span><p class="credit">{credit}</p></header>'
+         f'<div class="book-contents">{chapter_items()}</div>')
 
 
 def main():
