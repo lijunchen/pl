@@ -262,7 +262,7 @@ Damas 和 Milner 类型系统的类型推断有两种可能的表述：一种是
 
 Milner 的算法 $cal(J)$ 接受一对 $Gamma tack a$，产生一个类型 $tau$，并使用两个全局变量 $cal(V)$ 和 $theta$。变量 $cal(V)$ 保存着无限多个可供取用的_新鲜类型变量_；$theta$ 是一个（以类型代换类型变量的）_幂等代换_，初始为恒等代换。原语 #sf[fresh] 定义为：
 $
-  fresh-kw quad = quad sans("do") alpha in cal(V); quad sans("do") cal(V) <- cal(V) wo {alpha}; quad sans("return") alpha
+  #fresh-kw quad = quad sans("do") alpha in cal(V); quad sans("do") cal(V) <- cal(V) wo {alpha}; quad sans("return") alpha
 $
 算法 $cal(J)$ 以单子风格在#ref(<fig-algoj>) 中给出。该算法把等式的_生成_与_求解_混在一起。缺乏模块化带来若干弱点：证明更困难；正确性与效率的考虑没有清楚地分开（如果照字面实现，该算法在实践中是指数级的）；每添加一个语言构造都要重复处理等式求解；推广（例如引入子类型）也不容易。此外，算法 $cal(J)$ 使用的是_代换_，而不是_约束_。代换只是合一约束的 solved form 的一种近似表示。使用代换意味着使用 #emph[most general unifier]（MGU）、_复合_和
 _限制_。使用约束意味着使用_等式_、_合取_和_存在量化_。
@@ -271,14 +271,14 @@ _限制_。使用约束意味着使用_等式_、_合取_和_存在量化_。
   #set align(left)
   $
     cal(J)(Gamma tack x) & = kl forall alpha_1 dots alpha_n. tau = Gamma(x) \
-    & quad sans("do") alpha'_1, dots, alpha'_n = fresh-kw, dots, fresh-kw \
+    & quad sans("do") alpha'_1, dots, alpha'_n = #fresh-kw, dots, #fresh-kw \
     & quad sans("return") [alpha_i |-> alpha'_i]_(i=1)^n (tau) quad #emph[– 取一个新鲜实例] \
-    cal(J)(Gamma tack lambda x. a_1) & = sans("do") alpha = fresh-kw \
+    cal(J)(Gamma tack lambda x. a_1) & = sans("do") alpha = #fresh-kw \
     & quad sans("do") tau_1 = cal(J)(Gamma; x : alpha tack a_1) \
     & quad sans("return") alpha -> tau_1 quad #emph[– 构成箭头类型] \
     cal(J)(Gamma tack a_1 space a_2) & = sans("do") tau_1 = cal(J)(Gamma tack a_1) \
     & quad sans("do") tau_2 = cal(J)(Gamma tack a_2) \
-    & quad sans("do") alpha = fresh-kw \
+    & quad sans("do") alpha = #fresh-kw \
     & quad sans("do") theta <- sans("mgu")(theta(tau_1) = theta(tau_2 -> alpha)) compose theta \
     & quad sans("return") alpha quad #emph[– 求解] tau_1 = tau_2 -> alpha \
     cal(J)(Gamma tack kl x = a_1 ki a_2) & = sans("do") tau_1 = cal(J)(Gamma tack a_1) \
