@@ -1,4 +1,5 @@
 #import "figures/drawing.typ": fit
+#import "figures/rules.typ": rule-figure, section
 #import "figures/proofs.typ"
 #import "figures/reductions.typ"
 
@@ -417,21 +418,13 @@ let rec typeof ctx t = match t with
 
 *11.8.2　解*<tapl-sol-11-8-2>　为记录模式加入类型的一种方案汇总于图 A-1。一般化 `let` 构造的定型规则 T-Let 引用了一个独立的“模式定型”关系：从算法角度看，它接收一个模式和一个类型，成功时返回一个上下文，为模式中的变量给出适当的绑定。T-Let 在对主体 $t_2$ 作类型检查时，将这个上下文添加到当前上下文 $Gamma$ 中。（我们始终假定，同一记录模式的不同字段所绑定的变量集合两两不交。）
 
-#block(stroke: 0.5pt, inset: 8pt, width: 100%)[
-*有类型的记录模式*（扩充图 11-8）
-
-模式定型规则
-
-$ tack.r x:T => x:T quad "(P-Var)" $
-$ frac("对每个" i quad tack.r p_i:T_i => Delta_i,
-tack.r {l_1=p_1,…,l_n=p_n}:{l_1:T_1,…,l_n:T_n} => (Delta_1,…,Delta_n)) quad "(P-Rcd)" $
-
-新增定型规则　$Gamma tack.r t:T$
-
-$ frac(Gamma tack.r t_1:T_1 quad tack.r p:T_1 => Delta quad (Gamma,Delta) tack.r t_2:T_2,
-Gamma tack.r "let" p=t_1 "in" t_2:T_2) quad "(T-Let)" $
+#rule-figure("A-1", [有类型的记录模式], [$-> {} "let" p$（有类型）], basis: [扩展图 11-8])[
+#section[模式定型规则][$tack p : T => Delta$]
+$ tack x : T => x : T quad ("P-Var") $
+$ frac("对每个" i quad tack p_i : T_i => Delta_i, tack {l_i = p_i^(i in 1..n)} : {l_i : T_i^(i in 1..n)} => Delta_1"," dots"," Delta_n) quad ("P-Rcd") $
+#section[新增定型规则][$Gamma tack t : T$]
+$ frac(Gamma tack t_1 : T_1 quad tack p : T_1 => Delta quad Gamma"," Delta tack t_2 : T_2, Gamma tack "let" p = t_1 "in" t_2 : T_2) quad ("T-Let") $
 ]
-#align(center)[*图 A-1　有类型的记录模式*]
 
 也可以稍加改进，允许模式只提到被匹配的值实际提供的一部分字段，即 ${l_1,…,l_n} subset.eq {k_1,…,k_m}$：#footnote[图 A-1 的 P-Rcd 须与图 11-8 的匹配规则一样，要求两边字段标签和顺序相同；原书结论误用了两套标签和下标。P-Rcd′ 则允许按标签选取字段，原书结论中的 $in$ 应为类型判断的冒号。若采用 P-Rcd′，运行时的 M-Rcd 也须相应地按模式中的标签查找字段。]
 
@@ -1841,7 +1834,7 @@ Martin Hofmann 帮我推导出了这个例子。Katiyar 和 Sankar（1992）也�
 
 *28.7.1　解*<tapl-sol-28-7-1>　函数 $R_(X, Gamma)$ 和 $L_(X, Gamma)$ 分别将类型映到其不含 $X$ 的最小超类型和最大子类型，定义见图 A-2。（为避免繁杂，图中略去下标 $X$ 与 $Gamma$。）两者定义中的附加条件不同：每逢 $L$ 出现，都须检验它是否有定义（记为 $L(T) != "fail"$）；而得益于 `Top` 类型的存在，$R$ 总是有定义的。这些定义的正确性证明见 Ghelli 和 Pierce（1998）。
 
-#block(inset: 7pt, stroke: .4pt)[
+#rule-figure("A-2", [给定类型的不含 $X$ 的最小超类型和最大子类型], [])[
 #set par(justify: false)
 #table(columns: (auto,1fr,1fr), stroke: (bottom: 0.25pt),
 table.header([*输入*], [*$R$ 的结果*], [*$L$ 的结果*]),
@@ -1852,7 +1845,6 @@ table.header([*输入*], [*$R$ 的结果*], [*$L$ 的结果*]),
 [$Y != X$], [返回 $Y$。], [返回 $Y$。],
 [$"Top"$], [返回 `Top`。], [返回 `Top`。])
 ]
-#align(center)[*图 A-2　给定类型的不含 $X$ 的最小超类型和最大子类型*]
 
 *28.7.2　解*<tapl-sol-28-7-2>　证明 full 版本的有界存在类型不可判定的一种简便方法（出自 Ghelli 和 Pierce，1998），是给出翻译 $⟦"—"⟧$，把 full $F_(<:)$ 的子类型问题映到只含存在类型的系统，使得 $Gamma tack.r S "<:" T$ 在 $F_(<:)$ 中可证，当且仅当 $⟦Gamma tack.r S "<:" T⟧$ 在存在类型系统中可证。该编码在类型上定义如下：
 

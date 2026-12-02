@@ -162,9 +162,10 @@ $ frac(Gamma"," X "<:" T tack t_2 : T_2, Gamma tack lambda X "<:" T.t_2 : forall
 
 $ frac(Gamma tack t_1 : forall X "<:" T_(11).T_(12) quad Gamma tack T_2 "<:" T_(11), Gamma tack t_1 [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
 
-*图 26-2　有界量化的 full 变体，扩充图 26-1 的 $F_(<:)$*
-
+#rule-figure("26-2", [“full”有界量化], [$-> forall "<:" "Top"$ full], basis: [扩展 $F_(<:)$（图 26-1）])[
+#section[新增子类型规则][$Gamma tack S "<:" T$]
 $ frac(Gamma tack T_1 "<:" S_1 quad Gamma"," X "<:" T_1 tack S_2 "<:" T_2, Gamma tack forall X "<:" S_1.S_2 "<:" forall X "<:" T_1.T_2) quad ("S-All") $
+]
 
 === full $F_(<:)$
 
