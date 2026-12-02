@@ -54,29 +54,22 @@ $ frac(Gamma tack t_1 : forall X "::" K_(11).T_(12) quad Gamma tack T_2 "::" K_(
 $ frac(Gamma tack t : S quad S equiv T quad Gamma tack T "::" *, Gamma tack t : T) quad ("T-Eq") $
 ]
 
-*图 30-2　高阶存在类型，扩充图 30-1 与图 24-1*
-
-```
-新增类型　T ::= … | {∃X::K,T}                       存在类型
-
-求值　t ⟶ t′
-let {X,x}=({*T₁₁,v₁₂} as T₁) in t₂
-  ⟶ [X ↦ T₁₁][x ↦ v₁₂]t₂                          (E-UnpackPack)
-t₁₂ ⟶ t₁₂′
-  ⇒ {*T₁₁,t₁₂} as T₁ ⟶ {*T₁₁,t₁₂′} as T₁          (E-Pack)
-
-kinding　Γ ⊢ T :: K
-Γ,X::K₁ ⊢ T₂::* ⇒ Γ ⊢ {∃X::K₁,T₂}::*               (K-Some)
-
-类型等价　S ≡ T
-S₂ ≡ T₂ ⇒ {∃X::K₁,S₂} ≡ {∃X::K₁,T₂}                 (Q-Some)
-
-定型　Γ ⊢ t : T
-Γ ⊢ t₂:[X ↦ U]T₂, Γ ⊢ {∃X::K₁,T₂}::*, Γ ⊢ U::K₁
-  ⇒ Γ ⊢ {*U,t₂} as {∃X::K₁,T₂} : {∃X::K₁,T₂}       (T-Pack)
-Γ ⊢ t₁:{∃X::K₁₁,T₁₂}, Γ,X::K₁₁,x:T₁₂ ⊢ t₂:T₂, X ∉ FV(T₂)
-  ⇒ Γ ⊢ let {X,x}=t₁ in t₂ : T₂                    (T-Unpack)
-```
+#rule-figure("30-2", [高阶存在类型], [$-> forall exists arrow.r.double$], basis: [扩展 $F_omega$（图 30-1）与图 24-1])[
+#section[新增语法形式]
+#grammar(
+  ($T$, [类型：], (($dots.h$, []), (${exists X :: K, T}$, [存在类型]))),
+)
+#section[新增求值规则][$t --> t'$]
+$ "let" {X, x} = ({* T_11, v_12} "as" T_1) "in" t_2 --> [X |-> T_11][x |-> v_12] t_2 quad ("E-UnpackPack") $
+$ frac(t_12 --> t'_12, {* T_11, t_12} "as" T_1 --> {* T_11, t'_12} "as" T_1) quad ("E-Pack") $
+#section[新增 kinding 规则][$Gamma tack T :: K$]
+$ frac(Gamma"," X :: K_1 tack T_2 :: *, Gamma tack {exists X :: K_1, T_2} :: *) quad ("K-Some") $
+#section[新增类型等价规则][$S equiv T$]
+$ frac(S_2 equiv T_2, {exists X :: K_1, S_2} equiv {exists X :: K_1, T_2}) quad ("Q-Some") $
+#section[新增定型规则][$Gamma tack t : T$]
+$ frac(Gamma tack t_2 : [X |-> U] T_2 quad Gamma tack {exists X :: K_1, T_2} :: * quad Gamma tack U :: K_1, Gamma tack {* U, t_2} "as" {exists X :: K_1, T_2} : {exists X :: K_1, T_2}) quad ("T-Pack") $
+$ frac(Gamma tack t_1 : {exists X :: K_11, T_12} quad Gamma"," X :: K_11"," x : T_12 tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X, x} = t_1 "in" t_2 : T_2) quad ("T-Unpack") $
+]
 
 == 30.2　例子 <tapl-30-2>
 

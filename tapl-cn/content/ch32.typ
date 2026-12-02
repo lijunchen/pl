@@ -1,3 +1,5 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 = 第 32 章　案例研究：纯函数式对象 <tapl-32>
 
 最后一个案例研究继续发展*存在对象模型*。§24.2 曾简要介绍这一模型，说明了如何将存在包视作简单对象，并将这种抽象风格的性质与用存在类型实现传统抽象数据类型的做法加以对比。本章借助前几章建立的工具（类型算子与高阶子类型），再加上 §32.7 将引入的一项新特性——*多态更新*，把这些简单的存在对象扩展为一套编程手法，使其具备完备面向对象编程的灵活性，包括类与继承。#footnote[本章的例子均为带记录（图 11-7）、数（图 8-2）和多态更新（图 32-1）的 $F^omega_(<:)$ 项（图 31-1）。配套的 OCaml 实现为 `fullupdate`。]
@@ -302,36 +304,28 @@ s←x={a=8} : {x:{a:Nat,b:Nat},y:Bool}
 
 问题源于在 `x` 字段上使用深度子类型推导出 `{x:{a:Nat,b:Nat},y:Bool} <: {x:{a:Nat}}`。对于可能被更新的字段，不应允许深度子类型；只需采用一个简便办法——给这类字段加上特殊标记 `#`——就能做到这一点。
 
-*图 32-1　多态更新，基于带记录（图 11-7）的 $F_(<:)$（图 26-1）*
-
-```
-t ::= … | {ιᵢ lᵢ=tᵢ | i∈1..n} | t←l=t       记录与字段更新
-T ::= … | {ιᵢ lᵢ:Tᵢ | i∈1..n}                记录类型
-ι ::= #（不变，可更新）| 空（协变，固定）
-
-求值规则　t ⟶ t′
-t₁ ⟶ t₁′  ⇒  t₁←lᵢ=t₂ ⟶ t₁′←lᵢ=t₂
-t₂ ⟶ t₂′  ⇒  v₁←lᵢ=t₂ ⟶ v₁←lᵢ=t₂′
-{ιⱼ lⱼ=vⱼ | j∈1..n}←lᵢ=v
-  ⟶ {ιⱼ lⱼ=vⱼ | 1≤j<i, ιᵢ lᵢ=v, ιₖ lₖ=vₖ | i<k≤n}    (E-UpdateV)
-{ιᵢ lᵢ=vᵢ | i∈1..n}.lⱼ ⟶ vⱼ                           (E-ProjRcd)
-tⱼ ⟶ tⱼ′ ⇒
-  {ιᵢ lᵢ=vᵢ | 1≤i<j, ιⱼ lⱼ=tⱼ, ιₖ lₖ=tₖ | j<k≤n}
-  ⟶ {ιᵢ lᵢ=vᵢ | 1≤i<j, ιⱼ lⱼ=tⱼ′, ιₖ lₖ=tₖ | j<k≤n}     (E-Rcd)
-
-子类型规则
-Γ ⊢ {ιᵢ lᵢ:Tᵢ | i∈1..n+k} <: {ιᵢ lᵢ:Tᵢ | i∈1..n}     (S-RcdWidth)
-每个 i 均有 Γ ⊢ Sᵢ <: Tᵢ，且 ιᵢ=# 时有 Γ ⊢ Tᵢ <: Sᵢ
- ⇒ Γ ⊢ {ιᵢ lᵢ:Sᵢ | i∈1..n} <: {ιᵢ lᵢ:Tᵢ | i∈1..n}    (S-RcdDepth)
-Γ ⊢ {… #lᵢ:Sᵢ …} <: {… lᵢ:Sᵢ …}                       (S-RcdVariance)
-
-定型规则
-每个 i 均有 Γ ⊢ tᵢ:Tᵢ
- ⇒ Γ ⊢ {ιᵢ lᵢ=tᵢ | i∈1..n} : {ιᵢ lᵢ:Tᵢ | i∈1..n}     (T-Rcd)
-Γ ⊢ t₁:{ιᵢ lᵢ:Tᵢ | i∈1..n} ⇒ Γ ⊢ t₁.lⱼ:Tⱼ             (T-Proj)
-Γ ⊢ r:R, Γ ⊢ R <: {#lⱼ:Tⱼ}, Γ ⊢ t:Tⱼ
- ⇒ Γ ⊢ r←lⱼ=t : R                                     (T-Update)
-```
+#rule-figure("32-1", [多态更新], [$-> forall "<:" "Top" {} <-$], basis: [基于带记录（图 11-7）的 $F_(<:)$（图 26-1）], breakable: true)[
+#section[新增语法形式]
+#grammar(
+  ($t$, [项：], (($dots.h$, []), (${iota_i thin l_i = t_i^(i in 1..n)}$, [记录]), ($t <- l = t$, [字段更新]))),
+  ($T$, [类型：], (($dots.h$, []), (${iota_i thin l_i : T_i^(i in 1..n)}$, [记录类型]))),
+  ($iota$, [变性标签：], (($\#$, [不变（可更新）字段]), ([（省略）], [协变（固定）字段]))),
+)
+#section[新增求值规则][$t --> t'$]
+$ {iota_j thin l_j = v_j^(j in 1..n)} <- l_i = v --> {iota_j thin l_j = v_j^(j in 1..i-1)"," iota_i thin l_i = v"," iota_k thin l_k = v_k^(k in i+1..n)} quad ("E-UpdateV") $
+$ frac(t_1 --> t'_1, t_1 <- l_i = t_2 --> t'_1 <- l_i = t_2) $
+$ frac(t_2 --> t'_2, v_1 <- l_i = t_2 --> v_1 <- l_i = t'_2) $
+$ {iota_i thin l_i = v_i^(i in 1..n)}.l_j --> v_j quad ("E-ProjRcd") $
+$ frac(t_j --> t'_j, {iota_i thin l_i = v_i^(i in 1..j-1)"," iota_j thin l_j = t_j"," iota_k thin l_k = t_k^(k in j+1..n)} --> {iota_i thin l_i = v_i^(i in 1..j-1)"," iota_j thin l_j = t'_j"," iota_k thin l_k = t_k^(k in j+1..n)}) quad ("E-Rcd") $
+#section[新增子类型规则][$Gamma tack S "<:" T$]
+$ Gamma tack {iota_i thin l_i : T_i^(i in 1..n+k)} "<:" {iota_i thin l_i : T_i^(i in 1..n)} quad ("S-RcdWidth") $
+$ frac("对每个" i quad Gamma tack S_i "<:" T_i quad "若" iota_i = \#"，则" Gamma tack T_i "<:" S_i, Gamma tack {iota_i thin l_i : S_i^(i in 1..n)} "<:" {iota_i thin l_i : T_i^(i in 1..n)}) quad ("S-RcdDepth") $
+$ Gamma tack {dots \# l_i : S_i dots} "<:" {dots l_i : S_i dots} quad ("S-RcdVariance") $
+#section[新增定型规则][$Gamma tack t : T$]
+$ frac("对每个" i quad Gamma tack t_i : T_i, Gamma tack {iota_i thin l_i = t_i^(i in 1..n)} : {iota_i thin l_i : T_i^(i in 1..n)}) quad ("T-Rcd") $
+$ frac(Gamma tack t_1 : {iota_i thin l_i : T_i^(i in 1..n)}, Gamma tack t_1.l_j : T_j) quad ("T-Proj") $
+$ frac(Gamma tack r : R quad Gamma tack R "<:" {\# l_j : T_j} quad Gamma tack t : T_j, Gamma tack r <- l_j = t : R) quad ("T-Update") $
+]
 
 图 32-1 给出了这类“可更新记录”以及更新操作本身的规则。我们细化记录类型的语法，为每个字段附上一个*变性标签*，用以指明是否允许深度子类型：`#` 禁止在该字段上进行子类型变化，空字符串则允许（选用空字符串意味着无标记记录的行为与先前完全一致）。细化后的深度子类型规则 S-RcdDepth 仅在无标记字段上允许子类型变化。最后，新增的子类型规则 S-RcdVariance 允许将字段标记由 `#` 改为空字符串——换言之，“忘记”某个字段是可更新的。更新原语的定型规则要求被替换的字段带有 `#` 标记。规则 E-UpdateV 实现了两个操作数均为值时的更新步骤。#footnote[译注：依作者勘误，图中补入更新操作的两条同余规则，规定先求记录的值、再求新字段的值，随后才应用 E-UpdateV。配套程序 `fullupdate/core.ml` 的对应分支也须用 `when isval ctx v2` 检查新字段表达式是否已是值。]
 
