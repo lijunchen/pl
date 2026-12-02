@@ -472,7 +472,7 @@ nextBusinessDay = λw:Weekday.
           | <thursday=x>  ⇒ <friday=unit> as Weekday
           | <friday=x>    ⇒ <monday=unit> as Weekday;
 ```
-显然，这里使用的具体语法并不太便于读写此类程序。从 Pascal 起，有些语言为声明和使用枚举提供了专门语法；另一些语言，如 ML（参见 §11.10），则把枚举处理为变体的特例。
+显然，这里使用的具体语法并不太便于读写此类程序。从 Pascal 起，有些语言为声明和使用枚举提供了专门语法；另一些语言，如 ML（参见下文“变体与数据类型”），则把枚举处理为变体的特例。
 
 === 单字段变体
 
