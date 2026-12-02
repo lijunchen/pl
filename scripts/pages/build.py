@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL and MPRI readers with shiroa. Run from the repository root."""
+"""Build the Chinese TAPL and MPRI readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import html
@@ -41,26 +41,26 @@ def prepare(project):
     shutil.copy(TEMPLATE / "style.typ", project)
     shutil.copytree(SOURCE / "content/figures", project / "figures")
 
-    def page(name, title, body):
+    def page(name, body):
         header = '#import "style.typ": web, rule-row, rule\n'
         (project / f"{name}.typ").write_text(
-            header + f"#show: web.with({json.dumps(title, ensure_ascii=False)})\n" + body
+            header + "#show: web\n" + body
         )
 
     cover = main[main.index("#align(center)"):main.index("#outline")]
-    page("cover", "扉页", cover.replace("#pagebreak()", ""))
-    summary = ['#prefix-chapter("cover.typ")[扉页]']
+    page("cover", cover.replace("#pagebreak()", ""))
+    groups = {"cover": ""}
+    group = ""
     for line in main.splitlines():
         if line.startswith("= "):
-            summary.append(line)
+            group = line[2:]
         include = CHAPTER.fullmatch(line)
         if not include:
             continue
         path = include[1]
         body = chapters[path]
-        title = re.search(r"^= (.*?)(?: <[^>]+>)?$", body, re.MULTILINE)[1]
         name = chapter_name(Path(path))
-        summary.append(f'- #chapter("{name}.typ")[{title}]')
+        groups[name] = group
 
         def link(match):
             label = match[1]
@@ -72,59 +72,9 @@ def prepare(project):
         body = re.sub(LABEL, r'#html.elem("span", attrs: (id: "\1"))[]', body)
         body = re.sub(r"^\$ (.+?) \$$", format_rules, body, flags=re.MULTILINE)
         body = body.replace('#import "figures/drawing.typ": fit', '#import "style.typ": web-figure as fit')
-        page(name, title, body)
+        page(name, body)
 
-    (project / "book.typ").write_text(
-        '#import "@preview/shiroa:0.4.0": *\n#show: book\n'
-        '#book-meta(title: "类型与程序设计语言", language: "zh-CN", '
-        'authors: ("Benjamin C. Pierce",), summary: [\n' + "\n".join(summary) + "\n])"
-    )
-
-
-def polish(path):
-    text = path.read_text().replace('<html lang="en"', '<html lang="zh-CN"')
-    text = text.replace("</head>", '<link rel="stylesheet" href="assets/reader.css"></head>')
-    text = text.replace("On this page", "本章目录").replace("Skip to content", "跳至正文")
-    nav, body = text.split("<main>", 1)
-    nav = re.sub(r'<span id="tapl-[^"]+"></span>', "", nav)
-    destinations = {}
-
-    def heading_text(markup):
-        # Shiroa omits math from the fragment names in the section outline.
-        markup = re.sub(r"<(?:math|svg)\b.*?</(?:math|svg)>", "", markup, flags=re.S)
-        return " ".join(html.unescape(re.sub("<[^>]+>", "", markup)).split())
-
-    title = re.search(r"<h1>(.*?)</h1>", body, re.S)
-
-    def heading(match):
-        level, inner = match.groups()
-        name = heading_text(inner)
-        anchor = re.search(r'<span id="([^"]+)"></span>', inner)
-        target = anchor[1] if anchor else f"section-{len(destinations) + 1}"
-        destinations[name] = target
-        inner = re.sub(r'<span id="[^"]+"></span>', "", inner)
-        if level == "2" and title and name == heading_text(title[1]):
-            return f'<span id="{target}"></span>'
-        return f'<h{level} id="{target}">{inner}</h{level}>'
-
-    body = re.sub(r"<h([2-6])>(.*?)</h\1>", heading, body, flags=re.S)
-    nav = re.sub(r'href="#label-([^"]+)"',
-                 lambda m: f'href="#{destinations[heading_text(m[1])]}"', nav)
-    text = nav + "<main>" + body
-    lines = text.splitlines()
-    for i, line in enumerate(lines):
-        if '<div style="text-align:center">图' not in line:
-            continue
-        lines[i] = line.replace('style="text-align:center"', 'class="figure-caption"')
-        indent = len(line) - len(line.lstrip()) - 2
-        for j in range(i - 1, -1, -1):
-            if len(lines[j]) - len(lines[j].lstrip()) <= indent:
-                if lines[j].strip() == "<div>":
-                    lines[j] = lines[j].replace("<div>", '<div class="rule-figure">')
-                break
-    text = "\n".join(lines)
-
-    path.write_text(deduplicate_glyphs(text))
+    return groups
 
 
 def deduplicate_glyphs(text):
@@ -139,44 +89,75 @@ def deduplicate_glyphs(text):
     return text
 
 
-def render_mpri(args, project, output):
+def compile_chapter(entry, inputs=()):
+    command = ["typst", "compile", "--features", "html", "--format", "html"]
+    for value in inputs:
+        command.extend(["--input", value])
+    result = subprocess.run([*command, entry, "-"], capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"{entry.name}: {result.stderr}")
+    head, body = result.stdout.split("<body>", 1)
+    return head, body.split("</body>", 1)[0]
+
+
+def build_tapl(project, output):
+    groups = prepare(project)
+    chapters = {}
+    for name in groups:
+        head, body = compile_chapter(project / f"{name}.typ")
+        chapters[name] = body
+    render_reader(head, chapters, "类型与程序设计语言", "Benjamin C. Pierce 著 · 中文译稿",
+                  output, groups=groups)
+    return groups.keys()
+
+
+def build_mpri(project, output):
     source = Path("mpri-cn")
-    main = (source / "mpri-cn.typ").read_text()
+    paths = CHAPTER.findall((source / "mpri-cn.typ").read_text())
+    chapters = {}
+    targets = {}
+    counts = {}
+    rules = (TEMPLATE / "mpri.typ").read_text()
     shutil.copytree(source / "content", project / "content")
     shutil.copy(source / "common.typ", project)
-    lecture = (TEMPLATE / "mpri.typ").read_text()
-    for path in CHAPTER.findall(main):
+    entry = project / "chapter.typ"
+    for i, path in enumerate(paths, 1):
         name = Path(path).stem
-        lecture += f'\n#html.elem("hr", attrs: ("data-chapter": "{name}"))\n#include "{path}"\n'
-    (project / "lecture.typ").write_text(lecture)
-    title = "程序设计语言的类型系统"
-    (project / "book.typ").write_text(
-        '#import "@preview/shiroa:0.4.0": *\n#show: book\n'
-        f'#book-meta(title: "{title}", language: "zh-CN", authors: ("Didier Rémy",), summary: [\n'
-        '#prefix-chapter("lecture.typ")[目录]\n])'
-    )
-    rendered = project / output.name
-    build_book(args, project, rendered)
-    write_mpri_pages((rendered / "lecture.html").read_text(), title, output)
+        entry.write_text(f'{rules}\n#include "{path}"\n#chapter-index()')
+        head, body = compile_chapter(entry, ["mpri-chapters=true", f"chapter={i}",
+                                           f"counts={json.dumps(counts)}"])
+        index = re.search(r'<aside data-mpri-counts="([^"]+)">(.*?)</aside>', body, re.S)
+        if index is None:
+            raise ValueError(f"Typst did not export an index for {name}")
+        counts = json.loads(html.unescape(index[1]))
+        for key, number, prefix, anchor in re.findall(
+            r'<span data-id="([^"]+)" data-number(?:="([^"]*)")? data-prefix="([^"]*)"><a href="#([^"]+)">', index[2]
+        ):
+            if key in targets:
+                raise ValueError(f"Duplicate MPRI label {key}")
+            targets[key] = (f"{name}.html#{anchor}", number, prefix)
+        content = body[:index.start()] + body[index.end():]
+        chapters[name] = content.replace('<section role="doc-endnotes">',
+                                         '<section role="doc-endnotes"><h2>注释</h2>')
+
+    def resolve(match):
+        key, mode, text = match.groups()
+        if mode == "optional" and key not in targets:
+            return ""
+        url, number, prefix = targets[key]
+        if mode in ("number", "ref"):
+            if not number:
+                raise ValueError(f"Missing number for {key}")
+            text = number if mode == "number" else prefix + "&nbsp;" + number
+        return f'<a href="{url}">{text}</a>'
+
+    for name, body in chapters.items():
+        chapters[name] = re.sub(r'<a data-mpri-target="([^"]+)" data-mpri-mode="([^"]+)">(.*?)</a>',
+                                resolve, body, flags=re.S)
+    render_reader(head, chapters, "程序设计语言的类型系统", "Didier Rémy · MPRI 讲义", output)
 
 
-def write_mpri_pages(text, title, output):
-    head, body = text.split("<body>", 1)
-    body = body.split("</body>", 1)[0]
-    body, _, notes = body.partition('<section role="doc-endnotes">')
-    parts = re.split(r'<hr data-chapter="([\w-]+)">', body)
-    chapters = dict(zip(parts[1::2], parts[2::2]))
-    # Return each native endnote to the chapter containing its reference.
-    entries = dict(re.findall(r'<li id="([^"]+)">(.*?)</li>', notes, re.S))
-    for name, content in chapters.items():
-        refs = re.findall(r'role="doc-noteref"><a href="#([^"]+)">', content)
-        if refs:
-            local = "".join(f'<li id="{ref}">{entries.pop(ref)}</li>' for ref in refs)
-            chapters[name] += f'<section role="doc-endnotes"><h2>注释</h2><ul>{local}</ul></section>'
-    if entries:
-        raise ValueError("MPRI endnotes without a chapter reference")
-    owners = {anchor: name for name, content in chapters.items()
-              for anchor in re.findall(r' id="([^"]+)"', content)}
+def render_reader(head, chapters, title, credit, output, groups=None):
     output.mkdir(parents=True, exist_ok=True)
     for css in ("reader.css", "mpri.css"):
         shutil.copy(TEMPLATE / css, output)
@@ -188,12 +169,16 @@ def write_mpri_pages(text, title, output):
         label = re.sub(r'<span class="math-ink".*?</svg>\s*</span>', "", heading, flags=re.S)
         return re.sub(r'</?(?:span|a)\b[^>]*>', "", label)
 
-    labels = {name: toc_label(re.search(r"<h2[^>]*>(.*?)</h2>", content, re.S)[1])
+    labels = {name: "扉页" if name == "cover" else toc_label(re.search(r"<h2[^>]*>(.*?)</h2>", content, re.S)[1])
               for name, content in chapters.items()}
 
     def chapter_items(current=None, sections=""):
         items = []
+        group = ""
         for name, label in labels.items():
+            if groups and group != groups[name]:
+                group = groups[name]
+                items.append(f'<li class="part-title">{html.escape(group)}</li>')
             active = ' aria-current="page"' if name == current else ""
             children = f"<ul>{sections}</ul>" if active and sections else ""
             items.append(f'<li><a href="{name}.html"{active}>{label}</a>{children}</li>')
@@ -211,30 +196,31 @@ def write_mpri_pages(text, title, output):
                    'fitMenu(); desktop.addEventListener("change", fitMenu);</script></body></html>')
         (output / f"{name}.html").write_text(deduplicate_glyphs(markup))
 
-    catalog = '<a href="../">程序设计语言书目</a>'
+    catalog = '<a href="../index.html">程序设计语言书目</a>'
     contents = '<a href="index.html">全书目录</a>'
     names = list(chapters)
     for i, (name, content) in enumerate(chapters.items()):
-        # Keep SVG glyph references local. Only rewrite reader-facing links.
-        def chapter_link(match):
-            anchor = match[1]
-            owner = owners[anchor]
-            dest = "" if owner == name else owner + ".html"
-            return f'<a href="{dest}#{anchor}"'
-
-        content = re.sub(r'<a href="#([^"]+)"', chapter_link, content)
         sections = []
 
         def section_link(match):
-            attrs, heading = match.groups()
+            level, attrs, heading = match.groups()
             existing = re.search(r' id="([^"]+)"', attrs)
-            anchor = existing[1] if existing else f"mpri-section-{len(sections) + 1}"
-            sections.append(f'<li><a href="#{anchor}">{toc_label(heading)}</a></li>')
+            mark = re.search(r'<span id="(tapl-[^"]+)"></span>', heading)
+            anchor_ref = existing or mark
+            prefix = "section" if groups else "mpri-section"
+            anchor = anchor_ref[1] if anchor_ref else f"{prefix}-{len(sections) + 1}"
+            if level == "2" and not anchor_ref:
+                return match[0]
+            if int(level) > 2:
+                sections.append(f'<li><a href="#{anchor}">{toc_label(heading)}</a></li>')
             if existing:
                 return match[0]
-            return f'<h3{attrs} id="{anchor}">{heading}</h3>'
+            if mark:
+                heading = heading.replace(mark[0], "")
+            return f'<h{level}{attrs} id="{anchor}">{heading}</h{level}>'
 
-        content = re.sub(r'<h3\b([^>]*)>(.*?)</h3>', section_link, content, flags=re.S)
+        levels = "[2-6]" if groups else "3"
+        content = re.sub(rf'<h({levels})\b([^>]*)>(.*?)</h\1>', section_link, content, flags=re.S)
         plain = re.sub("<[^>]+>", "", labels[name]).strip()
         nav = [catalog, contents]
         if i:
@@ -242,46 +228,31 @@ def write_mpri_pages(text, title, output):
         if i + 1 < len(names):
             nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
         page(name, plain + " · " + title, "".join(nav), content, "".join(sections))
-    page("index", title, catalog, f"<h1>{title}</h1><p>Didier Rémy · MPRI 讲义</p>"
+    page("index", title, catalog, f"<h1>{title}</h1><p>{credit}</p>"
          + chapter_items())
-
-
-def build_book(args, project, output):
-    subprocess.run([args.shiroa, "build", str(project), "--mode", "static-html",
-                    "--package-path", str(project / "packages"),
-                    "--path-to-root", args.base_path.rstrip("/") + f"/{output.name}/",
-                    "--dest-dir", str(output)], check=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--shiroa", default="shiroa")
-    parser.add_argument("--base-path", default="")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     site = args.output.resolve()
     output = site / "tapl-cn"
-    with tempfile.TemporaryDirectory() as temp:
-        project = Path(temp)
-        prepare(project)
-        build_book(args, project, output)
-    for path in output.glob("*.html"):
-        polish(path)
-        # Preserve existing chapter bookmarks when moving the reader below the catalog.
-        if path.name != "index.html":
-            target = f"tapl-cn/{path.name}"
-            (site / path.name).write_text(
-                '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
-                '<title>章节已迁移</title>'
-                f'<script>location.replace("{target}" + location.search + location.hash)</script>'
-                f'<meta http-equiv="refresh" content="0;url={target}">'
-                f'<a href="{target}">前往章节</a></html>'
-            )
-    (output / "assets").mkdir(exist_ok=True)
-    shutil.copy(TEMPLATE / "reader.css", output / "assets")
-    with tempfile.TemporaryDirectory() as temp:
-        project = Path(temp)
-        render_mpri(args, project, site / "mpri-cn")
+    site.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        chapters = build_tapl(Path(temp), output)
+    # Keep the chapter URLs used before the catalog was introduced.
+    for name in chapters:
+        target = f"tapl-cn/{name}.html"
+        (site / f"{name}.html").write_text(
+            '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+            '<title>章节已迁移</title>'
+            f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="0;url={target}">'
+            f'<a href="{target}">前往章节</a></html>'
+        )
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_mpri(Path(temp), site / "mpri-cn")
     shutil.copy(TEMPLATE / "index.html", site / "index.html")
 
 

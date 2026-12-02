@@ -1,6 +1,4 @@
-#import "@preview/shiroa-starlight:0.4.0": starlight
-#let web(title, body) = {
-  show: starlight.with(include "book.typ", title: title)
+#let web(body) = {
   set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
   show math.equation: it => context {
     if target() != "html" { return it }

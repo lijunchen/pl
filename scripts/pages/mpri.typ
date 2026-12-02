@@ -1,4 +1,3 @@
-// Compile the chapters together so Typst resolves counters and references globally.
 #set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
 #set heading(numbering: "1.1.1")
 #show heading.where(level: 4): set heading(numbering: none)
@@ -23,5 +22,45 @@
   html.elem(tag, attrs: (class: "tapl-math"), {
     html.elem(tag, attrs: (class: "math-semantic"), it)
     html.elem(tag, attrs: (class: "math-ink", "aria-hidden": "true"), html.frame(it))
+  })
+}
+
+// Export the final counters and local targets beside the chapter body.
+// Typst assigns native HTML IDs to destinations reached by a link.
+#let series = ("exercise", "thm-引理", "thm-定理", "thm-命题", "thm-定义", "thm-注记", "thm-例")
+#let initial = json(bytes(sys.inputs.at("counts")))
+#counter(heading).update(int(sys.inputs.at("chapter")) - 1)
+#for key in series { counter(key).update(initial.at(key, default: 0)) }
+
+#import "common.typ": chapter-ref
+#show ref: it => context {
+  if query(it.target).len() > 0 { return it }
+  let mode = if it.supplement == none { "number" } else { "ref" }
+  chapter-ref(str(it.target), mode, [])
+}
+#show link: it => context {
+  if type(it.dest) == label and query(it.dest).len() == 0 {
+    chapter-ref(str(it.dest), "link", it.body)
+  } else { it }
+}
+
+#let chapter-index() = context {
+  let counts = (:)
+  for key in series { counts.insert(key, counter(key).final().first()) }
+  html.elem("aside", attrs: ("data-mpri-counts": json.encode(counts)), {
+    for it in query(selector(heading).or(figure, metadata)) {
+      if not it.has("label") { continue }
+      let id = str(it.label)
+      let loc = it.location()
+      let num = if it.func() == heading and it.numbering != none {
+        numbering(it.numbering, ..counter(heading).at(loc))
+      } else if it.func() == figure and it.numbering != none {
+        numbering("1.1", counter(heading).at(loc).first(), counter(figure.where(kind: it.kind)).at(loc).first())
+      } else if id.starts-with("ex-") {
+        str(counter("exercise").at(loc).first())
+      } else { "" }
+      let prefix = if it.func() == figure { "图" } else { "节" }
+      html.elem("span", attrs: ("data-id": id, "data-number": num, "data-prefix": prefix), link(loc)[·])
+    }
   })
 }

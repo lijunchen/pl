@@ -22,3 +22,5 @@ main { position: relative; overflow-x: auto; }
   body { display: grid; grid-template-columns: 16rem minmax(0, 48rem); gap: 3rem; }
   .book-sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; padding-inline-end: 1rem; border-inline-end: 1px solid var(--reader-line); }
 }
+
+.part-title { margin-top: 1em; padding: .35rem .6rem; font-weight: 650; }

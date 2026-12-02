@@ -19,6 +19,12 @@
 #let remark = mk-thm("注记", body-style: "normal")
 #let example = mk-thm("例", body-style: "normal")
 
+// The standalone HTML reader resolves these links after all chapters are indexed.
+#let chapter-pages = sys.inputs.at("mpri-chapters", default: "") == "true"
+#let chapter-ref(id, mode, body) = html.elem("a", attrs: (
+  "data-mpri-target": id, "data-mpri-mode": mode,
+), body)
+
 #let ex-counter = counter("exercise")
 // #exercise(id: "foo")[...] is answered by #solution(id: "foo")[...].
 #let exercise(id: none, name: none, auto-sol: true, body) = {
@@ -38,6 +44,8 @@
             let loc = sols.first().location()
             link(loc, text(size: 0.75em, style: "italic",
               if target() == "html" [（查看解答）] else [（解答见第 #loc.page() 页）]))
+          } else if chapter-pages {
+            chapter-ref("sol-" + id, "optional", [（查看解答）])
           }
         }
       }
@@ -55,6 +63,8 @@
       if ex.len() > 0 {
         let loc = ex.first().location()
         link(loc, str(ex-counter.at(loc).first()))
+      } else if chapter-pages {
+        chapter-ref("ex-" + id, "number", [])
       } else [?]
     }
     [ 的解答]
@@ -157,7 +167,7 @@
 #let anchor(id) = [#metadata(id)#label(id)]
 #let pref(id) = context {
   let r = query(label(id))
-  if r.len() > 0 { let loc = r.first().location(); link(loc, if target() == "html" [此处] else [第 #loc.page() 页]) } else [??]
+  if r.len() > 0 { let loc = r.first().location(); link(loc, if target() == "html" [此处] else [第 #loc.page() 页]) } else if chapter-pages { chapter-ref(id, "link", [此处]) } else [??]
 }
 #let details(id) = [#h(1fr) #box(text(size: 0.8em)[（证明细节见#pref(id)）])]
 
