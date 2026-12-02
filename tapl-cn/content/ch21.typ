@@ -1,3 +1,5 @@
+#import "figures/rules.typ": rule-figure
+
 #import "figures/drawing.typ": fit
 #import "figures/trees.typ"
 
@@ -89,7 +91,7 @@ $ frac(#none,a) quad frac(c,b) quad frac(a quad b,c) $
 为方便书写，用 `Top` 表示满足 $T(bullet) = "Top"$ 的树 $T$。若 $T_1$、$T_2$ 为树，对 $i = 1,2$，用 $T_1 times T_2$ 表示满足 $(T_1 times T_2)(bullet) = times$ 且 $(T_1 times T_2)(i,pi) = T_(i)(pi)$ 的树；用 $T_1 arrow T_2$ 表示满足 $(T_1 arrow T_2)(bullet) = arrow$ 且 $(T_1 arrow T_2)(i,pi) = T_(i)(pi)$ 的树。例如，$("Top" times "Top") arrow "Top"$ 表示满足 $T(bullet) = arrow$、$T(1) = times$ 和 $T(2) = T(1,1) = T(1,2) = "Top"$ 的有限树类型 $T$。我们非正式地用省略号描述非有限的树类型；例如，$"Top" arrow ("Top" arrow ("Top" arrow dots))$ 对应于对所有 $k >= 0$ 满足 $T(2^k) = arrow$ 且 $T(2^k,1) = "Top"$ 的类型 $T$。图 21-1 展示了这些约定。
 
 #fit(90%, trees.trees)
-#align(center)[*图 21-1　树类型举例*]
+#align(center)[图 21-1　树类型举例]
 
 有限树类型集合可以用文法更紧凑地定义：
 $ T ::= "Top" bar.v T times T bar.v T arrow T $
@@ -199,7 +201,7 @@ $ supf_(F)(X) = cases(union.big_(x in X) supf_(F)(x) quad &"若对所有" x in X
 可逆函数可以用*支撑图*表示。例如图 21-2 给出了全集 $lr(\{a,b,c,d,e,f,g,h,i\})$ 上的函数 $E$，图中标出支撑给定元素所需的其他元素。对给定的 $x$，$supf_(E)(x)$ 恰由从 $x$ 发出的箭头所指的所有 $y$ 组成。带斜线的圆圈表示无支撑元素。本例中 $i$ 是唯一的无支撑元素，$g$ 是唯一的基础元素。（注意，按我们的定义，$h$ 是有支撑的，尽管其支撑集中包含一个无支撑元素。）
 
 #fit(60%, trees.support)
-#align(center)[*图 21-2　一个支撑函数*]
+#align(center)[图 21-2　一个支撑函数]
 
 *21.5.4　习题〔★〕*　仿照例 21.1.3 给出对应这一函数的推理规则。核实 $E(lr(\{b,c\})) = lr(\{g,a,d\})$、$E(lr(\{a,i\})) = lr(\{g,h\})$，并检查图中标为 $mu E$、$nu E$ 的元素集合确为 $E$ 的最小和最大不动点。□
 
@@ -420,7 +422,7 @@ $ tr("Top")(bullet) &= "Top" \
 图 21-3 给出了将 $tr$ 应用于某个 μ 类型的例子。
 
 #fit(76%, trees.treeof)
-#align(center)[*图 21-3　$tr$ 的应用举例*]
+#align(center)[图 21-3　$tr$ 的应用举例]
 
 §21.3 将树类型上的子类型关系定义为生成函数 $cal(S)$ 的最大不动点。本节将类型语法扩展为 μ 类型，其行为可由下列（分别在右侧与左侧）μ 折叠规则直观地描述：
 $ frac(S "<:" [X arrow.bar mu X . T]T, S "<:" mu X . T) quad "与" quad frac([X arrow.bar mu X . S]S "<:" T, mu X . S "<:" T) $
@@ -479,7 +481,7 @@ $ supf_(cal(S)_m)(S,T) = cases(
 
 将通用算法 $gfp^t$（21.6.4）用 μ 类型子类型关系的具体支撑函数 $supf_(cal(S)_m)$（21.8.4）实例化，便得到图 21-4 中的子类型算法。§21.6 的论证表明，若对任一对 μ 类型 $(S,T)$，集合 $reach_(cal(S)_m)(S,T)$ 都有限，算法就必定终止。本节将证明这一点（命题 21.9.11）。
 
-*图 21-4　μ 类型的具体子类型算法*
+#rule-figure("21-4", [μ 类型的具体子类型算法], [])[
 ```
 subtype(A,S,T) =
   若 (S,T) ∈ A，返回 A
@@ -493,6 +495,7 @@ subtype(A,S,T) =
     否则若 S = μX.S₁，返回 subtype(A₀,[X ↦ μX.S₁]S₁,T)
     否则失败
 ```
+]
 
 乍看之下这一性质近乎显然，但要严密证明，所需的工作却多得令人意外。困难在于，μ 类型的“闭子表达式”集合有两种可能的定义方式。一种叫作*自顶向下的子表达式*，直接对应于 $supf_(cal(S)_m)$ 生成的子表达式。另一种叫作*自底向上的子表达式*，据此很容易证明每个闭 μ 类型的闭子表达式集合都是有限的。为证明终止性，我们将分别定义这两个集合，并证明前者是后者的子集（命题 21.9.10）。本节的推导依据 Brandt 和 Henglein（1997）的工作。
 
@@ -599,7 +602,7 @@ $)
 
 §21.9 开头的 $op("subtype")$ 算法（图 21-4）还可稍作简化，让它只返回布尔值而非新的假设集（见图 21-5）。所得过程 $op("subtype")^("ac")$ 对应于 Amadio 和 Cardelli（1993）的子类型检查算法。它计算的关系与 $op("subtype")$ 相同，效率却低得多，因为在 $arrow$ 和 $times$ 情形的不同递归调用之间，它没有记住已确定满足子类型关系的类型对。这一看似无害的改动导致递归调用次数激增：$op("subtype")$ 的递归调用次数与两个参数类型的子表达式总数的平方成比例（检视引理 21.9.8 和命题 21.9.11 的证明可知），而 $op("subtype")^("ac")$ 的调用次数却是指数级的。
 
-*图 21-5　Amadio 和 Cardelli 的子类型算法*
+#rule-figure("21-5", [Amadio 和 Cardelli 的子类型算法], [])[
 ```
 subtypeᵃᶜ(A,S,T) =
   若 (S,T) ∈ A，返回 true
@@ -613,6 +616,7 @@ subtypeᵃᶜ(A,S,T) =
     否则若 T = μX.T₁，返回 subtypeᵃᶜ(A₀,S,[X ↦ μX.T₁]T₁)
     否则返回 false
 ```
+]
 
 下面的例子清楚展示了 $op("subtype")^("ac")$ 的指数行为。如下归纳地定义类型族 $S_n$、$T_n$：
 $ S_0 &= mu X . "Top" times X & wide S_(n+1) &= mu X . X arrow S_n \

@@ -1,3 +1,5 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 #import "figures/drawing.typ": fit
 #import "figures/trees.typ"
 
@@ -321,14 +323,13 @@ D = μX. <nat:Nat, fn:X→X, rcd:Nat→X>;
 
 在类型系统文献中，处理递归类型有两种基本方法。它们的本质区别体现在对一个简单问题的回答上：类型 $mu X . T$ 与它的一步展开之间是什么关系？例如，`NatList` 与 `<nil:Unit,cons:{Nat,NatList}>` 之间是什么关系？
 
-*图 20-1　iso-recursive 类型（$lambda mu$）*　扩展 $lambda_(arrow)$（图 9-1）。
-
-*新增语法形式*
-```
-t ::= … | fold [T] t | unfold [T] t     项：折叠、展开
-v ::= … | fold [T] v                    值：折叠值
-T ::= … | X | μX.T                      类型：类型变量、递归类型
-```
+#rule-figure("20-1", [iso-recursive 类型（$lambda mu$）], [$-> mu$], basis: [扩展 $lambda_arrow$（图 9-1）])[
+#section[新增语法形式]
+#grammar(
+  ($t$, [项：], (($dots.h$, []), ($"fold" [T] thin t$, [折叠]), ($"unfold" [T] thin t$, [展开]))),
+  ($v$, [值：], (($dots.h$, []), ($"fold" [T] thin v$, [折叠值]))),
+  ($T$, [类型：], (($dots.h$, []), ($X$, [类型变量]), ($mu X . T$, [递归类型]))),
+)
 *新增求值规则*　$t arrow.long t'$
 $ "unfold"[S] ("fold"[T] space v_1) arrow.long v_1 quad ("E-UnfldFld") $
 $ frac(t_1 arrow.long t'_1, "fold"[T] space t_1 arrow.long "fold"[T] space t'_1) quad ("E-Fld") $
@@ -337,6 +338,7 @@ $ frac(t_1 arrow.long t'_1, "unfold"[T] space t_1 arrow.long "unfold"[T] space t
 *新增定型规则*　$Gamma tack.r t : T$
 $ frac(U = mu X . T_1 quad Gamma tack.r t_1 : [X arrow.bar U]T_1, Gamma tack.r "fold"[U] space t_1 : U) quad ("T-Fld") $
 $ frac(U = mu X . T_1 quad Gamma tack.r t_1 : U, Gamma tack.r "unfold"[U] space t_1 : [X arrow.bar U]T_1) quad ("T-Unfld") $
+]
 
 + *equi-recursive* 方法把这两个类型表达式视为*定义上相等*——可在任何上下文中互换——因为它们表示同一棵无穷树。#footnote[从 μ 类型到其无穷树展开的映射在 §21.8 中精确定义。]如果某个函数期待其中一种类型作参数，而实际传入的是另一种类型的项，确保该项被接受（以及类似情形）就是类型检查器的职责。
   

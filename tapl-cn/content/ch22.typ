@@ -1,3 +1,5 @@
+#import "figures/rules.typ": rule-figure, section
+
 = 第 22 章　类型重构 <tapl-22>
 
 迄今所见各种演算的类型检查算法都依赖显式类型标注——尤其要求在 λ 抽象上标明参数类型。本章将给出一个更强大的*类型重构*算法，能够为省略了部分乃至全部标注的项计算*主类型*。ML、Haskell 等语言的核心都采用了类似算法。#footnote[本章研究的系统是简单类型 λ 演算（图 9-1），带有布尔值（图 8-1）、自然数（图 8-2）和无穷多个基类型（图 11-1）。对应的 OCaml 实现是 `recon` 和 `fullrecon`。]
@@ -91,8 +93,8 @@ $ sigma compose gamma = mat(delim: "[", align: #left,
 
 下标 $cal(X)$ 用来记录各个子推导引入的类型变量，以确保不同子推导创建的新鲜变量确实互不相同。初读这些规则时，不妨先忽略这些下标及涉及它们的所有前提。重读时请注意，这些标注和前提保证了两件事：其一，每当推导的最后一条规则选取一个类型变量，它必与各子推导中选取过的所有变量不同；其二，每当规则涉及两个或更多子推导，这些子推导选取的变量集合必须互不相交。还要注意，这些条件决不会妨碍我们为给定项构造推导，它们只是阻止我们在同一推导的两处把同一个名字当作“新鲜”变量使用。由于类型变量名有无穷多个，总能找到满足新鲜性要求的取法。（实际生成约束时，可以让所有新引入的名字都避开整个输入 $Gamma, t$ 中出现过的类型变量。）
 
-#figure(placement: auto, kind: "constraint-typing", numbering: none)[
-#block(width: 100%, inset: 6pt, stroke: .4pt)[
+#rule-figure("22-1", [约束定型规则], [], breakable: true)[
+#section[约束定型][$Gamma tack t : T bar.v_cal(X) C$]
 $ frac(x : T in Gamma, Gamma tack.r x : T bar.v_emptyset {}) quad ("CT-Var") $
 $ frac(Gamma comma x : T_1 tack.r t_2 : T_2 bar.v_cal(X) C, Gamma tack.r lambda x : T_1 . t_2 : T_1 -> T_2 bar.v_cal(X) C) quad ("CT-Abs") $
 $ frac(Gamma tack.r t_1 : T_1 bar.v_(cal(X)_1) C_1 quad Gamma tack.r t_2 : T_2 bar.v_(cal(X)_2) C_2 \ cal(X)_1 inter cal(X)_2 = cal(X)_1 inter "FV"(T_2) = cal(X)_2 inter "FV"(T_1) = emptyset \ X " 未出现在 " cal(X)_1 comma cal(X)_2 comma T_1 comma T_2 comma C_1 comma C_2 comma Gamma comma t_1 comma t_2 " 中" \ C' = C_1 union C_2 union {T_1 = T_2 -> X}, Gamma tack.r t_1 thin t_2 : X bar.v_(cal(X)_1 union cal(X)_2 union {X}) C') quad ("CT-App") $
@@ -103,8 +105,6 @@ $ frac(Gamma tack.r t_1 : T bar.v_cal(X) C quad C' = C union {T = "Nat"}, Gamma 
 $ Gamma tack.r "true" : "Bool" bar.v_emptyset {} quad ("CT-True") $
 $ Gamma tack.r "false" : "Bool" bar.v_emptyset {} quad ("CT-False") $
 $ frac(Gamma tack.r t_1 : T_1 bar.v_(cal(X)_1) C_1 \ Gamma tack.r t_2 : T_2 bar.v_(cal(X)_2) C_2 quad Gamma tack.r t_3 : T_3 bar.v_(cal(X)_3) C_3 \ cal(X)_1 comma cal(X)_2 comma cal(X)_3 " 两两不交" \ C' = C_1 union C_2 union C_3 union {T_1 = "Bool" comma T_2 = T_3}, Gamma tack.r "if" thin t_1 thin "then" thin t_2 thin "else" thin t_3 : T_2 bar.v_(cal(X)_1 union cal(X)_2 union cal(X)_3) C') quad ("CT-If") $
-]
-#align(center)[*图 22-1　约束定型规则*]
 ]
 
 自下而上阅读，约束定型规则确定了一个直接的过程：给定 $Gamma$ 和 $t$，算出 $T$ 和 $C$（以及 $cal(X)$），使 $Gamma tack.r t : T bar.v_cal(X) C$。不过，与简单类型 λ 演算的普通定型算法不同，这个算法永不失败——也就是说，对每一对 $Gamma$ 和 $t$（只要 $t$ 的自由变量都在 $Gamma$ 中有绑定），总存在这样的 $T$ 和 $C$，而且 $T$ 和 $C$ 由 $Gamma$ 与 $t$ 唯一确定。（严格地说，只有在不区分新鲜名字的选择——即“模去新鲜变量名的选取”——时，算法才是确定的；习题 22.3.9 将回到这一点。）为简化下文记号，我们有时会略去 $cal(X)$，简记作 $Gamma tack.r t : T bar.v C$。□
@@ -219,6 +219,7 @@ let uvargen =
 
 *22.4.4　定义*　类型的*合一算法*定义于图 22-2。#footnote[注意，这个算法的任何部分都不依赖我们合一的是类型表达式而非其他表达式；同一算法可用来求解任意一类（一阶）表达式之间的相等性约束。]其中的“令 $C = {S = T} union C'$”应读作“从集合 $C$ 中选取一个约束 $S = T$，并以 $C'$ 表示 $C$ 中剩下的约束”。将代换作用于约束集，即把该代换分别作用于其中每个等式的两端。□
 
+#rule-figure("22-2", [合一算法], [])[
 ```
 unify(C) =
   若 C = ∅，返回空代换 []
@@ -229,7 +230,7 @@ unify(C) =
     否则若 S=S₁→S₂ 且 T=T₁→T₂，返回 unify(C′ ∪ {S₁=T₁, S₂=T₂})
     否则失败
 ```
-#align(center)[*图 22-2　合一算法*]
+]
 
 附加条件 $X in.not "FV"(T)$ 与 $X in.not "FV"(S)$ 称为*出现检查*。它们的作用是防止算法生成包含循环代换（如 $X |-> X -> X$）的解——对于有限类型表达式而言，这样的解毫无意义。（若将语言扩展为容许*无限*类型表达式——即第 20、21 章意义下的递归类型——则可省略出现检查。）
 
