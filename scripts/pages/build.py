@@ -1,6 +1,7 @@
 """Build the Chinese TAPL and MPRI readers with Typst and Python. Run from the repository root."""
 
 import argparse
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -217,10 +218,13 @@ def decorate(content, book):
 
 def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag=""):
     output.mkdir(parents=True, exist_ok=True)
+    # Pages caches assets for ten minutes; a content hash makes each deploy load its own CSS and JS.
+    version = {asset: hashlib.sha256((TEMPLATE / asset).read_bytes()).hexdigest()[:10]
+               for asset in ("reader.css", "reader.js")}
     for asset in ("reader.css", "reader.js"):
         shutil.copy(TEMPLATE / asset, output)
     head = head.replace("</head>", '<meta name="color-scheme" content="light dark">'
-                        '<link rel="stylesheet" href="reader.css"></head>')
+                        f'<link rel="stylesheet" href="reader.css?v={version['reader.css']}"></head>')
 
     def toc_label(heading):
         # Keep math as in the text: hidden MathML for the title and screen readers, drawn
@@ -249,7 +253,7 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
                    '<summary>全书目录</summary>' + chapter_items(name, sections) + '</details></nav>')
         markup += (f'<body>{sidebar}<div class="reading-column"><nav class="page-nav">{nav}</nav>'
                    f'<main class="sl-markdown-content">{content}</main></div>'
-                   '<script src="reader.js"></script></body></html>')
+                   f'<script src="reader.js?v={version["reader.js"]}"></script></body></html>')
         (output / f"{name}.html").write_text(deduplicate_glyphs(markup))
 
     catalog = '<a href="../index.html">程序设计语言书目</a>'
@@ -313,7 +317,9 @@ def main():
         )
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_mpri(Path(temp), site / "mpri-cn")
-    shutil.copy(TEMPLATE / "index.html", site / "index.html")
+    css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]
+    catalog = (TEMPLATE / "index.html").read_text()
+    (site / "index.html").write_text(catalog.replace('href="tapl-cn/reader.css"', f'href="tapl-cn/reader.css?v={css}"'))
 
 
 if __name__ == "__main__":
