@@ -1,3 +1,5 @@
+#import "figures/rules.typ": grammar, rule-figure, section
+
 = 第 19 章　案例研究：Featherweight Java <tapl-19>
 
 第 18 章展示了如何用带子类型、记录和引用的 λ 演算模拟面向对象编程的若干关键特性。那一章的目标是借助更基本的特性来*编码*这些特性，以加深对其理解。本章采取另一种思路，展示如何将前几章的思想加以调适，用以*直接*处理一门基于 Java 的面向对象核心语言。#footnote[本章示例均为 Featherweight Java（图 19-1 至图 19-4）中的项。本章没有配套的 OCaml 实现；相反，由于 FJ 有意设计为 Java 的严格子集，任何 Java 实现都可用来运行这些示例。]假定读者已熟悉 Java。
@@ -134,22 +136,18 @@ NatPair = {fst:Nat, snd:Nat};
 
 FJ 的语法见图 19-1。元变量 $A,B,C,D,E$ 遍历类名，$f,g$ 遍历字段名，$m$ 遍历方法名，$x$ 遍历参数名，$s,t$ 遍历项，$u,v$ 遍历值；`CL` 遍历类声明，$K$ 遍历构造器声明，$M$ 遍历方法声明。我们假定变量集合包含特殊变量 `this`，但 `this` 绝不能用作方法形参的名字；相反，在每个方法声明中，`this` 都被视为隐式绑定的。方法调用的求值规则（图 19-3 中的 E-InvkNew）除了以实参值替换形参，还会以恰当的对象替换 `this`。
 
-*图 19-1　Featherweight Java（语法与子类型）*
-
-*语法*
-```
-CL ::= class C extends C { C̄ f̄; K M̄ }       类声明
- K ::= C(C̄ f̄) { super(f̄); this.f̄=f̄; }       构造器声明
- M ::= C m(C̄ x̄) { return t; }               方法声明
- t ::= x                                    变量
-     | t.f                                  字段访问
-     | t.m(t̄)                               方法调用
-     | new C(t̄)                             对象创建
-     | (C)t                                 类型转换
- v ::= new C(v̄)                             对象创建所得的值
-```
-*子类型*　$C "<:" D$
-$ C "<:" C quad frac(C "<:" D quad D "<:" E, C "<:" E) quad frac("CT"(C) = "class" C "extends" D space \{ dots \}, C "<:" D) $
+#rule-figure("19-1", [Featherweight Java（语法与子类型）], [FJ])[
+#section[语法]
+#grammar(
+  ($italic("CL")$, [类声明：], (($"class" C "extends" C {overline(C) thin overline(f) ; K thin overline(M)}$, []),)),
+  ($K$, [构造器声明：], (($C(overline(C) thin overline(f)) {"super"(overline(f)) ; "this".overline(f) = overline(f) ;}$, []),)),
+  ($M$, [方法声明：], (($C thin m(overline(C) thin overline(x)) {"return" t ;}$, []),)),
+  ($t$, [项：], (($x$, [变量]), ($t.f$, [字段访问]), ($t.m(overline(t))$, [方法调用]), ($"new" C(overline(t))$, [对象创建]), ($(C) thin t$, [类型转换]))),
+  ($v$, [值：], (($"new" C(overline(v))$, [对象创建]),)),
+)
+#section[子类型][$C "<:" D$]
+$ C "<:" C wide frac(C "<:" D quad D "<:" E, C "<:" E) wide frac("CT"(C) = "class" C "extends" D {dots}, C "<:" D) $
+]
 
 字母上方的横线表示序列。$overline(f)$ 是 $f_1, dots, f_n$ 的简写（$overline(C), overline(x), overline(t)$ 等同理）；$overline(M)$ 表示 $M_1 dots M_n$，中间没有逗号。对两个序列配对所做的操作也类似简写：用 `C̄ f̄` 表示 `C₁ f₁,…,Cₙ fₙ`，其中 $n$ 是 $overline(C)$ 和 $overline(f)$ 的长度；用 `C̄ f̄;` 表示声明序列 `C₁ f₁;…Cₙ fₙ;`，用 `this.f̄=f̄;` 表示 `this.f₁=f₁;…;this.fₙ=fₙ;`。我们假定字段声明序列、参数名序列以及方法声明序列中都没有重名。
 
@@ -180,87 +178,35 @@ $ C "<:" C quad frac(C "<:" D quad D "<:" E, C "<:" E) quad frac("CT"(C) = "clas
 
 定型规则和求值规则需要用到若干辅助定义，列于图 19-2。类 $C$ 的字段由字段查找函数 $op("fields")(C)$ 给出，它返回一个序列 $overline(C) space overline(f)$，将 $C$ 及其所有超类中声明的每个字段的类与字段名配对列出。类 $C$ 中方法 $m$ 的类型记为 $op("mtype")(m, C)$，是由参数类型序列 $overline(B)$ 和单个结果类型 $B$ 组成的序对，写作 $overline(B) arrow B$。类似地，类 $C$ 中方法 $m$ 的主体记为 $op("mbody")(m, C)$，是由参数序列 $overline(x)$ 和项 $t$ 组成的序对 $(overline(x), t)$。谓词 $op("override")(m, D, overline(C) arrow C_0)$ 判定能否在 $D$ 的子类中定义参数类型为 $overline(C)$、结果类型为 $C_0$ 的方法 $m$。若涉及方法覆盖——即超类中已声明同名方法——则新方法必须与旧方法类型相同。
 
-*图 19-2　Featherweight Java（辅助定义）*
-
-*字段查找*　$op("fields")(C) = overline(C) space overline(f)$
-```
-fields(Object) = •
-
-CT(C) = class C extends D { C̄ f̄; K M̄ }     fields(D) = D̄ ḡ
-──────────────────────────────────────────────────────────
-fields(C) = D̄ ḡ, C̄ f̄
-```
-
-*方法类型查找*　$op("mtype")(m, C) = overline(C) arrow C$
-```
-CT(C) = class C extends D { C̄ f̄; K M̄ }
-B m(B̄ x̄) {return t;} ∈ M̄
-──────────────────────────────────────
-mtype(m,C) = B̄→B
-
-CT(C) = class C extends D { C̄ f̄; K M̄ }    M̄ 中没有定义 m
-────────────────────────────────────────────────────────
-mtype(m,C) = mtype(m,D)
-```
-
-*方法体查找*　$op("mbody")(m, C) = (overline(x), t)$
-```
-CT(C) = class C extends D { C̄ f̄; K M̄ }
-B m(B̄ x̄) {return t;} ∈ M̄
-──────────────────────────────────────
-mbody(m,C) = (x̄,t)
-
-CT(C) = class C extends D { C̄ f̄; K M̄ }    M̄ 中没有定义 m
-────────────────────────────────────────────────────────
-mbody(m,C) = mbody(m,D)
-```
-
-*合法的方法覆盖*　$op("override")(m, D, overline(C) arrow C_0)$
-```
-若 mtype(m,D) = D̄→D₀，则 C̄=D̄ 且 C₀=D₀
-────────────────────────────────────────
-override(m,D,C̄→C₀)
-```
+#rule-figure("19-2", [Featherweight Java（辅助定义）], [FJ])[
+#section[字段查找][$"fields"(C) = overline(C) thin overline(f)$]
+$ "fields"("Object") = bullet $
+$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad "fields"(D) = overline(D) thin overline(g), "fields"(C) = overline(D) thin overline(g)"," overline(C) thin overline(f)) $
+#section[方法类型查找][$"mtype"(m, C) = overline(C) -> C$]
+$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad B thin m(overline(B) thin overline(x)) {"return" t ;} in overline(M), "mtype"(m, C) = overline(B) -> B) $
+$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad m "未在" overline(M) "中定义", "mtype"(m, C) = "mtype"(m, D)) $
+#section[方法体查找][$"mbody"(m, C) = (overline(x), t)$]
+$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad B thin m(overline(B) thin overline(x)) {"return" t ;} in overline(M), "mbody"(m, C) = (overline(x), t)) $
+$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad m "未在" overline(M) "中定义", "mbody"(m, C) = "mbody"(m, D)) $
+#section[合法的方法覆盖]
+$ frac("若" "mtype"(m, D) = overline(D) -> D_0 "，则" overline(C) = overline(D) "且" C_0 = D_0, "override"(m, D, overline(C) -> C_0)) $
+]
 
 === 求值
 
 我们采用标准的按值调用操作语义（图 19-3）。字段访问、方法调用和类型转换这三条计算规则已在 §19.2 中说明，其余规则则形式化了按值调用策略。求值器正常终止时所能产生的值，是形如 `new C(v̄)` 的已完全求值的对象创建项。
 
-*图 19-3　Featherweight Java（求值）*　$t arrow.long t'$
-
-```
-fields(C) = C̄ f̄
-──────────────────────── E-ProjNew
-(new C(v̄)).fᵢ ⟶ vᵢ
-
-mbody(m,C) = (x̄,t₀)
-──────────────────────────────────────────────────── E-InvkNew
-(new C(v̄)).m(ū) ⟶ [x̄ ↦ ū, this ↦ new C(v̄)]t₀
-
-C <: D
-──────────────────────────── E-CastNew
-(D)(new C(v̄)) ⟶ new C(v̄)
-
-t₀ ⟶ t₀′
-──────────────────── E-Field
-t₀.f ⟶ t₀′.f
-
-t₀ ⟶ t₀′
-─────────────────────── E-Invk-Recv
-t₀.m(t̄) ⟶ t₀′.m(t̄)
-
-tᵢ ⟶ tᵢ′
-────────────────────────────────── E-Invk-Arg
-v₀.m(v̄,tᵢ,t̄) ⟶ v₀.m(v̄,tᵢ′,t̄)
-
-tᵢ ⟶ tᵢ′
-────────────────────────────────── E-New-Arg
-new C(v̄,tᵢ,t̄) ⟶ new C(v̄,tᵢ′,t̄)
-
-t₀ ⟶ t₀′
-──────────────────── E-Cast
-(C)t₀ ⟶ (C)t₀′
-```
+#rule-figure("19-3", [Featherweight Java（求值）], [FJ])[
+#section[求值][$t --> t'$]
+$ frac("fields"(C) = overline(C) thin overline(f), ("new" C(overline(v))).f_i --> v_i) quad ("E-ProjNew") $
+$ frac("mbody"(m, C) = (overline(x), t_0), ("new" C(overline(v))).m(overline(u)) --> [overline(x) |-> overline(u)"," "this" |-> "new" C(overline(v))] thin t_0) quad ("E-InvkNew") $
+$ frac(C "<:" D, (D)("new" C(overline(v))) --> "new" C(overline(v))) quad ("E-CastNew") $
+$ frac(t_0 --> t'_0, t_0.f --> t'_0.f) quad ("E-Field") $
+$ frac(t_0 --> t'_0, t_0.m(overline(t)) --> t'_0.m(overline(t))) quad ("E-Invk-Recv") $
+$ frac(t_i --> t'_i, v_0.m(overline(v), t_i, overline(t)) --> v_0.m(overline(v), t'_i, overline(t))) quad ("E-Invk-Arg") $
+$ frac(t_i --> t'_i, "new" C(overline(v), t_i, overline(t)) --> "new" C(overline(v), t'_i, overline(t))) quad ("E-New-Arg") $
+$ frac(t_0 --> t'_0, (C) thin t_0 --> (C) thin t'_0) quad ("E-Cast") $
+]
 
 注意，类型转换操作的运行时行为是测试被转换对象的实际类型是否为转换中所声明目标类型的子类型。若是，便舍弃该类型转换操作，直接以对象本身作为结果。这与 Java 的语义完全吻合：运行时类型转换不会以任何方式改变对象，它要么顺利通过，要么失败并抛出异常。而在 FJ 中，失败的类型转换不会抛出异常，只是因为没有适用的求值规则而卡住。
 
@@ -268,54 +214,20 @@ t₀ ⟶ t₀′
 
 图 19-4 给出了项、方法声明和类声明的定型规则。环境 $Gamma$ 是从变量到类型的有限映射，记作 $overline(x) : overline(C)$。项的定型判断形如 $Gamma tack.r t : C$，读作“在环境 $Gamma$ 中，项 $t$ 具有类型 $C$”。这些定型规则是语法制导的，#footnote[我们效仿完整 Java，对定型关系采用算法式表述。有趣的是，在完整 Java 中，这一选择实际上是迫不得已的。见习题 19.4.6。]除类型转换有三条规则（见下文）外，每种项形式各对应一条规则。构造器和方法调用的定型规则检查每个实参的类型是否为相应形参所声明类型的子类型。我们对序列上的定型判断按显而易见的方式简写：以 $Gamma tack.r overline(t) : overline(C)$ 简记 $Gamma tack.r t_1 : C_1, dots, Gamma tack.r t_n : C_n$，以 $overline(C) "<:" overline(D)$ 简记 $C_1 "<:" D_1, dots, C_n "<:" D_n$。
 
-*图 19-4　Featherweight Java（定型）*
-
-*项定型*　$Gamma tack.r t : C$
-```
-x:C ∈ Γ
-────────────── T-Var
-Γ ⊢ x : C
-
-Γ ⊢ t₀ : C₀     fields(C₀) = C̄ f̄
-────────────────────────────────── T-Field
-Γ ⊢ t₀.fᵢ : Cᵢ
-
-Γ ⊢ t₀ : C₀     mtype(m,C₀) = D̄→C     Γ ⊢ t̄ : C̄     C̄ <: D̄
-───────────────────────────────────────────────────────────── T-Invk
-Γ ⊢ t₀.m(t̄) : C
-
-fields(C) = D̄ f̄     Γ ⊢ t̄ : C̄     C̄ <: D̄
-────────────────────────────────────────── T-New
-Γ ⊢ new C(t̄) : C
-
-Γ ⊢ t₀ : D     D <: C
-─────────────────────── T-UCast
-Γ ⊢ (C)t₀ : C
-
-Γ ⊢ t₀ : D     C <: D     C ≠ D
-───────────────────────────────── T-DCast
-Γ ⊢ (C)t₀ : C
-
-Γ ⊢ t₀ : D     C ≮: D     D ≮: C     stupid warning
-─────────────────────────────────────────────────── T-SCast
-Γ ⊢ (C)t₀ : C
-```
-
-*方法定型*　$M$ 在 $C$ 中良构
-```
-x̄:C̄, this:C ⊢ t₀:E₀     E₀ <: C₀
-CT(C) = class C extends D {…}     override(m,D,C̄→C₀)
-────────────────────────────────────────────────────
-C₀ m(C̄ x̄) {return t₀;} 在 C 中良构
-```
-
-*类定型*　`CL` 良构
-```
-K = C(D̄ ḡ,C̄ f̄) {super(ḡ); this.f̄=f̄;}
-fields(D) = D̄ ḡ     M̄ 在 C 中良构
-──────────────────────────────────────
-class C extends D { C̄ f̄; K M̄ } 良构
-```
+#rule-figure("19-4", [Featherweight Java（定型）], [FJ], breakable: true)[
+#section[项定型][$Gamma tack t : C$]
+$ frac(x : C in Gamma, Gamma tack x : C) quad ("T-Var") $
+$ frac(Gamma tack t_0 : C_0 quad "fields"(C_0) = overline(C) thin overline(f), Gamma tack t_0.f_i : C_i) quad ("T-Field") $
+$ frac(Gamma tack t_0 : C_0 quad "mtype"(m, C_0) = overline(D) -> C quad Gamma tack overline(t) : overline(C) quad overline(C) "<:" overline(D), Gamma tack t_0.m(overline(t)) : C) quad ("T-Invk") $
+$ frac("fields"(C) = overline(D) thin overline(f) quad Gamma tack overline(t) : overline(C) quad overline(C) "<:" overline(D), Gamma tack "new" C(overline(t)) : C) quad ("T-New") $
+$ frac(Gamma tack t_0 : D quad D "<:" C, Gamma tack (C) thin t_0 : C) quad ("T-UCast") $
+$ frac(Gamma tack t_0 : D quad C "<:" D quad C != D, Gamma tack (C) thin t_0 : C) quad ("T-DCast") $
+$ frac(Gamma tack t_0 : D quad C "≮:" D quad D "≮:" C quad italic("stupid warning"), Gamma tack (C) thin t_0 : C) quad ("T-SCast") $
+#section[方法定型][$M "在" C "中良构"$]
+$ frac(overline(x) : overline(C)"," "this" : C tack t_0 : E_0 quad E_0 "<:" C_0 quad "CT"(C) = "class" C "extends" D {dots} quad "override"(m, D, overline(C) -> C_0), C_0 thin m(overline(C) thin overline(x)) {"return" t_0 ;} "在" C "中良构") $
+#section[类定型][$italic("CL") "良构"$]
+$ frac(K = C(overline(D) thin overline(g), overline(C) thin overline(f)) {"super"(overline(g)) ; "this".overline(f) = overline(f) ;} quad "fields"(D) = overline(D) thin overline(g) quad overline(M) "在" C "中良构", "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} "良构") $
+]
 
 FJ 的一项小小技术革新，是引入了所谓 *stupid cast*。类型转换有三条规则：在*向上转换*中，源类是目标类的子类；在*向下转换*中，目标类是源类的严格子类；在 stupid cast 中，目标类与源类在子类型关系下毫无关联。Java 编译器会以非良类型为由拒绝含 stupid cast 的项，但如果要在小步语义下把类型安全表述为类型保持性定理，FJ 就必须允许 stupid cast。这是因为合理的项也可能归约到含 stupid cast 的项。例如，仍以 §19.2 所定义的类 `A` 和 `B` 为例：
 
