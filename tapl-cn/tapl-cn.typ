@@ -7,7 +7,40 @@
 #show emph: upright-han
 #show strong: upright-han
 #show heading: set text(font: ((name: "Libertinus Serif", covers: "latin-in-cjk"), heiti-font))
-#show heading.where(level: 1): it => { pagebreak(weak: true); it }
+#let plain(c) = if type(c) == str { c } else if c.has("text") { c.text } else if c.has("children") { c.children.map(plain).join() } else if c.has("body") { plain(c.body) } else { "" }
+#let is-part(it) = { let t = plain(it.body); (t.starts-with("第") and t.contains("部分")) or t == "附录" }
+// 部分标题独占一页；章标题另起一页并放大，脚注编号按章重新计数（与原书一致）。
+#show heading.where(level: 1): it => {
+  if is-part(it) {
+    pagebreak(weak: true)
+    v(30%)
+    align(center, text(size: 22pt, weight: "bold", it.body))
+    pagebreak()
+  } else {
+    pagebreak(weak: true)
+    counter(footnote).update(0)
+    v(1.8em)
+    block(below: 1.6em, text(size: 1.7em, weight: "bold", it.body))
+  }
+}
+#show heading.where(level: 2): set block(above: 1.9em, below: 1em)
+#show heading.where(level: 2): set text(size: 1.22em)
+#show heading.where(level: 3): set block(above: 1.5em, below: 0.8em)
+#show heading.where(level: 3): set text(size: 1.08em)
+// 示例代码略向右缩进，与正文区分。
+#show raw.where(block: true): it => pad(left: 1.2em, it)
+// 页眉：当前章名，偶数页靠左、奇数页靠右；每章首页不排页眉。
+#set page(header: context {
+  let p = here().page()
+  if query(heading.where(level: 1)).any(h => h.location().page() == p) { return }
+  let prev = query(heading.where(level: 1).before(here())).filter(h => not is-part(h))
+  if prev.len() == 0 { return }
+  set text(size: 8.5pt, fill: luma(35%))
+  let title = plain(prev.last().body)
+  block(width: 100%, stroke: (bottom: 0.4pt + luma(60%)), inset: (bottom: 3pt),
+    if calc.even(p) { align(left, title) } else { align(right, title) })
+})
+#show outline.entry.where(level: 1): it => { v(0.5em, weak: true); strong(it) }
 
 #align(center)[
   #v(28%)

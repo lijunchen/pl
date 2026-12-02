@@ -222,7 +222,7 @@ $ frac(t_2 bar.v mu arrow.long t'_2 bar.v mu', v_1 space t_2 bar.v mu arrow.long
 #table(columns: (auto, auto), stroke: none, align: (left, left),
   [$v ::= $], [值],
   [$lambda x : T . t$], [抽象值],
-  [`unit`], [单位值],
+  [`unit`], [单元值],
   [$l$], [存储位置],
 )
 
