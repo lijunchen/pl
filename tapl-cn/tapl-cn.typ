@@ -1,12 +1,12 @@
 #import "heiti.typ": upright-han, heiti-font
 #set document(title: "类型与程序设计语言", author: "Benjamin C. Pierce")
-#set text(lang: "zh", region: "CN", font: ("Libertinus Serif", "Noto Serif CJK SC"), size: 10.5pt)
+#set text(lang: "zh", region: "CN", font: ((name: "Libertinus Serif", covers: "latin-in-cjk"), "Noto Serif CJK SC"), size: 10.5pt)
 #set page(paper: "a4", margin: (x: 26mm, y: 25mm), numbering: "1")
 #set par(justify: true, leading: 0.78em)
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.86em)
 #show emph: upright-han
 #show strong: upright-han
-#show heading: set text(font: ("Libertinus Serif", heiti-font))
+#show heading: set text(font: ((name: "Libertinus Serif", covers: "latin-in-cjk"), heiti-font))
 #show heading.where(level: 1): it => { pagebreak(weak: true); it }
 
 #align(center)[

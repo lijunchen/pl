@@ -240,6 +240,23 @@ span.wide-inline { display: inline-block; max-width: 100%; overflow-x: auto; ver
 .rule-box table { font-size: .93em; }
 .rule-box td:last-child { color: var(--muted); font-size: .92em; }
 
+/* Figures built by rule-figure (tapl-cn/content/figures/rules.typ): head, sections, caption. */
+.rule-figure > p.rule-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2em 1em;
+}
+.rule-figure .rule-basis { font: .84em/1.5 var(--hei); color: var(--muted); }
+.rule-figure p.rule-section { margin: 1.1em 0 .3em; }
+.rule-figure p.rule-section > strong { font: 700 .82em var(--hei); letter-spacing: .06em; color: var(--muted); }
+.rule-figure table { display: table; margin: .2em 0 .4em; }
+.rule-figure :is(td, th) { border-bottom: 0; padding: .12em .5em; }
+.rule-figure td:first-child { text-align: end; white-space: nowrap; }
+.rule-figure > p.figure-caption { margin: 1em 0 .2em; padding-top: .6em; border-top: 1px solid var(--line); }
+
+/* Derivation trees, drawn as one SVG at their natural size. */
+.sl-markdown-content .derivation { margin: 1em 0; overflow-x: auto; text-align: center; }
+.sl-markdown-content .derivation > svg { max-width: none; height: auto !important; }
+@media (prefers-color-scheme: dark) { .derivation > svg { filter: invert(.9) hue-rotate(180deg); } }
+
 .sl-markdown-content .tapl-figure { width: min(100%, 42rem); margin: 1.4em auto; height: auto; }
 .sl-markdown-content .tapl-figure > svg { width: 100% !important; height: auto !important; }
 @media (prefers-color-scheme: dark) { .tapl-figure { filter: invert(.9) hue-rotate(180deg); } }

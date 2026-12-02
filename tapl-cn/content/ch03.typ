@@ -1,3 +1,5 @@
+#import "figures/rules.typ": rule-figure, section, grammar, infer, derivation
+
 = 第 3 章　无类型算术表达式 <tapl-3>
 
 要严谨地讨论类型系统及其性质，首先需要形式化地处理程序设计语言若干更基础的方面。特别是，我们需要清晰、精确且便于数学处理的工具，用以表述程序的语法和语义并加以推理。
@@ -207,21 +209,23 @@ depth(if t₁ then t₂ else t₃)
 
 暂且搁下数，先仅考察布尔表达式的操作语义。图 3-1 汇总了其定义，下面我们逐一细看。
 
-#block(breakable: false)[
-*B（无类型）*
-
-```
-语法
-t ::= true | false | if t then t else t     项
-v ::= true | false                          值
-求值 t → t′
-if true then t₂ else t₃ → t₂                (E-IfTrue)
-if false then t₂ else t₃ → t₃               (E-IfFalse)
-                    t₁ → t₁′
-─────────────────────────────────────────  (E-If)
-if t₁ then t₂ else t₃ → if t₁′ then t₂ else t₃
-```
-#align(center)[图 3-1　布尔表达式（B）]
+#rule-figure("3-1", [布尔表达式（B）], [B（无类型）])[
+#section[语法]
+#grammar(
+  ($t$, [项：], (
+    ($"true"$, [常量真]),
+    ($"false"$, [常量假]),
+    ($"if" t "then" t "else" t$, [条件式]),
+  )),
+  ($v$, [值：], (
+    ($"true"$, [真值]),
+    ($"false"$, [假值]),
+  )),
+)
+#section[求值][$t --> t'$]
+$ "if" "true" "then" t_2 "else" t_3 --> t_2 quad ("E-IfTrue") $
+$ "if" "false" "then" t_2 "else" t_3 --> t_3 quad ("E-IfFalse") $
+$ frac(t_1 --> t'_1, "if" t_1 "then" t_2 "else" t_3 --> "if" t'_1 "then" t_2 "else" t_3) quad ("E-If") $
 ]
 
 图 3-1 的语法栏定义了两个表达式集合。第一个仅为查阅方便，重述了项的语法；第二个定义了项的一个子集，即可能作为最终求值结果的*值*。在这里，值只有常量 `true` 和 `false`。全书用元变量 $v$ 代表值。
@@ -259,14 +263,11 @@ t ≝ if s then true else true
 u ≝ if false then true else true
 ```
 则陈述 `if t then false else false → if u then false else false` 的可推导性由下列推导树见证：
-```
-                  ─────────                    E-IfTrue
-                  s → false
-                  ─────────                    E-If
-                     t → u
-────────────────────────────────────────────   E-If
-if t then false else false → if u then false else false
-```
+#derivation(
+  infer([`if t then false else false → if u then false else false`], name: [E-If],
+    infer([`t → u`], name: [E-If],
+      infer([`s → false`], name: [E-IfTrue])))
+)
 
 把这个结构叫作“树”也许有点奇怪，因为它没有任何分叉。确实，见证求值陈述的推导树总是如此细长：由于没有哪条求值规则包含超过一个前提，根本无法构造出带分叉的推导树。等到考察定型关系等其他归纳定义的关系时，这个术语就顺理成章了，因为其中有些规则确实有多个前提。
 
@@ -337,31 +338,33 @@ if t then false else false → if u then false else false
 
 接下来把求值的定义扩展到算术表达式。图 3-2 汇总了定义中新增的部分。（图 3-2 顶部的标记提醒我们，应将此图视为图 3-1 的扩展，而非一门独立的语言。）
 
-#block(breakable: false)[
-*NB（无类型），扩展 B（图 3-1）*
-```
-新增语法形式
-t  ::= … | 0 | succ t | pred t | iszero t    项（零、后继、前驱、判零）
-v  ::= … | nv                               值（数值）
-nv ::= 0 | succ nv                          数值（零或后继）
-新增求值规则 t → t′
-         t₁ → t₁′
-       ─────────────                         (E-Succ)
-       succ t₁ → succ t₁′
-
-       pred 0 → 0                            (E-PredZero)
-       pred (succ nv₁) → nv₁                 (E-PredSucc)
-         t₁ → t₁′
-       ─────────────                         (E-Pred)
-       pred t₁ → pred t₁′
-
-       iszero 0 → true                       (E-IszeroZero)
-       iszero (succ nv₁) → false             (E-IszeroSucc)
-           t₁ → t₁′
-       ───────────────────                   (E-IsZero)
-       iszero t₁ → iszero t₁′
-```
-#align(center)[图 3-2　算术表达式（NB）]
+#rule-figure("3-2", [算术表达式（NB）], [NB（无类型）], basis: [扩展 B（图 3-1）])[
+#section[新增语法形式]
+#grammar(
+  ($t$, [项：], (
+    ($dots.h$, []),
+    ($0$, [常量零]),
+    ($"succ" t$, [后继]),
+    ($"pred" t$, [前驱]),
+    ($"iszero" t$, [判零]),
+  )),
+  ($v$, [值：], (
+    ($dots.h$, []),
+    ($italic("nv")$, [数值]),
+  )),
+  ($italic("nv")$, [数值：], (
+    ($0$, [零值]),
+    ($"succ" italic("nv")$, [后继值]),
+  )),
+)
+#section[新增求值规则][$t --> t'$]
+$ frac(t_1 --> t'_1, "succ" t_1 --> "succ" t'_1) quad ("E-Succ") $
+$ "pred" 0 --> 0 quad ("E-PredZero") $
+$ "pred" ("succ" italic("nv")_1) --> italic("nv")_1 quad ("E-PredSucc") $
+$ frac(t_1 --> t'_1, "pred" t_1 --> "pred" t'_1) quad ("E-Pred") $
+$ "iszero" 0 --> "true" quad ("E-IszeroZero") $
+$ "iszero" ("succ" italic("nv")_1) --> "false" quad ("E-IszeroSucc") $
+$ frac(t_1 --> t'_1, "iszero" t_1 --> "iszero" t'_1) quad ("E-IsZero") $
 ]
 
 项的定义仍只是重述 §3.1 的语法。值的定义稍有意思一些，因为它需要引入*数值*这一新的语法类别。其直观含义是，算术表达式的最终求值结果可以是一个数，而数要么是 `0`，要么是一个数的后继（不能是任意值的后继：我们希望将 `succ(true)` 判作错误，而非一个值）。
@@ -371,14 +374,11 @@ nv ::= 0 | succ nv                          数值（零或后继）
 严格说来，这里应当重复定义 3.5.3（“算术表达式上的单步求值关系是满足图 3-1 和图 3-2 中规则全部实例的最小关系……”）。为了避免让这类套话浪费篇幅，人们习惯于直接把推理规则本身当作关系的完整定义，将“满足所有规则实例的最小关系……”留作不言自明的约定。
 
 数值这一语法类别（$italic("nv")$）在这些规则中起着重要作用。例如，E-PredSucc 的左端写作 $"pred" ("succ" italic("nv")_1)$（而非诸如 $"pred" ("succ" t_1)$），这意味着不能用该规则把 `pred (succ (pred 0))` 一步求值为 `pred 0`，因为那样必须用 `pred 0` 实例化元变量 $italic("nv")_1$，而它并非数值。事实上，项 `pred (succ (pred 0))` 只有一种可能的下一步求值，其推导树如下：
-```
-                ──────────                    E-PredZero
-                pred 0 → 0
-        ───────────────────────               E-Succ
-        succ (pred 0) → succ 0
-───────────────────────────────────────       E-Pred
-pred (succ (pred 0)) → pred (succ 0)
-```
+#derivation(
+  infer([`pred (succ (pred 0)) → pred (succ 0)`], name: [E-Pred],
+    infer([`succ (pred 0) → succ 0`], name: [E-Succ],
+      infer([`pred 0 → 0`], name: [E-PredZero])))
+)
 
 *3.5.14　习题〔★★〕*　证明定理 3.5.4 对算术表达式的求值关系也成立，即若 $t --> t'$ 且 $t --> t''$，则 $t'=t''$。□
 
