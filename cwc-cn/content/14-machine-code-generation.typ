@@ -42,13 +42,13 @@ addl3 dataptr, limitptr, arithtemp
 
 VAX 可以直接把值存入内存，无需先移入寄存器。我们利用了这一点。假设某条记录的第二个字段为
 
-```sml
+```
 (r5, SELp(3, SELp(2, SELp(0, SELp(6, OFFp 0)))))
 ```
 
 则可译成如下 VAX 指令：
 
-```sml
+```
 movl 12(r5), arithtemp             # SELp(3, ... )
 movl *8(arithtemp), arithtemp      # SELp(2, SELp(0, ...))
 movl 24(arithtemp), 8(dataptr)     # SELp(6, OFFp 0)
@@ -63,7 +63,7 @@ fun update_b newb {a,b,c,d,e,f} =
 
 这个程序的抽象机 #b[record]; 指令可能如下：
 
-```sml
+```
 record([(r2, SELp(0, OFFp 0)),  #a
         (r7, OFFp 0),           #newb
         (r2, SELp(2, OFFp 0)),  #c
@@ -137,7 +137,7 @@ record( [ (Label328, OFFp 0), (R13, OFFp 0) ], R4 )
 
 下面的序列在第二条指令之后就会发生这种情况：
 
-```sml
+```
 add  r7 := r2+r4
 load r3 := M[r1+8]
 add  r7 := r7+r3
@@ -160,7 +160,7 @@ load r8 := M[r1+4]
 
 只要两条指令都不是跳转，而且任一指令写入的寄存器或内存位置均不被另一条读写，就可以交换。判断指令读写哪个寄存器很容易，但请考虑以下两条指令：
 
-```sml
+```
 load   r2 := M[r7+12]
 store  M[r8+8] := r3
 ```
@@ -206,7 +206,7 @@ record( [ (R4, SELp(7, OFFp 0)),
 
 一种朴素的实现是生成如下指令序列：
 
-```sml
+```
 LOAD  t1 := M[R4+28]
 NOP
 STORE M[dataptr+0] := t1
@@ -231,7 +231,7 @@ STORE M[dataptr+12] := t1
 
 #figure(
   [
-```sml
+```
 LOAD  t1 := M[R4+28]               LOAD  t1 := M[R4+28]
 NOP                                LOAD  t2 := M[R4+36]
 STORE M[dataptr+0] := t1           STORE M[dataptr+0] := t1
@@ -289,7 +289,7 @@ end
 
 #figure(
   [
-```sml
+```
         # dataptr=r12, datalimit=r13
         .word  0b1111110  # 位掩码，指明哪些寄存器是活的
         .word  f-L0       # 到代码串开头的偏移

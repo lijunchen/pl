@@ -19,7 +19,6 @@
 #set par(justify: true, leading: 0.8em, spacing: 1.1em)
 // 公式中的汉字用正文宋体，而非由系统随意回退到其他中文字体。
 #show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
-#set raw(theme: none)
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.88em, ligatures: false)
 #show raw.where(block: true): listing => block(
   width: 100%, breakable: listing.text.split("\n").len() > 18,

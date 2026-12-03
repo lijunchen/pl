@@ -82,6 +82,16 @@ def prepare(project):
     return groups
 
 
+# Typst's highlighter writes inline colors from its light theme; give them classes the theme can
+# recolor for dark mode.
+HIGHLIGHT = {"d73948": "kw", "4b69c6": "fn", "198810": "str", "b60157": "num", "8b41b1": "ty", "74747c": "com"}
+
+
+def highlight_classes(text):
+    return re.sub(r'<span style="color: #([0-9a-f]{6})">',
+                  lambda m: f'<span class="hl-{HIGHLIGHT[m[1]]}">' if m[1] in HIGHLIGHT else m[0], text)
+
+
 def deduplicate_glyphs(text):
     # Keep one copy of each glyph even when the same symbol occurs in many equations.
     glyphs = {}
@@ -173,6 +183,8 @@ CWC_ENTRY = """#import "style.typ": web
   html.elem("div", attrs: (class: "tapl-figure"), html.frame(it))
 }
 """
+# CwC and the Oleg essays keep syntax highlighting for their SML, OCaml and Haskell listings.
+CODE_ENTRY = CWC_ENTRY.replace("#set raw(theme: none)\n", "")
 
 
 def build_cwc(project, output):
@@ -201,7 +213,7 @@ def build_cwc(project, output):
         name = Path(path).stem
         name = {"index": "book-index"}.get(name, name)
         entry = project / f"{name}.typ"
-        entry.write_text(f'{CWC_ENTRY}#include "{path}"\n')
+        entry.write_text(f'{CODE_ENTRY}#include "{path}"\n')
         head, body = compile_chapter(entry)
         chapters[name] = body.replace('<section role="doc-endnotes">',
                                       '<section role="doc-endnotes"><h2>注释</h2>')
@@ -267,7 +279,7 @@ def build_oleg(project, output):
     for path in CHAPTER.findall(main):
         name = Path(path).stem
         entry = project / f"{name}.typ"
-        entry.write_text(f'{CWC_ENTRY}#include "{path}"\n')
+        entry.write_text(f'{CODE_ENTRY}#include "{path}"\n')
         head, body = compile_chapter(entry)
         chapters[name] = body.replace('<section role="doc-endnotes">',
                                       '<section role="doc-endnotes"><h2>注释</h2>')
@@ -373,7 +385,7 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         markup += (f'<body>{sidebar}<div class="reading-column"><nav class="page-nav">{nav}</nav>'
                    f'<main class="sl-markdown-content">{content}</main></div>'
                    f'<script src="reader.js?v={version["reader.js"]}"></script></body></html>')
-        (output / f"{name}.html").write_text(deduplicate_glyphs(markup))
+        (output / f"{name}.html").write_text(highlight_classes(deduplicate_glyphs(markup)))
 
     catalog = '<a href="../index.html">程序设计语言书目</a>'
     contents = '<a href="index.html">全书目录</a>'

@@ -187,6 +187,13 @@ main { position: relative; overflow-x: auto; }
   border-radius: 0 4px 4px 0; font-size: .9em; line-height: 1.65;
 }
 .sl-markdown-content pre code { white-space: pre; background: none; padding: 0; }
+/* Syntax highlighting: Typst's light-theme colors, with lighter counterparts in dark mode. */
+.hl-kw { color: #c2304a; } .hl-fn { color: #3f5fbf; } .hl-str { color: #1c7d1a; }
+.hl-num { color: #a8125a; } .hl-ty { color: #7d39a6; } .hl-com { color: #6e6e76; font-style: italic; }
+@media (prefers-color-scheme: dark) {
+  .hl-kw { color: #ff8a9b; } .hl-fn { color: #8eb0ff; } .hl-str { color: #8fd98a; }
+  .hl-num { color: #f490c0; } .hl-ty { color: #cfa3ef; } .hl-com { color: #9a9aa6; }
+}
 
 /* Tables and grids. */
 figure, table, div.tapl-math { max-width: 100%; margin-inline: 0; overflow-x: auto; }
