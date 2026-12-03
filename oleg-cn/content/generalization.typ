@@ -2,7 +2,7 @@
 
 = OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处 <oleg-generalization>
 
-#note[原文：#link("https://okmij.org/ftp/ML/generalization.html")[How OCaml type checker works -- or what polymorphism and garbage collection have in common]，2013 年 2 月首发，作者最后更新于 2022 年 1 月 9 日。]
+#note[原文：#link("https://okmij.org/ftp/ML/generalization.html")[How OCaml type checker works -- or what polymorphism and garbage collection have in common]，当前版本为 2013 年 2 月，作者最后更新于 2022 年 1 月 9 日。]
 
 Hindley–Milner 类型推断远不止算法 W。1988 年，Didier Rémy 为了加快 Caml 的类型推断，发现了一种优雅的类型泛化方法。它不仅速度快，无须扫描类型环境，还能顺畅地推广到其他问题：捕捉即将逃逸的局部声明类型，对全称类型和存在类型做类型检查，乃至 MLF。
 
@@ -14,7 +14,7 @@ Hindley–Milner 类型推断远不止算法 W。1988 年，Didier Rémy 为了�
 
 本文起初只是我为读懂 OCaml 类型检查代码而做的笔记。这些代码篇幅大、结构复杂，几乎没有文档。在代码中深挖，倒真挖出了一些宝贝。其中之一——一种高效而优雅的类型泛化方法——就是本文的主角。
 
-OCaml 的泛化以追踪类型的所谓#emph[层级]为基础。同样的层级还保证模块中定义的类型不会逃逸到更大的作用域中。因此，层级为局部引入的类型构造子实施了区域纪律。泛化和区域竟能以如此统一的方式处理，这很耐人寻味。层级在 OCaml 类型检查器中还有更多用途，如带多态字段的记录和存在类型。MetaOCaml 也间接依靠层级来追踪未来阶段绑定的作用域。这些用途都有一个共同的主题：追踪依赖，计算数据依赖图中区域的包含关系或支配节点。人们立刻会想到 Tofte 和 Talpin 的基于区域的内存管理。正如 Fluet 和 Morrisett 所展示的，Tofte–Talpin 的区域类型系统可以编码到 System F 中，靠全称量化静态地防止已分配的数据逃出其区域。对偶地，基于层级的泛化靠检测类型变量的逃逸来确定它的区域，从而确定对它进行全称量化的位置。
+OCaml 的泛化以追踪类型的所谓#emph[层级]为基础。同样的层级还保证模块中定义的类型不会逃逸到更大的作用域中。因此，层级为局部引入的类型构造子实施了区域纪律。泛化和区域竟能以如此统一的方式处理，这很耐人寻味。层级在 OCaml 类型检查器中还有更多用途，如带多态字段的记录和存在类型。MetaOCaml 曾间接依靠层级来追踪未来阶段绑定的作用域。这些用途都有一个共同的主题：追踪依赖，计算数据依赖图中区域的包含关系或支配节点。人们立刻会想到 Tofte 和 Talpin 的基于区域的内存管理。正如 Fluet 和 Morrisett 所展示的，Tofte–Talpin 的区域类型系统可以编码到 System F 中，靠全称量化静态地防止已分配的数据逃出其区域。对偶地，基于层级的泛化靠检测类型变量的逃逸来确定它的区域，从而确定对它进行全称量化的位置。
 
 OCaml 的泛化是 Didier Rémy 早在 1988 年发现的算法的（部分）实现。其思想是在带类型标注的抽象语法树中显式地表示类型的共享。一个类型变量只能在支配该变量所有出现的节点处被量化。泛化归结为增量地计算图的支配节点。Rémy 的 MLF 就是从这一思想自然生长出来的。
 

@@ -4,6 +4,8 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/having-effect.html")[Having an Effect]，当前版本为 2017 年 9 月，作者最后更新于 2025 年 9 月 5 日。]
 
+#note[相关文章（“把自由变量看作效应”系列）：#link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects]——代数效应与 handler 的入门介绍；#link("https://okmij.org/ftp/Computation/var-effect/index.html")[Free Variable as Effect, in Practice]——在编写解释器或编译器时把变量引用当作效应的实际好处；#link("https://okmij.org/ftp/tagless-final/Compiler/")[Compilers, Incrementally and Extensibly]——在真实的编译器中把自由变量当作效应。另见 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]：模 handler 的等价。]
+
 == 引言
 
 这项研究是一段旅程，追随着一条诱人的线索：关于单子、单子变换器、自由单子和可扩展效应的那些奠基性论文，讲的都是可扩展的解释器。一路上我们意识到，#emph[表达式问题]、#emph[稳定的指称]和#emph[可扩展的解释器]其实是同一件事的不同名字。我们最终找到了组织这一切的原则：#emph[交互]——客户端与服务器之间、解释器与被解释的代码之间、表达式与其上下文之间的交互。

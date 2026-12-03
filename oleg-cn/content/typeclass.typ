@@ -4,6 +4,8 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/typeclass.html")[Implementing, and Understanding Type Classes]，初版于 2007 年 3 月 8 日发表在 Caml 邮件列表上，作者最后更新于 2021 年 5 月 3 日。]
 
+#note[相关文章：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]——把（类型类）重载解析看作逻辑程序设计；#link("https://okmij.org/ftp/Haskell/TypeClass.html")[Stretching Type Classes]——Haskell 类型类的非常规应用以及关于类型类的讨论。]
+
 == 引言
 
 计算上的抽象——高阶函数、continuation、模块、进程、自动内存管理——使程序写得更快，也更容易证明正确、更容易复用。然而人们对抽象往往有一种下意识的抗拒：抽象显得繁文缛节、过于形式化——太抽象了。人们可能会觉得迷失方向。要克服对某种抽象的不信任，不妨看看它是如何实现的，看看被抽象掉的是什么。了解底层的实现细节，能使人体会到抽象的价值，并对它有直观的理解。
