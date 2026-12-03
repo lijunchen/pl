@@ -49,8 +49,8 @@
 
 #include "content/00-front-matter.typ"
 #include "content/01-overview-of-compilation.typ"
-// #include "content/02-scanners.typ"
-// #include "content/03-parsers.typ"
+#include "content/02-scanners.typ"
+#include "content/03-parsers.typ"
 // #include "content/04-intermediate-representations.typ"
 // #include "content/05-syntax-driven-translation.typ"
 // #include "content/06-implementing-procedures.typ"
