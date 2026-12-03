@@ -30,7 +30,7 @@ $x$ 的自由出现（它们在 $lambda x. a$ 中是受约束的）。给定任�
 
 为方便起见，我们有时会引入语法糖作为简写；此时应按照其展开后的某种原始形式来理解它。例如，我们可以引入多参数函数 $lambda x y. a$ 作为 $lambda x. lambda y. a$ 的简写，这只是为了纸面记号的简洁或例子的可读性，而并没有在抽象语法中引入新的表达式形式。（尽管研究多参数函数也是可能的，那时它就不再是语法糖了，但这不是我们在此采取的路线。）
 ],
-box(width: 4.2cm, height: 4.6cm, {
+web-drawing(box(width: 4.2cm, height: 4.6cm, {
   let node(x, y, body) = place(top + left, dx: x - 0.6cm, dy: y - 0.25cm,
     box(width: 1.2cm, height: 0.5cm, align(center + horizon, body)))
   let edge(x1, y1, x2, y2) = place(top + left, line(start: (x1, y1), end: (x2, y2), stroke: 0.4pt))
@@ -46,7 +46,7 @@ box(width: 4.2cm, height: 4.6cm, {
   node(4.0cm, 3.3cm, box(stroke: 0.4pt, radius: 2pt, inset: 2pt, $dot$))
   edge(2.6cm, 3.55cm, 2.6cm, 4.0cm); edge(4.0cm, 3.55cm, 4.0cm, 4.0cm)
   node(2.6cm, 4.25cm, $x$); node(4.0cm, 4.25cm, $y$)
-}))
+})))
 
 在形式化地研究程序设计语言时，核心语言通常保持尽可能小，避免引入那些已能用现有构造表达——或只是现有构造的平凡变体——的新构造。事实上，冗余的构造常常会掩盖语言语义的本质。
 

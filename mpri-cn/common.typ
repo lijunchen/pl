@@ -126,7 +126,7 @@
 
 #let rule-name(n) = text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 0.7em, fill: luma(90), smallcaps(n))
 #let web-drawing(body) = context {
-  if target() == "html" { html.frame(body) } else { body }
+  if target() == "html" { html.elem("span", attrs: (class: "mpri-drawing"), html.frame(body)) } else { body }
 }
 #let rule(name: none, ..args) = {
   let a = args.pos()
@@ -159,15 +159,31 @@
   }))
 }
 // A row of rules, bottom aligned, centered, wrapping when too wide.
-#let rules(..rs, gutter: 2.5em) = align(center, block(above: 1em, below: 1em, {
-  set par(justify: false, first-line-indent: 0pt, leading: 1.2em)
-  rs.pos().join(h(gutter, weak: true))
-}))
+#let rules(..rs, gutter: 2.5em) = context {
+  if target() == "html" {
+    html.elem("div", attrs: (class: "rule-row"),
+      for r in rs.pos() { html.elem("div", r) })
+  } else {
+    align(center, block(above: 1em, below: 1em, {
+      set par(justify: false, first-line-indent: 0pt, leading: 1.2em)
+      rs.pos().join(h(gutter, weak: true))
+    }))
+  }
+}
 // Several rows of rules.
-#let ruleblock(..rows) = align(center, block(above: 1em, below: 1em, {
-  set par(justify: false, first-line-indent: 0pt)
-  stack(dir: ttb, spacing: 1.2em, ..rows.pos().map(r => r.join(h(2.5em))))
-}))
+#let ruleblock(..rows) = context {
+  if target() == "html" {
+    for r in rows.pos() {
+      html.elem("div", attrs: (class: "rule-row"),
+        for item in r { html.elem("div", item) })
+    }
+  } else {
+    align(center, block(above: 1em, below: 1em, {
+      set par(justify: false, first-line-indent: 0pt)
+      stack(dir: ttb, spacing: 1.2em, ..rows.pos().map(r => r.join(h(2.5em))))
+    }))
+  }
+}
 
 // Grammar display: rows of (lhs, "::=", rhs, comment)
 #let grammar(..rows) = align(center, block(above: 1em, below: 1em,

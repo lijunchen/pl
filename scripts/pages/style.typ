@@ -61,8 +61,14 @@
     })
   }
   show columns: it => it.body
+  show pad: it => context {
+    if target() == "html" { html.elem("div", attrs: (style: "padding-inline: 2em"), it.body) } else { it }
+  }
   show align: it => context {
-    if target() == "html" { html.elem("div", attrs: (style: "text-align:center"), it.body) } else { it }
+    if target() != "html" { return it }
+    let x = it.alignment.x
+    let ta = if x == right { "right" } else if x == left { "left" } else { "center" }
+    html.elem("div", attrs: (style: "text-align:" + ta), it.body)
   }
   body
 }

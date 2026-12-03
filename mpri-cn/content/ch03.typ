@@ -114,7 +114,7 @@ $
 ]
 
 用图示表示即为
-#let simdiag(direct, caption) = box(width: 2.8cm, height: 3.2cm, {
+#let simdiag(direct, caption) = web-drawing(box(width: 2.8cm, height: 3.2cm, {
   let at(x, y, body) = place(top + left, dx: x, dy: y, body)
   dnode(1.4, 0.15, $beta$)
   at(0.3cm, 0.4cm, $M_1$); at(2.0cm, 0.4cm, $M_2$)
@@ -126,7 +126,7 @@ $
   darrow(0.5, 0.9, 0.5, 1.7, paint: green.darken(20%), dash: if direct { "dashed" })
   darrow(2.2, 0.9, 2.2, 1.7, paint: green.darken(20%), dash: "dashed")
   at(0cm, 2.75cm, box(width: 2.8cm, align(center, caption)))
-})
+}))
 #align(center, grid(columns: 2, column-gutter: 4cm,
   simdiag(true)[正向模拟], simdiag(false)[逆向模拟]))
 
