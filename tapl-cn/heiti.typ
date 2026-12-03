@@ -17,7 +17,9 @@
 }
 #let upright-han(body, weight: 500) = {
   show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”—…]+"): it => context {
-    if target() == "html" {
+    if lower(repr(text.font)).contains("math") {
+      it
+    } else if target() == "html" {
       html.elem("span", attrs: (class: "heiti"), it)
     } else {
       text(font: heiti-font, style: "normal", weight: weight, it)

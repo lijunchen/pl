@@ -15,7 +15,9 @@
 }
 #let upright-han(body, weight: 500) = {
   show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”‘’—…]+"): it => context {
-    if target() == "html" {
+    if lower(repr(text.font)).contains("math") {
+      it
+    } else if target() == "html" {
       html.elem("span", attrs: (class: "heiti"), it)
     } else {
       text(font: "Noto Sans CJK SC", style: "normal", weight: weight, it)
@@ -122,7 +124,7 @@
 //   #rule(name: "App", $prem_1$, $prem_2$, $concl$)
 // Premises may themselves be rules (derivation trees).
 
-#let rule-name(n) = text(size: 0.7em, fill: luma(90), smallcaps(n))
+#let rule-name(n) = text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 0.7em, fill: luma(90), smallcaps(n))
 #let web-drawing(body) = context {
   if target() == "html" { html.frame(body) } else { body }
 }
