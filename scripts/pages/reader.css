@@ -165,7 +165,10 @@ main { position: relative; overflow-x: auto; }
 .sl-markdown-content hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 
 /* Same size as the Song text, as is usual, so every character keeps a full em square. */
-.heiti { font-family: var(--hei); font-style: normal; }
+/* Hei inside body text: one step lighter than the headings so it sits evenly with the Song text. */
+.heiti { font-family: "Reader Hei Body", var(--hei); font-style: normal; font-weight: 350; }
+:is(strong, b) .heiti { font-weight: 500; }
+:is(h1, h2, h3, h4, h5, h6) .heiti { font-family: var(--hei); font-weight: inherit; }
 
 /* Epigraphs. */
 .sl-markdown-content blockquote {

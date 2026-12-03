@@ -22,8 +22,15 @@ FACES = (
       "Noto Sans CJK SC", "Noto Sans CJK SC Regular", "NotoSansCJKsc-Regular")),
     ("Reader Hei", 700, "NotoSansCJK-Bold.ttc",
      ("Source Han Sans SC Bold", "SourceHanSansSC-Bold", "Noto Sans CJK SC Bold", "NotoSansCJKsc-Bold")),
+    # Hei inside body text (.heiti: emphasis and bold) is set one step lighter than the headings,
+    # so it sits evenly with the Song text: DemiLight for emphasis, Medium for bold.
+    ("Reader Hei Body", 350, "NotoSansCJKsc-DemiLight.otf",
+     ("Source Han Sans SC Normal", "SourceHanSansSC-Normal", "Noto Sans CJK SC DemiLight", "NotoSansCJKsc-DemiLight")),
+    ("Reader Hei Body", 500, "NotoSansCJKsc-Medium.otf",
+     ("Source Han Sans SC Medium", "SourceHanSansSC-Medium", "Noto Sans CJK SC Medium", "NotoSansCJKsc-Medium")),
 )
-FONT_DIRS = ("/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto-cjk", "/usr/share/fonts/google-noto-cjk")
+FONT_DIRS = ("/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto-cjk", "/usr/share/fonts/google-noto-cjk",
+             str(Path.home() / ".local/share/fonts"))
 
 # Where reader.css sets text in Hei (headings, emphasis, labels, captions, quotes), plus code and
 # the monospaced chapter numbers, whose Chinese falls back to Hei.
@@ -43,7 +50,7 @@ class Collector(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack = []
-        self.serif, self.hei = set(), set()
+        self.serif, self.hei, self.body_hei = set(), set(), set()
 
     def handle_starttag(self, tag, attrs):
         if tag in ("br", "img", "meta", "link", "input", "hr", "source", "wbr"):
@@ -68,6 +75,8 @@ class Collector(HTMLParser):
         self.serif.update(data)
         if any(t in HEI_TAGS or c & HEI_CLASSES or centered for t, c, centered in self.stack):
             self.hei.update(data)
+        if any("heiti" in c for _, c, _ in self.stack):
+            self.body_hei.update(data)
 
 
 def css_content(css):
@@ -88,8 +97,10 @@ def subset(path, text, out):
     from fontTools import subset as ftsubset
     from fontTools.ttLib import TTCollection
 
-    collection = TTCollection(path)
-    index = next(i for i, f in enumerate(collection.fonts) if f["name"].getDebugName(1).endswith(" SC"))
+    index = 0
+    if path.suffix.lower() == ".ttc":
+        collection = TTCollection(path)
+        index = next(i for i, f in enumerate(collection.fonts) if f["name"].getDebugName(1).endswith(" SC"))
     options = ftsubset.Options()
     options.flavor = "woff2"
     options.font_number = index
@@ -106,15 +117,16 @@ def subset(path, text, out):
 
 def build(site, stylesheet):
     """Write site/fonts/ and point every page at it. Returns {file: size} for the report."""
-    serif, hei = set(), set()
+    serif, hei, body_hei = set(), set(), set()
     pages = sorted(site.rglob("*.html"))
     for page in pages:
         collector = Collector()
         collector.feed(page.read_text())
         serif |= collector.serif
         hei |= collector.hei
+        body_hei |= collector.body_hei
     extra = css_content(stylesheet.read_text())
-    texts = {"Reader Serif": serif, "Reader Hei": hei | extra}
+    texts = {"Reader Serif": serif, "Reader Hei": hei | extra, "Reader Hei Body": body_hei}
 
     fonts = site / "fonts"
     fonts.mkdir(exist_ok=True)

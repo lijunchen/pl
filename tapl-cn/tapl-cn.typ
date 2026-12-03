@@ -9,7 +9,7 @@
 // 西文里的撇号（如 d’équations、Pierce’s）仍用西文字体，不随中文标点改用全角字形。
 #show regex("[A-Za-z]’|’[A-Za-z0-9]"): set text(font: "Libertinus Serif")
 #show emph: upright-han
-#show strong: upright-han
+#show strong: upright-han.with(weight: 200)
 #show heading: set text(font: ((name: "Libertinus Serif", covers: "latin-in-cjk"), heiti-font))
 #let plain(c) = if type(c) == str { c } else if c.has("text") { c.text } else if c.has("children") { c.children.map(plain).join() } else if c.has("body") { plain(c.body) } else { "" }
 #let is-part(it) = { let t = plain(it.body); (t.starts-with("第") and t.contains("部分")) or t == "附录" }
