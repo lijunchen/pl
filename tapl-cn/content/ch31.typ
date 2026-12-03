@@ -16,11 +16,11 @@
 
 下一个问题是，如何将子类型关系扩充到类型算子。有多种可行方案，我们在此选取最简单的一种：把 proper type 上的子类型关系*逐点*提升到类型算子上。对于抽象，若将 $λ X . S$ 与 $λ X . T$ 应用于任意实参 $U$ 所得的结果类型总满足子类型关系，就说前者是后者的子类型。例如，$λ X . "Top" → X$ 是 $λ X . X → "Top"$ 的子类型，因为对任意 $U$，都有 $"Top" → U$ 是 $U → "Top"$ 的子类型。等价地说，若在将 $X$ 保持*抽象*、对其子类型和超类型不作任何假设的前提下有 $S "<:" T$，便可认为 $λ X . S "<:" λ X . T$。后一种视角直接导出如下规则：
 
-$ frac(Gamma "," X tack S "<:" T, Gamma tack lambda X.S "<:" lambda X.T) quad ("S-Abs") $
+$ frac(Gamma"," X tack S "<:" T, Gamma tack lambda X.S "<:" lambda X.T) quad ("S-Abs") $
 
 反过来，若 $F$ 和 $G$ 是类型算子且 $F "<:" G$，则有 $F thin U "<:" G thin U$。
 
-$ frac(Gamma tack F "<:" G, Gamma tack F U "<:" G U) quad ("S-App") $
+$ frac(Gamma tack F "<:" G, Gamma tack F thin U "<:" G thin U) quad ("S-App") $
 
 注意，这条规则仅在 $F$ 和 $G$ 应用于*同一个*实参 $U$ 时才适用——知道 $F$ 逐点是 $G$ 的子类型，并不能告诉我们它们应用于不同实参时的行为。（§31.4 将提及能够处理后一种情形的若干更复杂的 $F^omega_(<:)$ 变体。）
 
@@ -38,7 +38,7 @@ $ frac(Gamma tack S "::" K quad Gamma tack T "::" K quad S equiv T, Gamma tack S
 
 == 31.2　定义 <tapl-31-2>
 
-定义 $F^omega_(<:)$ 的规则列于图 31-1。#footnote[译注：依作者勘误，图中 S-App 补入了两条 kinding 前提，以确保左右两侧均为良构的类型且具有相同的 kind。]该定义有一处技术细节：系统虽然为类型变量提供了两种绑定形式（类型算子中为 $X "::" K$，量词中为 $X "<:" T$），但上下文中只允许出现后一种。在规则 K-Abs 与 S-Abs 中，把 $X "::" K$ 绑定子从断定符右侧移到左侧时，须将其改写为 $X "<:" "Top"[K]$。
+定义 $F^omega_(<:)$ 的规则列于图 31-1。#footnote[译注：依作者勘误，图中 S-App 补入了两条 kinding 前提，以确保左右两侧均为良构的类型且具有相同的 kind。此外，原书图 31-1 在另几条规则中也省略了维持判断良构性（well-kindedness）不变量所需的前提：K-All 与 T-TAbs 未检查上界的 kinding（分别省略了 $Gamma tack T_1 "::" K_1$ 与 $Gamma tack T "::" K$），S-Arrow 与 S-All 则省略了要求箭头两端类型及全称类型体 $S_2, T_2$ 具有 kind `*`（即 proper type）的前提。]该定义有一处技术细节：系统虽然为类型变量提供了两种绑定形式（类型算子中为 $X "::" K$，量词中为 $X "<:" T$），但上下文中只允许出现后一种。在规则 K-Abs 与 S-Abs 中，把 $X "::" K$ 绑定子从断定符右侧移到左侧时，须将其改写为 $X "<:" "Top"[K]$。
 
 另一处微妙之处在于，$F^omega_(<:)$ 省去了 $F_(<:)$ 中的 S-Refl 与 $F_omega$ 中的 T-Eq：旧 S-Refl 的每个实例都可由 S-Eq 与 Q-Refl 直接得出，而 T-Eq 则可由 T-Sub 与 S-Eq 推导出。
 
@@ -121,7 +121,7 @@ $ frac(Gamma tack t : S quad Gamma tack S "<:" T quad #added[$Gamma tack T "::" 
     infer($Gamma tack (lambda Y . Y) thin X "<:" X$, name: [S-Eq]))
 )
 
-此外，简单地将所有类型表达式归约到正规形，也无法绕开这种相互作用，因为表达式 $F thin X$ 本身并非可约式——只有在子类型检查期间对变量 $F$ 执行 *promotion*、将其代换为上界 $λ Y . Y$ 时，它才变成可约式 $(λ Y . Y) thin X$。解决之道是在子类型检查伊始先对类型表达式做一次正规化，随后在 promotion 操作期间按需重新正规化。
+此外，简单地将所有类型表达式归约到正规形，也无法绕开这种相互作用，因为表达式 $F thin X$#footnote[译注：原书此处误印为 `F A`，结合上下文 `Γ = X<:Top, F<:λY.Y` 订正为 $F thin X$。]本身并非可约式——只有在子类型检查期间对变量 $F$ 执行 *promotion*、将其代换为上界 $λ Y . Y$ 时，它才变成可约式 $(λ Y . Y) thin X$。解决之道是在子类型检查伊始先对类型表达式做一次正规化，随后在 promotion 操作期间按需重新正规化。
 
 == 31.4　注记 <tapl-31-4>
 
@@ -131,10 +131,9 @@ $F^omega_(<:)$ 背后的许多思想源自 Cardelli，特别是他的论文《�
 
 倘若细化 kind 系统以追踪类型算子的*极性*，便可推广类型算子之间的逐点子类型定义，允许不同算子应用于不同实参所得的类型之间建立子类型关系（$F thin S "<:" G thin T$）。若每当 $S "<:" T$ 时都有 $F thin S "<:" F thin T$，称算子 $F$ *协变*；若每当 $S "<:" T$ 时都有 $F thin T "<:" F thin S$，则称 $F$ *逆变*。若引入如下两条子类型规则来刻画这两种性质：
 
-```
-Γ ⊢ S <: T, F 协变 ⇒ Γ ⊢ F S <: F T
-Γ ⊢ S <: T, F 逆变 ⇒ Γ ⊢ F T <: F S
-```
+$ frac(Gamma tack S "<:" T quad F "协变", Gamma tack F thin S "<:" F thin T) $
+
+$ frac(Gamma tack S "<:" T quad F "逆变", Gamma tack F thin T "<:" F thin S) $
 
 那么只要 $F "<:" G$、$S "<:" T$ 且 $G$ 协变，由传递性即可推得 $F thin S "<:" G thin T$。为使这套机制运转起来，还需要为类型变量标上极性，并限制高阶量词使其仅在具有特定极性的算子上取值。Cardelli（1990）、Steffen（1998）以及 Duggan 和 Compagnoni（1999）均研究过带极性的 $F^omega_(<:)$ 版本。
 

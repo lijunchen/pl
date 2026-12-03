@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": added, grammar, rule-figure, section
 
 = 第 13 章　引用 <tapl-13>
 
@@ -219,20 +219,28 @@ $ frac(t_2 bar.v mu arrow.long t'_2 bar.v mu', v_1 space t_2 bar.v mu arrow.long
 
 其次，我们对项的语法稍作扩充。对 `ref` 表达式求值会得到一个新位置，因此必须把位置纳入能够作为求值结果的集合——即值的集合：
 
-#table(columns: (auto, auto), stroke: none, align: (left, left),
-  [$v ::= $], [值],
-  [$lambda x : T . t$], [抽象值],
-  [`unit`], [单元值],
-  [$l$], [存储位置],
+#grammar(
+  ($v$, [值：], (
+    ($lambda x : T . t$, [抽象值]),
+    ($"unit"$, [单元值]),
+    ($l$, [存储位置]),
+  )),
 )
 
 因为所有值也都是项，所以项的集合也应包含位置。
 
-#let syntax-terms = table(columns: (auto, auto), stroke: none, align: left,
-  [$t ::= $], [项], [$x$], [变量], [$lambda x : T . t$], [抽象],
-  [$t space t$], [应用], [`unit`], [常量 `unit`], [`ref` $t$], [创建引用],
-  [$!t$], [解引用], [$t := t$], [赋值], [$l$], [存储位置])
-#syntax-terms
+#grammar(
+  ($t$, [项：], (
+    ($x$, [变量]),
+    ($lambda x : T . t$, [抽象]),
+    ($t thin t$, [应用]),
+    ($"unit"$, [常量 `unit`]),
+    ($"ref" t$, [创建引用]),
+    ($!t$, [解引用]),
+    ($t := t$, [赋值]),
+    ($l$, [存储位置]),
+  )),
+)
 
 当然，这样扩充项的语法，并不意味着我们打算让程序员写出显式包含具体位置的项：这类项只会作为求值的中间结果出现。实际上，本章的项语言应看作对一种中间语言的形式化，其中部分特性并不直接向程序员开放。
 
@@ -339,41 +347,41 @@ $ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma ta
 
 图 13-1 汇总了带引用的简单类型 λ 演算的定型规则（同时列出语法与求值规则以便查阅）。
 
-#rule-figure("13-1", [引用], [$-> "Unit" "Ref"$], basis: [扩展带 `Unit` 的 $lambda_arrow$（图 9-1 和图 11-2）], breakable: true)[
+#rule-figure("13-1", [引用], [$-> "Unit"$ #added[$"Ref"$]], basis: [扩展带 `Unit` 的 $lambda_arrow$（图 9-1 和图 11-2）], breakable: true)[
 #section[语法]
 #grammar(
   ($t$, [项：], (($x$, [变量]), ($lambda x : T . t$, [抽象]), ($t thin t$, [应用]), ($"unit"$, [常量 unit]),
-    ($"ref" t$, [创建引用]), ($!t$, [解引用]), ($t := t$, [赋值]), ($l$, [存储位置]))),
-  ($v$, [值：], (($lambda x : T . t$, [抽象值]), ($"unit"$, [常量 unit]), ($l$, [存储位置]))),
-  ($T$, [类型：], (($T -> T$, [函数类型]), ($"Unit"$, [单元类型]), ($"Ref" T$, [引用单元类型]))),
+    (added($"ref" t$), added[创建引用]), (added($!t$), added[解引用]), (added($t := t$), added[赋值]), (added($l$), added[存储位置]))),
+  ($v$, [值：], (($lambda x : T . t$, [抽象值]), ($"unit"$, [常量 unit]), (added($l$), added[存储位置]))),
+  ($T$, [类型：], (($T -> T$, [函数类型]), ($"Unit"$, [单元类型]), (added($"Ref" T$), added[引用单元类型]))),
   ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]))),
-  ($mu$, [存储：], (($emptyset$, [空存储]), ($mu, l = v$, [位置绑定]))),
-  ($Sigma$, [存储定型：], (($emptyset$, [空存储定型]), ($Sigma, l : T$, [位置定型]))),
+  (added($mu$), added[存储：], ((added($emptyset$), added[空存储]), (added($mu, l = v$), added[位置绑定]))),
+  (added($Sigma$), added[存储定型：], ((added($emptyset$), added[空存储定型]), (added($Sigma, l : T$), added[位置定型]))),
 )
 
-*求值*　$t bar.v mu arrow.long t' bar.v mu'$
+#section[求值][$t bar.v mu arrow.long t' bar.v mu'$]
 
-$ frac(t_1 bar.v mu arrow.long t'_1 bar.v mu', t_1 space t_2 bar.v mu arrow.long t'_1 space t_2 bar.v mu') quad ("E-App1") $
-$ frac(t_2 bar.v mu arrow.long t'_2 bar.v mu', v_1 space t_2 bar.v mu arrow.long v_1 space t'_2 bar.v mu') quad ("E-App2") $
-$ (lambda x : T_11 . t_12) space v_2 bar.v mu arrow.long [x arrow.bar v_2]t_12 bar.v mu quad ("E-AppAbs") $
-$ frac(l in.not op("dom")(mu), "ref" space v_1 bar.v mu arrow.long l bar.v (mu, l arrow.bar v_1)) quad ("E-RefV") $
-$ frac(t_1 bar.v mu arrow.long t'_1 bar.v mu', "ref" space t_1 bar.v mu arrow.long "ref" space t'_1 bar.v mu') quad ("E-Ref") $
-$ frac(mu(l) = v, !l bar.v mu arrow.long v bar.v mu) quad ("E-DerefLoc") $
-$ frac(t_1 bar.v mu arrow.long t'_1 bar.v mu', !t_1 bar.v mu arrow.long !t'_1 bar.v mu') quad ("E-Deref") $
-$ l := v_2 bar.v mu arrow.long "unit" bar.v [l arrow.bar v_2]mu quad ("E-Assign") $
-$ frac(t_1 bar.v mu arrow.long t'_1 bar.v mu', t_1 := t_2 bar.v mu arrow.long t'_1 := t_2 bar.v mu') quad ("E-Assign1") $
-$ frac(t_2 bar.v mu arrow.long t'_2 bar.v mu', v_1 := t_2 bar.v mu arrow.long v_1 := t'_2 bar.v mu') quad ("E-Assign2") $
+$ frac(t_1 #added[$bar.v mu$] arrow.long t'_1 #added[$bar.v mu'$], t_1 space t_2 #added[$bar.v mu$] arrow.long t'_1 space t_2 #added[$bar.v mu'$]) quad ("E-App1") $
+$ frac(t_2 #added[$bar.v mu$] arrow.long t'_2 #added[$bar.v mu'$], v_1 space t_2 #added[$bar.v mu$] arrow.long v_1 space t'_2 #added[$bar.v mu'$]) quad ("E-App2") $
+$ (lambda x : T_11 . t_12) space v_2 #added[$bar.v mu$] arrow.long [x arrow.bar v_2]t_12 #added[$bar.v mu$] quad ("E-AppAbs") $
+$ #added[$display(frac(l in.not op("dom")(mu), "ref" space v_1 bar.v mu arrow.long l bar.v (mu, l arrow.bar v_1)))$] quad ("E-RefV") $
+$ #added[$display(frac(t_1 bar.v mu arrow.long t'_1 bar.v mu', "ref" space t_1 bar.v mu arrow.long "ref" space t'_1 bar.v mu'))$] quad ("E-Ref") $
+$ #added[$display(frac(mu(l) = v, !l bar.v mu arrow.long v bar.v mu))$] quad ("E-DerefLoc") $
+$ #added[$display(frac(t_1 bar.v mu arrow.long t'_1 bar.v mu', !t_1 bar.v mu arrow.long !t'_1 bar.v mu'))$] quad ("E-Deref") $
+$ #added[$l := v_2 bar.v mu arrow.long "unit" bar.v [l arrow.bar v_2]mu$] quad ("E-Assign") $
+$ #added[$display(frac(t_1 bar.v mu arrow.long t'_1 bar.v mu', t_1 := t_2 bar.v mu arrow.long t'_1 := t_2 bar.v mu'))$] quad ("E-Assign1") $
+$ #added[$display(frac(t_2 bar.v mu arrow.long t'_2 bar.v mu', v_1 := t_2 bar.v mu arrow.long v_1 := t'_2 bar.v mu'))$] quad ("E-Assign2") $
 
-*定型*　$Gamma bar.v Sigma tack.r t : T$
+#section[定型][$Gamma$ #added[$bar.v Sigma$] $tack.r t : T$]
 
-$ frac(x : T in Gamma, Gamma bar.v Sigma tack.r x : T) quad ("T-Var") $
-$ frac(Gamma"," x : T_1 bar.v Sigma tack.r t_2 : T_2, Gamma bar.v Sigma tack.r lambda x : T_1.t_2 : T_1 arrow T_2) quad ("T-Abs") $
-$ frac(Gamma bar.v Sigma tack.r t_1 : T_11 arrow T_12 quad Gamma bar.v Sigma tack.r t_2 : T_11, Gamma bar.v Sigma tack.r t_1 space t_2 : T_12) quad ("T-App") $
-$ Gamma bar.v Sigma tack.r "unit" : "Unit" quad ("T-Unit") $
-$ frac(Sigma(l) = T_1, Gamma bar.v Sigma tack.r l : "Ref" space T_1) quad ("T-Loc") $
-$ frac(Gamma bar.v Sigma tack.r t_1 : T_1, Gamma bar.v Sigma tack.r "ref" space t_1 : "Ref" space T_1) quad ("T-Ref") $
-$ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11, Gamma bar.v Sigma tack.r !t_1 : T_11) quad ("T-Deref") $
-$ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma tack.r t_2 : T_11, Gamma bar.v Sigma tack.r t_1 := t_2 : "Unit") quad ("T-Assign") $
+$ frac(x : T in Gamma, Gamma #added[$bar.v Sigma$] tack.r x : T) quad ("T-Var") $
+$ frac(Gamma"," x : T_1 #added[$bar.v Sigma$] tack.r t_2 : T_2, Gamma #added[$bar.v Sigma$] tack.r lambda x : T_1.t_2 : T_1 arrow T_2) quad ("T-Abs") $
+$ frac(Gamma #added[$bar.v Sigma$] tack.r t_1 : T_11 arrow T_12 quad Gamma #added[$bar.v Sigma$] tack.r t_2 : T_11, Gamma #added[$bar.v Sigma$] tack.r t_1 space t_2 : T_12) quad ("T-App") $
+$ Gamma #added[$bar.v Sigma$] tack.r "unit" : "Unit" quad ("T-Unit") $
+$ #added[$display(frac(Sigma(l) = T_1, Gamma bar.v Sigma tack.r l : "Ref" space T_1))$] quad ("T-Loc") $
+$ #added[$display(frac(Gamma bar.v Sigma tack.r t_1 : T_1, Gamma bar.v Sigma tack.r "ref" space t_1 : "Ref" space T_1))$] quad ("T-Ref") $
+$ #added[$display(frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11, Gamma bar.v Sigma tack.r !t_1 : T_11))$] quad ("T-Deref") $
+$ #added[$display(frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma tack.r t_2 : T_11, Gamma bar.v Sigma tack.r t_1 := t_2 : "Unit"))$] quad ("T-Assign") $
 ]
 
 == 13.5　安全性 <tapl-13-5>

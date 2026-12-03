@@ -1,4 +1,4 @@
-#import "figures/rules.typ": grammar, rule-figure, section
+#import "figures/rules.typ": added, grammar, rule-figure, section
 
 = 第 24 章　存在类型 <tapl-24>
 
@@ -67,20 +67,20 @@ $ frac(Gamma tack t_2 : [X |-> U]T_2, Gamma tack {* U","t_2} "as" { exists X","T
 
 与 `p4` 和 `p5` 相比，这三个包在哪些方面不如它们有用？□
 
-#rule-figure("24-1", [存在类型], [$-> forall exists$], basis: [扩展 System F（图 23-1）])[
+#rule-figure("24-1", [存在类型], [$-> forall$ #added[$exists$]], basis: [扩展 System F（图 23-1）])[
 #section[新增语法形式]
 #grammar(
-  ($t$, [项：], (($dots.h$, []), (${* T, t} "as" T$, [打包]), ($"let" {X, x} = t "in" t$, [解包]))),
-  ($v$, [值：], (($dots.h$, []), (${* T, v} "as" T$, [包值]))),
-  ($T$, [类型：], (($dots.h$, []), (${exists X, T}$, [存在类型]))),
+  ($t$, [项：], (($dots.h$, []), (added(${* T, t} "as" T$), [打包]), (added($"let" {X, x} = t "in" t$), [解包]))),
+  ($v$, [值：], (($dots.h$, []), (added(${* T, v} "as" T$), [包值]))),
+  ($T$, [类型：], (($dots.h$, []), (added(${exists X, T}$), [存在类型]))),
 )
 #section[新增求值规则][$t --> t'$]
-$ "let" {X, x} = ({* T_11, v_12} "as" T_1) "in" t_2 --> [X |-> T_11][x |-> v_12] t_2 quad ("E-UnpackPack") $
-$ frac(t_12 --> t'_12, {* T_11, t_12} "as" T_1 --> {* T_11, t'_12} "as" T_1) quad ("E-Pack") $
-$ frac(t_1 --> t'_1, "let" {X, x} = t_1 "in" t_2 --> "let" {X, x} = t'_1 "in" t_2) quad ("E-Unpack") $
+$ #added[$"let" {X, x} = ({* T_11, v_12} "as" T_1) "in" t_2 --> [X |-> T_11][x |-> v_12] t_2$] quad ("E-UnpackPack") $
+$ #added[$display(frac(t_12 --> t'_12, {* T_11, t_12} "as" T_1 --> {* T_11, t'_12} "as" T_1))$] quad ("E-Pack") $
+$ #added[$display(frac(t_1 --> t'_1, "let" {X, x} = t_1 "in" t_2 --> "let" {X, x} = t'_1 "in" t_2))$] quad ("E-Unpack") $
 #section[新增定型规则][$Gamma tack t : T$]
-$ frac(Gamma tack t_2 : [X |-> U] T_2, Gamma tack {* U, t_2} "as" {exists X, T_2} : {exists X, T_2}) quad ("T-Pack") $
-$ frac(Gamma tack t_1 : {exists X, T_12} quad Gamma"," X"," x : T_12 tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X, x} = t_1 "in" t_2 : T_2) quad ("T-Unpack") $
+$ #added[$display(frac(Gamma tack t_2 : [X |-> U] T_2, Gamma tack {* U, t_2} "as" {exists X, T_2} : {exists X, T_2}))$] quad ("T-Pack") $
+$ #added[$display(frac(Gamma tack t_1 : {exists X, T_12} quad Gamma"," X"," x : T_12 tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X, x} = t_1 "in" t_2 : T_2))$] quad ("T-Unpack") $
 ]
 
 借助与模块的类比，也能直观理解存在类型的消去构造。如果说存在包相当于模块，那么包的消去就像 `open` 或 `import` 指令：它让程序的其他部分得以使用模块的分量，同时仍对模块类型分量的真实身份保持抽象。这可以通过一种模式匹配绑定来实现：
@@ -112,7 +112,7 @@ let {X,x}=p4 in succ(x.a);
 
 这个限制很有道理，因为前面已经看到，与 `p4` 具有相同存在类型的包可以用 `Nat`、`Bool` 或其他任何类型作为表示类型。
 
-存在消去构造的类型检查还有一种更微妙的失败情形。在 T-Unpack 中，类型变量 $X$ 出现在计算 $t_2$ 类型的上下文中，却不在规则结论的上下文中。这意味着结果类型 $T_2$ 不能含有自由出现的 $X$，因为任何这样的自由出现在结论中都会脱离作用域（图 24-1 的 T-Unpack 将这一作用域约定明确写作 $X in.not "FV"(T_2)$）。
+存在消去构造的类型检查还有一种更微妙的失败情形。在 T-Unpack 中，类型变量 $X$ 出现在计算 $t_2$ 类型的上下文中，却不在规则结论的上下文中。这意味着结果类型 $T_2$ 不能含有自由出现的 $X$，因为任何这样的自由出现在结论中都会脱离作用域。#footnote[译注：原书图 24-1 与本节行内的 T-Unpack 均只列出前两个前提，依赖正文所述的变量作用域约定；译本将这一条件显式写作第三前提 $X in.not "FV"(T_2)$（图 26-3、图 30-2 同）。]
 
 ```
 let {X,x}=p in x.a;

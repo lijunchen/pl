@@ -81,33 +81,29 @@ id = λx.x;
 多年来，程序设计语言的设计者和理论家研究了 λ 演算的多种求值策略。每种策略规定了在下一步求值中可以触发项里的哪一个或哪些可约式。#footnote[有些人把“归约”与“求值”当同义词；也有人只对涉及某种“值”的策略说“求值”，在其他场合说“归约”。]下面的例子用下划线标出每一步选中的可约式。
 
 - 在*完全 β 归约*下，任何可约式随时都可归约：每一步在待求值项的任意位置选取一个可约式并归约之。例如，考察项 `(λx.x) ((λx.x) (λz. (λx.x) z))`，更易读地写作 `id (id (λz. id z))`。它包含三个可约式：整个项、内层的 `id (λz. id z)`，以及抽象内部的 `id z`。在完全 β 归约下，我们可以先归约最内层的，再归约中间的，最后归约最外层的：
-  #block[
-    $"id" ("id" (lambda z. underline("id" thin z)))$ \
-    $--> "id" (underline("id" (lambda z.z)))$ \
-    $--> underline("id" (lambda z.z))$ \
-    $--> lambda z.z quad ↛$
-  ]
+  $ &"id" ("id" (lambda z. space underline("id" thin z))) \
+    --> &"id" \(underline("id" (lambda z.z))\) \
+    --> &underline("id" (lambda z.z)) \
+    --> &lambda z.z \
+    arrow.r.not & $
 - 在*正规序*策略下，总是优先归约最左、最外的可约式。上述项将如下归约：
-  #block[
-    $underline("id" ("id" (lambda z. "id" thin z)))$ \
-    $--> underline("id" (lambda z. "id" thin z))$ \
-    $--> lambda z. underline("id" thin z)$ \
-    $--> lambda z.z quad ↛$
-  ]
+  $ &underline("id" ("id" (lambda z. "id" thin z))) \
+    --> &underline("id" (lambda z. "id" thin z)) \
+    --> &lambda z. space underline("id" thin z) \
+    --> &lambda z.z \
+    arrow.r.not & $
   在此策略及下文诸策略下，求值关系实际上是一个偏函数：每个项 $t$ 一步至多求值为一个项 $t'$。
 - *按名调用*策略的限制更为严格，不允许在抽象内部归约。从同一个项出发，前两步归约与正规序相同，但会在最后一步之前停下，将 `λz. id z` 视为正规形：
-  #block[
-    $underline("id" ("id" (lambda z. "id" thin z)))$ \
-    $--> underline("id" (lambda z. "id" thin z))$ \
-    $--> lambda z. "id" thin z quad ↛$
-  ]
+  $ &underline("id" ("id" (lambda z. "id" thin z))) \
+    --> &underline("id" (lambda z. "id" thin z)) \
+    --> &lambda z. "id" thin z \
+    arrow.r.not & $
   若干知名程序设计语言采用了按名调用的变体，尤以 Algol-60（Naur 等，1963）和 Haskell（Hudak 等，1992）为代表。Haskell 实际采用的是一种称为*按需调用*的优化版本（Wadsworth，1971；Ariola 等，1995）：它不在每次用到实参时都重新求值，而是在实参首次求值时用所得的值覆盖其所有出现，从而省去后续重复求值。这一策略要求在项的运行时表示中维持某种共享——实际上，它是定义在抽象语法*图*而非语法树上的归约关系。
 - 大多数语言采用*按值调用*策略：只归约最外层的可约式（不进入抽象体内部），*而且*只有当可约式的右端已归约为*值*——即已完成计算、不能再继续归约的项——时，才对其进行归约。#footnote[在当前这个极简演算中，只有 λ 抽象是值。更丰富的演算还会包含其他值：数值和布尔常量、字符串、值的元组、值的记录、值的列表等。]在这一策略下，上述示例按如下步骤归约：
-  #block[
-    $"id" (underline("id" (lambda z. "id" thin z)))$ \
-    $--> underline("id" (lambda z. "id" thin z))$ \
-    $--> lambda z. "id" thin z quad ↛$
-  ]
+  $ &"id" \(underline("id" (lambda z. "id" thin z))\) \
+    --> &underline("id" (lambda z. "id" thin z)) \
+    --> &lambda z. "id" thin z \
+    arrow.r.not & $
   按值调用策略是*严格的*：无论函数体是否用到实参，函数的实参总会被求值。相比之下，按名调用和按需调用等*非严格*（或称*惰性*）策略则只对实际用到的实参求值。
 
 讨论类型系统时，选用哪种求值策略其实影响不大：促使我们引入各种类型特性的问题，以及解决这些问题所用的技术，对所有策略都大致相同。本书采用按值调用，既因为大多数知名语言皆采用此策略，也因为它最易于扩充异常（第 14 章）和引用（第 13 章）等特性。
@@ -162,7 +158,7 @@ pair = λf.λs.λb. b f s;
 fst = λp. p tru;
 snd = λp. p fls;
 ```
-也就是说，`pair v w` 是这样一个函数：一旦应用于布尔值 `b`，它就把 `b` 应用于 `v` 和 `w`。根据布尔值的定义，该应用在 `b` 为 `tru` 时得到 `v`，在 `b` 为 `fls` 时得到 `w`。因此，只需传入适当的布尔值，就能实现第一投影函数 `fst` 与第二投影函数 `snd`。下面验证 $"fst" thin ("pair" thin v thin w) -->^ast v$（下划线仍标出下一步要归约的可约式）：
+也就是说，`pair v w` 是这样一个函数：一旦应用于布尔值 `b`，它就把 `b` 应用于 `v` 和 `w`。根据布尔值的定义，该应用在 `b` 为 `tru` 时得到 `v`，在 `b` 为 `fls` 时得到 `w`。因此，只需传入适当的布尔值，就能实现第一投影函数 `fst` 与第二投影函数 `snd`。下面验证 $"fst" thin ("pair" thin v thin w) scripts(-->)^ast v$（下划线仍标出下一步要归约的可约式）：
 $ &"fst" thin ("pair" thin v thin w) \
   = &"fst" thin (underline((lambda f. lambda s. lambda b. b thin f thin s) thin v) thin w) &&"展开定义" \
   --> &"fst" thin (underline((lambda s. lambda b. b thin v thin s) thin w)) &&"一步归约" \
@@ -170,7 +166,7 @@ $ &"fst" thin ("pair" thin v thin w) \
   = &underline((lambda p. p thin "tru") thin (lambda b. b thin v thin w)) &&"展开定义" \
   --> &underline((lambda b. b thin v thin w) thin "tru") &&"一步归约" \
   --> &"tru" thin v thin w &&"一步归约" \
-  -->^ast &v &&"同前" $
+  scripts(-->)^ast &v &&"同前" $
 
 === Church 数
 
@@ -335,7 +331,7 @@ else times n (if realeq (prd n) c₀ then c₁
 g = λfct. λn. if realeq n c₀ then c₁ else (times n (fct (prd n)));
 factorial = fix g;
 ```
-图 5-2 展示了项 `factorial c₃` 的求值过程。#footnote[译注：原书图中有几步在 `times` 的第一次应用求值之前就进入了第二个实参，不符合按值调用的次序。这里依作者勘误将该步写出。图中以 `M(v)` 简记 `λn. v (plus n) c₀`；当 `v` 已是值时，`times v` 一步归约为 `M(v)`。]这一计算之所以成立，关键在于 $"fct" thin n -->^ast g thin "fct" thin n$。也就是说，`fct` 仿佛一个“自我复制器”：每当应用于某个实参，便把*自身*和该实参一同作为实参传给 `g`。`g` 的第一个参数在其函数体中出现的每一处，都会得到一份新的 `fct`；一旦再被应用于某个实参，这份 `fct` 又会把自己和这个实参传给 `g`，依此类推。每次借助 `fct` 发起递归调用，就会多展开一份 `g` 的函数体，并配好随时准备再度展开的新 `fct`。
+图 5-2 展示了项 `factorial c₃` 的求值过程。#footnote[译注：原书图中有几步在 `times` 的第一次应用求值之前就进入了第二个实参，不符合按值调用的次序。这里依作者勘误将该步写出。图中以 `M(v)` 简记 `λn. v (plus n) c₀`；当 `v` 已是值时，`times v` 一步归约为 `M(v)`。]这一计算之所以成立，关键在于 $"fct" thin n scripts(-->)^ast g thin "fct" thin n$。也就是说，`fct` 仿佛一个“自我复制器”：每当应用于某个实参，便把*自身*和该实参一同作为实参传给 `g`。`g` 的第一个参数在其函数体中出现的每一处，都会得到一份新的 `fct`；一旦再被应用于某个实参，这份 `fct` 又会把自己和这个实参传给 `g`，依此类推。每次借助 `fct` 发起递归调用，就会多展开一份 `g` 的函数体，并配好随时准备再度展开的新 `fct`。
 
 #block(breakable: false)[
 ```
@@ -414,12 +410,10 @@ $ "FV"(x) &= \{x\} \
 细究起来，代换操作其实颇为棘手。本书实际采用两种不同的定义，各自针对不同用途做了优化。本节引入的第一种定义简洁直观，很适合用于示例以及数学定义与证明。第 6 章发展的第二种定义在记号上较为繁重——它依赖项的另一种“de Bruijn 表示”，用数值索引取代具名变量——但对于后续各章讨论的具体 ML 实现则更为便利。
 
 通过几次错误的尝试来逐步导出代换的定义很有启发。先试试最朴素的递归定义。（形式上，我们通过对自变量 $t$ 作归纳来定义函数 $[x mapsto s]$。）
-```
-[x ↦ s]x       = s
-[x ↦ s]y       = y                    若 x ≠ y
-[x ↦ s](λy.t₁) = λy. [x ↦ s]t₁
-[x ↦ s](t₁ t₂) = ([x ↦ s]t₁) ([x ↦ s]t₂)
-```
+$ & [x mapsto s]x &&= s \
+  & [x mapsto s]y &&= y && quad "若" space x != y \
+  & [x mapsto s](lambda y.t_1) &&= lambda y. space [x mapsto s]t_1 \
+  & [x mapsto s](t_1 thin t_2) &&= ([x mapsto s]t_1) thin ([x mapsto s]t_2) $
 这个定义对大多数例子都很管用。例如，它给出
 ```
 [x ↦ (λz. z w)](λy.x) = λy.λz. z w
@@ -431,13 +425,10 @@ $ "FV"(x) &= \{x\} \
 这违背了关于函数抽象的一条基本直觉：*绑定变量的名字无关紧要*——恒等函数无论写成 `λx.x`、`λy.y` 还是 `λfranz.franz`，都完全是同一个函数。如果它们在代换下的行为不完全一致，那么归约行为也就不会一致，这显然不对。
 
 显然，朴素定义的第一个错误在于没有区分变量 $x$ 在项 $t$ 中的*自由*出现（代换时应当被代换）与*绑定*出现（不应当被代换）。当在 $t$ 内部遇到绑定名字 $x$ 的抽象时，代换操作就应当停止。由此得到下一次尝试：
-```
-[x ↦ s]x       = s
-[x ↦ s]y       = y                    若 y ≠ x
-[x ↦ s](λy.t₁) = λy.t₁                若 y = x
-               = λy. [x ↦ s]t₁        若 y ≠ x
-[x ↦ s](t₁ t₂) = ([x ↦ s]t₁) ([x ↦ s]t₂)
-```
+$ & [x mapsto s]x &&= s \
+  & [x mapsto s]y &&= y && quad "若" space y != x \
+  & [x mapsto s](lambda y.t_1) &&= cases(lambda y. space t_1, lambda y. space [x mapsto s]t_1) && quad mat(delim: #none, align: #left, "若" space y = x; "若" space y != x) \
+  & [x mapsto s](t_1 thin t_2) &&= ([x mapsto s]t_1) thin ([x mapsto s]t_2) $
 有所改善，但仍不尽正确。例如，考虑在项 `λz.x` 中用项 `z` 代换变量 `x`：
 ```
 [x ↦ z](λz.x) = λz.z
@@ -445,13 +436,10 @@ $ "FV"(x) &= \{x\} \
 这一次我们犯了实质上恰好相反的错误：竟把常函数 `λz.x` 变成了恒等函数！这同样仅仅因为常函数里的绑定变量碰巧选名为 `z`，可见定义显然仍有问题。
 
 把项 $s$ 朴素地代入项 $t$ 时，$s$ 中的自由变量变为绑定的现象称为*变量捕获*。为避免变量捕获，必须确保 $t$ 的绑定变量名与 $s$ 的自由变量名互不相同。能正确做到这一点的代换操作称为*避免捕获的代换*。（“代换”一词不加限定时，几乎总是指它。）我们可以在抽象情形的第二条子句上再添一项附加条件，以达到所需效果：
-```
-[x ↦ s]x       = s
-[x ↦ s]y       = y                    若 y ≠ x
-[x ↦ s](λy.t₁) = λy.t₁                若 y = x
-               = λy. [x ↦ s]t₁        若 y ≠ x 且 y ∉ FV(s)
-[x ↦ s](t₁ t₂) = ([x ↦ s]t₁) ([x ↦ s]t₂)
-```
+$ & [x mapsto s]x &&= s \
+  & [x mapsto s]y &&= y && quad "若" space y != x \
+  & [x mapsto s](lambda y.t_1) &&= cases(lambda y. space t_1, lambda y. space [x mapsto s]t_1) && quad mat(delim: #none, align: #left, "若" space y = x; "若" space y != x space "且" space y in.not "FV"(s)) \
+  & [x mapsto s](t_1 thin t_2) &&= ([x mapsto s]t_1) thin ([x mapsto s]t_2) $
 现在我们离成功只差一步：这一代换定义*只要给出结果*，就一定正确。如今的问题在于，刚才的修补使代换成了一个偏操作。例如，新定义对 `[x ↦ y z](λy. x y)` 完全没有给出结果：被代入项 `λy. x y` 的绑定变量 `y` 既不等于 `x`，又在 `(y z)` 中自由出现，因而定义中没有任何一条子句适用。
 
 在类型系统与 λ 演算的文献中，解决这最后一个问题的常见做法是“不计绑定变量的改名”来处理项。（Church 将一致地更改项中某个绑定变量名字的操作称为 *α 转换*。这一术语沿用至今，我们也可以说“不计 α 转换”来处理项。）
@@ -462,14 +450,13 @@ $ "FV"(x) &= \{x\} \
 
 这一约定使代换操作“实际上处处有定义”：每当要将其应用于原本无定义的实参时，只要适当改名，就能满足附加条件。事实上，采用这一约定之后，代换的定义还可以写得更简洁些：抽象的第一条子句可以省去，因为我们总可以假定（必要时先改名）绑定变量 $y$ 既不同于 $x$，也不同于 $s$ 的自由变量。于是得到代换定义的最终形式。
 
+#block(breakable: false, width: 100%)[
 *5.3.5　定义〔代换〕*
-```
-[x ↦ s]x       = s
-[x ↦ s]y       = y                    若 y ≠ x
-[x ↦ s](λy.t₁) = λy. [x ↦ s]t₁        若 y ≠ x 且 y ∉ FV(s)
-[x ↦ s](t₁ t₂) = ([x ↦ s]t₁) ([x ↦ s]t₂)
-```
-□
+$ & [x mapsto s]x &&= s \
+  & [x mapsto s]y &&= y && quad "若" space y != x \
+  & [x mapsto s](lambda y.t_1) &&= lambda y. space [x mapsto s]t_1 && quad "若" space y != x space "且" space y in.not "FV"(s) \
+  & [x mapsto s](t_1 thin t_2) &&= ([x mapsto s]t_1) thin ([x mapsto s]t_2) $ □
+]
 
 === 操作语义
 

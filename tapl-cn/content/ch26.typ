@@ -162,9 +162,9 @@ $ frac(Gamma"," X "<:" T tack t_2 : T_2, Gamma tack lambda X "<:" T.t_2 : forall
 
 $ frac(Gamma tack t_1 : forall X "<:" T_(11).T_(12) quad Gamma tack T_2 "<:" T_(11), Gamma tack t_1 [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
 
-#rule-figure("26-2", [“full”有界量化], [$-> forall "<:" "Top"$ full], basis: [扩展 $F_(<:)$（图 26-1）])[
+#rule-figure("26-2", [“full”有界量化], [$-> forall "<:" "Top"$ #added[full]], basis: [扩展 $F_(<:)$（图 26-1）])[
 #section[新增子类型规则][$Gamma tack S "<:" T$]
-$ frac(Gamma tack T_1 "<:" S_1 quad Gamma"," X "<:" T_1 tack S_2 "<:" T_2, Gamma tack forall X "<:" S_1.S_2 "<:" forall X "<:" T_1.T_2) quad ("S-All") $
+$ frac(#added[$Gamma tack T_1 "<:" S_1$] quad Gamma"," X "<:" #added[$T_1$] tack S_2 "<:" T_2, Gamma tack forall X "<:" #added[$S_1$] .S_2 "<:" forall X "<:" #added[$T_1$] .T_2) quad ("S-All") $
 ]
 
 === full $F_(<:)$
@@ -202,7 +202,7 @@ full 版本的 S-All 在直观上可以这样理解。类型 $T = ∀ X "<:" T_1
 
 显然 $F_(<:)$ 包含 System F 的全部特性，因而可使用同一编码。更有意思的是，该编码还具有一些自然的子类型性质。事实上，预期的序对子类型规则可直接由该编码推出：
 
-$ frac(Gamma tack S_1 "<:" T_1 quad Gamma tack S_2 "<:" T_2, Gamma tack "Pair" S_1 S_2 "<:" "Pair" T_1 T_2) $
+$ frac(Gamma tack S_1 "<:" T_1 quad Gamma tack S_2 "<:" T_2, Gamma tack "Pair" thin S_1 thin S_2 "<:" "Pair" thin T_1 thin T_2) $
 
 *26.3.1　习题〔★，↛〕*　证明这一点。□
 
@@ -222,7 +222,7 @@ $ frac(Gamma tack S_1 "<:" T_1 quad Gamma tack S_2 "<:" T_2, Gamma tack "Pair" S
 ```
 为简洁起见，此处略去了 `pair` 的类型实参。（这里的项 `top` 是 `Top` 的任一元素，即任意选定的良类型闭项。）投影 `t.n` 的定义如下（同样略去类型实参）：
 
-$ t.n ≜ op("fst") (underbrace(op("snd") (op("snd") dots (op("snd") t) dots), n-1 " 次 " op("snd"))) $ □
+$ t.n eq.def op("fst") thin \( underbrace(op("snd") thin \( op("snd") thin dots thin \( op("snd"), n-1 " 次 " op("snd")) thin t \) dots \) \) $ □
 
 由这一缩写立即可得柔性元组的子类型与定型规则：
 
@@ -422,7 +422,7 @@ $F_(<:)$ 的进展性定理直接推广了带子类型的简单类型 λ 演算�
 + 若 $v$ 是类型为 $T_1 → T_2$ 的闭值，则 $v$ 形如 $λ x : S_1 . t_2$。
 + 若 $v$ 是类型为 $∀ X "<:" T_1 . T_2$ 的闭值，则 $v$ 形如 $λ X "<:" T_1 . t_2$。□
 
-*证明*　两条均对定型推导归纳，这里仅证第二条。检查定型规则可见，$⊢ v : ∀ X "<:" T_1 . T_2$ 的推导中最后一条规则只能是 T-TAbs 或 T-Sub。若为 T-TAbs，由规则前提立即得证。否则设末条为 T-Sub，其前提给出 $⊢ v : S$ 和 $S "<:" ∀ X "<:" T_1 . T_2$。由反演引理（26.4.10），$S$ 形如 $∀ X "<:" T_1 . S_2$，再由归纳假设即得结论。□
+*证明*　两条均对定型推导归纳，这里仅证第二条。检查定型规则可见，$⊢ v : ∀ X "<:" T_1 . T_2$ 的推导中最后一条规则只能是 T-TAbs 或 T-Sub。若为 T-TAbs，由规则前提立即得证。否则设末条为 T-Sub，其前提给出 $⊢ v : S$ 和 $S "<:" ∀ X "<:" T_1 . T_2$。#footnote[译注：原书此处写作 $S "<:" forall X "<:" T_1 . T_2$，漏写了空上下文的 $tack.r$（在 $F_(<:)$ 中子类型是带上下文的三元判断，对比定理 26.4.15 证明中的 $tack.r S "<:" T$）。]由反演引理（26.4.10），$S$ 形如 $∀ X "<:" T_1 . S_2$，再由归纳假设即得结论。□
 
 有了这一引理，进展性的证明便水到渠成。
 
@@ -439,16 +439,16 @@ $F_(<:)$ 的进展性定理直接推广了带子类型的简单类型 λ 演算�
 
 正如前面为全称类型添加界那样，也可以给第 24 章的存在类型添加界，得到图 26-3 所示的*有界存在类型*。与有界全称量词一样，子类型规则 S-Some 也有两个版本：一个要求所比较的两个量词具有相同的界，另一个则允许界不同。
 
-#rule-figure("26-3", [有界存在量化（kernel 变体）], [$-> forall "<:" "Top" exists$], basis: [扩展 $F_(<:)$（图 26-1）与无界存在类型（图 24-1）])[
+#rule-figure("26-3", [有界存在量化（kernel 变体）], [$-> forall "<:" "Top"$ #added[$exists$]], basis: [扩展 $F_(<:)$（图 26-1）与无界存在类型（图 24-1）])[
 #section[新增语法形式]
 #grammar(
-  ($T$, [类型：], (($dots.h$, []), (${exists X "<:" T, T}$, [有界存在类型]))),
+  ($T$, [类型：], (($dots.h$, []), (${exists X #added[$"<:" T$], T}$, [有界存在类型]))),
 )
 #section[新增子类型规则][$Gamma tack S "<:" T$]
-$ frac(Gamma"," X "<:" U tack S_2 "<:" T_2, Gamma tack { exists X "<:" U","S_2} "<:" { exists X "<:" U","T_2}) quad ("S-Some") $
+$ #added[$display(frac(Gamma"," X "<:" U tack S_2 "<:" T_2, Gamma tack { exists X "<:" U","S_2} "<:" { exists X "<:" U","T_2}))$] quad ("S-Some") $
 #section[新增定型规则][$Gamma tack t : T$]
-$ frac(Gamma tack t_2 : [X |-> U]T_2 quad Gamma tack U "<:" T_1, Gamma tack {*U","t_2} "as" { exists X "<:" T_1","T_2} : { exists X "<:" T_1","T_2}) quad ("T-Pack") $
-$ frac(Gamma tack t_1 : { exists X "<:" T_(11)","T_(12)} quad Gamma"," X "<:" T_(11)","x : T_(12) tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X","x}=t_1 "in" t_2 : T_2) quad ("T-Unpack") $
+$ frac(Gamma tack t_2 : [X |-> U]T_2 quad #added[$Gamma tack U "<:" T_1$], Gamma tack {*U","t_2} "as" { exists X #added[$"<:" T_1$]","T_2} : { exists X #added[$"<:" T_1$]","T_2}) quad ("T-Pack") $
+$ frac(Gamma tack t_1 : { exists X #added[$"<:" T_(11)$]","T_(12)} quad Gamma"," X #added[$"<:" T_(11)$]"," x : T_(12) tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X","x}=t_1 "in" t_2 : T_2) quad ("T-Unpack") $
 ]
 
 *26.5.1　习题〔★〕*　写出 S-Some 的 full 变体。□

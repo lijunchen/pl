@@ -214,22 +214,22 @@ c2.get;
 递归类型还有一个更出人意料的用途——它清楚地展现出递归类型的表达能力——那就是为不动点组合子写出良类型的实现。对任意类型 $T$，可以如下为 $T$ 上的函数定义一个不动点构造子：
 
 ```
-fixT = λf:T→T. (λx:(μA.A→T). f (x x)) (λx:(μA.A→T). f (x x));
-▶ fixT : (T→T) → T
+fix_T = λf:T→T. (λx:(μA.A→T). f (x x)) (λx:(μA.A→T). f (x x));
+▶ fix_T : (T→T) → T
 ```
 
-注意，擦去类型后，这个项正是 §5.2（脚注）中的无类型按名调用不动点组合子 `Y`。#footnote[译注：原书此处所指的 §5.2 正文给出的是按值调用的 `fix`，它将自应用延迟在 `λy. x x y` 中；按名调用的 `Y` 见该节脚注。此处的 `fixT` 没有这一层抽象，在按值调用下会不断展开自应用。]
+注意，擦去类型后，这个项正是 §5.2（脚注）中的无类型按名调用不动点组合子 `Y`。#footnote[译注：原书此处所指的 §5.2 正文给出的是按值调用的 `fix`，它将自应用延迟在 `λy. x x y` 中；按名调用的 `Y` 见该节脚注。此处的 `fix_T` 没有这一层抽象，在按值调用下会不断展开自应用。]
 
 这里的关键诀窍，是用递归类型为子表达式 `x x` 的两次出现定型。如习题 9.3.2 所观察到的，为这个项定型要求 `x` 具有一个箭头类型，其定义域是 `x` 自身的类型。显然，没有任何有限类型具备这一性质，但*无穷*类型 $mu A . A arrow T$ 恰好完美胜任。
 
-这个例子的一个推论是，递归类型的存在破坏了强正规化性质：利用 `fixT` 组合子，可以写出一个良类型项，将其应用于 `unit` 后求值便会发散。
+这个例子的一个推论是，递归类型的存在破坏了强正规化性质：利用 `fix_T` 组合子，可以写出一个良类型项，将其应用于 `unit` 后求值便会发散。
 
 ```
-divergeT = λ_:Unit. fixT (λx:T. x);
-▶ divergeT : Unit → T
+diverge_T = λ_:Unit. fix_T (λx:T. x);
+▶ diverge_T : Unit → T
 ```
 
-此外，既然对每个类型 $T$ 都能得到这样的项（即 `divergeT unit`），这个系统中的每个类型就都有居留项，这与 $lambda_(arrow)$ 不同。#footnote[这一事实使带递归类型的系统无法用作逻辑：按 Curry–Howard 对应（见 §9.4），若把类型 $T$ 解释为逻辑命题，把“类型 $T$ 有居留项”读作“命题 $T$ 可证”，那么每个类型都有居留项就意味着该逻辑中的每个命题都可证——也就是说，这个逻辑是不一致的。]
+此外，既然对每个类型 $T$ 都能得到这样的项（即 `diverge_T unit`），这个系统中的每个类型就都有居留项，这与 $lambda_(arrow)$ 不同。#footnote[这一事实使带递归类型的系统无法用作逻辑：按 Curry–Howard 对应（见 §9.4），若把类型 $T$ 解释为逻辑命题，把“类型 $T$ 有居留项”读作“命题 $T$ 可证”，那么每个类型都有居留项就意味着该逻辑中的每个命题都可证——也就是说，这个逻辑是不一致的。]
 
 === 再访无类型 λ 演算
 
@@ -256,8 +256,8 @@ ap = λf:D. λa:D. f a;
 现在，设 $M$ 是仅含变量、抽象和应用的闭 λ 项。我们可以如下统一地构造一个表示 $M$ 的 `D` 元素，记作 $M^star$：
 
 $ x^star &= x \
-  (lambda x . M)^star &= "lam" space (lambda x : "D" . M^star) \
-  (M space N)^star &= "ap" space M^star space N^star $
+  (lambda x . M)^star &= "lam" thin (lambda x : "D". thin M^star) \
+  (M space N)^star &= "ap" thin M^star thin N^star $
 
 例如，下面将上述无类型按名调用不动点组合子表示为 `D` 的元素：
 
@@ -286,7 +286,7 @@ lam = λf:D→D. <fn=f> as D;
 ```
 ap = λf:D. λa:D.
          case f of
-           <nat=n> ⇒ divergeD unit
+           <nat=n> ⇒ diverge_D unit
          | <fn=f> ⇒ f a;
 ▶ ap : D → D → D
 ```
@@ -298,7 +298,7 @@ ap = λf:D. λa:D.
 ```
 suc = λf:D. case f of
                   <nat=n> ⇒ (<nat=succ n> as D)
-                | <fn=f> ⇒ divergeD unit;
+                | <fn=f> ⇒ diverge_D unit;
 ▶ suc : D → D
 ```
 
@@ -326,18 +326,17 @@ D = μX. <nat:Nat, fn:X→X, rcd:Nat→X>;
 #rule-figure("20-1", [同构递归类型（$lambda mu$）], [$-> mu$], basis: [扩展 $lambda_arrow$（图 9-1）])[
 #section[新增语法形式]
 #grammar(
-  ($t$, [项：], (($dots.h$, []), ($"fold" [T] thin t$, [折叠]), ($"unfold" [T] thin t$, [展开]))),
-  ($v$, [值：], (($dots.h$, []), ($"fold" [T] thin v$, [折叠值]))),
+  ($t$, [项：], (($dots.h$, []), ($"fold" thin [T] thin t$, [折叠]), ($"unfold" thin [T] thin t$, [展开]))),
+  ($v$, [值：], (($dots.h$, []), ($"fold" thin [T] thin v$, [折叠值]))),
   ($T$, [类型：], (($dots.h$, []), ($X$, [类型变量]), ($mu X . T$, [递归类型]))),
 )
-*新增求值规则*　$t arrow.long t'$
-$ "unfold"[S] ("fold"[T] space v_1) arrow.long v_1 quad ("E-UnfldFld") $
-$ frac(t_1 arrow.long t'_1, "fold"[T] space t_1 arrow.long "fold"[T] space t'_1) quad ("E-Fld") $
-$ frac(t_1 arrow.long t'_1, "unfold"[T] space t_1 arrow.long "unfold"[T] space t'_1) quad ("E-Unfld") $
-
-*新增定型规则*　$Gamma tack.r t : T$
-$ frac(U = mu X . T_1 quad Gamma tack.r t_1 : [X arrow.bar U]T_1, Gamma tack.r "fold"[U] space t_1 : U) quad ("T-Fld") $
-$ frac(U = mu X . T_1 quad Gamma tack.r t_1 : U, Gamma tack.r "unfold"[U] space t_1 : [X arrow.bar U]T_1) quad ("T-Unfld") $
+#section[新增求值规则][$t arrow.long t'$]
+$ "unfold" thin [S] thin ("fold" thin [T] thin v_1) arrow.long v_1 quad ("E-UnfldFld") $
+$ frac(t_1 arrow.long t'_1, "fold" thin [T] thin t_1 arrow.long "fold" thin [T] thin t'_1) quad ("E-Fld") $
+$ frac(t_1 arrow.long t'_1, "unfold" thin [T] thin t_1 arrow.long "unfold" thin [T] thin t'_1) quad ("E-Unfld") $
+#section[新增定型规则][$Gamma tack.r t : T$]
+$ frac(U = mu X . T_1 quad Gamma tack.r t_1 : [X arrow.bar U]T_1, Gamma tack.r "fold" thin [U] thin t_1 : U) quad ("T-Fld") $
+$ frac(U = mu X . T_1 quad Gamma tack.r t_1 : U, Gamma tack.r "unfold" thin [U] thin t_1 : [X arrow.bar U]T_1) quad ("T-Unfld") $
 ]
 
 + *等价递归*方法把这两个类型表达式视为*定义上相等*——可在任何上下文中互换——因为它们表示同一棵无穷树。#footnote[从 μ 类型到其无穷树展开的映射在 §21.8 中精确定义。]如果某个函数期待其中一种类型作参数，而实际传入的是另一种类型的项，确保该项被接受（以及类似情形）就是类型检查器的职责。
@@ -399,7 +398,7 @@ tl = λl:NatList.
        | <cons=p> ⇒ p.2;
 ```
 
-*20.2.1　习题〔推荐，★★〕*　用显式的 `fold` 和 `unfold` 标注改写 §20.1 中的其他一些例子（特别是 `fixT` 那个例子），并用 `fullisorec` 检查器加以验证。□
+*20.2.1　习题〔推荐，★★〕*　用显式的 `fold` 和 `unfold` 标注改写 §20.1 中的其他一些例子（特别是 `fix_T` 那个例子），并用 `fullisorec` 检查器加以验证。□
 
 *20.2.2　习题〔★★，↛〕*　为同构递归系统的进展性与保持性定理给出证明概要。□
 

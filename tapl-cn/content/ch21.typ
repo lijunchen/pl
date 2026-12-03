@@ -46,7 +46,7 @@ $ frac(#none, c) quad frac(c,b) quad frac(b quad c,a) $
 + 所有 $F$-closed 集合的交集是 $F$ 的最小不动点。
 + 所有 $F$-consistent 集合的并集是 $F$ 的最大不动点。□
 
-*证明*　只证（2），（1）的证明与之对称。令 $cal(C) = lr(\{X bar.v X subset.eq F(X)\})$ 为所有 $F$-consistent 集合的集合，$P$ 为所有这些集合的并。结合 $F$ 的单调性，以及对任一 $X in cal(C)$ 均有 $X$ 为 $F$-consistent 集合且 $X subset.eq P$，便得 $X subset.eq F(X) subset.eq F(P)$。从而 $P = union.big_(X in cal(C)) X subset.eq F(P)$，即 $P$ 为 $F$-consistent 集合。并且根据定义，$P$ 是最大的 $F$-consistent 集合。再利用一次 $F$ 的单调性，就有 $F(P) subset.eq F(F(P))$，这按 $cal(C)$ 的定义意味着 $F(P) in cal(C)$。于是，如同对 $cal(C)$ 的任意成员一样，有 $F(P) subset.eq P$，即 $P$ 也是 $F$-closed 的。既然 $P$ 既是最大的 $F$-consistent 集合，又是 $F$ 的不动点，它便是最大不动点。□
+*证明*　只证（2），（1）的证明与之对称。令 $C = lr(\{X bar.v X subset.eq F(X)\})$ 为所有 $F$-consistent 集合的集合，$P$ 为所有这些集合的并。结合 $F$ 的单调性，以及对任一 $X in C$ 均有 $X$ 为 $F$-consistent 集合且 $X subset.eq P$，便得 $X subset.eq F(X) subset.eq F(P)$。从而 $P = union.big_(X in C) X subset.eq F(P)$，即 $P$ 为 $F$-consistent 集合。并且根据定义，$P$ 是最大的 $F$-consistent 集合。再利用一次 $F$ 的单调性，就有 $F(P) subset.eq F(F(P))$，这按 $C$ 的定义意味着 $F(P) in C$。于是，如同对 $C$ 的任意成员一样，有 $F(P) subset.eq P$，即 $P$ 也是 $F$-closed 的。既然 $P$ 既是最大的 $F$-consistent 集合，又是 $F$ 的不动点，它便是最大不动点。□
 
 *21.1.5　定义*　$F$ 的最小不动点记作 $mu F$。最大不动点记作 $nu F$。□
 
@@ -83,12 +83,12 @@ $ frac(#none,a) quad frac(c,b) quad frac(a quad b,c) $
 
 - $T(bullet)$ 有定义。
 - 若 $T(pi, sigma)$ 有定义，则 $T(pi)$ 有定义。
-- 若 $T(pi) = arrow$ 或 $T(pi) = times$，则 $T(pi,1)$ 和 $T(pi,2)$ 均有定义。
+- 若 $T(pi) = class("normal", arrow)$ 或 $T(pi) = times$，则 $T(pi,1)$ 和 $T(pi,2)$ 均有定义。
 - 若 $T(pi) = "Top"$，则 $T(pi,1)$ 和 $T(pi,2)$ 均无定义。
 
 若 $op("dom")(T)$ 有限，就称树类型 $T$ 有限。所有树类型组成的集合记作 $cal(T)$，其中所有有限树类型组成的子集记为 $cal(T)_f$。□
 
-为方便书写，用 `Top` 表示满足 $T(bullet) = "Top"$ 的树 $T$。若 $T_1$、$T_2$ 为树，对 $i = 1,2$，用 $T_1 times T_2$ 表示满足 $(T_1 times T_2)(bullet) = times$ 且 $(T_1 times T_2)(i,pi) = T_(i)(pi)$ 的树；用 $T_1 arrow T_2$ 表示满足 $(T_1 arrow T_2)(bullet) = arrow$ 且 $(T_1 arrow T_2)(i,pi) = T_(i)(pi)$ 的树。例如，$("Top" times "Top") arrow "Top"$ 表示满足 $T(bullet) = arrow$、$T(1) = times$ 和 $T(2) = T(1,1) = T(1,2) = "Top"$ 的有限树类型 $T$。我们非正式地用省略号描述非有限的树类型；例如，$"Top" arrow ("Top" arrow ("Top" arrow dots))$ 对应于对所有 $k >= 0$ 满足 $T(2^k) = arrow$ 且 $T(2^k,1) = "Top"$ 的类型 $T$。图 21-1 展示了这些约定。
+为方便书写，用 `Top` 表示满足 $T(bullet) = "Top"$ 的树 $T$。若 $T_1$、$T_2$ 为树，对 $i = 1,2$，用 $T_1 times T_2$ 表示满足 $(T_1 times T_2)(bullet) = times$ 且 $(T_1 times T_2)(i,pi) = T_(i)(pi)$ 的树；用 $T_1 arrow T_2$ 表示满足 $(T_1 arrow T_2)(bullet) = class("normal", arrow)$ 且 $(T_1 arrow T_2)(i,pi) = T_(i)(pi)$ 的树。例如，$("Top" times "Top") arrow "Top"$ 表示满足 $T(bullet) = class("normal", arrow)$、$T(1) = times$ 和 $T(2) = T(1,1) = T(1,2) = "Top"$ 的有限树类型 $T$。我们非正式地用省略号描述非有限的树类型；例如，$"Top" arrow ("Top" arrow ("Top" arrow dots))$ 对应于对所有 $k >= 0$ 满足 $T(2^k) = class("normal", arrow)$ 且 $T(2^k,1) = "Top"$ 的类型 $T$。图 21-1 展示了这些约定。
 
 #fit(90%, trees.trees)
 #align(center)[图 21-1　树类型举例]
@@ -113,7 +113,7 @@ $)
 #genlines($cal(S)_f$, $cal(T)_f$)
 
 这一生成函数精确地刻画了用一组推理规则给出的子类型关系的标准定义：
-$ T "<:" "Top" quad frac(S_1 "<:" T_1 quad S_2 "<:" T_2, S_1 times S_2 "<:" T_1 times T_2) quad frac(T_1 "<:" S_1 quad S_2 "<:" T_2, S_1 arrow S_2 "<:" T_1 arrow T_2) $
+$ frac(#none, T "<:" "Top") quad frac(S_1 "<:" T_1 quad S_2 "<:" T_2, S_1 times S_2 "<:" T_1 times T_2) quad frac(T_1 "<:" S_1 quad S_2 "<:" T_2, S_1 arrow S_2 "<:" T_1 arrow T_2) $
 第二、三条规则横线之上的 $S "<:" T$ 应读作“若有序对 $(S,T)$ 在 $cal(S)_f$ 的实参中”，横线之下则读作“那么 $(S,T)$ 在结果中”。□
 
 *21.3.2　定义〔无穷子类型关系〕*　对任意两个树类型 $S$ 和 $T$（有限或无穷），称 $S$ 是 $T$ 的子类型，当且仅当 $(S,T) in nu cal(S)$，其中 $cal(S) in cal(P)(cal(T) times cal(T)) arrow cal(P)(cal(T) times cal(T))$ 定义如下。
@@ -182,9 +182,9 @@ $ F^("TR")(R) = F(R) union op("TR")(R) $
 #let pred = math.op("pred")
 #let reach = math.op("reachable")
 *21.5.1　定义*　生成函数 $F$ 称为*可逆*，若对所有 $x in cal(U)$，集合族
-$ cal(G)_x = lr(\{X subset.eq cal(U) bar.v x in F(X)\}) $
+$ G_x = lr(\{X subset.eq cal(U) bar.v x in F(X)\}) $
 或者为空，或者有唯一的成员是其他所有成员的子集。当 $F$ 可逆时，定义偏函数 $supf_F in cal(U) ⇀ cal(P)(cal(U))$（*支撑*）如下。
-$ supf_(F)(x) = cases(X quad &"若" X in cal(G)_x "且对所有" X' in cal(G)_x "有" X subset.eq X', arrow.t &"若" cal(G)_x = emptyset) $
+$ supf_(F)(x) = cases(X quad &"若" X in G_x "且对所有" X' in G_x "有" X subset.eq X', arrow.t &"若" G_x = emptyset) $
 
 支撑函数提升到集合上的定义如下。
 $ supf_(F)(X) = cases(union.big_(x in X) supf_(F)(x) quad &"若对所有" x in X "都有" supf_(F)(x)arrow.b, arrow.t &"其余情形") $
@@ -221,7 +221,7 @@ gfp(X) = 若 support(X)↑，返回 false
 
 *21.5.7　引理*　$X subset.eq F(Y)$ 当且仅当 $supf_(F)(X)arrow.b$ 且 $supf_(F)(X) subset.eq Y$。□
 
-*证明*　只须证明 $x in F(Y)$ 当且仅当 $supf(x)arrow.b$ 且 $supf(x) subset.eq Y$。先设 $x in F(Y)$。则 $Y in cal(G)_x = lr(\{X subset.eq cal(U) bar.v x in F(X)\})$，即 $cal(G)_x != emptyset$。因为 $F$ 可逆，$cal(G)_x$ 的最小集合 $supf(x)$ 存在，并且 $supf(x) subset.eq Y$。反之，若 $supf(x)arrow.b$ 且 $supf(x) subset.eq Y$，由单调性有 $F(supf(x)) subset.eq F(Y)$。根据支撑的定义，$x in F(supf(x))$，故 $x in F(Y)$。□
+*证明*　只须证明 $x in F(Y)$ 当且仅当 $supf(x)arrow.b$ 且 $supf(x) subset.eq Y$。先设 $x in F(Y)$。则 $Y in G_x = lr(\{X subset.eq cal(U) bar.v x in F(X)\})$，即 $G_x != emptyset$。因为 $F$ 可逆，$G_x$ 的最小集合 $supf(x)$ 存在，并且 $supf(x) subset.eq Y$。反之，若 $supf(x)arrow.b$ 且 $supf(x) subset.eq Y$，由单调性有 $F(supf(x)) subset.eq F(Y)$。根据支撑的定义，$x in F(supf(x))$，故 $x in F(Y)$。□
 
 *21.5.8　引理*　设 $P$ 是 $F$ 的一个不动点，则 $X subset.eq P$ 当且仅当 $supf_(F)(X)arrow.b$ 且 $supf_(F)(X) subset.eq P$。□
 
@@ -242,7 +242,7 @@ gfp(X) = 若 support(X)↑，返回 false
 接下来找出 $gfp$ 终止的充分条件，给出能保证算法终止的一类生成函数。为描述这一类函数，还需一些术语。
 
 *21.5.10　定义*　给定可逆生成函数 $F$ 和元素 $x in cal(U)$，$x$ 的*直接前驱*组成的集合 $pred_(F)(x)$（或简记为 $pred(x)$）是
-$ pred(x) = cases(emptyset quad &"若" supf(x)arrow.t, supf(x) &"若" supf(x)arrow.b) $
+$ pred(x) = cases(emptyset quad &"若" supf(x)arrow.t, supf(x) quad &"若" supf(x)arrow.b) $
 它在集合 $X subset.eq cal(U)$ 上的扩展为
 $ pred(X) = union.big_(x in X) pred(x). $
 从集合 $X$ 出发经 $supf$ *可达*的所有元素的集合记作 $reach_(F)(X)$（简称 $reach(X)$），定义为
@@ -406,7 +406,7 @@ $ T ::= X bar.v "Top" bar.v T times T bar.v T arrow T bar.v mu X . T $
 #let tr = math.op("treeof")
 *21.8.3　定义*　将闭 μ 类型映到树类型的函数 $tr$ 归纳定义如下：
 $ tr("Top")(bullet) &= "Top" \
- tr(T_1 arrow T_2)(bullet) &= arrow \
+ tr(T_1 arrow T_2)(bullet) &= class("normal", arrow) \
  tr(T_1 arrow T_2)(i,pi) &= tr(T_i)(pi) \
  tr(T_1 times T_2)(bullet) &= times \
  tr(T_1 times T_2)(i,pi) &= tr(T_i)(pi) \
@@ -443,10 +443,10 @@ $ cal(S)_(m)(R) &= lr(\{(S,"Top") bar.v S in cal(T)_m\}) \
 生成函数 $cal(S)_m$ 是可逆的，因为对应的支撑函数定义良好：
 $ supf_(cal(S)_m)(S,T) = cases(
  emptyset quad & T = "Top",
- lr(\{(S_1,T_1),(S_2,T_2)\}) quad & S = S_1 times S_2 "," T = T_1 times T_2,
- lr(\{(T_1,S_1),(S_2,T_2)\}) quad & S = S_1 arrow S_2 "," T = T_1 arrow T_2,
+ lr(\{(S_1,T_1),(S_2,T_2)\}) quad & S = S_1 times S_2 comma T = T_1 times T_2,
+ lr(\{(T_1,S_1),(S_2,T_2)\}) quad & S = S_1 arrow S_2 comma T = T_1 arrow T_2,
  lr(\{(S,[X arrow.bar mu X . T_1]T_1)\}) quad & T = mu X . T_1,
- lr(\{([X arrow.bar mu X . S_1]S_1,T)\}) quad & S = mu X . S_1 "," T != mu Y . T_1 "," T != "Top",
+ lr(\{([X arrow.bar mu X . S_1]S_1,T)\}) quad & S = mu X . S_1 comma T != mu Y . T_1 comma T != "Top",
  arrow.t quad & "其余情形") $
 
 至此，μ 类型上的子类型关系还是独立于先前定义的树类型子类型关系引入的。既然我们将 μ 类型视作正则类型的有限表示，就必须确保这两种子类型概念彼此对应。下面的定理（21.8.7）将建立这一对应关系；但首先我们需要一条技术引理。（以下凡用到 $tr$，均只考虑闭 μ 类型，如定义 21.8.3 所要求。）
@@ -649,7 +649,7 @@ $ A_1 &= lr(\{(S_n,T_n)\}) \
 若向同构递归语言加入子类型，μ 构造子的刚性也会影响子类型关系。此时必须直接定义涉及递归类型的子类型规则。本章大部分内容中“展开至极限，再求子类型”的直觉不再适用。
 
 同构递归子类型最常见的定义是 *Amber 规则*，因 Cardelli 的 Amber 语言（1986）使之广为人知而得名。
-$ frac(Sigma "," X "<:" Y tack.r S "<:" T, Sigma tack.r mu X . S "<:" mu Y . T) quad ("S-Amber") $
+$ frac(Sigma comma X "<:" Y tack.r S "<:" T, Sigma tack.r mu X . S "<:" mu Y . T) quad ("S-Amber") $
 
 这条规则可以直观地理解为：“要证明在一组假设 $Sigma$ 下 $mu X . S$ 是 $mu Y . T$ 的子类型，只须在额外的假设 $X "<:" Y$ 下证明 $S "<:" T$。”#footnote[注意，与大多数两侧皆含绑定构造的规则（例如图 26-1 的 S-All）不同，本规则要求在应用前先将绑定变量 $X$ 和 $Y$ 重命名为*不同*的名字。]这里的 $Sigma$ 只是递归变量对组成的集合，记录已经考察过的递归类型对。这些假设由另一条子类型规则使用：
 $ frac((X "<:" Y) in Sigma, Sigma tack.r X "<:" Y) quad ("S-Assumption") $
@@ -677,6 +677,6 @@ Kozen、Palsberg 和 Schwartzbach（1993）观察到正则递归类型对应于�
 
 Hosoya、Vouillon 和 Pierce（2001）使用一种相关的自动机理论方法，在面向 XML 处理应用优化的子类型算法中，将带并的递归类型与树自动机关联起来。
 
-Jim 和 Palsberg（1999）研究带子类型与递归类型的语言的类型重建（见第 22 章）。与本章一样，他们以余归纳看待无穷树上的子类型关系，并将子类型检查算法解释成从给定类型对出发构造最小模拟（用我们的术语即 consistent set）的过程。他们定义了类型上关系的 *consistency* 与 *$P_1$ 闭包*，分别对应本章的 consistent 性质和可达集。
+Jim 和 Palsberg（1999）研究带子类型与递归类型的语言的类型重建（见第 22 章）。与本章一样，他们以余归纳看待无穷树上的子类型关系，并将子类型检查算法解释成从给定类型对出发构造最小模拟（用我们的术语即 consistent set）的过程。他们定义了类型上关系的 *consistency* 与 *P1 闭包*，分别对应本章的 consistent 性质和可达集。
 
 #quote(block: true, attribution: [Saul Gorn])[只要想得足够久，你就会看出这是显然的。]

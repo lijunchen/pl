@@ -14,7 +14,7 @@ doubleRcd = λf:{l:Bool}→{l:Bool}. λx:{l:Bool}. f (f x);
 doubleFun = λf:(Nat→Nat)→(Nat→Nat). λx:Nat→Nat. f (f x);
 ```
 
-这些函数各自适用于不同类型的实参，行为却完全一致（实际上，除类型标注外，连程序文本也一模一样）。若要在同一程序中对不同类型的实参执行这一操作，就得为每个类型 $T$ 单独写出 $"double"_T$ 的定义。这种复制粘贴式的编程违背了软件工程的一条基本原则：
+这些函数各自适用于不同类型的实参，行为却完全一致（实际上，除类型标注外，连程序文本也一模一样）。若要在同一程序中对不同类型的实参执行这一操作，就得为每个类型 $T$ 单独写出 $"double"T$ 的定义。这种复制粘贴式的编程违背了软件工程的一条基本原则：
 
 #quote(block: true)[*抽象原则*　程序中每一项实质性功能，在源代码中都只应实现于一处。当不同的代码片段完成相似功能时，通常值得将其中变化的部分抽象出来，把它们合而为一。]
 
@@ -62,7 +62,7 @@ $ frac(Gamma tack t_1 : forall X . T_12 quad "FV"(T_2) subset.eq "dom"(Gamma), G
 
 注意，在关于 $t_2$ 的子推导中，上下文里加入了类型变量 $X$。我们沿用约定 5.3.4：所选变量（项变量或类型变量）的名字须与 $Gamma$ 中已绑定的所有名字不同，且 λ 绑定的类型变量可按需重命名以满足这一条件。（在 System F 的某些表述中，这一新鲜性要求作为 T-TAbs 的显式附加条件给出，而不像本书这样内置于上下文的构造规则之中。）眼下，上下文中类型变量的唯一作用就是记录作用域，并确保同一个类型变量不会被重复加入上下文：将 $x:T$ 加入 $Gamma$ 时，$T$ 的自由类型变量都须已在 $Gamma$ 中绑定；同样，T-TApp 中的类型实参 $T_2$ 也须在 $Gamma$ 下良构。#footnote[译注：原书此处正文与图 23-1 均未列出这两项作用域条件，此处依作者勘误补入。图中的 `FV` 表示自由类型变量的集合。]后续章节中，我们还会为类型变量标注各种信息，例如界（第 26 章）和 kind（第 29 章）。
 
-#rule-figure("23-1", [多态 λ 演算（System F）], [$-> forall$], basis: [基于 $lambda_arrow$（图 9-1）])[
+#rule-figure("23-1", [多态 λ 演算（System F）], [$->$ #added[$forall$]], basis: [基于 $lambda_arrow$（图 9-1）])[
 #section[语法]
 #grammar(
   ($t$, [项：], (($x$, [变量]), ($lambda x : T . t$, [抽象]), ($t thin t$, [应用]), (added($lambda X . t$), added[类型抽象]), (added($t thin [T]$), added[类型应用]))),
@@ -218,10 +218,10 @@ not = λb:CBool. λX. λt:X. λf:X. b [X] f t;
 数也可以如法炮制。§5.2 引入的 Church 数将每个自然数 $n$ 编码为一个函数，它接受两个实参 $s$ 和 $z$，并将 $s$ 依次作用于 $z$ 共 $n$ 次：
 
 ```
-c0 = λs. λz. z;
-c1 = λs. λz. s z;
-c2 = λs. λz. s (s z);
-c3 = λs. λz. s (s (s z));
+c₀ = λs. λz. z;
+c₁ = λs. λz. s z;
+c₂ = λs. λz. s (s z);
+c₃ = λs. λz. s (s (s z));
 ```
 
 显然，实参 $z$ 的类型应当与 $s$ 的定义域相同，而 $s$ 返回的结果也应具有这一类型。由此得到 System F 中 Church 数的类型：
@@ -233,12 +233,12 @@ CNat = ∀X. (X→X) → X → X;
 给无类型 Church 数加上适当的类型标注，就得到这一类型的元素：
 
 ```
-c0 = λX. λs:X→X. λz:X. z;
-▶ c0 : CNat
-c1 = λX. λs:X→X. λz:X. s z;
-▶ c1 : CNat
-c2 = λX. λs:X→X. λz:X. s (s z);
-▶ c2 : CNat
+c₀ = λX. λs:X→X. λz:X. z;
+▶ c₀ : CNat
+c₁ = λX. λs:X→X. λz:X. s z;
+▶ c₁ : CNat
+c₂ = λX. λs:X→X. λz:X. s (s z);
+▶ c₂ : CNat
 ```
 
 Church 数上有类型的后继函数可定义如下：
@@ -263,11 +263,11 @@ cplus = λm:CNat. λn:CNat. λX. λs:X→X. λz:X. m [X] s (n [X] s z);
 ```
 cnat2nat = λm:CNat. m [Nat] (λx:Nat. succ(x)) 0;
 ▶ cnat2nat : CNat → Nat
-cnat2nat (cplus (csucc c0) (csucc (csucc c0)));
+cnat2nat (cplus (csucc c₀) (csucc (csucc c₀)));
 ▶ 3 : Nat
 ```
 
-*23.4.6　习题〔推荐，★★〕*　编写一个函数 `iszro`，当应用于 Church 数 `c0` 时返回 `tru`，否则返回 `fls`。□
+*23.4.6　习题〔推荐，★★〕*　编写一个函数 `iszro`#footnote[译注：原书此处写作 `iszero`；译本改作 `iszro` 以与 §5.2 及附录 A 解答一致，避免与 `fullpoly` 中的内置原语 `iszero` 冲突。]，当应用于 Church 数 `c₀` 时返回 `tru`，否则返回 `fls`。□
 
 *23.4.7　习题〔★★，↛〕*　验证下面两个项具有标出的类型，并给出非形式化论证，说明它们分别实现了算术乘法与乘方运算。
 
@@ -288,7 +288,7 @@ sndNat  : PairNat→CNat;
 ```
 □
 
-*23.4.9　习题〔推荐，★★★〕*　利用习题 23.4.8 中定义的函数编写一个函数 `prd`，计算 Church 数的前驱（输入 0 时返回 0）。提示：核心思路见 §5.2 的例子。定义函数 `f : PairNat→PairNat`，将序对 $(i, j)$ 映为 $(i + 1, i)$——即丢弃实参的第二个分量，把第一个分量复制到第二个位置，再将第一个分量加一。从初始序对 $(0, 0)$ 出发将 `f` 连续应用 $n$ 次，便得到序对 $(n, n - 1)$（对 $n = 0$，第二分量仍为 0），投影其第二个分量即得 $n$ 的前驱。□
+*23.4.9　习题〔推荐，★★★〕*　利用习题 23.4.8 中定义的函数编写一个函数 `prd`#footnote[译注：原书此处写作 `pred`；译本改作 `prd` 以与 §5.2 及附录 A 解答一致，避免与 `fullpoly` 中的内置原语 `pred` 冲突。]，计算 Church 数的前驱（输入 0 时返回 0）。提示：核心思路见 §5.2 的例子。定义函数 `f : PairNat→PairNat`，将序对 $(i, j)$ 映为 $(i + 1, i)$——即丢弃实参的第二个分量，把第一个分量复制到第二个位置，再将第一个分量加一。从初始序对 $(0, 0)$ 出发将 `f` 连续应用 $n$ 次，便得到序对 $(n, n - 1)$（对 $n = 0$，第二分量仍为 0），投影其第二个分量即得 $n$ 的前驱。□
 
 *23.4.10　习题〔★★★〕*　计算 Church 数的前驱还有另一种方法。设 `k` 代表无类型 λ 项 `λx. λy. x`，`i` 代表 `λx. x`。下面这个无类型 λ 项（取自 Barendregt，1992，该书将其归功于 J. Velmans）可以计算无类型 Church 数的前驱：
 
@@ -438,7 +438,7 @@ Cardelli（1993）提出了一种更简单但行为较难预测的*贪心*类型
 + 若 System F 中的一个项是变量、抽象 $lambda x:T. t$ 或应用 $t space s$（即它*不是*类型抽象 $lambda X. t$ 或类型应用 $t [S]$），则称该项为*显露项*。证明：若 $t$（在某个上下文中）良类型且 $"erase"(t) = m$，则存在显露项 $s$，使得 $"erase"(s) = m$ 且 $s$ 良类型（上下文可能不同）。
 + 记 $lambda overline(X). t$ 为嵌套类型抽象序列 $lambda X_1. thin dots thin lambda X_n. t$ 的简写；类似地，记 $t \[overline(A)\]$ 为嵌套类型应用序列 $((t [A_1]) thin dots thin [A_(n-1)]) [A_n]$，记 $forall overline(X). T$ 为嵌套多态类型序列 $forall X_1. thin dots thin forall X_n. T$。注意，这些序列允许为空；例如，当 $overline(X)$ 是空类型变量序列时，$forall overline(X). T$ 就是 $T$。证明：若 $"erase"(t) = m$ 且 $Gamma tack.r t : T$，则存在形如 $lambda overline(X). (u \[overline(A)\])$ 的项 $s$（其中 $overline(X)$ 为类型变量序列，$overline(A)$ 为类型序列，$u$ 为显露项），使得 $"erase"(s) = m$ 且 $Gamma tack.r s : T$。
 + 证明：若 $t$ 是 $Gamma$ 下类型为 $T$ 的显露项且 $"erase"(t) = m space n$，则 $t$ 形如 $s space u$，其中 $"erase"(s) = m$、$"erase"(u) = n$，且对某个类型 $U$ 有 $Gamma tack.r s : U arrow T$ 和 $Gamma tack.r u : U$。
-+ 设 $x : T in Gamma$。证明：若 $Gamma tack.r u : U$ 且 $"erase"(u) = x space x$，则或者 (a) $T = forall overline(X). X_i$（其中 $X_i in overline(X)$），或者 (b) $T = forall overline(X)_1 overline(X)_2. T_1 arrow T_2$，且存在类型序列 $overline(A)$、$overline(B)$ 和类型变量序列 $overline(Z)$，满足 $bar.v overline(A) bar.v = bar.v overline(X)_1 overline(X)_2 bar.v$、$bar.v overline(B) bar.v = bar.v overline(X)_1 bar.v$ 以及 $\[overline(X)_1 overline(X)_2 |-> overline(A)\] T_1 = \[overline(X)_1 |-> overline(B)\] \(forall overline(Z). T_1 arrow T_2\)$。
++ 设 $x : T in Gamma$。证明：若 $Gamma tack.r u : U$ 且 $"erase"(u) = x space x$，则或者 (a) $T = forall overline(X). X_i$（其中 $X_i in overline(X)$），或者 (b) $T = forall overline(X)_1 overline(X)_2. T_1 arrow T_2$，且存在类型序列 $overline(A)$、$overline(B)$ 和类型变量序列 $overline(Z)$，满足 $abs(overline(A)) = abs(overline(X)_1 overline(X)_2)$、$abs(overline(B)) = abs(overline(X)_1)$ 以及 $\[overline(X)_1 overline(X)_2 |-> overline(A)\] T_1 = \[overline(X)_1 |-> overline(B)\] \(forall overline(Z). T_1 arrow T_2\)$。
 + 证明：若 $"erase"(s) = lambda x. m$ 且 $Gamma tack.r s : S$，则存在 $overline(X)$、$S_1$、$S_2$，使得 $S$ 形如 $forall overline(X). S_1 arrow S_2$。
 + 定义类型 $T$ 的*最左叶子*如下：
   ```

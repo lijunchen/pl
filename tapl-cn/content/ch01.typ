@@ -128,7 +128,7 @@ Cardelli（1996）从另一个角度阐述语言安全性，把运行时错误�
 [], [Algol-68], [van Wijngaarden 等（1975）],
 [1970 年代], [Pascal], [Wirth（1971）],
 [], [*Martin-Löf 类型论*], [Martin-Löf（1973，1982）],
-[], [*System F、$F_omega$*], [Girard（1972）],
+[], [*System F、$F^omega$*], [Girard（1972）],
 [], [多态 λ 演算], [Reynolds（1974）],
 [], [CLU], [Liskov 等（1981）],
 [], [多态类型推断], [Milner（1978），Damas 和 Milner（1982）],

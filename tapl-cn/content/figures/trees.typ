@@ -71,7 +71,7 @@
 })
 
 #let treeof = canvas(287, 145, {
-  label(69,23,$italic("treeof")(mu X. ((X times "Top") → X)) =$)
+  label(69,23,$op("treeof")(mu X. ((X times "Top") → X)) =$)
   binary-tree((
     ((205,8),$→$), ((160,43),$times$), ((250,43),$→$),
     ((145,73),$→$), ((179,73),$"Top"$), ((223,73),$times$), ((277,73),$dots.v$),

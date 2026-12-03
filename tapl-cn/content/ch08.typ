@@ -1,4 +1,4 @@
-#import "figures/rules.typ": derivation, grammar, infer, rule-figure, section
+#import "figures/rules.typ": added, derivation, grammar, infer, rule-figure, section
 
 = 第 8 章　有类型算术表达式 <tapl-8>
 
@@ -33,24 +33,24 @@
 
 算术表达式的*定型关系*写作“$t : T$”，#footnote[也常以 $in$ 代替冒号。]由一组给项指派类型的推理规则定义，汇总见图 8-1 和图 8-2。与第 3 章一样，布尔值和数的规则分别列为两图，因为后面有时需要各自引用。
 
-#rule-figure("8-1", [布尔值的定型规则（B）], [B（有类型）], basis: [扩展 B（图 3-1）])[
+#rule-figure("8-1", [布尔值的定型规则（B）], [B#added[（有类型）]], basis: [扩展 B（图 3-1）])[
 #section[新增语法形式]
 #grammar(
-  ($T$, [类型：], (($"Bool"$, [布尔类型]),)),
+  (added($T$), [类型：], ((added($"Bool"$), [布尔类型]),)),
 )
 #section[新增定型规则][$t : T$]
-$ "true" : "Bool" quad ("T-True") wide "false" : "Bool" quad ("T-False") $
-$ frac(t_1 : "Bool" quad t_2 : T quad t_3 : T, "if" t_1 "then" t_2 "else" t_3 : T) quad ("T-If") $
+$ #added[$"true" : "Bool"$] quad ("T-True") wide #added[$"false" : "Bool"$] quad ("T-False") $
+$ #added[$display(frac(t_1 : "Bool" quad t_2 : T quad t_3 : T, "if" t_1 "then" t_2 "else" t_3 : T))$] quad ("T-If") $
 ]
 
-#rule-figure("8-2", [数的定型规则（NB）], [NB（有类型）], basis: [扩展 NB（图 3-2）与图 8-1])[
+#rule-figure("8-2", [数的定型规则（NB）], [NB#added[（有类型）]], basis: [扩展 NB（图 3-2）与图 8-1])[
 #section[新增语法形式]
 #grammar(
-  ($T$, [类型：], (($dots.h$, []), ($"Nat"$, [自然数类型]))),
+  ($T$, [类型：], (($dots.h$, []), (added($"Nat"$), [自然数类型]))),
 )
 #section[新增定型规则][$t : T$]
-$ 0 : "Nat" quad ("T-Zero") wide frac(t_1 : "Nat", "succ" t_1 : "Nat") quad ("T-Succ") $
-$ frac(t_1 : "Nat", "pred" t_1 : "Nat") quad ("T-Pred") wide frac(t_1 : "Nat", "iszero" t_1 : "Bool") quad ("T-IsZero") $
+$ #added[$0 : "Nat"$] quad ("T-Zero") wide #added[$display(frac(t_1 : "Nat", "succ" t_1 : "Nat"))$] quad ("T-Succ") $
+$ #added[$display(frac(t_1 : "Nat", "pred" t_1 : "Nat"))$] quad ("T-Pred") wide #added[$display(frac(t_1 : "Nat", "iszero" t_1 : "Bool"))$] quad ("T-IsZero") $
 ]
 
 图 8-1 中的规则 T-True 与 T-False 给布尔常量 `true` 和 `false` 指派类型 `Bool`。规则 T-If 根据子表达式的类型给条件式指派类型：条件 $t_1$ 须求值为布尔值，而 $t_2$ 和 $t_3$ 须求值为同一类型的值。规则用同一个元变量 $T$ 约束了 `if` 表达式的结果类型就是 `then` 与 `else` 两分支的共同类型，且该类型可以是任意类型（既可以是 `Nat` 或 `Bool`，而在类型集合更丰富的演算中也可以是任何其他类型）。

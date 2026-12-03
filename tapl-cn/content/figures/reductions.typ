@@ -28,7 +28,7 @@
 #let lattice(nodes, edges, w, h) = canvas(w, h, {
   let pt(p) = (9 + 23*p.at(0), 8 + 23*p.at(1))
   for (a, b, dashed) in edges {
-    arrow(pt(a), pt(b), gap: 6, double: true, dashed: dashed)
+    arrow(pt(a), pt(b), gap: 6, triple: true, dashed: dashed)
   }
   for (p, name) in nodes { label(..pt(p), name) }
 })

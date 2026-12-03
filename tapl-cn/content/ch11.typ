@@ -1,4 +1,4 @@
-#import "figures/rules.typ": derivation, elided, grammar, infer, rule-figure, section
+#import "figures/rules.typ": added, derivation, elided, grammar, infer, rule-figure, section
 
 = 第 11 章　简单扩展 <tapl-11>
 
@@ -50,7 +50,7 @@
 #section[新增定型规则][$Gamma tack t : T$]
 $ Gamma tack "unit" : "Unit" quad ("T-Unit") $
 #section[新增派生形式]
-$ t_1 ; t_2 quad eq.def quad (lambda x : "Unit" . t_2) thin t_1 quad "其中" x in.not "FV"(t_2) $
+$ t_1 ; t_2 quad eq.def quad (lambda x : "Unit".t_2) thin t_1 quad "其中" x in.not "FV"(t_2) $
 ]
 
 即使在纯函数式语言里，`Unit` 也并非索然无味，#footnote[读者或许会喜欢下面这个小谜题。*11.2.1　习题〔★★★〕*　在*仅*含基类型 `Unit` 的简单类型 λ 演算中，能否构造项序列 $t_1,t_2,dots$，使对每个 $n$，项 $t_n$ 的大小至多为 $O(n)$，求值到正规形却至少需要 $O(2^n)$ 步？□]但它的主要用途还是在有副作用的语言中，例如涉及引用单元赋值的语言（第 13 章将回到这个主题）。在这类语言中，我们关心的往往是表达式的副作用而非其结果，`Unit` 正适合作这类表达式的结果类型。
@@ -62,9 +62,9 @@ $ t_1 ; t_2 quad eq.def quad (lambda x : "Unit" . t_2) thin t_1 quad "其中" x 
 在有副作用的语言中，依次求值两个或更多表达式往往很有用。*顺序执行*记号 `t₁;t₂` 的效果是先求值 $t_1$，丢弃其平凡结果，再接着求值 $t_2$。
 
 顺序执行其实有两种形式化方式。一种是沿用其他语法形式的惯例：把 `t₁;t₂` 作为新分支加入项的语法，再添上两条求值规则和一条定型规则，刻画 `;` 的预期行为。
-$ frac(t_1 --> t'_1, t_1 ";" t_2 --> t'_1 ";" t_2) quad ("E-Seq") $
+$ frac(t_1 --> t'_1, t_1\; t_2 --> t'_1\; t_2) quad ("E-Seq") $
 $ v_1 ; t_2 --> t_2 quad ("E-SeqNext") $
-$ frac(Gamma tack t_1 : "Unit" quad Gamma tack t_2 : T_2, Gamma tack t_1 ";" t_2 : T_2) quad ("T-Seq") $
+$ frac(Gamma tack t_1 : "Unit" quad Gamma tack t_2 : T_2, Gamma tack t_1\; t_2 : T_2) quad ("T-Seq") $
 对于良类型的顺序表达式，左侧的值 $v_1$ 只能是 `unit`。
 
 另一种方式则是直接把 `t₁;t₂` 视为项 `(λx:Unit.t₂) t₁` 的*缩写*，其中变量 $x$ 取*新鲜*变量——即不同于 $t_2$ 中所有自由变量的变量。
@@ -194,14 +194,14 @@ let x=t₁ in t₂ ≝ (λx:T₁.t₂) t₁
 #section[新增求值规则][$t --> t'$]
 $ {v_1, v_2}.1 --> v_1 quad ("E-PairBeta1") $
 $ {v_1, v_2}.2 --> v_2 quad ("E-PairBeta2") $
-$ frac(t_1 --> t'_1, t_1.1 --> t'_1.1) quad ("E-Proj1") $
-$ frac(t_1 --> t'_1, t_1.2 --> t'_1.2) quad ("E-Proj2") $
+$ frac(t_1 --> t'_1, t_(1).1 --> t'_(1).1) quad ("E-Proj1") $
+$ frac(t_1 --> t'_1, t_(1).2 --> t'_(1).2) quad ("E-Proj2") $
 $ frac(t_1 --> t'_1, {t_1, t_2} --> {t'_1, t_2}) quad ("E-Pair1") $
 $ frac(t_2 --> t'_2, {v_1, t_2} --> {v_1, t'_2}) quad ("E-Pair2") $
 #section[新增定型规则][$Gamma tack t : T$]
 $ frac(Gamma tack t_1 : T_1 quad Gamma tack t_2 : T_2, Gamma tack {t_1, t_2} : T_1 times T_2) quad ("T-Pair") $
-$ frac(Gamma tack t_1 : T_11 times T_12, Gamma tack t_1.1 : T_11) quad ("T-Proj1") $
-$ frac(Gamma tack t_1 : T_11 times T_12, Gamma tack t_1.2 : T_12) quad ("T-Proj2") $
+$ frac(Gamma tack t_1 : T_11 times T_12, Gamma tack t_(1).1 : T_11) quad ("T-Proj1") $
+$ frac(Gamma tack t_1 : T_11 times T_12, Gamma tack t_(1).2 : T_12) quad ("T-Proj2") $
 ]
 
 给简单类型 λ 演算加入序对，需要引入两种新的项形式——配对 `{t₁,t₂}`，以及投影（`t.1` 和 `t.2` 分别取 $t$ 的第一和第二投影）——以及一个新的类型构造子 $T_1 times T_2$，称为 $T_1$ 和 $T_2$ 的*积*（有时亦称*笛卡尔积*）。序对使用花括号#footnote[用花括号表示序对和元组略有遗憾，因为它容易让人联想到数学中的集合记号。无论是在 ML 等主流语言还是在研究文献中，更常见的做法都是用圆括号括起序对和元组，也有人使用方括号或尖括号。]来表示，是为了突出它与 §11.8 中记录的联系。
@@ -229,7 +229,7 @@ $ frac(Gamma tack t_1 : T_11 times T_12, Gamma tack t_1.2 : T_12) quad ("T-Proj2
 
 将上一节的二元积推广到 $n$ 元积——通常称为*元组*——十分容易。例如 `{1,2,true}` 是一个包含两个数和一个布尔值的三元组，其类型写作 `{Nat,Nat,Bool}`。
 
-这一推广唯一的代价在于，形式化时必须引入能统一描述任意元数结构的记号；这类记号总有些棘手，因为严谨与易读之间难免存在张力。我们用 $\{t_i^(i in 1 ".." n)\}$（在后文图示中也展开写作 `{t₁,…,tₙ}`）表示由 $t_1$ 至 $t_n$ 构成的 $n$ 元组，用 $\{T_i^(i in 1 ".." n)\}$ 表示其类型。注意这里允许 $n=0$，此时范围 $1 ".." n$ 为空，$\{t_i^(i in 1 ".." n)\}$ 即空元组 `{}`。此外还要注意裸值 `5` 与单元素元组 `{5}` 的区别：对后者唯一合法的操作是投影其第一分量。
+这一推广唯一的代价在于，形式化时必须引入能统一描述任意元数结构的记号；这类记号总有些棘手，因为严谨与易读之间难免存在张力。我们用 $\{t_i^(i in 1..n)\}$（在后文图示中也展开写作 `{t₁,…,tₙ}`）表示由 $t_1$ 至 $t_n$ 构成的 $n$ 元组，用 $\{T_i^(i in 1..n)\}$ 表示其类型。注意这里允许 $n=0$，此时范围 $1..n$ 为空，$\{t_i^(i in 1..n)\}$ 即空元组 `{}`。此外还要注意裸值 `5` 与单元素元组 `{5}` 的区别：对后者唯一合法的操作是投影其第一分量。
 
 #rule-figure("11-6", [元组], [$-> {}$], basis: [扩展 $lambda_arrow$（图 9-1）])[
 #section[新增语法形式]
@@ -281,18 +281,18 @@ $ frac(Gamma tack t_1 : {l_i : T_i^(i in 1..n)}, Gamma tack t_1.l_j : T_j) quad 
 
 为带记录的无类型 λ 演算增添一种简单的模式匹配，只需引入新的语法类别*模式*，并在项的语法中增加一种情形（即模式匹配构造本身），见图 11-8。
 
-#rule-figure("11-8", [（无类型）记录模式], [$-> {} "let" p$（无类型）], basis: [扩展图 11-7 和图 11-4])[
+#rule-figure("11-8", [（无类型）记录模式], [$-> {} "let" #added[$p$]$（无类型）], basis: [扩展图 11-7 和图 11-4])[
 #section[新增语法形式]
 #grammar(
-  ($p$, [模式：], (($x$, [变量模式]), (${l_i = p_i^(i in 1..n)}$, [记录模式]))),
-  ($t$, [项：], (($dots.h$, []), ($"let" p = t "in" t$, [模式绑定]))),
+  (added($p$), [模式：], ((added($x$), [变量模式]), (added(${l_i = p_i^(i in 1..n)}$), [记录模式]))),
+  ($t$, [项：], (($dots.h$, []), ($"let" #added[$p$] = t "in" t$, [#added[模式]绑定]))),
 )
 #section[匹配规则]
-$ italic("match")(x, v) = [x |-> v] quad ("M-Var") $
-$ frac("对每个" i quad italic("match")(p_i, v_i) = sigma_i, italic("match")({l_i = p_i^(i in 1..n)}, {l_i = v_i^(i in 1..n)}) = sigma_1 compose dots.c compose sigma_n) quad ("M-Rcd") $
+$ #added[$italic("match")(x, v) = [x |-> v]$] quad ("M-Var") $
+$ #added[$display(frac("对每个" i quad italic("match")(p_i, v_i) = sigma_i, italic("match")({l_i = p_i^(i in 1..n)}, {l_i = v_i^(i in 1..n)}) = sigma_1 compose dots.c compose sigma_n))$] quad ("M-Rcd") $
 #section[新增求值规则][$t --> t'$]
-$ "let" p = v_1 "in" t_2 --> italic("match")(p, v_1) thin t_2 quad ("E-LetV") $
-$ frac(t_1 --> t'_1, "let" p = t_1 "in" t_2 --> "let" p = t'_1 "in" t_2) quad ("E-Let") $
+$ "let" #added[$p$] = v_1 "in" t_2 --> #added[$italic("match")(p, v_1)$] thin t_2 quad ("E-LetV") $
+$ frac(t_1 --> t'_1, "let" #added[$p$] = t_1 "in" t_2 --> "let" #added[$p$] = t'_1 "in" t_2) quad ("E-Let") $
 ]
 
 模式匹配的计算规则推广了图 11-4 中的 `let` 绑定规则。它依赖一个辅助“匹配”函数：给定模式 $p$ 和值 $v$，该函数要么失败（表示 $v$ 不匹配 $p$），要么返回一个代换，将 $p$ 中出现的变量映到 $v$ 的相应部分。例如，`match({x,y},{5,true})` 返回代换 `[x ↦ 5,y ↦ true]`，`match(x,{5,true})` 返回 `[x ↦ {5,true}]`，而 `match({x},{5,true})` 失败。E-LetV 使用 `match` 为 $p$ 中的变量算出恰当的代换。
@@ -373,20 +373,20 @@ $ frac(Gamma tack t_0 : T_1 + T_2 quad Gamma"," x_1 : T_1 tack t_1 : T quad Gamm
 #rule-figure("11-10", [和类型（类型唯一）], [$-> +$], basis: [扩展 $lambda_arrow$（图 11-9）])[
 #section[新增语法形式]
 #grammar(
-  ($t$, [项：], (($dots.h$, []), ($"inl" t "as" T$, [加标签（左）]), ($"inr" t "as" T$, [加标签（右）]))),
-  ($v$, [值：], (($dots.h$, []), ($"inl" v "as" T$, [带标签的值（左）]), ($"inr" v "as" T$, [带标签的值（右）]))),
+  ($t$, [项：], (($dots.h$, []), ($"inl" t #added[$"as" T$]$, [加标签（左）]), ($"inr" t #added[$"as" T$]$, [加标签（右）]))),
+  ($v$, [值：], (($dots.h$, []), ($"inl" v #added[$"as" T$]$, [带标签的值（左）]), ($"inr" v #added[$"as" T$]$, [带标签的值（右）]))),
 )
 #section[新增求值规则][$t --> t'$]
-$ "case" ("inl" v_0 "as" T_0) "of" "inl" x_1 => t_1 | "inr" x_2 => t_2 --> [x_1 |-> v_0] t_1 quad ("E-CaseInl") $
-$ "case" ("inr" v_0 "as" T_0) "of" "inl" x_1 => t_1 | "inr" x_2 => t_2 --> [x_2 |-> v_0] t_2 quad ("E-CaseInr") $
-$ frac(t_1 --> t'_1, "inl" t_1 "as" T_2 --> "inl" t'_1 "as" T_2) quad ("E-Inl") $
-$ frac(t_1 --> t'_1, "inr" t_1 "as" T_2 --> "inr" t'_1 "as" T_2) quad ("E-Inr") $
+$ "case" ("inl" v_0 #added[$"as" T_0$]) "of" "inl" x_1 => t_1 | "inr" x_2 => t_2 --> [x_1 |-> v_0] t_1 quad ("E-CaseInl") $
+$ "case" ("inr" v_0 #added[$"as" T_0$]) "of" "inl" x_1 => t_1 | "inr" x_2 => t_2 --> [x_2 |-> v_0] t_2 quad ("E-CaseInr") $
+$ frac(t_1 --> t'_1, "inl" t_1 #added[$"as" T_2$] --> "inl" t'_1 #added[$"as" T_2$]) quad ("E-Inl") $
+$ frac(t_1 --> t'_1, "inr" t_1 #added[$"as" T_2$] --> "inr" t'_1 #added[$"as" T_2$]) quad ("E-Inr") $
 #section[新增定型规则][$Gamma tack t : T$]
-$ frac(Gamma tack t_1 : T_1, Gamma tack "inl" t_1 "as" T_1 + T_2 : T_1 + T_2) quad ("T-Inl") $
-$ frac(Gamma tack t_1 : T_2, Gamma tack "inr" t_1 "as" T_1 + T_2 : T_1 + T_2) quad ("T-Inr") $
+$ frac(Gamma tack t_1 : T_1, Gamma tack "inl" t_1 #added[$"as" T_1 + T_2$] : T_1 + T_2) quad ("T-Inl") $
+$ frac(Gamma tack t_1 : T_2, Gamma tack "inr" t_1 #added[$"as" T_1 + T_2$] : T_1 + T_2) quad ("T-Inr") $
 ]
 
-图 11-10 给出了相对图 11-9 所需的扩展。我们不再只写 `inl t` 或 `inr t`，而是写 `inl t as T` 或 `inr t as T`，以 $T$ 指明希望被注入元素所属的整个和类型。定型规则 T-Inl 和 T-Inr 在检查被注入项确实属于和的相应分支后，便以声明的和类型作为注入的类型。（为避免在规则中反复写 $T_1 + T_2$，语法规则允许任意类型 $T$ 作为注入上的标注；定型规则会确保，只要注入是良类型的，其标注就必定是和类型。）类型标注的语法有意呼应 §11.4 的 type ascription：实际上，这些标注可以视为语法上强制要求的 type ascription。
+图 11-10 给出了相对图 11-9 所需的扩展。#footnote[译注：原书图 11-10 右上角作“Extends $lambda_arrow$ (11-9)”，实际上图 11-9 为带和类型的扩展（$-> +$），而非纯 $lambda_arrow$（图 9-1）。]我们不再只写 `inl t` 或 `inr t`，而是写 `inl t as T` 或 `inr t as T`，以 $T$ 指明希望被注入元素所属的整个和类型。定型规则 T-Inl 和 T-Inr 在检查被注入项确实属于和的相应分支后，便以声明的和类型作为注入的类型。（为避免在规则中反复写 $T_1 + T_2$，语法规则允许任意类型 $T$ 作为注入上的标注；定型规则会确保，只要注入是良类型的，其标注就必定是和类型。）类型标注的语法有意呼应 §11.4 的 type ascription：实际上，这些标注可以视为语法上强制要求的 type ascription。
 
 == 11.10　变体 <tapl-11-10>
 

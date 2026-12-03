@@ -1,7 +1,9 @@
-#import "figures/rules.typ": added, grammar, rule-figure, section
+#import "figures/rules.typ": added, derivation, elided, grammar, infer, rule-figure, section
 
 #import "figures/drawing.typ": fit
 #import "figures/reductions.typ"
+
+#let pareq = math.class("relation", box(context if target() == "html" [⇚⇛] else [⇚#h(-0.62em)⇛]))
 
 = 第 30 章　高阶多态 <tapl-30>
 
@@ -15,7 +17,7 @@ System $F_omega$ 将第 23 章的 System F 与第 29 章的 $lambda_omega$ 结�
 
 我们约定将 $∀ X "::" ast . T$ 简写为 $∀ X . T$，将 $\{ ∃ X "::" ast , T \}$ 简写为 $\{ ∃ X , T \}$，如此一来，System F 的项便可直接读作 $F_omega$ 的项。类似地，将第 24 章存在类型定义中的绑定由 $X$ 推广为 $X "::" K$，即得其高阶变体；图 30-2 汇总了这一扩展。#footnote[译注：原书图中 T-Pack 漏查见证类型的 kind，这里补出 $Γ ⊢ U "::" K_1$。否则，若 $X$ 未在 $T_2$ 中出现，即使 $U$ 的 kind 不符，前两项检查也会通过。]
 
-#rule-figure("30-1", [高阶多态 λ 演算（$F_omega$）], [$-> forall arrow.r.double$], basis: [扩展 $lambda_omega$（图 29-1）与 System F（图 23-1）], breakable: true)[
+#rule-figure("30-1", [高阶多态 λ 演算（$F_omega$）], [$->$ #added[$forall$] #added[$arrow.r.double$]], basis: [扩展 $lambda_omega$（图 29-1）与 System F（图 23-1）], breakable: true)[
 #section[语法]
 #grammar(
   ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X #added[$"::" K$] .t$, [类型抽象]), ($t thin [T]$, [类型应用]),)),
@@ -57,18 +59,18 @@ $ frac(Gamma tack t : S quad S equiv T quad Gamma tack T "::" *, Gamma tack t : 
 #rule-figure("30-2", [高阶存在类型], [$-> forall exists arrow.r.double$], basis: [扩展 $F_omega$（图 30-1）与图 24-1])[
 #section[新增语法形式]
 #grammar(
-  ($T$, [类型：], (($dots.h$, []), (${exists X :: K, T}$, [存在类型]))),
+  ($T$, [类型：], (($dots.h$, []), (${exists X #added[$"::" K$], T}$, [存在类型]))),
 )
 #section[新增求值规则][$t --> t'$]
 $ "let" {X, x} = ({* T_11, v_12} "as" T_1) "in" t_2 --> [X |-> T_11][x |-> v_12] t_2 quad ("E-UnpackPack") $
 $ frac(t_12 --> t'_12, {* T_11, t_12} "as" T_1 --> {* T_11, t'_12} "as" T_1) quad ("E-Pack") $
-#section[新增 kinding 规则][$Gamma tack T :: K$]
-$ frac(Gamma"," X :: K_1 tack T_2 :: *, Gamma tack {exists X :: K_1, T_2} :: *) quad ("K-Some") $
+#section[新增 kinding 规则][$Gamma tack T "::" K$]
+$ #added[$display(frac(Gamma"," X "::" K_1 tack T_2 "::" *, Gamma tack {exists X "::" K_1, T_2} "::" *))$] quad ("K-Some") $
 #section[新增类型等价规则][$S equiv T$]
-$ frac(S_2 equiv T_2, {exists X :: K_1, S_2} equiv {exists X :: K_1, T_2}) quad ("Q-Some") $
+$ #added[$display(frac(S_2 equiv T_2, {exists X "::" K_1, S_2} equiv {exists X "::" K_1, T_2}))$] quad ("Q-Some") $
 #section[新增定型规则][$Gamma tack t : T$]
-$ frac(Gamma tack t_2 : [X |-> U] T_2 quad Gamma tack {exists X :: K_1, T_2} :: * quad Gamma tack U :: K_1, Gamma tack {* U, t_2} "as" {exists X :: K_1, T_2} : {exists X :: K_1, T_2}) quad ("T-Pack") $
-$ frac(Gamma tack t_1 : {exists X :: K_11, T_12} quad Gamma"," X :: K_11"," x : T_12 tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X, x} = t_1 "in" t_2 : T_2) quad ("T-Unpack") $
+$ frac(Gamma tack t_2 : [X |-> U] T_2 quad #added[$Gamma tack {exists X "::" K_1, T_2} "::" *$] quad #added[$Gamma tack U "::" K_1$], Gamma tack {* U, t_2} "as" {exists X #added[$"::" K_1$], T_2} : {exists X #added[$"::" K_1$], T_2}) quad ("T-Pack") $
+$ frac(Gamma tack t_1 : {exists X #added[$"::" K_(11)$], T_(12)} quad Gamma"," X #added[$"::" K_(11)$]"," x : T_(12) tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X, x} = t_1 "in" t_2 : T_2) quad ("T-Unpack") $
 ]
 
 == 30.2　例子 <tapl-30-2>
@@ -155,11 +157,11 @@ $ frac(S_1 arrow.r.triple T_1 quad S_2 arrow.r.triple T_2, S_1 thin S_2 arrow.r.
 $ frac(S_(12) arrow.r.triple T_(12) quad S_2 arrow.r.triple T_2, ( lambda X "::" K_(11).S_(12)) thin S_2 arrow.r.triple [X |-> T_2]T_(12)) quad ("QR-AppAbs") $
 ]
 
-并行归约关系的一个关键性质是，其传递、对称闭包（记作 $⇚ ⇛^*$）与类型等价一致。
+并行归约关系的一个关键性质是，其传递、对称闭包（记作 $scripts(pareq)^*$）与类型等价一致。
 
-*30.3.5　引理*　$S ≡ T$ 当且仅当 $S ⇚ ⇛^* T$。□
+*30.3.5　引理*　$S ≡ T$ 当且仅当 $S scripts(pareq)^* T$。□
 
-*证明*　（$⇐$）方向显然。对于（$⇒$）方向，唯一的困难在于类型等价推导可在任意位置使用 Q-Symm 和 Q-Trans，而 $⇚ ⇛^*$ 的定义只容许在最外层使用对称性与传递性。解决办法是注意到：任意 $S ≡ T$ 的推导均可变换为一串不含传递性的推导 $S = S_0 ≡ S_1 ≡ S_2 ≡ dots.c ≡ S_n = T$，仅在最外层用传递性将它们拼接起来，且在每个子推导 $S_i ≡ S_(i+1)$ 中，Q-Symm 只在最后一步使用（或根本不用）。□
+*证明*　（$⇐$）方向显然。对于（$⇒$）方向，唯一的困难在于类型等价推导可在任意位置使用 Q-Symm 和 Q-Trans，而 $scripts(pareq)^*$ 的定义只容许在最外层使用对称性与传递性。解决办法是注意到：任意 $S ≡ T$ 的推导均可变换为一串不含传递性的推导 $S = S_0 ≡ S_1 ≡ S_2 ≡ dots.c ≡ S_n = T$，仅在最外层用传递性将它们拼接起来，且在每个子推导 $S_i ≡ S_(i+1)$ 中，Q-Symm 只在最后一步使用（或根本不用）。□
 
 此外，如下面几个引理所示，并行归约容易证明是*合流*的（合流性常称为 *Church–Rosser 性质*）。
 
@@ -179,7 +181,7 @@ $ ( λ X "::" K_(11) . [ Y ↦ S ] T_(12) ) thin [ Y ↦ S ] T_2 ⇛ [ X ↦ [ Y
 
 *证明*　留作习题〔推荐，★★★〕。□
 
-*30.3.9　引理〔合流性〕*　若 $S ⇛^* T$ 且 $S ⇛^* U$，则存在类型 $V$，使得 $T ⇛^* V$ 且 $U ⇛^* V$。□
+*30.3.9　引理〔合流性〕*　若 $S scripts(⇛)^* T$ 且 $S scripts(⇛)^* U$，则存在类型 $V$，使得 $T scripts(⇛)^* V$ 且 $U scripts(⇛)^* V$。□
 
 *证明*　若将从 $S$ 到 $T$ 以及从 $S$ 到 $U$ 的各步归约画出来如下，
 
@@ -191,13 +193,13 @@ $ ( λ X "::" K_(11) . [ Y ↦ S ] T_(12) ) thin [ Y ↦ S ] T_2 ⇛ [ X ↦ [ Y
 
 从而得到一个大菱形。它的两条下边正是所求的归约。□
 
-*30.3.10　命题*　若 $S ⇚ ⇛^* T$，则存在 $U$，使得 $S ⇛^* U$ 且 $T ⇛^* U$。□
+*30.3.10　命题*　若 $S scripts(pareq)^* T$，则存在 $U$，使得 $S scripts(⇛)^* U$ 且 $T scripts(⇛)^* U$。□
 
 *证明*　留作习题〔★★〕。□
 
 由此便得到联系等价与归约的关键观察：若两个类型等价，则它们拥有公共的归约结果。这为我们提供了证明下文反演性质所需的结构。
 
-*30.3.11　推论*　若 $S ≡ T$，则存在 $U$，使得 $S ⇛^* U$ 且 $T ⇛^* U$。□
+*30.3.11　推论*　若 $S ≡ T$，则存在 $U$，使得 $S scripts(⇛)^* U$ 且 $T scripts(⇛)^* U$。□
 
 === 保持性
 
@@ -205,8 +207,8 @@ $ ( λ X "::" K_(11) . [ Y ↦ S ] T_(12) ) thin [ Y ↦ S ] T_2 ⇛ [ X ↦ [ Y
 
 *30.3.12　引理〔归约保持形状〕*
 
-+ 若 $S_1 → S_2 ⇛^* T$，则 $T = T_1 → T_2$，且 $S_1 ⇛^* T_1$、$S_2 ⇛^* T_2$。
-+ 若 $∀ X "::" K_1 . S_2 ⇛^* T$，则 $T = ∀ X "::" K_1 . T_2$，且 $S_2 ⇛^* T_2$。□
++ 若 $S_1 → S_2 scripts(⇛)^* T$，则 $T = T_1 → T_2$，且 $S_1 scripts(⇛)^* T_1$、$S_2 scripts(⇛)^* T_2$。
++ 若 $∀ X "::" K_1 . S_2 scripts(⇛)^* T$，则 $T = ∀ X "::" K_1 . T_2$，且 $S_2 scripts(⇛)^* T_2$。□
 
 *证明*　直接作归纳即可。□
 
@@ -242,15 +244,20 @@ $ ( λ X "::" K_(11) . [ Y ↦ S ] T_(12) ) thin [ Y ↦ S ] T_2 ⇛ [ X ↦ [ Y
 
 *证明*　两条的论证相似，仅证第 1 条。值只有两种形式，若 $t$ 是值又不是项抽象，便只能是类型抽象。反设它是类型抽象，则给定的 $⊢ t : T_1 → T_2$ 推导必以一次 T-TAbs 接上非空的若干次 T-Eq 结束。也就是说，推导形如下面这样（略去 kinding 前提）：
 
-```
-… ⇒ ⊢ t:∀X::K₁₁.S₁₂                                 (T-TAbs)
-⊢ t:∀X::K₁₁.S₁₂, ∀X::K₁₁.S₁₂≡U₁ ⇒ ⊢ t:U₁            (T-Eq)
-…
-⊢ t:Uₙ₋₁, Uₙ₋₁≡Uₙ ⇒ ⊢ t:Uₙ                          (T-Eq)
-⊢ t:Uₙ, Uₙ≡T₁→T₂ ⇒ ⊢ t:T₁→T₂                        (T-Eq)
-```
+#derivation(
+  infer($tack t : T_1 -> T_2$, name: [T-Eq],
+    infer($tack t : U_n$, name: [T-Eq],
+      stack(dir: ttb, spacing: 4pt,
+        align(center,
+          infer($tack t : U_1$, name: [T-Eq],
+            infer($tack t : forall X "::" K_(11) . S_(12)$, name: [T-TAbs], $dots.v$),
+            $forall X "::" K_(11) . S_(12) equiv U_1$)),
+        align(center, elided($tack t : U_(n-1)$))),
+      $U_(n-1) equiv U_n$),
+    $U_n equiv T_1 -> T_2$)
+)
 
-由于类型等价具有传递性，可将所有这些等价合为一步，得出 $∀ X "::" K_(11) . S_(12) ≡ T_1 → T_2$。由推论 30.3.11，必存在类型 $U$，使得 $∀ X "::" K_(11) . S_(12) ⇛^* U$ 且 $T_1 → T_2 ⇛^* U$。但引理 30.3.12 要求 $U$ 的最外层构造子既是量词又是箭头，矛盾。□
+由于类型等价具有传递性，可将所有这些等价合为一步，得出 $∀ X "::" K_(11) . S_(12) ≡ T_1 → T_2$。由推论 30.3.11，必存在类型 $U$，使得 $∀ X "::" K_(11) . S_(12) scripts(⇛)^* U$ 且 $T_1 → T_2 scripts(⇛)^* U$。但引理 30.3.12 要求 $U$ 的最外层构造子既是量词又是箭头，矛盾。□
 
 *30.3.16　定理〔进展性〕*　设 $t$ 是良类型闭项（即对某个 $T$ 有 $⊢ t : T$），则要么 $t$ 是值，要么存在 $t'$ 使得 $t ⟶ t'$。□
 

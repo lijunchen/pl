@@ -1,4 +1,4 @@
-#import "figures/rules.typ": derivation, elided, grammar, infer, rule-figure, section
+#import "figures/rules.typ": added, derivation, elided, grammar, infer, rule-figure, section
 
 = 第 28 章　有界量化的元理论 <tapl-28>
 
@@ -20,8 +20,9 @@ f = λX<:Nat→Nat. λy:X. y 5;
 形式上，记号 $Γ "⊢▶" S ⇑ T$ 读作“在 $Γ$ 下对 $S$ 作 type exposure 得到 $T$”，意为“$T$ 是 $S$ 的最小非变量超类型”。如图 28-1 所示，*type exposure* 正是通过反复对变量作 promotion 来定义的。
 
 #rule-figure("28-1", [$F_(<:)$ 的 type exposure 算法], [$-> forall "<:" "Top"$])[
-$ frac(X "<:" T in Gamma quad Gamma "⊢▶" T arrow.t.double T', Gamma "⊢▶" X arrow.t.double T') quad ("XA-Promote") $
-$ frac(T "不是类型变量", Gamma "⊢▶" T arrow.t.double T) quad ("XA-Other") $
+#section[type exposure][$Gamma "⊢▶" T arrow.t.double T'$]
+$ #added[$display(frac(X "<:" T in Gamma quad Gamma "⊢▶" T arrow.t.double T', Gamma "⊢▶" X arrow.t.double T'))$] quad ("XA-Promote") $
+$ #added[$display(frac(T "不是类型变量", Gamma "⊢▶" T arrow.t.double T))$] quad ("XA-Other") $
 ]
 
 不难看出，这些规则定义了一个全函数；而且对任一类型作 type exposure，所得结果总是其非变量超类型中最小的一个。例如，若 $Γ = X "<:" "Top" , Y "<:" "Nat" → "Nat" , Z "<:" Y , W "<:" Z$，则有：
@@ -45,11 +46,12 @@ $ frac(T "不是类型变量", Gamma "⊢▶" T arrow.t.double T) quad ("XA-Othe
 现在便可沿用带子类型的简单类型 λ 演算的思路，构造计算最小类型的算法，仅多出一个额外步骤：对项应用作类型检查时，先算出左半部分的最小类型，再对其作 type exposure 以得到箭头类型（如图 28-2 所示）。若对左半部分作 type exposure 未能得到箭头类型，则规则 TA-App 不适用，该应用非良类型。类似地，检查类型应用时也要对其左半部分作 type exposure，以得到量化类型。
 
 #rule-figure("28-2", [$F_(<:)$ 的算法式定型], [$-> forall "<:" "Top"$], basis: [扩展 $lambda_(<:)$（图 16-3）])[
+#section[算法式定型][$Gamma "⊢▶" t : T$]
 $ frac(x : T in Gamma, Gamma "⊢▶" x : T) quad ("TA-Var") $
 $ frac(Gamma"," x : T_1 "⊢▶" t_2 : T_2, Gamma "⊢▶" lambda x : T_1.t_2 : T_1 -> T_2) quad ("TA-Abs") $
-$ frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double (T_(11) -> T_(12)) quad Gamma "⊢▶" t_2 : T_2 quad Gamma "⊢▶" T_2 "<:" T_(11), Gamma "⊢▶" t_1 thin t_2 : T_(12)) quad ("TA-App") $
-$ frac(Gamma"," X "<:" T_1 "⊢▶" t_2 : T_2, Gamma "⊢▶" lambda X "<:" T_1.t_2 : forall X "<:" T_1.T_2) quad ("TA-TAbs") $
-$ frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double forall X "<:" T_(11).T_(12) quad Gamma "⊢▶" T_2 "<:" T_(11), Gamma "⊢▶" t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("TA-TApp") $
+$ frac(Gamma "⊢▶" t_1 : T_1 quad #added[$Gamma$] "⊢▶" T_1 #added[$arrow.t.double$] (T_(11) -> T_(12)) quad Gamma "⊢▶" t_2 : T_2 quad #added[$Gamma$] "⊢▶" T_2 "<:" T_(11), Gamma "⊢▶" t_1 thin t_2 : T_(12)) quad ("TA-App") $
+$ #added[$display(frac(Gamma"," X "<:" T_1 "⊢▶" t_2 : T_2, Gamma "⊢▶" lambda X "<:" T_1.t_2 : forall X "<:" T_1.T_2))$] quad ("TA-TAbs") $
+$ #added[$display(frac(Gamma "⊢▶" t_1 : T_1 quad Gamma "⊢▶" T_1 arrow.t.double forall X "<:" T_(11).T_(12) quad Gamma "⊢▶" T_2 "<:" T_(11), Gamma "⊢▶" t_1 thin [T_2] : [X |-> T_2]T_(12)))$] quad ("TA-TApp") $
 ]
 
 该算法相对于原定型规则的可靠性与完备性都不难证明。下面以 kernel $F_(<:)$ 为例给出证明（full $F_(<:)$ 的论证类似，参见习题 28.2.3）。
@@ -103,11 +105,12 @@ $ frac(X "<:" U in Gamma quad Gamma tack.r U "<:" T, Gamma tack.r X "<:" T) $
 这些改动给出了 kernel $F_(<:)$ 的算法式子类型关系（如图 28-3 所示）。我们在算法式判断的断定符上加了一个箭头，以便在同时讨论两种关系时与原判断加以区分。下面两条引理表明，新的 SA-Refl-TVar 与 SA-Trans-TVar 规则足以替代原有的自反性与传递性规则。
 
 #rule-figure("28-3", [kernel $F_(<:)$ 的算法式子类型], [$-> forall "<:" "Top"$], basis: [扩展 $lambda_(<:)$（图 16-2）])[
-$ Gamma "⊢▶" S "<:" "Top" quad ("SA-Top") $
-$ Gamma "⊢▶" X "<:" X quad ("SA-Refl-TVar") $
-$ frac(X "<:" U in Gamma quad Gamma "⊢▶" U "<:" T, Gamma "⊢▶" X "<:" T) quad ("SA-Trans-TVar") $
-$ frac(Gamma "⊢▶" T_1 "<:" S_1 quad Gamma "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" S_1 -> S_2 "<:" T_1 -> T_2) quad ("SA-Arrow") $
-$ frac(Gamma"," X "<:" U_1 "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:" U_1.S_2 "<:" forall X "<:" U_1.T_2) quad ("SA-All") $
+#section[算法式子类型][$Gamma "⊢▶" S "<:" T$]
+$ #added[$Gamma$] "⊢▶" S "<:" "Top" quad ("SA-Top") $
+$ #added[$Gamma "⊢▶" X "<:" X$] quad ("SA-Refl-TVar") $
+$ #added[$display(frac(X "<:" U in Gamma quad Gamma "⊢▶" U "<:" T, Gamma "⊢▶" X "<:" T))$] quad ("SA-Trans-TVar") $
+$ frac(#added[$Gamma$] "⊢▶" T_1 "<:" S_1 quad #added[$Gamma$] "⊢▶" S_2 "<:" T_2, #added[$Gamma$] "⊢▶" S_1 -> S_2 "<:" T_1 -> T_2) quad ("SA-Arrow") $
+$ #added[$display(frac(Gamma"," X "<:" U_1 "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:" U_1.S_2 "<:" forall X "<:" U_1.T_2))$] quad ("SA-All") $
 ]
 
 *28.3.1　引理〔算法式子类型关系的自反性〕*　对任意 $Γ$ 和 $T$，均可证明 $Γ "⊢▶" T "<:" T$。□
@@ -151,21 +154,25 @@ $ op("weight")_Gamma (X) &= op("weight")_(Gamma_1) (U) + 1 quad "若" Gamma=Gamm
 
 图 28-4 概括了 full $F_(<:)$ 的子类型检查算法。它与 kernel $F_(<:)$ 的算法几乎相同，唯一的变化是将 SA-All 换为更灵活的版本。
 
-#rule-figure("28-4", [full $F_(<:)$ 的算法式子类型], [$-> forall "<:" "Top"$ full], basis: [扩展图 28-3])[
+#rule-figure("28-4", [full $F_(<:)$ 的算法式子类型], [$-> forall "<:" "Top"$ #added[full]], basis: [扩展图 28-3])[
 #section[算法式子类型][$Gamma "⊢▶" S "<:" T$]
 $ Gamma "⊢▶" S "<:" "Top" quad ("SA-Top") $
 $ Gamma "⊢▶" X "<:" X quad ("SA-Refl-TVar") $
 $ frac(X "<:" U in Gamma quad Gamma "⊢▶" U "<:" T, Gamma "⊢▶" X "<:" T) quad ("SA-Trans-TVar") $
 $ frac(Gamma "⊢▶" T_1 "<:" S_1 quad Gamma "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" S_1 -> S_2 "<:" T_1 -> T_2) quad ("SA-Arrow") $
-$ frac(Gamma "⊢▶" T_1 "<:" S_1 quad Gamma"," X "<:" T_1 "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:" S_1.S_2 "<:" forall X "<:" T_1.T_2) quad ("SA-All") $
+$ frac(#added[$Gamma "⊢▶" T_1 "<:" S_1$] quad Gamma"," X "<:" #added[$T_1$] "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:" #added[$S_1$] .S_2 "<:" forall X "<:" #added[$T_1$] .T_2) quad ("SA-All") $
 ]
 
 与 kernel $F_(<:)$ 一样，该算法式子类型关系相对于原声明式子类型关系的可靠性与完备性，可直接由算法式关系的自反性和传递性推出。自反性的论证完全不变，但传递性则微妙得多。回想上一节 kernel $F_(<:)$ 的传递性证明（引理 28.3.2）：拿到结论为 $Γ "⊢▶" S "<:" Q$ 与 $Γ "⊢▶" Q "<:" T$ 的两个推导后，我们设法重排并重组它们的子推导，在不使用传递规则的前提下构造出 $Γ "⊢▶" S "<:" T$ 的推导，而归纳假设保证对更小的推导对能够做到这一点。现在假设两个推导都以新的 SA-All 规则收尾，分别如下：
 
-```
-Γ ⊢▶ Q₁ <: S₁, Γ,X<:Q₁ ⊢▶ S₂ <: Q₂ ⇒ Γ ⊢▶ ∀X<:S₁.S₂ <: ∀X<:Q₁.Q₂
-Γ ⊢▶ T₁ <: Q₁, Γ,X<:T₁ ⊢▶ Q₂ <: T₂ ⇒ Γ ⊢▶ ∀X<:Q₁.Q₂ <: ∀X<:T₁.T₂
-```
+#derivation(stack(dir: ltr, spacing: 2.2em,
+  infer($Gamma "⊢▶" forall X "<:" S_1.S_2 "<:" forall X "<:" Q_1.Q_2$,
+    elided($Gamma "⊢▶" Q_1 "<:" S_1$),
+    elided($Gamma, X "<:" Q_1 "⊢▶" S_2 "<:" Q_2$)),
+  infer($Gamma "⊢▶" forall X "<:" Q_1.Q_2 "<:" forall X "<:" T_1.T_2$,
+    elided($Gamma "⊢▶" T_1 "<:" Q_1$),
+    elided($Gamma, X "<:" T_1 "⊢▶" Q_2 "<:" T_2$)),
+))
 
 仿照此前的证明模式，我们希望用归纳假设分别合并左右两组子推导，最后只用一次 SA-All 得出结论 $Γ "⊢▶" ∀ X "<:" S_1 . S_2 "<:" ∀ X "<:" T_1 . T_2$。两边的左子推导毫无困难：归纳假设立即给出不使用传递性的 $Γ "⊢▶" T_1 "<:" S_1$ 推导。但对两边的右子推导却无法应用归纳假设，因为两个子推导的上下文不同——$X$ 的上界在一个上下文中是 $Q_1$，在另一个中是 $T_1$。
 
@@ -294,7 +301,7 @@ U = ¬(∀Y₀<:Top.∀Y₁<:Top.∀Y₂<:Top.
        ¬(∀Z₀<:Y₀.∀Z₁<:Y₁.∀Z₂<:Y₂.Y₁))
 ```
 
-则机器的下一个周期会使寄存器 1 的当前值 $Q$ 出现在 $U$ 的位置，相当于通过寄存器 1 执行一次“间接跳转”，转至 $Q$ 所表示的指令流。推广这一技巧还能编码条件构造与算术（后继、前驱和零测试）。
+则机器的下一个周期会使寄存器 1 的当前值 $Q$ 出现在 $U$ 的位置，相当于通过寄存器 1 执行一次“间接跳转”，转至 $Q$ 所表示的指令流。#footnote[译注：原书此处 `U` 末尾写作正出现的 `Y₁`（置于外层 `¬` 下变为负出现），不满足事实 28.5.4 的正性要求，需改写为 `¬Y₁`（同时令寄存器 1 存放目标指令流未取反的主体 `Q`）。]推广这一技巧还能编码条件构造与算术（后继、前驱和零测试）。
 
 综合以上各点，我们可以将双计数器机归约到子类型陈述，从而证明不可判定性。双计数器机是普通图灵机的一种简单变体，由有限控制器和两个各存放一个自然数的计数器组成。
 
@@ -315,23 +322,36 @@ full $F_(<:)$ 的不可判定性是否意味着它在实践中毫无用处？实
 记 $Γ ⊢ S ∨ T = J$ 表示“$J$ 是 $S$ 与 $T$ 在上下文 $Γ$ 下的 join”，记 $Γ ⊢ S ∧ T = M$ 表示“$M$ 是 $S$ 与 $T$ 在 $Γ$ 下的 meet”。图 28-5 同时定义了计算这两个关系的算法。注意，两个定义中各有若干彼此重叠的情形；要将其读作确定性算法，我们约定总选用第一条适用的分支。
 
 #rule-figure("28-5", [kernel $F_(<:)$ 的 join 与 meet 算法], [$-> forall "<:" "Top"$])[
-```
-Γ ⊢ S∨T 的结果（按序匹配）
- T，若 Γ ⊢ S <: T
- S，若 Γ ⊢ T <: S
- J，若 S=X，X<:U∈Γ，且 Γ ⊢ U∨T=J
- J，若 T=X，X<:U∈Γ，且 Γ ⊢ S∨U=J
- M₁→J₂，若 S=S₁→S₂、T=T₁→T₂、Γ ⊢ S₁∧T₁=M₁、Γ ⊢ S₂∨T₂=J₂
- ∀X<:U₁.J₂，若 S=∀X<:U₁.S₂、T=∀X<:U₁.T₂、Γ,X<:U₁ ⊢ S₂∨T₂=J₂
- Top，其他情况
-
-Γ ⊢ S∧T 的结果（按序匹配）
- S，若 Γ ⊢ S <: T
- T，若 Γ ⊢ T <: S
- J₁→M₂，若 S=S₁→S₂、T=T₁→T₂、Γ ⊢ S₁∨T₁=J₁、Γ ⊢ S₂∧T₂=M₂
- ∀X<:U₁.M₂，若 S=∀X<:U₁.S₂、T=∀X<:U₁.T₂、Γ,X<:U₁ ⊢ S₂∧T₂=M₂
- 失败，其他情况
-```
+$ Gamma tack S or T = cases(
+  T quad & "若" space Gamma tack S "<:" T,
+  S quad & "若" space Gamma tack T "<:" S,
+  J quad & "若" space S = X,
+         & quad space X "<:" U in Gamma,
+         & quad space Gamma tack U or T = J,
+  J quad & "若" space T = X,
+         & quad space X "<:" U in Gamma,
+         & quad space Gamma tack S or U = J,
+  M_1 -> J_2 quad & "若" space S = S_1 -> S_2,
+                  & quad space T = T_1 -> T_2,
+                  & quad space Gamma tack S_1 and T_1 = M_1,
+                  & quad space Gamma tack S_2 or T_2 = J_2,
+  forall X "<:" U_1.J_2 quad & "若" space S = forall X "<:" U_1.S_2,
+                             & quad space T = forall X "<:" U_1.T_2,
+                             & quad space Gamma comma X "<:" U_1 tack S_2 or T_2 = J_2,
+  "Top" quad & "其他情况",
+) $
+$ Gamma tack S and T = cases(
+  S quad & "若" space Gamma tack S "<:" T,
+  T quad & "若" space Gamma tack T "<:" S,
+  J_1 -> M_2 quad & "若" space S = S_1 -> S_2,
+                  & quad space T = T_1 -> T_2,
+                  & quad space Gamma tack S_1 or T_1 = J_1,
+                  & quad space Gamma tack S_2 and T_2 = M_2,
+  forall X "<:" U_1.M_2 quad & "若" space S = forall X "<:" U_1.S_2,
+                             & quad space T = forall X "<:" U_1.T_2,
+                             & quad space Gamma comma X "<:" U_1 tack S_2 and T_2 = M_2,
+  "失败" quad & "其他情况",
+) $
 ]
 
 不难验证，$∨$ 与 $∧$ 都是全函数——$∨$ 总会返回一个类型，$∧$ 则要么返回一个类型，要么失败。只需观察到，每次递归调用总会减小 $S$ 与 $T$ 相对于 $Γ$ 的权重之和（参见定义 28.3.4）即可。

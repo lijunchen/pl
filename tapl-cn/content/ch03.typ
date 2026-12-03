@@ -1,4 +1,4 @@
-#import "figures/rules.typ": derivation, grammar, infer, rule-figure, section
+#import "figures/rules.typ": added, derivation, grammar, infer, rule-figure, section
 
 = 第 3 章　无类型算术表达式 <tapl-3>
 
@@ -111,41 +111,32 @@ $S_0$ 为空集；$S_1$ 只包含常量；$S_2$ 包含常量以及用常量和�
 命题 3.2.6 对项集 $cal(T)$ 的显式刻画，为一条重要的推理原理提供了依据。若 $t in cal(T)$，则以下三者必居其一：（1）$t$ 是常量；（2）$t$ 形如 $"succ" t_1$、$"pred" t_1$ 或 $"iszero" t_1$，其中 $t_1$ 是较小的项；（3）$t$ 形如 $"if" t_1 "then" t_2 "else" t_3$，其中 $t_1, t_2, t_3$ 均为较小的项。这一观察有两种用途：既可在项集上归纳定义函数，也可归纳证明项的性质。例如，下面的简单归纳定义给出了一个函数，将每个项 $t$ 映到它所用常量的集合。
 
 *3.3.1　定义*　项 $t$ 中出现的常量的集合记作 $"Consts"(t)$，定义如下：
-```
-Consts(true)  = {true}
-Consts(false) = {false}
-Consts(0)     = {0}
-Consts(succ t₁)   = Consts(t₁)
-Consts(pred t₁)   = Consts(t₁)
-Consts(iszero t₁) = Consts(t₁)
-Consts(if t₁ then t₂ else t₃)
-    = Consts(t₁) ∪ Consts(t₂) ∪ Consts(t₃)
-```
-□
+$ & "Consts"("true") &&= \{"true"\} \
+  & "Consts"("false") &&= \{"false"\} \
+  & "Consts"(0) &&= \{0\} \
+  & "Consts"("succ" t_1) &&= "Consts"(t_1) \
+  & "Consts"("pred" t_1) &&= "Consts"(t_1) \
+  & "Consts"("iszero" t_1) &&= "Consts"(t_1) \
+  & "Consts"("if" t_1 "then" t_2 "else" t_3) &&= "Consts"(t_1) union "Consts"(t_2) union "Consts"(t_3) $ □
 
 项的大小也是一种可由归纳定义计算的性质。
 
 *3.3.2　定义*　项 $t$ 的*大小*记作 $"size"(t)$，定义如下：
-```
-size(true)  = 1
-size(false) = 1
-size(0)     = 1
-size(succ t₁)   = size(t₁) + 1
-size(pred t₁)   = size(t₁) + 1
-size(iszero t₁) = size(t₁) + 1
-size(if t₁ then t₂ else t₃) = size(t₁) + size(t₂) + size(t₃) + 1
-```
+$ & "size"("true") &&= 1 \
+  & "size"("false") &&= 1 \
+  & "size"(0) &&= 1 \
+  & "size"("succ" t_1) &&= "size"(t_1) + 1 \
+  & "size"("pred" t_1) &&= "size"(t_1) + 1 \
+  & "size"("iszero" t_1) &&= "size"(t_1) + 1 \
+  & "size"("if" t_1 "then" t_2 "else" t_3) &&= "size"(t_1) + "size"(t_2) + "size"(t_3) + 1 $
 也就是说，$t$ 的大小是其抽象语法树中的节点数。类似地，项 $t$ 的*深度*记作 $"depth"(t)$，定义如下：
-```
-depth(true)  = 1
-depth(false) = 1
-depth(0)     = 1
-depth(succ t₁)   = depth(t₁) + 1
-depth(pred t₁)   = depth(t₁) + 1
-depth(iszero t₁) = depth(t₁) + 1
-depth(if t₁ then t₂ else t₃)
-    = max(depth(t₁), depth(t₂), depth(t₃)) + 1
-```
+$ & "depth"("true") &&= 1 \
+  & "depth"("false") &&= 1 \
+  & "depth"(0) &&= 1 \
+  & "depth"("succ" t_1) &&= "depth"(t_1) + 1 \
+  & "depth"("pred" t_1) &&= "depth"(t_1) + 1 \
+  & "depth"("iszero" t_1) &&= "depth"(t_1) + 1 \
+  & "depth"("if" t_1 "then" t_2 "else" t_3) &&= max("depth"(t_1), "depth"(t_2), "depth"(t_3)) + 1 $
 等价地，按定义 3.2.3，$"depth"(t)$ 是使 $t in S_i$ 的最小 $i$。□
 
 关于项中常量个数与其大小之间的关系，有一个简单事实，下面给出它的归纳证明。（这一性质本身自然一目了然；值得留意的是归纳证明的形式，往后还会屡次见到。）
@@ -210,23 +201,23 @@ depth(if t₁ then t₂ else t₃)
 
 暂且搁下数，先仅考察布尔表达式的操作语义。图 3-1 汇总了其定义，下面我们逐一细看。
 
-#rule-figure("3-1", [布尔表达式（B）], [B（无类型）])[
+#rule-figure("3-1", [布尔表达式（B）], [#added[$bb(B)$]（无类型）])[
 #section[语法]
 #grammar(
-  ($t$, [项：], (
-    ($"true"$, [常量真]),
-    ($"false"$, [常量假]),
-    ($"if" t "then" t "else" t$, [条件式]),
+  (added($t$), [项：], (
+    (added($"true"$), [常量真]),
+    (added($"false"$), [常量假]),
+    (added($"if" t "then" t "else" t$), [条件式]),
   )),
-  ($v$, [值：], (
-    ($"true"$, [真值]),
-    ($"false"$, [假值]),
+  (added($v$), [值：], (
+    (added($"true"$), [真值]),
+    (added($"false"$), [假值]),
   )),
 )
 #section[求值][$t --> t'$]
-$ "if" "true" "then" t_2 "else" t_3 --> t_2 quad ("E-IfTrue") $
-$ "if" "false" "then" t_2 "else" t_3 --> t_3 quad ("E-IfFalse") $
-$ frac(t_1 --> t'_1, "if" t_1 "then" t_2 "else" t_3 --> "if" t'_1 "then" t_2 "else" t_3) quad ("E-If") $
+$ #added[$"if" "true" "then" t_2 "else" t_3 --> t_2$] quad ("E-IfTrue") $
+$ #added[$"if" "false" "then" t_2 "else" t_3 --> t_3$] quad ("E-IfFalse") $
+$ #added[$display(frac(t_1 --> t'_1, "if" t_1 "then" t_2 "else" t_3 --> "if" t'_1 "then" t_2 "else" t_3))$] quad ("E-If") $
 ]
 
 图 3-1 的语法栏定义了两个表达式集合。第一个仅为查阅方便，重述了项的语法；第二个定义了项的一个子集，即可能作为最终求值结果的*值*。在这里，值只有常量 `true` 和 `false`。全书用元变量 $v$ 代表值。
@@ -310,13 +301,13 @@ u ≝ if false then true else true
 
 有时把许多步求值视为一次大的状态转移很方便。为此定义*多步求值*关系，将每个项与从它经零步或多步单步求值可导出的所有项联系起来。
 
-*3.5.9　定义*　*多步求值关系* $-->^ast$ 是单步求值的自反传递闭包，即满足以下三项条件的最小关系：（1）若 $t --> t'$，则 $t -->^ast t'$；（2）对所有 $t$ 均有 $t -->^ast t$；（3）若 $t -->^ast t'$ 且 $t' -->^ast t''$，则 $t -->^ast t''$。□
+*3.5.9　定义*　*多步求值关系* $scripts(-->)^ast$ 是单步求值的自反传递闭包，即满足以下三项条件的最小关系：（1）若 $t --> t'$，则 $t scripts(-->)^ast t'$；（2）对所有 $t$ 均有 $t scripts(-->)^ast t$；（3）若 $t scripts(-->)^ast t'$ 且 $t' scripts(-->)^ast t''$，则 $t scripts(-->)^ast t''$。□
 
 *3.5.10　习题〔★〕*　把定义 3.5.9 改写成一组推理规则。□
 
 有了多步求值的显式记号，就很容易陈述下面这样的事实：
 
-*3.5.11　定理〔正规形的唯一性〕*　若 $t -->^ast u$、$t -->^ast u'$，且 $u$ 和 $u'$ 均为正规形，则 $u=u'$。□
+*3.5.11　定理〔正规形的唯一性〕*　若 $t scripts(-->)^ast u$、$t scripts(-->)^ast u'$，且 $u$ 和 $u'$ 均为正规形，则 $u=u'$。□
 
 *证明*　这是单步求值的确定性（3.5.4）的推论。□
 
@@ -324,7 +315,7 @@ u ≝ if false then true else true
 
 计算机科学中的大多数终止性证明都有相同的基本形式。#footnote[第 12 章将见到一种结构略为复杂的终止性证明。]首先，选取某个良基集 $S$，并给出将“机器状态”（这里就是项）映入 $S$ 的函数 $f$。其次，证明每当机器状态 $t$ 能迈一步到达另一状态 $t'$ 时，就有 $f(t')<f(t)$。于是，从 $t$ 开始的无限求值步骤序列，会被 $f$ 映为 $S$ 中元素的一条无限下降链。由于 $S$ 良基，不可能存在这样的链，因此也不可能有无限求值序列。函数 $f$ 常称为求值关系的*终止度量*。
 
-*3.5.12　定理〔求值的终止性〕*　对每个项 $t$ 都存在正规形 $t'$，使 $t -->^ast t'$。□
+*3.5.12　定理〔求值的终止性〕*　对每个项 $t$ 都存在正规形 $t'$，使 $t scripts(-->)^ast t'$。□
 
 *证明*　只需注意每一步求值都会减小项的大小，而自然数上的通常次序是良基的，故项的大小即为一个终止度量。□
 
@@ -339,33 +330,33 @@ u ≝ if false then true else true
 
 接下来把求值的定义扩展到算术表达式。图 3-2 汇总了定义中新增的部分。（图 3-2 顶部的标记提醒我们，应将此图视为图 3-1 的扩展，而非一门独立的语言。）
 
-#rule-figure("3-2", [算术表达式（NB）], [NB（无类型）], basis: [扩展 B（图 3-1）])[
+#rule-figure("3-2", [算术表达式（NB）], [$bb(B)$ #added[$bb(N)$]（无类型）], basis: [扩展 B（图 3-1）])[
 #section[新增语法形式]
 #grammar(
   ($t$, [项：], (
     ($dots.h$, []),
-    ($0$, [常量零]),
-    ($"succ" t$, [后继]),
-    ($"pred" t$, [前驱]),
-    ($"iszero" t$, [判零]),
+    (added($0$), [常量零]),
+    (added($"succ" t$), [后继]),
+    (added($"pred" t$), [前驱]),
+    (added($"iszero" t$), [判零]),
   )),
   ($v$, [值：], (
     ($dots.h$, []),
-    ($italic("nv")$, [数值]),
+    (added($italic("nv")$), [数值]),
   )),
-  ($italic("nv")$, [数值：], (
-    ($0$, [零值]),
-    ($"succ" italic("nv")$, [后继值]),
+  (added($italic("nv")$), [数值：], (
+    (added($0$), [零值]),
+    (added($"succ" italic("nv")$), [后继值]),
   )),
 )
 #section[新增求值规则][$t --> t'$]
-$ frac(t_1 --> t'_1, "succ" t_1 --> "succ" t'_1) quad ("E-Succ") $
-$ "pred" 0 --> 0 quad ("E-PredZero") $
-$ "pred" ("succ" italic("nv")_1) --> italic("nv")_1 quad ("E-PredSucc") $
-$ frac(t_1 --> t'_1, "pred" t_1 --> "pred" t'_1) quad ("E-Pred") $
-$ "iszero" 0 --> "true" quad ("E-IszeroZero") $
-$ "iszero" ("succ" italic("nv")_1) --> "false" quad ("E-IszeroSucc") $
-$ frac(t_1 --> t'_1, "iszero" t_1 --> "iszero" t'_1) quad ("E-IsZero") $
+$ #added[$display(frac(t_1 --> t'_1, "succ" t_1 --> "succ" t'_1))$] quad ("E-Succ") $
+$ #added[$"pred" 0 --> 0$] quad ("E-PredZero") $
+$ #added[$"pred" ("succ" italic("nv")_1) --> italic("nv")_1$] quad ("E-PredSucc") $
+$ #added[$display(frac(t_1 --> t'_1, "pred" t_1 --> "pred" t'_1))$] quad ("E-Pred") $
+$ #added[$"iszero" 0 --> "true"$] quad ("E-IszeroZero") $
+$ #added[$"iszero" ("succ" italic("nv")_1) --> "false"$] quad ("E-IszeroSucc") $
+$ #added[$display(frac(t_1 --> t'_1, "iszero" t_1 --> "iszero" t'_1))$] quad ("E-IsZero") $
 ]
 
 项的定义仍只是重述 §3.1 的语法。值的定义稍有意思一些，因为它需要引入*数值*这一新的语法类别。其直观含义是，算术表达式的最终求值结果可以是一个数，而数要么是 `0`，要么是一个数的后继（不能是任意值的后继：我们希望将 `succ(true)` 判作错误，而非一个值）。
@@ -410,7 +401,7 @@ $ frac(t_1 ⇓ 0, "pred" t_1 ⇓ 0) quad ("B-PredZero") $
 $ frac(t_1 ⇓ "succ" italic("nv")_1, "pred" t_1 ⇓ italic("nv")_1) quad ("B-PredSucc") $
 $ frac(t_1 ⇓ 0, "iszero" t_1 ⇓ "true") quad ("B-IszeroZero") $
 $ frac(t_1 ⇓ "succ" italic("nv")_1, "iszero" t_1 ⇓ "false") quad ("B-IszeroSucc") $
-证明这门语言的小步与大步语义一致，即 $t -->^ast v$ 当且仅当 $t ⇓ v$。□
+证明这门语言的小步与大步语义一致，即 $t scripts(-->)^ast v$ 当且仅当 $t ⇓ v$。□
 
 *3.5.18　习题〔★★，↛〕*　假设想改变语言的求值策略，使 `if` 表达式按顺序先求值 `then` 分支，再求值 `else` 分支，然后才对判断条件求值。说明要怎样修改求值规则才能取得这一效果。□
 

@@ -41,9 +41,9 @@
 
 解决这一问题有一个标准技巧，即适当推广归纳假设：不再仅就单个闭项证明结论，而是将其推广到开项 $t$ 的所有闭*实例*。
 
-*12.1.5　引理*　设 $x_1 : T_1, dots, x_n : T_n tack.r t : T$，且 $v_1, dots, v_n$ 分别是类型为 $T_1, dots, T_n$ 的闭值，满足对每个 $i$ 都有 $R_(T_i)(v_i)$，则 $R_(T)([x_1 arrow.bar v_1] dots [x_n arrow.bar v_n]t)$。□
+*12.1.5　引理*　设 $x_1 : T_1, dots, x_n : T_n tack.r t : T$，且 $v_1, dots, v_n$ 分别是类型为 $T_1, dots, T_n$ 的闭值，满足对每个 $i$ 都有 $R_(T_i)(v_i)$，则 $R_(T)([x_1 arrow.bar v_1] thin dots.c thin [x_n arrow.bar v_n]t)$。□
 
-*证明*　对 $x_1 : T_1, dots, x_n : T_n tack.r t : T$ 的推导做归纳。（最有趣的是抽象情形。）以下用 $sigma$ 简记代换 $[x_1 arrow.bar v_1] dots [x_n arrow.bar v_n]$，用 $Gamma$ 简记 $x_1 : T_1, dots, x_n : T_n$。
+*证明*　对 $x_1 : T_1, dots, x_n : T_n tack.r t : T$ 的推导做归纳。（最有趣的是抽象情形。）以下用 $sigma$ 简记代换 $[x_1 arrow.bar v_1] thin dots.c thin [x_n arrow.bar v_n]$，用 $Gamma$ 简记 $x_1 : T_1, dots, x_n : T_n$。
 
 *情形 T-Var*　$t = x_i$，$T = T_i$。结论显然成立。
 

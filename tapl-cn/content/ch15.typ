@@ -43,7 +43,7 @@ $ frac(S "<:" U quad U "<:" T, S "<:" T) quad ("S-Trans") $
 
 对于记录类型，前面已经看到，当 $T$ 的字段比 $S$ 少时，我们希望将类型 $S = lr(\{k_1 : S_1, dots, k_m : S_m\})$ 视作 $T = lr(\{l_1 : T_1, dots, l_n : T_n\})$ 的子类型。特别是，可以安全地“忘记”记录类型末尾的若干字段。所谓*宽度子类型*规则刻画了这一直觉：
 
-#let fields(k, value, count) = $lr(\{#k : #value^(i in 1 dots #count)\})$
+#let fields(k, value, count) = $lr(\{#k : #value^(i in 1..#count)\})$
 $ fields(l_i,T_i,n+k) "<:" fields(l_i,T_i,n) quad ("S-RcdWidth") $
 
 “较小”的类型（即子类型）反而有更多字段，乍看或许有些出人意料。理解这一点最简单的办法，就是比 §11.8 更宽泛地看待记录类型：将 `{x:Nat}` 视作描述“所有至少带有 `Nat` 型字段 `x` 的记录之集合”。`{x=3}` 和 `{x=5}` 这样的值属于这一类型，`{x=3,y=100}` 和 `{x=3,a=true,b=true}` 也同样属于它。类似地，记录类型 `{x:Nat,y:Nat}` 描述的是至少含有 `x` 和 `y` 两个字段、且两者均为 `Nat` 型的记录。`{x=3,y=100}` 和 `{x=3,y=100,z=true}` 是该类型的成员，`{x=3}` 和 `{x=3,a=true,b=true}` 则不是。因此，属于第二种类型的值集合是属于第一种类型的值集合的真子集。更长的记录构成更苛刻（即信息量更大）的规格说明，从而描述的值集合也更小。
@@ -72,14 +72,14 @@ $ frac("对每个" i quad S_i "<:" T_i, fields(l_i,S_i,n) "<:" fields(l_i,T_i,n)
 
 #derivation(
   infer([`{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat}}`], name: [S-Trans],
-    infer([`{x:{a:Nat,b:Nat},y:{m:Nat}} <: {x:{a:Nat,b:Nat}}`], name: [S-RcdWidth]),
-    infer([`{x:{a:Nat,b:Nat}} <: {x:{a:Nat}}`], name: [S-RcdDepth],
-      infer([`{a:Nat,b:Nat} <: {a:Nat}`], name: [S-RcdWidth])))
+    infer([`{x:{a:Nat,b:Nat},y:{m:Nat}}` \ `<: {x:{a:Nat,b:Nat}}`], name: [S-RcdWidth]),
+    infer([`{x:{a:Nat,b:Nat}}` \ `<: {x:{a:Nat}}`], name: [S-RcdDepth],
+      infer([`{a:Nat,b:Nat}` \ `<: {a:Nat}`], name: [S-RcdWidth])))
 )
 
 最后一条记录子类型规则源于如下观察：记录一旦构造完成，我们能对它做的唯一操作就是投影其字段，而字段投影与字段顺序无关；因此，字段的顺序并不影响我们如何安全地使用该记录。
 
-$ frac(lr(\{k_j : S_j^(j in 1 dots n)\}) space "是" space fields(l_i,T_i,n) space "的一个置换", lr(\{k_j : S_j^(j in 1 dots n)\}) "<:" fields(l_i,T_i,n)) quad ("S-RcdPerm") $
+$ frac(lr(\{k_j : S_j^(j in 1..n)\}) space "是" space fields(l_i,T_i,n) space "的一个置换", lr(\{k_j : S_j^(j in 1..n)\}) "<:" fields(l_i,T_i,n)) quad ("S-RcdPerm") $
 
 例如，由 S-RcdPerm 知 `{c:Top,b:Bool,a:Nat}` 是 `{a:Nat,b:Bool,c:Top}` 的子类型，反之亦然。（这意味着子类型关系*不*具有反对称性。）
 
@@ -112,7 +112,7 @@ $ f eq.def lambda r : {x : "Nat"} . r.x wide R_x eq.def {x : "Nat"} \
   infer($tack f thin italic("xy") : "Nat"$, name: [T-App],
     elided($tack f : R_x -> "Nat"$),
     infer($tack italic("xy") : R_x$, name: [T-Sub],
-      infer($tack italic("xy") : R_(x y)$, name: [T-Rcd], elided($tack 0 : "Nat"$), elided($tack 1 : "Nat"$)),
+      infer($tack italic("xy") : R_(x y)$, name: [T-Rcd], infer($tack 0 : "Nat"$), infer($tack 1 : "Nat"$)),
       infer($R_(x y) "<:" R_x$, name: [S-RcdWidth])))
 )
 
@@ -146,7 +146,7 @@ $ #added[$display(frac(Gamma tack t : S quad S "<:" T, Gamma tack t : T))$] quad
 
 *15.2.4　习题〔★〕*　是否存在某个类型是所有其他类型的子类型？是否存在某个箭头类型是所有其他箭头类型的超类型？□
 
-#let recval(lab,val) = $lr(\{#lab = #val^(i in 1 dots n)\})$
+#let recval(lab,val) = $lr(\{#lab = #val^(i in 1..n)\})$
 #rule-figure("15-2", [记录（同图 11-7）], [$-> {}$], basis: [扩展 $lambda_arrow$（图 9-1）])[
 #section[新增语法形式]
 #grammar(
@@ -163,11 +163,11 @@ $ frac("对每个" i quad Gamma tack t_i : T_i, Gamma tack {l_i = t_i^(i in 1..n
 $ frac(Gamma tack t_1 : {l_i : T_i^(i in 1..n)}, Gamma tack t_1.l_j : T_j) quad ("T-Proj") $
 ]
 
-#rule-figure("15-3", [记录与子类型], [$-> {} "<:"$], basis: [扩展 $lambda_("<:")$（图 15-1）与简单记录规则（图 15-2）])[
-*新增子类型规则*　$S "<:" T$
-$ {l_i : T_i^(i in 1..n+k)} "<:" {l_i : T_i^(i in 1..n)} quad ("S-RcdWidth") $
-$ frac("对每个" i quad S_i "<:" T_i, {l_i : S_i^(i in 1..n)} "<:" {l_i : T_i^(i in 1..n)}) quad ("S-RcdDepth") $
-$ frac({k_j : S_j^(j in 1..n)} "是" {l_i : T_i^(i in 1..n)} "的一个置换", {k_j : S_j^(j in 1..n)} "<:" {l_i : T_i^(i in 1..n)}) quad ("S-RcdPerm") $
+#rule-figure("15-3", [记录与子类型], [$-> {} #added[$"<:"$]$], basis: [扩展 $lambda_("<:")$（图 15-1）与简单记录规则（图 15-2）])[
+#section[新增子类型规则][$S "<:" T$]
+$ #added[${l_i : T_i^(i in 1..n+k)} "<:" {l_i : T_i^(i in 1..n)}$] quad ("S-RcdWidth") $
+$ #added[$display(frac("对每个" i quad S_i "<:" T_i, {l_i : S_i^(i in 1..n)} "<:" {l_i : T_i^(i in 1..n)}))$] quad ("S-RcdDepth") $
+$ #added[$display(frac({k_j : S_j^(j in 1..n)} "是" {l_i : T_i^(i in 1..n)} "的一个置换", {k_j : S_j^(j in 1..n)} "<:" {l_i : T_i^(i in 1..n)}))$] quad ("S-RcdPerm") $
 ]
 
 *15.2.5　习题〔★★〕*　假设我们用 §11.6 的积类型构造子 $T_1 times T_2$ 扩充这一演算。相应于记录的 S-RcdDepth，自然会加上一条子类型规则
@@ -187,7 +187,7 @@ $ T_1 times T_2 "<:" T_1 quad ("S-ProdWidth") $
 *15.3.2　引理〔子类型关系的反演〕*
 
 + 若 $S "<:" T_1 arrow T_2$，则 $S$ 形如 $S_1 arrow S_2$，且 $T_1 "<:" S_1$，$S_2 "<:" T_2$。
-+ 若 $S "<:" fields(l_i,T_i,n)$，则 $S$ 形如 $lr(\{k_j : S_j^(j in 1 dots m)\})$，至少具有所有标签 $l_1, dots, l_n$，即 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$。对每个公共标签 $l_i = k_j$，有 $S_j "<:" T_i$。□
++ 若 $S "<:" fields(l_i,T_i,n)$，则 $S$ 形如 $lr(\{k_j : S_j^(j in 1..m)\})$，至少具有所有标签 $l_1, dots, l_n$，即 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$。对每个公共标签 $l_i = k_j$，有 $S_j "<:" T_i$。□
 
 *证明*　留作习题〔推荐，★★〕。□
 
@@ -196,7 +196,7 @@ $ T_1 times T_2 "<:" T_1 quad ("S-ProdWidth") $
 *15.3.3　引理*
 
 + 若 $Gamma tack.r lambda x : S_1 . s_2 : T_1 arrow T_2$，则 $T_1 "<:" S_1$ 且 $Gamma, x : S_1 tack.r s_2 : T_2$。
-+ 若 $Gamma tack.r lr(\{k_a = s_a^(a in 1 dots m)\}) : fields(l_i,T_i,n)$，则 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$，且对每个公共标签 $k_a = l_i$，都有 $Gamma tack.r s_a : T_i$。□
++ 若 $Gamma tack.r lr(\{k_a = s_a^(a in 1..m)\}) : fields(l_i,T_i,n)$，则 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$，且对每个公共标签 $k_a = l_i$，都有 $Gamma tack.r s_a : T_i$。□
 
 *证明*　直接对定型推导做归纳，在 T-Sub 情形使用引理 15.3.2。□
 
@@ -227,7 +227,7 @@ $ T_1 times T_2 "<:" T_1 quad ("S-ProdWidth") $
 *情形 T-Proj*　$t = t_1.l_j$，$Gamma tack.r t_1 : fields(l_i,T_i,n)$，$T = T_j$。由图 15-1 和图 15-2，可知推导 $t arrow.long t'$ 的规则有 E-Proj 和 E-ProjRcd 两条。
 
 - *子情形 E-Proj*　$t_1 arrow.long t'_1$，$t' = t'_1.l_j$。由归纳假设与 T-Proj 即得。
-- *子情形 E-ProjRcd*　$t_1 = lr(\{k_a = v_a^(a in 1 dots m)\})$，$l_j = k_b$，$t' = v_b$。由引理 15.3.3（2），$lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$，且对每个 $k_a = l_i$ 有 $Gamma tack.r v_a : T_i$。特别地，$Gamma tack.r v_b : T_j$，证毕。
+- *子情形 E-ProjRcd*　$t_1 = lr(\{k_a = v_a^(a in 1..m)\})$，$l_j = k_b$，$t' = v_b$。由引理 15.3.3（2），$lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$，且对每个 $k_a = l_i$ 有 $Gamma tack.r v_a : T_i$。特别地，$Gamma tack.r v_b : T_j$，证毕。
 
 *情形 T-Sub*　$Gamma tack.r t : S$，$S "<:" T$。由归纳假设有 $Gamma tack.r t' : S$。由 T-Sub 有 $Gamma tack.r t' : T$。□
 
@@ -236,7 +236,7 @@ $ T_1 times T_2 "<:" T_1 quad ("S-ProdWidth") $
 *15.3.6　引理〔典范形式〕*
 
 + 若 $v$ 是类型为 $T_1 arrow T_2$ 的闭值，则 $v$ 形如 $lambda x : S_1 . t_2$。
-+ 若 $v$ 是类型为 $fields(l_i,T_i,n)$ 的闭值，则 $v$ 形如 $lr(\{k_j = v_j^(j in 1 dots m)\})$，其中 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$。□
++ 若 $v$ 是类型为 $fields(l_i,T_i,n)$ 的闭值，则 $v$ 形如 $lr(\{k_j = v_j^(j in 1..m)\})$，其中 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$。□
 
 *证明*　留作习题〔推荐，★★★〕。□
 
@@ -248,9 +248,9 @@ $ T_1 times T_2 "<:" T_1 quad ("S-ProdWidth") $
 
 *情形 T-App*　$t = t_1 space t_2$，$tack.r t_1 : T_11 arrow T_12$，$tack.r t_2 : T_11$，$T = T_12$。由归纳假设，$t_1$ 或者是值，或者可以求值一步，$t_2$ 也如此。若 $t_1$ 可前进一步，则 $t$ 可用 E-App1。若 $t_1$ 为值而 $t_2$ 可前进一步，则可用 E-App2。最后，若两者都是值，则典范形式引理（15.3.6）告诉我们 $t_1$ 形如 $lambda x : S_11 . t_12$，因而 $t$ 可用 E-AppAbs。
 
-*情形 T-Rcd*　$t = recval(l_i,t_i)$，对每个 $i in 1 dots n$ 有 $tack.r t_i : T_i$，$T = fields(l_i,T_i,n)$。归纳假设给出每个 $t_i$ 或者已经是值，或者可以求值一步。如果它们全是值，那么 $t$ 也是值。若至少有一个可以前进一步，E-Rcd 就适用于 $t$。
+*情形 T-Rcd*　$t = recval(l_i,t_i)$，对每个 $i in 1..n$ 有 $tack.r t_i : T_i$，$T = fields(l_i,T_i,n)$。归纳假设给出每个 $t_i$ 或者已经是值，或者可以求值一步。如果它们全是值，那么 $t$ 也是值。若至少有一个可以前进一步，E-Rcd 就适用于 $t$。
 
-*情形 T-Proj*　$t = t_1.l_j$，$tack.r t_1 : fields(l_i,T_i,n)$，$T = T_j$。由归纳假设，$t_1$ 或者是值，或者可以求值一步。若 $t_1$ 可前进一步，则由 E-Proj 知 $t$ 也可前进一步。若 $t_1$ 是值，则由典范形式引理（15.3.6）可知，$t_1$ 形如 $lr(\{k_a = v_a^(a in 1 dots m)\})$，其中 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$，且对每个 $l_i = k_a$ 有 $tack.r v_a : T_i$。特别地，$l_j$ 出现在 $t_1$ 的标签集合 $lr(\{k_1, dots, k_m\})$ 中，因而由 E-ProjRcd 知 $t$ 自身可以求值一步。
+*情形 T-Proj*　$t = t_1.l_j$，$tack.r t_1 : fields(l_i,T_i,n)$，$T = T_j$。由归纳假设，$t_1$ 或者是值，或者可以求值一步。若 $t_1$ 可前进一步，则由 E-Proj 知 $t$ 也可前进一步。若 $t_1$ 是值，则由典范形式引理（15.3.6）可知，$t_1$ 形如 $lr(\{k_a = v_a^(a in 1..m)\})$，其中 $lr(\{l_1, dots, l_n\}) subset.eq lr(\{k_1, dots, k_m\})$，且对每个 $l_i = k_a$ 有 $tack.r v_a : T_i$。特别地，$l_j$ 出现在 $t_1$ 的标签集合 $lr(\{k_1, dots, k_m\})$ 中，因而由 E-ProjRcd 知 $t$ 自身可以求值一步。
 
 *情形 T-Sub*　$tack.r t : S$，$S "<:" T$。直接由归纳假设即得。□
 
@@ -260,11 +260,13 @@ $ T_1 times T_2 "<:" T_1 quad ("S-ProdWidth") $
 
 自然会想到，能否也为子类型关系补上一个*最小*元——即一个作为所有类型之子类型的类型 `Bot`？答案是肯定的；图 15-4 给出了这一扩展的形式定义。
 
-#rule-figure("15-4", [底类型], [$-> "<:" "Bot"$], basis: [扩展 $lambda_("<:")$（图 15-1）])[
-*新增语法形式*　$T ::= dots bar.v "Bot"$（最小类型）
-
-*新增子类型规则*　$S "<:" T$
-$ "Bot" "<:" T quad ("S-Bot") $
+#rule-figure("15-4", [底类型], [$-> "<:" #added[$"Bot"$]$], basis: [扩展 $lambda_("<:")$（图 15-1）])[
+#section[新增语法形式]
+#grammar(
+  ($T$, [类型：], (($dots.h$, []), (added($"Bot"$), [最小类型]))),
+)
+#section[新增子类型规则][$S "<:" T$]
+$ #added[$"Bot" "<:" T$] quad ("S-Bot") $
 ]
 
 首先要注意，`Bot` 是空的，即没有 `Bot` 型闭值。假若存在这样的值 $v$，subsumption 规则加上 S-Bot 就能推导出 $tack.r v : "Top" arrow "Top"$。由典范形式引理（15.3.6，在该扩展下依然成立）可知，必有 $S_1$ 和 $t_2$ 使 $v$ 形如 $lambda x : S_1 . t_2$。另一方面，由 subsumption 又得 $tack.r v : lr(\{\})$，同一引理告诉我们 $v$ 必须是记录。从语法可知 $v$ 不可能既是函数又是记录，故假设 $tack.r v : "Bot"$ 导致矛盾。
@@ -299,7 +301,7 @@ $ "Bot" "<:" T quad ("S-Bot") $
 
 #derivation(
   infer($Gamma tack t "as" T : T$, name: [T-Ascribe],
-    infer($Gamma tack t : T$, name: [T-Sub], elided($Gamma tack t : S$), $S "<:" T$))
+    infer($Gamma tack t : T$, name: [T-Sub], elided($Gamma tack t : S$), elided($S "<:" T$)))
 )
 
 这里所用的 type ascription 规则是：
@@ -330,7 +332,7 @@ $ frac(tack.r v_1 : T, v_1 space "as" space T arrow.long v_1) quad ("E-Downcast"
 当然，进展性丧失了，因为良类型程序完全可能在试图执行错误的向下转换时卡住。提供向下转换的语言通常以两种方式之一应对这一问题：要么令失败的向下转换抛出可由程序捕获并处理的动态异常（参见第 14 章），要么以某种形式的动态类型测试取代向下转换算子：
 
 #let test(arg) = $"if" space #arg space "in" space T space "then" space x arrow t_2 space "else" space t_3$
-$ frac(Gamma tack.r t_1 : S quad Gamma "," x : T tack.r t_2 : U quad Gamma tack.r t_3 : U, Gamma tack.r test(t_1) : U) quad ("T-Typetest") $
+$ frac(Gamma tack.r t_1 : S quad Gamma"," x : T tack.r t_2 : U quad Gamma tack.r t_3 : U, Gamma tack.r test(t_1) : U) quad ("T-Typetest") $
 $ frac(tack.r v_1 : T, test(v_1) arrow.long [x arrow.bar v_1]t_2) quad ("E-Typetest1") $
 $ frac(tack.r.not v_1 : T, test(v_1) arrow.long t_3) quad ("E-Typetest2") $
 
@@ -344,19 +346,20 @@ $ frac(tack.r.not v_1 : T, test(v_1) arrow.long t_3) quad ("E-Typetest2") $
 
 === 变体
 
-#let varfields(lab,val,idx,count) = $chevron.l #lab : #val^(#idx in 1 dots #count) chevron.r$
+#let varfields(lab,val,idx,count) = $chevron.l #lab : #val^(#idx in 1..#count) chevron.r$
 变体（参见 §11.10）的子类型规则几乎与记录完全相同，唯一区别在于：从子类型走向超类型时，宽度规则 S-VariantWidth 允许增加而非丢弃变体分支。直观上，只要带标签表达式 $chevron.l l = t chevron.r$ 的标签 $l$ 在变体类型 $varfields(l_i,T_i,i,n)$ 所列可能标签 $lr(\{l_i\})$ 之中（且所携带的项类型相符），它便属于该变体类型；往这一集合中加入更多标签，反而减少了它所提供的关于元素的信息。单分支变体类型 $chevron.l l_1 : T_1 chevron.r$ 精确地告诉我们元素带有什么标签；双分支类型 $chevron.l l_1 : T_1, l_2 : T_2 chevron.r$ 只告诉我们其标签或为 $l_1$、或为 $l_2$，依此类推。反过来，*使用*变体值总是在 `case` 语句的上下文中，而类型列出的每种变体都必须在 `case` 语句中占一个分支——列出更多变体只意味着强迫 `case` 语句多写些多余的分支。
 
 #rule-figure("15-5", [变体与子类型], [$-> chevron.l chevron.r "<:"$], basis: [扩展 $lambda_("<:")$（图 15-1）与简单变体规则（图 11-11）])[
-*新增语法形式*　$t ::= dots bar.v chevron.l l = t chevron.r$（加标签，省略 `as`）
-
-*新增定型规则*
-$ frac(Gamma tack.r t_1 : T_1, Gamma tack.r chevron.l l_1 = t_1 chevron.r : chevron.l l_1 : T_1 chevron.r) quad ("T-Variant") $
-
-*新增子类型规则*
-$ varfields(l_i,T_i,i,n) "<:" varfields(l_i,T_i,i,n+k) quad ("S-VariantWidth") $
-$ frac("对每个" i quad S_i "<:" T_i, varfields(l_i,S_i,i,n) "<:" varfields(l_i,T_i,i,n)) quad ("S-VariantDepth") $
-$ frac(varfields(k_j,S_j,j,n) space "是" space varfields(l_i,T_i,i,n) space "的一个置换", varfields(k_j,S_j,j,n) "<:" varfields(l_i,T_i,i,n)) quad ("S-VariantPerm") $
+#section[新增语法形式]
+#grammar(
+  ($t$, [项：], (($dots.h$, []), ([$chevron.l l = t chevron.r$ #added[（省略 `as`）]], [加标签]))),
+)
+#section[新增定型规则][$Gamma tack t : T$]
+$ frac(Gamma tack t_#added[$script(1)$] : T_#added[$script(1)$], Gamma tack chevron.l l_#added[$script(1)$] = t_#added[$script(1)$] chevron.r : #added[$chevron.l l_1 : T_1 chevron.r$]) quad ("T-Variant") $
+#section[新增子类型规则][$S "<:" T$]
+$ #added[$varfields(l_i,T_i,i,n) "<:" varfields(l_i,T_i,i,n+k)$] quad ("S-VariantWidth") $
+$ #added[$display(frac("对每个" i quad S_i "<:" T_i, varfields(l_i,S_i,i,n) "<:" varfields(l_i,T_i,i,n)))$] quad ("S-VariantDepth") $
+$ #added[$display(frac(varfields(k_j,S_j,j,n) space "是" space varfields(l_i,T_i,i,n) space "的一个置换", varfields(k_j,S_j,j,n) "<:" varfields(l_i,T_i,i,n)))$] quad ("S-VariantPerm") $
 ]
 
 结合子类型与变体的另一后果是，我们可以省去加标签构造中的类型标注，直接写 $chevron.l l = t chevron.r$，而不必像 §11.10 那样写成 $chevron.l l = t chevron.r space "as" space varfields(l_i,T_i,i,n)$；相应地修改加标签的定型规则，使它给 $chevron.l l_1 = t_1 chevron.r$ 指派精确类型 $chevron.l l_1 : T_1 chevron.r$。随后凭借 subsumption 与 S-VariantWidth，便可得到任意更大的变体类型。
@@ -441,7 +444,7 @@ $ recval(l_i,v_i).l_j arrow.long v_j quad ("E-ProjRcd") $
 
 ```
 ⟦Top⟧              = Unit
-⟦T₁→T₂⟧             = ⟦T₁⟧→⟦T₂⟧
+⟦T₁→T₂⟧            = ⟦T₁⟧→⟦T₂⟧
 ⟦{lᵢ:Tᵢ}ᵢ₌₁…ₙ⟧     = {lᵢ:⟦Tᵢ⟧}ᵢ₌₁…ₙ
 ```
 

@@ -87,11 +87,11 @@ $ sigma compose gamma = mat(delim: "[", align: #left,
 
 下面给出一个算法：输入项 $t$ 和上下文 $Gamma$，计算出一组约束——即类型表达式之间的等式（可能包含类型变量），$(Gamma, t)$ 的任何解都必须满足它们。这个算法背后的直观想法与普通类型检查算法基本相同，唯一的区别在于它并不当场*检查*约束，而是先将其*记录*下来留待后续处理。例如，遇到应用 $t_1 thin t_2$ 且已知 $Gamma tack.r t_1 : T_1$、$Gamma tack.r t_2 : T_2$ 时，普通算法会检查 $T_1$ 是否形如 $T_2 -> T_(12)$ 并返回 $T_(12)$ 作为应用的类型；而这里则选取一个新鲜类型变量 $X$，记录约束 $T_1 = T_2 -> X$，并返回 $X$ 作为应用的类型。
 
-*22.3.1　定义*　*约束集* $C$ 是一组等式 ${S_i = T_i bar.v i in 1..n}$。若代换实例 $sigma S$ 与 $sigma T$ 相同，则称代换 $sigma$ 使等式 $S = T$ *合一*。若 $sigma$ 使 $C$ 中的每个等式合一，则称 $sigma$ *合一*（或*满足*）$C$，也称 $sigma$ 为 $C$ 的*合一子*。□
+*22.3.1　定义*　*约束集* $C$ 是一组等式 ${S_i = T_i^(i in 1..n)}$。若代换实例 $sigma S$ 与 $sigma T$ 相同，则称代换 $sigma$ 使等式 $S = T$ *合一*。若 $sigma$ 使 $C$ 中的每个等式合一，则称 $sigma$ *合一*（或*满足*）$C$，也称 $sigma$ 为 $C$ 的*合一子*。□
 
 *22.3.2　定义*　图 22-1 的规则定义了*约束定型关系* $Gamma tack.r t : T bar.v_cal(X) C$。非形式地说，$Gamma tack.r t : T bar.v_cal(X) C$ 可读作“每当约束 $C$ 得到满足时，在假设 $Gamma$ 下，项 $t$ 具有类型 $T$”。在规则 CT-App 中，用 $"FV"(T)$ 表示 $T$ 中提及的所有类型变量组成的集合。
 
-下标 $cal(X)$ 用来记录各个子推导引入的类型变量，以确保不同子推导创建的新鲜变量确实互不相同。初读这些规则时，不妨先忽略这些下标及涉及它们的所有前提。重读时请注意，这些标注和前提保证了两件事：其一，每当推导的最后一条规则选取一个类型变量，它必与各子推导中选取过的所有变量不同；其二，每当规则涉及两个或更多子推导，这些子推导选取的变量集合必须互不相交。还要注意，这些条件决不会妨碍我们为给定项构造推导，它们只是阻止我们在同一推导的两处把同一个名字当作“新鲜”变量使用。由于类型变量名有无穷多个，总能找到满足新鲜性要求的取法。（实际生成约束时，可以让所有新引入的名字都避开整个输入 $Gamma, t$ 中出现过的类型变量。）
+下标 $cal(X)$ 用来记录各个子推导引入的类型变量，以确保不同子推导创建的新鲜变量确实互不相同。初读这些规则时，不妨先忽略这些下标及涉及它们的所有前提。重读时请注意，这些标注和前提保证了两件事：其一，每当推导的最后一条规则选取一个类型变量，它必与各子推导中选取过的所有变量不同；其二，每当规则涉及两个或更多子推导，这些子推导选取的变量集合必须互不相交。还要注意，这些条件决不会妨碍我们为给定项构造推导，它们只是阻止我们在同一推导的两处把同一个名字当作“新鲜”变量使用。由于类型变量名有无穷多个，总能找到满足新鲜性要求的取法。（实际生成约束时，可以让所有新引入的名字都避开整个输入 $Gamma, t$ 中出现过的类型变量。）#footnote[译注：严格说来，图 22-1 中多前提规则的新鲜性条件尚不完备。规则 CT-App 仅要求 $cal(X)_1 inter cal(X)_2 = cal(X)_1 inter "FV"(T_2) = cal(X)_2 inter "FV"(T_1) = emptyset$，遗漏了 $cal(X)_1 inter "FV"(C_2) = cal(X)_2 inter "FV"(C_1) = emptyset$（或更强地 $cal(X)_1 inter "FV"(t_2) = cal(X)_2 inter "FV"(t_1) = emptyset$）；规则 CT-If 仅要求 $cal(X)_1, cal(X)_2, cal(X)_3$ 两两不交，遗漏了各 $cal(X)_i$ 与其他子推导的 $"FV"(T_j)$、$"FV"(C_j)$ 及 $"FV"(t_j)$（$i != j$）均不相交。若不补足这些条件（或在定理 22.3.7 中额外假设全局新鲜性 $cal(X) inter "FV"(Gamma, t) = emptyset$），某个子推导引入的“新鲜”变量可能与另一子项中原本自由出现的类型变量冲突，从而破坏完备性定理 22.3.7。]
 
 #rule-figure("22-1", [约束定型规则], [], breakable: true)[
 #section[约束定型][$Gamma tack t : T bar.v_cal(X) C$]
@@ -164,7 +164,7 @@ $ tack.r lambda x:X. lambda y:Y. lambda z:Z. (x thin z)(y thin z) : S bar.v_cal(
       X |-> T,
     ) $
 
-  条件（1）与（2）显然成立。（3）成立是因为 $cal(X)_1$ 与 $cal(X)_2$ 互不重叠。为验证（4），先注意新鲜性附加条件保证了 $"FV"(S_1) inter (cal(X)_2 union {X}) = emptyset$，因而 $sigma' S_1 = sigma_1 S_1$；同理，$sigma' S_2 = sigma_2 S_2$。由此计算得 $sigma' S_1 = sigma_1 S_1 = T_1 -> T = sigma_2 S_2 -> T = sigma' S_2 -> sigma' X = sigma'(S_2 -> X)$。
+  条件（1）与（2）显然成立。（3）成立是因为 $cal(X)_1$ 与 $cal(X)_2$ 互不重叠。#footnote[译注：此处仅有 $cal(X)_1 inter cal(X)_2 = emptyset$ 尚不足以保证 $sigma'$ 合一 $C_1$ 与 $C_2$，还需要 $cal(X)_1 inter "FV"(C_2) = cal(X)_2 inter "FV"(C_1) = emptyset$（见定义 22.3.2 译注），以确保 $sigma'$ 在 $C_1$ 上与 $sigma_1$ 一致、在 $C_2$ 上与 $sigma_2$ 一致。]为验证（4），先注意新鲜性附加条件保证了 $"FV"(S_1) inter (cal(X)_2 union {X}) = emptyset$，因而 $sigma' S_1 = sigma_1 S_1$；同理，$sigma' S_2 = sigma_2 S_2$。由此计算得 $sigma' S_1 = sigma_1 S_1 = T_1 -> T = sigma_2 S_2 -> T = sigma' S_2 -> sigma' X = sigma'(S_2 -> X)$。
 - *其余情形*　类似。□
 
 *22.3.8　推论*　设 $Gamma tack.r t : S bar.v_cal(X) C$，且 $cal(X) inter "FV"(Gamma, t) = emptyset$（即推导引入的变量均未出现在输入上下文与项中）。那么 $(Gamma, t)$ 有解当且仅当 $(Gamma, t, S, C)$ 有解。□
@@ -277,12 +277,12 @@ unify(C) =
 λx:X. x;
 ▶ <fun> : X → X
 λz:ZZ. λy:YY. z (y true);
-▶ <fun> : (?X0→?X1) → (Bool→?X0) → ?X1
+▶ <fun> : (?X₀→?X₁) → (Bool→?X₀) → ?X₁
 λw:W. if true then false else w false;
 ▶ <fun> : (Bool→Bool) → Bool
 ```
 
-名字形如 `?X0` 的类型变量由检查器自动生成。□
+名字形如 `?X₀` 的类型变量由检查器自动生成。□
 
 *22.5.6　习题〔★★★〕*　将上述定义（22.3.2 等）扩展到记录时会遇到哪些困难？如何应对？□
 
@@ -292,7 +292,7 @@ unify(C) =
 
 == 22.6　隐式类型标注 <tapl-22-6>
 
-支持类型重建的语言通常允许程序员完全省略 λ 抽象上的类型标注。实现这一点的一种方法（如 §22.2 所提到的）是让语法分析器用新鲜生成的类型变量补全省略的标注。更好的做法是在项的语法中加入无标注的抽象，并为约束定型关系增设相应规则：
+支持类型重建的语言通常允许程序员完全省略 λ 抽象上的类型标注。实现这一点的一种方法（如 §22.2 所提到的）是让语法分析器用新鲜生成的类型变量补全省略的标注。更好的做法是在项的语法中加入无标注的抽象，并为约束定型关系增设相应规则：#footnote[译注：原书规则 CT-AbsInf 的前提仅要求 $X in.not cal(X)$，遗漏了 $X$ 相对于上下文与项的新鲜性条件 $X in.not "FV"(Gamma, t_1)$（即应要求 $X in.not cal(X) union "FV"(Gamma, t_1)$）。否则，例如在 $Gamma = y:X$ 下，规则允许为 $lambda x . y$ 选取已有变量 $X$，导出 $y:X tack.r lambda x . y : X -> X bar.v_({X}) {}$，不当地强迫 $x$ 与 $y$ 具有相同类型 $X$。]
 
 $ frac(X in.not cal(X) quad Gamma comma x : X tack.r t_1 : T bar.v_cal(X) C, Gamma tack.r lambda x . t_1 : X -> T bar.v_(cal(X) union {X}) C) quad ("CT-AbsInf") $
 

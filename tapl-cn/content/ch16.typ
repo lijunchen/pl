@@ -1,4 +1,4 @@
-#import "figures/rules.typ": derivation, elided, grammar, infer, rule-figure, section
+#import "figures/rules.typ": added, derivation, elided, grammar, infer, rule-figure, section
 
 = 第 16 章　子类型的元理论 <tapl-16>
 
@@ -22,8 +22,12 @@ S-Refl 的结论同样与其他子类型规则的结论重叠。这带来的问�
 
 == 16.1　算法式子类型 <tapl-16-1>
 
-#let rc(a, c, i, n) = $lr(\{#a : #c^(#i in 1 dots #n)\})$
-#let recsub(a) = $frac(lr(\{l_1,dots,l_n\}) subset.eq lr(\{k_1,dots,k_m\}) quad k_j = l_i => #a S_j "<:" T_i, #a rc(k_j,S_j,j,m) "<:" rc(l_i,T_i,i,n))$
+#let rc(a, c, i, n) = $lr(\{#a : #c^(#i in 1..#n)\})$
+#let recsub(a) = if a == none {
+  $frac(lr(\{l_i^(i in 1..n)\}) subset.eq lr(\{k_j^(j in 1..m)\}) quad k_j = l_i => S_j "<:" T_i, rc(k_j,S_j,j,m) "<:" rc(l_i,T_i,i,n))$
+} else {
+  $frac(lr(\{l_i^(i in 1..n)\}) subset.eq lr(\{k_j^(j in 1..m)\}) quad k_j = l_i => #h(0.4em) #a S_j "<:" T_i, #a rc(k_j,S_j,j,m) "<:" rc(l_i,T_i,i,n))$
+}
 #let alg = text("⊢▶")
 
 实现任何带子类型的语言，关键一环都是检查一个类型是否为另一类型子类型的算法。例如，当类型检查器遇到应用 $t_1 space t_2$，其中 $t_1$ 具有类型 $T arrow U$ 而 $t_2$ 具有类型 $S$ 时，便会调用这一子类型检查器。它的任务是判定 $S "<:" T$ 能否由图 15-1 和图 15-3 的子类型规则导出。具体做法是检查 $(S, T)$ 是否属于另一个关系，记作 $alg S "<:" T$（“$S$ 在算法意义上是 $T$ 的子类型”）：该关系的定义方式使我们只需依循类型的结构即可判定成员资格，且它包含的类型对与普通子类型关系完全相同。声明式关系与算法式关系最显著的差别，在于后者去掉了 S-Trans 和 S-Refl 规则。
@@ -43,7 +47,7 @@ $ S "<:" S quad ("S-Refl") $
 $ frac(S "<:" U quad U "<:" T, S "<:" T) quad ("S-Trans") $
 $ S "<:" "Top" quad ("S-Top") $
 $ frac(T_1 "<:" S_1 quad S_2 "<:" T_2, S_1 arrow S_2 "<:" T_1 arrow T_2) quad ("S-Arrow") $
-$ display(recsub(#none)) quad ("S-Rcd") $
+$ #added[$display(recsub(#none))$] quad ("S-Rcd") $
 ]
 
 接下来证明，在图 16-1 的系统中，自反性与传递性规则都是非必需的。
@@ -181,20 +185,21 @@ subtype(S, T) =
 
 另一种需要考虑的情形是：推导的最后一条规则是 subsumption，且其直接子推导也以 subsumption 收尾。此时可将相邻的两次 subsumption 合并为一次——也就是说，任意如下形式的推导
 
-```
-① Γ ⊢ s : S         ② S <: U
-③ Γ ⊢ s : U                          (T-Sub，①②)
-④ U <: T
-⑤ Γ ⊢ s : T                          (T-Sub，③④)
-```
+#derivation(
+  infer($Gamma tack s : T$, name: [T-Sub],
+    infer($Gamma tack s : U$, name: [T-Sub],
+      elided($Gamma tack s : S$), elided($S "<:" U$)),
+    elided($U "<:" T$))
+)
 
 都可改写为：
 
-```
-① Γ ⊢ s : S         ② S <: U         ③ U <: T
-④ S <: T                             (S-Trans，②③)
-⑤ Γ ⊢ s : T                          (T-Sub，①④)
-```
+#derivation(
+  infer($Gamma tack s : T$, name: [T-Sub],
+    elided($Gamma tack s : S$),
+    infer($S "<:" T$, name: [S-Trans],
+      elided($S "<:" U$), elided($U "<:" T$)))
+)
 
 *16.2.1　习题〔★，↛〕*　为完成这一试验，请说明当 T-Sub 用在 T-Rcd 或 T-Proj 之前时，如何对推导作类似重排。□
 
@@ -209,7 +214,7 @@ $ frac(Gamma tack.r t_1 : T_11 arrow T_12 quad Gamma tack.r t_2 : T_2 quad T_2 "
 #rule-figure("16-3", [算法式定型], [$-> {} "<:"$])[
 #section[算法式定型][$Gamma alg t : T$]
 $ frac(x : T in Gamma, Gamma alg x : T) quad ("TA-Var") $
-$ frac(Gamma "," x : T_1 alg t_2 : T_2, Gamma alg lambda x : T_1 . t_2 : T_1 arrow T_2) quad ("TA-Abs") $
+$ frac(Gamma"," x : T_1 alg t_2 : T_2, Gamma alg lambda x : T_1 . t_2 : T_1 arrow T_2) quad ("TA-Abs") $
 $ frac(Gamma alg t_1 : T_1 quad T_1 = T_11 arrow T_12 quad Gamma alg t_2 : T_2 quad alg T_2 "<:" T_11, Gamma alg t_1 space t_2 : T_12) quad ("TA-App") $
 $ frac("对每个" i quad Gamma alg t_i : T_i, Gamma alg lr(\{l_1 = t_1 dots l_n = t_n\}) : lr(\{l_1 : T_1 dots l_n : T_n\})) quad ("TA-Rcd") $
 $ frac(Gamma alg t_1 : R_1 quad R_1 = lr(\{l_1 : T_1 dots l_n : T_n\}), Gamma alg t_1.l_i : T_i) quad ("TA-Proj") $

@@ -26,16 +26,25 @@
     segment(tip, offset(base, normal, side * size * 0.42), pen: pen)
   }
 }
-#let arrow(a, b, gap: 0, dashed: false, double: false, pen: 0.65pt) = {
+#let arrow(a, b, gap: 0, dashed: false, double: false, triple: false, pen: 0.65pt) = {
   let dir = direction(a, b)
   let start = offset(a, dir, gap)
   let tip = offset(b, dir, -gap)
-  let shaft = if dashed { (thickness: pen, dash: "dashed") } else { pen }
+  let shaft-pen = if triple { pen * 0.8 } else { pen }
+  let shaft = if dashed {
+    (thickness: shaft-pen, dash: if triple { (1.2pt, 1.2pt) } else { "dashed" })
+  } else { shaft-pen }
   let normal = (-dir.at(1), dir.at(0))
-  if double {
+  if triple {
+    let sep = 1.25
+    segment(start, offset(tip, dir, -0.4), pen: shaft)
+    for side in (-1, 1) {
+      segment(offset(start, normal, side * sep), offset(offset(tip, dir, -sep / 0.42), normal, side * sep), pen: shaft)
+    }
+  } else if double {
     for side in (-1, 1) {
       segment(offset(start, normal, side), offset(offset(tip, dir, -2), normal, side), pen: shaft)
     }
   } else { segment(start, tip, pen: shaft) }
-  head(tip, dir, pen: pen)
+  head(tip, dir, pen: pen, size: if triple { 5 } else { 4 })
 }

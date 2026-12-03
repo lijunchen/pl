@@ -110,6 +110,6 @@ let rec eval t =
 
 当然，即便是一个极其简单的解释器或编译器，除此处明文讨论的部分外，还有诸多组成部分。现实中，待求值的项最初是文件中的字符序列：须先从文件系统读出，经词法分析器处理成词法单元流，再经语法分析器转化为抽象语法树，方能交由前面所见的函数求值。此外，求值结束后还须将结果打印输出。
 
-#align(center)[$"文件 I/O" arrow.r.long^"字符" "词法分析" arrow.r.long^"词法单元" "语法分析" arrow.r.long^"项" "求值" arrow.r.long^"值" "打印"$]
+$ #box(stroke: 0.5pt, inset: (x: 4pt, y: 2.5pt), baseline: 22%)[文件 I/O] space attach(stretch(arrow.r, size: #2.8em), t: "字符") space #box(stroke: 0.5pt, inset: (x: 4pt, y: 2.5pt), baseline: 22%)[词法分析] space attach(stretch(arrow.r, size: #3.5em), t: "词法单元") space #box(stroke: 0.5pt, inset: (x: 4pt, y: 2.5pt), baseline: 22%)[语法分析] space attach(stretch(arrow.r, size: #2.4em), t: "项") space #box(stroke: 0.5pt, inset: (x: 4pt, y: 2.5pt), baseline: 22%)[求值] space attach(stretch(arrow.r, size: #2.4em), t: "值") space #box(stroke: 0.5pt, inset: (x: 4pt, y: 2.5pt), baseline: 22%)[打印] $
 
 有兴趣的读者不妨查看网上完整解释器的 OCaml 代码。

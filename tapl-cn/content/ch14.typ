@@ -117,30 +117,23 @@ $ frac(Gamma tack.r t_1 : T quad Gamma tack.r t_2 : T_"exn" arrow T, Gamma tack.
 + 可以简单地取 $T_"exn"$ 为 `Nat`。这对应于 Unix 操作系统函数等采用的 `errno` 约定：每个系统调用返回一个数值形式的“错误码”，用 0 表示成功，其他值则报告各种异常情况。
 + 可以取 $T_"exn"$ 为 `String`，这样就免去了查表对照错误号的麻烦，异常抛出点也可以按需要构造更具描述性的消息。这种额外灵活性的代价在于，错误处理器现在可能需要*解析*这些字符串，才能弄清究竟发生了什么。
 + 如果将 $T_"exn"$ 定义为*变体类型*，就能在保留传递更丰富异常信息的能力的同时，免去字符串解析：
-  ```
-  Texn = <divideByZero:    Unit,
-          overflow:        Unit,
-          fileNotFound:    String,
-          fileNotReadable: String,
-          ... >
-  ```
+  $ T_"exn" = chevron.l & "divideByZero:" && quad "Unit", \
+                        & "overflow:" && quad "Unit", \
+                        & "fileNotFound:" && quad "String", \
+                        & "fileNotReadable:" && quad "String", \
+                        & dots thin chevron.r $
   这一方案使处理器可以通过简单的 `case` 表达式区分异常种类，而且不同异常还可携带不同类型的附加信息：`divideByZero` 之类的异常无需附带多余数据，`fileNotFound` 则可携带一个字符串指明出错时正要打开哪个文件，等等。
   
   该方案的问题在于相当缺乏灵活性：它要求我们*预先*确定所有程序可能抛出的完整异常集合（即变体类型 $T_"exn"$ 的标签集合），没有为程序员声明特定于应用的异常留下余地。
 + 将 $T_"exn"$ 取为*可扩展变体类型*，就能细化同一思路，为用户定义的异常留出空间。ML 采用这一思路，提供单一的可扩展变体类型 `exn`。#footnote[还可以更进一步，将可扩展变体类型作为语言的一项通用特性提供，但 ML 的设计者选择只将 `exn` 当作特例处理。]在当前语境下，ML 的声明 `exception l of T` 可以理解为“确保 $l$ 与变体类型 $T_"exn"$ 已有的任何标签都不相同，#footnote[因为 `exception` 形式是绑定子，必要时总可以通过 α 转换确保 $l$ 与 $T_"exn"$ 已用的标签相异。]并从现在开始令 $T_"exn"$ 为 $chevron.l l_1 : T_1, dots, l_n : T_n, l : T chevron.r$”，其中 $l_1 : T_1$ 到 $l_n : T_n$ 是本次声明之前已有的变体。
   
   ML 抛出异常的语法是 `raise l(t)`，其中 $l$ 是当前作用域中定义的异常标签。它可理解为加标签算子与简单 `raise` 的组合：
-  ```
-  raise l(t) ≜ raise (<l=t> as Texn)
-  ```
+  $ "raise" l(t) quad eq.def quad "raise" thin (chevron.l l = t chevron.r "as" T_"exn") $
   类似地，ML 的 `try` 构造可以用简单的 `try` 加上一个 `case` 来脱糖：
-  ```
-  try t with l(x) → h
-    ≜ try t with
-        λe:Texn. case e of
-                   <l=x> ⇒ h
-                 | _ ⇒ raise e
-  ```
+  $ "try" t "with" l(x) -> h quad eq.def quad & "try" t "with" \
+    & quad lambda e : T_"exn" . thin "case" e "of" \
+    & wide wide chevron.l l = x chevron.r => h \
+    & wide quad bar.v thin \_ => "raise" e $
   `case` 检查抛出的异常是否带有标签 $l$：若是，就把异常携带的值绑定给变量 $x$ 并求值处理器 $h$；否则便落入兜底分支，*重新抛出*该异常。异常会继续传播（途中可能被捕获并重新抛出），直到遇到愿意处理它的处理器，或是到达最顶层并中止整个程序。
 + Java 用类而非可扩展变体来支持用户定义的异常。该语言提供内置类 `Throwable`；`Throwable` 或其任意子类的实例均可用于 `throw`（对应这里的 `raise`）或 `try...catch`（对应这里的 `try...with`）语句。要声明新的异常，只需定义 `Throwable` 的新子类。
   

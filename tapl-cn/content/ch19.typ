@@ -139,14 +139,14 @@ FJ 的语法见图 19-1。元变量 $A,B,C,D,E$ 遍历类名，$f,g$ 遍历字�
 #rule-figure("19-1", [Featherweight Java（语法与子类型）], [FJ])[
 #section[语法]
 #grammar(
-  ($italic("CL")$, [类声明：], (($"class" C "extends" C {overline(C) thin overline(f) ; K thin overline(M)}$, []),)),
-  ($K$, [构造器声明：], (($C(overline(C) thin overline(f)) {"super"(overline(f)) ; "this".overline(f) = overline(f) ;}$, []),)),
-  ($M$, [方法声明：], (($C thin m(overline(C) thin overline(x)) {"return" t ;}$, []),)),
+  ($italic("CL")$, [类声明：], (($"class" C "extends" C thin {overline(C) thin overline(f) ; K thin overline(M)}$, []),)),
+  ($K$, [构造器声明：], (($C(overline(C) thin overline(f)) thin {"super"(overline(f)) ; "this".overline(f) = overline(f)";"}$, []),)),
+  ($M$, [方法声明：], (($C thin m(overline(C) thin overline(x)) thin {"return" t";"}$, []),)),
   ($t$, [项：], (($x$, [变量]), ($t.f$, [字段访问]), ($t.m(overline(t))$, [方法调用]), ($"new" C(overline(t))$, [对象创建]), ($(C) thin t$, [类型转换]))),
   ($v$, [值：], (($"new" C(overline(v))$, [对象创建]),)),
 )
 #section[子类型][$C "<:" D$]
-$ C "<:" C wide frac(C "<:" D quad D "<:" E, C "<:" E) wide frac("CT"(C) = "class" C "extends" D {dots}, C "<:" D) $
+$ C "<:" C wide frac(C "<:" D quad D "<:" E, C "<:" E) wide frac("CT"(C) = "class" C "extends" D thin {dots}, C "<:" D) $
 ]
 
 字母上方的横线表示序列。$overline(f)$ 是 $f_1, dots, f_n$ 的简写（$overline(C), overline(x), overline(t)$ 等同理）；$overline(M)$ 表示 $M_1 dots M_n$，中间没有逗号。对两个序列配对所做的操作也类似简写：用 `C̄ f̄` 表示 `C₁ f₁,…,Cₙ fₙ`，其中 $n$ 是 $overline(C)$ 和 $overline(f)$ 的长度；用 `C̄ f̄;` 表示声明序列 `C₁ f₁;…Cₙ fₙ;`，用 `this.f̄=f̄;` 表示 `this.f₁=f₁;…;this.fₙ=fₙ;`。我们假定字段声明序列、参数名序列以及方法声明序列中都没有重名。
@@ -181,14 +181,14 @@ $ C "<:" C wide frac(C "<:" D quad D "<:" E, C "<:" E) wide frac("CT"(C) = "clas
 #rule-figure("19-2", [Featherweight Java（辅助定义）], [FJ])[
 #section[字段查找][$"fields"(C) = overline(C) thin overline(f)$]
 $ "fields"("Object") = bullet $
-$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad "fields"(D) = overline(D) thin overline(g), "fields"(C) = overline(D) thin overline(g)"," overline(C) thin overline(f)) $
+$ frac("CT"(C) = "class" C "extends" D thin {overline(C) thin overline(f) ; K thin overline(M)} quad "fields"(D) = overline(D) thin overline(g), "fields"(C) = overline(D) thin overline(g)"," overline(C) thin overline(f)) $
 #section[方法类型查找][$"mtype"(m, C) = overline(C) -> C$]
-$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad B thin m(overline(B) thin overline(x)) {"return" t ;} in overline(M), "mtype"(m, C) = overline(B) -> B) $
-$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad m "未在" overline(M) "中定义", "mtype"(m, C) = "mtype"(m, D)) $
+$ frac("CT"(C) = "class" C "extends" D thin {overline(C) thin overline(f) ; K thin overline(M)} quad B thin m(overline(B) thin overline(x)) thin {"return" t";"} in overline(M), "mtype"(m, C) = overline(B) -> B) $
+$ frac("CT"(C) = "class" C "extends" D thin {overline(C) thin overline(f) ; K thin overline(M)} quad m "未在" overline(M) "中定义", "mtype"(m, C) = "mtype"(m, D)) $
 #section[方法体查找][$"mbody"(m, C) = (overline(x), t)$]
-$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad B thin m(overline(B) thin overline(x)) {"return" t ;} in overline(M), "mbody"(m, C) = (overline(x), t)) $
-$ frac("CT"(C) = "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} quad m "未在" overline(M) "中定义", "mbody"(m, C) = "mbody"(m, D)) $
-#section[合法的方法覆盖]
+$ frac("CT"(C) = "class" C "extends" D thin {overline(C) thin overline(f) ; K thin overline(M)} quad B thin m(overline(B) thin overline(x)) thin {"return" t";"} in overline(M), "mbody"(m, C) = (overline(x), t)) $
+$ frac("CT"(C) = "class" C "extends" D thin {overline(C) thin overline(f) ; K thin overline(M)} quad m "未在" overline(M) "中定义", "mbody"(m, C) = "mbody"(m, D)) $
+#section[合法的方法覆盖][$"override"(m, D, overline(C) -> C_0)$]
 $ frac("若" "mtype"(m, D) = overline(D) -> D_0 "，则" overline(C) = overline(D) "且" C_0 = D_0, "override"(m, D, overline(C) -> C_0)) $
 ]
 
@@ -224,9 +224,9 @@ $ frac(Gamma tack t_0 : D quad D "<:" C, Gamma tack (C) thin t_0 : C) quad ("T-U
 $ frac(Gamma tack t_0 : D quad C "<:" D quad C != D, Gamma tack (C) thin t_0 : C) quad ("T-DCast") $
 $ frac(Gamma tack t_0 : D quad C "≮:" D quad D "≮:" C quad italic("stupid warning"), Gamma tack (C) thin t_0 : C) quad ("T-SCast") $
 #section[方法定型][$M "在" C "中良构"$]
-$ frac(overline(x) : overline(C)"," "this" : C tack t_0 : E_0 quad E_0 "<:" C_0 quad "CT"(C) = "class" C "extends" D {dots} quad "override"(m, D, overline(C) -> C_0), C_0 thin m(overline(C) thin overline(x)) {"return" t_0 ;} "在" C "中良构") $
+$ frac(overline(x) : overline(C)"," "this" : C tack t_0 : E_0 quad E_0 "<:" C_0 quad "CT"(C) = "class" C "extends" D thin {dots} quad "override"(m, D, overline(C) -> C_0), C_0 thin m(overline(C) thin overline(x)) thin {"return" t_0";"} "在" C "中良构") $
 #section[类定型][$italic("CL") "良构"$]
-$ frac(K = C(overline(D) thin overline(g), overline(C) thin overline(f)) {"super"(overline(g)) ; "this".overline(f) = overline(f) ;} quad "fields"(D) = overline(D) thin overline(g) quad overline(M) "在" C "中良构", "class" C "extends" D {overline(C) thin overline(f) ; K thin overline(M)} "良构") $
+$ frac(K = C(overline(D) thin overline(g), overline(C) thin overline(f)) thin {"super"(overline(g)) ; "this".overline(f) = overline(f)";"} quad "fields"(D) = overline(D) thin overline(g) quad overline(M) "在" C "中良构", "class" C "extends" D thin {overline(C) thin overline(f) ; K thin overline(M)} "良构") $
 ]
 
 FJ 的一项小小技术革新，是引入了所谓 *stupid cast*。类型转换有三条规则：在*向上转换*中，源类是目标类的子类；在*向下转换*中，目标类是源类的严格子类；在 stupid cast 中，目标类与源类在子类型关系下毫无关联。Java 编译器会以非良类型为由拒绝含 stupid cast 的项，但如果要在小步语义下把类型安全表述为类型保持性定理，FJ 就必须允许 stupid cast。这是因为合理的项也可能归约到含 stupid cast 的项。例如，仍以 §19.2 所定义的类 `A` 和 `B` 为例：

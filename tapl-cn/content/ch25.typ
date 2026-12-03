@@ -74,7 +74,7 @@ let typeShiftAbove d c tyT =
 let typeShift d tyT = typeShiftAbove d 0 tyT
 ```
 
-通过实例化 `tymap`，也能实现类型代换操作——即在类型 `tyT` 中以类型 `tyS` 代换编号为 `j` 的类型变量：
+通过实例化 `tymap`，也能实现类型代换操作——即在类型 `tyT` 中以类型 `tyS` 代换编号为 `j` 的类型变量：#footnote[译注：原书此处以 `j` 作为 `tymap` 的初始截断值，并在 `onvar` 中以同名参数 `j` 接收当前截断值。每穿过 $d$ 层绑定子，该参数变为 $j + d$，于是 `typeShift j tyS` 实际将 `tyS` 移位 $j + d$ 而非 $d$，即计算出的是 $[j |-> scripts(class("normal", ↑))^j ("tyS")] "tyT"$ 而非 $[j |-> "tyS"] "tyT"$，因而在 $j != 0$ 时结果有误（不仅索引偏大，上下文长度字段也会出错）。本章代码能正常运行，仅因为 `typeSubstTop` 始终以 $j = 0$ 调用它（且 §25.3 的 `tytermSubst` 在 $j = 0$ 时恰好借用了这一额外移位）。对一般 $j$ 正确的写法应以 `0` 为初始截断值，将 `onvar` 改为 `(fun c x n -> if x=j+c then (typeShift c tyS) else (TyVar(x,n)))`（同时须相应修改 `tytermSubst`）。]
 
 ```ocaml
 let typeSubst tyS j tyT =
@@ -139,7 +139,7 @@ let termShift d t = termShiftAbove d 0 t
 
 处理项变量时，与 `typeShiftAbove` 一样，先检查截断值再构造新变量；遇到类型，则调用上一节定义的类型移位函数。
 
-把一个项代入另一个项的函数也相仿：
+把一个项代入另一个项的函数也相仿：#footnote[译注：此处与上节 `typeSubst` 存在同样的缺陷：以 `j` 作为 `tmmap` 的初始截断值，会在深度 $d$ 处将 `s` 移位 $j + d$ 而非 $d$，使 `termSubst j s t` 实际计算 $[j |-> scripts(class("normal", ↑))^j (s)] t$，在 $j != 0$ 时与定义 6.2.4 及 §7.2 的 `termSubst` 不符。这里能够正常工作，仅因为 `termSubstTop` 始终以 $j = 0$ 调用它。对一般 $j$ 正确的写法应以 `0` 为初始截断值，并将 `onvar` 改为 `(fun fi c x n -> if x=j+c then termShift c s else TmVar(fi,x,n))`（与 §7.2 对应）。]
 
 ```ocaml
 let termSubst j s t =
@@ -155,7 +155,7 @@ let termSubst j s t =
 
 $ (lambda X. t_(12)) thin [T_2] --> [X |-> T_2] t_(12) quad ("E-TappTabs") $
 
-该函数同样可以借助项映射函数来定义：
+该函数同样可以借助项映射函数来定义：#footnote[译注：此处继承了 `typeSubst` 在 $j != 0$ 时的过度移位缺陷，同样仅在通过 `tytermSubstTop` 以 $j = 0$ 调用时才正确——此时 `tmmap` 从 `0` 开始计数，穿过 $d$ 个绑定后传入 `typeSubst tyS d tyT`，恰好借用 `typeSubst` 多移 $d$ 位的行为补上了 `tyS` 穿越项内绑定所需的移位；一旦 $j != 0$，结果即会多移 $j$ 位。若采用上文修正后的通用 `typeSubst`，`tytermSubst` 应以 `0` 为初始截断值，并将 `ontype` 改为 `(fun c tyT -> typeSubst (typeShift c tyS) (j+c) tyT)`。另外，`tytermSubst` 并不递归调用自身，原代码中的 `rec` 关键字是多余的。]
 
 ```ocaml
 let rec tytermSubst tyS j t =
