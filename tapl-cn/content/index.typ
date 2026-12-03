@@ -590,7 +590,7 @@ elaboration　#link(<tapl-11-3>)[§11.3]
 
 equirec 实现（equirec implementation）　#link(<tapl-21>)[第 21 章]–#link(<tapl-21-12>)[§21.12]
 
-equi-recursive 类型　#link(<tapl-20-2>)[§20.2]、#link(<tapl-20-4>)[§20.4]、#link(<tapl-21>)[第 21 章]–#link(<tapl-21-12>)[§21.12]
+等价递归类型（等价递归 types）　#link(<tapl-20-2>)[§20.2]、#link(<tapl-20-4>)[§20.4]、#link(<tapl-21>)[第 21 章]–#link(<tapl-21-12>)[§21.12]
 
 等价（equivalence），见类型等价
 
@@ -650,13 +650,13 @@ equi-recursive 类型　#link(<tapl-20-2>)[§20.2]、#link(<tapl-20-4>)[§20.4]�
 
 存在量化的合一对象（existential unificands）　#link(<tapl-22-2>)[§22.2]
 
-subject expansion（expansion）　#link(<tapl-8-3>)[§8.3]、#link(<tapl-9-3>)[§9.3]
+主体扩张（subject expansion）　#link(<tapl-8-3>)[§8.3]、#link(<tapl-9-3>)[§9.3]
 
 显式替换（explicit substitutions）　#link(<tapl-6-1>)[§6.1]、#link(<tapl-7-4>)[§7.4]
 
 显式类型语言（explicitly typed languages）　#link(<tapl-9-2>)[§9.2]
 
-ML 类型重构的指数行为（exponential behavior of ML type reconstruction）　#link(<tapl-22-7>)[§22.7]
+ML 类型重建的指数行为（exponential behavior of ML type reconstruction）　#link(<tapl-22-7>)[§22.7]
 
 type exposure　#link(<tapl-28-1>)[§28.1]
 
@@ -932,7 +932,7 @@ Haskell　#link(<tapl-1-2>)[§1.2]、#link(<tapl-4>)[第 4 章]
 
 归纳定义（inductive definitions）　#link(<tapl-3>)[第 3 章]–#link(<tapl-3-2>)[§3.2]
 
-推断（inference），见类型重构
+推断（inference），见类型重建
 
 推理规则（inference rules）　#link(<tapl-3-2>)[§3.2]
 
@@ -988,7 +988,7 @@ syntactic control of interference　#link(<tapl-13-6>)[§13.6]
 
 #h(1em)定型　#link(<tapl-8-2>)[§8.2]、#link(<tapl-9-3>)[§9.3]、#link(<tapl-15-3>)[§15.3]、#link(<tapl-30-3>)[§30.3]
 
-iso-recursive 类型　#link(<tapl-20-2>)[§20.2]、#link(<tapl-20-4>)[§20.4]
+同构递归类型（同构递归 types）　#link(<tapl-20-2>)[§20.2]、#link(<tapl-20-4>)[§20.4]
 
 #h(1em)子类型　#link(<tapl-21-11>)[§21.11]
 
@@ -1226,7 +1226,7 @@ Modula-3　#link(<tapl-1-2>)[§1.2]
 
 单调函数（monotone function）　#link(<tapl-21-1>)[§21.1]
 
-单型（monotype）　#link(<tapl-23-8>)[§23.8]
+单态类型（monotype）　#link(<tapl-23-8>)[§23.8]
 
 最一般合一子（most general unifier），另见 principal：主合一子　#link(<tapl-22-4>)[§22.4]
 
@@ -1484,7 +1484,7 @@ PolyJ　#link(<tapl-15-5>)[§15.5]
 
 #h(1em)多态的种类　#link(<tapl-23-2>)[§23.2]
 
-多型（polytype）　#link(<tapl-23-8>)[§23.8]
+多态类型（polytype）　#link(<tapl-23-8>)[§23.8]
 
 类型与可移植性（portability, types and）　#link(<tapl-1-2>)[§1.2]
 
@@ -1662,7 +1662,7 @@ recon 实现（recon implementation）　#link(<tapl-22-1>)[§22.1]–#link(<tap
 
 reconbase 实现（reconbase implementation）　#link(<tapl-22-5>)[§22.5]
 
-reconstruction，见类型重构
+reconstruction，见类型重建
 
 record kind　#link(<tapl-29-1>)[§29.1]
 
@@ -1688,7 +1688,7 @@ record kind　#link(<tapl-29-1>)[§29.1]
 
 #h(1em)与子类型　#link(<tapl-20-4>)[§20.4]
 
-#h(1em)equi-recursive 与 iso-recursive　#link(<tapl-20-2>)[§20.2]
+#h(1em)等价递归与同构递归　#link(<tapl-20-2>)[§20.2]
 
 #h(1em)历史　#link(<tapl-20-4>)[§20.4]
 
@@ -1702,7 +1702,7 @@ record kind　#link(<tapl-29-1>)[§29.1]
 
 #h(1em)子类型　#link(<tapl-21>)[第 21 章]–#link(<tapl-21-4>)[§21.4]、#link(<tapl-21-7>)[§21.7]–#link(<tapl-21-12>)[§21.12]
 
-#h(1em)类型重构（type reconstruction）　#link(<tapl-21-12>)[§21.12]、#link(<tapl-22-8>)[§22.8]
+#h(1em)类型重建（type reconstruction）　#link(<tapl-21-12>)[§21.12]、#link(<tapl-22-8>)[§22.8]
 
 通过递归类型构造递归值（recursive values from recursive types）　#link(<tapl-20-1>)[§20.1]
 
@@ -2454,9 +2454,9 @@ stupid cast　#link(<tapl-19-4>)[§19.4]
 
 μ 类型的子表达式（subexpressions of μ-types）　#link(<tapl-21-9>)[§21.9]
 
-subject expansion　#link(<tapl-8-3>)[§8.3]、#link(<tapl-9-3>)[§9.3]
+主体扩张（subject expansion）　#link(<tapl-8-3>)[§8.3]、#link(<tapl-9-3>)[§9.3]
 
-subject reduction，见求值时类型的保持
+主体归约（subject reduction），见求值时类型的保持
 
 下标约定（subscripting conventions）　#link(<tapl-notation>)[附录 B]
 
@@ -2502,7 +2502,7 @@ Church 数的减法（subtraction of Church numerals）　#link(<tapl-5-2>)[§5.
 
 #h(1em)与引用　#link(<tapl-15-5>)[§15.5]
 
-#h(1em)与类型重构　#link(<tapl-22-8>)[§22.8]、#link(<tapl-23-6>)[§23.6]
+#h(1em)与类型重建　#link(<tapl-22-8>)[§22.8]、#link(<tapl-23-6>)[§23.6]
 
 #h(1em)与变体类型　#link(<tapl-15-5>)[§15.5]
 
@@ -2516,7 +2516,7 @@ Church 数的减法（subtraction of Church numerals）　#link(<tapl-5-2>)[§5.
 
 #h(1em)交类型　#link(<tapl-15-7>)[§15.7]
 
-#h(1em)iso-recursive 类型　#link(<tapl-21-11>)[§21.11]
+#h(1em)同构递归类型　#link(<tapl-21-11>)[§21.11]
 
 #h(1em)System $F_(<:)$ 的 join 与 meet　#link(<tapl-28-6>)[§28.6]
 
@@ -2698,7 +2698,7 @@ tyarith 实现（tyarith implementation）　#link(<tapl-8-1>)[§8.1]–#link(<t
 
 type exposure　#link(<tapl-28-1>)[§28.1]
 
-类型推断（type inference），见类型重构
+类型推断（type inference），见类型重建
 
 类型名称（type names）　#link(<tapl-19-3>)[§19.3]
 
@@ -2716,7 +2716,7 @@ type exposure　#link(<tapl-28-1>)[§28.1]
 
 #h(1em)子类型　#link(<tapl-31-1>)[§31.1]–#link(<tapl-31-4>)[§31.4]
 
-类型重构（type reconstruction）　#link(<tapl-22>)[第 22 章]–#link(<tapl-22-8>)[§22.8]、#link(<tapl-23-6>)[§23.6]
+类型重建（type reconstruction）　#link(<tapl-22>)[第 22 章]–#link(<tapl-22-8>)[§22.8]、#link(<tapl-23-6>)[§23.6]
 
 #h(1em)着色局部类型推断　#link(<tapl-23-6>)[§23.6]
 
@@ -2810,9 +2810,9 @@ typecase　#link(<tapl-23-2>)[§23.2]
 
 不可判定性（undecidability）
 
-#h(1em)System F 的完全类型重构　#link(<tapl-23-6>)[§23.6]
+#h(1em)System F 的完全类型重建　#link(<tapl-23-6>)[§23.6]
 
-#h(1em)System F 的部分类型重构　#link(<tapl-23-6>)[§23.6]
+#h(1em)System F 的部分类型重建　#link(<tapl-23-6>)[§23.6]
 
 #h(1em)System $F_(<:)$ 的子类型判定　#link(<tapl-28-5>)[§28.5]
 

@@ -17,10 +17,10 @@ $ a ::= dots | tlet x = a tin a $
 这意味着新的表达式集合应理解为：
 $ a ::= #old($x | lambda x. a | a space a$) | tlet x = a tin a $
 
-表达式 $lambda x. a$ 在 $a$ 中_绑定_变量 $x$。我们用 $[x |-> a_0] a$ 表示在 $a$ 中用 $a_0$ 对 $x$ 进行避免捕获的代换。仅在约束变量的命名上有差别的项视为相等。也就是说，$lambda x_1. lambda x_2. x_1 space (x_1 space x_2)$ 与 $lambda y. lambda x. y space (y space x)$ 实际上是同一个项。而当 $y$ 不在 $a$ 中_自由_出现时，$lambda x. lambda x. a$ 等于 $lambda y. lambda x. a$。
+表达式 $lambda x. a$ 在 $a$ 中_绑定_变量 $x$。我们用 $[x |-> a_0] a$ 表示在 $a$ 中用 $a_0$ 对 $x$ 进行避免捕获的代换。仅在绑定变量的命名上有差别的项视为相等。也就是说，$lambda x_1. lambda x_2. x_1 space (x_1 space x_2)$ 与 $lambda y. lambda x. y space (y space x)$ 实际上是同一个项。而当 $y$ 不在 $a$ 中_自由_出现时，$lambda x. lambda x. a$ 等于 $lambda y. lambda x. a$。
 
 在考察项的结构时，我们常常需要打开一个 $lambda$-抽象 $lambda x. a$，以考察其函数体 $a$。此时 $a$ 通常含有
-$x$ 的自由出现（它们在 $lambda x. a$ 中是受约束的）。给定任意有限的变量集，我们总可以_不失一般性地_#footnote[英文常缩写为 w.l.o.g.，即 without loss of generality。（译注　原脚注只有“without lost of generality.”一句，拼写有误；此处改正并作了说明。）]选取对该集合_新鲜_的约束变量 $x$，即 $x$ 不在该集合中。
+$x$ 的自由出现（它们在 $lambda x. a$ 中是受约束的）。给定任意有限的变量集，我们总可以_不失一般性地_#footnote[英文常缩写为 w.l.o.g.，即 without loss of generality。（译注　原脚注只有“without lost of generality.”一句，拼写有误；此处改正并作了说明。）]选取对该集合_新鲜_的绑定变量 $x$，即 $x$ 不在该集合中。
 
 #[*具体语法与抽象语法*] 在元理论研究中，我们关心的是表达式的抽象语法，而不是其具体语法。因此，我们倾向于把表达式看作它们的_抽象语法树_。不过，我们仍需要在纸上书写表达式，_即_字符串，因此需要某种项的具体语法。折中的办法是采用一种与抽象语法一一对应的具体语法。
 
@@ -77,24 +77,24 @@ $lambda$-演算的语义由_小步操作_语义给出，_即_ $lambda$-项之间
 
 === 强归约策略与弱归约策略
 
-对于纯 $lambda$-演算，可以允许_完全_归约，_即_归约可以在任何上下文中进行，特别是在 $lambda$-抽象之下。这意味着一个项可以按许多不同的方式归约，取决于先归约哪个可约式。尽管如此，$lambda$-演算的归约是合流的。特别地，若一个项是强规范化的（_即_不存在从它出发的无限归约路径），则不论按什么次序归约到底，最终都会得到同一个范式。
+对于纯 $lambda$-演算，可以允许_完全_归约，_即_归约可以在任何上下文中进行，特别是在 $lambda$-抽象之下。这意味着一个项可以按许多不同的方式归约，取决于先归约哪个可约式。尽管如此，$lambda$-演算的归约是合流的。特别地，若一个项是强正规化的（_即_不存在从它出发的无限归约路径），则不论按什么次序归约到底，最终都会得到同一个正规形。
 
 与之相反，程序设计语言通常采用_弱_归约策略，_即_不在抽象之下进行归约。做出这一选择的主要原因是归约的简单性和效率。
 
-最常用的策略是_传值调用_（call-by-value），即先把实参归约为值，再用这个值代换函数的形参。有些语言使用_传名调用_（call-by-name）策略，将实参的求值推迟到实际使用时。在实现这种延迟求值时，人们通常采用_按需调用_（call-by-need）。它像传名调用一样推迟求值，又像传值调用一样共享求值结果。第一次用到实参时才对它求值，以后再用到它时可以直接使用这个结果。按需调用在形式化上更为微妙，人们常用传名调用语义作为它的近似。
+最常用的策略是_按值调用_（call-by-value），即先把实参归约为值，再用这个值代换函数的形参。有些语言使用_按名调用_（call-by-name）策略，将实参的求值推迟到实际使用时。在实现这种延迟求值时，人们通常采用_按需调用_（call-by-need）。它像按名调用一样推迟求值，又像按值调用一样共享求值结果。第一次用到实参时才对它求值，以后再用到它时可以直接使用这个结果。按需调用在形式化上更为微妙，人们常用按名调用语义作为它的近似。
 
-虽然程序设计语言实现的是弱归约策略，但也可以分两步定义其语义，先使用完全归约，再限制归约路径以得到实际的策略。完全归约可以用来刻画某些在编译期进行的程序变换，例如部分求值。这种两步方法的另一个好处是，弱归约策略是完全归约的特例。对于限制归约路径后仍然成立的性质，#footnote[译注　原文作“(positive) properties”，此处按其含义（限制归约路径后仍保持成立的性质）意译。]只需针对完全归约证明一次，就可以将结论用于传值调用、传名调用等弱归约策略。
+虽然程序设计语言实现的是弱归约策略，但也可以分两步定义其语义，先使用完全归约，再限制归约路径以得到实际的策略。完全归约可以用来刻画某些在编译期进行的程序变换，例如部分求值。这种两步方法的另一个好处是，弱归约策略是完全归约的特例。对于限制归约路径后仍然成立的性质，#footnote[译注　原文作“(positive) properties”，此处按其含义（限制归约路径后仍保持成立的性质）意译。]只需针对完全归约证明一次，就可以将结论用于按值调用、按名调用等弱归约策略。
 
 然而，类型可靠性之类的元理论性质，对于弱归约策略往往更容易建立。尽管用两步法定义程序设计语言的语义有一些优点，我们在此并不采用它，而是直接从弱归约策略开始。不过，我们会在某些地方非形式地讨论：如果采用了更一般的方法，哪些性质会成立。
 
-=== 传值调用语义
+=== 按值调用语义
 
-我们选择_传值调用_语义。在涉及_引用_、异常或其他形式的副作用时，这一选择至关重要；除此之外，大部分类型论的机制同样适用于传名调用或按需调用——实际上适用于任何弱归约策略。
+我们选择_按值调用_语义。在涉及_引用_、异常或其他形式的副作用时，这一选择至关重要；除此之外，大部分类型论的机制同样适用于按名调用或按需调用——实际上适用于任何弱归约策略。
 
 在纯 $lambda$-演算中，_值_就是函数：
 $ v ::= lambda x. a | dots $
-在传值调用 $lambda$-演算中，变量不是值。我们只对闭项求值，因此变量永远不会出现在求值位置上。注意在
-_传值调用_ $lambda$-演算中任何函数都是值，其中 $a$ 可以是任意项。若允许强归约，函数体 $a$ 也可以继续归约，因此一个已达范式的函数，其函数体不含任何 $beta$-可约式。#footnote[译注　原文作“In a strong reduction setting, we could also evaluate the body of the function $a$, and then, $a$ should thus not contain any $beta$-redex”，表述含糊，此处按其意图解释性译出。]
+在按值调用 $lambda$-演算中，变量不是值。我们只对闭项求值，因此变量永远不会出现在求值位置上。注意在
+_按值调用_ $lambda$-演算中任何函数都是值，其中 $a$ 可以是任意项。若允许强归约，函数体 $a$ 也可以继续归约，因此一个已达正规形的函数，其函数体不含任何 $beta$-可约式。#footnote[译注　原文作“In a strong reduction setting, we could also evaluate the body of the function $a$, and then, $a$ should thus not contain any $beta$-redex”，表述含糊，此处按其意图解释性译出。]
 
 _归约关系_ $a_1 --> a_2$ 归纳定义如下：
 #rules(
@@ -102,19 +102,19 @@ _归约关系_ $a_1 --> a_2$ 归纳定义如下：
   rule(name: "Context", $a --> a'$, $e[a] --> e[a']$),
 )
 $[x |-> V]$ 是用 $V$ 代换 $x$ 的避免捕获的代换。我们用 $[x |-> V] a$ 表示它作用于项 $a$。求值只能在
-_传值调用求值上下文_中进行，其定义如下：
+_按值调用求值上下文_中进行，其定义如下：
 $ e ::= [thin] space a | v space [thin] | dots $
 注意，由于可以反复应用规则 #rule-name("Context")，我们只需要深度为一的求值上下文。任意深度的求值上下文可以定义为单洞上下文的栈：
 $ macron(e) ::= [thin] | e[macron(e)] $
 
-#exercise(id: "cbn")[定义传名调用 $lambda$-演算的语义。]
+#exercise(id: "cbn")[定义按名调用 $lambda$-演算的语义。]
 
 #exercise(id: "bigstep")[
-  给出传值调用 $lambda$-演算的大步操作语义，并将其与小步语义比较。对于不终止的程序，你能说些什么？如何改进？
+  给出按值调用 $lambda$-演算的大步操作语义，并将其与小步语义比较。对于不终止的程序，你能说些什么？如何改进？
 ]
 
 #exercise[
-  为传值调用 $lambda$-演算写一个解释器。修改解释器使其具有传名调用语义；再修改为按需调用语义。你可以对求值进行插桩以统计求值步数。
+  为按值调用 $lambda$-演算写一个解释器。修改解释器使其具有按名调用语义；再修改为按需调用语义。你可以对求值进行插桩以统计求值步数。
 ]
 
 ==== 递归
@@ -124,7 +124,7 @@ $(lambda x. x space x) space (lambda x. x space x)$ 归约到它自身，因而�
 
 $Delta$ 的一个轻微变体是不动点组合子 $Y$，定义为
 $ lambda g. (lambda x. x space x) space (lambda z. g space (z space z)) $
-将它应用于泛函 $G$，几步归约后，所得展开式在 $beta$-等价的意义下可写成 $G space (Y space G)$，这还不是一个值。在传值调用下，为了求出实参的值，递归会不断展开，甚至无法进入 $G$ 的函数体。#footnote[译注　原文这两句作“it reduces in a few steps to $G space (Y space G)$, which is not yet a value. In a call-by-value setting, this term actually reduces forever—before even performing any interesting computation step”，即“几步归约到 $G space (Y space G)$……在传值调用下，这个项实际上会永远归约下去——甚至在执行任何有意义的计算步骤之前”。严格说 $Y space G$ 只是与 $G space (Y space G)$ $beta$-等价，并不归约到它，故此处按 $beta$-等价译出，并对后一句作了解释性意译。]因此，我们改用它的 $eta$-展开版本 $Z$，用一个 $lambda$-抽象推迟递归调用：#footnote[译注　原文作“that guards the duplication of the generator $G$”（它保护（推迟）了生成元 $G$ 的复制），此处意译。]
+将它应用于泛函 $G$，几步归约后，所得展开式在 $beta$-等价的意义下可写成 $G space (Y space G)$，这还不是一个值。在按值调用下，为了求出实参的值，递归会不断展开，甚至无法进入 $G$ 的函数体。#footnote[译注　原文这两句作“it reduces in a few steps to $G space (Y space G)$, which is not yet a value. In a call-by-value setting, this term actually reduces forever—before even performing any interesting computation step”，即“几步归约到 $G space (Y space G)$……在按值调用下，这个项实际上会永远归约下去——甚至在执行任何有意义的计算步骤之前”。严格说 $Y space G$ 只是与 $G space (Y space G)$ $beta$-等价，并不归约到它，故此处按 $beta$-等价译出，并对后一句作了解释性意译。]因此，我们改用它的 $eta$-展开版本 $Z$，用一个 $lambda$-抽象推迟递归调用：#footnote[译注　原文作“that guards the duplication of the generator $G$”（它保护（推迟）了生成元 $G$ 的复制），此处意译。]
 $ lambda g. (lambda x. x space x) space (lambda z. g space (lambda v. z space z space v)) $
 
 #exercise[
@@ -170,7 +170,7 @@ $ lambda g. (lambda x. x space x) space (lambda z. g space (lambda v. z space z 
 #solution(id: "cbn")[
   值保持不变。求值上下文只允许在函数位置求值：
   $ e ::= [thin] space a $
-  相应地，$beta$-归约不能要求其参数已被求值。因此传名调用的 $beta_n$ 规则为：
+  相应地，$beta$-归约不能要求其参数已被求值。因此按名调用的 $beta_n$ 规则为：
   #tagged($(beta_n)$, $(lambda x. a_0) space a --> [x |-> a] a_0$)
 ]
 

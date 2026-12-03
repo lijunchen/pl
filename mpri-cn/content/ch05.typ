@@ -106,7 +106,7 @@ $ tau ::= dots | exists alpha. tau $
 非形式地，这可以表示：如果 $M$ 对某个_未知的_ $alpha$ 具有类型 $tau$，那么它就具有类型 $tau$，其中 $alpha$ 是“新鲜的”。遗憾的是，这是一条错误的规则，因为我们可以立即对 $alpha$ 进行_全称_量化，得出 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。这是荒谬的！这就把包中某个未知的见证类型当成了任意类型。#footnote[译注　原文此判断写作 $Gamma tack M : forall alpha. tau$，把整个项简写为 $M$，此处改为 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。“这就把……当成了任意类型”一句为译者所加。下句所讨论的前提 $Gamma, alpha tack M : exists alpha. tau$ 与上面规则所列的前提也有出入，此处照原文译出。]把前提 $Gamma, alpha tack M : exists alpha. tau$ 替换为 $Gamma tack M : exists alpha. tau$ 与
 $alpha in dom(Gamma)$ 的合取，只会使规则更加宽松，所以无济于事。
 
-正确的消去规则必须迫使存在包的_使用_方式不依赖于 $alpha$ 的具体取值。因此，消去规则必须控制包的_使用者_或_续延_（后续计算）——也就是项 $M_2$。限制 $alpha fresh tau_2$ 阻止了写出“$sans("let") alpha, x = sans("unpack") M_1 sans("in") x$”，它等价于上面讨论的不可靠的“$sans("unpack") M$”。$alpha$ 在 $M_2$ 内被绑定，这就迫使 $M_2$ 抽象地对待它。事实上，$M_2$
+正确的消去规则必须迫使存在包的_使用_方式不依赖于 $alpha$ 的具体取值。因此，消去规则必须控制包的_使用者_或 _continuation_（后续计算）——也就是项 $M_2$。限制 $alpha fresh tau_2$ 阻止了写出“$sans("let") alpha, x = sans("unpack") M_1 sans("in") x$”，它等价于上面讨论的不可靠的“$sans("unpack") M$”。$alpha$ 在 $M_2$ 内被绑定，这就迫使 $M_2$ 抽象地对待它。事实上，$M_2$
 必须对 $alpha$ 是_多态的_。规则可以写成：
 #rules(rule($Gamma tack M_1 : exists alpha. tau_1$,
   $Gamma tack Lambda alpha. lambda x. M_2 : forall alpha. tau_1 -> tau_2$, $alpha fresh tau_2$,
@@ -141,7 +141,7 @@ $
   sem(sans("unpack")_(exists alpha. tau)) & : sem(exists alpha. tau) -> forall beta. ((forall alpha. (sem(tau) -> beta)) -> beta) \
   & = #bl($lambda x : sem(exists alpha. tau). x$)
 $
-这一编码是一种_续延传递变换_。它源自 Reynolds (1983)，不过在逻辑中还有更古老的渊源。
+这一编码是一种_continuation 传递变换_（CPS 变换）。它源自 Reynolds (1983)，不过在逻辑中还有更古老的渊源。
 
 当存在类型被表述为常量时，其语义是把 $sans("pack")_(exists alpha. tau)$ 看作一元构造子、把
 $sans("unpack")_(exists alpha. tau)$ 看作一元析构子来定义的，归约规则如下：
@@ -158,7 +158,7 @@ $)
   存在类型的 $delta_exists$ 归约是宽松的，它允许归约类型错误的项。给出该规则的一个更严格的版本。关于 $delta$-规则的主体归约和进展性的证明（习题 35）需要做哪些修改？
 ]
 
-注意，我们的 $delta_exists$-归约把“对 pack 的结果执行 unpack”归约为一个多态函数，它把自己的参数应用于被打包的值。这仍然是一种续延传递风格的编码。似乎更自然的做法是把 $sans("unpack")_(exists alpha. tau)$ 当作二元析构子，从而避免这一中间步骤，得到更直观的归约规则：
+注意，我们的 $delta_exists$-归约把“对 pack 的结果执行 unpack”归约为一个多态函数，它把自己的参数应用于被打包的值。这仍然是一种CPS 编码。似乎更自然的做法是把 $sans("unpack")_(exists alpha. tau)$ 当作二元析构子，从而避免这一中间步骤，得到更直观的归约规则：
 #tagged($(delta_exists)$, $
   sans("unpack")_(exists alpha. tau_0) (sans("pack")_(exists alpha. tau) space tau' space V) space tau_1 space (Lambda alpha. lambda x : tau. M)
   quad --> quad [x |-> V][alpha |-> tau'] M
@@ -179,8 +179,8 @@ $
   检查 System #sf[F] 的主体归约和进展性证明可以扩展到存在类型。（只需检查新情形，假定标准引理仍然成立。）
 ]
 
-存在类型的归约规则会析构它的参数。因此，只有当 $M_1$ 本身是一个打包表达式时——$M_1$ 是值（或处于头范式）时正是如此——
-$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 才能被归约。这与 $sans("let") x : tau = M_1 sans("in") M_2$ 形成对比，在后者中 $M_1$ 不必被求值，可以是一个应用（_例如_在传名调用或强归约中）。
+存在类型的归约规则会析构它的参数。因此，只有当 $M_1$ 本身是一个打包表达式时——$M_1$ 是值（或处于头正规形）时正是如此——
+$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 才能被归约。这与 $sans("let") x : tau = M_1 sans("in") M_2$ 形成对比，在后者中 $M_1$ 不必被求值，可以是一个应用（_例如_在按名调用或强归约中）。
 
 #exercise(id: "unpack-nonvalue")[
   当 $M_1$ 不是值时，$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 的归约可能有问题。用一个例子说明这一点。（提示可倒过来读：式达表件条用使。）
@@ -205,7 +205,7 @@ $
   E ::= dots | sans("let") x = [thin] sans("in") M #h(4em)
   sans("let") x = V sans("in") M --> [x |-> V] M
 $
-（译注　原文求值上下文文法中漏写了“$|$”。）语义仍然是类型擦除的吗？是的，但有一个微妙之处！这只在传值调用中成立。在传名调用语义中，let 绑定的表达式在参数代换之前不会被归约，也就是说，规则会是：
+（译注　原文求值上下文文法中漏写了“$|$”。）语义仍然是类型擦除的吗？是的，但有一个微妙之处！这只在按值调用中成立。在按名调用语义中，let 绑定的表达式在参数代换之前不会被归约，也就是说，规则会是：
 $ sans("let") x = a_1 sans("in") a_2 --> [x |-> a_1] a_2 $
 在有存在类型的情况下，这会破坏主体归约！这最早是由 Sørensen 和 Urzyczyn (2006) 注意到的。另见 Fujita and Schubert (2009, §9)。
 
@@ -225,7 +225,7 @@ $alpha$ 的不同见证。这对其参数要求过高：外层应用要求实参
   $alpha fresh tau_2$, $Gamma tack [x |-> a_1] a_2 : tau_2$))
 然而，这条规则不太令人满意，因为它不具有逻辑规则的特点。此外，它修补了前面的例子，但对一般情形无济于事：选取一个在一步归约之后仍不是值的 $a_1$。然后，在 let 展开之后，归约 $a_1$ 的两次出现之一。结果就不再具有形式 $[x |-> a_1] a_2$。
 
-总之，存在类型颇为棘手：如果在被解包的表达式尚未归约到头范式时就展开 let 绑定，主体归约性质便会失效。#footnote[译注　原文作“The subject reduction property breaks if reduction is not restricted to expressions in head-normal forms”（若归约不限于头范式的表达式，主体归约性质便会失效），此处按上文讨论的情形意译。]不过不受限制的归约仍然是安全的，因为良类型性最终可以通过进一步的归约得到恢复——因此进展性永远不会失效。
+总之，存在类型颇为棘手：如果在被解包的表达式尚未归约到头正规形时就展开 let 绑定，主体归约性质便会失效。#footnote[译注　原文作“The subject reduction property breaks if reduction is not restricted to expressions in head-normal forms”（若归约不限于头正规形的表达式，主体归约性质便会失效），此处按上文讨论的情形意译。]不过不受限制的归约仍然是安全的，因为良类型性最终可以通过进一步的归约得到恢复——因此进展性永远不会失效。
 
 有趣的是，存在类型的 CPS 编码 (1) 要求先将包求值 (2)，然后才能解包 (3) 并进行代换 (4)。
 $
@@ -234,8 +234,8 @@ $
   & --> (lambda x. sem(a_2)) space sem(a) && #h(6em) bold((3)) \
   & --> [x |-> sem(a)] sem(a_2) && #h(6em) bold((4))
 $
-在传值调用设定中，$lambda k. k space sem(a)$ 会来自 $sem(sans("pack") a)$ 的归约，_即_来自
-$(lambda x. lambda k. k space x) space sem(a)$ 的归约，所以此时 $a$ 已经是值 $v$。在其他求值策略下，$a$ 本身可以不是值，只须先把 $a_1$ 归约到形如 $lambda k. k space sem(a)$ 的头范式。#footnote[译注　原文在此将续延 $k$ 与它的参数写反，打包函数的两个形参也相应颠倒。这里依第 5.2.1 节的编码和第 (3) 步订正。]
+在按值调用设定中，$lambda k. k space sem(a)$ 会来自 $sem(sans("pack") a)$ 的归约，_即_来自
+$(lambda x. lambda k. k space x) space sem(a)$ 的归约，所以此时 $a$ 已经是值 $v$。在其他求值策略下，$a$ 本身可以不是值，只须先把 $a_1$ 归约到形如 $lambda k. k space sem(a)$ 的头正规形。#footnote[译注　原文在此将 continuation $k$ 与它的参数写反，打包函数的两个形参也相应颠倒。这里依第 5.2.1 节的编码和第 (3) 步订正。]
 
 === #sf[ML] 中的存在类型 <gloss-iso-existential-type>
 
@@ -247,14 +247,14 @@ $
   D space macron(alpha) approx exists macron(beta). tau #h(3em)
   "若" ftv(tau) subset.eq macron(alpha) union macron(beta) quad "且" quad macron(alpha) fresh macron(beta)
 $
-这引入了两个常量，具有如下类型模式：
+这引入了两个常量，具有如下类型方案：
 $
   sans("pack")_D : forall macron(alpha) macron(beta). tau -> D space macron(alpha) #h(4em)
   sans("unpack")_D : forall macron(alpha) gamma. D space macron(alpha) -> (forall macron(beta). (tau -> gamma)) -> gamma
 $
 （与基本的同构递归类型比较，在那里 $macron(beta) = emptyset$。）
 
-遗憾的是，$sans("unpack")_D$ 的“类型模式”_不是_ #sf[ML] 的类型模式。一个解决办法是使 $sans("unpack")_D$ 成为一个二元原始构造，而不是常量，并附带一条_特设的_类型规则：
+遗憾的是，$sans("unpack")_D$ 的“类型方案”_不是_ #sf[ML] 的类型方案。一个解决办法是使 $sans("unpack")_D$ 成为一个二元原始构造，而不是常量，并附带一条_特设的_类型规则：
 #rules(
   rule(name: [Unpack#sub[$D$]], $Gamma tack M_1 : D space macron(tau)$,
     $Gamma tack M_2 : forall macron(beta). ([macron(alpha) |-> macron(tau)] tau -> tau_2)$,
@@ -263,7 +263,7 @@ $
 )
 我们之前在 System #sf[F] 中见过这条规则的一个版本；这是一个 #sf[ML] 版本。项 $M_2$ 必须是多态的，这可以由 #rule-name("Gen") 来保证。
 
-iso-existential types 与 #sf[ML] 的类型推断完全相容。常量 $sans("pack")_D$ 具有一个 #sf[ML] 类型模式，因此可以按通常的方法处理。构造
+iso-existential types 与 #sf[ML] 的类型推断完全相容。常量 $sans("pack")_D$ 具有一个 #sf[ML] 类型方案，因此可以按通常的方法处理。构造
 $sans("unpack")_D$ 导出如下约束生成规则（参见 §9）：
 $
   cg(sans("unpack")_D M_1 space M_2 : tau_2) quad = quad
@@ -598,7 +598,7 @@ Wand (1997)。这些算法也_可以_做到保类型。
 人们也许会认为，System #sf[F] 中的引用可以通过把存储显式化而被翻译掉。这确实可以做到，但不是在 System #sf[F] 中，甚至也不是在 System $sans(F)^omega$ 中：这一翻译相当棘手，为了使翻译是良类型的，类型系统必须丰富到能够在存储本身是递归定义的上下文中表达存储的单调性。详见 Pottier (2011)。
 
 #exercise(id: "cps", name: "CPS 转换")[
-  下面是传值调用 CPS 转换的一个无类型版本：
+  下面是按值调用 CPS 转换的一个无类型版本：
   #let ban(x) = $lr(⦇ #x ⦈)$
   #grid(columns: (1fr, 1fr), align: horizon,
     $

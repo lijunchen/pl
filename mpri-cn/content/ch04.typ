@@ -29,10 +29,10 @@ $ forall alpha. (alpha -> alpha -> sans("bool")) -> sans("list") space alpha -> 
 那么它对 $alpha$ _一无所知_——它对 $alpha$ 是_参数化的_——因此它必须_抽象地_操作列表元素：它可以随意复制它们，可以把它们作为参数传给比较函数，但不能直接检查它们的结构。简言之，在列表排序函数的代码中，变量 $alpha$
 是一个_抽象类型_。
 
-#[*参数性*] 在有多态且无效应的语言中，仅凭类型就能推知具有该类型的项（inhabitants）的许多性质。例如，多态类型
-$forall alpha. alpha -> alpha$ 只有一个 inhabitant，即恒等函数。类似地，列表排序函数的类型
+#[*参数性*] 在有多态且无效应的语言中，仅凭类型就能推知具有该类型的项（居留项）的许多性质。例如，多态类型
+$forall alpha. alpha -> alpha$ 只有一个居留项，即恒等函数。类似地，列表排序函数的类型
 $ forall alpha. (alpha -> alpha -> sans("bool")) -> sans("list") space alpha -> sans("list") space alpha $
-给出了一个描述其行为的 _free theorem_！大体上，只要 $f$ 保序，排序就与 $(italic("map") space f)$ 可交换。注意，这个类型有许多 inhabitants（例如按逆序排序的函数，或去除重复项的函数），但它们都满足这个 free theorem。这一现象已由 Reynolds (1983)
+给出了一个描述其行为的 _free theorem_！大体上，只要 $f$ 保序，排序就与 $(italic("map") space f)$ 可交换。注意，这个类型有许多居留项（例如按逆序排序的函数，或去除重复项的函数），但它们都满足这个 free theorem。这一现象已由 Reynolds (1983)
 和 Wadler (1989; 2007) 等人研究过；Pitts (2000) 给出了基于操作语义的阐述。
 
 #[*_特设_多态与_参数_多态*] 我们先简短地离题一下。“多态”一词可追溯到 Strachey 1967 年的一篇论文（Strachey, 2000），其中区分了_特设多态_和_参数多态_。界定这一区别有两种不同（有时互不相容）的方式：
@@ -45,7 +45,7 @@ $ forall alpha. (alpha -> alpha -> sans("bool")) -> sans("list") space alpha -> 
 
   在特设多态中，无类型程序没有语义：_项的含义可能依赖于它的类型_（例如 $2 + 2$），甚至更糟，_依赖于它的类型推导_（例如 $lambda x. italic("show") space (italic("read") space x)$）。
 
-按照第一种定义，Haskell 的_类型类_（Hudak et al., 2007）是一种（有界的）参数多态：项具有_主（限定）类型模式_，例如
+按照第一种定义，Haskell 的_类型类_（Hudak et al., 2007）是一种（有界的）参数多态：项具有_主（限定）类型方案_，例如
 $ forall alpha. sans("Num") space alpha => alpha -> alpha -> alpha $
 然而按照第二种定义，类型类是一种特设多态：无类型程序没有语义。题外话到此结束。
 
@@ -125,7 +125,7 @@ $
 这是一种_类型传递_语义。事实上，$Lambda alpha. ((lambda y : alpha. y) space V)$ 是一个值，而它的类型擦除
 $(lambda y. y) space ceil(V)$ 却不是——还可以进一步归约。
 
-在传值调用的语言中，类型传递语义也许更自然，因为类型抽象恰如值抽象那样阻断求值。
+在按值调用的语言中，类型传递语义也许更自然，因为类型抽象恰如值抽象那样阻断求值。
 
 然而，它不符合我们的观点：_无类型语义应当先于类型存在_，类型系统只是一个从行为良好的项中选出子集的谓词；而在类型传递语义中，类型抽象改变了语义。
 
@@ -227,7 +227,7 @@ $forall alpha_1. dots forall alpha_j. tau_1 -> dots -> tau_n -> tau$ 的类型#f
 $tau$ 最顶层的类型构造子不是箭头，而是某个类型构造子 #sf[G]。此时我们称 $C$ 是一个 #sf[G]-构造子。我们要求
 $Delta$ 是良构的（在空环境中，因此是封闭的）。常量像变量一样被定型，只是它们的类型在 $Delta$ 中查找：
 #rules(rule(name: "Cst", $c : tau in Delta$, text(fill: blue, $tack Gamma$), $Gamma tack c : tau$))
-考虑到类型约束，我们可以更精确地刻画良类型的值：在上面的表述中，$i$ 至多是构造子类型模式中量化变量的数目，而且只要 $n$ 非零，$i$ 就等于这个数目。析构子也类似。例如，设构造子 $C$ 和析构子 $d$ 的元数均为 $q$，类型均形如
+考虑到类型约束，我们可以更精确地刻画良类型的值：在上面的表述中，$i$ 至多是构造子类型方案中量化变量的数目，而且只要 $n$ 非零，$i$ 就等于这个数目。析构子也类似。例如，设构造子 $C$ 和析构子 $d$ 的元数均为 $q$，类型均形如
 $forall alpha_1 dots alpha_p. tau'_1 -> dots -> tau'_q -> tau$。对 $C$ 而言，以下各项都是值：
 $
   C | C space tau_1 | dots | C space tau_1 dots tau_p | C space tau_1 dots tau_p space V_1 | dots | C space tau_1 dots tau_p space V_1 dots V_q
@@ -264,7 +264,7 @@ $()$。由于没有添加需要归约的原语，$delta$-归约显然是可靠�
   1) 用常量表述 System #sf[F] 的列表扩展。2) 验证这一扩展的可靠性。
 ]
 
-#[*用不动点扩展 System #sf[F]*] 传值调用的不动点组合子 $Z$（见 §2）在 System #sf[F] 中不可定型。否则就能构造出不终止的良类型程序，而 System #sf[F] 中所有良类型程序都会终止。
+#[*用不动点扩展 System #sf[F]*] 按值调用的不动点组合子 $Z$（见 §2）在 System #sf[F] 中不可定型。否则就能构造出不终止的良类型程序，而 System #sf[F] 中所有良类型程序都会终止。
 
 不过，我们可以把不动点作为一个二元原语引入，其类型假设为：
 #tagged($in Delta$, $sans("fix") : forall alpha. forall beta. ((alpha -> beta) -> alpha -> beta) -> alpha -> beta$)
@@ -280,7 +280,7 @@ $Gamma tack V_1 space (sans("fix") space tau_1 space tau_2 space V_1) space V_2 
   在 #sf[ML] 中，单构造子数据类型可用于模拟递归类型，即一个类型 $sans("any")$，使得类型为
   $sans("any") -> sans("any")$ 的值可以转换为类型为 $sans("any")$ 的值，反之亦然。给出它在 #sf[ML] 中的定义。把这一扩展描述为添加新的常量。验证 $delta$-规则的可靠性。
 
-  用这一扩展在 #sf[ML] 中定义一个传值调用的不动点算子，其类型为
+  用这一扩展在 #sf[ML] 中定义一个按值调用的不动点算子，其类型为
   $
     ((sans("any") -> sans("any")) -> sans("any") -> sans("any")) -> sans("any") -> sans("any")
   $
@@ -441,9 +441,9 @@ $Gamma tack V_1 space (sans("fix") space tau_1 space tau_2 space V_1) space V_2 
   不可归约，$M_1$ 不是类型抽象。由于 $M_1$ 具有多态类型，由分类引理，$M_1$ 是常量 $c$ 对类型的部分应用（因为它不是类型抽象），从而 $M$ 本身也是常量 $c$ 对类型的应用。若 $c$ 是构造子，$M$ 是值；若 $c$ 是析构子，由 $delta$-规则的进展性，它的完全应用可以归约，所以 $M$ 只能是部分应用，同样是值#footnote[译注　原文此处将“构造子”写成了“析构子”。]。
 ]
 
-#theorem(name: "规范化")[在纯 System #sf[F] 中，归约总会终止。]
+#theorem(name: "正规化")[在纯 System #sf[F] 中，归约总会终止。]
 
-这对任意归约都成立，而不仅仅对传值调用归约成立。这是一个困难的证明，它推广了简单类型 $lambda$-演算的证明方法。它源自 Girard (1972)（另见 Girard et al. (1990)）。
+这对任意归约都成立，而不仅仅对按值调用归约成立。这是一个困难的证明，它推广了简单类型 $lambda$-演算的证明方法。它源自 Girard (1972)（另见 Girard et al. (1990)）。
 
 == 类型擦除语义
 
@@ -559,7 +559,7 @@ $
   rule(name: [Inst#super[$*$]], $Gamma, arrow(beta) tack a : forall arrow(alpha). tau$,
     $Gamma, arrow(beta) tack a : [arrow(alpha) |-> arrow(tau)] tau$),
   $Gamma tack a : forall arrow(beta). [arrow(alpha) |-> arrow(tau)] tau$))
-但前提 $Gamma, arrow(beta) tack a : forall arrow(alpha). tau$ 只能通过应用弱化，由假设 $Gamma tack a : forall arrow(alpha). tau$ 得到（可以先重命名约束变量，使 $arrow(beta)$ 对 $Gamma$ 也新鲜，从而保证扩展后的环境良构）。否则，若不先弱化而仅在 $Gamma$ 中实例化，所用类型 $arrow(tau)$ 未必像规则 #rule-name("Inst") 所要求的那样良构，因为它们可能含有 $arrow(beta)$ 中的变量。#footnote[译注　原文把环境的良构性归于规则 #rule-name("Gen")（实为 #rule-name("Inst-Gen")）的附加条件 $arrow(beta) fresh forall arrow(alpha). tau$，此处补上对 $Gamma$ 取新鲜变量的要求，正如下文的条件 (6) 所示；后句要求 $arrow(tau)$ 良构的规则原文亦误作 #rule-name("Gen")，实为实例化规则 #rule-name("Inst")，译文已改正。]
+但前提 $Gamma, arrow(beta) tack a : forall arrow(alpha). tau$ 只能通过应用弱化，由假设 $Gamma tack a : forall arrow(alpha). tau$ 得到（可以先重命名绑定变量，使 $arrow(beta)$ 对 $Gamma$ 也新鲜，从而保证扩展后的环境良构）。否则，若不先弱化而仅在 $Gamma$ 中实例化，所用类型 $arrow(tau)$ 未必像规则 #rule-name("Inst") 所要求的那样良构，因为它们可能含有 $arrow(beta)$ 中的变量。#footnote[译注　原文把环境的良构性归于规则 #rule-name("Gen")（实为 #rule-name("Inst-Gen")）的附加条件 $arrow(beta) fresh forall arrow(alpha). tau$，此处补上对 $Gamma$ 取新鲜变量的要求，正如下文的条件 (6) 所示；后句要求 $arrow(tau)$ 良构的规则原文亦误作 #rule-name("Gen")，实为实例化规则 #rule-name("Inst")，译文已改正。]
 
 然而，在一个不在 $Gamma$ 中显式引入类型变量的 System #sf[F] 版本中，_类型_变量的弱化会是内建的、隐式的，规则
 #rule-name("Sub") 就会变成可推导的。（这表明可推导性的概念有些脆弱，因为它依赖于规则的表述方式。）
@@ -568,7 +568,7 @@ $
 $tau_1 <= tau_2$。我们如何把 $M$ 看作具有类型 $tau_2$？由于显式类型的项具有唯一类型，类型为 $tau_1$ 的项 $M$
 本身不能同时具有类型 $tau_2$。然而，我们可以用一个 _retyping context_ 包裹 $M$，把类型为 $tau_1$ 的项变换为类型为
 $tau_2$ 的项。由于 $tau_1 <= tau_2$，类型 $tau_1$ 和 $tau_2$ 必定分别具有形式 $forall arrow(alpha). tau$ 和
-$forall arrow(beta). [arrow(alpha) |-> arrow(tau)] tau$，其中 $arrow(beta) fresh forall arrow(alpha). tau$。_不失一般性_，我们可以假定 $arrow(beta) fresh Gamma$ (6)，因为通过对约束变量 $arrow(beta)$ 重命名总能满足这一点。于是我们有左侧的伪推导（其中弱化引理被用作伪类型规则 #rule-name("Weakening")），它可以缩写为右侧给出的可容许类型规则 #rule-name("Sub")。
+$forall arrow(beta). [arrow(alpha) |-> arrow(tau)] tau$，其中 $arrow(beta) fresh forall arrow(alpha). tau$。_不失一般性_，我们可以假定 $arrow(beta) fresh Gamma$ (6)，因为通过对绑定变量 $arrow(beta)$ 重命名总能满足这一点。于是我们有左侧的伪推导（其中弱化引理被用作伪类型规则 #rule-name("Weakening")），它可以缩写为右侧给出的可容许类型规则 #rule-name("Sub")。
 #align(center, grid(columns: 3, column-gutter: 1.5em, align: horizon,
   rule(name: [Tabs#super[$*$]],
     rule(name: [Tapp#super[$*$]],
@@ -644,7 +644,7 @@ $
 $
 然而，许多表达式在 System $sans(F)_eta$ 中仍没有最一般的类型。为了看清困难所在，考虑 _ch_ 对 _id_ 的应用 _chid_。它如何被定型？如果我们保持 _id_ 为多态，那么 _chid_ 的类型为
 $(forall alpha. alpha -> alpha) -> (forall alpha. alpha -> alpha)$，记为 $tau_1$；反之，如果我们实例化 _id_，那么
-_chid_ 的类型为 $forall alpha. (alpha -> alpha) -> (alpha -> alpha)$，记为 $tau_2$——就像在 #sf[ML] 中类型模式在使用时自动被实例化那样。这两个类型在 System #sf[F] 中不可比较。尽管在 System $sans(F)_eta$ 中有 $tau_2 <= tau_1$#footnote[译注　原文误作 $tau_1 <= tau_2$。由 #rule-name("Distributivity") 可得 $tau_2 <= tau_1$，下面的强制转换上下文也正是由类型 $tau_2$ 构造出类型 $tau_1$；反方向因参数位置的逆变而不成立。]
+_chid_ 的类型为 $forall alpha. (alpha -> alpha) -> (alpha -> alpha)$，记为 $tau_2$——就像在 #sf[ML] 中类型方案在使用时自动被实例化那样。这两个类型在 System #sf[F] 中不可比较。尽管在 System $sans(F)_eta$ 中有 $tau_2 <= tau_1$#footnote[译注　原文误作 $tau_1 <= tau_2$。由 #rule-name("Distributivity") 可得 $tau_2 <= tau_1$，下面的强制转换上下文也正是由类型 $tau_2$ 构造出类型 $tau_1$；反方向因参数位置的逆变而不成立。]
 （由强制转换上下文
 $lambda x : forall alpha. alpha -> alpha. Lambda alpha. ([tau_2] space alpha) space (x space alpha)$ 见证），因而可以赋予 _chid_ 类型 $tau_2$ 并仍以类型 $tau_1$ 使用它，但这只是碰巧如此，并非一般规律：如果把 _ch_ 换成在三个参数间选择的 $italic("ch")_3$，那么 $italic("ch")_3 space italic("id")$ 在 System $sans(F)_eta$ 中就没有主类型。
 
@@ -659,29 +659,29 @@ $italic("ch")_3 space italic("id")$ 例子也同样适用。
 
 语言 #sf[MLF] 是为部分类型重建而设计的，其中程序带有部分标注。用户只需提供被多态地使用的函数参数的类型。类型系统的设计原则是：隐式地利用已有的多态，但从不猜测多态。可用的多态要么来自 #sf[ML] 中那样的类型泛化，要么来自用户提供的类型标注。每个表达式都有一个主类型——这是相对于给定的类型标注而言的。详见 Le Botlan and Rémy (2009) 与 Rémy and Yakobowski (2008)。
 
-=== Principal typing 的定义 <gloss-principal-typing>
+=== 主定型的定义 <gloss-principal-typing>
 
-这里，表达式 $M$ 的一个 typing 是使 $Gamma tack M : tau$ 成立的一对 $(Gamma, tau)$。理想情况下，一个类型系统应当满足 _principal typings property_（Wells, 2002）：
+这里，表达式 $M$ 的一个 typing 是使 $Gamma tack M : tau$ 成立的一对 $(Gamma, tau)$。理想情况下，一个类型系统应当满足_主定型性质_（Wells, 2002）：
 #block(inset: (left: 2em, right: 2em))[
-  _每个良类型的项 $M$ 都有一个 principal typing，其实例恰好是 $M$ 的所有 typings。_
+  _每个良类型的项 $M$ 都有一个主定型，其实例恰好是 $M$ 的所有 typings。_
 ]
-这一性质是否成立取决于_实例_的定义。实例关系越宽松，就越有希望拥有 principal typing。
+这一性质是否成立取决于_实例_的定义。实例关系越宽松，就越有希望拥有主定型。
 
-我们之前考虑的实例关系都是在语法上定义的。如果在某个语法实例定义下不存在 principal typing，可能只是因为实例关系选得不好。为了避免任意性，Wells (2002) 从_语义_角度给出了实例的定义。他指出，一旦类型系统固定下来，就可以事后定义一个最宽松的实例概念：
+我们之前考虑的实例关系都是在语法上定义的。如果在某个语法实例定义下不存在主定型，可能只是因为实例关系选得不好。为了避免任意性，Wells (2002) 从_语义_角度给出了实例的定义。他指出，一旦类型系统固定下来，就可以事后定义一个最宽松的实例概念：
 #block(inset: (left: 2em, right: 2em))[
   _一个 typing $theta_1$ 比另一个 typing $theta_2$ 更一般，当且仅当每个具有 $theta_1$ 的项也具有 $theta_2$。_
 ]
 这是范围最广的合理定义。按此定义，$<=$ 是使子类型规则可容许的最大关系。
 
-这一定义可以用来证明一个系统在_任何_合理的“实例”定义下都_没有_ principal typing。那么，哪些系统有 principal typing 呢？在基于代换的实例概念下，_简单类型
-$lambda$-演算具有 principal typing_（见类型推断一讲）。Wells (2002) 证明了 _System #sf[F] 和
-System $sans(F)_eta$ 都没有 principal typing_。更早时已经证明了 _System $sans(F)_eta$ 的实例关系是不可判定的_（Wells, 1995;
+这一定义可以用来证明一个系统在_任何_合理的“实例”定义下都_没有_主定型。那么，哪些系统有主定型呢？在基于代换的实例概念下，_简单类型
+$lambda$-演算具有主定型_（见类型推断一讲）。Wells (2002) 证明了 _System #sf[F] 和
+System $sans(F)_eta$ 都没有主定型_。更早时已经证明了 _System $sans(F)_eta$ 的实例关系是不可判定的_（Wells, 1995;
 Tiuryn and Urzyczyn, 2002），以及 _System #sf[F] 和 System $sans(F)_eta$ 的类型推断都是不可判定的_（Wells, 1999）。
 
-不过也有一些正面的结果。某些_交类型_系统具有 principal typing（Wells, 2002）——但它们非常复杂，尚未在实践中得到应用。
+不过也有一些正面的结果。某些_交类型_系统具有主定型（Wells, 2002）——但它们非常复杂，尚未在实践中得到应用。
 
 一个较弱的性质是具有_主类型_：给定环境 $Gamma$ 和表达式 $M$，是否存在 $M$ 在 $Gamma$ 中的一个类型 $tau$，使得
-$M$ 在 $Gamma$ 中的所有其他类型都是 $tau$ 的实例？Damas 和 Milner 的类型系统（接下来介绍）没有 _principal typing_，但它有
+$M$ 在 $Gamma$ 中的所有其他类型都是 $tau$ 的实例？Damas 和 Milner 的类型系统（接下来介绍）没有_主定型_，但它有
 _主类型_和_可判定的类型推断_。
 
 === 隐式类型 System #sf[F] 的类型可靠性 <gloss-retyping-fn>
@@ -725,7 +725,7 @@ System #sf[F] 具有擦除语义，现在就来验证这一点。
   darrow(10.3, 2.0, 11.8, 2.0, paint: red), dnode(11.1, 2.0, $slash$),
 ))
 
-我们称这两种归约_在忽略 $iota$-步骤时构成双模拟_。双模拟可以分解为正向模拟和逆向模拟。
+我们称这两种归约_在忽略 $iota$-步骤时构成互模拟_。互模拟可以分解为正向模拟和逆向模拟。
 
 #lemma(name: "正向模拟")[
   忽略 $iota$-步骤时，$ceil(sans(F))$ 中的归约可以模拟 #sf[F] 中的归约。设 $Gamma tack M : tau$。则：\
@@ -742,15 +742,15 @@ System #sf[F] 具有擦除语义，现在就来验证这一点。
 
 当然，只有当 $delta$-规则本身不依赖于类型信息时，语义才可能是类型擦除的。首先，我们需要 $delta$-归约在类型擦除上有定义。我们可以针对 $delta$-归约的一些具体例子直接证明该定理。
 
-然而，为了避免多次重复同样的推理，最好保持 $delta$-归约的抽象性。于是我们必须假定：对单独的 $delta$-归约而言，类型擦除建立了一个双模拟。
+然而，为了避免多次重复同样的推理，最好保持 $delta$-归约的抽象性。于是我们必须假定：对单独的 $delta$-归约而言，类型擦除建立了一个互模拟。
 
 #[*关于 $delta$ 的假设。*] 我们假定，对任何形如 $d space tau_1 dots space tau_j space V_1 dots space V_k$ 且使
 $Gamma tack M : tau$ 成立的显式类型项 $M$，下面两条性质都成立：
 
 #block(inset: (left: 1.5em))[
-  _（双模拟的正向条件）_若 $M -->_delta M'$，则 $ceil(M) -->_delta ceil(M')$。
+  _（互模拟的正向条件）_若 $M -->_delta M'$，则 $ceil(M) -->_delta ceil(M')$。
 
-  _（双模拟的逆向条件）_若 $ceil(M) -->_delta a$，则存在 $M'$ 使得 $M -->_delta M'$ 且 $a$ 是 $M'$ 的类型擦除。
+  _（互模拟的逆向条件）_若 $ceil(M) -->_delta a$，则存在 $M'$ 使得 $M -->_delta M'$ 且 $a$ 是 $M'$ 的类型擦除。
 ]
 
 在大多数情况下，关于 $delta$-归约的假设很容易检查。不过要注意，一般而言，无类型项上的 $delta$-归约比有类型项上
@@ -758,7 +758,7 @@ $delta$-归约的投影更大，因为它按值的形状进行模式匹配而忽
 
 #exercise(id: "pairs-bisim")[
   考虑习题 24（#pref("ex-pairs-cst")）中带序对的显式类型 System #sf[F]。在无类型 $lambda$-演算中添加序对。证明无类型
-  $lambda$-演算中的 $delta$-归约关系严格包含#footnote[译注　原文作“更大”（larger）。]显式类型演算中 $delta$-归约在类型擦除下的像。验证类型擦除对 $delta$-归约是一个双模拟。
+  $lambda$-演算中的 $delta$-归约关系严格包含#footnote[译注　原文作“更大”（larger）。]显式类型演算中 $delta$-归约在类型擦除下的像。验证类型擦除对 $delta$-归约是一个互模拟。
 ]
 
 正向模拟（引理 21）的建立是直接的。#details("proof-direct-sim")
@@ -771,7 +771,7 @@ $delta$-归约的投影更大，因为它按值的形状进行模式匹配而忽
 
   (2) 若 $macron(E)$ 擦除为空上下文，则 $macron(E)$ 是一个 retyping context $cal(R)$。
 
-  (3) 若 $cal(R)[M]$ 处于 $iota$-范式，则 $cal(R)$ 具有形式 $Lambda arrow(alpha). [thin] space arrow(tau)$。
+  (3) 若 $cal(R)[M]$ 处于 $iota$-正规形，则 $cal(R)$ 具有形式 $Lambda arrow(alpha). [thin] space arrow(tau)$。
 ]
 
 主要的辅助引理是：
@@ -787,7 +787,7 @@ $delta$-归约的投影更大，因为它按值的形状进行模式匹配而忽
 证明是对 $M$ 进行归纳。
 
 #lemma(name: "良类型值的类型擦除反演")[
-  设 $Gamma tack M : tau$ 且 $M$ 是 $iota$-范式。若 $ceil(M)$ 是一个值 $v$，则 $M$ 是一个值 $V$。此外，
+  设 $Gamma tack M : tau$ 且 $M$ 是 $iota$-正规形。若 $ceil(M)$ 是一个值 $v$，则 $M$ 是一个值 $V$。此外，
   - 若 $v$ 是 $lambda x. a_1$，则 $V$ 是 $Lambda arrow(alpha). lambda x : tau_0. M_1$，其中 $tau_0$ 是参数的类型，且 $ceil(M_1) = a_1$。#footnote[译注　原文作 $Lambda arrow(alpha). lambda x : tau. M_1$；为避免与引理假设中的 $tau$ 混淆，译文改记为 $tau_0$，并补充了“其中 $tau_0$ 是参数的类型”一句。]
   - 若 $v$ 是部分应用 $c space v_1 dots space v_n$，则 $V$ 是
     $cal(R)[c space arrow(tau) space V_1 dots space V_n]$，且 $ceil(V_i) = v_i$。
@@ -797,7 +797,7 @@ $delta$-归约的投影更大，因为它按值的形状进行模式匹配而忽
 #details("proof-inv-erasure-val")
 
 #corollary[
-  设 $M$ 是一个处于 $iota$-范式、擦除为 $a$ 的良类型项
+  设 $M$ 是一个处于 $iota$-正规形、擦除为 $a$ 的良类型项
   - 若 $a$ 是 $(lambda x. a_1) space v$，则 $M$ 具有形式 $cal(R)[(lambda x : tau. M_1) space V]$，其中
     $ceil(M_1)$ 等于 $a_1$，$ceil(V)$ 等于 $v$。
   - 若 $a$ 是完全应用 $c space v_1 dots space v_n$，则 $M$ 具有形式
@@ -805,20 +805,20 @@ $delta$-归约的投影更大，因为它按值的形状进行模式匹配而忽
   #h(1fr) #text(size: 0.8em, style: "normal")[（证明见#pref("proof-cor-erasure")）]
 ]
 
-现在我们可以证明逆向模拟。只需在 $M$ 为 $iota$-范式时证明它即可。一般情形随之得出：可以先把 $M$ 经
-$iota$-归约到范式 $M_0$，由主体归约，定型得以保持，且类型擦除不变；然后对 $M_0$ 而非 $M$ 应用该引理。注意这一推理依赖于
+现在我们可以证明逆向模拟。只需在 $M$ 为 $iota$-正规形时证明它即可。一般情形随之得出：可以先把 $M$ 经
+$iota$-归约到正规形 $M_0$，由主体归约，定型得以保持，且类型擦除不变；然后对 $M_0$ 而非 $M$ 应用该引理。注意这一推理依赖于
 $iota$-归约的终止性。事实上，如果 $iota$-归约可能发散，语义就不太可能是类型擦除的。
 
 $iota$-归约的终止性间接地由 System #sf[F] 中归约的终止性得出。它的直接证明也很简单，因为 $iota$-归约严格减少类型抽象的数目。
 
 #proof(name: "逆向模拟")[
-  证明是对 $ceil(M)$ 的归约进行归纳。我们假定 $M$ 处于 $iota$-范式。
+  证明是对 $ceil(M)$ 的归约进行归纳。我们假定 $M$ 处于 $iota$-正规形。
 
   _情形 $ceil(M)$ 为 $(lambda x. a_1) space v$_：由推论 26，$M$ 具有形式 $cal(R)[(lambda x : tau_1. M_1) space V]$。由于 $cal(R)$ 是求值上下文，$M$ 归约为 $cal(R)[[x |-> V] M_1]$，其擦除为 $[x |-> v] a_1$，_即_ $a$。
 
   _情形 $ceil(M)$ 为 $e[a_1]$ 且 $a_1 --> a_2$_：由引理 23，$M$ 具有形式 $macron(E)[M_1]$，其中
   $ceil(macron(E))$ 是 $e$，$ceil(M_1)$ 是 $a_1$。由组合性（引理 18），$M_1$ 是良类型的。由于 $M$ 是
-  $iota$-范式且 $macron(E)$ 是求值上下文，$M_1$ 也是 $iota$-范式。由归纳假设，$M_1$ 经一步 $beta delta$ 归约到一个擦除为 $a_2$ 的项 $M_2$。因此，由 #rule-name("Context")，$M$ 经一步 $beta delta$ 归约到项 $macron(E)[M_2]$，其擦除为 $e[a_2]$，_即_ $a$。
+  $iota$-正规形且 $macron(E)$ 是求值上下文，$M_1$ 也是 $iota$-正规形。由归纳假设，$M_1$ 经一步 $beta delta$ 归约到一个擦除为 $a_2$ 的项 $M_2$。因此，由 #rule-name("Context")，$M$ 经一步 $beta delta$ 归约到项 $macron(E)[M_2]$，其擦除为 $e[a_2]$，_即_ $a$。
 
   _情形 $ceil(M)$ 为完全应用 $(d space v_1 dots space v_n)$ 并归约到 $a$_：由推论 26，$M$ 具有形式
   $cal(R)[M_0]$，其中 $M_0$ 是 $d space arrow(tau) space V_1 dots V_n$，$ceil(V_i)$ 是 $v_i$。由于
@@ -834,7 +834,7 @@ $iota$-归约的终止性间接地由 System #sf[F] 中归约的终止性得出�
 #proof[
   设 $Gamma tack a_1 : tau$。由引理 20，存在项 $M_1$ 使得 $Gamma tack M_1 : tau$ 且 $ceil(M_1)$ 是 $a_1$。
 
-  _进展性_：在进展性的假设下，$Gamma$ 只含类型变量。令 $M_2$ 为 $M_1$ 的 $iota$-范式。由正向模拟，$ceil(M_2) = a_1$。#footnote[译注　“在进展性的假设下，$Gamma$ 只含类型变量”一句为译者所加。原文此段写作“$ceil(M_2)$ is $a$”及“so does $a$”，此处 $a$ 应为 $a_1$，译文已改正。]由主体归约，有
+  _进展性_：在进展性的假设下，$Gamma$ 只含类型变量。令 $M_2$ 为 $M_1$ 的 $iota$-正规形。由正向模拟，$ceil(M_2) = a_1$。#footnote[译注　“在进展性的假设下，$Gamma$ 只含类型变量”一句为译者所加。原文此段写作“$ceil(M_2)$ is $a$”及“so does $a$”，此处 $a$ 应为 $a_1$，译文已改正。]由主体归约，有
   $Gamma tack M_2 : tau$。由 #sf[F] 中的进展性，要么 $M_2$ 可以 $beta delta$-归约，从而由正向模拟（引理 21）$a_1$ 也可以归约；要么 $M_2$ 是一个值，其擦除 $a_1$ 也是值（由观察可知）。
 
   _主体归约_：设 $a_1 --> a_2$。由逆向模拟（引理 22），存在项 $M_2$ 使得 $M_1 -->_iota^* -->_(beta delta) M_2$
@@ -846,8 +846,8 @@ $iota$-归约的终止性间接地由 System #sf[F] 中归约的终止性得出�
 
 例如，Crétin 和 Rémy (2012) 为 System $sans(F)_eta$ 加入了对 retyping function 的抽象，同时约束类型系统以保持类型擦除语义。
 
-对于以小步风格给出的语义，双模拟是证明编译保持语义的标准技术。例如，#link("http://compcert.inria.fr/")[CompCert] 项目（Leroy, 2006）就_大量_使用它，借助 Coq
-证明助手证明从 C 到汇编代码的编译器的正确性。从 C 到汇编代码的编译被分解为一系列变换，依次经过十几个中间语言；然后用双模拟技术证明每个变换都是保持语义的。
+对于以小步风格给出的语义，互模拟是证明编译保持语义的标准技术。例如，#link("http://compcert.inria.fr/")[CompCert] 项目（Leroy, 2006）就_大量_使用它，借助 Coq
+证明助手证明从 C 到汇编代码的编译器的正确性。从 C 到汇编代码的编译被分解为一系列变换，依次经过十几个中间语言；然后用互模拟技术证明每个变换都是保持语义的。
 
 == 多态与引用
 
@@ -894,7 +894,7 @@ $
 $
 因此，主体归约的上下文情形失效了。
 
-$Lambda alpha. ell$ 的类型推导需要一个形如 $ell : tau$ 的存储类型 $Sigma$，以及如下形式的推导（按下文第 4.5.2 节给出的规则 #rule-name("Loc")）：
+$Lambda alpha. ell$ 的类型推导需要一个形如 $ell : tau$ 的存储定型 $Sigma$，以及如下形式的推导（按下文第 4.5.2 节给出的规则 #rule-name("Loc")）：
 #rules(rule(name: "Tabs", $Sigma, alpha tack ell : sans("ref") tau$,
   $Sigma tack Lambda alpha. ell : forall alpha. sans("ref") tau$))
 然而，类型上下文 $Sigma, alpha$ 是非良构的，因为 $alpha$ 在 $Sigma$ 中自由出现。良构的前提应当更早地绑定 $alpha$，如 $alpha, Sigma tack ell : sans("ref") tau$，但那样就无法应用规则 #rule-name("Tabs")。
@@ -904,9 +904,9 @@ $Lambda alpha. ell$ 的类型推导需要一个形如 $ell : tau$ 的存储类�
   $emptyset tack Lambda alpha. sans("ref") tau space V : forall alpha. sans("ref") tau$))
 表达式 $Lambda alpha. ell$ 被正确地拒绝为类型错误，所以 $Lambda alpha. sans("ref") tau space V$ 也应当被拒绝。对这个错误的修正可以概括为下面这句颇为玄妙的口号：
 #block(inset: (left: 2em, right: 2em, y: 0.5em))[
-  _如果一个类型变量可能在项求值后出现在存储类型中，就不能对它进行抽象。_
+  _如果一个类型变量可能在项求值后出现在存储定型中，就不能对它进行抽象。_
 ]
-我们的例子中发生的正是这种情况：出现在 $V$ 的类型中的类型变量 $alpha$，在 $sans("ref") tau space V$ 的外面被抽象了。当 $sans("ref") tau space V$ 归约时，$alpha -> alpha$ 成为新位置 $ell$ 的类型，出现在新的存储类型中。道理是清楚了，但_如何_落实这一口号呢？
+我们的例子中发生的正是这种情况：出现在 $V$ 的类型中的类型变量 $alpha$，在 $sans("ref") tau space V$ 的外面被抽象了。当 $sans("ref") tau space V$ 归约时，$alpha -> alpha$ 成为新位置 $ell$ 的类型，出现在新的存储定型中。道理是清楚了，但_如何_落实这一口号呢？
 
 在 ML 的背景下，历史上曾采用过许多相当复杂的方法：参见 Leroy (1992) 的综述。后来 Wright (1995) 提出了一个出奇简单的解决方案，称为_值限制_：只有_值形式_才可作为类型抽象的体。
 #rules(
@@ -919,7 +919,7 @@ $Lambda alpha. ell$ 的类型推导需要一个形如 $ell : tau$ 的存储类�
 
 格局 $M slash mu$ 是内存 $mu$ 中的表达式 $M$。直观上，内存可以看作一个递归的、可扩展的可变记录。格局 $M slash mu$
 可以看作（值的）递归定义 $sans("let rec") space m : Sigma = mu sans("in") [overline(ell) |-> m. overline(ell)] M$，其中 $Sigma$
-是 $mu$ 的存储类型。存储的类型规则与这一观点是一致的。例如，引用的分配是如下形式的归约#footnote[译注　原文下式中新存储写作 $mu, ell |-> v$（小写 $v$），译文改为 $V$；前文代换原文写作 $[overline(ell |-> m. ell)]$，译文记为 $[overline(ell) |-> m. overline(ell)]$。]：
+是 $mu$ 的存储定型。存储的类型规则与这一观点是一致的。例如，引用的分配是如下形式的归约#footnote[译注　原文下式中新存储写作 $mu, ell |-> v$（小写 $v$），译文改为 $V$；前文代换原文写作 $[overline(ell |-> m. ell)]$，译文记为 $[overline(ell) |-> m. overline(ell)]$。]：
 $
   & sans("let rec") space m : Sigma && space = mu && quad sans("in") E[sans("ref") tau space V] \
   --> quad & sans("let rec") space m : Sigma, ell : tau && space = mu, ell |-> V && quad sans("in") E[m. ell]
@@ -934,7 +934,7 @@ $
   rule(name: "Store", $forall ell in dom(mu), quad arrow(alpha), Sigma, emptyset tack mu(ell) : Sigma(ell)$,
     $arrow(alpha) tack mu : Sigma$),
 )
-这里的闭格局不含自由项变量，因此其类型环境只含类型变量。归约过程中从不引入新的类型变量。这些类型变量可能在归约过程中进入存储类型，因此它们被放在存储类型前面，不能被泛化。
+这里的闭格局不含自由项变量，因此其类型环境只含类型变量。归约过程中从不引入新的类型变量。这些类型变量可能在归约过程中进入存储定型，因此它们被放在存储定型前面，不能被泛化。
 
 判断现在具有形式 $arrow(alpha), Sigma, Gamma tack M : tau$，尽管我们可以把 $arrow(alpha), Sigma, Gamma$ 整体看作一个类型上下文 $Gamma'$。对于位置，我们需要一条新的上下文构成规则：
 #rules(rule(name: "WfEnvLoc", $tack Gamma$, $Gamma tack tau$, $ell in.not dom(Gamma)$,
@@ -1018,13 +1018,13 @@ ML 定义背后的思想，是对简单类型 $lambda$-演算作一个小的扩�
 $a_1$ 的多次出现提取出来，写成 let 绑定形式 $sans("let") x = a_1 sans("in") a_2$，从而避免代码重复。
 
 简单类型 $lambda$-演算的表达式用一个原始的 let 绑定加以扩展，这也可以看作是对源程序中某些可约式
-$(lambda x. a_2) space a_1$ 加以标注的一种方式。这实际上为 Damas 和 Milner 的类型系统提供了一个简单的直观：_一个闭项具有类型 $tau$，当且仅当它的_ #text(style: "normal")[let-范式]#emph[在简单类型 $lambda$-演算中具有类型 $tau$。]一个项的 let-范式是通过在任意上下文中反复应用如下重写规则得到的：
+$(lambda x. a_2) space a_1$ 加以标注的一种方式。这实际上为 Damas 和 Milner 的类型系统提供了一个简单的直观：_一个闭项具有类型 $tau$，当且仅当它的_ #text(style: "normal")[let-正规形]#emph[在简单类型 $lambda$-演算中具有类型 $tau$。]一个项的 let-正规形是通过在任意上下文中反复应用如下重写规则得到的：
 $ sans("let") x = a_1 sans("in") a_2 quad --> quad a_1; [x |-> a_1] a_2 $
 注意我们使用以 $a_1$ 开头的顺序组合，而不只是 $[x |-> a_1] a_2$。这是为了在 $x$ 不在 $a_2$ 中自由出现的病态情形下也要求 $a_1$ 良类型。如果我们排除这种病态情形（_例如_良构性可以要求 $x$ 总在 $a_2$ 中出现），那么就可以使用更直观的重写规则：
 $ sans("let") x = a_1 sans("in") a_2 quad --> quad [x |-> a_1] a_2 $
-这一直观提示了类型检查和类型推断算法。然而，这些算法_不实用_，因为它们具有_内在的_指数复杂度；而且分离编译也使归约到 let-范式无法进行。
+这一直观提示了类型检查和类型推断算法。然而，这些算法_不实用_，因为它们具有_内在的_指数复杂度；而且分离编译也使归约到 let-正规形无法进行。
 
-下面，我们研究 Damas 和 Milner 类型系统的一个直接表述，它不涉及 let-范式。它是_实用的_：它能导出一个高效的类型推断算法（见第 9 章）；并且它支持分离编译。
+下面，我们研究 Damas 和 Milner 类型系统的一个直接表述，它不涉及 let-正规形。它是_实用的_：它能导出一个高效的类型推断算法（见第 9 章）；并且它支持分离编译。
 
 === 定义
 
@@ -1032,15 +1032,15 @@ $ sans("let") x = a_1 sans("in") a_2 quad --> quad [x |-> a_1] a_2 $
 $ a ::= #old($x | c | lambda x. a | a space a$) | #text(fill: blue, $sans("let") x = a sans("in") a$) | dots $
 _let_ 构造不再是 $beta$-可约式的语法糖，而是一个将被专门定型的原始形式。
 
-类型语言介于简单类型 $lambda$-演算与 System #sf[F] 之间；它分层为_类型_和_类型模式_。_类型_的语法就是简单类型
-$lambda$-演算的语法，但引入了一个单独的_类型模式_类别：
+类型语言介于简单类型 $lambda$-演算与 System #sf[F] 之间；它分层为_类型_和_类型方案_。_类型_的语法就是简单类型
+$lambda$-演算的语法，但引入了一个单独的_类型方案_类别：
 $ tau ::= alpha | tau -> tau | dots #h(5em) sigma ::= tau | forall alpha. sigma $
-所有量词都必须出现在_前束位置_，因此类型模式的表达力不如 System-#sf[F] 的类型。我们常用
-$forall arrow(alpha). tau$ 简写 $forall alpha_1. dots forall alpha_n. tau$。把 ML 看作 System #sf[F] 的子集时，应当把_类型模式_视为基本的类型概念，而_类型_只是其子集。
+所有量词都必须出现在_前束位置_，因此类型方案的表达力不如 System-#sf[F] 的类型。我们常用
+$forall arrow(alpha). tau$ 简写 $forall alpha_1. dots forall alpha_n. tau$。把 ML 看作 System #sf[F] 的子集时，应当把_类型方案_视为基本的类型概念，而_类型_只是其子集。
 
-ML 的类型上下文 $Gamma$ 把程序变量绑定到_类型模式_。在隐式类型的表述中，类型变量通常是隐式引入的，不属于 $Gamma$。不过，我们下面保留一个等价的表述，其中类型变量在 $Gamma$ 中声明。判断现在具有形式 $Gamma tack a : sigma$。类型构成类型模式的一个子集，因此类型环境和判断中也可以包含类型。
+ML 的类型上下文 $Gamma$ 把程序变量绑定到_类型方案_。在隐式类型的表述中，类型变量通常是隐式引入的，不属于 $Gamma$。不过，我们下面保留一个等价的表述，其中类型变量在 $Gamma$ 中声明。判断现在具有形式 $Gamma tack a : sigma$。类型构成类型方案的一个子集，因此类型环境和判断中也可以包含类型。
 
-#sf[ML] 的标准的、非语法制导的表述见#ref(<fig-ml>)。规则 #rule-name("Let") 把一个类型模式移入环境，#rule-name("Var") 可以利用它。规则 #rule-name("Abs") 和 #rule-name("App") 不变。_$lambda$-约束变量获得单态类型。_规则 #rule-name("Gen")
+#sf[ML] 的标准的、非语法制导的表述见#ref(<fig-ml>)。规则 #rule-name("Let") 把一个类型方案移入环境，#rule-name("Var") 可以利用它。规则 #rule-name("Abs") 和 #rule-name("App") 不变。_$lambda$-绑定变量获得单态类型。_规则 #rule-name("Gen")
 和 #rule-name("Inst") 与隐式类型 System #sf[F] 中一样，只是_类型变量用单态类型实例化。_
 
 #fig(caption: [#sf[ML] 的类型规则])[
@@ -1089,16 +1089,16 @@ System #sf[F] 项的一个子集，其类型擦除与 #sf[ML] 的项一致。这
 $
   M in italic(e) sans("ML") ::= x | c | lambda x : #text(fill: blue, $tau$). M | M space M | #text(fill: blue, $Lambda alpha.$) M | M space #text(fill: blue, $tau$) | sans("let") x : #text(fill: blue, $sigma$) = M sans("in") M dots
 $
-其中 $tau$ 和 $sigma$ 是 #sf[ML] 的类型和类型模式，而不是任意的 System-#sf[F] 类型。显式类型项的类型规则见#ref(<fig-eml>)。
+其中 $tau$ 和 $sigma$ 是 #sf[ML] 的类型和类型方案，而不是任意的 System-#sf[F] 类型。显式类型项的类型规则见#ref(<fig-eml>)。
 
 它们是 System-#sf[F] 的类型规则在 #sf[ML] 的项和类型上的限制。因此，若 $Gamma tack_(italic(e) sans("ML")) M : sigma$，则 $Gamma tack_sans(F) M : sigma$。特别地，#sf[ML] 的显式类型项具有唯一的类型推导——实际上具有唯一的类型——就像在
 System-#sf[F] 中一样。
 
 遗憾的是，反过来并不成立——即使假定 $M$ 在语法上属于 #sf[ML]、并且 $Gamma$ 和 $sigma$ 在 $italic(e) sans("ML")$
-中良构，也是如此。因此，关系 $tack_(italic(e) sans("ML"))$ 不能定义为 $tack_sans(F)$ 在 #sf[ML] 环境、项和类型模式上的限制。
+中良构，也是如此。因此，关系 $tack_(italic(e) sans("ML"))$ 不能定义为 $tack_sans(F)$ 在 #sf[ML] 环境、项和类型方案上的限制。
 
 #exercise(id: "eml")[
-  找一个在语法上属于 $italic(e) sans("ML")$ 的项 $M$ 和一个类型模式 $sigma$，使得 $Gamma tack_sans(F) M : sigma$ 成立但 $Gamma tack_(italic(e) sans("ML")) M : sigma$ 不成立。
+  找一个在语法上属于 $italic(e) sans("ML")$ 的项 $M$ 和一个类型方案 $sigma$，使得 $Gamma tack_sans(F) M : sigma$ 成立但 $Gamma tack_(italic(e) sans("ML")) M : sigma$ 不成立。
 ]
 
 #fig(caption: [$italic(e) sans("ML")$（显式类型 #sf[ML]）的类型规则#footnote[译注　原文规则 eML-Let 结论中的标注写作 $sigma$，应为 $sigma_1$。]])[
@@ -1147,13 +1147,13 @@ $
   Q & ::= x space arrow(tau) | c space arrow(tau) | Q space Q | lambda x : tau. Q | sans("let") x : sigma = N sans("in") Q
 $
 其中 $tau$ 取遍简单类型，变量或常量出现时都必须完全实例化。#footnote[译注　原书文法漏列了常量 $c$ 的分支，见#ref(<fig-xml>) 的 #rule-name("xML-CstInst") 规则。原文此句作“所有类型变量都被完全实例化”，按下文所指应为（项）变量的出现，译文按此译出。]也就是说，我们要求 $x space arrow(tau)$ 中
-$arrow(tau)$ 的元数等于赋给变量 $x$ 的类型模式 $forall arrow(alpha). tau$ 中 $arrow(alpha)$ 的元数。特别地，所有
+$arrow(tau)$ 的元数等于赋给变量 $x$ 的类型方案 $forall arrow(alpha). tau$ 中 $arrow(alpha)$ 的元数。特别地，所有
 $Q$-项都用简单类型定型。
 
 把 $italic(e) sans("ML")$ 的类型规则（#ref(<fig-eml>)）特化到 $italic(x) sans("ML")$ 的语法上，就得到#ref(<fig-xml>) 中
 $italic(x) sans("ML")$ 的类型规则。按构造，$italic(x) sans("ML")$ 的项是 $italic(e) sans("ML")$ 项的一个语法子集。按构造，我们还有：若 $Gamma tack_(italic(x) sans("ML")) M : sigma$，则 $Gamma tack_(italic(e) sans("ML")) M : sigma$。
 
-#fig(caption: [ML 推导的规范化])[
+#fig(caption: [ML 推导的正规化])[
   #rules(
     rule(name: "norm-Var", $forall arrow(alpha). tau = Gamma(x)$,
       $Gamma tack x : forall arrow(alpha). tau => Lambda arrow(alpha). x space arrow(alpha)$),
@@ -1176,17 +1176,17 @@ $italic(x) sans("ML")$ 的类型规则。按构造，$italic(x) sans("ML")$ 的�
   )
 ] <fig-norm>
 
-反过来，我们希望证明：$italic(e) sans("ML")$ 中任何可定型的项 $M$ 都可以映射到 $italic(x) sans("ML")$ 中一个具有相同类型擦除的可定型项 $N$。为此，我们在#ref(<fig-norm>) 中用推理规则定义一个规范化判断 $Gamma tack M : sigma => N$，它也可以读作一个执行如下操作的算法：
-- 按照变量的类型模式所量化的变量数，对每次变量出现进行类型 $eta$-展开（规则 #rule-name("norm-Var")）。这样，每次项变量出现都被完全实例化，得到单态类型。#footnote[译注　原文此处的规则名写作 #rule-name("Var")（下一条写作 #rule-name("Tapp")），指#ref(<fig-norm>) 中的 #rule-name("norm-Var") 与 #rule-name("norm-Tapp")；原文又说“每次类型变量出现”（every occurrence of a type variable）都被完全特化，按上下文应为项变量，译文已改正。]
+反过来，我们希望证明：$italic(e) sans("ML")$ 中任何可定型的项 $M$ 都可以映射到 $italic(x) sans("ML")$ 中一个具有相同类型擦除的可定型项 $N$。为此，我们在#ref(<fig-norm>) 中用推理规则定义一个正规化判断 $Gamma tack M : sigma => N$，它也可以读作一个执行如下操作的算法：
+- 按照变量的类型方案所量化的变量数，对每次变量出现进行类型 $eta$-展开（规则 #rule-name("norm-Var")）。这样，每次项变量出现都被完全实例化，得到单态类型。#footnote[译注　原文此处的规则名写作 #rule-name("Var")（下一条写作 #rule-name("Tapp")），指#ref(<fig-norm>) 中的 #rule-name("norm-Var") 与 #rule-name("norm-Tapp")；原文又说“每次类型变量出现”（every occurrence of a type variable）都被完全特化，按上下文应为项变量，译文已改正。]
 - 强 $iota$-归约，_即_类型 $beta$-归约（规则 #rule-name("norm-Tapp")）：这消去类型抽象的类型应用。结果是，elaboration 得到的项不含任何 $iota$-可约式。
 
 这一翻译沿 $italic(e) sans("ML")$ 中的类型推导进行，因此对每个可定型的 $italic(e) sans("ML")$ 项都有定义。形式上，若
 $Gamma tack_(italic(e) sans("ML")) M : sigma$ 成立，则存在 $N$ 使 $Gamma tack M : sigma => N$ 成立。证明是对 $M$ 进行归纳，所有情形都是显然的。
 
-此外，若 $Gamma tack M : sigma => N$ 成立，则 $Gamma tack_(italic(x) sans("ML")) N : sigma$，并且 $M$ 和 $N$ 具有相同的擦除。#footnote[译注　原文在这一前提中省略了规范化结果 $N$。]证明同样是对 $M$ 进行归纳。擦除的保持是直接的。$N$ 的良类型性中仅有的非显然情形是
+此外，若 $Gamma tack M : sigma => N$ 成立，则 $Gamma tack_(italic(x) sans("ML")) N : sigma$，并且 $M$ 和 $N$ 具有相同的擦除。#footnote[译注　原文在这一前提中省略了正规化结果 $N$。]证明同样是对 $M$ 进行归纳。擦除的保持是直接的。$N$ 的良类型性中仅有的非显然情形是
 #rule-name("norm-Tapp")（它执行强 $iota$-归约并使用类型代换（引理 17））和 #rule-name("norm-Let")（它把类型抽象外提）。
 
-另一种看待项的规范化的方式，是把它看作对类型推导的重写：使所有 #rule-name("Inst") 的应用紧跟在 #rule-name("Var")
+另一种看待项的正规化的方式，是把它看作对类型推导的重写：使所有 #rule-name("Inst") 的应用紧跟在 #rule-name("Var")
 之后，所有 #rule-name("Gen") 的应用紧接在规则 #rule-name("Let") 之上或位于推导的底部——这正是 $italic(x) sans("ML")$
 项的文法所要求的，其中 $Q$-项只能具有单态类型。
 
@@ -1207,8 +1207,8 @@ $Gamma tack_(italic(e) sans("ML")) M : sigma$ 成立，则存在 $N$ 使 $Gamma 
   )
 ] <fig-sdml>
 
-总之，$italic(e) sans("ML")$ 中的每个良类型项都可以规范化为一个具有相同类型擦除的 $italic(x) sans("ML")$ 项。通过丢弃
-$italic(x) sans("ML")$ 项中的类型信息，我们就得到了隐式类型 #sf[ML] 的一个语法制导表述，称为 $italic(s) sans("ML")$：#footnote[译注　原文此处重复了带显式类型抽象的 #rule-name("xML-Tabs")。取类型擦除后得到下列泛化规则：在推导根部，如果目标类型模式带有前缀量词，就用这条规则引入这些量词。]
+总之，$italic(e) sans("ML")$ 中的每个良类型项都可以正规化为一个具有相同类型擦除的 $italic(x) sans("ML")$ 项。通过丢弃
+$italic(x) sans("ML")$ 项中的类型信息，我们就得到了隐式类型 #sf[ML] 的一个语法制导表述，称为 $italic(s) sans("ML")$：#footnote[译注　原文此处重复了带显式类型抽象的 #rule-name("xML-Tabs")。取类型擦除后得到下列泛化规则：在推导根部，如果目标类型方案带有前缀量词，就用这条规则引入这些量词。]
 #rules(
   rule(name: "sml-Gen", $Gamma, arrow(alpha) tack a : tau$, $Gamma tack a : forall arrow(alpha). tau$),
   rule(name: "sml-Abs", $Gamma, x : tau_0 tack a : tau$, $Gamma tack lambda x. a : tau_0 -> tau$),
@@ -1248,11 +1248,11 @@ Pottier and Rémy, 2005）。
 
 为了在 #sf[ML] 中建立主体归约，设 $a_1$ 是一个隐式类型的 #sf[ML] 项，使得 $arrow(alpha) tack_sans("ML") a_1 : sigma$
 和 $a_1 --> a_2$ 都成立。存在一个显式类型的项 $M_1$ 使得 $arrow(alpha) tack_(italic(e) sans("ML")) M_1 : sigma$ 且
-$ceil(M_1) = a_1$。通过规范化，我们可以把 $M_1$ elaborate 为 $italic(x) sans("ML")$ 中的一个项 $N_1$，使得
+$ceil(M_1) = a_1$。通过正规化，我们可以把 $M_1$ elaborate 为 $italic(x) sans("ML")$ 中的一个项 $N_1$，使得
 $arrow(alpha) tack_(italic(x) sans("ML")) N_1 : sigma$ 且 $ceil(N_1) = ceil(M_1)$。此外，$N_1$ 按构造是
-$iota$-范式。由于 $italic(x) sans("ML")$ 是 System #sf[F] 的子集，有 $arrow(alpha) tack_sans(F) N_1 : sigma$。由
+$iota$-正规形。由于 $italic(x) sans("ML")$ 是 System #sf[F] 的子集，有 $arrow(alpha) tack_sans(F) N_1 : sigma$。由
 System #sf[F] 中的逆向模拟（引理 22），存在 #sf[F] 中一个类型擦除为 $a_2$ 的 $N_2$，使得 $N_1 -->_beta N_2$（因为
-$N_1$ 是 $iota$-范式）。我们在下面证明，对 $N_2$ 施行零步或多步强 $iota$-归约，可以得到 $italic(x) sans("ML")$ 中的一个项 $M_2$，使得
+$N_1$ 是 $iota$-正规形）。我们在下面证明，对 $N_2$ 施行零步或多步强 $iota$-归约，可以得到 $italic(x) sans("ML")$ 中的一个项 $M_2$，使得
 $arrow(alpha) tack_(italic(x) sans("ML")) M_2 : sigma$#footnote[译注　原文此处及下一段中该判断的主体均误作 $N_2$，应为 $M_2$。]。因此有 $arrow(alpha) tack_(italic(e) sans("ML")) M_2 : sigma$，又因为 $M_2$ 的类型擦除就是 $N_2$ 的，_即_ $a_2$，所以有 $arrow(alpha) tack_sans("ML") a_2 : sigma$，符合预期。
 
 剩下要检查的是：给定一个使 $Gamma tack_(italic(x) sans("ML")) N_1 : sigma$ 且 $N_1 -->_beta N_2$ 的项 $N_1$，存在
@@ -1264,9 +1264,9 @@ $ (lambda x : tau. Q) space V --> [x |-> V] Q $
 $ sans("let") x : forall arrow(alpha). tau = V sans("in") Q --> [x |-> V] Q $
 那么 $Q$ 中 $x$ 的出现（形如 $x space arrow(tau)$）就变成 $V space arrow(tau)$，并可能含有 $iota$-可约式——而这在
 $italic(x) sans("ML")$ 中是不允许的。幸运的是，$V$ 必定具有形式 $Lambda arrow(alpha). V'$，其中 $arrow(alpha)$ 的元数等于 $arrow(tau)$ 的元数。因此，我们可以立即执行一系列 $iota$-归约，把项带回 $italic(x) sans("ML")$ 中并处于
-$iota$-范式。然而要注意，这个 $iota$-可约式一般不在传值调用的求值上下文中。事实上，$x$ 可能出现在 $Q$ 中的某个抽象之下#footnote[译注　原文作“$M$ 中的某个抽象之下”；上式中并无 $M$，应为 $Q$。]。因此，这是一个强归约步骤。
+$iota$-正规形。然而要注意，这个 $iota$-可约式一般不在按值调用的求值上下文中。事实上，$x$ 可能出现在 $Q$ 中的某个抽象之下#footnote[译注　原文作“$M$ 中的某个抽象之下”；上式中并无 $M$，应为 $Q$。]。因此，这是一个强归约步骤。
 
-要完成类型保持部分的证明，还需验证强 $iota$-归约保持类型。这是一个容易的辅助证明——但它不是主体归约的推论，因为我们只对传值调用求值上下文中的归约证明了主体归约。
+要完成类型保持部分的证明，还需验证强 $iota$-归约保持类型。这是一个容易的辅助证明——但它不是主体归约的推论，因为我们只对按值调用求值上下文中的归约证明了主体归约。
 
 #pagebreak(weak: true)
 == 省略的证明与习题解答
@@ -1450,7 +1450,7 @@ _情形 $M$ 为 $M_1 space M_2$ 或 $M$ 为 $M_1 space tau_1$_：直接。
 
 _情形 $(Lambda alpha. V) space tau -->_iota [alpha |-> tau] V$_：$M$ 和 $M'$ 都擦除为 $ceil(V)$。#footnote[译注　原文此情形写作 $(Lambda(alpha) space M_0) space tau -->_iota M_0[tau slash alpha]$，擦除为 $ceil(M_0)$；译文按 $iota_v$ 规则及本书的代换记号改写。]
 
-_情形 $(lambda x : tau_0. M_1) space V_2 -->_beta [x |-> V_2] M_1$_：此时 $M$ 擦除为 $(lambda x. ceil(M_1)) space ceil(V_2)$，它归约到 $[x |-> ceil(V_2)] ceil(M_1)$，这正是 $M'$ 的擦除。#footnote[译注　这里按第 4.2.2 节的传值调用规则书写。原文还将擦除后的实参误作 $ceil(M_1)$。]
+_情形 $(lambda x : tau_0. M_1) space V_2 -->_beta [x |-> V_2] M_1$_：此时 $M$ 擦除为 $(lambda x. ceil(M_1)) space ceil(V_2)$，它归约到 $[x |-> ceil(V_2)] ceil(M_1)$，这正是 $M'$ 的擦除。#footnote[译注　这里按第 4.2.2 节的按值调用规则书写。原文还将擦除后的实参误作 $ceil(M_1)$。]
 
 _情形 $sans("proj")_i space tau_1 space tau_2 space (V_1, V_2) -->_delta V_i$_：结论由关于 $delta$-规则的假设得出。
 
@@ -1459,25 +1459,25 @@ _情形 $M$ 为 $E[N]$、$M'$ 为 $E[N']$ 且 $N -->_z N'$_：由归纳假设，
 #proofsec("proof-inv-erasure-val")[引理 25 的证明]
 
 _情形 $v$ 为 $lambda x. a_1$_：由类型擦除的反演，$M$ 具有形式 $cal(R)[lambda x : tau_0. M_1]$，其中 $ceil(M_1)$ 是
-$a_1$。由于 $cal(R)$ 是 $iota$-范式，它具有形式 $Lambda overline(alpha). [thin] space overline(tau)$。由于
+$a_1$。由于 $cal(R)$ 是 $iota$-正规形，它具有形式 $Lambda overline(alpha). [thin] space overline(tau)$。由于
 $lambda x : tau_0. M_1$ 具有箭头类型#footnote[译注　原文作“is an arrow type”（是箭头类型）。原文本情形中的标注类型写作 $tau$，译文改记为 $tau_0$，与引理 25 的陈述一致，并避免与 $overline(tau)$ 混淆。]，$overline(tau)$ 必定为空。
 
-_情形 $v$ 为部分应用 $c space v_1 dots space v_n$_：#footnote[译注　原文此情形“对 $n$ 归纳”；但需要对 $M_1$、$M_2$ 应用归纳假设，故译文改为沿用对 $M$ 的结构归纳。原文的后续论证为：$cal(R)_1$ 处于求值上下文中故为 $iota$-范式；由 $c$ 的元数，$M_1$ 的类型是箭头类型，故 $macron(tau)_1$ 为空；由于它被应用于 $M_2$，也不能是类型抽象，故 $cal(R)_1$ 为空；由归纳假设 $M_2$ 是值 $V_n$。其中“由元数得 $macron(tau)_1$ 为空”在尚未传入项实参时不成立，译文改为分两种情况讨论（必要时把 $macron(tau)_1$ 并入 $c$ 的类型实参），并补充了 $M_1$、$M_2$ 为 $iota$-范式的理由。]我们沿用对 $M$ 的结构归纳，证明此时 $V$ 是
-$cal(R)[c space arrow(tau) space V_1 dots space V_n]$，且 $ceil(V_i) = v_i$。若 $n$ 为零，由类型擦除的反演，$M$ 具有形式 $cal(R)[c]$，符合预期。否则，由类型擦除的反演，$M$ 是一个应用 $cal(R)_n [M_1 space M_2]$，其中 $ceil(M_1)$ 是部分应用 $c space v_1 dots space v_(n-1)$，$ceil(M_2)$ 是 $v_n$。由于 $M$ 是 $iota$-范式，函数位置上的 $M_1$ 也是 $iota$-范式。由归纳假设，$M_1$ 是一个值，具有形式
-$cal(R)_1 [c space arrow(tau) space V_1 dots space V_(n-1)]$，且 $ceil(V_i) = v_i$。$cal(R)_1$ 也处于 $iota$-范式，形如 $Lambda macron(alpha)_1. [thin] space macron(tau)_1$。$M_1$ 应用于 $M_2$，必须具有箭头类型，故 $macron(alpha)_1$ 为空。若已经传入项实参，由 $c$ 的元数可知，该部分应用具有箭头类型，不能再接类型实参。若尚未传入项实参，则可将 $macron(tau)_1$ 并入 $c$ 的类型实参序列。因此可取 $cal(R)_1$ 为空。此时 $M_1$ 已是值，故实参 $M_2$ 也处于 $iota$-范式。再对 $M_2$ 应用归纳假设，得到它是一个值 $V_n$。从而 $M$ 具有所需的形式
+_情形 $v$ 为部分应用 $c space v_1 dots space v_n$_：#footnote[译注　原文此情形“对 $n$ 归纳”；但需要对 $M_1$、$M_2$ 应用归纳假设，故译文改为沿用对 $M$ 的结构归纳。原文的后续论证为：$cal(R)_1$ 处于求值上下文中故为 $iota$-正规形；由 $c$ 的元数，$M_1$ 的类型是箭头类型，故 $macron(tau)_1$ 为空；由于它被应用于 $M_2$，也不能是类型抽象，故 $cal(R)_1$ 为空；由归纳假设 $M_2$ 是值 $V_n$。其中“由元数得 $macron(tau)_1$ 为空”在尚未传入项实参时不成立，译文改为分两种情况讨论（必要时把 $macron(tau)_1$ 并入 $c$ 的类型实参），并补充了 $M_1$、$M_2$ 为 $iota$-正规形的理由。]我们沿用对 $M$ 的结构归纳，证明此时 $V$ 是
+$cal(R)[c space arrow(tau) space V_1 dots space V_n]$，且 $ceil(V_i) = v_i$。若 $n$ 为零，由类型擦除的反演，$M$ 具有形式 $cal(R)[c]$，符合预期。否则，由类型擦除的反演，$M$ 是一个应用 $cal(R)_n [M_1 space M_2]$，其中 $ceil(M_1)$ 是部分应用 $c space v_1 dots space v_(n-1)$，$ceil(M_2)$ 是 $v_n$。由于 $M$ 是 $iota$-正规形，函数位置上的 $M_1$ 也是 $iota$-正规形。由归纳假设，$M_1$ 是一个值，具有形式
+$cal(R)_1 [c space arrow(tau) space V_1 dots space V_(n-1)]$，且 $ceil(V_i) = v_i$。$cal(R)_1$ 也处于 $iota$-正规形，形如 $Lambda macron(alpha)_1. [thin] space macron(tau)_1$。$M_1$ 应用于 $M_2$，必须具有箭头类型，故 $macron(alpha)_1$ 为空。若已经传入项实参，由 $c$ 的元数可知，该部分应用具有箭头类型，不能再接类型实参。若尚未传入项实参，则可将 $macron(tau)_1$ 并入 $c$ 的类型实参序列。因此可取 $cal(R)_1$ 为空。此时 $M_1$ 已是值，故实参 $M_2$ 也处于 $iota$-正规形。再对 $M_2$ 应用归纳假设，得到它是一个值 $V_n$。从而 $M$ 具有所需的形式
 $cal(R)_n [c space arrow(tau) space V_1 dots space V_(n-1) space V_n]$。
 
 #proofsec("proof-cor-erasure")[推论 26 的证明]
 
 由引理 24，$M$ 具有形式 $cal(R)[M_0 space M_2]$#footnote[译注　原文此句把 $ceil(M_0)$ 和 $ceil(M_2)$ 都称为值 $v$，译文按两者在应用中的位置分别说明。]，其中 $ceil(M_0)$ 是函数位置上的值——要么是 $lambda x. a_1$，要么是部分应用 $c space v_1 dots space v_(n-1)$——而 $ceil(M_2)$ 是实参位置上的值（第一种情形中的 $v$ 或第二种情形中的 $v_n$）。由于 $cal(R)$ 是求值上下文，$M_0 space M_2$ 处于
-$iota$-范式。由于 $[thin] space M_2$ 是求值上下文，$M_0$ 处于 $iota$-范式。由引理 25，$M_0$ 是一个值 $V_0$。由于
-$V_0 space [thin]$ 是求值上下文，$M_2$ 处于 $iota$-范式。由引理 25，它必定是一个值 $V$#footnote[译注　原文误作 $V_0$，与函数部分的值重名。]。
+$iota$-正规形。由于 $[thin] space M_2$ 是求值上下文，$M_0$ 处于 $iota$-正规形。由引理 25，$M_0$ 是一个值 $V_0$。由于
+$V_0 space [thin]$ 是求值上下文，$M_2$ 处于 $iota$-正规形。由引理 25，它必定是一个值 $V$#footnote[译注　原文误作 $V_0$，与函数部分的值重名。]。
 
 此外，由引理 25，$V_0$ 要么是
 - $Lambda overline(alpha). lambda x : tau. M_1$。由于 $V_0$ 处于应用位置，$overline(alpha)$ 实际上必定为空。于是 $M$
   具有形式 $cal(R)[(lambda x : tau. M_1) space V]$，符合预期。
 - $cal(R)_0 [c space arrow(tau) space V_1 dots space V_(n-1)]$。由于 $V_0$ 处于求值上下文中，$cal(R)_0$ 是
-  $iota$-范式，因此具有形式 $Lambda arrow(alpha). [thin] space macron(tau)_0$。由于 $V_0$ 处于应用位置，$arrow(alpha)$ 必定为空。同引理 25 的证明，若 $c$ 已有项实参，则该部分应用具有箭头类型，不能再接类型实参。若尚无项实参，则可将 $macron(tau)_0$ 并入 $arrow(tau)$。因此可取 $macron(tau)_0$ 为空。#footnote[译注　原文此处仅作“由 $d$ 的元数，该应用是部分应用且具有箭头类型，因此 $macron(tau)_0$ 必为空”，其中 $d$ 应为 $c$；且尚无项实参时该论证不成立，译文按引理 25 证明的处理方式改写。]于是，取 $V$
+  $iota$-正规形，因此具有形式 $Lambda arrow(alpha). [thin] space macron(tau)_0$。由于 $V_0$ 处于应用位置，$arrow(alpha)$ 必定为空。同引理 25 的证明，若 $c$ 已有项实参，则该部分应用具有箭头类型，不能再接类型实参。若尚无项实参，则可将 $macron(tau)_0$ 并入 $arrow(tau)$。因此可取 $macron(tau)_0$ 为空。#footnote[译注　原文此处仅作“由 $d$ 的元数，该应用是部分应用且具有箭头类型，因此 $macron(tau)_0$ 必为空”，其中 $d$ 应为 $c$；且尚无项实参时该论证不成立，译文按引理 25 证明的处理方式改写。]于是，取 $V$
   作为 $V_n$，项 $M$ 具有形式 $cal(R)[c space arrow(tau) space V_1 dots space V_n]$，符合预期。
 
 #solution(id: "eml")[

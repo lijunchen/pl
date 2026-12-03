@@ -14,17 +14,17 @@
 
 重载可能只是命名上的便利，允许相似但不同的操作复用同一个标识符。这避免了 name mangling（例如在相似的名字后加上类型信息后缀）：打印函数，如 `print_int`、`print_string` 等；数值运算符，如 `(+)`、`.+` 等；或者数值常量，如 `0`、`0.` 等。在这方面，重载可能有助于模块化。没有重载时，命名规范（包括 name mangling 约定）必须是_全局_已知的，才能避免名字冲突，这破坏了组合性。不遵循特定命名约定的孤立标识符仍可能在独立开发的程序中发生名字冲突，除非完全限定，否则无法一起使用。有了重载，这个问题并不会消失，但可以降到最低——只要重载没有歧义。因此，在某种意义上，重载让人能更抽象地思考：着眼于操作，而不是具体实现。例如，调用 `to_string` 进行转换时，系统会根据参数的类型检查是否有可用的定义。
 
-重载的定义也可以用来提供依赖于类型的函数。也就是说，一个函数可以对所有类型 $tau[alpha]$ 定义，但其实现取决于类型参数 $alpha$ 的具体取值，方法是为不同的类型 $tau[tau_i]$ 提供多个重载定义。例如，一个类型为 $forall alpha. alpha -> sans("string")$ 的封送（marshaling）函数可以对每个基本类型 $alpha$ 执行不同的代码。
+重载的定义也可以用来提供依赖于类型的函数。也就是说，一个函数可以对所有类型 $tau[alpha]$ 定义，但其实现取决于类型参数 $alpha$ 的具体取值，方法是为不同的类型 $tau[tau_i]$ 提供多个重载定义。例如，一个类型为 $forall alpha. alpha -> sans("string")$ 的封送（marshaling）函数可以对每个基类型 $alpha$ 执行不同的代码。
 
-各个重载定义可以是_特设的_，_即_对不同类型彼此毫无关联——也可以只是共享同一个类型模式。例如，`0` 可以表示整数零或空列表，$times$ 可以表示整数乘法或字符串连接。
+各个重载定义可以是_特设的_，_即_对不同类型彼此毫无关联——也可以只是共享同一个类型方案。例如，`0` 可以表示整数零或空列表，$times$ 可以表示整数乘法或字符串连接。
 
-反过来，重载的定义也可以只依赖于_类型结构_（_即_参数是和、积_等等_），从而可以由基本类型上的定义机械地推导出所有类型上的定义。这样的重载函数称为 polytypic function。典型的例子是封送函数，或者像 #sf[Haskell] 的 #link("http://en.wikipedia.org/wiki/QuickCheck")[#sf[QuickCheck]] 工具那样，为任意类型生成随机值。不过，polytypic 定义常常需要在某些特定类型上特化。例如，可以用 polytypic 定义使所有类型都能打印，同时在某些特定类型上定义专门的打印版本。
+反过来，重载的定义也可以只依赖于_类型结构_（_即_参数是和、积_等等_），从而可以由基类型上的定义机械地推导出所有类型上的定义。这样的重载函数称为 polytypic function。典型的例子是封送函数，或者像 #sf[Haskell] 的 #link("http://en.wikipedia.org/wiki/QuickCheck")[#sf[QuickCheck]] 工具那样，为任意类型生成随机值。不过，polytypic 定义常常需要在某些特定类型上特化。例如，可以用 polytypic 定义使所有类型都能打印，同时在某些特定类型上定义专门的打印版本。
 
 === 不同形式的重载
 
 重载有许多变体。它们可以按重载如何被_引入_和_消解_来分类。
 
-分类的第一个要素是对重载定义所加的限制。任意的定义都可以被重载吗？例如，数值可以被重载吗？同一个符号的所有重载定义都是一个共同类型模式的实例吗？这些类型模式是任意的吗？重载定义是原始的（预先存在的）、自动的（由其他定义机械生成的），还是用户定义的？重载定义可以重叠吗？重载定义可以有局部作用域吗？
+分类的第一个要素是对重载定义所加的限制。任意的定义都可以被重载吗？例如，数值可以被重载吗？同一个符号的所有重载定义都是一个共同类型方案的实例吗？这些类型方案是任意的吗？重载定义是原始的（预先存在的）、自动的（由其他定义机械生成的），还是用户定义的？重载定义可以重叠吗？重载定义可以有局部作用域吗？
 
 然而，分类的主要依据仍是消解策略——它也可能间接地约束引入重载的方式。我们区分_静态_和_动态_消解策略。
 
@@ -176,7 +176,7 @@ $tau$ 中。实例定义在所要求的类型上_定义_类的方法：$r$ 是�
 === #sf[Mini Haskell] 的语义
 
 #sf[Mini Haskell] 的语义通过把源程序展开为扩展了记录类型和递归定义的 System #sf[F] 来给出。记录类型作为数据类型提供。它们用于表示字典。记录标签用于编码被重载的标识符 $u$。我们也可以把被重载的符号当作变量使用：这相当于保留一个以被重载符号为索引的变量子集 $x_u$，并把 $u$
-写作 $x_u$ 的简写。我们用字母 $N$ 而不是 $M$ 表示展开后的项，以区别于源项。为方便起见，在 System #sf[F] 中我们把 $=>$ 写作 $->$ 的别名，在参数是表示字典的记录时使用它。目标语言中的类型模式具有#ref(<fig-mh-syntax>) 中描述的形式 $sigma$。注意类型 $T$ 是分层的：它们要么是字典类型
+写作 $x_u$ 的简写。我们用字母 $N$ 而不是 $M$ 表示展开后的项，以区别于源项。为方便起见，在 System #sf[F] 中我们把 $=>$ 写作 $->$ 的别名，在参数是表示字典的记录时使用它。目标语言中的类型方案具有#ref(<fig-mh-syntax>) 中描述的形式 $sigma$。注意类型 $T$ 是分层的：它们要么是字典类型
 $K space tau$，要么是不含字典类型的普通类型 $tau$。
 
 #[*类声明*] 形如 $sans("class") K_1 space alpha, dots K_n space alpha => K space alpha space {rho}$ 的类声明 $H_K$ 的 elaboration 由几个部分组成。首先声明一个用作字典的记录类型，它同时携带方法和_直接_超类的字典。类不需要递归地包含所有子字典：如果 $K_j prec K_i$，那么 $K_i$ 的字典已经包含 $K_j$ 的子字典，#sf[K] 可以通过 $K_i$ 访问它，自己无须再存一份。类定义的行 $rho$ 只列出类的方法。因此，我们用子字典的字段扩展它，并定义记录类型：
@@ -285,16 +285,16 @@ $
 $
 其中 $u_(K'_i)^K$ 是超类字段。局部环境为 $Gamma^h = arrow(beta), z_1 : K_1 space alpha_1, dots z_k : K_k space alpha_k$。若超类字段和方法字段在该实例中的类型分别为 $Q_i$ 和 $tau_j$，则 $Gamma_(arrow(H) arrow(h)), Gamma^h tack q_i : Q_i$，且 $Gamma_(arrow(H) arrow(h)), Gamma^h tack M_j leads N_j : tau_j$。最后，给定程序 $p = arrow(H) space arrow(h) space M$，我们把 $M$ 展开为 $N$，使得 $Gamma_(arrow(H) arrow(h)) tack M leads N : forall macron(alpha). tau$。
 
-注意 $forall macron(alpha). tau$ 是无约束的类型模式。否则，$N$ 可能展开为对字典的抽象，把一个计算变成一个不会被归约的函数，从而不能保持预期的语义。
+注意 $forall macron(alpha). tau$ 是无约束的类型方案。否则，$N$ 可能展开为对字典的抽象，把一个计算变成一个不会被归约的函数，从而不能保持预期的语义。
 
-更一般地，我们必须小心保持源程序的_预期_语义。因此，在传值调用设定中，不能把应用展开为抽象，因为这可能推迟甚至重复求值。我们采用最直接的解决方案，即限制规则 #rule-name("Let")，使得要么 $sigma$ 具有形式 $forall macron(alpha). tau$，要么 $M_1$ 是一个值或变量。
+更一般地，我们必须小心保持源程序的_预期_语义。因此，在按值调用设定中，不能把应用展开为抽象，因为这可能推迟甚至重复求值。我们采用最直接的解决方案，即限制规则 #rule-name("Let")，使得要么 $sigma$ 具有形式 $forall macron(alpha). tau$，要么 $M_1$ 是一个值或变量。
 
-在具有传名调用语义的语言中，应用在需要之前不会被求值，因此在应用前面加一个抽象不应改变 $M_1 space M_2$ 的求值顺序。实际上需要比较：
+在具有按名调用语义的语言中，应用在需要之前不会被求值，因此在应用前面加一个抽象不应改变 $M_1 space M_2$ 的求值顺序。实际上需要比较：
 $
   kl x_1 = lambda y. kl x_2 = V_1 space V_2 ki M_2 ki [x_1 |-> x_1 space q] M_1 && #h(4em) bold((1)) \
   kl x_1 = kl x_2 = lambda y. V_1 space V_2 ki [x_2 |-> x_2 space q] M_2 ki M_1 && #h(4em) bold((2))
 $
-$V_1 space V_2$ 的求值顺序得以保持。然而，#sf[Haskell] 语言是按需调用而不是传名调用！因此，应用像传名调用那样被推迟，但会被共享，只归约一次。应用 $V_1 space V_2$ 在 (1) 中只归约一次，而在 (2) 中，$M_2$ 里 $x_2$ 出现多少次，它就要归约多少次。
+$V_1 space V_2$ 的求值顺序得以保持。然而，#sf[Haskell] 语言是按需调用而不是按名调用！因此，应用像按名调用那样被推迟，但会被共享，只归约一次。应用 $V_1 space V_2$ 在 (1) 中只归约一次，而在 (2) 中，$M_2$ 里 $x_2$ 出现多少次，它就要归约多少次。
 
 如果语言没有副作用，两种情况下的最终结果仍然相同，但在复杂度方面，预期的语义可能已被改变。
 
@@ -355,8 +355,8 @@ elaboration 也受类型环境中可用绑定的驱动。这些绑定可以是�
   _类 #text(style: "normal")[#sf[K]] 的两个实例_
   $sans("inst") forall arrow(beta)_1. space arrow(P)_1 => K space (G_1 space arrow(beta)_1) space {r_1}$
   _与_ $sans("inst") forall arrow(beta)_2. space arrow(P)_2 => K space (G_2 space arrow(beta)_2) space {r_2}$
-  _重叠，如果类型模式 $forall arrow(beta)_1. K space (G_1 space arrow(beta)_1)$ 和 $forall arrow(beta)_2. K space (G_2 space arrow(beta)_2)$ 有共同的实例，_
-  #text(style: "normal")[即] _在当前设定中，如果 $G_1$ 和 $G_2$ 相等。_#footnote[译注　原文中两个实例的类型上下文都写作 $arrow(P)$，类型模式写作 $forall arrow(beta)_1. K space (G_1 space g_1)$ 和 $forall arrow(beta)_2. K space (G_2 space g_2)$。此处把类型上下文分别记作 $arrow(P)_1$、$arrow(P)_2$，并把 $g_1$、$g_2$ 写作相应实例的类型参数 $arrow(beta)_1$、$arrow(beta)_2$。]
+  _重叠，如果类型方案 $forall arrow(beta)_1. K space (G_1 space arrow(beta)_1)$ 和 $forall arrow(beta)_2. K space (G_2 space arrow(beta)_2)$ 有共同的实例，_
+  #text(style: "normal")[即] _在当前设定中，如果 $G_1$ 和 $G_2$ 相等。_#footnote[译注　原文中两个实例的类型上下文都写作 $arrow(P)$，类型方案写作 $forall arrow(beta)_1. K space (G_1 space g_1)$ 和 $forall arrow(beta)_2. K space (G_2 space g_2)$。此处把类型上下文分别记作 $arrow(P)_1$、$arrow(P)_2$，并把 $g_1$、$g_2$ 写作相应实例的类型参数 $arrow(beta)_1$、$arrow(beta)_2$。]
 ]
 
 重叠的实例本身就是不相干的一个来源，因为这意味着对于某个类型 $Q$（属于共同实例），类型为 $Q$ 的字典可能有两种不同的实现。
@@ -389,7 +389,7 @@ $
 
 == Mini-Haskell 的类型推断
 
-我们对 #sf[Mini Haskell] 的表述是显式类型的。由于仍处在类型模式不是一等公民的类 #sf[ML] 类型系统之内，可以省略一部分类型信息。但能省略多少？类声明既定义了字典的结构——一个记录类型定义及其访问函数——又定义了被重载符号的类型模式。由于类 ML 的类型推断无法推断这些重载符号的类型模式，类声明必须保持显式。实例定义被转换为递归的多态定义，在 #sf[ML] 中这需要类型模式标注。所以实例定义也需要显式标注。幸运的是，其余核心语言表达式（实例定义体和程序最后的表达式）都可以省略类型标注。
+我们对 #sf[Mini Haskell] 的表述是显式类型的。由于仍处在类型方案不是一等公民的类 #sf[ML] 类型系统之内，可以省略一部分类型信息。但能省略多少？类声明既定义了字典的结构——一个记录类型定义及其访问函数——又定义了被重载符号的类型方案。由于类 ML 的类型推断无法推断这些重载符号的类型方案，类声明必须保持显式。实例定义被转换为递归的多态定义，在 #sf[ML] 中这需要类型方案标注。所以实例定义也需要显式标注。幸运的是，其余核心语言表达式（实例定义体和程序最后的表达式）都可以省略类型标注。
 
 例如，引言中的示例程序可以更简洁地重写。
 ```
@@ -407,7 +407,7 @@ let b = search 1 [1; 2; 3];;
 ```
 缺失的类型信息可以通过类型推断重建。#footnote[译注　此处按 §10.2.1 的源程序订正列表相等的方法名、模式分支和有序搜索的递归条件，并省去 `search` 的显式类型实参。]
 
-#[*类型推断*] 在 #sf[Mini Haskell] 中进行类型推断的思路是：字典类型 $K space tau$ 只能出现在类型模式中、不能出现在类型中，可以把它看作一个类型约束，表示_“存在一个类型为 $K space tau$ 的字典”_（译注　原文此处写作 $K space alpha$，与所讨论的 $K space tau$ 不一致）。也就是说，我们可以把类型模式 $forall arrow(alpha). arrow(P) => tau$ 读作约束类型模式
+#[*类型推断*] 在 #sf[Mini Haskell] 中进行类型推断的思路是：字典类型 $K space tau$ 只能出现在类型方案中、不能出现在类型中，可以把它看作一个类型约束，表示_“存在一个类型为 $K space tau$ 的字典”_（译注　原文此处写作 $K space alpha$，与所讨论的 $K space tau$ 不一致）。也就是说，我们可以把类型方案 $forall arrow(alpha). arrow(P) => tau$ 读作约束类型方案
 $forall arrow(alpha)[arrow(P)]. tau$，其中 $arrow(P)$ 被看作一个类型谓词，不妨称为字典谓词。因此，我们用字典谓词扩展约束：
 $ C ::= dots | K space tau $
 对于 ground type $gt$，约束 $K space gt$ 成立，当且仅当能在包含所有类声明和实例声明的初始环境 $Gamma_(arrow(H) arrow(h))$ 中构造一个类型为 $K space gt$ 的字典。形式上，这要求存在字典表达式 $q$，使得 $Gamma_(arrow(H) arrow(h)) tack q : K space gt$。于是类成员约束的可满足性为（右侧是其展开版本；译注　原文右侧前提中的字典误作 $rho$，应为 $q$）：
@@ -447,13 +447,13 @@ $ K space (G space arrow(beta)) --> K_1 space beta_1 and dots K_p space beta_p $
 借助这条规则，一旦出现形如 $K space (G space g)$ 的约束、而 #sf[G] 上没有 #sf[K] 的实例，就可以立即报告失败。
 
 #proof[
-  $⫣$ 方向是重言式，因此只需证明 $forces$ 方向。用反证法。设 $phi tack K space (G space arrow(beta))$。这蕴涵存在一个字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : K space (G space (phi arrow(beta)))$。于是，$Gamma$ 中必定有某个 $z_h$，其类型模式具有形式 $forall arrow(beta). arrow(P) => K space (G space arrow(beta))$，_即_必定存在类 #sf[K] 在 #sf[G] 上的一个实例。
+  $⫣$ 方向是重言式，因此只需证明 $forces$ 方向。用反证法。设 $phi tack K space (G space arrow(beta))$。这蕴涵存在一个字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : K space (G space (phi arrow(beta)))$。于是，$Gamma$ 中必定有某个 $z_h$，其类型方案具有形式 $forall arrow(beta). arrow(P) => K space (G space arrow(beta))$，_即_必定存在类 #sf[K] 在 #sf[G] 上的一个实例。
 ]
 
 注意，在开放世界假设下这一等价只是一个逆向蕴涵：当类型 #sf[G] 上没有 #sf[K] 的实例时，重写规则 $K space (G space arrow(beta)) --> fls$ 仍是可靠的，但它是不完备的。
 
-现在，类型推断所需的一切都已齐备。约束生成不变：见#ref(<fig-cg-sch>)。一个约束类型模式总可以写成 $forall macron(alpha)[P_1 and P_2]. tau$，其中 $ftv(P_1) subset.eq macron(alpha)$ 且 $ftv(P_2) fresh macron(alpha)$（译注　原文前者写作 $in$）。约束 $P_2$ 于是可以被外提到外围上下文（如果有的话），这样我们只剩下
-$P_1$，从而得到一个带类型上下文 $arrow(P)$ 的良构类型模式 $forall arrow(alpha). arrow(P) => tau$。
+现在，类型推断所需的一切都已齐备。约束生成不变：见#ref(<fig-cg-sch>)。一个约束类型方案总可以写成 $forall macron(alpha)[P_1 and P_2]. tau$，其中 $ftv(P_1) subset.eq macron(alpha)$ 且 $ftv(P_2) fresh macron(alpha)$（译注　原文前者写作 $in$）。约束 $P_2$ 于是可以被外提到外围上下文（如果有的话），这样我们只剩下
+$P_1$，从而得到一个带类型上下文 $arrow(P)$ 的良构类型方案 $forall arrow(alpha). arrow(P) => tau$。
 
 要检查程序 $arrow(H) space arrow(h) space a$ 的良类型性，我们必须检查：每个表达式 $a^h$ 以及表达式 $a$ 在对它们做 elaboration 的环境中都是良类型的。这相当于检查：
 - $Gamma_(arrow(H) arrow(h)), Gamma^h tack a^h : tau^h$，其中 $tau^h$ 是给定的。即
@@ -468,15 +468,15 @@ $P_1$，从而得到一个带类型上下文 $arrow(P)$ 的良构类型模式 $f
 #[*相干性*] 当源语言采用隐式类型时，从源语言到 System #sf[F] 代码的 elaboration 是类型重建与显式类型项的 elaboration 的复合。
 
 因此，即使显式类型项的 elaboration 是相干的，隐式类型项的 elaboration 也未必如此。潜在的问题有两个：
-- 语言具有主约束类型模式，但 elaboration 要求无约束的类型模式。
+- 语言具有主约束类型方案，但 elaboration 要求无约束的类型方案。
 - 歧义可能被非主的类型重建隐藏（并被遗漏）。
 
-#[*顶层未消解的约束*] 我们对类声明和实例定义施加的限制，保证了类型系统具有主约束类型模式（以及主类型重建）。
+#[*顶层未消解的约束*] 我们对类声明和实例定义施加的限制，保证了类型系统具有主约束类型方案（以及主类型重建）。
 
-然而，这并不意味着存在主的_无约束_类型模式。例如，设主约束类型模式是 $forall alpha[K space alpha]. alpha -> alpha$，而类型环境包含类 #sf[K]
-的两个实例 $K space G_1$ 和 $K space G_2$。这个类型模式的无约束实例是 $G_1 -> G_1$ 和 $G_2 -> G_2$，但 $forall alpha. alpha -> alpha$ 肯定不是。两个选择都不是主的；更糟的是，它们会展开为语义不同（且不等价）的表达式。这种情况下 elaboration 应当失败。
+然而，这并不意味着存在主的_无约束_类型方案。例如，设主约束类型方案是 $forall alpha[K space alpha]. alpha -> alpha$，而类型环境包含类 #sf[K]
+的两个实例 $K space G_1$ 和 $K space G_2$。这个类型方案的无约束实例是 $G_1 -> G_1$ 和 $G_2 -> G_2$，但 $forall alpha. alpha -> alpha$ 肯定不是。两个选择都不是主的；更糟的是，它们会展开为语义不同（且不等价）的表达式。这种情况下 elaboration 应当失败。
 
-这个问题可能在 $Gamma_(arrow(H) arrow(h))$ 中对最终表达式 $a$ 进行类型检查时出现，此时要求一个无约束的类型模式 $forall alpha. tau$。它也可能在对实例定义 $h$ 的体进行类型检查时出现，此时要求在 $Gamma_(arrow(H) arrow(h))$ 中有一个显式类型模式 $forall arrow(beta)[arrow(Q)]. tau$，或者等价地，在 $Gamma_(arrow(H) arrow(h)), arrow(beta), arrow(Q)$ 中有一个类型 $tau$。例如，考虑：
+这个问题可能在 $Gamma_(arrow(H) arrow(h))$ 中对最终表达式 $a$ 进行类型检查时出现，此时要求一个无约束的类型方案 $forall alpha. tau$。它也可能在对实例定义 $h$ 的体进行类型检查时出现，此时要求在 $Gamma_(arrow(H) arrow(h))$ 中有一个显式类型方案 $forall arrow(beta)[arrow(Q)]. tau$，或者等价地，在 $Gamma_(arrow(H) arrow(h)), arrow(beta), arrow(Q)$ 中有一个类型 $tau$。例如，考虑：
 ```
 class Num (X) { 0 : X, (+) : X -> X -> X }
 inst Num Int { 0 = Int.(0), (+) = Int.(+) }
@@ -490,9 +490,9 @@ inst Readable (Int) { read = read_int }
 inst Readable (Char) { read = read_char }
 let v = read (open_in())
 ```
-$v$ 的约束类型模式是 $forall alpha[italic("Readable") space alpha]. alpha$，而类 `Readable` 有多个可选实例。#footnote[译注　原文类型中多写了一层 `unit ->`。这里 `open_in()` 已经被调用并将结果交给 `read`，因此 $v$ 不是函数；带这一层箭头的类型对应 `fun () -> read (open_in())`。]这个程序也被拒绝。
+$v$ 的约束类型方案是 $forall alpha[italic("Readable") space alpha]. alpha$，而类 `Readable` 有多个可选实例。#footnote[译注　原文类型中多写了一层 `unit ->`。这里 `open_in()` 已经被调用并将结果交给 `read`，因此 $v$ 不是函数；带这一层箭头的类型对应 `fun () -> read (open_in())`。]这个程序也被拒绝。
 
-#[*不可访问的约束变量*] 在前面的例子中，不相干源于必须推断无约束的顶层类型模式。类型模式中的_孤立_约束也会带来类似的问题。例如，设
+#[*不可访问的约束变量*] 在前面的例子中，不相干源于必须推断无约束的顶层类型方案。类型方案中的_孤立_约束也会带来类似的问题。例如，设
 $sans("let") x = a_1 sans("in") a_2$ 展开为
 $sans("let") x : forall alpha[K space alpha]. sans("int") -> sans("int") = N_1 sans("in") N_2$。$N_2$ 中 $x$ 的所有应用都会对某个新鲜的 $alpha$
 导致一个未消解的约束 $K space alpha$，因为该应用的参数和上下文都不能确定类型参数 $alpha$ 的值。然而，在 $N_1$ 能被执行之前，必须给出一个类型为
@@ -597,7 +597,7 @@ let EqInt : Eq Int = { equal = primEqInt }
 
 #[*较难取消的限制*] 我们对类型类的定义作了若干限制。其中一些只需付出可接受的复杂性代价即可取消；另一些即使放宽在理论上有意义，在实践中也会带来严重困难。
 
-例如，若允许类型模式包含形如 $K space tau$ 的约束，放宽原有的 $K space alpha$ 限制，会影响语言的许多方面，保证约束求解和字典的 elaboration 都能终止也会变得困难得多。
+例如，若允许类型方案包含形如 $K space tau$ 的约束，放宽原有的 $K space alpha$ 限制，会影响语言的许多方面，保证约束求解和字典的 elaboration 都能终止也会变得困难得多。
 
 允许形如 $sans("inst") forall arrow(beta). space arrow(P) => K space tau space {r}$#footnote[译注　原文误将方法记录写作行类型 ${rho}$。]的类实例，其中 $tau$ 是 $G space g$ 而不仅仅是 $G space arrow(beta)$，将使检查类实例的不重叠变得困难。
 

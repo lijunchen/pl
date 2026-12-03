@@ -320,7 +320,7 @@ $
     gamma_1 triangle.stroked.l (gamma_2 triangle.stroked.l V) & --> (gamma_2; gamma_1) triangle.stroked.l V
   $
 - 若在尚未获得相等证据时就进入抽象体归约，就可能试图对 $lambda x : sans("int") tilde sans("bool"). M$ 的抽象体 $M$ 求值。例如，$M = italic("not") space (x triangle.stroked.l 0)$ 用证据 $x$ 把整数零转换为布尔类型，再对它取反。这个项在上述上下文中是良类型的。#footnote[译注　原文在抽象中省略了证据变量，并在 coercion 的位置写了目标类型 $sans("bool")$。此处按前面的规则写出证据。]
-- 在传值调用中，抽象 $lambda x : tau_1 tilde tau_2. M$ 会暂停 $M$ 的求值。把该抽象应用于证据 $gamma$ 后，才继续对代换后的函数体 $[x |-> gamma] M$ 求值。#footnote[译注　原文将恢复求值的应用写为 $M triangle.stroked.l gamma$。这里按 #rule-name("Coabs") 的结论改为将该抽象应用于证据 $gamma$。]
+- 在按值调用中，抽象 $lambda x : tau_1 tilde tau_2. M$ 会暂停 $M$ 的求值。把该抽象应用于证据 $gamma$ 后，才继续对代换后的函数体 $[x |-> gamma] M$ 求值。#footnote[译注　原文将恢复求值的应用写为 $M triangle.stroked.l gamma$。这里按 #rule-name("Coabs") 的结论改为将该抽象应用于证据 $gamma$。]
   其他求值策略也必须遵守这一限制。
 - _编译时_仍可进行完全归约，遇到卡住的程序时，把相应的分支视为死分支即可。
 

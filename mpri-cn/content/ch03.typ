@@ -29,7 +29,7 @@ _归约关系_ $M_1 --> M_2$ 归纳定义如下：
 在有类型的 $lambda$-演算中，并非所有语法上良构的程序都被接受——只有良类型的程序才被接受。良类型性被定义为一个三元谓词 $Gamma tack M : tau$，称为_类型判断_。
 
 _类型上下文_ $Gamma$（也称类型环境）是从程序变量到类型的绑定所组成的有限序列。空上下文记为 $emptyset$。类型上下文 $Gamma$ 可以用记号 $Gamma, x : tau$ 扩展一个新的绑定（$x$ 绑定到 $tau$）。为避免新绑定与 $Gamma$
-中可能出现的其他绑定相混淆，我们不允许类型上下文多次绑定同一个变量。这并不构成限制，因为在源程序中总可以重命名约束变量以避免名字冲突。于是类型上下文可以看作从程序变量到其类型的有限函数。我们用 $dom(Gamma)$
+中可能出现的其他绑定相混淆，我们不允许类型上下文多次绑定同一个变量。这并不构成限制，因为在源程序中总可以重命名绑定变量以避免名字冲突。于是类型上下文可以看作从程序变量到其类型的有限函数。我们用 $dom(Gamma)$
 表示 $Gamma$ 所绑定的变量集合，用 $Gamma(x)$ 表示 $Gamma$ 中绑定到 $x$ 的类型 $tau$，这意味着 $x$ 属于
 $dom(Gamma)$。我们用 $x : tau in Gamma$ 表示 $Gamma$ 把 $x$ 映射到 $tau$，用 $x fresh dom(Gamma)$ 表示
 $x in.not dom(Gamma)$。
@@ -130,10 +130,10 @@ $
 #align(center, grid(columns: 2, column-gutter: 4cm,
   simdiag(true)[正向模拟], simdiag(false)[逆向模拟]))
 
-两个引理结合起来，就在显式类型的项与隐式类型的项之间建立了_双模拟_。
+两个引理结合起来，就在显式类型的项与隐式类型的项之间建立了_互模拟_。
 
 在这个简单演算中，两侧的归约步骤一一对应，证明也很直接，没有多少趣味。证明将在 System #sf[F] 这一更一般的情形中给出。一般而言（System #sf[F] 中就会如此），源项上可能存在只涉及类型、在编译后的项上没有对应物的归约步骤。此时可以把归约关系拆分为两部分：$-->_iota$ 处理这些在类型擦除上没有对应的步骤，其他步骤（例如
-$-->_beta$）则在类型擦除上得以重现。$iota$-归约必须是终止的（见 §4.4.5 关于 System #sf[F] 双模拟的陈述）。
+$-->_beta$）则在类型擦除上得以重现。$iota$-归约必须是终止的（见 §4.4.5 关于 System #sf[F] 互模拟的陈述）。
 
 #exercise(id: "iota", name: "简短但困难")[
   在存在 $iota$-步骤的情况下，你会如何写出前面两个引理？如果 $iota$-归约不终止，会发生什么？
@@ -378,7 +378,7 @@ $ sans("proj")_i (V_1, V_2) --> V_i $
 #exercise(id: "pairs-sr")[验证添加序对时主体归约得以保持。]
 
 #exercise(id: "pairs-rl")[
-  修改语义，使序对从右到左求值。这样是可靠的吗？它仍是传值调用吗？
+  修改语义，使序对从右到左求值。这样是可靠的吗？它仍是按值调用吗？
 ]
 
 === 和类型
@@ -652,9 +652,9 @@ $ tau ::= dots | sans("ref") tau $
 #rules(rule($mu, emptyset tack mu(ell) : tau$, $mu, Gamma tack ell : sans("ref") tau$))
 这样类型判断就具有形式 $mu, Gamma tack M : tau$。类型判断将不再是_归纳_定义的（否则每个循环结构都将是类型错误的），而需要_余归纳_。此外，如果值 $mu(ell)$ 碰巧具有两个不同的类型#footnote[例如在存在和类型的情况下（见 §3.5.4），当表达式不再有唯一类型时，就可能出现这种情况。] $tau_1$ 和 $tau_2$，那么 $ell$ 就同时具有类型 $sans("ref") tau_1$ 和 $sans("ref") tau_2$。于是可以按类型 $tau_1$ 写入，再按类型 $tau_2$ 读取：这条规则是_不可靠的！_
 
-一种更简单且可靠的做法是，在内存位置首次被分配时就固定它的类型。为此我们使用_存储类型_ $Sigma$，它是从位置到类型的有限映射。于是，当 $Sigma(ell) = tau$ 时，位置 $ell$ 就具有类型 $sans("ref") tau$。#footnote[译注　原文作“a location $ell$ has type $sans("ref") tau$ ‘when the store typing $Sigma$ says so.’””（“当存储类型 $Sigma$ 这样规定时”），此处按下面的规则 #rule-name("Loc") 具体写出。]
+一种更简单且可靠的做法是，在内存位置首次被分配时就固定它的类型。为此我们使用_存储定型_ $Sigma$，它是从位置到类型的有限映射。于是，当 $Sigma(ell) = tau$ 时，位置 $ell$ 就具有类型 $sans("ref") tau$。#footnote[译注　原文作“a location $ell$ has type $sans("ref") tau$ ‘when the store typing $Sigma$ says so.’””（“当存储定型 $Sigma$ 这样规定时”），此处按下面的规则 #rule-name("Loc") 具体写出。]
 #rules(rule(name: "Loc", $Sigma, Gamma tack ell : sans("ref") Sigma(ell)$))
-类型判断现在具有形式 $Sigma, Gamma tack M : tau$。下面的规则保证，存储类型为每个已分配的位置指定的类型与其中的值相符。这里要求 $dom(Sigma) = dom(mu)$。#footnote[译注　原文的 #rule-name("Store") 规则未写出两个定义域必须相等的条件。若 $Sigma$ 可以为未分配的位置指定类型，新分配一个位置时便无法保证下文要求的 $Sigma subset.eq Sigma'$。]
+类型判断现在具有形式 $Sigma, Gamma tack M : tau$。下面的规则保证，存储定型为每个已分配的位置指定的类型与其中的值相符。这里要求 $dom(Sigma) = dom(mu)$。#footnote[译注　原文的 #rule-name("Store") 规则未写出两个定义域必须相等的条件。若 $Sigma$ 可以为未分配的位置指定类型，新分配一个位置时便无法保证下文要求的 $Sigma subset.eq Sigma'$。]
 #rules(
   rule(name: "Store", $forall ell in dom(mu), quad Sigma, emptyset tack mu(ell) : Sigma(ell)$,
     $tack mu : Sigma$),
@@ -663,8 +663,8 @@ $ tau ::= dots | sans("ref") tau $
 )
 
 说明：
-- 这是一个_归纳_定义。存储类型 $Sigma$ 既作为假设（Loc）又作为目标（Store）。循环的存储不成问题。
-- 存储类型只在“良类型格局”的定义以及位置的类型检查中使用。因此，对源程序进行类型检查并不需要它，因为此时存储为空，而空存储在空存储类型下总是良类型的。#footnote[译注　原文作“the empty-store configuration is always well-typed”（空存储的格局总是良类型的）。此处译文改为说空存储本身在空存储类型下良类型：对源程序而言，格局 $M slash emptyset$ 良类型当且仅当 $emptyset, emptyset tack M : tau$。]
+- 这是一个_归纳_定义。存储定型 $Sigma$ 既作为假设（Loc）又作为目标（Store）。循环的存储不成问题。
+- 存储定型只在“良类型格局”的定义以及位置的类型检查中使用。因此，对源程序进行类型检查并不需要它，因为此时存储为空，而空存储在空存储定型下总是良类型的。#footnote[译注　原文作“the empty-store configuration is always well-typed”（空存储的格局总是良类型的）。此处译文改为说空存储本身在空存储定型下良类型：对源程序而言，格局 $M slash emptyset$ 良类型当且仅当 $emptyset, emptyset tack M : tau$。]
 
 === 类型可靠性
 
@@ -697,7 +697,7 @@ $
 $
 （译注　原文此处漏掉了量词，作“and $M'$,”。）然后，由归纳假设，存在 $Sigma'$ 使得：
 $ Sigma', emptyset tack M' : tau' quad "且" quad tack mu' : Sigma' $
-到这里_我们卡住了_。上下文 $E$ 在 $Sigma$ 下良类型，而项 $M'$ 在 $Sigma'$ 下良类型，因此无法把二者组合起来。我们缺少一个关键性质：_存储类型随时间增长_。也就是说，尽管可以分配新的内存位置，_已有位置的类型不会改变_。这通过加强主体归约的陈述来形式化：
+到这里_我们卡住了_。上下文 $E$ 在 $Sigma$ 下良类型，而项 $M'$ 在 $Sigma'$ 下良类型，因此无法把二者组合起来。我们缺少一个关键性质：_存储定型随时间增长_。也就是说，尽管可以分配新的内存位置，_已有位置的类型不会改变_。这通过加强主体归约的陈述来形式化：
 
 #theorem(name: "主体归约，加强形式")[
   若 $M slash mu --> M' slash mu'$ 且 $Sigma, emptyset tack M : tau$ 且 $tack mu : Sigma$，则存在 $Sigma'$
@@ -705,7 +705,7 @@ $ Sigma', emptyset tack M' : tau' quad "且" quad tack mu' : Sigma' $
   $Sigma subset.eq Sigma'$。
 ]
 
-在每一步归约中，新的存储类型 $Sigma'$ 扩展了先前的存储类型 $Sigma$。扩大存储类型不会破坏良类型性（这是弱化引理的推广）：
+在每一步归约中，新的存储定型 $Sigma'$ 扩展了先前的存储定型 $Sigma$。扩大存储定型不会破坏良类型性（这是弱化引理的推广）：
 
 #lemma(name: "内存分配下的稳定性")[
   若 $Sigma subset.eq Sigma'$ 且 $Sigma, Gamma tack M : tau$，则 $Sigma', Gamma tack M : tau$。
@@ -774,7 +774,7 @@ Wright 和 Felleisen (1994)。
 == 省略的证明与习题解答
 
 #solution(id: "iota")[
-  见 §4.4.5 中关于 System #sf[F] 的双模拟，特别是引理 21（正向模拟）和引理 22（逆向模拟）。#footnote[译注　原文作“lemmas 21 and ??”，第二个引用残缺，且未注明两个引理的名称；此处据 §4.4.5 补全。]
+  见 §4.4.5 中关于 System #sf[F] 的互模拟，特别是引理 21（正向模拟）和引理 22（逆向模拟）。#footnote[译注　原文作“lemmas 21 and ??”，第二个引用残缺，且未注明两个引理的名称；此处据 §4.4.5 补全。]
 ]
 
 #solution(id: "weak-app")[
@@ -858,7 +858,7 @@ Wright 和 Felleisen (1994)。
 ]
 
 #solution(id: "pairs-rl")[
-  只需把构造序对时的两个求值上下文改为 $(M, [thin])$ 和 $([thin], V)$。#footnote[译注　原文只说“在求值上下文的定义中交换 $M$ 和 $V$”，此处具体写出。]这当然不会破坏可靠性，语义也仍然是传值调用。
+  只需把构造序对时的两个求值上下文改为 $(M, [thin])$ 和 $([thin], V)$。#footnote[译注　原文只说“在求值上下文的定义中交换 $M$ 和 $V$”，此处具体写出。]这当然不会破坏可靠性，语义也仍然是按值调用。
 ]
 
 #solution(id: "exn-term")[

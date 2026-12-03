@@ -16,11 +16,9 @@
   heading(level: 2, numbering: none)[类型、多态与求值]
   terms(
     [HOAS（higher-order abstract syntax）], [用宿主语言的绑定来表示对象语言的绑定。例如用 OCaml 函数的形参表示一个 $lambda$-项所绑定的变量。], [#ref(<gloss-hoas>, supplement: none)],
-    [call/cc], [call-with-current-continuation 的简写。它把当前续延作为值传给函数，调用该续延就能回到捕获时的控制上下文。], [#ref(<gloss-typing>, supplement: none)],
+    [call/cc], [call-with-current-continuation 的简写。它把当前 continuation 作为值传给函数，调用该 continuation 就能回到捕获时的控制上下文。], [#ref(<gloss-typing>, supplement: none)],
     [typing], [使 $Gamma tack M : tau$ 成立的一对 $(Gamma, tau)$，同时记录项的类型和它所依赖的环境。], [#ref(<gloss-typing>, supplement: none)],
-    [principal typing；principal typings property], [若一个项的某个 typing 的所有实例恰好就是该项的全部 typing，则前者是它的 principal typing。若每个良类型项都有这样的 typing，系统就具有这一性质。], [#ref(<gloss-principal-typing>, supplement: none)],
     [latent effect], [求值函数本身时尚未发生、调用它时才可能发生的效应，例如抛出异常。], [#ref(<gloss-latent-effect>, supplement: none)],
-    [inhabitant], [具有给定类型的项。例如恒等函数具有类型 $forall alpha. alpha -> alpha$。], [#ref(<gloss-inhabitant>, supplement: none)],
     [free theorem], [仅由多态类型及其参数性就能推出的行为性质，无须检查函数实现。正文也用 Theorems for free 作标题。], [#ref(<gloss-inhabitant>, supplement: none)、#ref(<gloss-free-theorem>, supplement: none)],
     [retyping context；retyping function], [前者包住一个项，改变其类型并保持类型擦除结果。后者用函数表达这种变换。], [#ref(<gloss-retyping-context>, supplement: none)、#ref(<gloss-retyping-fn>, supplement: none)],
     [type containment], [Mitchell 定义的类型间关系，允许在类型内部变换量词等结构，以获得更一般的实例关系。], [#ref(<gloss-type-containment>, supplement: none)],
@@ -31,7 +29,7 @@
 
   heading(level: 2, numbering: none)[闭包转换、GADT 与高阶类型]
   terms(
-    [CPS（continuation-passing style）], [把“取得结果之后还要做什么”写成显式的续延参数。函数把结果传给续延，函数调用都处在尾位置。], [#link(<gloss-cps>)[#text(fill: black)[5（引言）]]],
+    [CPS（continuation-passing style）], [把“取得结果之后还要做什么”写成显式的 continuation 参数。函数把结果传给 continuation，函数调用都处在尾位置。], [#link(<gloss-cps>)[#text(fill: black)[5（引言）]]],
     [closure-passing；environment-passing], [两种闭包布局。前者把代码指针和环境放在同一块内存中，后者让闭包指向单独存放的环境。], [#ref(<gloss-closure-passing>, supplement: none)],
     [fix-pack], [递归闭包的一种编码，在环境中预留指回闭包本身的字段，供递归调用使用。], [#ref(<gloss-fix-pack>, supplement: none)],
     [object-as-record-of-methods；object-as-record-of-functions], [把对象表示为一组可调用成员组成的记录。讲义用这两种说法联系方法调用、闭包和相互递归函数的表示。], [#ref(<gloss-closure-passing>, supplement: none)、#ref(<gloss-object-encoding>, supplement: none)],
@@ -57,13 +55,12 @@
   terms(
     [ground type；ground assignment], [在第 9 章的一阶约束中，ground type 是不含变量的类型。ground assignment 为每个类型变量指定这样的类型。], [#ref(<gloss-ground-type>, supplement: none)],
     [ground typing], [环境中的各个类型以及项的结果类型都是 ground type 的 typing。], [#ref(<gloss-ground-typing>, supplement: none)],
-    [ground instance], [类型模式实例化后得到的不含变量的类型。], [#ref(<gloss-ground-instance>, supplement: none)],
-    [solved form], [约束重写达到的范式。在讲义的求解系统中，它要么是 false，要么可满足。], [#ref(<gloss-solved-form>, supplement: none)],
+    [ground instance], [类型方案实例化后得到的不含变量的类型。], [#ref(<gloss-ground-instance>, supplement: none)],
+    [solved form], [约束重写达到的正规形。在讲义的求解系统中，它要么是 false，要么可满足。], [#ref(<gloss-solved-form>, supplement: none)],
     [multi-equation], [类型的多重集，要求其中所有类型相等。合一算法用它取代普通的二元等式。], [#ref(<gloss-solved-form>, supplement: none)],
     [extrusion；fusion], [前者在满足变量新鲜条件时扩大存在量词的作用域。后者合并含有同一变量的 multi-equation。], [#ref(<gloss-solved-form>, supplement: none)],
     [decomposition；naming], [前者把同一构造子的两个应用分解为对应参数间的等式。后者给非变量类型参数引入新变量及相应等式。], [#ref(<gloss-solved-form>, supplement: none)],
-    [clash；occurs check], [前者检测不同构造子被迫相等的冲突。后者检测迫使类型包含自身的循环，在有限类型模型中这种约束无解。], [#ref(<gloss-solved-form>, supplement: none)],
-    [partial occurs check], [只在部分类型结构内追踪循环。讲义的 OCaml 例子在遇到对象或变体类型时停止检查。], [#ref(<gloss-partial-occurs-check>, supplement: none)],
+    [clash], [检测不同构造子被迫相等的冲突，此时约束无解。], [#ref(<gloss-solved-form>, supplement: none)],
     [error propag.；administrative rules], [error propag. 将失败传播到整个约束。三条整理规则 elim dupl.、elim triv.、elim true 分别消去重复项、平凡约束和合取中的 true。], [#ref(<gloss-solved-form>, supplement: none)],
     [most general unifier（MGU）], [使等式成立的最一般代换。其他任何合一子都可由它再复合一个代换得到。], [#ref(<gloss-most-general-unifier>, supplement: none)],
     [principal；principality], [在这里，若其他每个类型重建都是某个重建的特例，就称该重建是 principal。principality 指存在这种最一般结果的性质。], [#ref(<gloss-ground-instance>, supplement: none)、#ref(<gloss-principal>, supplement: none)],
@@ -79,7 +76,7 @@
     [typecase], [按运行时类型选择执行分支。例如，重载运算可以根据传入的类型选择实现。], [#ref(<gloss-typecase>, supplement: none)],
     [elaboration], [依据类型信息把源表达式变成内部语言中的显式表达式。例如，将重载方法调用展开为带字典参数的函数应用。], [#ref(<gloss-elaboration>, supplement: none)],
     [name mangling], [将类型等信息编码进标识符或符号名（如 print_int、print_string 或编译器生成的链接名），以区分不同类型上的同名操作。], [#ref(<gloss-polytypic-function>, supplement: none)],
-    [polytypic function], [按类型结构定义的函数。由基本类型以及和、积等构造上的规则，就能得到它在复合类型上的行为。], [#ref(<gloss-polytypic-function>, supplement: none)],
+    [polytypic function], [按类型结构定义的函数。由基类型以及和、积等构造上的规则，就能得到它在复合类型上的行为。], [#ref(<gloss-polytypic-function>, supplement: none)],
     [concretization], [改变类型类字典表示的一种保类型编译。例如传递构造字典的推导树，再解释它以选择方法实现。], [#ref(<gloss-concretization>, supplement: none)],
     [guarded abstract data types], [讲义在讨论 concretization 时对 GADT 所用的原文名称，指可用守卫条件约束构造子结果类型的广义代数数据类型（原文将 algebraic 写作 abstract）。], [#ref(<gloss-concretization>, supplement: none)],
     [modular implicits；modular explicits], [前者根据所需签名推断隐式模块参数；后者提供可显式传递模块参数的依赖函数，作为展开后的目标语言构造。], [#ref(<gloss-modular-implicits>, supplement: none)],

@@ -23,9 +23,9 @@
 
 === 参数性 <gloss-free-theorem>
 
-参数性是多态的一个推论。对于任意类型 $alpha$，多态函数无法检查类型为 $alpha$ 的参数的内部结构，因此必须以统一的方式处理它们。这往往意味着，在 $beta eta$-转换的意义下，多态类型实际上只有相对较少的 inhabitants，即具有该类型的项。因此，从一个多态类型就能推出这些项的许多性质。
+参数性是多态的一个推论。对于任意类型 $alpha$，多态函数无法检查类型为 $alpha$ 的参数的内部结构，因此必须以统一的方式处理它们。这往往意味着，在 $beta eta$-转换的意义下，多态类型实际上只有相对较少的居留项，即具有该类型的项。因此，从一个多态类型就能推出这些项的许多性质。
 
-==== 寻找多态函数类型的 inhabitants
+==== 寻找多态函数类型的居留项
 
 例如，类型为 $forall alpha. alpha -> sans("int")$ 的项能做什么？函数不能检查它的参数。因此，它必须总是返回同一个整数，也就是说，它必定是一个常函数。例如，它可以是 $lambda x. n$、$lambda x. (lambda y. y) space n$、$lambda x. (lambda y. n) space x$
 _等等_。它们有什么共同点？它们都 $beta eta$-等价于一个形如 $lambda x. n$ 的项。
@@ -58,7 +58,7 @@ $
   & (forall x, y, quad sans("cmp")_2 space (f space x) space (f space y) = sans("cmp")_1 space x space y) quad ==> \
   & #h(6em) forall ell, quad sans("sort") space sans("cmp")_2 space (sans("map") space f space ell) = sans("map") space f space (sans("sort") space sans("cmp")_1 space ell)
 $
-这样的性质可以用来大幅减少测试：特别地，如果 #sf[sort] 在整数列表上是正确的，那么它在任何列表上都正确。注意 #sf[sort] 的类型有许多其他 inhabitants（例如按逆序排序的函数，或删除或添加重复元素的函数），但它们都满足这个 free theorem。
+这样的性质可以用来大幅减少测试：特别地，如果 #sf[sort] 在整数列表上是正确的，那么它在任何列表上都正确。注意 #sf[sort] 的类型有许多其他居留项（例如按逆序排序的函数，或删除或添加重复元素的函数），但它们都满足这个 free theorem。
 
 ==== 若干读物
 
@@ -68,7 +68,7 @@ Pitts (2000) 给出了基于操作语义的阐述。
 
 Bernardy et al. (2010) 推广了这一思想在测试上的应用：他们展示了如何把对任意多态函数的测试，归结为在某些特定类型的（可能无限多个）特定值上的测试。
 
-== 简单类型 $lambda$-演算的规范化
+== 简单类型 $lambda$-演算的正规化
 
 一般而言，只要类型或项中没有加入任何形式的递归，类型还能保证程序终止。即使之后要显式地加入递归，“不终止只能来自递归构造，没有递归构造就不会发生”也是设计上的一个重要性质。
 
@@ -76,13 +76,13 @@ Bernardy et al. (2010) 推广了这一思想在测试上的应用：他们展示
 $lambda$-演算，类型相等的可判定性依赖于类型层面归约的终止性。
 
 证明 $lambda$-演算的片段中归约的终止性通常很困难，因为归约可能产生新的可约式，或复制已有的可约式。不过，简单类型
-$lambda$-演算的终止性证明足够简单，也足够有意思，值得在这里介绍。注意，我们对简单类型 $lambda$-演算的表述配备的是传值调用语义，而终止性证明通常是在强求值策略下进行的，即归约可以发生在任何上下文中。
+$lambda$-演算的终止性证明足够简单，也足够有意思，值得在这里介绍。注意，我们对简单类型 $lambda$-演算的表述配备的是按值调用语义，而终止性证明通常是在强求值策略下进行的，即归约可以发生在任何上下文中。
 
-我们沿用 Pierce (2002) 的证明框架，它是 Hindley 和 Seldin (1986) 一个较早证明在传值调用设定下的现代表述。这一证明方法如今已成为标准方法，源自 Tait (1967)。
+我们沿用 Pierce (2002) 的证明框架，它是 Hindley 和 Seldin (1986) 一个较早证明在按值调用设定下的现代表述。这一证明方法如今已成为标准方法，源自 Tait (1967)。
 
 思路是先构造类型为 $tau$ 的终止闭项的集合 $EE(tau)$，再通过对项的归纳证明任何类型为 $tau$ 的项都属于 $EE(tau)$。遗憾的是，这样陈述的假设太弱了。这类证明的难点通常在于找到足够强的归纳假设。这里的解决办法是要求 $EE(tau_1 -> tau_2)$ 中的项不仅终止，而且在应用于 $EE(tau_1)$ 中的任何项时也终止。
 
-我们取带原始布尔值和条件式的传值调用简单类型 $lambda$-演算。用 #sf[B] 表示布尔类型，用 #sf[tt] 和 #sf[ff] 表示 #sf[true] 和
+我们取带原始布尔值和条件式的按值调用简单类型 $lambda$-演算。用 #sf[B] 表示布尔类型，用 #sf[tt] 和 #sf[ff] 表示 #sf[true] 和
 #sf[false]。
 
 #definition[
@@ -107,7 +107,7 @@ $lambda$-演算的终止性证明足够简单，也足够有意思，值得在�
 - $EE(tau)$ 在归约下封闭：由合流性（归约是确定性的），若 $M ev N$ 且 $M ev V$，则 $N ev V$。
 - 按 $EE(tau)$ 的定义，$EE(tau)$ 中任何项 $M$ 的归约都终止。
 
-#[*规范化*] 因此，只剩下证明任何类型为 $tau$ 的项都属于 $EE(tau)$：
+#[*正规化*] 因此，只剩下证明任何类型为 $tau$ 的项都属于 $EE(tau)$：
 
 #lemma[若 $emptyset tack M : tau$，则 $M in EE(tau)$。]
 
@@ -144,7 +144,7 @@ $
 
   设 $gamma in GG(Gamma)$。我们有 $gamma(M_1 space M_2) = (gamma M_1) space (gamma M_2)$。由归纳假设，有
   $Gamma models M_1 : tau_2 -> tau$ 和 $Gamma models M_2 : tau_2$。因此 $gamma M_1 in EE(tau_2 -> tau)$（*1*）且
-  $gamma M_2 in EE(tau_2)$（*2*）。由 (1) 和 (2)，存在 $F in VV(tau_2 -> tau)$ 和 $V in VV(tau_2)$，使得 $gamma M_1 ev F$ 且 $gamma M_2 ev V$。传值调用先求函数、再求参数，故 $(gamma M_1) space (gamma M_2) ev F space V$。按函数类型的值关系定义，$F space V in EE(tau)$。由逆归约下的封闭性，$gamma(M_1 space M_2) in EE(tau)$。#footnote[译注　原文在函数尚未求值时先归约了参数，此处按第 2.2.2 节的求值顺序调整。]
+  $gamma M_2 in EE(tau_2)$（*2*）。由 (1) 和 (2)，存在 $F in VV(tau_2 -> tau)$ 和 $V in VV(tau_2)$，使得 $gamma M_1 ev F$ 且 $gamma M_2 ev V$。按值调用先求函数、再求参数，故 $(gamma M_1) space (gamma M_2) ev F space V$。按函数类型的值关系定义，$F space V in EE(tau)$。由逆归约下的封闭性，$gamma(M_1 space M_2) in EE(tau)$。#footnote[译注　原文在函数尚未求值时先归约了参数，此处按第 2.2.2 节的求值顺序调整。]
 
   _情形 $Gamma tack sans("if") M sans("then") M_1 sans("else") M_2 : tau$_：对 $GG(Gamma)$ 中的 $gamma$，按 $gamma M$ 的求值进行情形分析。
 
@@ -171,7 +171,7 @@ Skorstengaard (2019) 的 _Introduction to Logical Relations_。也可以阅读�
 - _Parametric Polymorphism and Operational Equivalence_ Pitts (2000)。
 - _Theorems for free!_ Wadler (1989)。
 
-我们假定传值调用的操作语义（而不是 Harper (2012) 中的传名调用）。
+我们假定按值调用的操作语义（而不是 Harper (2012) 中的按名调用）。
 
 #[*程序等价*] 观察等价回答的问题是：两个程序 $M$ 和 $N$ 何时是等价的？
 
@@ -180,7 +180,7 @@ Skorstengaard (2019) 的 _Introduction to Logical Relations_。也可以阅读�
 我们只能_观察_完整_程序_的行为，_即_某个计算类型（例如布尔类型 #sf[B]，这是我们设定中唯一的计算类型）的闭项。因此我们定义：
 
 #definition[
-  _（行为等价）设闭程序 $M$ 和 $N$ 具有相同的基本类型。称它们行为等价，记作 $M tilde.eq N$，当且仅当存在值 $V$ 使得 $M ev V$ 且 $N ev V$。_
+  _（行为等价）设闭程序 $M$ 和 $N$ 具有相同的基类型。称它们行为等价，记作 $M tilde.eq N$，当且仅当存在值 $V$ 使得 $M ev V$ 且 $N ev V$。_
 ]
 
 为了比较其他类型的程序，我们把它们放进任意的_闭合_上下文中。由于我们经常处理成对的良类型程序，我们把
@@ -188,7 +188,7 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
 
 #definition[
   _（观察等价）设 $Gamma tack M, N : tau$。我们说 $M$ 和 $N$ 是观察等价的，并写作
-  $Gamma tack M tilde.equiv N : tau$，当且仅当对任意结果为基本类型的闭合上下文，把它们分别放入其中所得的两个程序都行为等价。即，_
+  $Gamma tack M tilde.equiv N : tau$，当且仅当对任意结果为基类型的闭合上下文，把它们分别放入其中所得的两个程序都行为等价。即，_
   $
     Gamma tack M tilde.equiv N : tau quad eq.delta quad
     forall cal(C) : (Gamma triangle.r tau) ~> (emptyset triangle.r B), space cal(C)[M] tilde.eq cal(C)[N]
@@ -230,7 +230,7 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
 
 #[*观察等价的问题*] 观察等价太难检验：它要对所有上下文进行量化（作为测试来说太多了），而许多上下文做的是相同的实验。
 
-解决办法是利用类型来减少实验的数目：在基本类型上定义并检验等价，再把这一定义机械地推广到其他类型。
+解决办法是利用类型来减少实验的数目：在基类型上定义并检验等价，再把这一定义机械地推广到其他类型。
 
 逻辑关系提供了进行这类证明所需的工具。
 
@@ -580,7 +580,7 @@ $
 
   _情形 $tau$ 为 $B$_：两边都等于 $VV(B)$。
 
-  _情形 $tau$ 为 $forall beta. tau_0$_：经约束变量换名，可设 $beta != alpha$ 且 $beta$ 不在 $sigma$ 中自由出现。#footnote[译注　原文只写“Assume $alpha != beta$”；“经约束变量换名”和“$beta$ 不在 $sigma$ 中自由出现”为译者补充，以保证代换不捕获变量。]由于 $theta(forall beta. tau_0)$ 此时是
+  _情形 $tau$ 为 $forall beta. tau_0$_：经绑定变量换名，可设 $beta != alpha$ 且 $beta$ 不在 $sigma$ 中自由出现。#footnote[译注　原文只写“Assume $alpha != beta$”；“经绑定变量换名”和“$beta$ 不在 $sigma$ 中自由出现”为译者补充，以保证代换不捕获变量。]由于 $theta(forall beta. tau_0)$ 此时是
   $forall beta. theta tau_0$，左侧是 $VV(forall beta. tau_0 theta)_eta$，按定义它是：
   $
     {(V_1, V_2) | forall rho_1, rho_2, forall S in cal(R)(rho_1, rho_2), (V_1 space rho_1, V_2 space rho_2) in EE(tau_0 theta)_(eta, beta |-> (rho_1, rho_2, S))}
@@ -741,7 +741,7 @@ $tilde.equiv_(tau theta)$——假定可容许性。
 
 == 应用
 
-#exercise(name: [$forall alpha. alpha -> alpha$ 的 inhabitants])[
+#exercise(name: [$forall alpha. alpha -> alpha$ 的居留项])[
   若 $M : forall alpha. alpha -> alpha$，则 $M tilde.equiv_(forall alpha. alpha -> alpha) italic("id")$，其中
   $italic("id") eq.delta Lambda alpha. lambda x : alpha. x$。
 ]
@@ -755,7 +755,7 @@ $tilde.equiv_(tau theta)$——假定可容许性。
   $R$ 中的一对值，特别地，$M space rho space V$ 归约到 $V$，这蕴涵 (1)。
 ]
 
-#exercise(name: [$forall alpha. alpha -> alpha -> alpha$ 的 inhabitants])[
+#exercise(name: [$forall alpha. alpha -> alpha -> alpha$ 的居留项])[
   记 $sigma = forall alpha. alpha -> alpha -> alpha$。#footnote[译注　“记 $sigma = forall alpha. alpha -> alpha -> alpha$”为译者补充；原文直接在 $tilde.equiv_sigma$ 中使用 $sigma$ 而未定义。]若 $M : sigma$，则要么
   $M tilde.equiv_sigma W_1 eq.delta Lambda alpha. lambda x_1 : alpha. lambda x_2 : alpha. x_1$，要么
   $M tilde.equiv_sigma W_2 eq.delta Lambda alpha. lambda x_1 : alpha. lambda x_2 : alpha. x_2$。
@@ -789,11 +789,11 @@ $tilde.equiv_(tau theta)$——假定可容许性。
   _*注记* 注意，证明也可以选择类型为 #text(style: "normal")[#sf[nat]] 的 $0$ 和 $1$，甚至类型为 $sigma$ 的 $W_1$ 和 $W_2$，来代替类型为 #text(style: "normal")[#sf[B]] 的 #text(style: "normal")[#sf[tt]] 和 #text(style: "normal")[#sf[ff]]。_
 ]
 
-#exercise(name: [$forall alpha. (alpha -> alpha) -> alpha -> alpha$ 的 inhabitants])[
+#exercise(name: [$forall alpha. (alpha -> alpha) -> alpha -> alpha$ 的居留项])[
   令 #text(style: "normal")[$nat$] 为 $forall alpha. (alpha -> alpha) -> alpha -> alpha$。\
   若 $M : nat$，则对某个自然数 $n$ 有 $M tilde.equiv_nat N_n$，其中
   $N_n eq.delta Lambda alpha. lambda f : alpha -> alpha. lambda x : alpha. f^n space x$。\
-  （也就是说，$nat$ 的 inhabitants 就是 Church 自然数。）
+  （也就是说，$nat$ 的居留项就是 Church 自然数。）
 ]
 #[
   #set par(first-line-indent: 0pt)
