@@ -74,4 +74,4 @@ $ R_(T_12)((sigma t_1) space (sigma t_2)), $
 
 在理论文献中，正规化性质最常针对带有完全（非确定性）β 归约的演算表述为*强正规化*。标准证明方法由 Tait（1967）首创，Girard（1972，1989）将其推广到 System F（参见第 23 章），后来 Tait（1975）又简化了证明。本章采用的表述出自 Martin Hofmann（私人通信），是将 Tait 的方法改写到按值调用设定下的版本。关于逻辑关系证明法的经典文献包括 Howard（1973）、Tait（1967）、Friedman（1975）、Plotkin（1973，1980）和 Statman（1982，1985a，1985b）；许多语义学教材也讨论了这一方法，例如 Mitchell（1996）和 Gunter（1992）的著作。
 
-Tait 的正规化证明恰好对应于一种对简单类型项求值的算法，称为 *normalization by evaluation*，又称*类型导向的部分求值*（Berger，1993；Danvy，1998）。#footnote[译注：原书此处写作“强正规化证明”。据作者勘误，这一算法直接对应的是弱正规化，即每个良类型项都有一条通往正规形的归约路径；强正规化还要求从该项出发的每条归约路径都终止。]另见 Berger 和 Schwichtenberg（1991）、Filinski（1999，2001）以及 Reynolds（1998a）。
+Tait 的弱正规化证明恰好对应于一种对简单类型项求值的算法，称为 *normalization by evaluation*，又称*类型导向的部分求值*（Berger，1993；Danvy，1998）。另见 Berger 和 Schwichtenberg（1991）、Filinski（1999，2001）以及 Reynolds（1998a）。

@@ -327,7 +327,7 @@ $ frac(Gamma tack t_1 : {#added[$iota_i$] thin l_i : T_i^(i in 1..n)}, Gamma tac
 $ #added[$display(frac(Gamma tack r : R quad Gamma tack R "<:" {\# l_j : T_j} quad Gamma tack t : T_j, Gamma tack r <- l_j = t : R))$] quad ("T-Update") $
 ]
 
-图 32-1 给出了这类“可更新记录”以及更新操作本身的规则。#footnote[译注：原书图 32-1 省略了两处与变性标签 $iota_i$ 相关的细化规则：其一，“新增语法形式”未列出带变性标签的记录值产生式 $v ::= dots.h bar.v {iota_i thin l_i = v_i^(i in 1..n)}$（求值规则 E-UpdateV、E-ProjRcd 与 E-Rcd 均隐含使用该形式）；其二，“新增子类型规则”未列出带变性标签的记录置换规则 S-RcdPerm（即图 15-3 中 S-RcdPerm 在重排字段时同时保留各字段的变性标签 $iota_i$），而下文 `backupCounterClass`、`instrCounterClass` 等例均需借助该规则推导子类型。]我们细化记录类型的语法，为每个字段附上一个*变性标签*，用以指明是否允许深度子类型：`#` 禁止在该字段上进行子类型变化，空字符串则允许（选用空字符串意味着无标记记录的行为与先前完全一致）。细化后的深度子类型规则 S-RcdDepth 仅在无标记字段上允许子类型变化。最后，新增的子类型规则 S-RcdVariance 允许将字段标记由 `#` 改为空字符串——换言之，“忘记”某个字段是可更新的。更新原语的定型规则要求被替换的字段带有 `#` 标记。规则 E-UpdateV 实现了两个操作数均为值时的更新步骤。#footnote[译注：依作者勘误，图中补入更新操作的两条同余规则，规定先求记录的值、再求新字段的值，随后才应用 E-UpdateV。配套程序 `fullupdate/core.ml` 的对应分支也须用 `when isval ctx v2` 检查新字段表达式是否已是值。]
+图 32-1 给出了这类“可更新记录”以及更新操作本身的规则。#footnote[译注：原书图 32-1 省略了两处与变性标签 $iota_i$ 相关的细化规则：其一，“新增语法形式”未列出带变性标签的记录值产生式 $v ::= dots.h bar.v {iota_i thin l_i = v_i^(i in 1..n)}$（求值规则 E-UpdateV、E-ProjRcd 与 E-Rcd 均隐含使用该形式）；其二，“新增子类型规则”未列出带变性标签的记录置换规则 S-RcdPerm（即图 15-3 中 S-RcdPerm 在重排字段时同时保留各字段的变性标签 $iota_i$），而下文 `backupCounterClass`、`instrCounterClass` 等例均需借助该规则推导子类型。]我们细化记录类型的语法，为每个字段附上一个*变性标签*，用以指明是否允许深度子类型：`#` 禁止在该字段上进行子类型变化，空字符串则允许（选用空字符串意味着无标记记录的行为与先前完全一致）。细化后的深度子类型规则 S-RcdDepth 仅在无标记字段上允许子类型变化。最后，新增的子类型规则 S-RcdVariance 允许将字段标记由 `#` 改为空字符串——换言之，“忘记”某个字段是可更新的。更新原语的定型规则要求被替换的字段带有 `#` 标记。规则 E-UpdateV 实现了两个操作数均为值时的更新步骤。
 
 上面的函数 `f` 现在写作
 
@@ -421,7 +421,7 @@ counterClass =
     as CounterM R;
 ```
 
-与 §18.11 一样#footnote[译注：原书此处误作 §18.9，以 `Unit` 实参推迟 `fix` 求值的技巧实见 §18.11。]，类的 `Unit` 实参用于在通过 `fix` 构造对象方法时推迟求值，`self` 的类型中也包含与之匹配的 `Unit` 抽象。
+与 §18.11 一样，类的 `Unit` 实参用于在通过 `fix` 构造对象方法时推迟求值，`self` 的类型中也包含与之匹配的 `Unit` 抽象。
 
 要由此类构造对象，只需取函数 `counterClass [CounterR]` 的不动点，再将其应用于 `unit`：
 

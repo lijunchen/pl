@@ -794,7 +794,7 @@ Funnel　#link(<tapl-26-6>)[§26.6]
 
 FX　#link(<tapl-1-4>)[§1.4]
 
-垃圾回收（garbage collection）　#link(<tapl-4>)[第 4 章]、#link(<tapl-13-1>)[§13.1]–#link(<tapl-13-4>)[§13.4]、#link(<tapl-sol-13-3-1>)[习题 13.3.1 解答]
+垃圾回收（garbage collection）　#link(<tapl-4>)[第 4 章]、#link(<tapl-13-1>)[§13.1]、#link(<tapl-sol-13-3-1>)[习题 13.3.1 解答]
 
 #h(1em)无标签　#link(<tapl-23-2>)[§23.2]
 

@@ -76,7 +76,7 @@ $ frac(Gamma tack t_1 : "Unit" quad Gamma tack t_2 : T_2, Gamma tack t_1\; t_2 :
 - 若 $t scripts(-->)_E t'$，则 $e(t) scripts(-->)_I e(t')$；反之，若 $e(t) scripts(-->)_I u$，则存在某个外部语言项 $t'$，使得 $t scripts(-->)_E t'$ 且 $u=e(t')$。
 - $Gamma scripts(tack)^E t : T$ 当且仅当 $Gamma scripts(tack)^I e(t) : T$。
 
-其中 $E$ 和 $I$ 分别标记 $lambda^E$ 和 $lambda^I$ 的求值关系与定型关系。#footnote[译注：据作者勘误，E-SeqNext 的左项应为任意值，以便与内部语言的 E-AppAbs 相符。展开可能把不同的外部项映到同一个内部项，因此反向的求值结论只断言存在这样的 $t'$。]□
+其中 $E$ 和 $I$ 分别标记 $lambda^E$ 和 $lambda^I$ 的求值关系与定型关系。□
 
 *证明*　求值和定型两条性质的两个方向均可直接对 $t$ 的结构作归纳。□
 
@@ -390,7 +390,7 @@ $ frac(Gamma tack t_1 : T_2, Gamma tack "inr" t_1 #added[$"as" T_1 + T_2$] : T_1
 
 == 11.10　变体 <tapl-11-10>
 
-正如积可以推广到带标签的记录，二元和也可以推广到带标签的*变体*。我们用 `<l₁:T₁,l₂:T₂>` 代替 $T_1 + T_2$，其中 $l_1$ 和 $l_2$ 是字段标签；用 `<l₁=t> as <l₁:T₁,l₂:T₂>` 代替 `inl t as T₁+T₂`；`case` 分支也不再以 `inl` 和 `inr` 标记，而是改用对应和类型的标签。经过这些推广，上一节的地址示例变为：
+正如积可以推广到带标签的记录，二元和也可以推广到带标签的*变体*。我们用 `<l₁:T₁,l₂:T₂>` 代替 $T_1 + T_2$，其中 $l_1$ 和 $l_2$ 是变体标签；用 `<l₁=t> as <l₁:T₁,l₂:T₂>` 代替 `inl t as T₁+T₂`；`case` 分支也不再以 `inl` 和 `inr` 标记，而是改用对应和类型的标签。经过这些推广，上一节的地址示例变为：
 ```
 Addr = <physical:PhysicalAddr, virtual:VirtualAddr>;
 a = <physical=pa> as Addr;
@@ -403,7 +403,7 @@ getName = λa:Addr.
 ```
 变体的形式定义见图 11-11。注意，与 §11.8 中的记录一样，这里变体类型中标签的次序是有意义的。
 
-#rule-figure("11-11", [变体#footnote[译注：原图漏列了变体值的语法，这里据作者勘误补上。]], [$-> chevron.l chevron.r$], basis: [扩展 $lambda_arrow$（图 9-1）])[
+#rule-figure("11-11", [变体], [$-> chevron.l chevron.r$], basis: [扩展 $lambda_arrow$（图 9-1）])[
 #section[新增语法形式]
 #grammar(
   ($t$, [项：], (($dots.h$, []), ($chevron.l l = t chevron.r "as" T$, [加标签]), ($"case" t "of" chevron.l l_i = x_i chevron.r => t_i^(i in 1..n)$, [分情形]))),
@@ -429,7 +429,7 @@ OptionalNat = <none:Unit, some:Nat>;
 ```
 Table = Nat→OptionalNat;
 ```
-可表示从自然数到自然数的有限映射，其定义域是所有结果为形如 `<some=n>` 的输入构成的集合。空表
+可表示从自然数到自然数的偏映射，其定义域是所有结果为形如 `<some=n>` 的输入构成的集合。空表
 ```
 emptyTable = λn:Nat. <none=unit> as OptionalNat;
 ▶ emptyTable : Table
@@ -660,7 +660,7 @@ letrec x:T₁=t₁ in t₂ ≝ let x = fix (λx:T₁.t₁) in t₂
 
 迄今为止看到的类型特性可分为两类：`Bool`、`Unit` 等基类型，以及 $->$、$times$ 等从已有类型构建新类型的类型构造子。另一个有用的类型构造子是 `List`。对每种类型 $T$，类型 `List T` 描述元素取自 $T$ 的有限长列表。
 
-图 11-13 汇总了列表的语法、语义与定型规则。除语法差异（用 `List T` 代替 `T list` 等）以及我们给所有语法形式都加上了显式类型标注外，#footnote[这些显式标注多半其实可以省去（习题〔★，↛〕：哪些不能省？）。这里保留它们，是为了便于与 §23.4 中的列表编码比较。]这些列表与 ML 及其他函数式语言中的列表本质上完全相同。元素类型为 $T$ 的空列表写作 `nil[T]`；将 $T$ 型新元素 $t_1$ 加到列表 $t_2$ 前端得到的列表写作 `cons[T] t₁ t₂`；列表 $t$ 的表头和表尾分别写作 `head[T] t` 和 `tail[T] t`；布尔谓词 `isnil[T] t` 当且仅当 $t$ 为空时给出 `true`。#footnote[为简洁起见，这里采用 `head`/`tail`/`isnil` 的表示方式。从语言设计角度看，把列表当作数据类型并用 `case` 表达式拆解或许更好，因为这样能将更多编程错误作为类型错误捕获。]
+图 11-13 汇总了列表的语法、语义与定型规则。除语法差异（用 `List T` 代替 `T list` 等）以及我们给所有语法形式都加上了显式类型标注外，#footnote[这些显式标注多半其实可以省去（参见习题 11.12.2）。这里保留它们，是为了便于与 §23.4 中的列表编码比较。]这些列表与 ML 及其他函数式语言中的列表本质上完全相同。元素类型为 $T$ 的空列表写作 `nil[T]`；将 $T$ 型新元素 $t_1$ 加到列表 $t_2$ 前端得到的列表写作 `cons[T] t₁ t₂`；列表 $t$ 的表头和表尾分别写作 `head[T] t` 和 `tail[T] t`；布尔谓词 `isnil[T] t` 当且仅当 $t$ 为空时给出 `true`。#footnote[为简洁起见，这里采用 `head`/`tail`/`isnil` 的表示方式。从语言设计角度看，把列表当作数据类型并用 `case` 表达式拆解或许更好，因为这样能将更多编程错误作为类型错误捕获。]
 
 *11.12.1　习题〔★★★〕*　验证带布尔值与列表的简单类型 λ 演算满足进展性定理和保持性定理。□
 

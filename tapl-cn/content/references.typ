@@ -138,11 +138,11 @@ Burstall, Rod and Butler Lampson. A kernel language for abstract data types and 
 
 Burstall, Rod M. Proving properties of programs by structural induction. #emph[The Computer Journal], 12(1):41–48，1969 年。
 
-Canning, Peter, William Cook, Walt Hill, and Walter Olthoff. Interfaces for strongly-typed object-oriented programming. 载于 #emph[ACM Symposium on Object Oriented Programming: Systems, Languages, and Applications (OOPSLA)]，第 457–467 页，1989 年（1989a）。
+Canning, Peter, William Cook, Walter Hill, and Walter Olthoff. Interfaces for strongly-typed object-oriented programming. 载于 #emph[ACM Symposium on Object Oriented Programming: Systems, Languages, and Applications (OOPSLA)]，第 457–467 页，1989 年（1989a）。
 
-Canning, Peter, William Cook, Walter Hill, Walter Olthoff, and John Mitchell. F-bounded polymorphism for object-oriented programming. 载于 #emph[ACM Symposium on Functional Programming Languages and Computer Architecture (FPCA)]，第 273–280 页，1989 年 9 月（1989b）。#footnote[译注：原书题名印作“F-bounded quantification for object-oriented programming”，此处采用论文发表时的实际题名。]
+Canning, Peter, William Cook, Walter Hill, Walter Olthoff, and John Mitchell. F-bounded polymorphism for object-oriented programming. 载于 #emph[ACM Symposium on Functional Programming Languages and Computer Architecture (FPCA)]，第 273–280 页，1989 年 9 月（1989b）。
 
-Canning, Peter, Walt Hill, and Walter Olthoff. Towards a kernel language for object-oriented programming. 技术报告 STL-88-21, Hewlett-Packard Labs，1988 年。#footnote[译注：原书题名以“A kernel language”起首；据作者勘误及该论文作者与他人所列书目，此处订正为“Towards a kernel language”。]
+Canning, Peter, Walt Hill, and Walter Olthoff. Towards a kernel language for object-oriented programming. 技术报告 STL-88-21, Hewlett-Packard Labs，1988 年。
 
 Cardelli, Luca. A semantics of multiple inheritance. 载于 G. Kahn、D. MacQueen 和 G. Plotkin 编，#emph[Semantics of Data Types], #emph[Lecture Notes in Computer Science] 第 173 卷，第 51–67 页。Springer-Verlag，1984 年。完整版见 #emph[Information and Computation], 76(2/3):138–164，1988 年。
 
@@ -522,7 +522,7 @@ Kfoury, Assaf J., Jerzy Tiuryn, and Paweł Urzyczyn. The undecidability of the s
 
 Kfoury, Assaf J., Jerzy Tiuryn, and Paweł Urzyczyn. An analysis of ML typability. #emph[Journal of the ACM], 41(2):368–398，1994 年 3 月。
 
-Kfoury, Assaf J. and Joe B. Wells. #link("https://doi.org/10.1145/182590.182456")[A direct algorithm for type inference in the rank-2 fragment of the second-order λ-calculus]. 载于 #emph[Proceedings of the 1994 ACM Conference on LISP and Functional Programming]，第 196–207 页，1994 年。#footnote[译注：§23.8 依据作者勘误改引此文，故增补此条。]
+Kfoury, Assaf J. and Joe B. Wells. #link("https://doi.org/10.1145/182590.182456")[A direct algorithm for type inference in the rank-2 fragment of the second-order λ-calculus]. 载于 #emph[Proceedings of the 1994 ACM Conference on LISP and Functional Programming]，第 196–207 页，1994 年。
 
 Kfoury, Assaf J. and Joe B. Wells. Principality and decidable type inference for finite-rank intersection types. 载于 #emph[ACM Symposium on Principles of Programming Languages (POPL), San Antonio, Texas]，第 161–174 页，New York, NY，1999 年 1 月。ACM。
 

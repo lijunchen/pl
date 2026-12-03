@@ -81,14 +81,14 @@ $ & scripts(class("normal", ↑))_c^d (k) &&= cases(k & quad "若" space k < c, 
 + $scripts(class("normal", ↑))^2 (lambda . lambda . space 1 space (0 space 2))$ 等于什么？
 + $scripts(class("normal", ↑))^2 (lambda . space 0 space 1 space (lambda . space 0 space 1 space 2))$ 等于什么？□
 
-*6.2.3　习题〔★★，↛〕*　证明：若 $t$ 是 $n$ 项且 $d >= 0$，则 $scripts(class("normal", ↑))_c^d (t)$ 是 $(n+d)$ 项。#footnote[译注：原题未限定 $d$ 的符号。负移位需要附加条件：例如取 $c=0$ 并向下移动 $k>0$ 位时，若 $t$ 中所有自由变量在最外层的索引均至少为 $k$，则结果是 $max(n-k, 0)$ 项。]□
+*6.2.3　习题〔★★，↛〕*　证明：设 $n >= 0$ 且 $d$ 为任意整数。若 $t$ 是 $n$ 项，且当 $d < 0$ 时 $t$ 中所有自由变量的索引都至少为 $|d|$，则 $scripts(class("normal", ↑))_c^d (t)$ 是 $max(n+d, 0)$ 项。□
 
 现在可以定义代换算子 $[j ↦ s]t$ 了。使用代换时，我们通常只关心代换上下文中的最后一个变量（即 $j = 0$），因为定义 β 归约需要的正是这种情形。然而，若要在恰好是 λ 抽象的项中代换变量 0，就必须能在其体中代换编号为 1 的变量。因此，代换的定义必须适用于任意变量。
 
 *6.2.4　定义〔代换〕*　在项 $t$ 中用项 $s$ 代换编号为 $j$ 的变量，记作 $[j ↦ s]t$，定义如下：
 $ & [j ↦ s] k &&= cases(s & quad "若" space k = j, k & quad "其他情形") \
   & [j ↦ s](lambda . t_1) &&= lambda . thin [j + 1 ↦ scripts(class("normal", ↑))^1 (s)] t_1 \
-  & [j ↦ s](t_1 thin t_2) &&= ([j ↦ s] t_1 space [j ↦ s] t_2)。 $ □
+  & [j ↦ s](t_1 thin t_2) &&= ([j ↦ s] t_1) thin ([j ↦ s] t_2)。 $ □
 
 *6.2.5　习题〔★〕*　假定全局上下文为 $Gamma = a, b$，将下列代换转换为无名形式，并用上述定义计算其结果。所得答案与 §5.3 中普通项上代换的原定义相符吗？
 ```

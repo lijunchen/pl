@@ -38,7 +38,7 @@ $ frac(Gamma tack S "::" K quad Gamma tack T "::" K quad S equiv T, Gamma tack S
 
 == 31.2　定义 <tapl-31-2>
 
-定义 $F^omega_(<:)$ 的规则列于图 31-1。#footnote[译注：依作者勘误，图中 S-App 补入了两条 kinding 前提，以确保左右两侧均为良构的类型且具有相同的 kind。此外，原书图 31-1 在另几条规则中也省略了维持判断良构性（well-kindedness）不变量所需的前提：K-All 与 T-TAbs 未检查上界的 kinding（分别省略了 $Gamma tack T_1 "::" K_1$ 与 $Gamma tack T "::" K$），S-Arrow 与 S-All 则省略了要求箭头两端类型及全称类型体 $S_2, T_2$ 具有 kind `*`（即 proper type）的前提。]该定义有一处技术细节：系统虽然为类型变量提供了两种绑定形式（类型算子中为 $X "::" K$，量词中为 $X "<:" T$），但上下文中只允许出现后一种。在规则 K-Abs 与 S-Abs 中，把 $X "::" K$ 绑定子从断定符右侧移到左侧时，须将其改写为 $X "<:" "Top"[K]$。
+定义 $F^omega_(<:)$ 的规则列于图 31-1。#footnote[译注：原书图 31-1 在若干规则中省略了维持判断良构性（well-kindedness）不变量所需的前提：K-All 与 T-TAbs 未检查上界的 kinding（分别省略了 $Gamma tack T_1 "::" K_1$ 与 $Gamma tack T "::" K$），S-Arrow 与 S-All 则省略了要求箭头两端类型及全称类型体 $S_2, T_2$ 具有 kind `*`（即 proper type）的前提。]该定义有一处技术细节：系统虽然为类型变量提供了两种绑定形式（类型算子中为 $X "::" K$，量词中为 $X "<:" T$），但上下文中只允许出现后一种。在规则 K-Abs 与 S-Abs 中，把 $X "::" K$ 绑定子从断定符右侧移到左侧时，须将其改写为 $X "<:" "Top"[K]$。
 
 另一处微妙之处在于，$F^omega_(<:)$ 省去了 $F_(<:)$ 中的 S-Refl 与 $F_omega$ 中的 T-Eq：旧 S-Refl 的每个实例都可由 S-Eq 与 Q-Refl 直接得出，而 T-Eq 则可由 T-Sub 与 S-Eq 推导出。
 

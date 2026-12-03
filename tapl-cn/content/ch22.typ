@@ -79,7 +79,7 @@ $ sigma compose gamma = mat(delim: "[", align: #left,
 ([X ↦ Nat→Nat, Y ↦ Nat], Nat)
 ```
 
-全都是 $(Gamma, t)$ 的解。#footnote[译注：原书最后一对的结果类型印作 `Nat→Nat`。在代换 `[X ↦ Nat→Nat, Y ↦ Nat]` 下，应用 `f a` 的结果类型应为 `Nat`。] □
+全都是 $(Gamma, t)$ 的解。 □
 
 *22.2.3　习题〔★，↛〕*　在空上下文中，为项 `λx:X. λy:Y. λz:Z. (x z) (y z)` 找出三个不同的解。□
 
@@ -375,7 +375,7 @@ $ frac(Gamma tack.r [x |-> t_1]t_2 : T_2 quad Gamma tack.r t_1 : T_1, Gamma tack
 
 + 用约束定型规则为右侧 $t_1$ 算出类型 $S_1$ 及相关的约束集 $C_1$。
 + 用合一找出约束集 $C_1$ 的一个最一般解 $sigma$，将其作用于 $S_1$（也作用于 $Gamma$），得到 $t_1$ 的*主类型* $T_1$。
-+ *泛化* $T_1$ 中剩余的所有变量。若这些变量为 $X_1, dots, X_n$，则记 $t_1$ 的主*类型方案*为 $forall X_1 dots X_n. T_1$。这里需要注意，*切勿*泛化在 $sigma Gamma$ 中也出现的变量，因为它们对应于 $t_1$ 与其外部环境之间的真实约束。例如，在 `λf:X→X. λx:X. let g=f in g(x);` 中，不应泛化 `g` 的类型 `X→X` 中的 $X$，否则便会允许下面这样错误的程序通过类型检查：
++ *泛化* $T_1$ 中剩余的所有变量。若这些变量为 $X_1, dots, X_n$，则记 $t_1$ 的主*类型方案*为 $forall X_1 dots X_n. T_1$。这里需要注意，*切勿*泛化在 $sigma Gamma$ 中也出现的变量，因为它们对应于 $t_1$ 与其类型环境（即类型上下文）之间的真实约束。例如，在 `λf:X→X. λx:X. let g=f in g(x);` 中，不应泛化 `g` 的类型 `X→X` 中的 $X$，否则便会允许下面这样错误的程序通过类型检查：
   ```
   (λf:X→X. λx:X. let g=f in g(0))
     (λx:Bool. if x then true else false)
