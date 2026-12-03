@@ -7,7 +7,7 @@
 ```sh
 mkdir -p ~/.local/share/fonts/noto-cjk && cd ~/.local/share/fonts/noto-cjk
 for w in DemiLight Medium; do
-  curl -fLO "https://github.com/notofonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-$w.otf"
+  curl -fLO "https://github.com/notofonts/noto-cjk/raw/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-$w.otf"
 done
 fc-cache -f
 ```

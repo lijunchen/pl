@@ -27,7 +27,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/reader-tools
-          key: reader-tools-ubuntu24-${{ runner.arch }}-typst-0.15.1-noto-cjk-20230817-3
+          key: reader-tools-ubuntu24-${{ runner.arch }}-typst-0.15.1-noto-cjk-20230817-3-sans2.004-light
 
       - name: Install Typst and Chinese fonts
         if: steps.tools.outputs.cache-hit != 'true'
@@ -38,6 +38,14 @@ jobs:
           dpkg-deb -x fonts-noto-cjk_*.deb noto
           mkdir -p reader-tools/bin
           mv noto/usr/share/fonts/opentype/noto reader-tools/fonts
+          # Body-text Heiti uses DemiLight and Medium, which the Debian package does not ship.
+          for weight in DemiLight:4600700d1b10c8e82074de7c91fa60d2ff5d0a7b9588edea6ab0929424b1699f \
+                        Medium:ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7; do
+            font="NotoSansCJKsc-${weight%%:*}.otf"
+            curl --fail --location --retry 3 --output "reader-tools/fonts/$font" \
+              "https://github.com/notofonts/noto-cjk/raw/Sans2.004/Sans/OTF/SimplifiedChinese/$font"
+            echo "${weight#*:}  reader-tools/fonts/$font" | sha256sum --check
+          done
           archive=typst-x86_64-unknown-linux-musl.tar.xz
           curl --fail --location --retry 3 --output "$archive" \
             "https://github.com/typst/typst/releases/download/v0.15.1/$archive"
