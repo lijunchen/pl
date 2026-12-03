@@ -7,7 +7,7 @@
 #let GG(..x) = $cal(G) #sem(..x)$
 #let DD(..x) = $cal(D) #sem(..x)$
 #let ev = sym.arrow.b.double
-#let B = math.sans("B")
+#let tB = math.upright(math.sans(symbol("B")))
 #let tt = math.sans("tt")
 #let ff = math.sans("ff")
 
@@ -72,7 +72,7 @@ Bernardy et al. (2010) 推广了这一思想在测试上的应用：他们展示
 
 一般而言，只要类型或项中没有加入任何形式的递归，类型还能保证程序终止。即使之后要显式地加入递归，“不终止只能来自递归构造，没有递归构造就不会发生”也是设计上的一个重要性质。
 
-在更丰富的类型系统（例如 System $sans(F)^omega$）中，简单类型 $lambda$-演算还被提升到了类型层面：那里的类型语言本身就是一个简单类型
+在更丰富的类型系统（例如 System $sans("F")^omega$）中，简单类型 $lambda$-演算还被提升到了类型层面：那里的类型语言本身就是一个简单类型
 $lambda$-演算，类型相等的可判定性依赖于类型层面归约的终止性。
 
 证明 $lambda$-演算的片段中归约的终止性通常很困难，因为归约可能产生新的可约式，或复制已有的可约式。不过，简单类型
@@ -88,13 +88,13 @@ $lambda$-演算的终止性证明足够简单，也足够有意思，值得在�
 #definition[
   _对 ground type $tau$（即不含自由类型变量的类型）的结构作归纳，递归定义 $VV(tau)$ 和 $EE(tau)$。它们分别是该类型的闭值集合和闭表达式集合的子集。_
   $
-    VV(B) & eq.delta {tt, ff} \
+    VV(tB) & eq.delta {tt, ff} \
     VV(tau_1 -> tau_2) & eq.delta {lambda x : tau_1. M | forall V in VV(tau_1), space (lambda x : tau_1. M) space V in EE(tau_2)} \
     EE(tau) & eq.delta {M | exists V in VV(tau), space M ev V}
   $
 ]
 
-我们把 $M -->^* N$ 简写为 $M ev N$。目标是证明任何类型为 $tau$ 的闭表达式都属于 $EE(tau)$。
+我们把 $M scripts(-->)^* N$ 简写为 $M ev N$。目标是证明任何类型为 $tau$ 的闭表达式都属于 $EE(tau)$。
 
 #[*注记*] 尽管逻辑关系中通常要求良类型性，但_这里实际上并不需要它_，所以省略了：否则就得承担不必要的类型保持证明义务。
 
@@ -134,7 +134,7 @@ $
 
   *常规情形*
 
-  _情形 $Gamma tack tt : B$ 或 $Gamma tack ff : B$_：按定义，$tt, ff in VV(B)$ 且 $VV(B) subset.eq EE(B)$。
+  _情形 $Gamma tack tt : tB$ 或 $Gamma tack ff : tB$_：按定义，$tt, ff in VV(tB)$ 且 $VV(tB) subset.eq EE(tB)$。
 
   _情形 $Gamma tack x : tau$_：$gamma in GG(Gamma)$，因此 $gamma(x) in VV(tau) subset.eq EE(tau)$。
 
@@ -191,7 +191,7 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
   $Gamma tack M tilde.equiv N : tau$，当且仅当对任意结果为基类型的闭合上下文，把它们分别放入其中所得的两个程序都行为等价。即，_
   $
     Gamma tack M tilde.equiv N : tau quad eq.delta quad
-    forall cal(C) : (Gamma triangle.r tau) ~> (emptyset triangle.r B), space cal(C)[M] tilde.eq cal(C)[N]
+    forall cal(C) : (Gamma triangle.r tau) ~> (emptyset triangle.r tB), space cal(C)[M] tilde.eq cal(C)[N]
   $
 ]
 
@@ -205,11 +205,11 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
 
 还有一个由一组类型规则给出的等价定义；要通过对类型推导归纳来证明某些性质，就需要用到它。
 
-我们把 $emptyset tack M tilde.equiv N : tau$ 简写为 $M tilde.equiv_tau N$。
+我们把 $emptyset tack M tilde.equiv N : tau$ 简写为 $M scripts(tilde.equiv)_tau N$。
 
 #lemma[
   观察等价是最粗的一致同余，其中：
-  - 若 $emptyset tack M equiv N : B$ 蕴涵 $M tilde.eq N$，则关系 $equiv$ 是一致的。
+  - 若 $emptyset tack M equiv N : tB$ 蕴涵 $M tilde.eq N$，则关系 $equiv$ 是一致的。
   - 若关系 $equiv$ 是等价关系且在上下文下封闭，#text(style: "normal")[即]
     $
       Gamma tack M equiv N : tau and cal(C) : (Gamma triangle.r tau) ~> (Delta triangle.r sigma) quad ==> quad
@@ -224,8 +224,8 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
   _同余性_：由上下文的组合性。
 
   _最粗性_：设 $equiv$ 是一个一致的同余。设 $Gamma tack M equiv N : tau$ 成立（1）。要证 $Gamma tack M tilde.equiv N : tau$。\
-  设 $cal(C) : (Gamma triangle.r tau) ~> (emptyset triangle.r B)$（2）。我们必须证明 $cal(C)[M] tilde.eq cal(C)[N]$。\
-  由 (1)、(2) 及同余性可得 $emptyset tack cal(C)[M] equiv cal(C)[N] : B$，再由一致性即得所求。#footnote[译注　此处使用闭合上下文，故结论的环境为空。原文写作 $Gamma$。另外，原文把编号 (1) 标在待证结论 $Gamma tack M tilde.equiv N : tau$ 上，译文按下文用法将其标在假设 $Gamma tack M equiv N : tau$ 上。]
+  设 $cal(C) : (Gamma triangle.r tau) ~> (emptyset triangle.r tB)$（2）。我们必须证明 $cal(C)[M] tilde.eq cal(C)[N]$。\
+  由 (1)、(2) 及同余性可得 $emptyset tack cal(C)[M] equiv cal(C)[N] : tB$，再由一致性即得所求。#footnote[译注　此处使用闭合上下文，故结论的环境为空。原文写作 $Gamma$。另外，原文把编号 (1) 标在待证结论 $Gamma tack M tilde.equiv N : tau$ 上，译文按下文用法将其标在假设 $Gamma tack M equiv N : tau$ 上。]
 ]
 
 #[*观察等价的问题*] 观察等价太难检验：它要对所有上下文进行量化（作为测试来说太多了），而许多上下文做的是相同的实验。
@@ -251,7 +251,7 @@ $Exp(tau) times Exp(tau)$ 的子集（译注　原文误作“$italic("Expressio
 #definition[
   _（闭项的逻辑等价）我们递归地定义类型 $tau$ 的值之间以及类型 $tau$ 的表达式之间的两个关系 $VV(tau)$ 和 $EE(tau)$：_
   $
-    #r($VV(B)$) & eq.delta {(tt, tt), (ff, ff)} \
+    #r($VV(tB)$) & eq.delta {(tt, tt), (ff, ff)} \
     #r($VV(tau -> sigma)$) & eq.delta {(V_1, V_2) | #gr($V_1, V_2 : tau -> sigma and$) \
     & #h(3em) forall (W_1, W_2) in VV(tau), space (V_1 space W_1, V_2 space W_2) in #r($EE(sigma)$)} \
     #r($EE(tau)$) & eq.delta {(M_1, M_2) | #gr($M_1, M_2 : tau and$) \
@@ -260,8 +260,8 @@ $Exp(tau) times Exp(tau)$ 的子集（译注　原文误作“$italic("Expressio
 ]
 
 注意 $VV(dot)$ 与 $EE(dot)$ 之间的#r[（高亮显示的）]相互递归。下面我们省略灰色的类型约束#footnote[译注　原文在本章若干值的类型条件中把冒号写作 $tack$，译文统一采用 $V : tau$。]，_即_把它们当作集合
-$VV(dot)$ 和 $EE(dot)$ 的全局条件。我们还把 $(M_1, M_2) in EE(tau)$ 写作 $M_1 tilde_tau M_2$，把 $(V_1, V_2) in VV(tau)$
-写作 $V_1 approx_tau V_2$。
+$VV(dot)$ 和 $EE(dot)$ 的全局条件。我们还把 $(M_1, M_2) in EE(tau)$ 写作 $M_1 scripts(tilde)_tau M_2$，把 $(V_1, V_2) in VV(tau)$
+写作 $V_1 scripts(approx)_tau V_2$。
 
 #[*不终止*] 在可能不终止的语言中，我们把 $EE(tau)$ 的定义改为
 $
@@ -291,8 +291,8 @@ $(N_1, N_2) in EE(tau)$（译注　原文误作 $(N_1, M_2)$）。
 - 要证明 $(M_1, M_2) in EE(tau -> sigma)$，只需对所有 $(V_1, V_2) in VV(tau)$ 证明
   $(M_1 space V_1, M_2 space V_2) in EE(sigma)$。
 
-#[*一致性*] $(tilde_B) subset.eq (tilde.eq)$。\
-由 $EE(B)$ 的定义和 $VV(B) subset.eq (tilde.eq)$ 直接可得。
+#[*一致性*] $(scripts(tilde)_tB) subset.eq (tilde.eq)$。\
+由 $EE(tB)$ 的定义和 $VV(tB) subset.eq (tilde.eq)$ 直接可得。
 
 #lemma(name: "对称性与传递性")[
   逻辑等价是对称的和传递的（在任何给定类型上）。
@@ -301,24 +301,24 @@ $(N_1, N_2) in EE(tau)$（译注　原文误作 $(N_1, M_2)$）。
 注意_自反性远非显然_！它正是逻辑关系的基本引理。
 
 #proof[
-  我们对类型的结构作归纳，同时证明 $tilde_tau$ 和 $approx_tau$ 的对称性与传递性。对于 $tilde_tau$，由 $approx_tau$ 的传递性和对称性，证明是直接的。对于 $approx_tau$，证明如下：
+  我们对类型的结构作归纳，同时证明 $scripts(tilde)_tau$ 和 $scripts(approx)_tau$ 的对称性与传递性。对于 $scripts(tilde)_tau$，由 $scripts(approx)_tau$ 的传递性和对称性，证明是直接的。对于 $scripts(approx)_tau$，证明如下：
 
-  _情形 $tau$ 为 $B$_：结果由行为等价的对称性和传递性直接可得。
+  _情形 $tau$ 为 $tB$_：结果由行为等价的对称性和传递性直接可得。
 
   _函数类型 $tau -> sigma$ 的情形_：
 
   由归纳假设，对称性和传递性在类型 $tau$ 和 $sigma$ 上成立。
 
-  对于对称性，设 $V_1 approx_(tau -> sigma) V_2$（*1*），我们必须证明 $V_2 approx_(tau -> sigma) V_1$。设
-  $W_1 approx_tau W_2$。我们必须证明 $V_2 space W_1 tilde_sigma V_1 space W_2$（*2*）。由类型 $tau$ 上的对称性，有
-  $W_2 approx_tau W_1$。由 (1)，有 $V_1 space W_2 tilde_sigma V_2 space W_1$，而 (2) 由类型 $sigma$ 上 $tilde$ 的对称性得出。
+  对于对称性，设 $V_1 scripts(approx)_(tau -> sigma) V_2$（*1*），我们必须证明 $V_2 scripts(approx)_(tau -> sigma) V_1$。设
+  $W_1 scripts(approx)_tau W_2$。我们必须证明 $V_2 space W_1 scripts(tilde)_sigma V_1 space W_2$（*2*）。由类型 $tau$ 上的对称性，有
+  $W_2 scripts(approx)_tau W_1$。由 (1)，有 $V_1 space W_2 scripts(tilde)_sigma V_2 space W_1$，而 (2) 由类型 $sigma$ 上 $tilde$ 的对称性得出。
 
-  对于传递性，设 $V_1 approx_(tau -> sigma) V_2$（*3*）且 $V_2 approx_(tau -> sigma) V_3$（*4*）。为证明
-  $V_1 approx_(tau -> sigma) V_3$，我们设 $W_1 approx_tau W_3$，并证明 $V_1 space W_1 tilde_sigma V_3 space W_3$（*5*）。由 (3)，有 $V_1 space W_1 tilde_sigma V_2 space W_3$（*6*）。由 $approx_tau$ 的对称性和传递性，得到 $W_3 approx_tau W_3$（*7*）。由 (4)，有 $V_2 space W_3 tilde_sigma V_3 space W_3$（*8*）。于是 (5) 由对 (6) 和 (8) 应用 $tilde_sigma$ 的传递性得出。
+  对于传递性，设 $V_1 scripts(approx)_(tau -> sigma) V_2$（*3*）且 $V_2 scripts(approx)_(tau -> sigma) V_3$（*4*）。为证明
+  $V_1 scripts(approx)_(tau -> sigma) V_3$，我们设 $W_1 scripts(approx)_tau W_3$，并证明 $V_1 space W_1 scripts(tilde)_sigma V_3 space W_3$（*5*）。由 (3)，有 $V_1 space W_1 scripts(tilde)_sigma V_2 space W_3$（*6*）。由 $scripts(approx)_tau$ 的对称性和传递性，得到 $W_3 scripts(approx)_tau W_3$（*7*）。由 (4)，有 $V_2 space W_3 scripts(tilde)_sigma V_3 space W_3$（*8*）。于是 (5) 由对 (6) 和 (8) 应用 $scripts(tilde)_sigma$ 的传递性得出。
 
   _注意：(7) 并没有使用尚未证明的自反性：它来自 $W_3$ 已知与 $W_1$ 相关这一事实。_
 
-  （译注　原文本证明中有若干笔误——$V_2 space M_1$ 应为 $V_2 space W_1$，由 (1) 所得应为 $V_1 space W_2 tilde_sigma V_2 space W_1$，假设 $W_1 tilde_tau W_3$ 应为 $W_1 approx_tau W_3$，$tilde_(tau_2)$ 应为 $tilde_sigma$，最后的“(2)”应为“(5)”——译文已改正。）
+  （译注　原文本证明中有若干笔误——$V_2 space M_1$ 应为 $V_2 space W_1$，由 (1) 所得应为 $V_1 space W_2 scripts(tilde)_sigma V_2 space W_1$，假设 $W_1 scripts(tilde)_tau W_3$ 应为 $W_1 scripts(approx)_tau W_3$，$scripts(tilde)_(tau_2)$ 应为 $scripts(tilde)_sigma$，最后的“(2)”应为“(5)”——译文已改正。）
 ]
 
 === 开项的逻辑等价 <gloss-bisubstitution>
@@ -340,7 +340,7 @@ $
       Gamma tack M_1\, M_2 : tau,
       forall gamma in GG(Gamma)\, space (gamma_1 M_1, gamma_2 M_2) in EE(tau))
   $
-  _我们也把 $emptyset tack M_1 tilde M_2 : tau$ 写作 $tack M_1 tilde M_2 : tau$ 或 $M_1 tilde_tau M_2$。_
+  _我们也把 $emptyset tack M_1 tilde M_2 : tau$ 写作 $tack M_1 tilde M_2 : tau$ 或 $M_1 scripts(tilde)_tau M_2$。_
 ]
 
 #lemma[开项逻辑等价是对称的和传递的。]
@@ -358,7 +358,7 @@ $
 #rules(
   rule(name: "C-True", $Gamma tack tt tilde tt : sans("bool")$),
   rule(name: "C-False", $Gamma tack ff tilde ff : sans("bool")$),
-  rule(name: "C-If", $Gamma tack M_1 tilde M_2 : B$, $Gamma tack N_1 tilde N_2 : tau$,
+  rule(name: "C-If", $Gamma tack M_1 tilde M_2 : tB$, $Gamma tack N_1 tilde N_2 : tau$,
     $Gamma tack N'_1 tilde N'_2 : tau$,
     $Gamma tack sans("if") M_1 sans("then") N_1 sans("else") N'_1 tilde sans("if") M_2 sans("then") N_2 sans("else") N'_2 : tau$),
 )
@@ -371,7 +371,7 @@ $
 )
 
 #proof[
-  每条规则都可以分别证明。
+  每条规则都可以分别证明。#footnote[译注　原文在规则 #rule-name("C-True") 与 #rule-name("C-False") 中将布尔类型写作 $sans("bool")$，而本章其余各处（包括紧邻的 #rule-name("C-If")）均记作 $tB$。]
 
   _规则 #rule-name("C-Abs")_：设 $Gamma, x : tau tack M_1 tilde M_2 : sigma$（*1*）。我们证明
   $Gamma tack lambda x : tau. M_1 tilde lambda x : tau. M_2 : tau -> sigma$。设 $gamma$ 属于 $GG(Gamma)$。我们证明
@@ -396,7 +396,7 @@ $
   $(gamma_1 (sans("if") M_1 sans("then") N_1 sans("else") N'_1), gamma_2 (sans("if") M_2 sans("then") N_2 sans("else") N'_2))$
   属于 $EE(tau)$（*1*）。
 
-  由前提 $Gamma tack M_1 tilde M_2 : B$，有 $(gamma_1 M_1, gamma_2 M_2) in EE(B)$。因此 $gamma_1 M_1 ev V$ 且 $gamma_2 M_2 ev V$，其中 $V$ 是 $tt$ 或 $ff$。#footnote[译注　原文漏写闭合代换 $gamma_1$ 与 $gamma_2$。]
+  由前提 $Gamma tack M_1 tilde M_2 : tB$，有 $(gamma_1 M_1, gamma_2 M_2) in EE(tB)$。因此 $gamma_1 M_1 ev V$ 且 $gamma_2 M_2 ev V$，其中 $V$ 是 $tt$ 或 $ff$。#footnote[译注　原文漏写闭合代换 $gamma_1$ 与 $gamma_2$。]
 
   _情形 $V$ 为 $tt$_：此时
   $(sans("if") gamma_i M_i sans("then") gamma_i N_i sans("else") gamma_i N'_i) ev gamma_i N_i$，_即_
@@ -419,7 +419,7 @@ $
 
   _情形 $M$ 为 $M' space N$_：由类型规则 #rule-name("App") 的反演、归纳假设以及规则 #rule-name("C-App")。
 
-  _情形 $M$ 为 $lambda x : tau. N$_：由类型规则 #rule-name("Abs") 的反演、归纳假设以及规则 #rule-name("C-Abs")。
+  _情形 $M$ 为 $lambda x : tau. N$_：由类型规则 #rule-name("Abs") 的反演、归纳假设以及规则 #rule-name("C-Abs")。#footnote[译注　原文在此复用了待证判断 $Gamma tack M : tau$ 中的类型元变量 $tau$ 作为形参类型；为避免重名，此处应写作 $lambda x : tau_1. N$（此时 $tau = tau_1 -> tau_2$）。]
 ]
 
 ==== 逻辑关系的性质
@@ -447,34 +447,34 @@ $
 ]
 
 #theorem(name: "逻辑等价的完备性")[
-  闭项的观察等价蕴涵逻辑等价。即 $(tilde.equiv_tau) subset.eq (tilde_tau)$。
+  闭项的观察等价蕴涵逻辑等价。即 $(scripts(tilde.equiv)_tau) subset.eq (scripts(tilde)_tau)$。
 ]
 
 #proof[
   对 $tau$ 进行归纳证明。
 
-  _情形 #sf[B]_：在空上下文中，由一致性，$tilde.equiv_B$ 是行为等价 $tilde.eq$ 的子关系，而布尔闭项的行为等价与 $tilde_B$ 一致。
+  _情形 #sf[B]_：在空上下文中，由一致性，$scripts(tilde.equiv)_tB$ 是行为等价 $tilde.eq$ 的子关系，而布尔闭项的行为等价与 $scripts(tilde)_tB$ 一致。
 
   _情形 $tau -> sigma$_：由观察等价的同余性。
 
-  由假设，有 $M_1 tilde.equiv_(tau -> sigma) M_2$（*1*）。为证明 $M_1 tilde_(tau -> sigma) M_2$，我们设
-  $V_1 approx_tau V_2$（*2*），然后只需证明 $M_1 space V_1 tilde_sigma M_2 space V_2$（*3*）。
+  由假设，有 $M_1 scripts(tilde.equiv)_(tau -> sigma) M_2$（*1*）。为证明 $M_1 scripts(tilde)_(tau -> sigma) M_2$，我们设
+  $V_1 scripts(approx)_tau V_2$（*2*），然后只需证明 $M_1 space V_1 scripts(tilde)_sigma M_2 space V_2$（*3*）。
 
-  对 (2) 应用可靠性，得到 $V_1 tilde.equiv_tau V_2$（*4*）。结合 (1) 与 (4)，由同余性可得
-  $M_1 space V_1 tilde.equiv_sigma M_2 space V_2$，由类型 $sigma$ 上的归纳假设，这蕴涵 (3)。
+  对 (2) 应用可靠性，得到 $V_1 scripts(tilde.equiv)_tau V_2$（*4*）。结合 (1) 与 (4)，由同余性可得
+  $M_1 space V_1 scripts(tilde.equiv)_sigma M_2 space V_2$，由类型 $sigma$ 上的归纳假设，这蕴涵 (3)。
 ]
 
 #exercise[
-  （应用）令 $italic("not")$ 为 $lambda x : B. sans("if") x sans("then") ff sans("else") tt$，令 $M$ 和 $M'$ 为表达式
-  $lambda x : B. lambda y : tau. lambda z : tau. sans("if") italic("not") x sans("then") y sans("else") z$
-  和 $lambda x : B. lambda y : tau. lambda z : tau. sans("if") x sans("then") z sans("else") y$。证明
-  $M tilde.equiv_(B -> tau -> tau -> tau) M'$。
+  （应用）令 $italic("not")$ 为 $lambda x : tB. sans("if") x sans("then") ff sans("else") tt$，令 $M$ 和 $M'$ 为表达式
+  $lambda x : tB. lambda y : tau. lambda z : tau. sans("if") italic("not") x sans("then") y sans("else") z$
+  和 $lambda x : tB. lambda y : tau. lambda z : tau. sans("if") x sans("then") z sans("else") y$。证明
+  $M scripts(tilde.equiv)_(tB -> tau -> tau -> tau) M'$。
 ]
 
 #[
   #show: upright-han
   #set text(style: "italic")
-  #underline[解答]：只需证明当 $V_0 approx_B V'_0$（*1*）、$V_1 approx_tau V'_1$（*2*）且 $V_2 approx_tau V'_2$（*3*）时，$M space V_0 space V_1 space V_2 tilde_tau M' space V'_0 space V'_1 space V'_2$。由逆归约，只需证明：$sans("if") italic("not") V_0 sans("then") V_1 sans("else") V_2 tilde_tau sans("if") V'_0 sans("then") V'_2 sans("else") V'_1$（*4*）。由 (1)，只有两种情形：
+  #underline[解答]：只需证明当 $V_0 scripts(approx)_tB V'_0$（*1*）、$V_1 scripts(approx)_tau V'_1$（*2*）且 $V_2 scripts(approx)_tau V'_2$（*3*）时，$M space V_0 space V_1 space V_2 scripts(tilde)_tau M' space V'_0 space V'_1 space V'_2$。由逆归约，只需证明：$sans("if") italic("not") V_0 sans("then") V_1 sans("else") V_2 scripts(tilde)_tau sans("if") V'_0 sans("then") V'_2 sans("else") V'_1$（*4*）。由 (1)，只有两种情形：
 
   情形 $V_0 = V'_0 = tt$：此时 $italic("not") V_0 ev ff$，因此 (4) 的左式归约到 $V_2$，右式归约到 $V'_2$。于是 (4) 由 (3) 和逆归约下的封闭性得出。#footnote[译注　原文将两个条件式写作函数 $M$、$M'$，并漏写右侧结果的撇号。]
 
@@ -491,9 +491,9 @@ $cal(C) : (Delta; Gamma triangle.r tau) ~> (Delta'; Gamma' triangle.r tau')$。
 #definition[
   _（观察等价）我们把 $Delta; Gamma tack M tilde.equiv N : tau$ 定义为_
   $
-    forall cal(C) : (Delta; Gamma triangle.r tau) ~> (emptyset; emptyset triangle.r B), space cal(C)[M] tilde.eq cal(C)[N]
+    forall cal(C) : (Delta; Gamma triangle.r tau) ~> (emptyset; emptyset triangle.r tB), space cal(C)[M] tilde.eq cal(C)[N]
   $
-  _我们把 $emptyset; emptyset tack M tilde.equiv N : tau$ 写作 $M tilde.equiv_tau N$（特别是当 $tau$、$M$ 和 $N$ 都是闭的时候）。_
+  _我们把 $emptyset; emptyset tack M tilde.equiv N : tau$ 写作 $M scripts(tilde.equiv)_tau N$（特别是当 $tau$、$M$ 和 $N$ 都是闭的时候）。_
 ]
 
 === 闭项的逻辑等价 <gloss-identity-extension>
@@ -510,14 +510,14 @@ $cal(P)(Val(rho_1) times Val(rho_2))$。也可以进一步要求这些关系都�
 $cal(R)^♯ (rho_1, rho_2)$。在我们的设定中，可容许意味着在观察等价下封闭，即
 $
   R in cal(R)^♯ (rho_1, rho_2) quad limits(<==>)^"def" quad
-  forall (V_1, V_2) in R, space forall #r($W_1, W_2$), space #r($W_1$) tilde.equiv_(rho_1) V_1 and #r($W_2$) tilde.equiv_(rho_2) V_2 ==> #r($(W_1, W_2)$) in R
+  forall (V_1, V_2) in R, space forall #r($W_1, W_2$), space #r($W_1$) scripts(tilde.equiv)_(rho_1) V_1 and #r($W_2$) scripts(tilde.equiv)_(rho_2) V_2 ==> #r($(W_1, W_2)$) in R
 $
 逻辑关系相对于观察等价的完备性需要可容许性，而逻辑关系的可靠性则不需要。如果只需要可靠性，有时选择不可容许的关系更方便。
 
 #example[
   _$R_1 eq.delta {(tt, 0), (ff, 1)}$ 和 $R_2 eq.delta {(tt, 0)} union {(ff, n) | n in ZZ^*}$ 都是
-  $cal(R)(B, sans("int"))$ 中的可容许关系。相比之下，$R_3 eq.delta {(tt, lambda x : tau. 0), (ff, lambda x : tau. 1)}$ 属于
-  $cal(R)(B, tau -> sans("int"))$，但它不是可容许的。事实上，取 $M_0 eq.delta lambda x : tau. (lambda z : sans("int"). z) space 0$，我们有 $M_0 tilde.equiv_(tau -> sans("int")) lambda x : tau. 0$，但 $(tt, M_0)$ 不属于 $R_3$。_
+  $cal(R)(tB, sans("int"))$ 中的可容许关系。相比之下，$R_3 eq.delta {(tt, lambda x : tau. 0), (ff, lambda x : tau. 1)}$ 属于
+  $cal(R)(tB, tau -> sans("int"))$，但它不是可容许的。事实上，取 $M_0 eq.delta lambda x : tau. (lambda z : sans("int"). z) space 0$，我们有 $M_0 scripts(tilde.equiv)_(tau -> sans("int")) lambda x : tau. 0$，但 $(tt, M_0)$ 不属于 $R_3$。_
 ]
 
 #[*类型环境的解释*] 我们用形如 $(rho_1, rho_2, R)$ 的三元组来解释类型变量 $alpha$，其中 $R in cal(R)(rho_1, rho_2)$。我们用
@@ -533,7 +533,7 @@ $
     #r($VV(alpha)_eta$) & eq.delta eta_R (alpha) \
     #r($VV(forall alpha. tau)_eta$) & eq.delta {(V_1, V_2) | #gr($V_1 : eta_1 (forall alpha. tau) and V_2 : eta_2 (forall alpha. tau) and$) \
     & #h(3em) forall rho_1, rho_2, R in cal(R)(rho_1, rho_2), (V_1 space rho_1, V_2 space rho_2) in EE(tau)_(eta, alpha |-> (rho_1, rho_2, R))} \
-    #r($VV(B)_eta$) & eq.delta {(tt, tt), (ff, ff)} \
+    #r($VV(tB)_eta$) & eq.delta {(tt, tt), (ff, ff)} \
     #r($VV(tau -> sigma)_eta$) & eq.delta {(V_1, V_2) | #gr($V_1 : eta_1 (tau -> sigma) and V_2 : eta_2 (tau -> sigma) and$) \
     & #h(3em) forall (W_1, W_2) in VV(tau)_eta, space (V_1 space W_1, V_2 space W_2) in EE(sigma)_eta} \
     \
@@ -558,7 +558,7 @@ $
   $
 ]
 
-我们也把 $tack M_1 tilde M_2 : tau$（_即_ $emptyset; emptyset tack M_1 tilde M_2 : tau$）写作 $M_1 tilde_tau M_2$。此时 $tau$
+我们也把 $tack M_1 tilde M_2 : tau$（_即_ $emptyset; emptyset tack M_1 tilde M_2 : tau$）写作 $M_1 scripts(tilde)_tau M_2$。此时 $tau$
 是一个闭类型，$M_1$ 和 $M_2$ 是类型为 $tau$ 的闭项；因此，这与前面的定义一致，即 $(M_1, M_2)$ 属于 $EE(tau)_emptyset$，后者仍可简写为 $EE(tau)$。
 
 #lemma(name: "组合性")[\
@@ -578,7 +578,7 @@ $
   由归纳假设，我们可以把 $VV(tau_1 theta)_eta$ 替换为 $VV(tau_1)_(eta^alpha)$，把 $EE(tau_2 theta)_eta$ 替换为
   $EE(tau_2)_(eta^alpha)$，这恰好给出右侧 $VV(tau_1 -> tau_2)_(eta^alpha)$ 的定义。
 
-  _情形 $tau$ 为 $B$_：两边都等于 $VV(B)$。
+  _情形 $tau$ 为 $tB$_：两边都等于 $VV(tB)$。
 
   _情形 $tau$ 为 $forall beta. tau_0$_：经绑定变量换名，可设 $beta != alpha$ 且 $beta$ 不在 $sigma$ 中自由出现。#footnote[译注　原文只写“Assume $alpha != beta$”；“经绑定变量换名”和“$beta$ 不在 $sigma$ 中自由出现”为译者补充，以保证代换不捕获变量。]由于 $theta(forall beta. tau_0)$ 此时是
   $forall beta. theta tau_0$，左侧是 $VV(forall beta. tau_0 theta)_eta$，按定义它是：
@@ -644,27 +644,27 @@ $
 ]
 
 #lemma(name: "观察等价替换")[
-  在可容许性条件下，若 $(M_1, M_2) in EE(tau)_eta^♯$ 且 $M_1 tilde.equiv_(eta_1 tau) N_1$ 且
-  $M_2 tilde.equiv_(eta_2 tau) N_2$，则 $(N_1, N_2) in EE(tau)_eta^♯$。
+  在可容许性条件下，若 $(M_1, M_2) in EE(tau)_eta^♯$ 且 $M_1 scripts(tilde.equiv)_(eta_1 tau) N_1$ 且
+  $M_2 scripts(tilde.equiv)_(eta_2 tau) N_2$，则 $(N_1, N_2) in EE(tau)_eta^♯$。
 ]
 
 #proof[
   由对称性，只需在 $N_2$ 就是 $M_2$ 时证明它：$N_1$ 就是 $M_1$ 的情形是对称的，而一般情形可以通过两次应用该引理归结为这两种情形。
 
-  我们设 $(M_1, M_2) in EE(tau)_eta^♯$（*1*）且 $M_1 tilde.equiv_(eta_1 tau) N_1$（*2*）。我们通过对 $tau$ 归纳证明
+  我们设 $(M_1, M_2) in EE(tau)_eta^♯$（*1*）且 $M_1 scripts(tilde.equiv)_(eta_1 tau) N_1$（*2*）。我们通过对 $tau$ 归纳证明
   $(N_1, M_2) in EE(tau)_eta^♯$（*3*）。
 
   _情形 $tau$ 为 $forall alpha. sigma$_：设 $R in cal(R)^♯ (rho_1, rho_2)$。令 $eta^alpha$ 为 $eta, alpha |-> (rho_1, rho_2, R)$。只需证明 $(N_1 space rho_1, M_2 space rho_2)$ 属于 $EE(sigma)_(eta^alpha)^♯$（*4*）。由 (1)，有 $(M_1 space rho_1, M_2 space rho_2)$
-  属于 $EE(sigma)_(eta^alpha)^♯$。对 (2) 应用同余性，有 $N_1 space rho_1 tilde.equiv_(eta_1^alpha sigma) M_1 space rho_1$。于是 (4) 由类型 $sigma$ 上的归纳假设得出。
+  属于 $EE(sigma)_(eta^alpha)^♯$。对 (2) 应用同余性，有 $N_1 space rho_1 scripts(tilde.equiv)_(eta_1^alpha sigma) M_1 space rho_1$。于是 (4) 由类型 $sigma$ 上的归纳假设得出。
 
-  _情形 $tau$ 为 $alpha$_：我们知道 $(M_1, M_2)$ 归约到 $VV(alpha)_eta^♯$ 中的一对 $(V_1, V_2)$，_即_ $eta_R (alpha)$，按假设它是可容许的，_即_在（值之间的）观察等价下封闭。因此，我们只需证明 $V tilde.equiv_(eta_1 alpha) V_1$，其中 $V$ 满足 $N_1 ev V$。这由
-  $N_1 tilde.equiv_(eta_1 alpha) M_1$ 得出，因为闭项的观察等价在归约下封闭。
+  _情形 $tau$ 为 $alpha$_：我们知道 $(M_1, M_2)$ 归约到 $VV(alpha)_eta^♯$ 中的一对 $(V_1, V_2)$，_即_ $eta_R (alpha)$，按假设它是可容许的，_即_在（值之间的）观察等价下封闭。因此，我们只需证明 $V scripts(tilde.equiv)_(eta_1 alpha) V_1$，其中 $V$ 满足 $N_1 ev V$。这由
+  $N_1 scripts(tilde.equiv)_(eta_1 alpha) M_1$ 得出，因为闭项的观察等价在归约下封闭。
 
-  _情形 $tau$ 为 $B$_：按定义，$EE(B)_eta^♯$ 不依赖于 $eta$，等于 $tilde.eq_B$，它包含于 $tilde.equiv_B$，并且具有传递性。
+  _情形 $tau$ 为 $tB$_：按定义，$EE(tB)_eta^♯$ 不依赖于 $eta$，等于 $scripts(tilde.eq)_tB$，它包含于 $scripts(tilde.equiv)_tB$，并且具有传递性。#footnote[译注　原文此处将包含方向写反：由假设 $M_1 scripts(tilde.eq)_tB M_2$ 与 $M_1 scripts(tilde.equiv)_tB N_1$ 推导 $N_1 scripts(tilde.eq)_tB M_2$ 时，需要的是相反的包含关系 $(scripts(tilde.equiv)_tB) subset.eq (scripts(tilde.eq)_tB)$（即观察等价在布尔基类型上的一致性，二者在类型 $tB$ 的闭项上重合），再结合 $scripts(tilde.eq)_tB$ 的对称性与传递性得出结论。]
 
   _情形 $tau$ 为 $sigma' -> sigma$_：设 $(V_1, V_2)$ 属于 $VV(sigma')_eta^♯$（*5*）。只需证明 $(N_1 space V_1, M_2 space V_2)$
   属于 $EE(sigma)_eta^♯$（*6*）。由 (1)，有 $(M_1 space V_1, M_2 space V_2)$ 属于 $EE(sigma)_eta^♯$。对 (2) 应用同余性，有
-  $N_1 space V_1 tilde.equiv_(eta_1 (sigma)) M_1 space V_1$。于是 (6) 由归纳假设得出，因为在 $EE(sigma)_eta^♯$ 中可以作观察等价替换。
+  $N_1 space V_1 scripts(tilde.equiv)_(eta_1 (sigma)) M_1 space V_1$。于是 (6) 由归纳假设得出，因为在 $EE(sigma)_eta^♯$ 中可以作观察等价替换。
 
   （译注　原文本证明的全称情形要证的 (4) 误写为 $(M_1 space rho_1, M_2 space rho_2)$、并混用 $eta_alpha$ 与 $eta^alpha$；箭头情形把 $(V_1, V_2)$ 的所属误作 $EE(sigma')$、把 (1) 的结论误作 $EE(sigma')$。译文已改正。）
 ]
@@ -676,8 +676,8 @@ $
 需要可容许性时，这有助于构造可容许关系。
 
 #lemma(name: "观察等价下的封闭性")[
-  在可容许性条件下，若 $Delta; Gamma tack M_1 tilde^♯ M_2 : tau$ 且 $Delta; Gamma tack M_1 tilde.equiv N_1 : tau$ 且
-  $Delta; Gamma tack M_2 tilde.equiv N_2 : tau$，则 $Delta; Gamma tack N_1 tilde^♯ N_2 : tau$。
+  在可容许性条件下，若 $Delta; Gamma tack M_1 scripts(tilde)^♯ M_2 : tau$ 且 $Delta; Gamma tack M_1 tilde.equiv N_1 : tau$ 且
+  $Delta; Gamma tack M_2 tilde.equiv N_2 : tau$，则 $Delta; Gamma tack N_1 scripts(tilde)^♯ N_2 : tau$。
 ]
 
 下面将用这个引理证明逻辑等价的完备性。#footnote[译注　原文作“This lemma is use in the proof of correctness of logical equivalence”（正确性）；该引理实际用于下面完备性定理的证明，故译作“完备性”。]
@@ -687,33 +687,33 @@ $
 
   证明是对 $tau$ 进行归纳。
 
-  设 $Delta; Gamma tack M_1 tilde^♯ M_2 : tau$（*1*）且 $Delta; Gamma tack N_1 tilde.equiv M_1 : tau$（*2*）。设 $eta$ 属于
+  设 $Delta; Gamma tack M_1 scripts(tilde)^♯ M_2 : tau$（*1*）且 $Delta; Gamma tack N_1 tilde.equiv M_1 : tau$（*2*）。设 $eta$ 属于
   $DD(Delta)$，$gamma$ 属于 $GG(Gamma)_eta^♯$。我们要证明 $(eta_1 gamma_1 N_1, eta_2 gamma_2 M_2)$ 属于 $EE(tau)_eta^♯$（*3*）。
 
   令 $cal(C)$ 为上下文 $(Lambda Delta. lambda Gamma. [thin]) space eta_1 (Delta) space gamma_1 (Gamma)$，其中 $eta_1 Delta$ 和
   $gamma_1 Gamma$ 是按适当的（_即_逆序）顺序排列的 ground type 序列和相应类型的闭值序列。我们有
   $cal(C) : (Delta; Gamma triangle.r tau) ~> (emptyset; emptyset triangle.r eta_1 tau)$。于是由 (2) 得
-  $cal(C)[N_1] tilde.equiv_(eta_1 tau) cal(C)[M_1]$，这蕴涵 $eta_1 gamma_1 N_1 tilde.equiv_(eta_1 tau) eta_1 gamma_1 M_1$，因为闭项的观察等价在归约下封闭。由 (1)，有 $(eta_1 gamma_1 M_1, eta_2 gamma_2 M_2)$ 属于 $EE(tau)_eta^♯$。对这两对闭项应用观察等价替换引理，即得 (3)。#footnote[译注　(2) 是开项在 $tau$ 上的观察等价，闭合上下文将其变为 $eta_1 tau$ 上的观察等价，原文混用了这两处的类型。]
+  $cal(C)[N_1] scripts(tilde.equiv)_(eta_1 tau) cal(C)[M_1]$，这蕴涵 $eta_1 gamma_1 N_1 scripts(tilde.equiv)_(eta_1 tau) eta_1 gamma_1 M_1$，因为闭项的观察等价在归约下封闭。由 (1)，有 $(eta_1 gamma_1 M_1, eta_2 gamma_2 M_2)$ 属于 $EE(tau)_eta^♯$。对这两对闭项应用观察等价替换引理，即得 (3)。#footnote[译注　(2) 是开项在 $tau$ 上的观察等价，闭合上下文将其变为 $eta_1 tau$ 上的观察等价，原文混用了这两处的类型。]
 ]
 
 #theorem(name: "逻辑等价的完备性")[
   在可容许性条件下，观察等价蕴涵逻辑等价。\
-  若 $Delta; Gamma tack M_1 tilde.equiv M_2 : tau$，则 $Delta; Gamma tack M_1 tilde^♯ M_2 : tau$。
+  若 $Delta; Gamma tack M_1 tilde.equiv M_2 : tau$，则 $Delta; Gamma tack M_1 scripts(tilde)^♯ M_2 : tau$。
 ]
 
-特别地，对闭类型 $tau$ 有 $(tilde.equiv_tau) subset.eq (tilde_tau^♯)$。
+特别地，对闭类型 $tau$ 有 $(scripts(tilde.equiv)_tau) subset.eq (scripts(tilde)_tau^♯)$。
 
 #proof[
-  设 $Delta; Gamma tack M_1 tilde.equiv M_2 : tau$。由基本引理，有 $Delta; Gamma tack M_1 tilde^♯ M_1 : tau$。再由观察等价替换把右侧的 $M_1$ 换成 $M_2$，即得 $Delta; Gamma tack M_1 tilde^♯ M_2 : tau$。#footnote[译注　原文本证明写作 $Delta, Gamma tack M_1 tilde M_2 : tau$ 和 $Delta, Gamma tack M_1 tilde M_1 : tau$（逗号代替分号，且未标 $♯$），句子也只是把结论、基本引理和“respect for observation equivalence”并列；译文统一了记号并按推理顺序重述。]
+  设 $Delta; Gamma tack M_1 tilde.equiv M_2 : tau$。由基本引理，有 $Delta; Gamma tack M_1 scripts(tilde)^♯ M_1 : tau$。再由观察等价替换把右侧的 $M_1$ 换成 $M_2$，即得 $Delta; Gamma tack M_1 scripts(tilde)^♯ M_2 : tau$。#footnote[译注　原文本证明写作 $Delta, Gamma tack M_1 tilde M_2 : tau$ 和 $Delta, Gamma tack M_1 tilde M_1 : tau$（逗号代替分号，且未标 $♯$），句子也只是把结论、基本引理和“respect for observation equivalence”并列；译文统一了记号并按推理顺序重述。]
 ]
 
-#[*注记*] 完备性需要可容许性，而可靠性不需要。（$tilde^♯$ 表示要求可容许性——对所有关系——时的 $tilde$。）
+#[*注记*] 完备性需要可容许性，而可靠性不需要。（$scripts(tilde)^♯$ 表示要求可容许性——对所有关系——时的 $tilde$。）
 
-作为特例，对于闭项，我们有 $M_1 tilde_tau^♯ M_2$ 当且仅当 $M_1 tilde.equiv_tau M_2$。
+作为特例，对于闭项，我们有 $M_1 scripts(tilde)_tau^♯ M_2$ 当且仅当 $M_1 scripts(tilde.equiv)_tau M_2$。
 
 #lemma(name: "外延性")[
-  - $M_1 tilde.equiv_(tau -> sigma) M_2 <==> forall V in Val(tau), space M_1 space V tilde.equiv_sigma M_2 space V <==> forall N in Exp(tau), space M_1 space N tilde.equiv_sigma M_2 space N$
-  - $M_1 tilde.equiv_(forall alpha. tau) M_2 <==> forall rho, space M_1 space rho tilde.equiv_(tau[alpha |-> rho]) M_2 space rho$。
+  - $M_1 scripts(tilde.equiv)_(tau -> sigma) M_2 <==> forall V in Val(tau), space M_1 space V scripts(tilde.equiv)_sigma M_2 space V <==> forall N in Exp(tau), space M_1 space N scripts(tilde.equiv)_sigma M_2 space N$
+  - $M_1 scripts(tilde.equiv)_(forall alpha. tau) M_2 <==> forall rho, space M_1 space rho scripts(tilde.equiv)_(tau[alpha |-> rho]) M_2 space rho$。
 ]
 
 外延性的陈述不需要可容许性——它不涉及逻辑等价——但证明需要可容许性，因为证明依赖于_观察等价替换引理_。
@@ -723,66 +723,66 @@ $
 
   两种情形的正方向都由 $tilde.equiv$ 的同余性得出。反方向如下：
 
-  _值抽象_：只需证明 $M_1 tilde_(tau -> sigma) M_2$。也就是说，设 $V_1 approx_tau V_2$（*1*），我们证明
-  $M_1 space V_1 tilde_sigma M_2 space V_2$（*2*）。由假设，有 $M_1 space V_1 tilde.equiv_sigma M_2 space V_1$（*3*）。由_基本引理_，有 $M_2 tilde_(tau -> sigma) M_2$。因此，由 (1)（把它读作逻辑等价），我们推出 $M_2 space V_1 tilde_sigma M_2 space V_2$。我们由_观察等价替换引理_结合 (3) 得出 (2)。
+  _值抽象_：只需证明 $M_1 scripts(tilde)_(tau -> sigma) M_2$。也就是说，设 $V_1 scripts(approx)_tau V_2$（*1*），我们证明
+  $M_1 space V_1 scripts(tilde)_sigma M_2 space V_2$（*2*）。由假设，有 $M_1 space V_1 scripts(tilde.equiv)_sigma M_2 space V_1$（*3*）。由_基本引理_，有 $M_2 scripts(tilde)_(tau -> sigma) M_2$。因此，由 (1)（把它读作逻辑等价），我们推出 $M_2 space V_1 scripts(tilde)_sigma M_2 space V_2$。我们由_观察等价替换引理_结合 (3) 得出 (2)。
 
-  _类型抽象_：只需证明 $M_1 tilde_(forall alpha. tau) M_2$。也就是说，给定 $R in cal(R)(rho_1, rho_2)$，我们证明
+  _类型抽象_：只需证明 $M_1 scripts(tilde)_(forall alpha. tau) M_2$。也就是说，给定 $R in cal(R)(rho_1, rho_2)$，我们证明
   $(M_1 space rho_1, M_2 space rho_2) in EE(tau)_(alpha |-> (rho_1, rho_2, R))$（*4*）。由假设，有
-  $M_1 space rho_1 tilde.equiv_(tau[alpha |-> rho_1]) M_2 space rho_1$（*5*）。由_基本引理_，有
-  $M_2 tilde_(forall alpha. tau) M_2$。因此，有 $(M_2 space rho_1, M_2 space rho_2) in EE(tau)_(alpha |-> (rho_1, rho_2, R))$。我们由
+  $M_1 space rho_1 scripts(tilde.equiv)_(tau[alpha |-> rho_1]) M_2 space rho_1$（*5*）。由_基本引理_，有
+  $M_2 scripts(tilde)_(forall alpha. tau) M_2$。因此，有 $(M_2 space rho_1, M_2 space rho_2) in EE(tau)_(alpha |-> (rho_1, rho_2, R))$。我们由
   _观察等价替换引理_结合 (5) 得出 (4)。
 ]
 
-#[*Identity extension*] 设代换 $theta$ 把每个类型变量映为一个 ground type。对每个 $alpha$，令 $R_alpha$ 为 $tilde.equiv_(alpha theta)$ 在
+#[*Identity extension*] 设代换 $theta$ 把每个类型变量映为一个 ground type。对每个 $alpha$，令 $R_alpha$ 为 $scripts(tilde.equiv)_(alpha theta)$ 在
 $Val(alpha theta) times Val(alpha theta)$ 上的限制，令 $eta(alpha) = (alpha theta, alpha theta, R_alpha)$。#footnote[译注　原文只写了单个关系 $R$ 与 $eta : alpha |-> (alpha theta, alpha theta, R)$；当 $tau$ 含多个自由类型变量时，应对每个变量分别取关系。]则 $EE(tau)_eta$ 等于
-$tilde.equiv_(tau theta)$——假定可容许性。
+$scripts(tilde.equiv)_(tau theta)$——假定可容许性。
 
 证明使用观察等价替换引理。
 
 == 应用
 
 #exercise(name: [$forall alpha. alpha -> alpha$ 的居留项])[
-  若 $M : forall alpha. alpha -> alpha$，则 $M tilde.equiv_(forall alpha. alpha -> alpha) italic("id")$，其中
+  若 $M : forall alpha. alpha -> alpha$，则 $M scripts(tilde.equiv)_(forall alpha. alpha -> alpha) italic("id")$，其中
   $italic("id") eq.delta Lambda alpha. lambda x : alpha. x$。
 ]
 #[
   #set par(first-line-indent: 0pt)
-  #underline[解答]：由_外延性_，只需证明对任意 $rho$ 和 $V : rho$，有 $M space rho space V tilde.equiv_rho italic("id") space rho space V$。事实上，由逆归约下的封闭性，只需证明 $M space rho space V tilde.equiv_rho V$（*1*）。
+  #underline[解答]：由_外延性_，只需证明对任意 $rho$ 和 $V : rho$，有 $M space rho space V scripts(tilde.equiv)_rho italic("id") space rho space V$。事实上，由逆归约下的封闭性，只需证明 $M space rho space V scripts(tilde.equiv)_rho V$（*1*）。
 
-  由_参数性_，有 $M tilde_(forall alpha. alpha -> alpha) M$（*2*）。考虑 $cal(R)(rho, rho)$ 中等于 ${(V, V)}$ 的 $R$，令 $eta$ 为
+  由_参数性_，有 $M scripts(tilde)_(forall alpha. alpha -> alpha) M$（*2*）。考虑 $cal(R)(rho, rho)$ 中等于 ${(V, V)}$ 的 $R$，令 $eta$ 为
   $[alpha |-> (rho, rho, R)]$。由于 $R(V, V)$，按定义有 $(V, V) in VV(alpha)_eta$。因此，由 (2)，有
   $(M space rho space V, M space rho space V) in EE(alpha)_eta$，这意味着表达式对 $(M space rho space V, M space rho space V)$ 归约到
   $R$ 中的一对值，特别地，$M space rho space V$ 归约到 $V$，这蕴涵 (1)。
 ]
 
 #exercise(name: [$forall alpha. alpha -> alpha -> alpha$ 的居留项])[
-  记 $sigma = forall alpha. alpha -> alpha -> alpha$。#footnote[译注　“记 $sigma = forall alpha. alpha -> alpha -> alpha$”为译者补充；原文直接在 $tilde.equiv_sigma$ 中使用 $sigma$ 而未定义。]若 $M : sigma$，则要么
-  $M tilde.equiv_sigma W_1 eq.delta Lambda alpha. lambda x_1 : alpha. lambda x_2 : alpha. x_1$，要么
-  $M tilde.equiv_sigma W_2 eq.delta Lambda alpha. lambda x_1 : alpha. lambda x_2 : alpha. x_2$。
+  记 $sigma = forall alpha. alpha -> alpha -> alpha$。#footnote[译注　“记 $sigma = forall alpha. alpha -> alpha -> alpha$”为译者补充；原文直接在 $scripts(tilde.equiv)_sigma$ 中使用 $sigma$ 而未定义。]若 $M : sigma$，则要么
+  $M scripts(tilde.equiv)_sigma W_1 eq.delta Lambda alpha. lambda x_1 : alpha. lambda x_2 : alpha. x_1$，要么
+  $M scripts(tilde.equiv)_sigma W_2 eq.delta Lambda alpha. lambda x_1 : alpha. lambda x_2 : alpha. x_2$。
 ]
 #[
   #set par(first-line-indent: 0pt)
   #underline[解答]：由_外延性_，只需证明对 $i = 1$ 或 $i = 2$ 之一，对任意闭类型 $rho$ 以及 $V_1, V_2 : rho$，有
-  $M space rho space V_1 space V_2 tilde.equiv_rho W_i space rho space V_1 space V_2$，或者由逆归约下的封闭性，只需证明
-  $M space rho space V_1 space V_2 tilde.equiv_rho V_i$（*1*）（译注　原文误作 $tilde.equiv_sigma$），因为 $W_i space rho space V_1 space V_2$ 归约到 $V_i$。
+  $M space rho space V_1 space V_2 scripts(tilde.equiv)_rho W_i space rho space V_1 space V_2$，或者由逆归约下的封闭性，只需证明
+  $M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_i$（*1*）（译注　原文误作 $scripts(tilde.equiv)_sigma$），因为 $W_i space rho space V_1 space V_2$ 归约到 $V_i$。
 
-  固定 $rho$ 和 $V_1, V_2 : rho$。考虑 $cal(R)(B, rho)$ 中等于 ${(tt, V_1), (ff, V_2)}$ 的 $R$，令 $eta$ 为 $alpha |-> (B, rho, R)$。由于 $R(tt, V_1)$，有 $(tt, V_1) in VV(alpha)_eta$，类似地 $(ff, V_2) in VV(alpha)_eta$。由参数性，有 $(M, M) in EE(sigma)$。因此，$(M space B space tt space ff, M space rho space V_1 space V_2) in EE(alpha)_eta$，这意味着
-  $(M space B space tt space ff, M space rho space V_1 space V_2)$ 归约到 $R$ 中的一对值，_即_ $(tt, V_1)$ 或 $(ff, V_2)$ 之一，这蕴涵：
+  固定 $rho$ 和 $V_1, V_2 : rho$。考虑 $cal(R)(tB, rho)$ 中等于 ${(tt, V_1), (ff, V_2)}$ 的 $R$，令 $eta$ 为 $alpha |-> (tB, rho, R)$。由于 $R(tt, V_1)$，有 $(tt, V_1) in VV(alpha)_eta$，类似地 $(ff, V_2) in VV(alpha)_eta$。由参数性，有 $(M, M) in EE(sigma)$。因此，$(M space tB space tt space ff, M space rho space V_1 space V_2) in EE(alpha)_eta$，这意味着
+  $(M space tB space tt space ff, M space rho space V_1 space V_2)$ 归约到 $R$ 中的一对值，_即_ $(tt, V_1)$ 或 $(ff, V_2)$ 之一，这蕴涵：
   $
-    "要么" & quad M space B space tt space ff tilde.equiv_B tt and M space rho space V_1 space V_2 tilde.equiv_rho V_1 \
-    "要么" & quad M space B space tt space ff tilde.equiv_B ff and M space rho space V_1 space V_2 tilde.equiv_rho V_2
+    "要么" & quad M space tB space tt space ff scripts(tilde.equiv)_tB tt and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1 \
+    "要么" & quad M space tB space tt space ff scripts(tilde.equiv)_tB ff and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_2
   $
   总之，我们证明了
   $
     forall rho, V_1, V_2, quad or.big cases(
-      M space B space tt space ff tilde.equiv_B tt and M space rho space V_1 space V_2 tilde.equiv_rho V_1,
-      M space B space tt space ff tilde.equiv_B ff and M space rho space V_1 space V_2 tilde.equiv_rho V_2)
+      M space tB space tt space ff scripts(tilde.equiv)_tB tt and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1,
+      M space tB space tt space ff scripts(tilde.equiv)_tB ff and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_2)
   $
-  然而，$M space B space tt space ff$ 与 $rho$、$V_1$ 和 $V_2$ 无关，又因为 $tt tilde.equiv.not ff$，两个分支互斥，所以选择哪个分支实际上与 $rho$、$V_1$ 和 $V_2$ 无关。因此，我们也有：
+  然而，$M space tB space tt space ff$ 与 $rho$、$V_1$ 和 $V_2$ 无关，又因为 $tt tilde.equiv.not ff$，两个分支互斥，所以选择哪个分支实际上与 $rho$、$V_1$ 和 $V_2$ 无关。因此，我们也有：
   $
     or.big cases(
-      forall rho\, V_1\, V_2\, quad M space B space tt space ff tilde.equiv_B tt and M space rho space V_1 space V_2 tilde.equiv_rho V_1,
-      forall rho\, V_1\, V_2\, quad M space B space tt space ff tilde.equiv_B ff and M space rho space V_1 space V_2 tilde.equiv_rho V_2)
+      forall rho\, V_1\, V_2\, quad M space tB space tt space ff scripts(tilde.equiv)_tB tt and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1,
+      forall rho\, V_1\, V_2\, quad M space tB space tt space ff scripts(tilde.equiv)_tB ff and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_2)
   $
   即 (1)。
 
@@ -791,34 +791,34 @@ $tilde.equiv_(tau theta)$——假定可容许性。
 
 #exercise(name: [$forall alpha. (alpha -> alpha) -> alpha -> alpha$ 的居留项])[
   令 #text(style: "normal")[$nat$] 为 $forall alpha. (alpha -> alpha) -> alpha -> alpha$。\
-  若 $M : nat$，则对某个自然数 $n$ 有 $M tilde.equiv_nat N_n$，其中
+  若 $M : nat$，则对某个自然数 $n$ 有 $M scripts(tilde.equiv)_nat N_n$，其中
   $N_n eq.delta Lambda alpha. lambda f : alpha -> alpha. lambda x : alpha. f^n space x$。\
   （也就是说，$nat$ 的居留项就是 Church 自然数。）
 ]
 #[
   #set par(first-line-indent: 0pt)
-  #let Z = math.sans("Z")
-  #let S = math.sans("S")
+  #let tZ = math.upright(math.sans(symbol("Z")))
+  #let tS = math.upright(math.sans(symbol("S")))
   #underline[解答]：由_外延性_，只需证明存在 $n$，使得对任意闭类型 $rho$ 以及闭值 $V_1 : rho -> rho$ 和 $V_2 : rho$，有
-  $M space rho space V_1 space V_2 tilde.equiv_rho N_n space rho space V_1 space V_2$，或者由逆归约下的封闭性，$M space rho space V_1 space V_2 tilde.equiv_rho V_1^n space V_2$（*1*）。
+  $M space rho space V_1 space V_2 scripts(tilde.equiv)_rho N_n space rho space V_1 space V_2$，或者由逆归约下的封闭性，$M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1^n space V_2$（*1*）。
 
-  固定 $rho$、$V_1 : rho -> rho$ 和 $V_2 : rho$。令 $Z = N_0 : nat$，并令 $S : nat -> nat$ 为 Church 后继函数 $lambda n : nat. Lambda alpha. lambda f : alpha -> alpha. lambda x : alpha. f space (n space alpha space f space x)$。#footnote[译注　原文用未定义的 $M_0 space nat$ 和 $M_2 space nat$ 指代零和后继函数。下文的关系取迭代表达式求值所得的值对。]定义 $R in cal(R)(nat, rho)$ 为
-  $ R = {(U, W) | exists k in NN, space S^k space Z ev U and V_1^k space V_2 ev W} $
+  固定 $rho$、$V_1 : rho -> rho$ 和 $V_2 : rho$。令 $tZ = N_0 : nat$，并令 $tS : nat -> nat$ 为 Church 后继函数 $lambda n : nat. Lambda alpha. lambda f : alpha -> alpha. lambda x : alpha. f space (n space alpha space f space x)$。#footnote[译注　原文用未定义的 $M_0 space nat$ 和 $M_2 space nat$ 指代零和后继函数。下文的关系取迭代表达式求值所得的值对。]定义 $R in cal(R)(nat, rho)$ 为
+  $ R = {(U, W) | exists k in NN, space tS^k space tZ ev U and V_1^k space V_2 ev W} $
   并令 $eta$ 为 $alpha |-> (nat, rho, R)$。
 
-  我们有 $(Z, V_2) in VV(alpha)_eta$（*2*）。我们还有 $(S, V_1) in VV(alpha -> alpha)_eta$（*3*）（这是证明的关键）。
-  #text(fill: luma(130))[事实上，设 $(W_1, W_2)$ 属于 $VV(alpha)_eta$，即对某个 $k$ 有 $S^k space Z ev W_1$ 和 $V_1^k space V_2 ev W_2$。那么 $(S space W_1, V_1 space W_2)$ 求值得到的值对与第 $k + 1$ 次迭代所得的值对相同，属于 $R$，故这一表达式对属于 $EE(alpha)_eta$。]
+  我们有 $(tZ, V_2) in VV(alpha)_eta$（*2*）。我们还有 $(tS, V_1) in VV(alpha -> alpha)_eta$（*3*）（这是证明的关键）。
+  #text(fill: luma(130))[事实上，设 $(W_1, W_2)$ 属于 $VV(alpha)_eta$，即对某个 $k$ 有 $tS^k space tZ ev W_1$ 和 $V_1^k space V_2 ev W_2$。那么 $(tS space W_1, V_1 space W_2)$ 求值得到的值对与第 $k + 1$ 次迭代所得的值对相同，属于 $R$，故这一表达式对属于 $EE(alpha)_eta$。]
 
-  由参数性，有 $M tilde_nat M$。因此，序对 $(M space nat space S space Z, M space rho space V_1 space V_2)$ 属于 $EE(alpha)_eta$。于是它必定归约到 $VV(alpha)_eta$ 中的一对，_即_ $R$ 中的一对。因此，存在 $n$ 使得
-  $M space nat space S space Z tilde.equiv_nat S^n space Z$ 且 $M space rho space V_1 space V_2 tilde.equiv_rho V_1^n space V_2$。我们证明了：
+  由参数性，有 $M scripts(tilde)_nat M$。因此，序对 $(M space nat space tS space tZ, M space rho space V_1 space V_2)$ 属于 $EE(alpha)_eta$。于是它必定归约到 $VV(alpha)_eta$ 中的一对，_即_ $R$ 中的一对。因此，存在 $n$ 使得
+  $M space nat space tS space tZ scripts(tilde.equiv)_nat tS^n space tZ$ 且 $M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1^n space V_2$。我们证明了：
   $
     forall rho, space forall V_1 in Val(rho -> rho), space forall V_2 in Val(rho), space exists n in NN, space
-    M space nat space S space Z tilde.equiv_nat S^n space Z and M space rho space V_1 space V_2 tilde.equiv_rho V_1^n space V_2
+    M space nat space tS space tZ scripts(tilde.equiv)_nat tS^n space tZ and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1^n space V_2
   $
-  由于 $M space nat space S space Z$ 与 $rho$、$V_1$、$V_2$ 的选择无关（译注　原文误作“与 $n$ 无关”），并且所有 $S^n space Z$ 都属于不同的观察等价类（这很容易证明，_例如_把它应用于后继函数和原始整数 0），$n$ 也与 $rho$、$V_1$ 和 $V_2$ 的选择无关。因此，我们有：
+  由于 $M space nat space tS space tZ$ 与 $rho$、$V_1$、$V_2$ 的选择无关（译注　原文误作“与 $n$ 无关”），并且所有 $tS^n space tZ$ 都属于不同的观察等价类（这很容易证明，_例如_把它应用于后继函数和原始整数 0），$n$ 也与 $rho$、$V_1$ 和 $V_2$ 的选择无关。因此，我们有：
   $
     exists n in NN, space forall rho, space forall V_1 in Val(rho -> rho), space forall V_2 in Val(rho), space
-    M space nat space S space Z tilde.equiv_nat S^n space Z and M space rho space V_1 space V_2 tilde.equiv_rho V_1^n space V_2
+    M space nat space tS space tZ scripts(tilde.equiv)_nat tS^n space tZ and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1^n space V_2
   $
   这蕴涵 (1)。
 ]
@@ -831,7 +831,7 @@ $tilde.equiv_(tau theta)$——假定可容许性。
 
 尽管如此，也可以提供原始的自然数类型 $nat$。这时可以如下定义类型为 $nat$ 的闭表达式之间的行为等价。#footnote[译注　判断的两端是表达式，原文误将此关系的定义域写成了值集的笛卡尔积。]
 $
-  M_1 tilde.eq_nat M_2 quad limits(<==>)^"def" quad exists n : nat, space M_1 ev n and M_2 ev n
+  M_1 scripts(tilde.eq)_nat M_2 quad limits(<==>)^"def" quad exists n : nat, space M_1 ev n and M_2 ev n
 $
 
 至于逻辑等价，我们定义
@@ -849,9 +849,9 @@ $
 这里 $i in {1, 2}$。#footnote[译注　投影先将 $M$ 的全称类型实例化为 $tau_i$，原文漏写了这一类型实参。]
 
 #lemma[\
-  若 $M : tau_1 times tau_2$，则对某个 $M_1 : tau_1$ 和 $M_2 : tau_2$ 有 $M tilde.equiv_(tau_1 times tau_2) (M_1, M_2)$。\
-  若 $M : tau_1 times tau_2$ 且 $M.1 tilde.equiv_(tau_1) M_1$ 且 $M.2 tilde.equiv_(tau_2) M_2$，则
-  $M tilde.equiv_(tau_1 times tau_2) (M_1, M_2)$。
+  若 $M : tau_1 times tau_2$，则对某个 $M_1 : tau_1$ 和 $M_2 : tau_2$ 有 $M scripts(tilde.equiv)_(tau_1 times tau_2) (M_1, M_2)$。\
+  若 $M : tau_1 times tau_2$ 且 $M.1 scripts(tilde.equiv)_(tau_1) M_1$ 且 $M.2 scripts(tilde.equiv)_(tau_2) M_2$，则
+  $M scripts(tilde.equiv)_(tau_1 times tau_2) (M_1, M_2)$。
 ]
 
 #[*原始*] 对于原始序对，我们定义：
@@ -862,7 +862,7 @@ $
 === 和类型
 
 $
-  #r($VV(tau + sigma)_eta$) eq.delta {(sans("inj")_1 V_1, sans("inj")_1 V_2) | (V_1, V_2) in VV(tau)_eta} union.big {(sans("inj")_2 W_1, sans("inj")_2 W_2) | (W_1, W_2) in VV(sigma)_eta}
+  #r($VV(tau + sigma)_eta$) eq.delta {(sans("inj")_1 space V_1, sans("inj")_1 space V_2) | (V_1, V_2) in VV(tau)_eta} union.big {(sans("inj")_2 space W_1, sans("inj")_2 space W_2) | (W_1, W_2) in VV(sigma)_eta}
 $
 注意，和类型与所有数据类型一样，也可以在 System #sf[F] 中编码。
 
@@ -887,9 +887,9 @@ $(V_1^k, V_2^k)$ 都属于 $VV(alpha)_eta$，即 $chevron.l g chevron.r$，因�
 $[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rho_1 space rho_2 space g space W_1 ev W_2$。（译注　原文上一段把序对写作 $(V_1, V_2)$，本段把 $VV(alpha)_eta$ 写作 $VV(tau)_eta$、把 $chevron.l g chevron.r$ 误作 $angle g$，并漏写了 $map$ 的参数 $g$ 和上标 $k$，译文已改正。）
 
 #exercise(name: "sort")[
-  设 $sort : forall alpha. (alpha -> alpha -> B) -> List alpha -> List alpha$ *(1)*。证明对于所有具有 ground type
-  $rho_1 -> rho_2$ 的 $g$，以及所有类型为 $rho_1 -> rho_1 -> B$ 的（比较）函数 #text(style: "normal")[$cmp_1$] 和类型为
-  $rho_2 -> rho_2 -> B$ 的 #text(style: "normal")[$cmp_2$]，若它们满足
+  设 $sort : forall alpha. (alpha -> alpha -> tB) -> List alpha -> List alpha$ *(1)*。证明对于所有具有 ground type
+  $rho_1 -> rho_2$ 的 $g$，以及所有类型为 $rho_1 -> rho_1 -> tB$ 的（比较）函数 #text(style: "normal")[$cmp_1$] 和类型为
+  $rho_2 -> rho_2 -> tB$ 的 #text(style: "normal")[$cmp_2$]，若它们满足
   #tagged([*(2)*], $forall V, W in Val(rho_1), quad cmp_2 space (g space V) space (g space W) tilde.equiv cmp_1 space V space W$)
   则对所有 $Val(List rho_1)$ 中的 $U$，有
   #tagged([*(3)*], $sort space #gr($rho_2$) space cmp_2 space (map space #gr($rho_1 space rho_2$) space g space U) tilde.equiv map space #gr($rho_1 space rho_2$) space g space (sort space #gr($rho_1$) space cmp_1 space U)$)
@@ -897,9 +897,9 @@ $[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rh
 #[
   #set par(first-line-indent: 0pt)
   #underline[解答]：固定 $rho_1$、$rho_2$ 以及满足 (2) 的 $g$、$cmp_1$ 和 $cmp_2$。我们证明 (3)。对 (1) 应用基本引理，有
-  $sort tilde_sigma sort$，其中 $sigma$ 是 $forall alpha. (alpha -> alpha -> B) -> List alpha -> List alpha$。因此，对所有 $rho_1$、$rho_2$ 以及 $cal(R)(rho_1, rho_2)$ 中的关系 $R$，有
+  $sort scripts(tilde)_sigma sort$，其中 $sigma$ 是 $forall alpha. (alpha -> alpha -> tB) -> List alpha -> List alpha$。因此，对所有 $rho_1$、$rho_2$ 以及 $cal(R)(rho_1, rho_2)$ 中的关系 $R$，有
   $
-    & forall (cmp_1, cmp_2) in VV(alpha -> alpha -> B)_eta, && #h(4em) bold((4)) \
+    & forall (cmp_1, cmp_2) in VV(alpha -> alpha -> tB)_eta, && #h(4em) bold((4)) \
     & quad forall (V_1, V_2) in VV(List alpha)_eta, space (sort space rho_1 space cmp_1 space V_1, space sort space rho_2 space cmp_2 space (V_2)) in EE(List alpha)_eta && #h(4em) bold((5))
   $
   其中 $eta$ 是 $alpha |-> (rho_1, rho_2, R)$。我们可以选择 $R$ 为函数 $g$ 的图 $chevron.l g chevron.r$。
@@ -908,7 +908,7 @@ $[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rh
   $cmp_2 space (g space V_1) space (g space W_1) ev cmp_2 space V_2 space W_2$，这蕴涵
   $cmp_2 space (g space V_1) space (g space W_1) tilde.equiv cmp_2 space V_2 space W_2$。与 (2) 结合，有
   $cmp_1 space V_1 space W_1 tilde.equiv cmp_2 space V_2 space W_2$。由于是在类型 #sf[B] 上，观察等价与逻辑等价一致，从而证明了
-  $(cmp_1 space V_1 space W_1, cmp_2 space V_2 space W_2) in EE(B)_eta$，符合预期。
+  $(cmp_1 space V_1 space W_1, cmp_2 space V_2 space W_2) in EE(tB)_eta$，符合预期。
 
   因此，(5) 成立；鉴于 $VV(List alpha)_eta$（译注　原文误作 $VV(alpha)_eta$）等于 $chevron.l map space #gr($rho_1 space rho_2$) space g chevron.r$，它读作
   $
@@ -943,7 +943,7 @@ $[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rh
 
 === 存在类型
 
-对 $i in {1, 2}$，记 $P_i(rho_i, V_i) = sans("pack") rho_i, V_i sans("as") eta_i (exists alpha. tau)$。两个包相关，当且仅当可以在其见证类型之间选取关系，使所含的值相关。#footnote[译注　原文将载荷 $V_i$ 的类型写成了包的类型。这里写出载荷的实例类型，并沿用第 5 章的打包参数顺序。]
+对 $i in {1, 2}$，记 $P_i (rho_i, V_i) = sans("pack") rho_i, V_i sans("as") eta_i (exists alpha. tau)$。两个包相关，当且仅当可以在其见证类型之间选取关系，使所含的值相关。#footnote[译注　原文将载荷 $V_i$ 的类型写成了包的类型。这里写出载荷的实例类型，并沿用第 5 章的打包参数顺序。]
 $
   #r($VV(exists alpha. tau)_eta$) eq.delta {(P_1(rho_1, V_1), P_2(rho_2, V_2)) mid(|) & #gr($V_1 : eta_1 (tau[alpha |-> rho_1]) and$) \
   & #gr($V_2 : eta_2 (tau[alpha |-> rho_2]) and$) \
@@ -953,10 +953,10 @@ $
 
 #example[
   _考虑 $V_1 eq.delta (sans("not"), tt)$、$V_2 eq.delta (sans("succ"), 0)$ 以及 $sigma eq.delta (alpha -> alpha) times alpha$。令
-  $cal(R)(B, nat)$ 中的 $R$ 为 ${(tt, 2 n), (ff, 2 n + 1) | n in NN}$，令 $eta$ 为 $alpha |-> (B, nat, R)$。_
+  $cal(R)(tB, nat)$ 中的 $R$ 为 ${(tt, 2 n), (ff, 2 n + 1) | n in NN}$，令 $eta$ 为 $alpha |-> (tB, nat, R)$。_
 
   _我们有
-  $(sans("pack") B, V_1 sans("as") exists alpha. sigma, space sans("pack") nat, V_2 sans("as") exists alpha. sigma) in VV(exists alpha. sigma)$。要看出这一点，只需证明 $(V_1, V_2) in VV(sigma)_eta$，即
+  $(sans("pack") tB, V_1 sans("as") exists alpha. sigma, space sans("pack") nat, V_2 sans("as") exists alpha. sigma) in VV(exists alpha. sigma)$。要看出这一点，只需证明 $(V_1, V_2) in VV(sigma)_eta$，即
   $((sans("not"), tt), (sans("succ"), 0)) in VV((alpha -> alpha) times alpha)_eta$。进而，只需同时证明
   $(sans("not"), sans("succ")) in VV(alpha -> alpha)_eta$ 和 $(tt, 0) in VV(alpha)_eta$。后者由构造成立，因为 $(tt, 0) in R$。为证明前者，我们设 $(W_1, W_2)$ 属于 $VV(alpha)_eta$，即属于 $R$。按 $R$ 的定义，有两种情形。_
   - _若 $(W_1, W_2) = (tt, 2 n)$，则 $(sans("not") W_1, sans("succ") W_2)$ 归约到 $(ff, 2 n + 1)$。_
@@ -971,7 +971,7 @@ $
 $N_1 : tau[alpha |-> rho_1]$ 和 $N_2 : tau[alpha |-> rho_2]$ 是这些操作的两个等价实现，_即_ $(N_1, N_2) in EE(tau)_eta$。
 
 客户端 $M$ 具有类型 $forall alpha. tau -> sigma$，其中 $alpha in.not fv(sigma)$；它必须以参数化的方式使用实参，因此结果与见证类型无关。事实上，客户端满足 $(M, M) in EE(forall alpha. tau -> sigma)_eta$，因此 $(M space rho_1 space N_1, M space rho_2 space N_2)$ 属于
-$EE(sigma)$（因为 $alpha$ 在 $sigma$ 中不自由出现），这蕴涵 $M space rho_1 space N_1 tilde.equiv_sigma M space rho_2 space N_2$。
+$EE(sigma)$（因为 $alpha$ 在 $sigma$ 中不自由出现），这蕴涵 $M space rho_1 space N_1 scripts(tilde.equiv)_sigma M space rho_2 space N_2$。
 
 也就是说，使用表示类型为 $rho_1$ 的实现 $N_1$ 时的行为，与使用表示类型为 $rho_2$ 的实现 $N_2$ 时的行为无法区分。
 
@@ -989,17 +989,17 @@ $ VV(mu alpha. tau)_eta = VV([alpha |-> mu alpha. tau] tau)_eta $
 
 #[*Step-indexing 初步*] 我们定义一个以自然数 $k in NN$ 为索引的序列 $cal(V)_k sem(tau)_eta$，它在至多 $k$ 步归约的意义下关联类型为 $tau$ 的值（译注　原文此处的索引写作 $n$，与定义中的 $k$ 不一致）。
 $
-  #r($cal(V)_k sem(B)_eta$) & = {(tt, tt), (ff, ff)} \
+  #r($cal(V)_k sem(tB)_eta$) & = {(tt, tt), (ff, ff)} \
   #r($cal(V)_k sem(tau -> sigma)_eta$) & = {(V_1, V_2) | forall j < k, forall (W_1, W_2) in cal(V)_j sem(tau)_eta, \
   & #h(5em) (V_1 space W_1, V_2 space W_2) in cal(E)_j sem(sigma)_eta} \
   #r($cal(V)_k sem(alpha)_eta$) & = (eta_R alpha). k \
   #r($cal(V)_k sem(forall alpha. tau)_eta$) & = {(V_1, V_2) | forall rho_1, rho_2, R in cal(R)^k (rho_1, rho_2), forall j < k, \
   & #h(5em) (V_1 space rho_1, V_2 space rho_2) in cal(E)_j sem(tau)_(eta, alpha |-> (rho_1, rho_2, R))} \
   #r($cal(V)_k sem(mu alpha. tau)_eta$) & = cal(V)_(k - 1) sem([alpha |-> mu alpha. tau] tau)_eta \
-  #r($cal(E)_k sem(tau)_eta$) & = {(M_1, M_2) | forall j < k, M_1 ev_j V_1 \
+  #r($cal(E)_k sem(tau)_eta$) & = {(M_1, M_2) | forall j < k, M_1 scripts(ev)_j V_1 \
   & #h(5em) ==> exists V_2, M_2 ev V_2 and (V_1, V_2) in cal(V)_(k - j) sem(tau)_eta}
 $
-$ev_j$ 表示_恰经 $j$ 步归约_。#footnote[译注　全称类型子句中的类型应用是表达式，原文的 $cal(V)_j$ 应为 $cal(E)_j$，译文已改正。此外，原文未说明 $k = 0$ 的情形；以下为译者补充：递归类型的展开式用于 $k > 0$，在第 0 层取所有相应类型的闭值对。]$cal(R)^j (rho_1, rho_2)$ 是闭类型 $rho_1$ 和 $rho_2$ 的闭值之间、长度（至少）为 $j$ 的递减关系序列的集合。
+$scripts(ev)_j$ 表示_恰经 $j$ 步归约_。#footnote[译注　全称类型子句中的类型应用是表达式，原文的 $cal(V)_j$ 应为 $cal(E)_j$，译文已改正。此外，原文未说明 $k = 0$ 的情形；以下为译者补充：递归类型的展开式用于 $k > 0$，在第 0 层取所有相应类型的闭值对。]$cal(R)^j (rho_1, rho_2)$ 是闭类型 $rho_1$ 和 $rho_2$ 的闭值之间、长度（至少）为 $j$ 的递减关系序列的集合。
 
 注意这个关系是非对称的。
 
@@ -1032,7 +1032,7 @@ $
   符合预期。
 
   然后我们需要证明 $delta_exists$ 满足进展性，_即_ $sans("unpack")_(exists alpha. tau)$ 的良类型完全应用总是可以归约。设
-  $Gamma tack sans("unpack")_(exists alpha. tau) V : tau_0$。由定型的反演，必有 $Gamma tack V : exists alpha. tau$。由分类引理（需要扩展并重新检查），$V$ 必定是一个存在值，_即_具有形式 $sans("pack")_(exists alpha. tau_1) space tau' space V_0$（译注　原文将见证类型也写作 $tau_0$，与前面的结果类型重名）。因此，$sans("unpack")_(exists alpha. tau) V$ 由 $delta_exists$ 归约。
+  $Gamma tack sans("unpack")_(exists alpha. tau) space V : tau_0$。由定型的反演，必有 $Gamma tack V : exists alpha. tau$。由分类引理（需要扩展并重新检查），$V$ 必定是一个存在值，_即_具有形式 $sans("pack")_(exists alpha. tau_1) space tau' space V_0$（译注　原文将见证类型也写作 $tau_0$，与前面的结果类型重名）。因此，$sans("unpack")_(exists alpha. tau) space V$ 由 $delta_exists$ 归约。
 ]
 
 #solution(id: "exists-delta-strict")[

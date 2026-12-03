@@ -107,7 +107,7 @@ let EqOrd X (OrdX : Ord X) : Eq X = OrdX.Eq
 let lt X (OrdX : Ord X) : X -> X -> Bool = OrdX.lt
 let OrdInt : Ord Int = { Eq = EqInt; lt = (<) }
 ```
-到目前为止，我们只定义了类型类和一些实例。下面写一个使用这些重载定义的函数。当重载无法静态消解时，函数将对一个或多个额外的参数进行抽象，这些参数称为字典，携带着未消解的被重载符号的适当定义。例如，考虑 #sf[Mini Haskell] 中的如下定义：
+到目前为止，我们只定义了类型类和一些实例。下面写一个使用这些重载定义的函数。当重载无法静态消解时，函数将对一个或多个额外的参数进行抽象，这些参数称为字典，携带着未消解的被重载符号的适当定义。例如，考虑 #sf[Mini Haskell] 中的如下定义：#footnote[译注　在显式类型的 #sf[MH] 中，多态方法调用需显式给出类型实参（如前例的 `equal X h_1 h_2`、本例中的 `search X x t` 以及下文展开后的 `equal X` 与 `lt X`）；原文此处 `equal x h` 和 `lt h x` 省略了类型实参 `X`，严格应写作 `equal X x h` 与 `lt X h x`。]
 ```
 let rec search : All(X) Ord X => X -> List X -> Bool =
   Lam(X) lam(x : X) lam(l : List X)
@@ -122,21 +122,21 @@ let rec search X (OrdX : Ord X) (x : X) (l : List X) : Bool =
 于是，使用重载函数，例如 `search Int 1 [1; 2; 3]`，会展开为代码 `search Int OrdInt 1 [1; 2; 3]`，其中适当类型的字典 #sf[OrdInt] 已被构建并作为额外参数传入。这里，目标语言是显式类型的 System #sf[F]，它具有类型擦除语义，因此类型参数 _Int_ 可以被丢弃，而字典参数
 #sf[OrdInt] 被保留：实际执行的代码因此是 `search OrdInt 1 [1; 2; 3]`（其中 #sf[OrdInt] 本身的类型信息也已被剥除）。
 
+#let KK = math.upright(math.sans(symbol("K")))
+#let GG = math.upright(math.sans(symbol("G")))
 #fig(caption: [#sf[MH] 表达式和类型的语法])[
-  #let K = math.sans("K")
-  #let G = math.sans("G")
   #grid(columns: 2, column-gutter: 4em,
   $
     p & ::= H_1 dots H_p space h_1 dots h_q space M \
-    H & ::= sans("class") arrow(P) => K space alpha space {rho} \
+    H & ::= sans("class") arrow(P) => KK space alpha space {rho} \
     rho & ::= u_1 : tau_1, dots u_n : tau_n \
-    h & ::= sans("inst") forall arrow(beta). space arrow(P) => K space (G space arrow(beta)) space {r} \
+    h & ::= sans("inst") forall arrow(beta). space arrow(P) => KK space (GG space arrow(beta)) space {r} \
     r & ::= u_1 = M_1, dots u_n = M_n
   $,
   $
-    P & ::= K space alpha \
+    P & ::= KK space alpha \
     arrow(P) & ::= P_1, dots P_n \
-    Q & ::= K space tau \
+    Q & ::= KK space tau \
     arrow(Q) & ::= Q_1, dots Q_n \
     sigma & ::= forall arrow(alpha). arrow(Q) => T \
     T & ::= tau | Q
@@ -152,72 +152,70 @@ let rec search X (OrdX : Ord X) (x : X) (l : List X) : Bool =
 为了简化，我们限于单参数类。#sf[MH] 程序的语法定义在#ref(<fig-mh-syntax>) 中。字母 $p$ 取遍源程序。程序 $p$ 是一个序列
 $H_1 dots H_p space h_1 dots h_q space M$，由类声明 $H_1 dots H_p$、随后的实例定义序列 $h_1 dots h_q$ 以及最后的表达式 $M$ 组成。
 
-类声明 $H$ 具有形式 $sans("class") arrow(P) => sans(K) space alpha space {rho}$。它定义一个以 $alpha$ 为参数的新类（构造子）#sf[K]。每个类（构造子）#sf[K] 必须由一个且仅一个类声明定义。所以我们可以说 $H$ 是 #sf[K] 的声明，并写作 $H_sans(K)$。
+类声明 $H$ 具有形式 $sans("class") arrow(P) => KK space alpha space {rho}$。它定义一个以 $alpha$ 为参数的新类（构造子）#sf[K]。每个类（构造子）#sf[K] 必须由一个且仅一个类声明定义。所以我们可以说 $H$ 是 #sf[K] 的声明，并写作 $H_KK$。
 
 字母 $u$ 取遍_被重载的符号_，也称_方法_。形如 $u_1 : tau_1, dots u_n : tau_n$ 的行 $rho$ 声明了类 #sf[K] 的被重载符号 $u_i$。一个被重载的符号不能在一个程序中声明两次；它不能在同一个类中重复两次（因此映射 $i |-> u_i$ 是单射的），也不能在两个不同的类中声明。行 $rho$（以及它的每个字段类型
 $tau_i$）不能包含 $alpha$ 以外的任何其他自由变量。
 
-#let K = math.sans("K")
-#let G = math.sans("G")
 #let leads = sym.arrow.squiggly
 #let kl = math.sans("let")
 #let ki = math.sans("in")
-类声明列出的超类约束组成序列 $arrow(P)$，形如 $K_1 space alpha, dots K_n space alpha$，称为_类型上下文_。#footnote[译注　原文作“The class depends on a sequence of subclasses $arrow(P)$”，即称 $arrow(P)$ 为“子类”序列；但下文说 $K_i$ 是 #sf[K] 的超类，此处按超类译出。]每个子句 $K_i space alpha$ 可以读作一个假设_“给定类 $K_i$ 在类型 $alpha$ 上的一个实例”_，$arrow(P)$ 则是这些假设的合取。我们说类 $K_i$ 是 #sf[K] 的超类，写作 $K_i prec K$。它们必须已在前面定义，这保证了关系 $prec$ 无环。我们要求各个 $K_i$ 彼此独立，_即_不存在 $i$ 和 $j$ 使得 $K_j prec K_i$。
+类声明列出的超类约束组成序列 $arrow(P)$，形如 $KK_1 space alpha, dots KK_n space alpha$，称为_类型上下文_。#footnote[译注　原文作“The class depends on a sequence of subclasses $arrow(P)$”，即称 $arrow(P)$ 为“子类”序列；但下文说 $KK_i$ 是 #sf[K] 的超类，此处按超类译出。]每个子句 $KK_i space alpha$ 可以读作一个假设_“给定类 $KK_i$ 在类型 $alpha$ 上的一个实例”_，$arrow(P)$ 则是这些假设的合取。我们说类 $KK_i$ 是 #sf[K] 的超类，写作 $KK_i prec KK$。它们必须已在前面定义，这保证了关系 $prec$ 无环。我们要求各个 $KK_i$ 彼此独立，_即_不存在 $i$ 和 $j$ 使得 $KK_j prec KK_i$。
 
-实例定义 $h$ 具有形式 $sans("inst") forall arrow(beta). space arrow(P) => K space (G space arrow(beta)) space {r}$。它定义了类 #sf[K] 在类型
-$G space arrow(beta)$ 上的一个实例，其中 #sf[G] 是一个数据类型构造子，_即_不是类构造子。类构造子 #sf[K] 可以出现在 $T$ 中但不能出现在
+实例定义 $h$ 具有形式 $sans("inst") forall arrow(beta). space arrow(P) => KK space (GG space arrow(beta)) space {r}$。它定义了类 #sf[K] 在类型
+$GG space arrow(beta)$ 上的一个实例，其中 #sf[G] 是一个数据类型构造子，_即_不是类构造子。类构造子 #sf[K] 可以出现在 $T$ 中但不能出现在
 $tau$ 中。实例定义在所要求的类型上_定义_类的方法：$r$ 是一个方法记录 $u_1 = M_1, dots u_n = M_n$。
 
-实例定义也以一个形如 $K_1 space alpha_1, dots K_k space alpha_k$ 的类型上下文 $arrow(P)$ 为参数，其中变量 $alpha_i$ 包含于 $arrow(beta)$
-中。这个类型上下文与相应类声明 $H_K$ 的类型上下文无关，而取决于方法的实现所依赖的类。
+实例定义也以一个形如 $KK_1 space alpha_1, dots KK_k space alpha_k$ 的类型上下文 $arrow(P)$ 为参数，其中变量 $alpha_i$ 包含于 $arrow(beta)$
+中。这个类型上下文与相应类声明 $H_KK$ 的类型上下文无关，而取决于方法的实现所依赖的类。
 
-#[*限制*] 把类型上下文和类声明中的类型限于形如 $K' space alpha'$，把实例中的类型限于形如 $K' space (G' space arrow(alpha'))$，都是为了简单。这些限制可以放宽，稍后讨论（§10.4）。
+#[*限制*] 把类型上下文和类声明中的类型限于形如 $KK' space alpha'$，把实例中的类型限于形如 $KK' space (GG' space arrow(alpha'))$，都是为了简单。这些限制可以放宽，稍后讨论（§10.4）。
 
 === #sf[Mini Haskell] 的语义
 
 #sf[Mini Haskell] 的语义通过把源程序展开为扩展了记录类型和递归定义的 System #sf[F] 来给出。记录类型作为数据类型提供。它们用于表示字典。记录标签用于编码被重载的标识符 $u$。我们也可以把被重载的符号当作变量使用：这相当于保留一个以被重载符号为索引的变量子集 $x_u$，并把 $u$
 写作 $x_u$ 的简写。我们用字母 $N$ 而不是 $M$ 表示展开后的项，以区别于源项。为方便起见，在 System #sf[F] 中我们把 $=>$ 写作 $->$ 的别名，在参数是表示字典的记录时使用它。目标语言中的类型方案具有#ref(<fig-mh-syntax>) 中描述的形式 $sigma$。注意类型 $T$ 是分层的：它们要么是字典类型
-$K space tau$，要么是不含字典类型的普通类型 $tau$。
+$KK space tau$，要么是不含字典类型的普通类型 $tau$。
 
-#[*类声明*] 形如 $sans("class") K_1 space alpha, dots K_n space alpha => K space alpha space {rho}$ 的类声明 $H_K$ 的 elaboration 由几个部分组成。首先声明一个用作字典的记录类型，它同时携带方法和_直接_超类的字典。类不需要递归地包含所有子字典：如果 $K_j prec K_i$，那么 $K_i$ 的字典已经包含 $K_j$ 的子字典，#sf[K] 可以通过 $K_i$ 访问它，自己无须再存一份。类定义的行 $rho$ 只列出类的方法。因此，我们用子字典的字段扩展它，并定义记录类型：
+#[*类声明*] 形如 $sans("class") KK_1 space alpha, dots KK_n space alpha => KK space alpha space {rho}$ 的类声明 $H_KK$ 的 elaboration 由几个部分组成。首先声明一个用作字典的记录类型，它同时携带方法和_直接_超类的字典。类不需要递归地包含所有子字典：如果 $KK_j prec KK_i$，那么 $KK_i$ 的字典已经包含 $KK_j$ 的子字典，#sf[K] 可以通过 $KK_i$ 访问它，自己无须再存一份。类定义的行 $rho$ 只列出类的方法。因此，我们用子字典的字段扩展它，并定义记录类型：
 $
-  K space alpha approx {rho^K} #h(4em) "其中" rho^K "是" u_(K_1)^K : K_1 space alpha, dots u_(K_n)^K : K_n space alpha, rho.
+  KK space alpha approx {rho^KK} #h(4em) "其中" rho^KK "是" u_(KK_1)^KK : KK_1 space alpha, dots u_(KK_n)^KK : KK_n space alpha, rho.
 $
 这些记录类型声明被收集起来，放在程序开头的声明区。
 
-然后，对 $rho^K$ 中的每个 $u : T_u$，我们定义程序上下文：
+然后，对 $rho^KK$ 中的每个 $u : T_u$，我们定义程序上下文：
 $
   cal(R)_u eq.delta kl u : sigma_u = N_u ki [thin] #h(4em)
-  "其中" sigma_u eq.delta forall alpha. K space alpha => T_u "且" N_u eq.delta Lambda alpha. lambda z : K space alpha. (z. u)
+  "其中" sigma_u eq.delta forall alpha. KK space alpha => T_u "且" N_u eq.delta Lambda alpha. lambda z : KK space alpha. (z. u)
 $
-令两个上下文的复合 $cal(R)_1 compose cal(R)_2$ 为把 $cal(R)_2$ 放进 $cal(R)_1$ 的洞中得到的上下文 $cal(R)_1 [cal(R)_2]$。单个类声明 $H_K$
-的 elaboration $sem(H_K)$ 是复合：
+令两个上下文的复合 $cal(R)_1 compose cal(R)_2$ 为把 $cal(R)_2$ 放进 $cal(R)_1$ 的洞中得到的上下文 $cal(R)_1 [cal(R)_2]$。单个类声明 $H_KK$
+的 elaboration $sem(H_KK)$ 是复合：
 $
-  sem(H_K) eq.delta cal(R)_(u_1) compose dots cal(R)_(u_n) #h(4em) "其中" K space alpha approx {u_1 : T_1, dots u_n : T_n}
+  sem(H_KK) eq.delta cal(R)_(u_1) compose dots cal(R)_(u_n) #h(4em) "其中" KK space alpha approx {u_1 : T_1, dots u_n : T_n}
 $
-它为类字典的每个字段定义访问函数。我们还把类型环境 $Gamma_(H_K)$ 定义为 $u_1 : sigma_(u_1), dots u_n : sigma_(u_n)$ 的缩写。
+它为类字典的每个字段定义访问函数。我们还把类型环境 $Gamma_(H_KK)$ 定义为 $u_1 : sigma_(u_1), dots u_n : sigma_(u_n)$ 的缩写。
 
 所有类定义的 elaboration $sem(H_1 dots H_p)$ 是各自 elaboration 的复合 $sem(H_1) compose dots sem(H_p)$。我们还把 $Gamma_(H_1 dots H_n)$ 定义为各个类型环境的连接 $Gamma_(H_1), dots Gamma_(H_n)$。
 
-#[*实例定义*] 在形如 $sans("inst") forall arrow(beta). space arrow(P) => K space (G space arrow(beta)) space {r}$ 的实例声明 $h$ 中，类型上下文 $arrow(P)$ 描述了这样一些字典：构造字典 $K space (G space arrow(beta))$ 时，它们必须在类型参数 $arrow(beta)$ 上可用，但因为依赖于
+#[*实例定义*] 在形如 $sans("inst") forall arrow(beta). space arrow(P) => KK space (GG space arrow(beta)) space {r}$ 的实例声明 $h$ 中，类型上下文 $arrow(P)$ 描述了这样一些字典：构造字典 $KK space (GG space arrow(beta))$ 时，它们必须在类型参数 $arrow(beta)$ 上可用，但因为依赖于
 $arrow(beta)$ 中某个未知类型 $beta$ 而尚不能构建。
 
-如上所述，$arrow(P)$ 与类声明 $H_K$ 的类型上下文无关。要看清这一点，设类 $K'$ 是 #sf[K] 的直接超类，使得创建字典 $K space alpha$ 需要存在字典 $K' space alpha$；那么，实例声明 $K space G$（其中 #sf[G] 是零元的）不需要以类型为 $K' space G$ 的字典为参数：要么这样的字典已经可以构建，实例定义无须把它作为参数；要么它永远无法构建——由于实例定义是递归定义的，所有实例都已可见——此时程序必须被拒绝。
+如上所述，$arrow(P)$ 与类声明 $H_KK$ 的类型上下文无关。要看清这一点，设类 $KK'$ 是 #sf[K] 的直接超类，使得创建字典 $KK space alpha$ 需要存在字典 $KK' space alpha$；那么，实例声明 $KK space GG$（其中 #sf[G] 是零元的）不需要以类型为 $KK' space GG$ 的字典为参数：要么这样的字典已经可以构建，实例定义无须把它作为参数；要么它永远无法构建——由于实例定义是递归定义的，所有实例都已可见——此时程序必须被拒绝。
 
-我们把类型上下文 $K_1 space alpha_1, dots K_k space alpha_k$ 限制为_规范的_#anchor("mh-canonical-context")，定义为满足以下两个条件：(1) $alpha_i$ 是 $arrow(beta)$ 中的某个
-$beta_j$；(2) 若两个不同位置 $i$ 和 $j$ 上的 $K_i$ 和 $K_j$ 相关，_即_ $K_i prec K_j$ 或 $K_j prec K_i$ 或 $K_i = K_j$，则 $alpha_i$ 和 $alpha_j$ 不同。后一个条件避免了例如在 $K_i prec K_j$ 时同时有两个字典 $K_i space beta$ 和 $K_j space beta$ 的情况，因为前者已包含在后者之中。
+我们把类型上下文 $KK_1 space alpha_1, dots KK_k space alpha_k$ 限制为_规范的_#anchor("mh-canonical-context")，定义为满足以下两个条件：(1) $alpha_i$ 是 $arrow(beta)$ 中的某个
+$beta_j$；(2) 若两个不同位置 $i$ 和 $j$ 上的 $KK_i$ 和 $KK_j$ 相关，_即_ $KK_i prec KK_j$ 或 $KK_j prec KK_i$ 或 $KK_i = KK_j$，则 $alpha_i$ 和 $alpha_j$ 不同。后一个条件避免了例如在 $KK_i prec KK_j$ 时同时有两个字典 $KK_i space beta$ 和 $KK_j space beta$ 的情况，因为前者已包含在后者之中。
 
 实例声明 $h$ 的 elaboration 结果是一个三元组 $(z_h, N^h, sigma_h)$，其中 $z_h$ 是一个标识符，用于引用展开后的体 $N^h$，其类型为
 $
-  sigma_h eq.delta forall beta_1 dots beta_p. K_1 space alpha_1 => dots K_k space alpha_k => K space (G space arrow(beta))
+  sigma_h eq.delta forall beta_1 dots beta_p. KK_1 space alpha_1 => dots KK_k space alpha_k => KK space (GG space arrow(beta))
 $
-（变量 $alpha_1, dots alpha_k$ 取自 $beta_1, dots beta_p$，并且可能有重复，如上所述。）表达式 $N^h$ 在给定 $k$ 个（$k$ 可以为_零_）类型分别为 $K_1 space alpha_1, dots K_k space alpha_k$ 的字典时#footnote[译注　原文此处的字典类型作 $K_1 space beta_1, dots K_k space beta_k$，与上面的 $sigma_h$ 和下面 $N^h$ 中的字典参数类型 $K_i space alpha_i$ 不一致，此处按后者译出。]，构建一个类型为 $K space (G space arrow(beta))$ 的字典，定义为：
+（变量 $alpha_1, dots alpha_k$ 取自 $beta_1, dots beta_p$，并且可能有重复，如上所述。）表达式 $N^h$ 在给定 $k$ 个（$k$ 可以为_零_）类型分别为 $KK_1 space alpha_1, dots KK_k space alpha_k$ 的字典时#footnote[译注　原文此处的字典类型作 $KK_1 space beta_1, dots KK_k space beta_k$，与上面的 $sigma_h$ 和下面 $N^h$ 中的字典参数类型 $KK_i space alpha_i$ 不一致，此处按后者译出。]，构建一个类型为 $KK space (GG space arrow(beta))$ 的字典，定义为：
 $
-  N^h eq.delta & Lambda beta_1. dots Lambda beta_p. lambda(z_1 : K_1 space alpha_1). dots lambda(z_k : K_k space alpha_k). \
-  & {u_(K'_1)^K = q_1, dots u_(K'_n)^K = q_n, space u_1 = N_1^h, dots u_m = N_m^h}
+  N^h eq.delta & Lambda beta_1. space dots Lambda beta_p. space lambda(z_1 : KK_1 space alpha_1). space dots lambda(z_k : KK_k space alpha_k). \
+  & {u_(KK'_1)^KK = q_1, dots u_(KK'_n)^KK = q_n, space u_1 = N_1^h, dots u_m = N_m^h}
 $
-字段的类型按类定义 #sf[K] 的规定，但在类型 $G space arrow(beta)$ 上特化。也就是说，$q_i$ 是一个类型为 $K'_i space (G space arrow(beta))$ 的字典表达式，其确切定义推迟到 §10.2.6 中的字典 elaboration。项 $N_i^h$ 是 $M_i$ 的 elaboration，其中 $u_1 = M_1, dots u_m = M_m$ 是 $r$；它在下一节（§10.2.4）中描述。为清楚起见，变量绑定的是字典或构建字典的函数时，我们写 $z$ 而不是 $x$。注意表达式 $q_i$ 和 $N_i^h$ 可以看到类型变量
-$beta_1, dots beta_p$ 以及字典参数 $z_1 : K_1 space alpha_1, dots z_k : K_k space alpha_k$。
+字段的类型按类定义 #sf[K] 的规定，但在类型 $GG space arrow(beta)$ 上特化。也就是说，$q_i$ 是一个类型为 $KK'_i space (GG space arrow(beta))$ 的字典表达式，其确切定义推迟到 §10.2.6 中的字典 elaboration。项 $N_i^h$ 是 $M_i$ 的 elaboration，其中 $u_1 = M_1, dots u_m = M_m$ 是 $r$；它在下一节（§10.2.4）中描述。为清楚起见，变量绑定的是字典或构建字典的函数时，我们写 $z$ 而不是 $x$。注意表达式 $q_i$ 和 $N_i^h$ 可以看到类型变量
+$beta_1, dots beta_p$ 以及字典参数 $z_1 : KK_1 space alpha_1, dots z_k : KK_k space alpha_k$。
 
 所有实例定义的 elaboration 是程序上下文：
 $ sem(arrow(h)) eq.delta kl sans("rec") (arrow(z)_h : arrow(sigma)_h) = arrow(N)^h ki [thin] $
@@ -276,14 +274,14 @@ $forall arrow(alpha). arrow(P) => T$，其中 $arrow(P)$ 为空或满足#pref("m
 
 考虑如下形式的实例声明 $h$。
 $
-  sans("inst") forall arrow(beta). K_1 space alpha_1, dots K_k space alpha_k => K space (G space arrow(beta)) space {u_1 = M_1, dots u_m = M_m}
+  sans("inst") forall arrow(beta). KK_1 space alpha_1, dots KK_k space alpha_k => KK space (GG space arrow(beta)) space {u_1 = M_1, dots u_m = M_m}
 $
-它展开为以下字典构造函数。#footnote[译注　按 §10.2.3 补全类型参数抽象。原式记录中多出的字符和最后一个字典参数的下标也已订正；原式中的 $K space g$ 按 §10.2.3 写作 $K space (G space arrow(beta))$，超类字段的类型记作 $Q_i$。]
+它展开为以下字典构造函数。#footnote[译注　按 §10.2.3 补全类型参数抽象。原式记录中多出的字符和最后一个字典参数的下标也已订正；原式中的 $KK space g$ 按 §10.2.3 写作 $KK space (GG space arrow(beta))$，超类字段的类型记作 $Q_i$。]
 $
-  Lambda beta_1. dots Lambda beta_p. lambda(z_1 : K_1 space alpha_1). dots lambda(z_k : K_k space alpha_k). \
-  {u_(K'_1)^K = q_1, dots u_(K'_n)^K = q_n, space u_1 = N_1, dots u_m = N_m}
+  Lambda beta_1. space dots Lambda beta_p. space lambda(z_1 : KK_1 space alpha_1). space dots lambda(z_k : KK_k space alpha_k). \
+  {u_(KK'_1)^KK = q_1, dots u_(KK'_n)^KK = q_n, space u_1 = N_1, dots u_m = N_m}
 $
-其中 $u_(K'_i)^K$ 是超类字段。局部环境为 $Gamma^h = arrow(beta), z_1 : K_1 space alpha_1, dots z_k : K_k space alpha_k$。若超类字段和方法字段在该实例中的类型分别为 $Q_i$ 和 $tau_j$，则 $Gamma_(arrow(H) arrow(h)), Gamma^h tack q_i : Q_i$，且 $Gamma_(arrow(H) arrow(h)), Gamma^h tack M_j leads N_j : tau_j$。最后，给定程序 $p = arrow(H) space arrow(h) space M$，我们把 $M$ 展开为 $N$，使得 $Gamma_(arrow(H) arrow(h)) tack M leads N : forall macron(alpha). tau$。
+其中 $u_(KK'_i)^KK$ 是超类字段。局部环境为 $Gamma^h = arrow(beta), z_1 : KK_1 space alpha_1, dots z_k : KK_k space alpha_k$。若超类字段和方法字段在该实例中的类型分别为 $Q_i$ 和 $tau_j$，则 $Gamma_(arrow(H) arrow(h)), Gamma^h tack q_i : Q_i$，且 $Gamma_(arrow(H) arrow(h)), Gamma^h tack M_j leads N_j : tau_j$。最后，给定程序 $p = arrow(H) space arrow(h) space M$，我们把 $M$ 展开为 $N$，使得 $Gamma_(arrow(H) arrow(h)) tack M leads N : forall macron(alpha). tau$。
 
 注意 $forall macron(alpha). tau$ 是无约束的类型方案。否则，$N$ 可能展开为对字典的抽象，把一个计算变成一个不会被归约的函数，从而不能保持预期的语义。
 
@@ -317,7 +315,7 @@ $V_1 space V_2$ 的求值顺序得以保持。然而，#sf[Haskell] 语言是按
 
 === 字典的 elaboration
 
-字典的 elaboration 基于 System #sf[F] 的类型规则——但限于语言的一个子集。相关的类型规则见#ref(<fig-dict>)。然而，elaboration 与类型推断有显著不同，因为判断
+字典的 elaboration 基于 System #sf[F] 的类型规则——但限于语言的一个子集。相关的类型规则见#ref(<fig-dict>)。#footnote[译注　按#ref(<fig-mh-syntax>) 的语法，$Q_2$ 仅取遍单个字典类型 $KK space tau$，不能表示剩余的字典箭头类型 $arrow(Q) => Q$。因此原文的规则 #rule-name("D-App") 无法为接受多个（$n >= 2$）字典参数的字典构造函数（如#ref(<fig-dict-algo>) 规则 #rule-name("D-OVar-Inst") 所示）定型；与#ref(<fig-mh-elab>) 中的规则 #rule-name("OApp") 类似，此处应将 $Q_2$ 推广为 $sigma$（或 $arrow(Q) => Q$）。]然而，elaboration 与类型推断有显著不同，因为判断
 $Gamma tack q : Q$ 的输入是类型 $Q$，要推断的是字典表达式 $q$。这个判断可以读作：在类型环境 $Gamma$ 中，类型为 $Q$ 的字典可以由字典表达式 $q$ 构造。与类型推断一样，找到类型规则的一个合适的语法制导表述可以简化字典的 elaboration——只不过这里由期望字典的类型结构而不是表达式来制导。
 
 #fig(caption: [字典的类型规则])[
@@ -330,33 +328,33 @@ $Gamma tack q : Q$ 的输入是类型 $Q$，要推断的是字典表达式 $q$�
 
 #fig(caption: [字典的算法类型规则])[
   #rules(rule(name: "D-OVar-Inst",
-    $z : forall arrow(beta). P_1 => dots P_n => K space (G space arrow(beta)) in Gamma$,
+    $z : forall arrow(beta). P_1 => dots P_n => KK space (GG space arrow(beta)) in Gamma$,
     $forall i in 1..n, space Gamma tack q_i : [arrow(beta) |-> g] P_i$,
-    $Gamma tack z space g space arrow(q) : K space (G space g)$))
+    $Gamma tack z space g space arrow(q) : KK space (GG space g)$))
   #rules(
-    rule(name: "D-Proj", $u : forall alpha. K' space alpha => K space alpha in Gamma$, $Gamma tack q : K' space tau$,
-      $Gamma tack u space tau space q : K space tau$),
-    rule(name: "D-Var", $z : K space alpha in Gamma$, $Gamma tack z : K space alpha$),
+    rule(name: "D-Proj", $u : forall alpha. KK' space alpha => KK space alpha in Gamma$, $Gamma tack q : KK' space tau$,
+      $Gamma tack u space tau space q : KK space tau$),
+    rule(name: "D-Var", $z : KK space alpha in Gamma$, $Gamma tack z : KK space alpha$),
   )
 ] <fig-dict-algo>
 
-elaboration 也受类型环境中可用绑定的驱动。这些绑定可以是：由实例定义给出的字典构造函数 $z^h$；由类声明给出的字典访问函数 $u^K$；由局部类型上下文给出的字典参数 $z$。这提示了#ref(<fig-dict-algo>) 中类型规则的表述。#footnote[译注　图中 $g$ 表示一列类型实参，$[arrow(beta) |-> g]$ 同时用它们代换相应的类型变量。]
+elaboration 也受类型环境中可用绑定的驱动。这些绑定可以是：由实例定义给出的字典构造函数 $z^h$；由类声明给出的字典访问函数 $u^KK$；由局部类型上下文给出的字典参数 $z$。这提示了#ref(<fig-dict-algo>) 中类型规则的表述。#footnote[译注　图中 $g$ 表示一列类型实参，$[arrow(beta) |-> g]$ 同时用它们代换相应的类型变量。]
 
 #[*字典值*] 我们首先考虑字典_值_的 elaboration。它们在不含自由_类型_变量的环境 $Gamma_(arrow(H) arrow(h))$ 中定型。因此，规则 #rule-name("D-Var")
 不适用。此外，存储在其他字典中的字典必须先被构建出来，因此永远不需要规则 #rule-name("D-Proj")。也就是说，字典值可以只用如下形式的
 #rule-name("D-OVar-Inst") 实例来构建：
 #rules(rule(name: "D-OVar-Inst",
-  $z : forall arrow(beta). P_1 => dots P_n => K space (G space arrow(beta)) in Gamma_(arrow(h))$,
+  $z : forall arrow(beta). P_1 => dots P_n => KK space (GG space arrow(beta)) in Gamma_(arrow(h))$,
   $Gamma_(arrow(h)) tack q_i : [arrow(beta) |-> g] P_i$,
-  $Gamma_(arrow(h)) tack z space g space arrow(q) : K space (G space g)$))
-其中前提 $Gamma tack q_i : [arrow(beta) |-> g] P_i$ 本身也以同样的方式递归地构建。这条规则可以读作一个递归定义，其中 $Gamma$ 是常量，$Q$ 是待构造的字典类型，$q$ 则是输出的字典表达式。如果在 $Gamma$ 中查找 $z : forall arrow(beta). P_1 => dots P_n => K space (G space arrow(beta))$ 时没有选择余地，这一读法就是确定的。绑定 $z$ 只能是在类型 $G space arrow(beta)$ 上作为某个类实例 $h$ 的 elaboration 而引入的绑定 $z^h$。#footnote[译注　原文作“at type $Gamma arrow(beta)$”，应为 $G space arrow(beta)$。]因此，只要_实例定义从不重叠_，$z^h$ 就是唯一确定的；如果递归地每个 $q_i$ 都是唯一的，那么 $z space g space arrow(q)$ 也是唯一的。在这一假设下，elaboration 总是唯一的，因此是相干的。
+  $Gamma_(arrow(h)) tack z space g space arrow(q) : KK space (GG space g)$))
+其中前提 $Gamma tack q_i : [arrow(beta) |-> g] P_i$ 本身也以同样的方式递归地构建。这条规则可以读作一个递归定义，其中 $Gamma$ 是常量，$Q$ 是待构造的字典类型，$q$ 则是输出的字典表达式。如果在 $Gamma$ 中查找 $z : forall arrow(beta). P_1 => dots P_n => KK space (GG space arrow(beta))$ 时没有选择余地，这一读法就是确定的。绑定 $z$ 只能是在类型 $GG space arrow(beta)$ 上作为某个类实例 $h$ 的 elaboration 而引入的绑定 $z^h$。#footnote[译注　原文作“at type $Gamma arrow(beta)$”，应为 $GG space arrow(beta)$。]因此，只要_实例定义从不重叠_，$z^h$ 就是唯一确定的；如果递归地每个 $q_i$ 都是唯一的，那么 $z space g space arrow(q)$ 也是唯一的。在这一假设下，elaboration 总是唯一的，因此是相干的。
 
 #definition(name: "重叠的实例")[
   _类 #text(style: "normal")[#sf[K]] 的两个实例_
-  $sans("inst") forall arrow(beta)_1. space arrow(P)_1 => K space (G_1 space arrow(beta)_1) space {r_1}$
-  _与_ $sans("inst") forall arrow(beta)_2. space arrow(P)_2 => K space (G_2 space arrow(beta)_2) space {r_2}$
-  _重叠，如果类型方案 $forall arrow(beta)_1. K space (G_1 space arrow(beta)_1)$ 和 $forall arrow(beta)_2. K space (G_2 space arrow(beta)_2)$ 有共同的实例，_
-  #text(style: "normal")[即] _在当前设定中，如果 $G_1$ 和 $G_2$ 相等。_#footnote[译注　原文中两个实例的类型上下文都写作 $arrow(P)$，类型方案写作 $forall arrow(beta)_1. K space (G_1 space g_1)$ 和 $forall arrow(beta)_2. K space (G_2 space g_2)$。此处把类型上下文分别记作 $arrow(P)_1$、$arrow(P)_2$，并把 $g_1$、$g_2$ 写作相应实例的类型参数 $arrow(beta)_1$、$arrow(beta)_2$。]
+  $sans("inst") forall arrow(beta)_1. space arrow(P)_1 => KK space (GG_1 space arrow(beta)_1) space {r_1}$
+  _与_ $sans("inst") forall arrow(beta)_2. space arrow(P)_2 => KK space (GG_2 space arrow(beta)_2) space {r_2}$
+  _重叠，如果类型方案 $forall arrow(beta)_1. KK space (GG_1 space arrow(beta)_1)$ 和 $forall arrow(beta)_2. KK space (GG_2 space arrow(beta)_2)$ 有共同的实例，_
+  #text(style: "normal")[即] _在当前设定中，如果 $GG_1$ 和 $GG_2$ 相等。_#footnote[译注　原文中两个实例的类型上下文都写作 $arrow(P)$，类型方案写作 $forall arrow(beta)_1. KK space (GG_1 space g_1)$ 和 $forall arrow(beta)_2. KK space (GG_2 space g_2)$。此处把类型上下文分别记作 $arrow(P)_1$、$arrow(P)_2$，并把 $g_1$、$g_2$ 写作相应实例的类型参数 $arrow(beta)_1$、$arrow(beta)_2$。]
 ]
 
 重叠的实例本身就是不相干的一个来源，因为这意味着对于某个类型 $Q$（属于共同实例），类型为 $Q$ 的字典可能有两种不同的实现。
@@ -364,7 +362,7 @@ elaboration 也受类型环境中可用绑定的驱动。这些绑定可以是�
 #[*字典表达式*] 字典表达式可以对字典进行计算：它们可以提取子字典，或者从作为参数接收的其他字典构建新字典。事实上，在重载的代码中，编译时并不完全知道确切的类型，因此字典必须作为参数传递，超类字典可以从中提取（实际上必须从中提取，因为我们禁止同时传递一个类及其某个超类的字典）。
 
 字典通常在类型环境 $Gamma_(arrow(H) arrow(h)), Gamma^h$ 中定型，其中 $Gamma^h$ 绑定局部类型上下文，_即_关于作为参数接收的字典的假设
-$z : K' space beta$。因此，规则 #rule-name("D-Proj") 和 #rule-name("D-Var") 现在可能适用，_即_字典的 elaboration 会用到#ref(<fig-dict-algo>) 的全部三条规则。#footnote[译注　原文作“the elaboration of expressions uses the three rules of 10.4”，但这里的三条算法类型规则处理的是字典，故将 expressions 订正为 dictionaries。]这仍可以读作一个带回溯的证明搜索算法。证明搜索总会终止，因为按“先比较 $tau$ 的高度、再按类继承的逆序比较”的字典序，前提中的 $Q$ 总是严格小于结论中的：当没有规则适用时，搜索失败；当规则 #rule-name("D-Var") 适用时，搜索以一个成功的推导结束；当规则 #rule-name("D-Proj") 适用时，从目标 $K space tau$ 回溯到前提 $K' space tau$，类型的高度不变。由于 #sf[K] 是 $K'$ 的超类，$K prec K'$，按继承关系的逆序，问题变小了。当 #rule-name("D-OVar-Inst") 适用时，前提要构造类型为 $K_i space tau_j$ 的字典，其中 $tau_j$ 是 $G space g$ 的一个类型实参，高度严格更小。#footnote[译注　原文作“$K' space g$ with $K' prec K$”。按本节对超类关系的定义，$K' prec K$ 方向相反；这里按规则 #rule-name("D-Proj") 写作从 $K space tau$ 到 $K' space tau$，并说明 $K prec K'$。原文末句还说 $tau_j$ “is subtype of $g$”，此处译作“$G space g$ 的一个类型实参”。]
+$z : KK' space beta$。因此，规则 #rule-name("D-Proj") 和 #rule-name("D-Var") 现在可能适用，_即_字典的 elaboration 会用到#ref(<fig-dict-algo>) 的全部三条规则。#footnote[译注　原文作“the elaboration of expressions uses the three rules of 10.4”，但这里的三条算法类型规则处理的是字典，故将 expressions 订正为 dictionaries。]这仍可以读作一个带回溯的证明搜索算法。证明搜索总会终止，因为按“先比较 $tau$ 的高度、再按类继承的逆序比较”的字典序，前提中的 $Q$ 总是严格小于结论中的：当没有规则适用时，搜索失败；当规则 #rule-name("D-Var") 适用时，搜索以一个成功的推导结束；当规则 #rule-name("D-Proj") 适用时，从目标 $KK space tau$ 回溯到前提 $KK' space tau$，类型的高度不变。由于 #sf[K] 是 $KK'$ 的超类，$KK prec KK'$，按继承关系的逆序，问题变小了。当 #rule-name("D-OVar-Inst") 适用时，前提要构造类型为 $KK_i space tau_j$ 的字典，其中 $tau_j$ 是 $GG space g$ 的一个类型实参，高度严格更小。#footnote[译注　原文作“$KK' space g$ with $KK' prec KK$”。按本节对超类关系的定义，$KK' prec KK$ 方向相反；这里按规则 #rule-name("D-Proj") 写作从 $KK space tau$ 到 $KK' space tau$，并说明 $KK prec KK'$。原文末句还说 $tau_j$ “is subtype of $g$”，此处译作“$GG space g$ 的一个类型实参”。]
 
 #let gr(x) = text(fill: rgb("#1a9a1a"), x)
 #let bl(x) = text(fill: blue, x)
@@ -407,50 +405,50 @@ let b = search 1 [1; 2; 3];;
 ```
 缺失的类型信息可以通过类型推断重建。#footnote[译注　此处按 §10.2.1 的源程序订正列表相等的方法名、模式分支和有序搜索的递归条件，并省去 `search` 的显式类型实参。]
 
-#[*类型推断*] 在 #sf[Mini Haskell] 中进行类型推断的思路是：字典类型 $K space tau$ 只能出现在类型方案中、不能出现在类型中，可以把它看作一个类型约束，表示_“存在一个类型为 $K space tau$ 的字典”_（译注　原文此处写作 $K space alpha$，与所讨论的 $K space tau$ 不一致）。也就是说，我们可以把类型方案 $forall arrow(alpha). arrow(P) => tau$ 读作约束类型方案
+#[*类型推断*] 在 #sf[Mini Haskell] 中进行类型推断的思路是：字典类型 $KK space tau$ 只能出现在类型方案中、不能出现在类型中，可以把它看作一个类型约束，表示_“存在一个类型为 $KK space tau$ 的字典”_（译注　原文此处写作 $KK space alpha$，与所讨论的 $KK space tau$ 不一致）。也就是说，我们可以把类型方案 $forall arrow(alpha). arrow(P) => tau$ 读作约束类型方案
 $forall arrow(alpha)[arrow(P)]. tau$，其中 $arrow(P)$ 被看作一个类型谓词，不妨称为字典谓词。因此，我们用字典谓词扩展约束：
-$ C ::= dots | K space tau $
-对于 ground type $gt$，约束 $K space gt$ 成立，当且仅当能在包含所有类声明和实例声明的初始环境 $Gamma_(arrow(H) arrow(h))$ 中构造一个类型为 $K space gt$ 的字典。形式上，这要求存在字典表达式 $q$，使得 $Gamma_(arrow(H) arrow(h)) tack q : K space gt$。于是类成员约束的可满足性为（右侧是其展开版本；译注　原文右侧前提中的字典误作 $rho$，应为 $q$）：
+$ C ::= dots | KK space tau $
+对于 ground type $gt$，约束 $KK space gt$ 成立，当且仅当能在包含所有类声明和实例声明的初始环境 $Gamma_(arrow(H) arrow(h))$ 中构造一个类型为 $KK space gt$ 的字典。形式上，这要求存在字典表达式 $q$，使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space gt$。于是类成员约束的可满足性为（右侧是其展开版本；译注　原文右侧前提中的字典误作 $rho$，应为 $q$）：
 #rules(
-  rule(name: "Instance", $K space phi tau$, $phi tack K space tau$),
-  rule(name: "Instance", $Gamma_(arrow(H) arrow(h)) tack q : K space phi tau$, $phi tack K space tau$),
+  rule(name: "Instance", $KK space phi tau$, $phi tack KK space tau$),
+  rule(name: "Instance", $Gamma_(arrow(H) arrow(h)) tack q : KK space phi tau$, $phi tack KK space tau$),
 )
-我们用蕴涵来推理类成员约束。对每个类声明 $sans("class") K_1 space alpha, dots K_n space alpha => K space alpha space {rho}$，我们有：
-#tagged([*(K1)*], $K space alpha forces K_1 space alpha and dots K_n space alpha$)
+我们用蕴涵来推理类成员约束。对每个类声明 $sans("class") KK_1 space alpha, dots KK_n space alpha => KK space alpha space {rho}$，我们有：
+#tagged([*(K1)*], $KK space alpha forces KK_1 space alpha and dots KK_n space alpha$)
 借助这条规则，可以把任意简单约束集化为规范的约束集。
 
 #proof[
-  设 $phi tack K space alpha$，_即_由规则 #rule-name("Instance")，对某个字典 $q$ 有 $Gamma_(arrow(H) arrow(h)) tack q : K space (phi alpha)$。由 $Gamma_(arrow(H) arrow(h))$ 中的类声明，我们知道 $K space alpha$ 是一个记录类型定义，包含类型为 $K_i space alpha$ 的字段 $u_(K_i)^K$。因此，字典值 $q$ 包含类型为 $K_i space (phi alpha)$ 的字段值。所以，对所有 $1..n$ 中的 $i$ 有 $phi tack K_i space alpha$，这蕴涵
-  $phi tack K_1 space alpha and dots K_n space alpha$。
+  设 $phi tack KK space alpha$，_即_由规则 #rule-name("Instance")，对某个字典 $q$ 有 $Gamma_(arrow(H) arrow(h)) tack q : KK space (phi alpha)$。由 $Gamma_(arrow(H) arrow(h))$ 中的类声明，我们知道 $KK space alpha$ 是一个记录类型定义，包含类型为 $KK_i space alpha$ 的字段 $u_(KK_i)^KK$。因此，字典值 $q$ 包含类型为 $KK_i space (phi alpha)$ 的字段值。所以，对所有 $1..n$ 中的 $i$ 有 $phi tack KK_i space alpha$，这蕴涵
+  $phi tack KK_1 space alpha and dots KK_n space alpha$。
 ]
 
-对每个实例定义 $sans("inst") forall arrow(beta). K_1 space beta_1, dots K_p space beta_p => K space (G space arrow(beta)) space {r}$，我们有
-#tagged([*(K2)*], $K space (G space arrow(beta)) equiv K_1 space beta_1 and dots K_p space beta_p$)
-借助这条规则，可以把任何类约束分解为简单约束（_即_形如 $K space alpha$ 的约束）的合取。
+对每个实例定义 $sans("inst") forall arrow(beta). KK_1 space beta_1, dots KK_p space beta_p => KK space (GG space arrow(beta)) space {r}$，我们有
+#tagged([*(K2)*], $KK space (GG space arrow(beta)) equiv KK_1 space beta_1 and dots KK_p space beta_p$)
+借助这条规则，可以把任何类约束分解为简单约束（_即_形如 $KK space alpha$ 的约束）的合取。
 
 #proof[
   令 $h$ 为上述实例定义。我们分别证明两个方向。#footnote[译注　原文混用了 $z_h$ 和 $x_h$。下文统一用 $z_h$ 表示实例的字典构造函数，按判断的结果类型在 $phi arrow(beta)$ 处实例化。]
 
-  _情形 $⫣$_：设对 ${1, dots p}$ 中的 $i$ 有 $phi tack K_i space beta_i$。由规则 #rule-name("Instance")，对每个 $i$，存在字典 $q_i$ 使得 $Gamma_(arrow(H) arrow(h)) tack q_i : K_i space (phi beta_i)$。因此，$Gamma_(arrow(H) arrow(h)) tack z_h space (phi arrow(beta)) space q_1 dots q_p : K space (G space (phi arrow(beta)))$，_即_由规则 #rule-name("Instance") 得 $phi tack K space (G space arrow(beta))$。
+  _情形 $⫣$_：设对 ${1, dots p}$ 中的 $i$ 有 $phi tack KK_i space beta_i$。由规则 #rule-name("Instance")，对每个 $i$，存在字典 $q_i$ 使得 $Gamma_(arrow(H) arrow(h)) tack q_i : KK_i space (phi beta_i)$。因此，$Gamma_(arrow(H) arrow(h)) tack z_h space (phi arrow(beta)) space q_1 dots q_p : KK space (GG space (phi arrow(beta)))$，_即_由规则 #rule-name("Instance") 得 $phi tack KK space (GG space arrow(beta))$。
 
-  _情形 $forces$_：设 $phi tack K space (G space arrow(beta))$，_即_存在字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : K space (G space (phi arrow(beta)))$。由类型反演（以及实例声明互不重叠），构建这样的字典的唯一方式是应用 $z_h$。因此，$q$ 必定具有形式 $z_h space (phi arrow(beta)) space q_1 dots q_p$，其中 $Gamma_(arrow(H) arrow(h)) tack q_i : K_i space (phi beta_i)$。由规则 #rule-name("Instance")，这意味着对每个 $i$ 有 $phi tack K_i space beta_i$，这蕴涵 $phi tack K_1 space beta_1 and dots K_p space beta_p$。
+  _情形 $forces$_：设 $phi tack KK space (GG space arrow(beta))$，_即_存在字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space (GG space (phi arrow(beta)))$。由类型反演（以及实例声明互不重叠），构建这样的字典的唯一方式是应用 $z_h$。因此，$q$ 必定具有形式 $z_h space (phi arrow(beta)) space q_1 dots q_p$，其中 $Gamma_(arrow(H) arrow(h)) tack q_i : KK_i space (phi beta_i)$。由规则 #rule-name("Instance")，这意味着对每个 $i$ 有 $phi tack KK_i space beta_i$，这蕴涵 $phi tack KK_1 space beta_1 and dots KK_p space beta_p$。
 ]
 
 注意，等价 (K2) 在开放世界假设下（以后可能添加新的实例子句）仍然成立，因为将来的另一个实例定义不能与已有的实例定义重叠。
 
 如果类实例可以重叠，$forces$ 方向就不再成立；此时重写规则
-$ K space (G space arrow(beta)) --> K_1 space beta_1 and dots K_p space beta_p $
+$ KK space (GG space arrow(beta)) --> KK_1 space beta_1 and dots KK_p space beta_p $
 仍然可靠（逆向蕴涵成立，因此推断出的 typing 仍可靠），但不完备（类型推断可能漏掉一些 typing）。
 
 我们还使用如下等价：对每个类 #sf[K] 和不存在 #sf[K] 的实例的类型构造子 #sf[G]：
-#tagged([*(K3)*], $K space (G space arrow(beta)) equiv fls$)
-借助这条规则，一旦出现形如 $K space (G space g)$ 的约束、而 #sf[G] 上没有 #sf[K] 的实例，就可以立即报告失败。
+#tagged([*(K3)*], $KK space (GG space arrow(beta)) equiv fls$)
+借助这条规则，一旦出现形如 $KK space (GG space g)$ 的约束、而 #sf[G] 上没有 #sf[K] 的实例，就可以立即报告失败。
 
 #proof[
-  $⫣$ 方向是重言式，因此只需证明 $forces$ 方向。用反证法。设 $phi tack K space (G space arrow(beta))$。这蕴涵存在一个字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : K space (G space (phi arrow(beta)))$。于是，$Gamma$ 中必定有某个 $z_h$，其类型方案具有形式 $forall arrow(beta). arrow(P) => K space (G space arrow(beta))$，_即_必定存在类 #sf[K] 在 #sf[G] 上的一个实例。
+  $⫣$ 方向是重言式，因此只需证明 $forces$ 方向。用反证法。设 $phi tack KK space (GG space arrow(beta))$。这蕴涵存在一个字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space (GG space (phi arrow(beta)))$。于是，$Gamma$ 中必定有某个 $z_h$，其类型方案具有形式 $forall arrow(beta). arrow(P) => KK space (GG space arrow(beta))$，_即_必定存在类 #sf[K] 在 #sf[G] 上的一个实例。
 ]
 
-注意，在开放世界假设下这一等价只是一个逆向蕴涵：当类型 #sf[G] 上没有 #sf[K] 的实例时，重写规则 $K space (G space arrow(beta)) --> fls$ 仍是可靠的，但它是不完备的。
+注意，在开放世界假设下这一等价只是一个逆向蕴涵：当类型 #sf[G] 上没有 #sf[K] 的实例时，重写规则 $KK space (GG space arrow(beta)) --> fls$ 仍是可靠的，但它是不完备的。
 
 现在，类型推断所需的一切都已齐备。约束生成不变：见#ref(<fig-cg-sch>)。一个约束类型方案总可以写成 $forall macron(alpha)[P_1 and P_2]. tau$，其中 $ftv(P_1) subset.eq macron(alpha)$ 且 $ftv(P_2) fresh macron(alpha)$（译注　原文前者写作 $in$）。约束 $P_2$ 于是可以被外提到外围上下文（如果有的话），这样我们只剩下
 $P_1$，从而得到一个带类型上下文 $arrow(P)$ 的良构类型方案 $forall arrow(alpha). arrow(P) => tau$。
@@ -473,8 +471,8 @@ $P_1$，从而得到一个带类型上下文 $arrow(P)$ 的良构类型方案 $f
 
 #[*顶层未消解的约束*] 我们对类声明和实例定义施加的限制，保证了类型系统具有主约束类型方案（以及主类型重建）。
 
-然而，这并不意味着存在主的_无约束_类型方案。例如，设主约束类型方案是 $forall alpha[K space alpha]. alpha -> alpha$，而类型环境包含类 #sf[K]
-的两个实例 $K space G_1$ 和 $K space G_2$。这个类型方案的无约束实例是 $G_1 -> G_1$ 和 $G_2 -> G_2$，但 $forall alpha. alpha -> alpha$ 肯定不是。两个选择都不是主的；更糟的是，它们会展开为语义不同（且不等价）的表达式。这种情况下 elaboration 应当失败。
+然而，这并不意味着存在主的_无约束_类型方案。例如，设主约束类型方案是 $forall alpha[KK space alpha]. alpha -> alpha$，而类型环境包含类 #sf[K]
+的两个实例 $KK space GG_1$ 和 $KK space GG_2$。这个类型方案的无约束实例是 $GG_1 -> GG_1$ 和 $GG_2 -> GG_2$，但 $forall alpha. alpha -> alpha$ 肯定不是。两个选择都不是主的；更糟的是，它们会展开为语义不同（且不等价）的表达式。这种情况下 elaboration 应当失败。
 
 这个问题可能在 $Gamma_(arrow(H) arrow(h))$ 中对最终表达式 $a$ 进行类型检查时出现，此时要求一个无约束的类型方案 $forall alpha. tau$。它也可能在对实例定义 $h$ 的体进行类型检查时出现，此时要求在 $Gamma_(arrow(H) arrow(h))$ 中有一个显式类型方案 $forall arrow(beta)[arrow(Q)]. tau$，或者等价地，在 $Gamma_(arrow(H) arrow(h)), arrow(beta), arrow(Q)$ 中有一个类型 $tau$。例如，考虑：
 ```
@@ -494,13 +492,13 @@ $v$ 的约束类型方案是 $forall alpha[italic("Readable") space alpha]. alph
 
 #[*不可访问的约束变量*] 在前面的例子中，不相干源于必须推断无约束的顶层类型方案。类型方案中的_孤立_约束也会带来类似的问题。例如，设
 $sans("let") x = a_1 sans("in") a_2$ 展开为
-$sans("let") x : forall alpha[K space alpha]. sans("int") -> sans("int") = N_1 sans("in") N_2$。$N_2$ 中 $x$ 的所有应用都会对某个新鲜的 $alpha$
-导致一个未消解的约束 $K space alpha$，因为该应用的参数和上下文都不能确定类型参数 $alpha$ 的值。然而，在 $N_1$ 能被执行之前，必须给出一个类型为
-$K space tau$ 的字典。
+$sans("let") x : forall alpha[KK space alpha]. sans("int") -> sans("int") = N_1 sans("in") N_2$。$N_2$ 中 $x$ 的所有应用都会对某个新鲜的 $alpha$
+导致一个未消解的约束 $KK space alpha$，因为该应用的参数和上下文都不能确定类型参数 $alpha$ 的值。然而，在 $N_1$ 能被执行之前，必须给出一个类型为
+$KK space tau$ 的字典。
 
 尽管 $N_2$ 中可能根本没有用到 $x$（此时表达式的所有 elaboration 可能是相干的），我们仍可以报错，因为一个无法使用的局部定义肯定没有用处，很可能是程序员的错误。错误可以直接在定义处报告，而不必在 $x$ 的每次使用处报告。
 
-#[*开放世界的观点*] 如果未消解或孤立约束 $K space alpha$ 中的类 #sf[K] 只有唯一的实例 $K space G$，问题在形式上就消失了，因为所有可能的类型重建都是相干的。
+#[*开放世界的观点*] 如果未消解或孤立约束 $KK space alpha$ 中的类 #sf[K] 只有唯一的实例 $KK space GG$，问题在形式上就消失了，因为所有可能的类型重建都是相干的。
 
 然而，出于模块化的考虑，我们可能仍不接受这种情况，因为再加入一个不重叠的、_正确的_实例声明，就会使程序变得有歧义。
 
@@ -532,7 +530,7 @@ let twice = lam(x : Int) x Int.(+) x in twice (twice 1)
 #[*按返回类型重载*] 前面所有有歧义的例子都是按返回类型重载的：例如在 $0 : X$ 中，值 0 的重载类型不受任何参数约束；在
 #bl[read] : _descr_ $-> X$ 中，返回类型与参数的类型无关，因而未被确定。
 
-为了避免这种情况，Odersky et al. 建议禁止按返回类型重载：要求类 $K space alpha$ 的被重载符号具有形如 $alpha -> tau$ 的类型。这样，上面的例子都会被这一定义拒绝。
+为了避免这种情况，Odersky et al. 建议禁止按返回类型重载：要求类 $KK space alpha$ 的被重载符号具有形如 $alpha -> tau$ 的类型。这样，上面的例子都会被这一定义拒绝。
 
 事实上，禁止按返回类型重载——再加上我们前面的限制——就足以保证所有良类型程序都是相干的。此外，这时还可以直接为无类型程序给出语义（当然与通过 elaboration 得到的语义一致）。许多有趣的重载例子实际上都属于这个受限子集。然而，按返回类型重载在一些场合也被认为有用；#sf[Haskell] 允许它，并用默认规则来消解歧义。这在 #sf[Haskell] 社区中仍是一个有争议的设计选择。
 
@@ -546,7 +544,7 @@ let twice = lam(x : Int) x Int.(+) x in twice (twice 1)
 这种表示的改变也可以优雅地解释为字典的一种保类型编译，称为 concretization，见 Pottier 和 Gauthier (2006) 的描述。它在某种程度上类似于去函数化，也要求目标语言配备 GADT（原文此处称 _guarded abstract data types_）。
 
 #[*多参数类型类*] 为了允许多参数类型类，我们可以把类定义的语法扩展如下：
-$ sans("class") arrow(P) => K space arrow(alpha) space {rho} $
+$ sans("class") arrow(P) => KK space arrow(alpha) space {rho} $
 其中 $arrow(P)$ 的自由变量必须在 $arrow(alpha)$ 中被绑定。当前框架很容易扩展到多参数类型类。例如，元素类型为 $E$ 的容器（Collection）可以用类型 $C$
 表示，定义如下：
 ```
@@ -597,9 +595,9 @@ let EqInt : Eq Int = { equal = primEqInt }
 
 #[*较难取消的限制*] 我们对类型类的定义作了若干限制。其中一些只需付出可接受的复杂性代价即可取消；另一些即使放宽在理论上有意义，在实践中也会带来严重困难。
 
-例如，若允许类型方案包含形如 $K space tau$ 的约束，放宽原有的 $K space alpha$ 限制，会影响语言的许多方面，保证约束求解和字典的 elaboration 都能终止也会变得困难得多。
+例如，若允许类型方案包含形如 $KK space tau$ 的约束，放宽原有的 $KK space alpha$ 限制，会影响语言的许多方面，保证约束求解和字典的 elaboration 都能终止也会变得困难得多。
 
-允许形如 $sans("inst") forall arrow(beta). space arrow(P) => K space tau space {r}$#footnote[译注　原文误将方法记录写作行类型 ${rho}$。]的类实例，其中 $tau$ 是 $G space g$ 而不仅仅是 $G space arrow(beta)$，将使检查类实例的不重叠变得困难。
+允许形如 $sans("inst") forall arrow(beta). space arrow(P) => KK space tau space {r}$#footnote[译注　原文误将方法记录写作行类型 ${rho}$。]的类实例，其中 $tau$ 是 $GG space g$ 而不仅仅是 $GG space arrow(beta)$，将使检查类实例的不重叠变得困难。
 
 == modular implicits：类型类的一种替代 <gloss-modular-implicits>
 

@@ -244,52 +244,52 @@ $(lambda x. lambda k. k space x) space sem(a)$ 的归约，所以此时 $a$ 已�
 
 这种 _iso-existential_ 方法是由 Läufer 和 Odersky (1994) 提出的。iso-existential types 被显式_声明_，很像数据类型：
 $
-  D space macron(alpha) approx exists macron(beta). tau #h(3em)
+  D space arrow(alpha) approx exists macron(beta). tau #h(3em)
   "若" ftv(tau) subset.eq macron(alpha) union macron(beta) quad "且" quad macron(alpha) fresh macron(beta)
 $
 这引入了两个常量，具有如下类型方案：
 $
-  sans("pack")_D : forall macron(alpha) macron(beta). tau -> D space macron(alpha) #h(4em)
-  sans("unpack")_D : forall macron(alpha) gamma. D space macron(alpha) -> (forall macron(beta). (tau -> gamma)) -> gamma
+  sans("pack")_D : forall macron(alpha) macron(beta). tau -> D space arrow(alpha) #h(4em)
+  sans("unpack")_D : forall macron(alpha) gamma. D space arrow(alpha) -> (forall macron(beta). (tau -> gamma)) -> gamma
 $
 （与基本的同构递归类型比较，在那里 $macron(beta) = emptyset$。）
 
 遗憾的是，$sans("unpack")_D$ 的“类型方案”_不是_ #sf[ML] 的类型方案。一个解决办法是使 $sans("unpack")_D$ 成为一个二元原始构造，而不是常量，并附带一条_特设的_类型规则：
 #rules(
-  rule(name: [Unpack#sub[$D$]], $Gamma tack M_1 : D space macron(tau)$,
-    $Gamma tack M_2 : forall macron(beta). ([macron(alpha) |-> macron(tau)] tau -> tau_2)$,
-    $macron(beta) fresh macron(tau), tau_2$, $Gamma tack sans("unpack")_D M_1 space M_2 : tau_2$),
-  [其中 $D space macron(alpha) approx exists macron(beta). tau$],
+  rule(name: [Unpack#sub[$D$]], $Gamma tack M_1 : D space arrow(tau)$,
+    $Gamma tack M_2 : forall macron(beta). ([arrow(alpha) |-> arrow(tau)] tau -> tau_2)$,
+    $macron(beta) fresh arrow(tau), tau_2$, $Gamma tack sans("unpack")_D thin M_1 space M_2 : tau_2$),
+  [其中 $D space arrow(alpha) approx exists macron(beta). tau$],
 )
 我们之前在 System #sf[F] 中见过这条规则的一个版本；这是一个 #sf[ML] 版本。项 $M_2$ 必须是多态的，这可以由 #rule-name("Gen") 来保证。
 
 iso-existential types 与 #sf[ML] 的类型推断完全相容。常量 $sans("pack")_D$ 具有一个 #sf[ML] 类型方案，因此可以按通常的方法处理。构造
 $sans("unpack")_D$ 导出如下约束生成规则（参见 §9）：
 $
-  cg(sans("unpack")_D M_1 space M_2 : tau_2) quad = quad
-  exists macron(alpha). (cg(M_1 : D space macron(alpha)) and forall macron(beta). cg(M_2 : tau -> tau_2))
+  cg(sans("unpack")_D thin M_1 space M_2 : tau_2) quad = quad
+  exists macron(alpha). (cg(M_1 : D space arrow(alpha)) and forall macron(beta). cg(M_2 : tau -> tau_2))
 $
-其中 $D space macron(alpha) approx exists macron(beta). tau$，并且_不失一般性_地
+其中 $D space arrow(alpha) approx exists macron(beta). tau$，并且_不失一般性_地
 $macron(alpha) macron(beta) fresh M_1, M_2, tau_2$。注意，在_需要_多态的地方出现了一个全称量化的约束。
 
 在实践中，Läufer 和 Odersky 建议把 iso-existential types 与代数数据类型融合起来。Haskell 中相应的语法有些古怪：
-$ sans("data") D space macron(alpha) = sans("forall") macron(beta). ell space tau $
+$ sans("data") D space arrow(alpha) = sans("forall") macron(beta). ell space tau $
 其中 $ell$ 是一个数据构造子。对消去构造 $sans("case") M_1 sans("of") ell space x -> M_2$，可按下式生成类型约束：
 $
   cg(sans("case") M_1 sans("of") ell space x -> M_2 : tau_2) quad = quad
-  exists macron(alpha). (cg(M_1 : D space macron(alpha)) and forall macron(beta). sans("def") x : tau sans("in") cg(M_2 : tau_2))
+  exists macron(alpha). (cg(M_1 : D space arrow(alpha)) and forall macron(beta). sans("def") x : tau sans("in") cg(M_2 : tau_2))
 $
 其中不失一般性地 $macron(alpha) macron(beta) fresh M_1, M_2, tau_2$。
 
 #[*例*] 定义 $sans("Any") approx exists beta. beta$。下面这段试图提取包中原始内容的代码会失败：
 $
-  cg(sans("unpack")_sans("Any") M_1 space (lambda x. x) : tau_2) quad = quad
+  cg(sans("unpack")_sans("Any") thin M_1 space (lambda x. x) : tau_2) quad = quad
   cg(M_1 : sans("Any")) and forall beta. cg(lambda x. x : beta -> tau_2) quad forces quad
   forall beta. beta = tau_2 quad equiv quad sans("false")
 $
 现在，定义 $D space alpha approx exists beta. (beta -> alpha) times beta$。把 $beta$ 当作抽象类型的客户端可以通过类型检查：
 $
-  & cg(sans("unpack")_D M_1 space (lambda(f, y). f space y) : tau) \
+  & cg(sans("unpack")_D thin M_1 space (lambda(f, y). f space y) : tau) \
   = & exists alpha. (cg(M_1 : D space alpha) and forall beta. cg(lambda(f, y). f space y : ((beta -> alpha) times beta) -> tau)) \
   equiv & exists alpha. (cg(M_1 : D space alpha) and forall beta. sans("def") f : beta -> alpha; y : beta sans("in") cg(f space y : tau)) \
   equiv & exists alpha. (cg(M_1 : D space alpha) and forall beta. tau = alpha) \
@@ -389,18 +389,18 @@ $
 $
 这实现了单态递归，就像 #sf[ML] 中的默认情况。要让这个递归函数可用于多个类型，可以在递归定义之外对编码结果作泛化：
 $
-  sem(Lambda macron(beta). mu f : tau_1 -> tau_2. lambda x. M) = Lambda macron(beta). sem(mu f : tau_1 -> tau_2. lambda x. M)
+  sem(Lambda arrow(beta). mu f : tau_1 -> tau_2. lambda x. M) = Lambda arrow(beta). sem(mu f : tau_1 -> tau_2. lambda x. M)
 $
 前提是右侧良定义。这样就能_间接地_编译多态的递归函数，前提是函数体内的递归调用都使用同一个类型。
 
 只需稍加修改，这一编码也能处理函数体内以不同类型调用自身的情形，将多态递归函数_直接_编译为多态闭包。#footnote[译注　原文作“Fortunately, the encoding can be straightforwardly adapted to _directly_ compile polymorphically recursive functions into polymorphic closure.”，此处略作意译。下面代码倒数第二行原文写作 $sans("as") exists alpha ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha)$，此处同样补上点号并删去多余的右括号。]
 $
-  & sem(mu f : #bl($forall macron(beta). tau_1 -> tau_2$). lambda x. M) = \
-  & quad sans("let") italic("code") : #bl($forall macron(beta). (sem(f : forall macron(beta). tau_1 -> tau_2\; Gamma) times sem(tau_1)) -> sem(tau_2)$) = \
-  & quad quad #bl($Lambda macron(beta).$) lambda(italic("env") : #bl($sem(f : forall macron(beta). tau_1 -> tau_2, Gamma)$), x : #bl($sem(tau_1)$)). \
-  & quad quad quad sans("let") (f, x_1, dots, x_n) : #bl($sem(f : forall macron(beta). tau_1 -> tau_2, Gamma)$) = italic("env") sans("in") sem(M) sans("in") \
-  & quad sans("let rec") italic("clo") : #bl($sem(forall macron(beta). tau_1 -> tau_2)$) = #bl($Lambda macron(beta).$) \
-  & quad quad #bl($sans("pack") sem(f : forall macron(beta). tau_1 -> tau_2, Gamma),$) (italic("code") space #bl($macron(beta)$), (italic("clo"), x_1, dots, x_n)) #bl($sans("as") exists alpha. ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha$) \
+  & sem(mu f : #bl($forall arrow(beta). tau_1 -> tau_2$). lambda x. M) = \
+  & quad sans("let") italic("code") : #bl($forall arrow(beta). (sem(f : forall arrow(beta). tau_1 -> tau_2\; Gamma) times sem(tau_1)) -> sem(tau_2)$) = \
+  & quad quad Lambda arrow(beta). lambda(italic("env") : #bl($sem(f : forall arrow(beta). tau_1 -> tau_2, Gamma)$), x : #bl($sem(tau_1)$)). \
+  & quad quad quad sans("let") (f, x_1, dots, x_n) : #bl($sem(f : forall arrow(beta). tau_1 -> tau_2, Gamma)$) = italic("env") sans("in") sem(M) sans("in") \
+  & quad sans("let rec") italic("clo") : #bl($sem(forall arrow(beta). tau_1 -> tau_2)$) = Lambda arrow(beta). \
+  & quad quad #bl($sans("pack") sem(f : forall arrow(beta). tau_1 -> tau_2, Gamma),$) (italic("code") space arrow(beta), (italic("clo"), x_1, dots, x_n)) #bl($sans("as") exists alpha. ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha$) \
   & quad sans("in") italic("clo")
 $
 
@@ -439,7 +439,7 @@ $
   rule(name: "Tuple", $forall i in [1, n], quad Gamma tack M_i : tau_i$,
     $Gamma tack (M_1, dots, M_n) : Pi space (tau_1; dots; tau_n; epsilon)$),
   rule(name: "Proj", $Gamma tack M : Pi space (tau_1; dots; tau_i; #bl($R$))$,
-    $Gamma tack sans("proj")_i M : tau_i$),
+    $Gamma tack sans("proj")_i thin M : tau_i$),
 )
 这些规则无论有无行变量都适用。投影只需知道前 $i$ 个字段的类型。#footnote[译注　原文规则 Tuple 的前提写作“$forall i. in [1, n]$”，此处去掉多余的点。这组规则从 1 开始给字段编号，闭包转换公式则沿用原文的 $sans("proj")_0$ 表示取首字段。]借助行变量，这可以用_参数多态_来表达：$sans("proj")_i : forall alpha_1 dots alpha_i rho. Pi space (alpha_1; dots; alpha_i; rho) -> alpha_i$。
 
@@ -455,7 +455,7 @@ $
 $rho$ 描述环境，环境表示为一行字段，且是抽象的；$alpha$ 是闭包的具体类型，用于递归引用；$Pi space (((alpha times sem(tau_1)) -> sem(tau_2)) space ; rho)$ 是一个元组，它以类型为
 $(alpha times sem(tau_1)) -> sem(tau_2)$ 的代码指针开头，接着是环境 $rho$。参见 Morrisett 和 Harper (1998) 提出的“fix-type”编码。
 
-注意类型是 $exists rho. mu alpha. tau$ 而不是 $mu alpha. exists rho. tau$：环境的类型一次性固定，不会在每次递归调用时改变。$rho$ 只出现一次，这也许令人惊讶。通常，一个存在类型变量既在正位置又在负位置出现。这里，变量 $alpha$ 只出现在一个负位置上，但这个位置处于类型中可以展开的递归部分里。
+注意类型是 $exists rho. mu alpha. tau$ 而不是 $mu alpha. exists rho. tau$：环境的类型一次性固定，不会在每次递归调用时改变。$rho$ 只出现一次，这也许令人惊讶。通常，一个存在类型变量既在正位置又在负位置出现。这里，变量 $alpha$ 只出现在一个负位置上，但这个位置处于类型中可以展开的递归部分里。#footnote[译注　此处原文表述有误：$alpha$ 是递归类型变量，而存在类型变量是 $rho$。$rho$ 在 $mu alpha$ 内部的元组尾部只出现一次，且处于正位置；由于递归变量 $alpha$ 出现在箭头左侧的负位置上，展开 $mu alpha$（将整个递归类型代入 $alpha$）后，$rho$ 便会获得负出现。]
 
 为了帮助检查编码的良类型性，以 $Clo(R)$ 表示环境行是 $R$ 的闭包的具体类型，以 $UClo(R)$ 表示该类型展开一次的结果：
 $
@@ -497,16 +497,16 @@ $
   人们可能会想到改变闭包类型的编码 $sem(tau_1 -> tau_2)$ 来使编码奏效。然而，尽管在某些更有表达力的类型系统中这应当可行，但似乎没有简单的办法，在 System #sf[F] 中肯定做不到。
 ]
 
-令 $tau = forall macron(beta). tau_1 -> tau_2$，令 $Gamma_f = f : tau, Gamma$，并取 $macron(beta) fresh Gamma$。#footnote[译注　原文在 $tau$ 中误用 $macron(alpha)$。以下按 $italic("clo")$ 的类型订正了另两处标注：展开闭包所得的元组已经按 $macron(beta)$ 实例化，而打包的环境行包含 $f$。]
+令 $tau = forall arrow(beta). tau_1 -> tau_2$，令 $Gamma_f = f : tau, Gamma$，并取 $arrow(beta) fresh Gamma$。#footnote[译注　原文在 $tau$ 中误用 $arrow(alpha)$。以下按 $italic("clo")$ 的类型订正了另两处标注：展开闭包所得的元组已经按 $arrow(beta)$ 实例化，而打包的环境行包含 $f$。]
 $
-  sem(mu f : tau. lambda x. M) & = sans("let") italic("code") = \
-  & quad quad Lambda macron(beta). lambda(italic("clo") : Clo(sem(Gamma_f)), x : sem(tau_1)). \
+  sem(mu f #bl($: tau$). lambda x. M) & = sans("let") italic("code") = \
+  & quad quad Lambda arrow(beta). lambda(italic("clo") : Clo(sem(Gamma_f)), x : sem(tau_1)). \
   & quad quad quad sans("let") (\_italic("code"), f, x_1, dots, x_n) : UClo(sem(Gamma_f)) = #bl($sans("unfold")$) italic("clo") sans("in") sem(M) sans("in") \
-  & quad sans("let rec") italic("clo") : #bl($forall macron(beta). exists rho. Clo(rho)$) = \
-  & quad quad Lambda macron(beta). #bl($sans("pack") sem(Gamma_f),$) (#bl($sans("fold")$) (italic("code") space macron(beta), italic("clo"), x_1, dots, x_n)) #bl($sans("as") exists rho. Clo(rho)$) \
+  & quad sans("let rec") italic("clo") : #bl($forall arrow(beta). exists rho. Clo(rho)$) = \
+  & quad quad Lambda arrow(beta). #bl($sans("pack") sem(Gamma_f),$) (#bl($sans("fold")$) (italic("code") space arrow(beta), italic("clo"), x_1, dots, x_n)) #bl($sans("as") exists rho. Clo(rho)$) \
   & quad sans("in") italic("clo")
 $
-回想 $Clo(R)$ 是 $mu alpha. Pi space ((alpha times sem(tau_1)) -> sem(tau_2); R)$ 的简写。因此，$macron(beta)$ 是
+回想 $Clo(R)$ 是 $mu alpha. Pi space ((alpha times sem(tau_1)) -> sem(tau_2); R)$ 的简写。因此，$arrow(beta)$ 是
 $Clo(R)$ 的自由变量。这里，多态递归函数被_直接_编译为多态递归闭包。注意闭包的类型不变，因此应用的编码也不变。
 
 #[*优化表示*] closure-passing 和 environment-passing 这两种闭包转换不能混用，因为调用约定（_即_应用的编码）必须是统一的。不过，闭包的表示有一定的灵活性。例如，下面的改动是完全局部的：
@@ -542,10 +542,10 @@ $
   sem(a) & = sans("let") italic("code")_1 = lambda(italic("clo"), x). sans("let") (\_, \_, f_1, f_2, x_1, dots, x_n) = italic("clo") sans("in") sem(a_1) sans("in") \
   & quad sans("let") italic("code")_2 = lambda(italic("clo"), x). sans("let") (\_, f_1, f_2, x_1, dots, x_n) = italic("clo") sans("in") sem(a_2) sans("in") \
   & quad sans("let rec") italic("clo")_1 = (italic("code")_1, italic("code")_2, italic("clo")_1, italic("clo")_2, x_1, dots, x_n) \
-  & quad quad sans("and") italic("clo")_2 = #bl($italic("clo")_1. italic("tail")$) \
+  & quad quad sans("and") italic("clo")_2 = #bl($italic("clo")_1"."italic("tail")$) \
   & quad sans("in") italic("clo")_1, italic("clo")_2
 $
-这里 #bl($italic("clo")_1. italic("tail")$) 直接返回指向 $italic("clo")_1$ 的尾部
+这里 #bl($italic("clo")_1"."italic("tail")$) 直接返回指向 $italic("clo")_1$ 的尾部
 $(italic("code")_2, italic("clo")_1, italic("clo")_2, x_1, dots, x_n)$ 的指针，无须分配新元组。
 
 #[*对象的编码*] 相互递归函数的 closure-passing 表示与 object-as-record-of-functions 范式中的对象表示类似：
@@ -563,7 +563,7 @@ $
   & lambda x_1, dots, x_q. (m, x_1, dots, x_q)
 $
 每个 $m_i$ 绑定到对应方法的代码。所有代码组合成一个代码记录。于是，调用对象 $p$ 的方法 $m_i$ 写作
-$(sans("proj")_0 p). m_i space p$。
+$(sans("proj")_0 thin p). m_i space p$。
 
 我们来写出这一编码的有类型版本。令 $tau_i$ 为方法体 $M_i$ 的类型，行 $R$ 描述 $(x_1, dots, x_q)$ 各字段的类型。令
 $Clo(R) = mu alpha. Pi space ({(m_i : alpha -> tau_i)^(i in 1..p)}; R)$，$UClo(R)$ 为其展开。
@@ -574,7 +574,7 @@ $
   & quad { quad m_1 = lambda z : #bl($Clo(R)$). sans("let") (m, x_1, dots, x_q) = #bl($sans("unfold")$) z sans("in") sem(M_1); \
   & quad quad quad dots.v \
   & quad quad m_p = lambda z : #bl($Clo(R)$). sans("let") (m, x_1, dots, x_q) = #bl($sans("unfold")$) z sans("in") sem(M_p) quad } sans("in") \
-  & lambda x_1. dots lambda x_q. #bl($sans("pack") R,$) #bl($sans("fold")$) (m, x_1, dots, x_q) #bl($sans("as") M$)
+  & lambda x_1. space dots space lambda x_q. #bl($sans("pack") R,$) #bl($sans("fold")$) (m, x_1, dots, x_q) #bl($sans("as") M$)
 $
 调用类型为 $M$ 的对象 $p$ 的方法是
 $
@@ -595,7 +595,7 @@ Wand (1997)。这些算法也_可以_做到保类型。
 去函数化是闭包转换的一种替代方案，它带来一个有意思的挑战，而这个挑战有一个简单的解决方案，例如可参见 Pottier 和 Gauthier
 (2006)。为_面向对象语言_设计一个高效的保类型编译器相当具有挑战性，例如可参见 Chen 和 Tarditi (2005)。
 
-人们也许会认为，System #sf[F] 中的引用可以通过把存储显式化而被翻译掉。这确实可以做到，但不是在 System #sf[F] 中，甚至也不是在 System $sans(F)^omega$ 中：这一翻译相当棘手，为了使翻译是良类型的，类型系统必须丰富到能够在存储本身是递归定义的上下文中表达存储的单调性。详见 Pottier (2011)。
+人们也许会认为，System #sf[F] 中的引用可以通过把存储显式化而被翻译掉。这确实可以做到，但不是在 System #sf[F] 中，甚至也不是在 System $sans("F")^omega$ 中：这一翻译相当棘手，为了使翻译是良类型的，类型系统必须丰富到能够在存储本身是递归定义的上下文中表达存储的单调性。详见 Pottier (2011)。
 
 #exercise(id: "cps", name: "CPS 转换")[
   下面是按值调用 CPS 转换的一个无类型版本：

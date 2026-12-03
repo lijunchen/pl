@@ -132,8 +132,8 @@ $
 
 两个引理结合起来，就在显式类型的项与隐式类型的项之间建立了_互模拟_。
 
-在这个简单演算中，两侧的归约步骤一一对应，证明也很直接，没有多少趣味。证明将在 System #sf[F] 这一更一般的情形中给出。一般而言（System #sf[F] 中就会如此），源项上可能存在只涉及类型、在编译后的项上没有对应物的归约步骤。此时可以把归约关系拆分为两部分：$-->_iota$ 处理这些在类型擦除上没有对应的步骤，其他步骤（例如
-$-->_beta$）则在类型擦除上得以重现。$iota$-归约必须是终止的（见 §4.4.5 关于 System #sf[F] 互模拟的陈述）。
+在这个简单演算中，两侧的归约步骤一一对应，证明也很直接，没有多少趣味。证明将在 System #sf[F] 这一更一般的情形中给出。一般而言（System #sf[F] 中就会如此），源项上可能存在只涉及类型、在编译后的项上没有对应物的归约步骤。此时可以把归约关系拆分为两部分：$scripts(-->)_iota$ 处理这些在类型擦除上没有对应的步骤，其他步骤（例如
+$scripts(-->)_beta$）则在类型擦除上得以重现。$iota$-归约必须是终止的（见 §4.4.5 关于 System #sf[F] 互模拟的陈述）。
 
 #exercise(id: "iota", name: "简短但困难")[
   在存在 $iota$-步骤的情况下，你会如何写出前面两个引理？如果 $iota$-归约不终止，会发生什么？
@@ -403,7 +403,7 @@ $ tau ::= dots | tau + tau $
 
 #[*注意*] 简单类型 $lambda$-演算的一个性质丧失了：表达式不再有唯一的类型，_即_表达式的类型不再总是由表达式本身决定。不过，可以通过在注入中使用类型标注来恢复类型的唯一性：
 $ V ::= dots | sans("inj")_i V sans("as") tau $
-并相应地修改类型规则和归约规则。尽管后一种变体更冗长（因此在实践中不被采用），但它更易于处理，因而通常是元理论研究所选用的变体。
+并相应地修改类型规则和归约规则。#footnote[译注　原文此处仅给出了值的文法 $V ::= dots | sans("inj")_i V sans("as") tau$；完整起见，表达式与求值上下文的文法也应相应加上类型标注，即 $M ::= dots | sans("inj")_i M sans("as") tau$ 与 $E ::= dots | sans("inj")_i [thin] sans("as") tau$。]尽管后一种变体更冗长（因此在实践中不被采用），但它更易于处理，因而通常是元理论研究所选用的变体。
 
 #exercise[描述用 option 类型进行的扩展。]
 
@@ -505,7 +505,7 @@ $
   & sans("try") K space (sans("raise") M) sans("with") lambda x. x && #h(2.5em) "由" #rule-name("Context") \
   --> & sans("try") K space (sans("raise") V) sans("with") lambda x. x && #h(2.5em) "由" #rule-name("Raise") \
   --> & sans("try") sans("raise") V sans("with") lambda x. x && #h(2.5em) "由" #rule-name("Handle-Raise") \
-  --> & (lambda x. x) space V && #h(2.5em) "由" beta \
+  --> & (lambda x. x) space V && #h(2.5em) "由" #text(size: 0.7em, fill: luma(90), sym.beta) \
   --> & V
 $
 特别地，我们没有下面的归约序列，因为 $sans("raise") V$ _不是_值，因此 $K space (sans("raise") V)$ 不会归约到 $lambda y. y$：
@@ -854,7 +854,7 @@ Wright 和 Felleisen (1994)。
       $Gamma tack V_2 : tau_2 #h(0.2em) bold((3))$, $Gamma tack (V_1, V_2) : tau_1 times tau_2$),
     $(2)$))
   其中 $tau$ 即为 $tau_i$。我们必须证明 $Gamma tack V_i : tau_i$，而这正是假设 (1) 或 (3)
-  之一。（译注　原文此处的归约规则缺少右侧的 $V_i$，并误写作“$tau$ 具有形式 $tau_1 -> tau_2$”和“$Gamma tack V :_i tau_i$”，假设编号 (2) 误作“(2??)”，此处均已改正。）
+  之一。（译注　原文此处的归约规则缺少右侧的 $V_i$，并误写作“$tau$ 具有形式 $tau_1 -> tau_2$”和“$Gamma tack V scripts(:)_i tau_i$”，假设编号 (2) 误作“(2??)”，此处均已改正。）
 ]
 
 #solution(id: "pairs-rl")[

@@ -40,7 +40,7 @@ box(width: 4.2cm, height: 4.6cm, {
   node(2.4cm, 1.3cm, box(stroke: 0.4pt, radius: 2pt, inset: 2pt, $lambda \_ . \_$))
   edge(2.2cm, 1.55cm, 1.6cm, 2.1cm); node(1.5cm, 2.3cm, $y$)
   edge(2.6cm, 1.55cm, 3.3cm, 2.1cm)
-  node(3.4cm, 2.3cm, box(stroke: 0.4pt, radius: 2pt, inset: 2pt, $\_ space \_$))
+  node(3.4cm, 2.3cm, box(stroke: 0.4pt, radius: 2pt, inset: (x: 4pt, y: 2pt), move(dy: -2.5pt, $\_ thick \_$)))
   edge(3.2cm, 2.55cm, 2.6cm, 3.1cm); edge(3.6cm, 2.55cm, 4.0cm, 3.1cm)
   node(2.6cm, 3.3cm, box(stroke: 0.4pt, radius: 2pt, inset: 2pt, $dot$))
   node(4.0cm, 3.3cm, box(stroke: 0.4pt, radius: 2pt, inset: 2pt, $dot$))
@@ -101,7 +101,7 @@ _归约关系_ $a_1 --> a_2$ 归纳定义如下：
   rule(name: $beta_v$, $(lambda x. a) space v --> [x |-> v] a$),
   rule(name: "Context", $a --> a'$, $e[a] --> e[a']$),
 )
-$[x |-> V]$ 是用 $V$ 代换 $x$ 的避免捕获的代换。我们用 $[x |-> V] a$ 表示它作用于项 $a$。求值只能在
+$[x |-> V]$ 是用 $V$ 代换 $x$ 的避免捕获的代换。我们用 $[x |-> V] a$ 表示它作用于项 $a$。#footnote[译注　原文这两句中将值写作大写 $V$，而本章其余部分（如前文值文法、规则 $beta_v$ 及下文求值上下文）均以小写 $v$ 表示值；大写 $V$ 直到第 3 章显式类型演算中才引入。]求值只能在
 _按值调用求值上下文_中进行，其定义如下：
 $ e ::= [thin] space a | v space [thin] | dots $
 注意，由于可以反复应用规则 #rule-name("Context")，我们只需要深度为一的求值上下文。任意深度的求值上下文可以定义为单洞上下文的栈：

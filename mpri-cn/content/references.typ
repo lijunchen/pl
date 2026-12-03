@@ -130,7 +130,7 @@
 
   #link("http://doi.acm.org/10.1145/96709.96748")[▷] Harry G. Mairson. Deciding ML typability is complete for deterministic exponential time. In _ACM Symposium on Principles of Programming Languages (POPL)_, pages 382–401, 1990.
 
-  #link("https://doi.org/10.1007/3-540-63172-0_46")[▷] Sophie Malecki. Proofs in system $sans(F)^omega$ can be done in system $sans(F)_1^omega$. In Dirk van Dalen and Marc Bezem, editors, _Computer Science Logic, 10th International Workshop, CSL ’96, Annual Conference of the EACSL, Utrecht, The Netherlands, September 21-27, 1996, Selected Papers_, volume 1258 of _Lecture Notes in Computer Science_, pages 297–315. Springer, 1996. doi: 10.1007/3-540-63172-0\_46.
+  #link("https://doi.org/10.1007/3-540-63172-0_46")[▷] Sophie Malecki. Proofs in system $sans("F")^omega$ can be done in system $sans("F")_1^omega$. In Dirk van Dalen and Marc Bezem, editors, _Computer Science Logic, 10th International Workshop, CSL ’96, Annual Conference of the EACSL, Utrecht, The Netherlands, September 21-27, 1996, Selected Papers_, volume 1258 of _Lecture Notes in Computer Science_, pages 297–315. Springer, 1996. doi: 10.1007/3-540-63172-0\_46.
 
   #link("http://www.autoreason.com/rta03.ps")[▷] David McAllester. A logical algorithm for ML type inference. In _Rewriting Techniques and Applications (RTA)_, volume 2706 of _Lecture Notes in Computer Science_, pages 436–451. Springer, June 2003.
 

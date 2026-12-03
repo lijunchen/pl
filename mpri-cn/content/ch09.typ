@@ -81,11 +81,11 @@ $cg(emptyset tack lambda f x y. (f space x, space f space y) : alpha_0)$，记�
 对三个 $lambda$-抽象进行约束生成，我们得到：
 $
   C quad = quad exists alpha_1 alpha_2. lr(( mat(delim: #none, align: #left,
-    exists alpha_3 alpha_4. lr(( mat(delim: #none, align: #left,
-      exists alpha_5 alpha_6. lr(( mat(delim: #none, align: #left,
+    exists alpha_3 alpha_4. lr(( display(mat(delim: #none, align: #left,
+      exists alpha_5 alpha_6. lr(( display(mat(delim: #none, align: #left,
         cg(f : alpha_1; x : alpha_3; y : alpha_5 tack (f space x, space f space y) : alpha_6);
-        alpha_4 = alpha_5 -> alpha_6) ));
-      alpha_2 = alpha_3 -> alpha_4) ));
+        alpha_4 = alpha_5 -> alpha_6)) ));
+      alpha_2 = alpha_3 -> alpha_4)) ));
     alpha_0 = alpha_1 -> alpha_2) ))
 $
 下面，令 $Gamma$ 代表 $(f : alpha_1; x : alpha_3; y : alpha_5)$。我们可以用如下规则把存在量词向上提：
@@ -432,10 +432,10 @@ $
   exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
     alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
     kd Gamma ki;
-    quad kl assocx : forall gamma_1 lr([ exists gamma_2. lr(( mat(delim: #none, align: #left, assoc prec.eq gamma_2 -> gamma_1; x prec.eq gamma_2) )) ]). gamma_1 ki;
-    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+    quad kl assocx : forall gamma_1 lr([ exists gamma_2. lr(( display(mat(delim: #none, align: #left, assoc prec.eq gamma_2 -> gamma_1; x prec.eq gamma_2)) )) ]). gamma_1 ki;
+    quad exists beta_1 beta_2. lr(( display(mat(delim: #none, align: #left,
       beta = beta_1 times beta_2;
-      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)) ))) ))
+      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2))) ))) ))
 $
 约束求解可以看作利用_等价律_的_重写过程_。由于等价按构造是_同余_，可以在任意上下文中进行重写。例如，环境访问依据的是如下定律
 $ kl x : sigma ki cal(R)[x prec.eq tau] quad equiv quad kl x : sigma ki cal(R)[sigma prec.eq tau] $
@@ -465,9 +465,9 @@ $
     alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
     kd Gamma ki;
     quad kl assocx : forall beta. List (alpha_0 times beta) -> beta ki;
-    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+    quad exists beta_1 beta_2. lr(( display(mat(delim: #none, align: #left,
       beta = beta_1 times beta_2;
-      forall i in {1, 2}\, quad #bl($exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)$)) ))) ))
+      forall i in {1, 2}\, quad #bl($exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)$))) ))) ))
 $
 在 _assocx_ 的类型方案上花费的化简工作是值得的，因为接下来要_复制_化简后的类型方案。
 
@@ -483,17 +483,17 @@ $
 $
   exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
     alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
-    kd Gamma ki kl assocx : forall beta. List (alpha_0 times beta) -> beta ki exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+    kd Gamma ki kl assocx : forall beta. List (alpha_0 times beta) -> beta ki exists beta_1 beta_2. lr(( display(mat(delim: #none, align: #left,
       beta = beta_1 times beta_2;
-      forall i in {1, 2}\, List (alpha_0 times beta_i) = alpha_i) ))) ))
+      forall i in {1, 2}\, List (alpha_0 times beta_i) = alpha_i)) ))) ))
 $
 现在可以去掉上下文 $kd Gamma ki kl assocx : dots ki [thin]$，因为它所作用的约束中已不含 $x$、$l_1$、$l_2$ 或 _assocx_ 的出现。约束变为：
 $
   exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
     alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
-    exists #bl($beta_1 beta_2$). lr(( mat(delim: #none, align: #left,
+    exists #bl($beta_1 beta_2$). lr(( display(mat(delim: #none, align: #left,
       beta = beta_1 times beta_2;
-      forall i in {1, 2}\, quad List (alpha_0 times beta_i) = alpha_i) ))) ))
+      forall i in {1, 2}\, quad List (alpha_0 times beta_i) = alpha_i)) ))) ))
 $
 应用 extrusion 规则，将量词外提：
 $
@@ -595,10 +595,10 @@ $
   forall alpha lr([ exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
     alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
     kd Gamma ki;
-    quad kl assocx : forall gamma_1 lr([ exists gamma_2. lr(( mat(delim: #none, align: #left, assoc prec.eq gamma_2 -> gamma_1; x prec.eq gamma_2) )) ]). gamma_1 ki;
-    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+    quad kl assocx : forall gamma_1 lr([ exists gamma_2. lr(( display(mat(delim: #none, align: #left, assoc prec.eq gamma_2 -> gamma_1; x prec.eq gamma_2)) )) ]). gamma_1 ki;
+    quad exists beta_1 beta_2. lr(( display(mat(delim: #none, align: #left,
       beta = beta_1 times beta_2;
-      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)) ))) )) ]). alpha
+      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2))) ))) )) ]). alpha
 $
 由于 $x : alpha_0$ 在 $Gamma$ 中（译注　原文误作 $alpha_9$），内层约束可以如下求解：
 $
@@ -622,16 +622,16 @@ $
     kd Gamma ki;
     quad kl assocx : forall beta lr([ #bl($assoc prec.eq alpha_0 -> List (alpha_0 times beta) -> beta$) and #bl($x prec.eq alpha_0$) ]).;
     quad quad quad List (alpha_0 times beta) -> beta ki;
-    quad exists beta_1 beta_2. lr(( mat(delim: #none, align: #left,
+    quad exists beta_1 beta_2. lr(( display(mat(delim: #none, align: #left,
       beta = beta_1 times beta_2;
-      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2)) ))) )) ]). alpha
+      forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2))) ))) )) ]). alpha
 $
 以类似的方式化简其余的实例化约束，我们最终得到 $sch(a)$ 的如下类型方案，它已是 resolved form：
 $
-  forall alpha_0 beta_1 beta_2 lr([ mat(delim: #none, align: #left,
-    #bl($kd Gamma ki$) ;
-    quad #bl($kl assocx :$) forall gamma lr([ mat(delim: #none, align: #left, #bl($assoc prec.eq alpha_0 -> List (alpha_0 times gamma) -> gamma$) ; #bl($x prec.eq alpha_0$)) ]). List (alpha_0 times gamma) -> gamma #bl($ki$) ;
-    quad forall i in {1, 2}\, quad #bl($assocx prec.eq List (alpha_0 times beta_i) -> beta_i$) and #bl($l_i prec.eq List (alpha_0 times beta_i)$)) ]). \
+  forall alpha_0 beta_1 beta_2 lr([ bl(mat(delim: #none, align: #left,
+    kd Gamma ki;
+    quad kl assocx : forall gamma lr([ display(mat(delim: #none, align: #left, assoc prec.eq alpha_0 -> List (alpha_0 times gamma) -> gamma; x prec.eq alpha_0)) ]). List (alpha_0 times gamma) -> gamma ki;
+    quad forall i in {1, 2}\, quad assocx prec.eq List (alpha_0 times beta_i) -> beta_i and l_i prec.eq List (alpha_0 times beta_i))) ]). \
   alpha_0 -> List (alpha_0 times beta_1) -> List (alpha_0 times beta_2) -> beta_1 times beta_2
 $
 这是一个 resolved form，由此可以构造 $a$ 的 elaboration：
@@ -732,7 +732,7 @@ $ cg(forall macron(alpha). a : tau) = (forall macron(alpha). exists gamma. cg(a 
 
 然而，这一定义复制了项 $a$，可能导致指数复杂度。幸运的是，只需对约束语言稍作扩展就能避免这一点（Pottier and Rémy,
 2003, p. 112）。扩展后的约束生成规则如下：
-$ cg(forall macron(alpha). a : tau) = kl x : forall arrow(alpha), beta [#bl($cg(a : beta)$)]. beta ki x prec.eq tau $
+$ cg(forall macron(alpha). a : tau) = kl x : forall arrow(alpha), beta [cg(a : beta)]. beta ki x prec.eq tau $
 其中新的约束形式满足如下等价：
 $
   kl x : forall arrow(alpha), arrow(beta) [#bl($C_1$)]. tau ki C_2 equiv forall arrow(alpha). exists arrow(beta). #bl($C_1$) and kd x : forall arrow(alpha), arrow(beta) [#bl($C_1$)]. tau ki C_2
@@ -823,7 +823,7 @@ $
 带多态递归的 #sf[ML] 的类型推断是不可判定的 (Henglein, 1993)，它等价于不可判定的_半合一_（semi-unification）问题。然而，只要要求_强制性的类型标注_，存在多态递归时的类型推断就会变得简单。递归定义的语法和类型规则变为：
 #rules(
   rule(name: "FixAbsPoly", $Gamma, f : sigma tack lambda x. a : sigma$,
-    $Gamma tack mu(#bl($f : sigma$)). lambda x. a : sigma$),
+    $Gamma tack mu bl((f : sigma)). lambda x. a : sigma$),
   rule(name: "LetRecPoly", $Gamma, f : sigma tack lambda x. a_1 : sigma$, $Gamma, f : sigma tack a_2 : tau$,
     $Gamma tack kl sans("rec") #bl($(f : sigma)$) = lambda x. a_1 ki a_2 : tau$),
 )
@@ -855,15 +855,15 @@ _混合前缀下的合一_是指同时有存在量词和全称量词时的合一
 let module M : sig val id : 'a -> 'a end = struct let id x = x + 1 end in M.id
 ```
 #text(fill: red, style: "italic")[Values do not match: val id : int → int\
-is not included in val id : α → α]
+is not included in val id : $alpha -> alpha$]
 
 这产生一个形如 $forall alpha. alpha = sans("int")$ 的约束，而下面的例子产生一个形如 $exists beta. forall alpha. alpha = beta$ 的约束：
 ```ocaml
 let r = ref (fun x -> x) in
 let module M : sig val id : 'a -> 'a end = struct let id = !r end in M.id;;
 ```
-#text(fill: red, style: "italic")[Values do not match: val id : '\_a → '\_a\
-is not included in val id : α → α]
+#text(fill: red, style: "italic")[Values do not match: val id : \'\_a → \'\_a\
+is not included in val id : $alpha -> alpha$]
 
 == 等价递归类型与同构递归类型
 
@@ -940,14 +940,14 @@ let f x = x#hello x;;
 
 在同构递归方法中，允许用户通过（可能相互递归的）_声明_引入新的_类型构造子_ $D$：
 $ D space arrow(alpha) approx tau #h(3em) ("其中" ftv(tau) subset.eq macron(alpha)) $
-每个这样的声明都添加一个一元构造子 $sans("fold") D$ 和一个一元析构子 #bl($sans("unfold") D$)，具有如下类型和新的归约规则：
+每个这样的声明都添加一个一元构造子 $sans("fold") D$ 和一个一元析构子 $bl(sans("unfold")) D$，具有如下类型和新的归约规则：
 $
   sans("fold") D : forall macron(alpha). tau -> D space arrow(alpha) #h(3em)
-  #bl($sans("unfold") D$) : forall macron(alpha). D space arrow(alpha) -> tau #h(3em)
-  #bl($sans("unfold") D$) space (sans("fold") D space v) --> v
+  bl(sans("unfold")) D : forall macron(alpha). D space arrow(alpha) -> tau #h(3em)
+  bl(sans("unfold")) D space (sans("fold") D space v) --> v
 $
 理想情况下，同构递归类型不应带来任何运行时开销。一种解决方案是把构造子和析构子编译掉，变成使用等价递归类型的目标语言。另一种解决方案是把同构递归类型看作等价递归类型的一种限制：源语言中没有等价递归类型，而是有两个语义均为恒等函数的一元析构子 $sans("fold") D$ 和
-#bl($sans("unfold") D$)。主体归约在源语言中不成立，只在允许等价递归类型的完整语言中成立。#footnote[译注　原文此处写作 iso-recursive。把折叠或展开擦除为恒等函数，需要在目标语言中将递归类型与其展开视为相等。]析构子的应用也可以在编译期归约掉。
+$bl(sans("unfold")) D$。主体归约在源语言中不成立，只在允许等价递归类型的完整语言中成立。#footnote[译注　原文此处写作 iso-recursive。把折叠或展开擦除为恒等函数，需要在目标语言中将递归类型与其展开视为相等。]析构子的应用也可以在编译期归约掉。
 
 注意同构递归类型的表达力不如等价递归类型，因为没有与类型规则 #rule-name("Uniqueness") 相对应的机制。
 
@@ -1037,7 +1037,7 @@ $C, Gamma tack a : tau$。
 
 与 #sf[ML] 一样，这些类型规则有等价的语法制导表述。不过，还可以利用约束中的程序变量更进一步，把约束 $C$（不含自由程序变量）和类型环境 $Gamma$ 合并为一个可能含有自由程序变量的单一约束 $C$。判断具有形式 $C tack a : tau$，其中 $C$ 约束类型变量，并为程序变量指派约束类型方案。这个类型系统称为 #sf[PCB(X)]，见#ref(<fig-pcbx>)#footnote[译注　原图 #rule-name("pcb-Abs") 的结论漏写了 $lambda x.$，这里依上面的恒等函数推导补出。]。它等价于 #sf[HM(X)]——精确的比较参见（Pottier and Rémy, 2005）。
 
-作为 #sf[PCB(X)] 中推导的一个例子，令 $a$ 为 $kl y = lambda x. x ki y space y$：
+作为 #sf[PCB(X)] 中推导的一个例子#footnote[译注　原文在此推导树中将抽象规则标作 #rule-name("Fun")，而#ref(<fig-pcbx>) 中对应的规则名为 #rule-name("pcb-Abs")（其余规则名则直接省去 `pcb-` 前缀）。]，令 $a$ 为 $kl y = lambda x. x ki y space y$：
 #{
   set text(size: 0.88em)
   rules(rule(name: "Exists",
@@ -1159,7 +1159,7 @@ $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tac
 
 有趣的是，此时部分类型推断仍可归结为混合前缀下的类型约束（Rémy, 2005; Jones et al., 2006）。遗憾的是，直谓多态对程序设计语言来说限制太强：多态值常常需要放进构造子为多态的数据结构中，而直谓多态不允许用多态类型隐式地实例化多态构造子（译注　原文此处作“impredicative”，按文意应为“predicative”）。
 
-也可以使用类型层级：秩为 $n$ 的多态类型可以用秩严格更低的多态类型实例化。这提高了表达力，但 #sf[F] 仍比所有 $sans(F)^n$ 的并更有表达力。
+也可以使用类型层级：秩为 $n$ 的多态类型可以用秩严格更低的多态类型实例化。这提高了表达力，但 #sf[F] 仍比所有 $sans("F")^n$ 的并更有表达力。
 
 基于一阶约束的类型推断不适用于更高的秩。
 
@@ -1195,5 +1195,5 @@ _情形 $a$ 为 $lambda x. a_1$_：设 $phi Gamma tack a : phi tau$。_不失一
 #solution(id: "minimal-deriv")[参见 Bjørner (1994)。]
 
 #solution(id: "closed-types")[
-  考虑模块 $kw("struct") f = kl f = lambda x. x ki f space f kw("end")$。在核心 ML 中，表达式具有主类型 $alpha -> alpha$——但 $alpha$ 不能被泛化。因此，$kw("sig") f : forall alpha. alpha -> alpha kw("end")$ 不是该模块的签名；$kw("sig") f : alpha -> alpha kw("end")$ 也不是，因为它不是良构的。对任意闭类型 $tau$，#footnote[译注　原文作“for any $tau$”，此处补出“闭”字：签名中的 $tau$ 须是不含类型变量的类型，签名才是良构的。]一个正确的签名是 $kw("sig") f : tau -> tau kw("end")$，但这些签名中没有最一般的。
+  考虑模块 $sans("struct") f = kl f = lambda x. x ki f space f sans("end")$。在核心 ML 中，表达式具有主类型 $alpha -> alpha$——但 $alpha$ 不能被泛化。因此，$sans("sig") f : forall alpha. alpha -> alpha sans("end")$ 不是该模块的签名；$sans("sig") f : alpha -> alpha sans("end")$ 也不是，因为它不是良构的。对任意闭类型 $tau$，#footnote[译注　原文作“for any $tau$”，此处补出“闭”字：签名中的 $tau$ 须是不含类型变量的类型，签名才是良构的。]一个正确的签名是 $sans("sig") f : tau -> tau sans("end")$，但这些签名中没有最一般的。
 ]
