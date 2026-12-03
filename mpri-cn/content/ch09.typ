@@ -264,7 +264,7 @@ Milner 的算法 $cal(J)$ 接受一对 $Gamma tack a$，产生一个类型 $tau$
 $
   #fresh-kw quad = quad sans("do") alpha in cal(V); quad sans("do") cal(V) <- cal(V) wo {alpha}; quad sans("return") alpha
 $
-算法 $cal(J)$ 以单子风格在#ref(<fig-algoj>) 中给出。该算法把等式的_生成_与_求解_混在一起。缺乏模块化带来若干弱点：证明更困难；正确性与效率的考虑没有清楚地分开（如果照字面实现，该算法在实践中是指数级的）；每添加一个语言构造都要重复处理等式求解；推广（例如引入子类型）也不容易。此外，算法 $cal(J)$ 使用的是_代换_，而不是_约束_。代换只是合一约束的 solved form 的一种近似表示。使用代换意味着使用 #emph[most general unifier]（MGU）、_复合_和
+算法 $cal(J)$ 以单子风格在#ref(<fig-algoj>) 中给出。该算法把等式的_生成_与_求解_混在一起。缺乏模块化带来若干弱点：证明更困难；正确性与效率的考虑没有清楚地分开（如果照字面实现，该算法在实践中是指数级的）；每添加一个语言构造都要重复处理等式求解；推广（例如引入子类型）也不容易。此外，算法 $cal(J)$ 使用的是_代换_，而不是_约束_。代换只是合一约束的 solved form 的一种近似表示。使用代换意味着使用 _最一般合一子_（most general unifier，MGU）、_复合_和
 _限制_。使用约束意味着使用_等式_、_合取_和_存在量化_。
 
 #fig(caption: [#sf[ML] 的类型推断算法])[
@@ -574,9 +574,9 @@ $
 #block(inset: (left: 2em, right: 2em))[
   对于 $M$ 的任一分解 $C[kl x : sigma = M_1 ki M_2]$，$M'$ 都有相应的分解 $C'[kl x : sigma' = M'_1 ki M'_2]$，其中上下文 $C$ 与 $C'$ 的擦除相同，且 $sigma$ 比 $sigma'$ 更一般。
 ]
-如果一个_类型重建_比同一项的任何其他类型重建都更一般，就称该重建为 #emph[principal]。_核心 ML_ 具有主类型重建。主类型推导可以在 §4.6.2 定义的规范形式中寻找。
+如果一个_类型重建_比同一项的任何其他类型重建都更一般，就称该重建为 #emph[principal]。_核心 ML_ 具有主类型重建。主类型推导可以在 §4.6.2 定义的典范形式中寻找。
 
-给定各个被绑定的程序变量的类型方案及其实例化方式，规范形式的项就唯一确定了（允许调整类型抽象和类型应用的次序）。求解时，可以用原始约束跟踪这些信息。绑定约束 $kd x : sigma ki C$ 及其导出形式 $kl x : sigma ki C$#footnote[译注　原文误作 $kd x : C ki C$ 与 $kl x : C ki C$。]，连同实例化约束 $x prec.eq tau$，在求解后也予以保留。我们称之为 #emph[persistent constraint]，并相应地限制约束的等价：不允许去掉 persistent constraint，也不允许把它们外提。
+给定各个被绑定的程序变量的类型方案及其实例化方式，典范形式的项就唯一确定了（允许调整类型抽象和类型应用的次序）。求解时，可以用原始约束跟踪这些信息。绑定约束 $kd x : sigma ki C$ 及其导出形式 $kl x : sigma ki C$#footnote[译注　原文误作 $kd x : C ki C$ 与 $kl x : C ki C$。]，连同实例化约束 $x prec.eq tau$，在求解后也予以保留。我们称之为 #emph[persistent constraint]，并相应地限制约束的等价：不允许去掉 persistent constraint，也不允许把它们外提。
 
 用于约束求解的重写规则可以很容易地修改为保留 persistent constraint——从而保持受限的等价概念。于是，约束的绑定结构在化简过程中保持不变，并与它所来自的表达式的绑定结构同构。（这类结点实际上可以用原始表达式中的相应结点来标注。）
 
@@ -820,7 +820,7 @@ $
 在 System #sf[F] 中，这一问题根本不存在，无须扩展。多态递归在一定程度上改变了 Damas 和 Milner 的类型系统。现在，由 _let 绑定_的变量和由 _$mu$ 绑定_的变量都可以获得多态类型方案。把程序归约为 let-正规形后，其可定型性与简单类型 $lambda$-演算中的可定型性已不再等价。这有两个显著的后果：某些
 #sf[ML] 编译器 (Tolmach and Oliva, 1998; Cejtin et al., 2007) 所采用的_单态化_技术不再可行；此外，_类型推断_变得有问题！
 
-带多态递归的 #sf[ML] 的类型推断是不可判定的 (Henglein, 1993)，它等价于不可判定的 #emph[semi-unification] 问题。然而，只要要求_强制性的类型标注_，存在多态递归时的类型推断就会变得简单。递归定义的语法和类型规则变为：
+带多态递归的 #sf[ML] 的类型推断是不可判定的 (Henglein, 1993)，它等价于不可判定的_半合一_（semi-unification）问题。然而，只要要求_强制性的类型标注_，存在多态递归时的类型推断就会变得简单。递归定义的语法和类型规则变为：
 #rules(
   rule(name: "FixAbsPoly", $Gamma, f : sigma tack lambda x. a : sigma$,
     $Gamma tack mu(#bl($f : sigma$)). lambda x. a : sigma$),
@@ -880,7 +880,7 @@ $ List alpha quad #text(fill: blue, $diamond.small$) quad unit + alpha times Lis
 $ tau ::= alpha | F space g $
 不再作归纳的解释，而是把类型解释为由这些类型构造子生成的_正则树_。如果需要，可以为递归类型使用_有限语法_：
 $ tau ::= alpha | mu alpha. (F space g) $
-我们不允许看似更一般的 $mu alpha. tau$，因为 $mu alpha. alpha$ 没有意义，而 $mu alpha. beta$ 或 $mu alpha. mu beta. tau$ 是无用的。如果我们写 $mu alpha. tau$，应当理解为 $tau$ 满足 #emph[contractive] 条件，即 $tau$ 的最外层是类型构造子应用。例如，元素类型为 $alpha$ 的列表的类型是：
+我们不允许看似更一般的 $mu alpha. tau$，因为 $mu alpha. alpha$ 没有意义，而 $mu alpha. beta$ 或 $mu alpha. mu beta. tau$ 是无用的。如果我们写 $mu alpha. tau$，应当理解为 $tau$ 满足_收缩_（contractive）条件，即 $tau$ 的最外层是类型构造子应用。例如，元素类型为 $alpha$ 的列表的类型是：
 $ mu beta. (unit + alpha times beta) $
 这一语法中的每个类型都表示一个唯一的正则树，有时称为其_无限展开_。反过来，每个正则树都可以用这一记号表达（可能不止一种方式）。
 
@@ -894,7 +894,7 @@ $ mu beta. (unit + alpha times beta) $
   rule(name: "Uniqueness", $tau_1 = [alpha |-> tau_1] tau$, $tau_2 = [alpha |-> tau_2] tau$,
     $tau_1 = tau_2$),
 )
-在两条规则中，$tau$ 都必须满足 contractive 条件。不过，这一公理化并不直接导出判定相等的高效算法。存在等价递归类型时，不能再对类型进行结构归纳——不过_我们从未用过它_。$F space g_1 = F space g_2$ 蕴涵 $g_1 = g_2$ 仍然成立——这在我们的主体归约证明中用到了。$F_1 space g_1 = F_2 space g_2$
+在两条规则中，$tau$ 都必须满足收缩条件。不过，这一公理化并不直接导出判定相等的高效算法。存在等价递归类型时，不能再对类型进行结构归纳——不过_我们从未用过它_。$F space g_1 = F space g_2$ 蕴涵 $g_1 = g_2$ 仍然成立——这在我们的主体归约证明中用到了。$F_1 space g_1 = F_2 space g_2$
 蕴涵 $F_1 = F_2$ 仍然成立——这在我们的进展性证明中用到了。因此，导出_类型可靠性_的推理不受影响。
 
 #exercise[
@@ -1090,13 +1090,13 @@ $
 
 显式类型 System #sf[F] 中的类型检查很容易，不过实现中应用类型代换时必须仔细处理变量绑定和重命名。然而，正如我们所见，用完全显式的类型编程是不切实际的。
 
-System #sf[F] 中的完全类型推断长期悬而未决，直到 Wells (1999) 证明它不可判定：他证明了它等价于早先已被证明不可判定的 semi-unification 问题。（注意完全类型推断问题与二阶合一并无直接关系，而是与 semi-unification 相关。）
+System #sf[F] 中的完全类型推断长期悬而未决，直到 Wells (1999) 证明它不可判定：他证明了它等价于早先已被证明不可判定的半合一问题。（注意完全类型推断问题与二阶合一并无直接关系，而是与半合一相关。）
 
 因此，我们必须在 System #sf[F] 中进行_部分类型推断_。要么类型推断是不完备的，要么必须提供一定数量的类型标注。实践中采用了几种方案，它们减少了对大量冗余类型标注的需求。
 
 === 基于二阶合一的类型推断
 
-完全类型推断等价于 semi-unification。然而，如果类型抽象和类型应用的所有位置都是显式的，而类型本身是隐式的，类型推断就等价于二阶合一。此时项的语法为
+完全类型推断等价于半合一。然而，如果类型抽象和类型应用的所有位置都是显式的，而类型本身是隐式的，类型推断就等价于二阶合一。此时项的语法为
 $ M ::= x | lambda x : ?. M | M space M | Lambda ?. M | M space ? $
 其中问号代表待推断的类型变量和类型。尽管二阶合一问题不可判定，但有一些半算法在常见情况下通常表现良好。这一方法由 Pfenning
 (1988) 提出。

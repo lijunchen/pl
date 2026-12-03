@@ -249,7 +249,7 @@ $
 - 检查 $E$ 和 $M_3$ 时没有这一假设。#footnote[译注　原文此处作 $M_0$，上式中作 $M_3$。]
 - 从等式得到的信息仅在其静态作用域内有效，不能用于外围上下文或程序后续的执行过程。
 
-#slide-hdr[*Fc（简化版）* #h(1fr) *_为 System #sf[F] 添加 equality coercions_*]
+#slide-hdr[*Fc（简化版）* #h(1fr) *_为 System #sf[F] 添加 相等强制转换_*]
 
 #grid(columns: (1fr, 1.2fr), column-gutter: 1em,
 [
@@ -257,16 +257,16 @@ $
   $ tau ::= dots | tau_1 tilde tau_2 $
   表达式
   $ M ::= dots | gamma triangle.stroked.l M | gamma $
-  coercion 是一等项，可以作用于其他项。
+  强制转换是一等项，可以作用于其他项。
 ],
 [
-  每个 coercion 都给出两个类型等价的证据：
+  每个强制转换都给出两个类型等价的证据：
   #grid(columns: 3, column-gutter: 0.8em, row-gutter: 0.5em, align: (right, left, left),
     $gamma ::=$, $x$, [证据变量#footnote[译注　原文此处写作 $alpha$（“变量”）；按下文，证据由 $lambda x : tau_1 tilde tau_2. M$ 中的项变量 $x$ 绑定，故改为 $x$。]],
     $|$, $chevron.l tau chevron.r$, [自反性],
     $|$, $sans("sym") gamma$, [对称性],
     $|$, $gamma_1; gamma_2$, [传递性],
-    $|$, $gamma_1 -> gamma_2$, [函数类型的 coercion],
+    $|$, $gamma_1 -> gamma_2$, [函数类型的强制转换],
     $|$, $sans("left") gamma$, [左投影],
     $|$, $sans("right") gamma$, [右投影],
     $|$, $forall alpha. gamma$, [类型泛化],
@@ -282,7 +282,7 @@ $
     $Gamma tack lambda x : tau_1 tilde tau_2. M : tau_1 tilde tau_2 -> tau$)),
 )
 
-#slide-hdr[*Fc（简化版），coercion 的类型规则*]
+#slide-hdr[*Fc（简化版），强制转换的类型规则*]
 #let hl(x) = box(fill: rgb("#c8f5c8"), inset: 3pt, x)
 #rules(
   rule(name: "Eq-Hyp", $y : tau_1 tilde tau_2 in Gamma$, $Gamma forces y : tau_1 tilde tau_2$),
@@ -311,29 +311,29 @@ $
 #hl[只有当类型构造子是_单射_时，才能从它构造的两个类型相等反推出相应的参数相等。]
 
 #slide-hdr[*语义*]
-- coercion 只携带类型信息，应当在运行时擦除。
-- coercion 不应妨碍可约式的归约。
-- 在 Fc 中，总可以用以下归约规则把 coercion 推入项的内部。#footnote[译注　原文第三条右端作 $gamma_1; gamma_2$。按 #rule-name("Eq-Trans") 的复合次序，应先施加内层的 $gamma_2$，再施加外层的 $gamma_1$。]
+- 强制转换只携带类型信息，应当在运行时擦除。
+- 强制转换不应妨碍可约式的归约。
+- 在 Fc 中，总可以用以下归约规则把强制转换推入项的内部。#footnote[译注　原文第三条右端作 $gamma_1; gamma_2$。按 #rule-name("Eq-Trans") 的复合次序，应先施加内层的 $gamma_2$，再施加外层的 $gamma_1$。]
   $
     (gamma triangle.stroked.l V_1) space V_2 & --> sans("right") gamma triangle.stroked.l (V_1 space (sans("left") gamma triangle.stroked.l V_2)) \
     (gamma triangle.stroked.l V) space tau & --> (gamma @ tau) triangle.stroked.l (V space tau) \
     gamma_1 triangle.stroked.l (gamma_2 triangle.stroked.l V) & --> (gamma_2; gamma_1) triangle.stroked.l V
   $
-- 若在尚未获得相等证据时就进入抽象体归约，就可能试图对 $lambda x : sans("int") tilde sans("bool"). M$ 的抽象体 $M$ 求值。例如，$M = italic("not") space (x triangle.stroked.l 0)$ 用证据 $x$ 把整数零转换为布尔类型，再对它取反。这个项在上述上下文中是良类型的。#footnote[译注　原文在抽象中省略了证据变量，并在 coercion 的位置写了目标类型 $sans("bool")$。此处按前面的规则写出证据。]
+- 若在尚未获得相等证据时就进入抽象体归约，就可能试图对 $lambda x : sans("int") tilde sans("bool"). M$ 的抽象体 $M$ 求值。例如，$M = italic("not") space (x triangle.stroked.l 0)$ 用证据 $x$ 把整数零转换为布尔类型，再对它取反。这个项在上述上下文中是良类型的。#footnote[译注　原文在抽象中省略了证据变量，并在强制转换的位置写了目标类型 $sans("bool")$。此处按前面的规则写出证据。]
 - 在按值调用中，抽象 $lambda x : tau_1 tilde tau_2. M$ 会暂停 $M$ 的求值。把该抽象应用于证据 $gamma$ 后，才继续对代换后的函数体 $[x |-> gamma] M$ 求值。#footnote[译注　原文将恢复求值的应用写为 $M triangle.stroked.l gamma$。这里按 #rule-name("Coabs") 的结论改为将该抽象应用于证据 $gamma$。]
   其他求值策略也必须遵守这一限制。
 - _编译时_仍可进行完全归约，遇到卡住的程序时，把相应的分支视为死分支即可。
 
 #slide-hdr[*类型可靠性* #h(1fr) *_语法证明_*]
 
-在带显式 coercion 的系统中，证明主体归约和进展性便可得到类型可靠性。
+在带显式强制转换的系统中，证明主体归约和进展性便可得到类型可靠性。
 
 下面两条擦除规则体现了一个重要而不直观的区别。
 $
   gamma triangle.stroked.l M & quad "擦除为" quad M \
   gamma & quad "擦除为" quad diamond
 $
-这就是所谓的“coercion 携带 0 比特信息”。运行时无须传递证据的内容，但 coercion 对归约时机的限制仍然有效。
+这就是所谓的“强制转换携带 0 比特信息”。运行时无须传递证据的内容，但强制转换对归约时机的限制仍然有效。
 
 表达式与类型规则。
 #rules(
@@ -353,11 +353,11 @@ Scherer 和 Rémy 说明了即便某些假定的类型等式可能没有证据�
 
 #slide-hdr[*类型可靠性* #h(1fr) *_语义证明_*]
 
-equality coercions 构成了描述类型转换的一个小型逻辑系统。
+相等强制转换构成了描述类型转换的一个小型逻辑系统。
 
 类型转换可以用更多的操作来丰富。
 
-Crétin 和 Rémy 引入了一种非常一般的 coercion 形式。
+Crétin 和 Rémy 引入了一种非常一般的强制转换形式。
 
 类型可靠性证明变得过于繁琐，难以用语法方法完成。
 
@@ -365,7 +365,7 @@ Crétin 和 Rémy 引入了一种非常一般的 coercion 形式。
 
 #slide-hdr[*类型检查 / 推断*]
 
-有了显式 coercion，类型完全由表达式决定。
+有了显式强制转换，类型完全由表达式决定。
 
 然而，用户更希望 #rule-name("Coerce") 的应用是隐式的。
 

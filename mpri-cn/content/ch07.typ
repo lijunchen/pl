@@ -368,7 +368,7 @@ System #sf[F] 中编码的原因。
 列表数据类型的编码也可以类似地得到，事后再意识到对 $phi$ 多态并无收益，因为 $phi$ 的所有出现总是作用于同一个变量
 $alpha$。正则数据类型的 Church 编码总是如此，因此一开始就没有必要这样过度推广。
 
-=== 用显式 coercion 编码 GADT
+=== 用显式强制转换编码 GADT
 
 GADT 可以用单一的相等类型、存在类型和非正则数据类型来编码。#ref(<fig-leibniz-ocaml>) 给出了 #sf[OCaml] 中用 GADT 实现的 Leibniz 相等。#footnote[译注　原文正文及图 7.2、图 7.3 的图题均拼作“Leibnitz”，此处统一作 Leibniz。]于是，一个类型为 $(tau, sigma) space sans("Eq.eq")$ 的值可以用作类型 $tau$ 与 $sigma$ 相等的证明。
 
@@ -401,7 +401,7 @@ Leibniz 相等也可以在 System $sans(F)^omega$ 中定义（见 #ref(<fig-leib
   $
 ] <fig-leibniz-fw>
 
-这里只实现了 System #sf[Fc] 的部分 coercion：没有相等的分解（#sf[Lift] 的逆），因为它需要类型算子的单射性，而这不能假定。因此仍缺少一些相等证明。还要注意，在这一编码中，等价和提升必须显式写出，既繁琐又晦涩，而在 GADT 中它们是隐式的。
+这里只实现了 System #sf[Fc] 的部分强制转换：没有相等的分解（#sf[Lift] 的逆），因为它需要类型算子的单射性，而这不能假定。因此仍缺少一些相等证明。还要注意，在这一编码中，等价和提升必须显式写出，既繁琐又晦涩，而在 GADT 中它们是隐式的。
 
 == 超越 $sans(F)^omega$
 

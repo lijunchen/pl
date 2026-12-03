@@ -284,7 +284,7 @@ call/cc，见 continuation
 
 典范形式引理（canonical forms lemma）　#link(<tapl-8-3>)[§8.3]、#link(<tapl-9-3>)[§9.3]、#link(<tapl-15-3>)[§15.3]、#link(<tapl-26-4>)[§26.4]、#link(<tapl-30-3>)[§30.3]
 
-避免变量捕获的替换（capture-avoiding substitution）　#link(<tapl-5-3>)[§5.3]
+避免变量捕获的代换（capture-avoiding substitution）　#link(<tapl-5-3>)[§5.3]
 
 笛卡尔积类型（cartesian product type）　#link(<tapl-11-6>)[§11.6]
 
@@ -652,7 +652,7 @@ equirec 实现（equirec implementation）　#link(<tapl-21>)[第 21 章]–#lin
 
 主体扩张（subject expansion）　#link(<tapl-8-3>)[§8.3]、#link(<tapl-9-3>)[§9.3]
 
-显式替换（explicit substitutions）　#link(<tapl-6-1>)[§6.1]、#link(<tapl-7-4>)[§7.4]
+显式代换（explicit substitutions）　#link(<tapl-6-1>)[§6.1]、#link(<tapl-7-4>)[§7.4]
 
 显式类型语言（explicitly typed languages）　#link(<tapl-9-2>)[§9.2]
 
@@ -1408,11 +1408,11 @@ Penn translation　#link(<tapl-15-6>)[§15.6]
 
 Perl　#link(<tapl-1-2>)[§1.2]
 
-排列（permutation）　#link(<tapl-2-3>)[§2.3]
+置换（permutation）　#link(<tapl-2-3>)[§2.3]
 
 置换引理（permutation lemma）　#link(<tapl-9-3>)[§9.3]
 
-记录子类型的排列规则（permutation rule for record subtyping）　#link(<tapl-15-2>)[§15.2]
+记录子类型的置换规则（permutation rule for record subtyping）　#link(<tapl-15-2>)[§15.2]
 
 #h(1em)性能问题　#link(<tapl-15-6>)[§15.6]
 
@@ -1526,7 +1526,7 @@ principal
 
 主解（principal solution）　#link(<tapl-22-5>)[§22.5]
 
-安全替换原则（principle of safe substitution）　#link(<tapl-15-2>)[§15.2]
+安全代换原则（principle of safe substitution）　#link(<tapl-15-2>)[§15.2]
 
 积类型（product type）　#link(<tapl-11-6>)[§11.6]
 
@@ -2462,15 +2462,15 @@ stupid cast　#link(<tapl-19-4>)[§19.4]
 
 子类型的子集语义（subset semantics of subtyping）　#link(<tapl-15-1>)[§15.1]、#link(<tapl-15-6>)[§15.6]
 
-替换（substitution，作用于类型变量时称代换）　#link(<tapl-5-3>)[§5.3]、#link(<tapl-6>)[第 6 章]–#link(<tapl-6-3>)[§6.3]、#link(<tapl-7-1>)[§7.1]–#link(<tapl-7-4>)[§7.4]
+代换（substitution）　#link(<tapl-5-3>)[§5.3]、#link(<tapl-6>)[第 6 章]–#link(<tapl-6-3>)[§6.3]、#link(<tapl-7-1>)[§7.1]–#link(<tapl-7-4>)[§7.4]
 
-#h(1em)避免变量捕获的替换　#link(<tapl-5-3>)[§5.3]
+#h(1em)避免变量捕获的代换　#link(<tapl-5-3>)[§5.3]
 
 #h(1em)ML 实现　#link(<tapl-7-2>)[§7.2]
 
 #h(1em)类型代换（type substitution）　#link(<tapl-22-1>)[§22.1]
 
-替换引理（substitution lemma）　#link(<tapl-9-3>)[§9.3]、#link(<tapl-13-5>)[§13.5]、#link(<tapl-15-3>)[§15.3]、#link(<tapl-30-3>)[§30.3]
+代换引理（substitution lemma）　#link(<tapl-9-3>)[§9.3]、#link(<tapl-13-5>)[§13.5]、#link(<tapl-15-3>)[§15.3]、#link(<tapl-30-3>)[§30.3]
 
 类型上的代换（substitution on types）　#link(<tapl-23-3>)[§23.3]
 
@@ -2530,7 +2530,7 @@ Church 数的减法（subtraction of Church numerals）　#link(<tapl-5-2>)[§5.
 
 #h(1em)幂类型　#link(<tapl-31-4>)[§31.4]
 
-#h(1em)记录排列　#link(<tapl-15-2>)[§15.2]
+#h(1em)记录置换　#link(<tapl-15-2>)[§15.2]
 
 #h(1em)递归类型　#link(<tapl-20-4>)[§20.4]、#link(<tapl-21>)[第 21 章]–#link(<tapl-21-4>)[§21.4]、#link(<tapl-21-7>)[§21.7]–#link(<tapl-21-12>)[§21.12]
 
