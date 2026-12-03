@@ -129,5 +129,6 @@ QA76.7 .P54 2002 \
 #include "content/appendix-a.typ"
 #include "content/appendix-b.typ"
 #include "content/appendix-c.typ"
+#include "content/appendix-d.typ"
 #include "content/references.typ"
 #include "content/index.typ"

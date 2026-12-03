@@ -1,6 +1,6 @@
 #heading(numbering: none)[附录　正文保留的英文术语]
 
-本表按主题列出讲义中保留英文的术语。释义取正文中的用法，节号链接到相关讨论。
+本表按主题列出讲义中保留英文的术语。释义取正文中的用法，节号链接到相关讨论。已有通行中文译名的术语见下一附录“翻译术语表”，该表与 TAPL 译稿共用。
 
 #{
   set par(first-line-indent: 0pt, justify: false)
@@ -34,7 +34,6 @@
     [fix-pack], [递归闭包的一种编码，在环境中预留指回闭包本身的字段，供递归调用使用。], [#ref(<gloss-fix-pack>, supplement: none)],
     [object-as-record-of-methods；object-as-record-of-functions], [把对象表示为一组可调用成员组成的记录。讲义用这两种说法联系方法调用、闭包和相互递归函数的表示。], [#ref(<gloss-closure-passing>, supplement: none)、#ref(<gloss-object-encoding>, supplement: none)],
     [iso-existential type], [通过声明引入的存在类型。打包和解包操作显式地联系抽象类型与其表示。], [#ref(<gloss-iso-existential-type>, supplement: none)],
-    [coercion；equality coercion], [在 System Fc 中，两个类型相等的证据可以显式地作用于项，使它按另一侧的类型使用。], [#ref(<gloss-coercion>, supplement: none)],
     [outside-in], [GADT 类型推断中的策略，让类型信息从外部流入引入局部相等假设的上下文。], [#ref(<gloss-coercion>, supplement: none)],
     [ambivalent types], [处理 GADT 所引入的局部类型相等时，用来刻画哪些类型出现位置可能有歧义、需要标注的机制。], [#ref(<gloss-coercion>, supplement: none)],
     [kind；kinding], [kind 对类型表达式分类。例如，接收普通类型并返回普通类型的构造子具有箭头形的 kind。kinding 判断给出类型表达式所属的 kind。], [#ref(<gloss-kind>, supplement: none)],
@@ -62,13 +61,10 @@
     [decomposition；naming], [前者把同一构造子的两个应用分解为对应参数间的等式。后者给非变量类型参数引入新变量及相应等式。], [#ref(<gloss-solved-form>, supplement: none)],
     [clash], [检测不同构造子被迫相等的冲突，此时约束无解。], [#ref(<gloss-solved-form>, supplement: none)],
     [error propag.；administrative rules], [error propag. 将失败传播到整个约束。三条整理规则 elim dupl.、elim triv.、elim true 分别消去重复项、平凡约束和合取中的 true。], [#ref(<gloss-solved-form>, supplement: none)],
-    [most general unifier（MGU）], [使等式成立的最一般代换。其他任何合一子都可由它再复合一个代换得到。], [#ref(<gloss-most-general-unifier>, supplement: none)],
     [principal；principality], [在这里，若其他每个类型重建都是某个重建的特例，就称该重建是 principal。principality 指存在这种最一般结果的性质。], [#ref(<gloss-ground-instance>, supplement: none)、#ref(<gloss-principal>, supplement: none)],
     [persistent constraint], [求解时保留的约束结点，用来记录源程序的绑定或实例化位置，供之后重建显式类型项。], [#ref(<gloss-principal>, supplement: none)],
     [resolved；resolved form], [resolved 标记已经处理、为类型重建而保留的结点。从 resolved form 去掉这类结点，就得到等价的 solved form。], [#ref(<gloss-principal>, supplement: none)],
-    [semi-unification], [求一个共同代换，使每个指定的类型实例关系都成立。讲义用它说明带多态递归的类型推断为何不可判定。], [#ref(<gloss-semi-unification>, supplement: none)],
     [MLF], [为部分类型推断设计的 System F 扩展。程序员只需标注被多态使用的函数参数，系统推断其余类型信息。], [#ref(<gloss-mlf>, supplement: none)],
-    [contractive], [这里对递归类型体的限制要求其最外层是类型构造子应用，例如展开一步就能看到和类型。], [#ref(<gloss-partial-occurs-check>, supplement: none)],
   )
 
   heading(level: 2, numbering: none)[重载、字典与模块]

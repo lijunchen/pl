@@ -107,4 +107,5 @@
 #include "content/ch09.typ"
 #include "content/ch10.typ"
 #include "content/glossary.typ"
+#include "content/terms.typ"
 #include "content/references.typ"
