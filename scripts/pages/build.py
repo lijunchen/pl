@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL, MPRI and CwC readers with Typst and Python. Run from the repository root."""
+"""Build the Chinese TAPL, MPRI, CwC and EaC readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import hashlib
@@ -209,6 +209,47 @@ def build_cwc(project, output):
                   premise="Compiling with Continuations", tag="CwC")
 
 
+def build_eac(project, output):
+    source = Path("eac-cn")
+    main = (source / "eac-cn.typ").read_text()
+    shutil.copytree(source / "content", project / "content")
+    shutil.copy(source / "common.typ", project)
+    shutil.copy(TEMPLATE / "style.typ", project)
+    shutil.copy(SOURCE / "heiti.typ", project)
+    (project / "figures").mkdir()
+    shutil.copy(SOURCE / "content/figures/drawing.typ", project / "figures")
+
+    # Split front matter into separate reader pages (skipping the PDF-only #outline).
+    front = (source / "content/00-front-matter.typ").read_text()
+    idx_outline = front.index("#pagebreak()\n#text(size: 0.9em)[目录列出")
+    idx_authors = front.index("#heading(level: 1, numbering: none)[关于作者]")
+    idx_cover_about = front.index("#heading(level: 1, numbering: none)[关于封面]")
+    idx_preface = front.index("#heading(level: 1, numbering: none)[前言]")
+    cover = re.sub(r"#pagebreak\(\)|#v\(1fr\)", "", front[:idx_outline])
+    (project / "content/cover.typ").write_text('#import "../common.typ": *\n' + cover)
+    (project / "content/about-authors.typ").write_text('#import "../common.typ": *\n' + front[idx_authors:idx_cover_about])
+    (project / "content/about-cover.typ").write_text('#import "../common.typ": *\n' + front[idx_cover_about:idx_preface])
+    (project / "content/preface.typ").write_text('#import "../common.typ": *\n' + front[idx_preface:])
+
+    paths = [
+        "content/cover.typ",
+        "content/about-authors.typ",
+        "content/about-cover.typ",
+        "content/preface.typ",
+    ] + [path for path in CHAPTER.findall(main) if not path.endswith("00-front-matter.typ")]
+    chapters = {}
+    for path in paths:
+        name = Path(path).stem
+        name = {"index": "book-index"}.get(name, name)
+        entry = project / f"{name}.typ"
+        entry.write_text(f'{CWC_ENTRY}#include "{path}"\n')
+        head, body = compile_chapter(entry)
+        chapters[name] = body.replace('<section role="doc-endnotes">',
+                                      '<section role="doc-endnotes"><h2>注释</h2>')
+    render_reader(head, chapters, "编译器设计", "Keith D. Cooper、Linda Torczon 著 · 第 3 版中文译稿", output,
+                  premise="Engineering a Compiler", tag="EaC")
+
+
 CLAIM_KINDS = {
     "习题": "exercise", "解": "solution", "证明": "proof",
     "定理": "theorem", "引理": "theorem", "命题": "theorem", "推论": "theorem", "事实": "theorem", "公理": "theorem",
@@ -265,7 +306,7 @@ def decorate(content, book):
 
     content = re.sub(r"<h2([^>]*)>(第 \d+ 章|附录 [A-Z]|\d+)[\s　]+(.*?)</h2>", chapter, content,
                      count=1, flags=re.S)
-    return re.sub(r"<h([34])([^>]*)>([A-Z]?\d+(?:\.\d+)+)[\s　]+",
+    return re.sub(r"<h([34])([^>]*)>([A-Z]\.\d+(?:\.\d+)*|[A-Z]?\d+(?:\.\d+)+)[\s　]+",
                   r'<h\1\2><span class="section-number">\3</span>', content)
 
 
@@ -374,6 +415,8 @@ def main():
         build_mpri(Path(temp), site / "mpri-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_cwc(Path(temp), site / "cwc-cn")
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_eac(Path(temp), site / "eac-cn")
     css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]
     catalog = (TEMPLATE / "index.html").read_text()
     (site / "index.html").write_text(catalog.replace('href="tapl-cn/reader.css"', f'href="tapl-cn/reader.css?v={css}"'))
