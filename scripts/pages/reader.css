@@ -385,7 +385,10 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .note-pop span.tapl-math { white-space: nowrap; }
 .note-pop .math-semantic { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
 .note-pop .math-ink svg { display: inline-block !important; vertical-align: baseline; }
-:is(.book-sidebar, .book-contents) span.tapl-math svg { display: inline-block !important; vertical-align: baseline; }
+/* The sidebar sits outside .sl-markdown-content; lay its formulas out like the body text so the
+   frame's inline offset puts the formula on the baseline without making the row taller. */
+.book-sidebar span.tapl-math { display: inline-block; }
+.book-sidebar span.tapl-math > .math-ink, .book-sidebar span.tapl-math svg { display: block !important; }
 :is(.book-sidebar, .book-contents) .math-ink svg [fill="#000000"] { fill: currentColor; }
 
 /* The index: one line per entry, set compactly in two columns on wide screens. */
