@@ -356,7 +356,7 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 
 .hl { background: var(--hl); border-radius: 2px; padding-inline: .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .hl[style*="#dedede"] { --hl: var(--added) !important; }
-.hl:has(> svg, > .tapl-math, > .math-ink) { display: inline-block; vertical-align: middle; padding: 0; }
+.hl:has(> svg, > .tapl-math, > .math-ink) { display: inline-block; vertical-align: baseline; padding: 0; }
 .math-ink svg [fill="#dedede"] { fill: var(--added); }
 @media (prefers-color-scheme: dark) {
   .hl { background: color-mix(in srgb, var(--hl) 22%, transparent); }
@@ -379,8 +379,8 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .note-pop code { font-size: .86em; padding: .05em .25em; border-radius: 3px; background: var(--wash); }
 .note-pop span.tapl-math { white-space: nowrap; }
 .note-pop .math-semantic { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
-.note-pop .math-ink svg { display: inline-block !important; vertical-align: middle; }
-:is(.book-sidebar, .book-contents) span.tapl-math svg { display: inline-block !important; vertical-align: middle; }
+.note-pop .math-ink svg { display: inline-block !important; vertical-align: baseline; }
+:is(.book-sidebar, .book-contents) span.tapl-math svg { display: inline-block !important; vertical-align: baseline; }
 :is(.book-sidebar, .book-contents) .math-ink svg [fill="#000000"] { fill: currentColor; }
 
 /* The index: one line per entry, set compactly in two columns on wide screens. */
