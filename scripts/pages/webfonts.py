@@ -14,18 +14,16 @@ PLACEHOLDER = "__WEBFONTS__"
 
 # (family, weight, file name in the Noto CJK release, local names to try first)
 FACES = (
-    ("Reader Serif", 400, "NotoSerifCJK-Regular.ttc",
-     ("Source Han Serif SC", "Source Han Serif SC Regular", "SourceHanSerifSC-Regular",
-      "Noto Serif CJK SC", "Noto Serif CJK SC Regular", "NotoSerifCJKsc-Regular")),
+    # Body Song is set one step above Regular so the strokes are not too thin on screen.
+    ("Reader Serif", 500, "NotoSerifCJKsc-Medium.otf",
+     ("Source Han Serif SC Medium", "SourceHanSerifSC-Medium", "Noto Serif CJK SC Medium", "NotoSerifCJKsc-Medium")),
     ("Reader Hei", 400, "NotoSansCJK-Regular.ttc",
      ("Source Han Sans SC", "Source Han Sans SC Regular", "SourceHanSansSC-Regular",
       "Noto Sans CJK SC", "Noto Sans CJK SC Regular", "NotoSansCJKsc-Regular")),
     ("Reader Hei", 700, "NotoSansCJK-Bold.ttc",
      ("Source Han Sans SC Bold", "SourceHanSansSC-Bold", "Noto Sans CJK SC Bold", "NotoSansCJKsc-Bold")),
-    # Hei inside body text (.heiti: emphasis and bold) is set one step lighter than the headings,
-    # so it sits evenly with the Song text: DemiLight for emphasis, Medium for bold.
-    ("Reader Hei Body", 350, "NotoSansCJKsc-DemiLight.otf",
-     ("Source Han Sans SC Normal", "SourceHanSansSC-Normal", "Noto Sans CJK SC DemiLight", "NotoSansCJKsc-DemiLight")),
+    # Bold Hei inside body text (strong .heiti) is Medium, one step under the headings' Bold,
+    # so it sits evenly with the Medium Song text.
     ("Reader Hei Body", 500, "NotoSansCJKsc-Medium.otf",
      ("Source Han Sans SC Medium", "SourceHanSansSC-Medium", "Noto Sans CJK SC Medium", "NotoSansCJKsc-Medium")),
 )

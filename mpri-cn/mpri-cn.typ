@@ -35,11 +35,12 @@
       align(center, str(p))
     }
   })
-#set text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 11pt, weight: 500, lang: "zh", region: "cn")
 #show emph: upright-han
 #show strong: upright-han.with(weight: 200)
 #set par(justify: true, first-line-indent: (amount: 2em, all: false), spacing: 0.9em, leading: 0.8em)
-#show math.equation: set text(font: "New Computer Modern Math")
+// 公式中的汉字用正文宋体（同为 Medium），而非由系统随意回退到其他中文字体。
+#show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"), weight: 500)
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.85em)
 #show raw.where(block: true): it => block(inset: (left: 1.5em, y: 0.3em), width: 100%, it)
 #set heading(numbering: "1.1.1")

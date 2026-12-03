@@ -46,7 +46,7 @@
   show emph: upright-han
   show strong: upright-han
   set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
-  show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
+  show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"), weight: 500)
   show math.equation: it => context {
     if target() != "html" { return it }
     let attrs = (class: "tapl-math")

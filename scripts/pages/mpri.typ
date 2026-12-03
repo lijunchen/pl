@@ -59,6 +59,7 @@
   html.elem("span", attrs: (class: "hl", style: "--hl:" + it.fill.to-hex()), it.body)
 }
 #show box: keep-fill
+#show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"), weight: 500)
 #show math.equation: it => context {
   if target() != "html" { return it }
   let tag = if it.block { "div" } else { "span" }
