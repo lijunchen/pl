@@ -31,7 +31,17 @@
   show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
   show math.equation: it => context {
     if target() != "html" { return it }
-    html.elem(if it.block { "div" } else { "span" }, attrs: (class: "tapl-math"), {
+    let attrs = (class: "tapl-math")
+    if not it.block {
+      // An inline frame's bottom edge is the text baseline (Typst sizes it by the text's
+      // edges). math-frame may pad it by `spill` below; lower the frame by that much so
+      // the formula's baseline meets the text's.
+      let spill = measure(math.equation(block: true, math.inline(it.body))).height - measure(it).height
+      if spill > 0.5pt {
+        attrs.insert("style", "vertical-align:-" + str(calc.round(spill / text.size, digits: 3)) + "em")
+      }
+    }
+    html.elem(if it.block { "div" } else { "span" }, attrs: attrs, {
       html.elem(if it.block { "div" } else { "span" }, attrs: (class: "math-semantic"), it)
       html.elem(if it.block { "div" } else { "span" }, attrs: (class: "math-ink", "aria-hidden": "true"), math-frame(it))
     })

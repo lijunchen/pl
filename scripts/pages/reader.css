@@ -201,8 +201,12 @@ figcaption, .figure-caption { font: .84em/1.6 var(--hei); color: var(--muted); t
 
 .math-semantic { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
 span.tapl-math { white-space: nowrap; padding-inline: .055em; font-size: 1.07em; }
-.sl-markdown-content span.tapl-math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+/* Inline formulas: overflow makes the box's bottom edge its baseline; the inline style lowers it by any padding below the baseline. */
+.sl-markdown-content span.tapl-math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: 0; }
 .sl-markdown-content span.tapl-math svg { display: inline-block !important; max-width: none; }
+/* A block wrapper, so no empty line box (a strut) sits under the SVG and lifts it off the baseline. */
+.sl-markdown-content span.tapl-math > .math-ink { display: block; }
+.sl-markdown-content span.tapl-math svg { display: block !important; }
 div.tapl-math { padding: .55em .15em; margin: .3em 0; font-size: 1.15em; }
 .sl-markdown-content div.tapl-math svg { max-width: none; margin-inline: auto; }
 .sl-markdown-content svg:not(.math-ink svg) { max-width: 100%; height: auto !important; }
