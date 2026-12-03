@@ -1,5 +1,5 @@
-#import "common.typ": upright-han, cjk-text, song-weight
-#set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
+#import "common.typ": upright-han
+#set text(lang: "zh", font: ("Libertinus Serif", "Noto Sans CJK SC"))
 #show emph: upright-han
 #show strong: upright-han
 #set heading(numbering: "1.1.1")
@@ -59,8 +59,8 @@
   html.elem("span", attrs: (class: "hl", style: "--hl:" + it.fill.to-hex()), it.body)
 }
 #show box: keep-fill
-#show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
-#show cjk-text: song-weight
+// Chinese inside formulas and figures matches the page, which is set in the system sans.
+#show math.equation: set text(font: ("New Computer Modern Math", "Noto Sans CJK SC"))
 #show math.equation: it => context {
   if target() != "html" { return it }
   let tag = if it.block { "div" } else { "span" }

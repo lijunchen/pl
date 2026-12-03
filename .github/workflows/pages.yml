@@ -27,7 +27,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/reader-tools
-          key: reader-tools-ubuntu24-${{ runner.arch }}-typst-0.15.1-noto-cjk-20230817-3-sans2.004-medium-serif2.002-semibold
+          key: reader-tools-ubuntu24-${{ runner.arch }}-typst-0.15.1-noto-cjk-20230817-3
 
       - name: Install Typst and Chinese fonts
         if: steps.tools.outputs.cache-hit != 'true'
@@ -38,15 +38,6 @@ jobs:
           dpkg-deb -x fonts-noto-cjk_*.deb noto
           mkdir -p reader-tools/bin
           mv noto/usr/share/fonts/opentype/noto reader-tools/fonts
-          # Body Song is SemiBold and emphasis Heiti is Medium; the Debian package ships neither.
-          for entry in Sans2.004/Sans/NotoSansCJKsc-Medium:ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7 \
-                       Serif2.002/Serif/NotoSerifCJKsc-SemiBold:3b80a47ae5811b41f7d412ac3821df82e324b03d816a03db43b988e4ed9a1db0; do
-            path="${entry%%:*}"
-            font="${path##*/}.otf"
-            curl --fail --location --retry 3 --output "reader-tools/fonts/$font" \
-              "https://github.com/notofonts/noto-cjk/raw/${path%%/*}/$(cut -d/ -f2 <<<"$path")/OTF/SimplifiedChinese/$font"
-            echo "${entry#*:}  reader-tools/fonts/$font" | sha256sum --check
-          done
           archive=typst-x86_64-unknown-linux-musl.tar.xz
           curl --fail --location --retry 3 --output "$archive" \
             "https://github.com/typst/typst/releases/download/v0.15.1/$archive"
@@ -54,17 +45,12 @@ jobs:
           tar -xJf "$archive"
           mv typst-x86_64-unknown-linux-musl/typst reader-tools/bin/
 
-      - name: Install the font subsetter
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet fonttools==4.69.1 brotli==1.2.1
-
       - name: Build the catalog and Chinese readers
         env:
           TYPST_FONT_PATHS: ${{ runner.temp }}/reader-tools/fonts
         run: |
           export PATH="$RUNNER_TEMP/reader-tools/bin:$PATH"
-          "$RUNNER_TEMP/venv/bin/python" scripts/pages/build.py --output _site
+          python3 scripts/pages/build.py --output _site
 
       - uses: actions/upload-pages-artifact@v4
         with:

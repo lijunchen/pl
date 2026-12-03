@@ -10,8 +10,6 @@ import shutil
 import subprocess
 import tempfile
 
-import webfonts
-
 SOURCE = Path("tapl-cn")
 TEMPLATE = Path(__file__).resolve().parent
 LABEL = r"<(tapl-[\w-]+)>"
@@ -234,7 +232,6 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
     for asset in ("reader.css", "reader.js"):
         shutil.copy(TEMPLATE / asset, output)
     head = head.replace("</head>", '<meta name="color-scheme" content="light dark">'
-                        f'<link rel="stylesheet" href="../fonts/fonts.css?v={webfonts.PLACEHOLDER}">'
                         f'<link rel="stylesheet" href="reader.css?v={version['reader.css']}"></head>')
 
     def toc_label(heading):
@@ -312,8 +309,6 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--no-web-fonts", action="store_true",
-                        help="skip packaging the Source Han fonts (needs fontTools and brotli otherwise)")
     args = parser.parse_args()
     site = args.output.resolve()
     output = site / "tapl-cn"
@@ -335,14 +330,6 @@ def main():
     css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]
     catalog = (TEMPLATE / "index.html").read_text()
     (site / "index.html").write_text(catalog.replace('href="tapl-cn/reader.css"', f'href="tapl-cn/reader.css?v={css}"'))
-    if args.no_web_fonts:
-        (site / "fonts").mkdir(exist_ok=True)
-        (site / "fonts" / "fonts.css").write_text("")
-        for page in site.rglob("*.html"):
-            page.write_text(page.read_text().replace(webfonts.PLACEHOLDER, "none"))
-        return
-    for name, (size, chars) in webfonts.build(site, TEMPLATE / "reader.css").items():
-        print(f"fonts/{name}: {chars} characters, {size // 1024} KB")
 
 
 if __name__ == "__main__":

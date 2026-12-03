@@ -1,4 +1,4 @@
-#import "heiti.typ": upright-han, cjk-text, song-weight
+#import "heiti.typ": upright-han
 
 
 // Lower an inline HTML frame so the formula's baseline meets the text baseline. An inline
@@ -45,9 +45,9 @@
   show box: keep-fill
   show emph: upright-han
   show strong: upright-han
-  set text(lang: "zh", font: ("Libertinus Serif", "Noto Serif CJK SC"))
-  show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
-  show cjk-text: song-weight
+  set text(lang: "zh", font: ("Libertinus Serif", "Noto Sans CJK SC"))
+  // Chinese inside formulas and figures matches the page, which is set in the system sans.
+  show math.equation: set text(font: ("New Computer Modern Math", "Noto Sans CJK SC"))
   show math.equation: it => context {
     if target() != "html" { return it }
     let attrs = (class: "tapl-math")
