@@ -123,14 +123,14 @@ a:hover { color: var(--rule); }
 main { position: relative; overflow-x: auto; }
 .sl-markdown-content {
   font-family: var(--serif);
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
   line-height: 1.95;
   overflow-wrap: break-word;
   hanging-punctuation: allow-end;
 }
 .sl-markdown-content p { margin-block: .8em; }
-/* 宋体 for reading, 黑体 for anything that stands out: headings, bold, emphasis, labels. Song is Medium (500); Hei is 400, 500 or 700. */
+/* 宋体 for reading, 黑体 for anything that stands out: headings, bold, emphasis, labels. Song is SemiBold (600) for Chinese, Regular for Latin; Hei is 500 or 700. */
 .sl-markdown-content :is(h1, h2, h3, h4) { font-family: var(--hei); font-weight: 700; text-wrap: balance; line-height: 1.4; }
 .sl-markdown-content :is(h2, h3, h4)[id] { scroll-margin-top: 1.5rem; }
 
@@ -166,10 +166,10 @@ main { position: relative; overflow-x: auto; }
 .sl-markdown-content hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 
 /* Same size as the Song text, as is usual, so every character keeps a full em square. */
-/* Hei inside body text, matched to the Medium Song: Regular for emphasis, Medium for bold
+/* Hei inside body text, matched to the SemiBold Song: Medium for emphasis, Bold for bold
    (Hei looks heavier than Song at the same weight). Headings keep their Bold. */
-.heiti { font-family: var(--hei); font-style: normal; font-weight: 400; }
-:is(strong, b) .heiti { font-family: "Reader Hei Body", var(--hei); font-weight: 500; }
+.heiti { font-family: "Reader Hei Body", var(--hei); font-style: normal; font-weight: 500; }
+:is(strong, b) .heiti { font-family: var(--hei); font-weight: 700; }
 :is(h1, h2, h3, h4, h5, h6) .heiti { font-family: var(--hei); font-weight: inherit; }
 
 /* Epigraphs. */

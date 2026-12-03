@@ -27,7 +27,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/reader-tools
-          key: reader-tools-ubuntu24-${{ runner.arch }}-typst-0.15.1-noto-cjk-20230817-3-sans2.004-serif2.002-medium
+          key: reader-tools-ubuntu24-${{ runner.arch }}-typst-0.15.1-noto-cjk-20230817-3-sans2.004-medium-serif2.002-semibold
 
       - name: Install Typst and Chinese fonts
         if: steps.tools.outputs.cache-hit != 'true'
@@ -38,11 +38,11 @@ jobs:
           dpkg-deb -x fonts-noto-cjk_*.deb noto
           mkdir -p reader-tools/bin
           mv noto/usr/share/fonts/opentype/noto reader-tools/fonts
-          # Body Song and bold Heiti use the Medium weight, which the Debian package does not ship.
-          for entry in Sans2.004/Sans/NotoSansCJKsc:ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7 \
-                       Serif2.002/Serif/NotoSerifCJKsc:65848000000b32305833b2b251b509f1516e008a86145e06e112a388640833db; do
+          # Body Song is SemiBold and emphasis Heiti is Medium; the Debian package ships neither.
+          for entry in Sans2.004/Sans/NotoSansCJKsc-Medium:ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7 \
+                       Serif2.002/Serif/NotoSerifCJKsc-SemiBold:3b80a47ae5811b41f7d412ac3821df82e324b03d816a03db43b988e4ed9a1db0; do
             path="${entry%%:*}"
-            font="${path##*/}-Medium.otf"
+            font="${path##*/}.otf"
             curl --fail --location --retry 3 --output "reader-tools/fonts/$font" \
               "https://github.com/notofonts/noto-cjk/raw/${path%%/*}/$(cut -d/ -f2 <<<"$path")/OTF/SimplifiedChinese/$font"
             echo "${entry#*:}  reader-tools/fonts/$font" | sha256sum --check
