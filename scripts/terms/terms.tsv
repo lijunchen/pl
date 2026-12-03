@@ -43,6 +43,7 @@ binder	绑定子
 bisimulation	互模拟	
 bisubstitution		保留英文
 bound variable	绑定变量	
+bounded polymorphism	有界多态	
 bounded quantification	有界量化	
 bounded type operator	有界类型算子	
 bounds checking	边界检查	
@@ -108,12 +109,14 @@ constraint-based typing rule	基于约束的定型规则
 constructive logic	构造逻辑	
 constructive type theory	构造类型论	
 constructor	构造子	
+constructor class	构造子类	
 context	上下文	
 continuation		保留英文
 contractive	收缩的	
 contractiveness	收缩性	
 contravariant	逆变	
 control dependence	控制依赖	
+coproduct	余积	
 copying garbage collection	复制式垃圾回收	
 coroutine	协程	
 correctness by construction	依构造保证正确	
@@ -137,7 +140,9 @@ dead-variable elimination	死变量消除
 decidability	可判定性	
 decomposition		保留英文
 decreasing chain	下降链	
+default method	默认方法	
 definedness	有定义性	
+definitional interpreter	定义性解释器	
 defunctionalization	去函数化	
 delegation	委托	
 denotable value	可指称值	
@@ -150,10 +155,12 @@ destructor	析构子
 desugaring	脱糖	
 diamond property	菱形性质	
 dictionary	字典	
+dictionary passing	字典传递	
 disjoint union	不交并	
 divergent combinator	发散组合子	
 domain theory	域论	
 dominate	支配	
+dominator	支配节点	
 downcast	向下转换	
 dynamic dispatch	动态分派	
 dynamic type testing	动态类型测试	
@@ -188,7 +195,9 @@ explicit substitution	显式代换
 explicitly typed	显式类型的	
 explicitly typed language	显式类型语言	
 exposed		保留英文
+expression problem	表达式问题	
 extended calculus of constructions	扩充的构造演算	
+extensible effects	可扩展效应	
 extensible record	可扩展记录	
 extensionality	外延性	
 external language	外部语言	
@@ -203,6 +212,7 @@ fix-pack		保留英文
 fixed point	不动点	
 flat closure	扁平闭包	
 forward simulation	正向模拟	
+free monad	自由单子	
 free theorem		保留英文
 free variable	自由变量	
 fresh	新鲜的	
@@ -212,6 +222,7 @@ full beta-reduction	完全 β 归约
 function type	函数类型	
 functional dependency	函数依赖	
 fusion		保留英文
+game semantics	博弈语义	
 garbage collection	垃圾回收	
 general recursion	一般递归	
 generalization	泛化	
@@ -233,6 +244,7 @@ ground type		保留英文
 ground typing		保留英文
 guarded abstract data types		保留英文
 guarded recursive kinds		保留英文
+handler (effect handler)		保留英文
 hash consing		保留英文
 heap-limit check	堆上限检查	
 higher-order abstract syntax	高阶抽象语法	
@@ -263,6 +275,7 @@ instance variable	实例变量
 instantiation	实例化	
 instruction scheduling	指令调度	
 intensional polymorphism	内涵多态	
+intensional type analysis	内涵类型分析	
 interface type	接口类型	
 intermediate language	中间语言	
 internal language	内部语言	
@@ -296,6 +309,7 @@ let binding	let 绑定
 let-directional typing		保留英文
 let-normal form	let-正规形	
 let-polymorphism	let 多态	
+level (of a type)	层级	OCaml 类型检查器中标识类型变量所属 let 区域的整数；Rémy 称为 rank
 lexical analysis	词法分析	
 lexical scope	词法作用域	
 lexicographic induction	字典序归纳	
@@ -337,6 +351,7 @@ modularity	模块化
 module	模块	
 module system	模块系统	
 monad	单子	
+monad transformer	单子变换器	
 monitor	管程	
 monomorphization	单态化	
 monotone function	单调函数	
@@ -381,6 +396,7 @@ overlapping instance	重叠的实例
 overloading	重载	
 pair	序对	
 parallel reduction	并行归约	
+parametric overloading	参数化重载	
 parametricity	参数性	
 parsing	语法分析	
 partial evaluation	部分求值	
@@ -389,6 +405,7 @@ partial occurs check	部分出现检查
 partial order	偏序	
 partial type inference	部分类型推断	
 partially abstract type	部分抽象类型	
+path compression	路径压缩	
 pattern matching	模式匹配	
 pattern typing	模式定型	
 Penn translation		保留英文
@@ -420,6 +437,7 @@ principal typing	主定型
 principal unifier	主合一子	
 principality		保留英文
 principle of safe substitution	安全代换原则	
+process calculus	进程演算	
 product type	积类型	
 productive		保留英文
 program dependence graph	程序依赖图	
@@ -450,11 +468,14 @@ refinement type	精化类型
 reflection	反射	
 reflexive closure	自反闭包	
 reflexive relation	自反关系	
+region	区域	
 region analysis	区域分析	
 region inference	区域推断	
+region-based memory management	基于区域的内存管理	
 register allocation	寄存器分配	
 register spilling	寄存器溢出	
 regular tree	正则树	
+relaxed value restriction	放宽的值限制	
 representation independence	表示独立性	
 resolved		保留英文
 resolved form		保留英文
@@ -472,6 +493,7 @@ safe point	安全点
 safety	安全性	
 saturated set	饱和集	
 scope	作用域	
+sealing	密封	
 second-order lambda-calculus	二阶 λ 演算	
 semantic proof	语义证明	
 semaphore	信号量	
@@ -516,6 +538,7 @@ subsumption		保留英文
 subtype polymorphism	子类型多态	
 subtyping	子类型	
 sum type	和类型	
+superclass	超类	
 supertype	超类型	
 surface syntax	表层语法	
 symmetric relation	对称关系	
@@ -527,6 +550,7 @@ syntax-directedness	语法制导性
 System F		保留英文；F<:、Fω、Fω<: 等同
 tag-free garbage collection	无标签垃圾回收	
 tagging	加标签	
+tagless-final		保留英文
 tail call	尾调用	
 tail recursion	尾递归	
 term	项	

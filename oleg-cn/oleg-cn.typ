@@ -1,0 +1,58 @@
+#import "common.typ": upright-han, heiti-font, cjk-text, song-weight
+// Oleg 文集 — Oleg Kiselyov 发表在 okmij.org 上的若干文章的简体中文译稿。
+
+#set document(title: "Oleg 文集", author: "Oleg Kiselyov")
+#set page(width: 170mm, height: 240mm, margin: (x: 19mm, y: 20mm), numbering: "1",
+  // 页眉：当前章名，偶数页靠左、奇数页靠右；每章首页不排页眉。
+  header: context {
+    let p = here().page()
+    let chapters = query(heading.where(level: 1))
+    if chapters.any(h => h.location().page() == p) { return }
+    let prev = chapters.filter(h => h.location().page() < p)
+    if prev.len() == 0 { return }
+    set text(size: 8.5pt, fill: luma(35%))
+    block(width: 100%, stroke: (bottom: 0.4pt + luma(60%)), inset: (bottom: 3pt),
+      align(if calc.even(p) { left } else { right }, prev.last().body))
+  })
+#set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), "Noto Serif CJK SC"), size: 10.5pt, lang: "zh", region: "cn", hyphenate: false)
+#set smartquote(enabled: false)
+#set par(justify: true, leading: 0.8em, spacing: 1.1em)
+// 公式中的汉字用正文宋体，而非由系统随意回退到其他中文字体。
+#show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
+#set raw(theme: none)
+#show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.88em, ligatures: false)
+// 含中文注释的代码块全用 Noto Sans Mono CJK SC：它的西文字宽恰为汉字的一半，注释的结尾才能对齐。
+#show raw.where(block: true): it => {
+  if it.text.contains(regex("\\p{Han}")) { set text(font: "Noto Sans Mono CJK SC", cjk-latin-spacing: none); it } else { it }
+}
+#show raw.where(block: true): listing => block(
+  width: 100%, breakable: listing.text.split("\n").len() > 18,
+  inset: 0.65em, fill: luma(97%), radius: 2pt, listing,
+)
+// 西文里的撇号和破折号（如 Int’l、Software—Practice）仍用西文字体，不随中文标点改用全角字形。
+#show regex("[A-Za-z]’|’[A-Za-z0-9]|[A-Za-z]—[A-Za-z]"): set text(font: "New Computer Modern")
+#show cjk-text: song-weight
+#show emph: upright-han
+#show strong: upright-han.with(weight: 400)
+#show heading: set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), heiti-font))
+// 每篇文章另起一页，标题放大，脚注编号按章重新计数；目录标题不另起页。
+#show heading.where(level: 1, outlined: true): it => {
+  pagebreak(weak: true)
+  counter(footnote).update(0)
+  v(1.6em)
+  block(below: 1.5em, text(size: 1.6em, weight: "bold", it.body))
+}
+#show heading.where(level: 2): set block(above: 1.8em, below: 0.9em)
+#show heading.where(level: 2): set text(size: 1.2em)
+#show heading.where(level: 3): set block(above: 1.4em, below: 0.75em)
+#show heading.where(level: 3): set text(size: 1.05em)
+#show outline.entry.where(level: 1): it => { v(0.5em, weak: true); strong(it) }
+
+#include "content/cover.typ"
+#pagebreak()
+#outline(title: [目录], depth: 2, indent: auto)
+#include "content/preface.typ"
+#include "content/generalization.typ"
+#include "content/typeclass.typ"
+#include "content/having-effect.typ"
+#include "content/terms.typ"

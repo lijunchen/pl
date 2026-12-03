@@ -250,6 +250,31 @@ def build_eac(project, output):
                   premise="Engineering a Compiler", tag="EaC")
 
 
+def build_oleg(project, output):
+    source = Path("oleg-cn")
+    main = (source / "oleg-cn.typ").read_text()
+    shutil.copytree(source / "content", project / "content")
+    shutil.copy(source / "common.typ", project)
+    shutil.copy(TEMPLATE / "style.typ", project)
+    shutil.copy(SOURCE / "heiti.typ", project)
+    (project / "figures").mkdir()
+    shutil.copy(SOURCE / "content/figures/drawing.typ", project / "figures")
+    # The title page uses #v(1fr) for spacing, which HTML has no use for.
+    cover = (project / "content/cover.typ").read_text()
+    (project / "content/cover.typ").write_text(cover.replace("#v(1fr)", ""))
+
+    chapters = {}
+    for path in CHAPTER.findall(main):
+        name = Path(path).stem
+        entry = project / f"{name}.typ"
+        entry.write_text(f'{CWC_ENTRY}#include "{path}"\n')
+        head, body = compile_chapter(entry)
+        chapters[name] = body.replace('<section role="doc-endnotes">',
+                                      '<section role="doc-endnotes"><h2>注释</h2>')
+    render_reader(head, chapters, "Oleg 文集", "Oleg Kiselyov 著 · 中文译稿", output,
+                  premise="Selected essays from okmij.org", tag="Oleg")
+
+
 CLAIM_KINDS = {
     "习题": "exercise", "解": "solution", "证明": "proof",
     "定理": "theorem", "引理": "theorem", "命题": "theorem", "推论": "theorem", "事实": "theorem", "公理": "theorem",
@@ -415,6 +440,8 @@ def main():
         build_mpri(Path(temp), site / "mpri-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_cwc(Path(temp), site / "cwc-cn")
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_oleg(Path(temp), site / "oleg-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_eac(Path(temp), site / "eac-cn")
     css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]
