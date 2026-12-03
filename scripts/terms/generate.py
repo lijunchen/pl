@@ -1,18 +1,18 @@
-"""Write the shared English–Chinese term list (terms.tsv) into both books as an appendix.
+"""Write the shared English–Chinese term list (terms.tsv) into each book as an appendix.
 
 Run from the repository root after editing terms.tsv:
 
     python3 scripts/terms/generate.py
 
-It writes tapl-cn/content/appendix-d.typ and mpri-cn/content/terms.typ. For each term it
-also records which book uses it, by searching each book's text for the Chinese rendering
+It writes tapl-cn/content/appendix-d.typ, mpri-cn/content/terms.typ and cwc-cn/content/terms.typ.
+For each term it also records which books use it, by searching each book's text for the Chinese rendering
 (or, for a term kept in English, for the English word).
 """
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-SKIP = re.compile(r"references|terms|appendix-d")
+SKIP = re.compile(r"references|bibliography|terms|appendix-d")
 
 
 def book_text(directory):
@@ -45,9 +45,9 @@ def string(value):
 
 
 INTRO = (
-    "本表收录《类型与程序设计语言》（TAPL）与《程序设计语言的类型系统》（MPRI 讲义）"
-    "两部译稿共用的术语译名，两书均按此表统一用词。表中按英文字母顺序排列；"
-    "译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪部译稿。"
+    "本表收录《类型与程序设计语言》（TAPL）、《程序设计语言的类型系统》（MPRI 讲义）"
+    "与《用 continuation 编译》（CwC）三部译稿共用的术语译名，各书均按此表统一用词。"
+    "表中按英文字母顺序排列；译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪几部译稿（PDF 中依次缩写为 T、M、C）。"
 )
 
 TABLE = r"""
@@ -74,6 +74,8 @@ TABLE = r"""
         let (en, zh, note, books) = t
         let name = if zh == "" { text(fill: luma(90), style: "italic")[保留英文] } else { zh }
         let shown = if note == "" or note == "保留英文" { name } else { [#name#linebreak()#text(size: 7.5pt, fill: luma(90), note.trim("保留英文；", at: start))] }
+        // Paper columns are narrow, so print the books as T / M / C; the web page has room for the names.
+        let books = context if target() == "html" { books } else { books.split(" ").map(b => b.first()).join(" ") }
         (text(lang: "en", en), shown, text(size: 7pt, fill: luma(110), books))
       }).flatten(),
     )
@@ -82,24 +84,25 @@ TABLE = r"""
 """
 
 
-def render(heading, rows, tapl, mpri):
+def render(heading, rows, books):
     lines = []
     for english, chinese, note in rows:
-        books = [name for name, text in (("TAPL", tapl), ("MPRI", mpri)) if used_in(text, english, chinese)]
-        mark = "两书" if len(books) == 2 else (books[0] if books else "")
+        mark = " ".join(name for name, text in books if used_in(text, english, chinese))
         lines.append(f"    ({string(english)}, {string(chinese)}, {string(note)}, {string(mark)}),")
     return heading + "\n\n" + INTRO + "\n" + TABLE % "\n".join(lines)
 
 
 def main():
     rows = load()
-    tapl, mpri = book_text("tapl-cn"), book_text("mpri-cn")
+    books = [("TAPL", book_text("tapl-cn")), ("MPRI", book_text("mpri-cn")), ("CwC", book_text("cwc-cn"))]
     header = "// 由 scripts/terms/generate.py 依据 scripts/terms/terms.tsv 生成；请勿直接修改。\n"
     (ROOT / "tapl-cn/content/appendix-d.typ").write_text(
-        header + render("= 附录 D　翻译术语表 <tapl-glossary>", rows, tapl, mpri))
+        header + render("= 附录 D　翻译术语表 <tapl-glossary>", rows, books))
     (ROOT / "mpri-cn/content/terms.typ").write_text(
-        header + render("#heading(numbering: none)[附录　翻译术语表] <mpri-terms>", rows, tapl, mpri))
-    print(f"{len(rows)} terms written to both books")
+        header + render("#heading(numbering: none)[附录　翻译术语表] <mpri-terms>", rows, books))
+    (ROOT / "cwc-cn/content/terms.typ").write_text(
+        header + render("= 附录 E　翻译术语表", rows, books))
+    print(f"{len(rows)} terms written to all three books")
 
 
 if __name__ == "__main__":

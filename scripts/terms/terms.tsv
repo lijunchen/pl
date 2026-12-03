@@ -5,6 +5,8 @@ abstract syntax	抽象语法
 abstract syntax tree	抽象语法树	
 abstraction	抽象	
 abstraction principle	抽象原则	
+access link	访问链	
+access path	访问路径	
 activation record	活动记录	
 ad-hoc polymorphism	特设多态	
 administrative rules		保留英文
@@ -13,11 +15,14 @@ algebraic data type	代数数据类型
 algorithmic subtyping	算法式子类型	
 algorithmic typing	算法式定型	
 aliasing	别名	
+allocation rate	分配率	
 alpha-conversion	α 转换	
+alternating temporaries	交替使用临时寄存器	
 ambivalent types		保留英文
 antisymmetric relation	反对称关系	
 applicative functor		保留英文
 applicative module		保留英文
+argument flattening	参数扁平化	
 arithmetic expressions	算术表达式	
 arrow type	箭头类型	
 associated type	关联类型	
@@ -28,6 +33,8 @@ Barendregt convention	Barendregt 约定
 Barendregt cube	Barendregt 立方体	
 base type	基类型	
 behavioral equivalence	行为等价	
+beta-contraction	β 收缩	
+beta-expansion	β 展开	
 beta-reduction	β 归约	
 big-step semantics	大步语义	
 binary method	二元方法	
@@ -40,16 +47,21 @@ bounded quantification	有界量化
 bounded type operator	有界类型算子	
 bounds checking	边界检查	
 boxed value	装箱的值	
+branch prediction	分支预测	
 calculus of constructions	构造演算	
 call-by-name	按名调用	
 call-by-need	按需调用	
 call-by-value	按值调用	
 call-by-value Y-combinator	按值调用的 Y 组合子	
+call-with-current-continuation		保留英文；即 callcc
 call/cc		保留英文
+callee-save register	被调用者保存寄存器	
+caller-save register	调用者保存寄存器	
 canonical form	典范形式	
 canonical forms lemma	典范形式引理	
 canonical structures		保留英文
 capture-avoiding substitution	避免变量捕获的代换	
+cascading optimization	级联优化	
 cast	类型转换	
 categorial grammar	范畴语法	
 category theory	范畴论	
@@ -61,13 +73,16 @@ clash		保留英文
 closed term	闭项	
 closure	闭包	
 closure conversion	闭包转换	
-closure-passing		保留英文
+closure-passing (style)		保留英文
+code generation	代码生成	
 coercion	强制转换	
 coherence	相干性	
 coherent	相干的	
 coinduction	余归纳	
 combinator	组合子	
 combinatory logic	组合子逻辑	
+common subexpression elimination	公共子表达式消除	
+compilation unit	编译单元	
 complete induction	完全归纳法	
 completeness	完备性	
 compositionality	组合性	
@@ -81,6 +96,7 @@ confluence	合流性
 congruence	同余	
 congruence rule	同余规则	
 conjunction	合取	
+constant folding	常量折叠	
 constraint	约束	
 constraint generation	约束生成	
 constraint solving	约束求解	
@@ -97,28 +113,34 @@ continuation		保留英文
 contractive	收缩的	
 contractiveness	收缩性	
 contravariant	逆变	
+control dependence	控制依赖	
+copying garbage collection	复制式垃圾回收	
+coroutine	协程	
 correctness by construction	依构造保证正确	
 countable set	可数集	
 covariant	协变	
 CPS (continuation-passing style)		保留英文
 CPS conversion	CPS 转换	
 Curry-Howard correspondence	Curry–Howard 对应	
-currying	柯里化	
 Curry-style presentation	Curry 风格的表述	
+currying	柯里化	
 cut elimination	切消	
 cutoff	截断值	
 cyclic	循环的	
 Damas-Milner polymorphism	Damas–Milner 多态	
 dangling reference	悬空引用	
 data constructor	数据构造子	
+dataflow analysis	数据流分析	
 de Bruijn index	de Bruijn 索引	
 de Bruijn level	de Bruijn 层级	
+dead-variable elimination	死变量消除	
 decidability	可判定性	
 decomposition		保留英文
 decreasing chain	下降链	
 definedness	有定义性	
 defunctionalization	去函数化	
 delegation	委托	
+denotable value	可指称值	
 denotational semantics	指称语义	
 depth subtyping	深度子类型	
 dereferencing	解引用	
@@ -150,10 +172,13 @@ equirecursive kinds		保留英文
 equivalence relation	等价关系	
 erasure	擦除	
 error propagation		保留英文
+escaping function	逃逸函数	
+eta-reduction	η 归约	
 evaluation	求值	
 evaluation context	求值上下文	
 evaluation strategy	求值策略	
 exception	异常	
+exception handler	异常处理器	
 existential package	存在包	
 existential quantification	存在量化	
 existential type	存在类型	
@@ -174,8 +199,9 @@ field	字段
 finalizer	终结器	
 first-class polymorphism	一等多态	
 first-order unification	一阶合一	
-fixed point	不动点	
 fix-pack		保留英文
+fixed point	不动点	
+flat closure	扁平闭包	
 forward simulation	正向模拟	
 free theorem		保留英文
 free variable	自由变量	
@@ -193,9 +219,11 @@ generalized algebraic data type	广义代数数据类型
 generating function	生成函数	
 generating set	生成集	
 generation lemma	生成引理	
+generational garbage collection	分代垃圾回收	
 generative functor		保留英文
 generic function	泛型函数	
 generics	泛型	
+graph coloring	图着色	
 graph reduction	图归约	
 greatest fixed point	最大不动点	
 greatest lower bound	最大下界	
@@ -206,10 +234,12 @@ ground typing		保留英文
 guarded abstract data types		保留英文
 guarded recursive kinds		保留英文
 hash consing		保留英文
+heap-limit check	堆上限检查	
 higher-order abstract syntax	高阶抽象语法	
 higher-order bounded quantifier	高阶有界量词	
 higher-order function	高阶函数	
 higher-order polymorphism	高阶多态	
+hoisting	提升	
 idempotent substitution	幂等代换	
 identity extension		保留英文
 identity function	恒等函数	
@@ -228,8 +258,10 @@ infinite type	无限类型
 inhabitant	居留项	
 inheritance	继承	
 injective	单射的	
+inline expansion	内联展开	
 instance variable	实例变量	
 instantiation	实例化	
+instruction scheduling	指令调度	
 intensional polymorphism	内涵多态	
 interface type	接口类型	
 intermediate language	中间语言	
@@ -237,6 +269,7 @@ internal language	内部语言
 intersection type	交类型	
 introduction rule	引入规则	
 invariant	不变式	
+inverse eta-reduction	逆 η 归约	
 inversion	反演	
 inversion lemma	反演引理	
 iso-existential type		保留英文
@@ -247,6 +280,7 @@ kernel / full (F<:)		保留英文；指 F<: 的两种子类型规则变体
 kind		保留英文；kinding 同
 kinding		保留英文
 Knaster-Tarski fixed point theorem	Knaster–Tarski 不动点定理	
+known function	已知函数	
 label	标签	
 lambda cube	λ 立方体	
 lambda-term	λ 项	
@@ -255,6 +289,7 @@ late binding	晚绑定
 latent effect		保留英文
 latent type system	潜在类型系统	
 lazy evaluation	惰性求值	
+lazy language	惰性语言	
 least fixed point	最小不动点	
 least upper bound	最小上界	
 let binding	let 绑定	
@@ -262,20 +297,28 @@ let-directional typing		保留英文
 let-normal form	let-正规形	
 let-polymorphism	let 多态	
 lexical analysis	词法分析	
+lexical scope	词法作用域	
 lexicographic induction	字典序归纳	
 lexicographic order	字典序	
 lightweight formal methods	轻量级形式化方法	
+lightweight process	轻量级进程	
+linked closure	链接闭包	
 linking	链接	
+live variable	活跃变量	
 local type inference	局部类型推断	
 location	位置	
 logical framework	逻辑框架	
 logical relation	逻辑关系	
+loop unrolling	循环展开	
+loop-invariant computation	循环不变计算	
+machine code	机器码	
 marshaling	编组	
 Martin-Löf type theory	Martin-Löf 类型论	
 matching		保留英文；指对象类型之间的匹配关系，不同于 pattern matching（模式匹配）
 meet		保留英文
-metalanguage	元语言	
+merged closure	合并闭包	
 meta-mathematics	元数学	
+metalanguage	元语言	
 metatheory	元理论	
 metavariable	元变量	
 method overriding	方法覆盖	
@@ -284,8 +327,8 @@ minimal type	最小类型
 minimal typing	最小定型	
 mixfix		保留英文
 mixin		保留英文
-MLF		保留英文
 ML-style polymorphism	ML 风格的多态	
+MLF		保留英文
 modal logic	模态逻辑	
 model checking	模型检查	
 modular explicits		保留英文
@@ -294,14 +337,15 @@ modularity	模块化
 module	模块	
 module system	模块系统	
 monad	单子	
+monitor	管程	
 monomorphization	单态化	
 monotone function	单调函数	
 most general unifier	最一般合一子	
 multi-equation		保留英文
 multi-method	多方法	
 multi-parameter type class	多参数类型类	
-multiple inheritance	多重继承	
 multi-step evaluation	多步求值	
+multiple inheritance	多重继承	
 mutable	可变的	
 mutually recursive	相互递归	
 name mangling		保留英文
@@ -352,11 +396,13 @@ permutation	置换
 permutation lemma	置换引理	
 persistent constraint		保留英文
 pi-calculus	π 演算	
+pipeline interlock	流水线互锁	
 polarity	极性	
 polymorphic	多态的	
 polymorphic recursion	多态递归	
 polymorphism	多态	
 polytypic function		保留英文
+position-independent code	位置无关代码	
 positive subtyping	正子类型	
 power type	幂类型	
 predicate	谓词	
@@ -376,6 +422,7 @@ principality		保留英文
 principle of safe substitution	安全代换原则	
 product type	积类型	
 productive		保留英文
+program dependence graph	程序依赖图	
 program equivalence	程序等价	
 progress	进展性	
 progress theorem	进展性定理	
@@ -384,11 +431,13 @@ proof theory	证明论
 proof-carrying code	携带证明的代码	
 proper type		保留英文
 propositions as types	命题即类型	
+pseudo-operation	伪操作	
 pure lambda-calculus	纯 λ 演算	
 pure type system	纯类型系统	
 qualified type	限定类型	
 quantification	量化	
 ramified theory of types	分支类型论	
+range analysis	范围分析	
 rank-2 polymorphism	秩 2 多态	
 record	记录	
 recursive type	递归类型	
@@ -403,6 +452,8 @@ reflexive closure	自反闭包
 reflexive relation	自反关系	
 region analysis	区域分析	
 region inference	区域推断	
+register allocation	寄存器分配	
+register spilling	寄存器溢出	
 regular tree	正则树	
 representation independence	表示独立性	
 resolved		保留英文
@@ -416,11 +467,14 @@ rule schema	规则模式
 run-time code generation	运行时代码生成	
 run-time error	运行时错误	
 run-time monitoring	运行时监控	
+runtime system	运行时系统	
+safe point	安全点	
 safety	安全性	
 saturated set	饱和集	
 scope	作用域	
 second-order lambda-calculus	二阶 λ 演算	
 semantic proof	语义证明	
+semaphore	信号量	
 semi-unification	半合一	
 sharing	共享	
 side effect	副作用	
@@ -434,12 +488,17 @@ small kind		保留英文
 small-step semantics	小步语义	
 solved form		保留英文
 soundness	可靠性	
+space complexity	空间复杂度	
+span-dependent instruction	跨度相关指令	
+spilling	溢出	
 static distance	静态距离	
+static single-assignment form (SSA)	静态单赋值形式	
 step-indexed logical relations		保留英文
 step-indexing		保留英文
 store	存储	
 store typing	存储定型	
 stratified polymorphism	分层多态	
+strict language	严格语言	
 strong binary operation	强二元操作	
 strong normalization	强正规化	
 strong update	强更新	
@@ -468,6 +527,7 @@ syntax-directedness	语法制导性
 System F		保留英文；F<:、Fω、Fω<: 等同
 tag-free garbage collection	无标签垃圾回收	
 tagging	加标签	
+tail call	尾调用	
 tail recursion	尾递归	
 term	项	
 termination	终止性	
@@ -509,20 +569,22 @@ type theory	类型论
 type variable	类型变量	
 type-and-capability system		保留英文
 type-assignment system	类型指派系统	
+type-directed partial evaluation	类型导向的部分求值	
+type-erasure semantics	类型擦除语义	
+type-passing semantics	类型传递语义	
+type-preserving compilation	保类型编译	
 typecase		保留英文
 typed arithmetic expression	有类型算术表达式	
 typed assembly language	有类型汇编语言	
 typed intermediate language	有类型中间语言	
 typed lambda-calculus	有类型 λ 演算	
-type-directed partial evaluation	类型导向的部分求值	
-type-erasure semantics	类型擦除语义	
-type-passing semantics	类型传递语义	
-type-preserving compilation	保类型编译	
 typing		保留英文；MPRI 中指使项成立的 (Γ, τ) 对。typing relation 则译作定型关系
 typing context	类型上下文	
 typing derivation	类型推导	
 typing relation	定型关系	
 typing rule	定型规则	
+unboxed value	非装箱值	
+uncurrying	去柯里化	
 undecidability	不可判定性	
 unification	合一	
 unifier	合一子	
@@ -539,6 +601,7 @@ value	值
 value restriction	值限制	
 variable capture	变量捕获	
 variant type	变体类型	
+vectorization	向量化	
 weak binary operation	弱二元操作	
 weak head reduction	弱头归约	
 weak pointer	弱指针	

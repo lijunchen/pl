@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL and MPRI readers with Typst and Python. Run from the repository root."""
+"""Build the Chinese TAPL, MPRI and CwC readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import hashlib
@@ -164,6 +164,51 @@ def build_mpri(project, output):
                   premise="Type systems for programming languages", tag="MPRI")
 
 
+CWC_ENTRY = """#import "style.typ": web
+#show: web
+#set raw(theme: none)
+// Grids (closure records, aligned CPS fragments) have no HTML form; draw each as a picture.
+#show grid: it => context {
+  if target() != "html" { return it }
+  html.elem("div", attrs: (class: "tapl-figure"), html.frame(it))
+}
+"""
+
+
+def build_cwc(project, output):
+    source = Path("cwc-cn")
+    main = (source / "cwc-cn.typ").read_text()
+    shutil.copytree(source / "content", project / "content")
+    shutil.copy(source / "common.typ", project)
+    shutil.copy(TEMPLATE / "style.typ", project)
+    shutil.copy(SOURCE / "heiti.typ", project)
+    (project / "figures").mkdir()
+    shutil.copy(SOURCE / "content/figures/drawing.typ", project / "figures")
+
+    # The front matter holds the title page, the outline and the acknowledgments. The reader
+    # builds its own contents, so keep the title page and the acknowledgments as two pages.
+    front = (source / "content/00-front-matter.typ").read_text()
+    cover = front[:front.index("#pagebreak()\n#text(size: 0.9em)[目录列出")]
+    cover = re.sub(r"#pagebreak\(\)|#v\(1fr\)", "", cover)
+    thanks = front[front.index("#heading(level: 1, numbering: none)[致谢]"):]
+    (project / "content/cover.typ").write_text('#import "../common.typ": *\n' + cover)
+    (project / "content/thanks.typ").write_text('#import "../common.typ": *\n' + thanks)
+
+    paths = ["content/cover.typ", "content/thanks.typ"] + [
+        path for path in CHAPTER.findall(main) if not path.endswith("00-front-matter.typ")]
+    chapters = {}
+    for path in paths:
+        name = Path(path).stem
+        name = {"index": "book-index"}.get(name, name)
+        entry = project / f"{name}.typ"
+        entry.write_text(f'{CWC_ENTRY}#include "{path}"\n')
+        head, body = compile_chapter(entry)
+        chapters[name] = body.replace('<section role="doc-endnotes">',
+                                      '<section role="doc-endnotes"><h2>注释</h2>')
+    render_reader(head, chapters, "用 continuation 编译", "Andrew W. Appel 著 · 中文译稿", output,
+                  premise="Compiling with Continuations", tag="CwC")
+
+
 CLAIM_KINDS = {
     "习题": "exercise", "解": "solution", "证明": "proof",
     "定理": "theorem", "引理": "theorem", "命题": "theorem", "推论": "theorem", "事实": "theorem", "公理": "theorem",
@@ -327,6 +372,8 @@ def main():
         )
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_mpri(Path(temp), site / "mpri-cn")
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_cwc(Path(temp), site / "cwc-cn")
     css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]
     catalog = (TEMPLATE / "index.html").read_text()
     (site / "index.html").write_text(catalog.replace('href="tapl-cn/reader.css"', f'href="tapl-cn/reader.css?v={css}"'))

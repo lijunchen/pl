@@ -32,7 +32,7 @@ doubleFun = λf:(Nat→Nat)→(Nat→Nat). λx:Nat→Nat. f (f x);
 
 函数重载的推广构成了 CLOS（Bobrow 等，1988；Kiczales 等，1991）和 Cecil（Chambers，1992；Chambers 和 Leavens，1994）等语言中*多方法分派*的基础。Castagna、Ghelli 和 Longo 的 `λ-&` 演算（1995；另见 Castagna，1997）对这一机制进行了形式化。
 
-一种更强的特设多态称为*内涵多态*（Harper 和 Morrisett，1995；Crary、Weirich 和 Morrisett，1998），它允许在运行时对类型进行受限的计算。内涵多态是多态语言诸多高级实现技术的关键支撑，包括无标签垃圾回收、“未装箱”函数实参、多态数据编组，以及节省空间的“扁平化”数据结构。
+一种更强的特设多态称为*内涵多态*（Harper 和 Morrisett，1995；Crary、Weirich 和 Morrisett，1998），它允许在运行时对类型进行受限的计算。内涵多态是多态语言诸多高级实现技术的关键支撑，包括无标签垃圾回收、“非装箱”函数实参、多态数据编组，以及节省空间的“扁平化”数据结构。
 
 借助 `typecase` 原语还可以构造更强的特设多态：它允许在运行时对类型信息做任意模式匹配（Abadi、Cardelli、Pierce 和 Rémy，1995；Abadi、Cardelli、Pierce 和 Plotkin，1991b；Henglein，1994；Leroy 和 Mauny，1991；Thatte，1990）。Java 的 `instanceof` 检验等语言特性可视作受限形式的 `typecase`。
 

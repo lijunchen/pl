@@ -256,7 +256,7 @@ bounded meet　#link(<tapl-16-3>)[§16.3]
 
 装箱的值（boxed values）　#link(<tapl-15-6>)[§15.6]
 
-装箱与未装箱的实参传递（boxed vs. unboxed argument passing）　#link(<tapl-23-2>)[§23.2]
+装箱与非装箱的实参传递（boxed vs. unboxed argument passing）　#link(<tapl-23-2>)[§23.2]
 
 C　#link(<tapl-1-2>)[§1.2]、#link(<tapl-4>)[第 4 章]
 
