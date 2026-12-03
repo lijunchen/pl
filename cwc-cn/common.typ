@@ -9,7 +9,7 @@
   if fonts.contains("noto serif cjk sc") and not fonts.contains("noto sans cjk sc") { text(weight: 600, it) } else { it }
 }
 #let upright-han(body, weight: 500) = {
-  show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”‘’—…]+"): it => context {
+  show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”…]+"): it => context {
     if lower(repr(text.font)).contains("math") {
       it
     } else if target() == "html" {

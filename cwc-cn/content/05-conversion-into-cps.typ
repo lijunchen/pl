@@ -4,7 +4,7 @@
 
 在做出语言特有的优化和表示决策之后，被编译的程序就被转换为 continuation-passing style。这是通过对源语言抽象语法树的递归遍历完成的；在 Standard ML of New Jersey 中，我们遍历的是 #it[lambda 语言];表达式，它是抽象语法树的一个简化版本。
 
-变换函数 $cal(F)$ 接收两个参数：一个 lambda 语言表达式 $E$ 和一个类型为 $italic("value") → italic("cexp")$ 的“continuation”函数 $c$。结果是一个 continuation 表达式：原来的 lambda 表达式，被转换为 CPS 并#it[嵌套在];由 $c$ 产生的 continuation 表达式（#it[cexp];）之中。
+转换函数 $cal(F)$ 接收两个参数：一个 lambda 语言表达式 $E$ 和一个类型为 $italic("value") → italic("cexp")$ 的“continuation”函数 $c$。结果是一个 continuation 表达式：原来的 lambda 表达式，被转换为 CPS 并#it[嵌套在];由 $c$ 产生的 continuation 表达式（#it[cexp];）之中。
 
 函数 $c$ 不是目标语言（CPS）的 continuation 表达式；也不是#it[call-with-current-continuation];意义上的元语言 continuation。确切地说，它是一种较为非正式意义上的 continuation：它只是作为参数传给 $cal(F)$ 的一个函数，由 $cal(F)$ 把它应用于参数 $E$ 的翻译结果。
 
@@ -18,7 +18,7 @@ $cal(F)$(#tt("L.VAR"); $v \, c$) = $c$(#tt("VAR"); $v$)
 
 注意，对于 lambda 语言的变量和 CPS 语言的变量，我们使用同一种表示——在图 2.1 和图 4.1 中称为 #tt("var");。这并非必需，但它减少了实现 $cal(F)$ 所需的文字量。还要注意，在本章中，lambda 语言的运算符都带有前缀 “#tt("L.");”，以便与 CPS 运算符区分。
 
-数值常量的变换与变量的变换完全一样：
+数值常量的转换与变量的转换完全一样：
 
 #align(center)[
 $cal(F)$(#tt("L.REAL"); $r \, c$) = $c$(#tt("REAL"); $r$) \
@@ -28,7 +28,7 @@ $cal(F)$(#tt("L.INT"); $i \, c$) = $c$(#tt("INT"); $i$)
 我们选择把每个单字符字符串表示为一个非装箱整数（ASCII 字符码），而把空字符串或多字符字符串用一个指针（即一个 CPS #tt("STRING"); 对象）表示。这种双重表示的效用是有争议的；它为单字符字符串节省了空间和时间，代价是要不断检查操作数使用的是哪种表示。这种双重表示绝不是 CPS 语言或运行时系统强加的；它只是我们在表示 ML 程序时所做的一个选择。无论如何，到 CPS 的转换并不太难：
 
 #align(center)[
-$cal(F)$(#tt("L.STRING"); $s \, c$) = $c$(if size($s$) = 1 then #tt("INT");(ord($s$)) else #tt("STRING"); $s$)
+$cal(F)$(#tt("L.STRING"); $s \, c$) = $c$(if size$(s) = 1$ then #tt("INT");(ord($s$)) else #tt("STRING"); $s$)
 ]
 
 == 5.2　记录与选择
@@ -40,17 +40,17 @@ $cal(F)$(#tt("L.RECORD nil");$\, c$) = $c$(#tt("INT"); 0) \
 $cal(F)$(#tt("L.RECORD"); $arrow(A) \, c$) = $cal(F)_(l)$($arrow(A) \, λ arrow(a) \.$#tt("RECORD");(map($λ v \.$($v \,$ #tt("OFFp"); 0)) $arrow(a) \,$ #b[x];$\, c$(#tt("VAR"); #b[x];)))
 ]
 
-在非平凡的情形中，$arrow(A)$ 是一个 lambda 表达式列表。辅助函数 $cal(F)_(l)$ 变换这个列表，把它们的结果绑定到一个 CPS 变量列表 $arrow(a)$ 上。函数 $λ arrow(a) \. \. \.$ 产生一个 #tt("RECORD"); #it[cexp];，$cal(F)_(l)$ 把它放在由 $cal(F)_(l)$($arrow(A) \, \. \. \.$) 产生的绑定变量 $arrow(a)$ 的 #it[cexp]; 之中；因此，上式中的 #tt("RECORD"); 将处于其所有参数的作用域之内。这里创建了一个新变量 #b[x];；它由 #tt("RECORD"); 运算符形式地绑定，以保存新创建的记录，然后被传给 $c$。我们用粗体表示新引入表达式的 CPS 变量。注意，变量 $arrow(a)$ 并不是此时新引入的；它们是在对 $cal(F)$ 的递归调用中创建的，并作为参数传入#it[元变量]; $a$——这是一个微妙之处，对读者可能有帮助也可能没有。所谓#it[元变量];，我们指的是编译器的变量，而不是被编译代码的变量。
+在非平凡的情形中，$arrow(A)$ 是一个 lambda 表达式列表。辅助函数 $cal(F)_(l)$ 转换这个列表，把它们的结果绑定到一个 CPS 变量列表 $arrow(a)$ 上。函数 $λ arrow(a) \. \. \.$ 产生一个 #tt("RECORD"); #it[cexp];，$cal(F)_(l)$ 把它放在由 $cal(F)_(l)(arrow(A) \, \. \. \.)$ 产生的绑定变量 $arrow(a)$ 的 #it[cexp]; 之中；因此，上式中的 #tt("RECORD"); 将处于其所有参数的作用域之内。这里创建了一个新变量 #b[x];；它由 #tt("RECORD"); 运算符形式地绑定，以保存新创建的记录，然后被传给 $c$。我们用粗体表示新引入表达式的 CPS 变量。注意，变量 $arrow(a)$ 并不是此时新引入的；它们是在对 $cal(F)$ 的递归调用中创建的，并作为参数传入#it[元变量]; $a$——这是一个微妙之处，对读者可能有帮助也可能没有。所谓#it[元变量];，我们指的是编译器的变量，而不是被编译代码的变量。
 
 $cal(F)_(l)$ 的定义是
 
 #align(center)[
-$cal(F)_(l)$($arrow(A) \, c$) = let $g$($E$#tt("::");$arrow(R) \, arrow(w)$) = $cal(F)$($E \, λ v \. g$($arrow(R) \, v$#tt("::");$arrow(w)$)) \
+$cal(F)_(l)(arrow(A) \, c) =$ let $g$($E$#tt("::");$arrow(R) \, arrow(w)$) = $cal(F)$($E \, λ v \. g$($arrow(R) \, v$#tt("::");$arrow(w)$)) \
 $g$(#tt("nil");$\, arrow(w)$) = $c$(reverse $arrow(w)$) \
 in $g$($arrow(A) \,$ #tt("nil");)
 ]
 
-列表 $arrow(A)$ 中的每个表达式都依次通过调用 $cal(F)$ 进行变换；然后 continuation ($λ v \. \. \.$) 变换其余的表达式。当所有表达式都变换完毕后，变量列表 $arrow(w)$ 就保存了所有结果（注意 $arrow(w)$ 是倒序累积的，需要反转）。然后就可以把原来的列表 continuation $c$ 应用于这个变量列表。
+列表 $arrow(A)$ 中的每个表达式都依次通过调用 $cal(F)$ 进行转换；然后 continuation $(λ v \. \. \.)$ 转换其余的表达式。当所有表达式都转换完毕后，变量列表 $arrow(w)$ 就保存了所有结果（注意 $arrow(w)$ 是倒序累积的，需要反转）。然后就可以把原来的列表 continuation $c$ 应用于这个变量列表。
 
 从记录中选取相当容易：
 
@@ -58,7 +58,7 @@ in $g$($arrow(A) \,$ #tt("nil");)
 $cal(F)$(#tt("L.SELECT");($i \, E$)$\, c$) = $cal(F)$($E \, λ v \.$#tt("SELECT");($i \, v \,$ #b[w];$\, c$(#tt("VAR"); #b[w];)))
 ]
 
-为了对从表达式 $E$ 中的选取求值，首先必须（通过调用 $cal(F)$）对表达式求值，然后才能应用 CPS 的 #tt("SELECT"); 运算符。在任何地方都可以用“求值”一词代替“变换”；这常常有助于想象程序运行时会发生什么。
+为了对从表达式 $E$ 中的选取求值，首先必须（通过调用 $cal(F)$）对表达式求值，然后才能应用 CPS 的 #tt("SELECT"); 运算符。在任何地方都可以用“求值”一词代替“转换”；这常常有助于想象程序运行时会发生什么。
 
 和上面一样，$w$ 是一个新发明的、不在别处出现的变量；它保存新读取的值。
 
@@ -89,7 +89,7 @@ $cal(F)$(#tt("L");$\.$#tt("VAR m");$\, λ u \.$#tt("SELECT");(#tt("0");$\, u \,$
 #tt("SELECT");(#tt("i");$\,$ #tt("VAR m");$\,$ #tt("w");$\, g_(c_(1))$(#tt("nil");$\,$ \[#tt("VAR w");$\,$ #tt("INT 4");\])) = \
 #tt("SELECT");(#tt("i");$\,$ #tt("VAR m");$\,$ #tt("w");$\, c_(1)$(\[#tt("INT 4");$\,$ #tt("VAR w");\])) = \
 #tt("SELECT");(#tt("i");$\,$ #tt("VAR m");$\,$ #tt("w");$\,$ \
-#tt("RECORD");(\[(#tt("INT 4");$\,$ #tt("OFFp 0");)$\,$ (#tt("VAR w");$\,$ #tt("OFFp 0");)\]$\,$ #tt("x");$\, c_(0)$(#tt("VAR x");)))
+#tt("RECORD");(\[(#tt("INT 4");$\,$ #tt("OFFp 0");)$\,$ (#tt("VAR w");$\,$ #tt("OFFp 0");)\]$\,$ #tt("x");$\, c_(0)$(#tt("VAR x");)))#footnote[译注　原书如此。最后三步中 #tt("SELECT"); 的第一个参数写作 #tt("i");，按前一步应为 #tt("0");。]
 ]
 
 注意，$u$ 和 $v$ 不像 #tt("m"); 和 #tt("w"); 那样是 CPS 的变量。元变量 $v$ 被绑定到 CPS 常量 #tt("INT 4");，而 $u$ 被绑定到 CPS 变量 #tt("VAR m");。
@@ -120,7 +120,7 @@ $cal(F)$(#tt("L.APP");(#tt("L.PRIM"); $i \, E$)$\, c$) = $cal(F)$($E \, λ v \.$
 #tt("L.PRIM"); $i$ $→$ #tt("L.FN");(#b[x];$\,$ #tt("L.APP");(#tt("L.PRIM"); $i \,$ #tt("L.VAR"); #b[x];))
 ]
 
-当发现一个 $n$ 参数原始操作（$n >$ 1）应用于一个记录时，变换很简单：
+当发现一个 $n$ 参数原始操作（$n > 1$）应用于一个记录时，转换很简单：
 
 #align(center)[
 $cal(F)$(#tt("L.APP");(#tt("L.PRIM"); $i \,$ #tt("L.RECORD"); $arrow(A)$)$\, c$) = $cal(F)_(l)$($arrow(A) \, λ arrow(a) \.$#tt("PRIMOP");($i \, arrow(a) \,$ \[#b[w];\]$\,$ \[$c$(#tt("VAR"); #b[w];)\]))
@@ -131,24 +131,24 @@ $cal(F)$(#tt("L.APP");(#tt("L.PRIM"); $i \,$ #tt("L.RECORD"); $arrow(A)$)$\, c$)
 如果发现一个 $n$ 参数原始操作应用于记录以外的东西，那么在 lambda 语言中做一个简单的变换是有用的；为了可读性，我们改用源语言来表达这一变换：
 
 #align(center)[
-#tt("p");($E$) $→$ #tt("let val"); ($v_(1) \, v_(2) \, \. \. \. \, v_(n)$) = $E$ #tt("in p");($v_(1) \, v_(2) \, \. \. \. \, v_(n)$) #tt("end");
+#tt("p");$(E) →$ #tt("let val"); $(v_(1) \, v_(2) \, \. \. \. \, v_(n)) = E$ #tt("in p");$(v_(1) \, v_(2) \, \. \. \. \, v_(n))$ #tt("end");
 ]
 
 当然，在 lambda 语言中，#tt("let"); 和模式匹配是通过 #tt("FN");、#tt("APP"); 和 #tt("SELECT"); 运算符来表达的。
 
-对于不返回结果的原始操作，变换算法 $cal(F)$ 只是把一个占位符 (0) 传给 continuation $c$：
+对于不返回结果的原始操作，转换算法 $cal(F)$ 只是把一个占位符 (0) 传给 continuation $c$：
 
 #align(center)[
 $cal(F)$(#tt("L.APP");(#tt("L.PRIM"); $i \, E$)$\, c$) = $cal(F)$($E \, λ v \.$#tt("PRIMOP");($i \,$ \[$v$\]$\,$ \[ \]$\,$ \[$c$(#tt("INT"); 0)\]))
 ]
 
-在大多数上下文中，占位符 #tt("INT"); 0 很可能会在变换完成后对 CPS 表达式的优化中被消除。
+在大多数上下文中，占位符 #tt("INT"); 0 很可能会在转换完成后对 CPS 表达式的优化中被消除。
 
 对于接收多个参数、或需要逆 η 归约的无结果原始操作，适用的变换与返回结果的算术原始操作相同。赋值（#tt(":=");）和 #tt("update"); 原始操作就是这一类的例子。
 
 我们现在考虑分支原始操作。在 ML（以及 mini-ML）中，诸如 $>$ 和 = 之类的比较运算符返回一个布尔结果；布尔类型只是一个带有两个常量构造子 #tt("false"); 和 #tt("true"); 的数据类型。这两个构造子的表示是整数 0 和 1。然而，在 CPS 语言中，比较原始操作不返回结果；它们转而选择两个不同 continuation 之一。我们通过让两个不同的 continuation 分别把 1 和 0 传给原来的 continuation，来弥合这一细微的语义差距。
 
-我们从单参数情形开始（例如 #tt("boxed");($x$)），它测试 $x$ 是否表示为指针。一种朴素的方法是：
+我们从单参数情形开始（例如 #tt("boxed");$(x)$），它测试 $x$ 是否表示为指针。一种朴素的方法是：
 
 #align(center)[
 $cal(F)$(#tt("L.APP");(#tt("L.PRIM"); $i \, E$)$\, c$) = $cal(F)$($E \, λ v \.$#tt("PRIMOP");($i \,$ \[$v$\]$\,$ \[ \]$\,$ \[$c$(#tt("INT"); 1)$\, c$(#tt("INT"); 0)\]))
@@ -164,14 +164,14 @@ $cal(F)$($E \, λ v \.$#tt("FIX");(\[(#b[k];$\,$ \[#b[x];\]$\, c$(#tt("VAR"); #b
 
 对于多参数比较运算符，以及需要逆 η 归约的运算符，变换与算术运算符的类似。
 
-原始操作 #tt("callcc");（call-with-current-continuation）和 #tt("throw");（调用一个 continuation）的变换在 5.9 节中讨论。
+原始操作 #tt("callcc");（call-with-current-continuation）和 #tt("throw");（调用一个 continuation）的转换在 5.9 节中讨论。
 
 == 5.4　函数调用
 
 lambda 语言中的单个函数定义被翻译为 CPS 语言中的单个函数定义。不过，CPS 函数多接收一个参数：函数退出时要调用的 continuation #b[k];。把这个 continuation 函数应用于 lambda 函数的结果这一步被显式地表达出来：
 
 #align(center)[
-$cal(F)$(#tt("L.FN");($v \, E$)$\, c$) = #tt("FIX");(\[(#b[f];$\,$ \[$v \,$ #b[k];\]$\, cal(F)$($E \, λ z \.$#tt("APP");(#tt("VAR"); #b[k];$\,$ \[$z$\])))\]$\, c$(#tt("VAR"); #b[f];))
+$cal(F)$(#tt("L.FN");$(v \, E)\, c$) = #tt("FIX");(\[(#b[f];$\,$ \[$v \,$ #b[k];\]$\, cal(F)$($E \, λ z \.$#tt("APP");(#tt("VAR"); #b[k];$\,$ \[$z$\])))\]$\, c$(#tt("VAR"); #b[f];))
 ]
 
 该函数被命名为 #b[f];，接收（原来的）参数 $v$ 以及一个 continuation 参数 #b[k];。#b[f]; 的函数体由变换 $E$ 得到，使得当 $E$ 完成时，它会把结果绑定到某个变量 $z$（或产生某个常量 $z$），然后把 #b[k]; 应用于它。最后，我们把 $c$ 应用于 #b[f];，把这个函数交给期待它的上下文。
@@ -179,22 +179,22 @@ $cal(F)$(#tt("L.FN");($v \, E$)$\, c$) = #tt("FIX");(\[(#b[f];$\,$ \[$v \,$ #b[k
 为了翻译 lambda 语言的函数调用，必须定义一个 continuation 函数 #b[r];（作为“返回地址”）。lambda 函数 $F$ 和 lambda 参数 $E$ 都必须被求值（$f$ 和 $e$ 将指代这些值）。然后，一个 CPS 语言的 #tt("APP"); 把函数 $f$ 应用于参数 $e$ 和 continuation $r$。
 
 #align(center)[
-$cal(F)$(#tt("L.APP");($F \, E$)$\, c$) = \
+$cal(F)$(#tt("L.APP");$(F \, E)\, c$) = \
 #tt("FIX");(\[(#b[r];$\,$ \[#b[x];\]$\, c$(#tt("VAR"); #b[x];))\]$\, cal(F)$($F \, λ f \. cal(F)$($E \, λ e \.$#tt("APP");($f \,$ \[$e \,$ #tt("VAR"); #b[r];\]))))
 ]
 
 == 5.5　相互递归函数
 
-lambda 语言和 CPS 语言都有用于定义在某个有限作用域内可见的一组相互递归函数的构造，因此变换并不困难：
+lambda 语言和 CPS 语言都有用于定义在某个有限作用域内可见的一组相互递归函数的构造，因此转换并不困难：
 
 #align(center)[
-$cal(F)$(#tt("L.FIX");($arrow(h) \, arrow(b) \, E$)$\, c$) = #tt("FIX");($g$($arrow(h) \, arrow(b)$)$\, cal(F)$($E \, c$))
+$cal(F)$(#tt("L.FIX");$(arrow(h) \, arrow(b) \, E)\, c$) = #tt("FIX");$(g(arrow(h) \, arrow(b))\, cal(F)(E \, c))$
 ]
 
 其中函数 $g$ 被应用于函数名列表和函数体列表：
 
 #align(center)[
-$g$($h_(1)$#tt("::");$arrow(h) \,$ #tt("L.FN");($v \, B$)#tt("::");$arrow(b)$) = ($h_(1) \,$ \[$v \,$ #b[w];\]$\, cal(F)$($B \, λ z \.$#tt("APP");(#tt("VAR"); #b[w];$\,$ \[$z$\])))#tt("::");$g$($arrow(h) \, arrow(b)$) \
+$g$($h_(1)$#tt("::");$arrow(h) \,$ #tt("L.FN");$(v \, B)$#tt("::");$arrow(b)$) = ($h_(1) \,$ \[$v \,$ #b[w];\]$\, cal(F)$($B \, λ z \.$#tt("APP");(#tt("VAR"); #b[w];$\,$ \[$z$\])))#tt("::");$g(arrow(h) \, arrow(b))$ \
 $g$(#tt("nil");$\,$ #tt("nil");) \= #tt("nil");
 ]
 
@@ -205,18 +205,18 @@ lambda 语言有一个用于数据构造子应用的运算符；CPS 语言没有
 #align(center)[
 $cal(F)$(#tt("L.CON");(#tt("CONSTANT"); $i \, E$)$\, c$) \= $cal(F)$(#tt("L.INT"); $i \, c$) \
 $cal(F)$(#tt("L.CON");(#tt("TAGGED"); $i \, E$)$\, c$) \= $cal(F)$(#tt("L.RECORD");\[$E \,$ #tt("L.INT"); $i$\]$\, c$) \
-$cal(F)$(#tt("L.CON");(#tt("TRANSPARENT");$\, E$)$\, c$) \= $cal(F)$($E \, c$) \
-$cal(F)$(#tt("L.CON");(#tt("TRANSB");$\, E$)$\, c$) \= $cal(F)$($E \, c$) \
-$cal(F)$(#tt("L.CON");(#tt("TRANSU");$\, E$)$\, c$) \= $cal(F)$($E \, c$)
+$cal(F)$(#tt("L.CON");(#tt("TRANSPARENT");$\, E$)$\, c$) \= $cal(F)(E \, c)$ \
+$cal(F)$(#tt("L.CON");(#tt("TRANSB");$\, E$)$\, c$) \= $cal(F)(E \, c)$ \
+$cal(F)$(#tt("L.CON");(#tt("TRANSU");$\, E$)$\, c$) \= $cal(F)(E \, c)$
 ]
 
-常量构造子就表示为一个整数。带标记的构造子是一个二元素记录；我们任意规定标记在第二位，值在第一位。（三种类型的）透明构造子对它们所应用的表达式没有任何影响。
+常量构造子就表示为一个整数。带标记的构造子是一个二元素记录；我们任意规定标记在第二位，值在第一位。（三种）透明构造子对它们所应用的表达式没有任何影响。
 
-用于异常类型的变量标记构造子具有稍微复杂一些的表示。标记不是一个常量整数，而是通过遍历一条以某个变量为根的 #tt("SELECT"); 路径找到的。这是为了对这样一种情形建模：在某个其他 ML 模块中定义的异常被应用于一个参数；要从另一个模块中取出异常构造子，可能需要一串选取。链 ($v \, p$) 用 CPS 路径记法（#tt("SELp"); 和 #tt("OFFp");）来表达，它可以直接用在经 CPS 转换的表达式中：
+用于异常类型的变量标记构造子具有稍微复杂一些的表示。标记不是一个常量整数，而是通过遍历一条以某个变量为根的 #tt("SELECT"); 路径找到的。这是为了对这样一种情形建模：在某个其他 ML 模块中定义的异常被应用于一个参数；要从另一个模块中取出异常构造子，可能需要一串选取。链 $(v \, p)$ 用 CPS 路径记法（#tt("SELp"); 和 #tt("OFFp");）来表达，它可以直接用在经 CPS 转换的表达式中：
 
 #align(center)[
 $cal(F)$(#tt("L.CON");(#tt("VARIABLE");($v \, p$)$\, E$)$\, c$) = \
-$cal(F)$($E \, λ w \.$#tt("RECORD");(\[($w \,$ #tt("OFFp"); 0)$\,$ ($v \, p$)\]$\,$ x$\, c$(#tt("VAR"); x)))
+$cal(F)$($E \, λ w \.$#tt("RECORD");(\[($w \,$ #tt("OFFp"); 0)$\, (v \, p)$\]$\,$ x$\, c$(#tt("VAR"); x)))
 ]
 
 最后，“常量”异常构造子——在 ML 中不应用于参数的那些——必须具有与带标记的异常构造子非常相似的表示。事实上，它们必须用一个二元素记录应用于一个形式上的参数。这与普通数据类型的常量构造子不同；差别的根源在于普通的常量构造子是小整数，可以与用于带标记构造子应用的装箱记录区分开。然而，对于异常构造子，常量构造子本身已经是指针（它们是 #it[string ref];），无法与二元素记录轻易区分开。
@@ -225,19 +225,19 @@ $cal(F)$($E \, λ w \.$#tt("RECORD");(\[($w \,$ #tt("OFFp"); 0)$\,$ ($v \, p$)\]
 
 #align(center)[
 $cal(F)$(#tt("L.CON");(#tt("VARIABLEc");($v \, p$)$\, E$)$\, c$) = \
-#tt("RECORD");(\[($v \, p$)\]$\,$ #b[w];$\,$ #tt("SELECT");(0$\,$ #b[w];$\,$ #b[x];$\, c$(#tt("VAR"); #b[x];)))
+#tt("RECORD");(\[$(v \, p)$\]$\,$ #b[w];$\,$ #tt("SELECT");($0\,$ #b[w];$\,$ #b[x];$\, c$(#tt("VAR"); #b[x];)))
 ]
 
-构建一个 #tt("RECORD"); 然后立即从中选取，其原因只是形式上的；路径记法 ($v \, p$) 很容易作为记录字段翻译为 CPS，而 #tt("RECORD"); 和 #tt("SELECT"); 会被 CPS 优化阶段迅速优化掉。
+构建一个 #tt("RECORD"); 然后立即从中选取，其原因只是形式上的；路径记法 $(v \, p)$ 很容易作为记录字段翻译为 CPS，而 #tt("RECORD"); 和 #tt("SELECT"); 会被 CPS 优化阶段迅速优化掉。
 
 还需要解释 lambda 语言的解构运算符（#tt("DECON");）是如何被转换为 CPS 的。这相当简单；对于普通的带标记构造子，我们只需取出第一个元素（回想一下标记是第二个元素），而对于透明构造子，我们什么也不做：
 
 #align(center)[
-$cal(F)$(#tt("L.DECON");(#tt("TAGGED");($i$)$\, E$)$\, c$) \= $cal(F)$(#tt("L.SELECT");(0$\, E$)$\, c$) \
-$cal(F)$(#tt("L.DECON");(#tt("TRANSPARENT");$\, E$)$\, c$) \= $cal(F)$($E \, c$) \
-$cal(F)$(#tt("L.DECON");(#tt("TRANSB");$\, E$)$\, c$) \= $cal(F)$($E \, c$) \
-$cal(F)$(#tt("L.DECON");(#tt("TRANSU");$\, E$)$\, c$) \= $cal(F)$($E \, c$) \
-$cal(F)$(#tt("L.DECON");(#tt("VARIABLE");$\, E$)$\, c$) \= $cal(F)$(#tt("L.SELECT");(0$\, E$)$\, c$)
+$cal(F)$(#tt("L.DECON");(#tt("TAGGED");($i$)$\, E$)$\, c$) \= $cal(F)$(#tt("L.SELECT");$(0\, E)\, c$) \
+$cal(F)$(#tt("L.DECON");(#tt("TRANSPARENT");$\, E$)$\, c$) \= $cal(F)(E \, c)$ \
+$cal(F)$(#tt("L.DECON");(#tt("TRANSB");$\, E$)$\, c$) \= $cal(F)(E \, c)$ \
+$cal(F)$(#tt("L.DECON");(#tt("TRANSU");$\, E$)$\, c$) \= $cal(F)(E \, c)$ \
+$cal(F)$(#tt("L.DECON");(#tt("VARIABLE");$\, E$)$\, c$) \= $cal(F)$(#tt("L.SELECT");$(0\, E)\, c$)
 ]
 
 当然，#tt("L.DECON"); 不能应用于用“常量”构造子 #tt("CONSTANT"); 和 #tt("VARIABLEc"); 构造的值。
@@ -283,7 +283,7 @@ lambda 语言中用于异常处理的原语是 #tt("RAISE"); 和 #tt("HANDLE");�
 新处理器 #b[n]; 如果被调用，会先重新安装 #b[h];，然后对 #tt("HANDLE"); 表达式的第二个操作数 $B$ 求值，并以 #b[k]; 继续。
 
 #align(center)[
-$cal(F)$(#tt("L.HANDLE");($A \, B$)$\, c$) = \
+$cal(F)$(#tt("L.HANDLE");$(A \, B)\, c$) = \
 #tt("PRIMOP");(#tt("gethdlr");$\,$ \[ \]$\,$ \[#b[h];\]$\,$ \
 #tt("FIX");(\[(#b[k];$\,$ \[#b[x];\]$\, c$(#tt("VAR"); #b[x];))$\,$ \
 (#b[n];$\,$ \[#b[e];\]$\,$ #tt("PRIMOP");(#tt("sethdlr");$\,$ \[#tt("VAR"); #b[h];\]$\,$ \[ \]$\,$ \[ \
@@ -318,7 +318,7 @@ if a orelse b then foo() else goo()
 
 中，表达式 #tt("a orelse b"); 的 continuation 可以用文字描述为“如果值为真，就计算 foo()，否则计算 goo()，然后在 #b[if]; 表达式的上下文中继续”。通常，表达式的 continuation 是隐含的；然而，原语 #tt("callcc"); 允许程序员捕获并使用这些 continuation。
 
-#tt("callcc");（call-with-current-continuation）运算符接收一个函数作为参数，并把它应用于当前 continuation。类型为 α 的表达式的 continuation 具有类型 $α$ #it[cont];，并且是一个一等对象。为了捕获上面描述的 #tt("a orelse b"); 的 continuation，可以写：
+#tt("callcc");（call-with-current-continuation）运算符接收一个函数作为参数，并把它应用于当前 continuation。类型为 $α$ 的表达式的 continuation 具有类型 $α$ #it[cont];，并且是一个一等对象。为了捕获上面描述的 #tt("a orelse b"); 的 continuation，可以写：
 
 ```sml
 if callcc(fn k => a orelse b) then foo() else goo
@@ -368,7 +368,7 @@ $cal(F)_("naive")$(#tt("L.APP");(#tt("L.PRIM L.throw");$\, E$)$\, c$) = \
 $cal(F)$($E \, λ k \.$#tt("FIX");(\[(#b[f];$\,$ \[#b[x];$\,$ #b[j];\]$\,$ #tt("APP");($k \,$ \[#tt("VAR"); #b[x];\]))\]$\, c$(#tt("VAR"); #b[f];)))
 ]
 
-#tt("callcc"); 表达式的上下文 $c$ 被抽象为一个函数 #b[k];($x$)，它只是对 continuation 表达式 $c$($x$) 求值。然后 #tt("callcc"); 的参数 $F$ 被应用于 (#b[k];$\,$ #b[k];)。第一个 #b[k]; 是 $F$ 的“参数”，第二个是 $F$ 的“continuation”；因此，如果 $F$ 只是返回，那么 #b[k]; 将是 continuation；如果 $F$ 向它的参数抛出，那么 #b[k]; 也将是 continuation。#tt("callcc"); 有意思的用法涉及 $F$ 把 #b[k]; 保存在某个数据结构中，或者把它传给另一个函数。
+#tt("callcc"); 表达式的上下文 $c$ 被抽象为一个函数 #b[k];$(x)$，它只是对 continuation 表达式 $c(x)$ 求值。然后 #tt("callcc"); 的参数 $F$ 被应用于 (#b[k];$\,$ #b[k];)。第一个 #b[k]; 是 $F$ 的“参数”，第二个是 $F$ 的“continuation”；因此，如果 $F$ 只是返回，那么 #b[k]; 将是 continuation；如果 $F$ 向它的参数抛出，那么 #b[k]; 也将是 continuation。#tt("callcc"); 有意思的用法涉及 $F$ 把 #b[k]; 保存在某个数据结构中，或者把它传给另一个函数。
 
 然后，#tt("throw"); $E thin A$ 只是把 $E$ 求值为一个 continuation 变量 $k$，并把 $k$ 应用于求值后的 $A$。这个定义中的 #tt("FIX"); 只是为了表达 ML 中柯里化的 #tt("throw"); 运算符。
 

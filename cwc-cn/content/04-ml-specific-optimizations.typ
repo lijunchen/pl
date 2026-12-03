@@ -22,7 +22,7 @@ type t = {name: string, number: int}
 type 'a r = {name: string, number: 'a}
 ```
 
-所以 $t$ = #it[int]; $r$。类似地，#tt("type s = real r"); 是一个记录类型，其每个元素包含一个字符串和一个实数。（ML 新手应注意，类型构造子的参数放在构造子#it[之前];，而不是之后！）
+所以 $t =$ #it[int]; $r$。类似地，#tt("type s = real r"); 是一个记录类型，其每个元素包含一个字符串和一个实数。（ML 新手应注意，类型构造子的参数放在构造子#it[之前];，而不是之后！）
 
 由于 ML 程序只能在所有字段名都已知的上下文中访问记录字段，实现可以把记录表示为简单的 $n$ 元组。在我们的实现中，我们选择按字母顺序从零开始给字段编号，所以（在这个例子中）#tt("name"); 是字段 0，#tt("number"); 是字段 1。按字母排序是必要的，因为在使用该记录类型的表达式中，字段名可能以任意顺序出现。可以设想，各字段在存储中都是连续的。
 
@@ -41,7 +41,7 @@ fun printname {name=s, number=n} = output(std_out, s)
 不交并类型在 ML 中称为“数据类型”，在源语言中由一组可以应用于值的构造子表示，例如，
 
 ```sml
-type posint = int (* positive integers *)
+type posint = int (* 正整数 *)
 datatype money = COIN of posint | BILL of posint
                | CHECK of {amount:real, from: string}
 datatype color = RED | BLUE | GREEN | YELLOW
@@ -57,7 +57,7 @@ datatype gen = A | B | C | D of int | E of real
 #tt("money"); 类型的值要么是带一个整数值的 “coin”，要么是带一个整数值的 “bill”，要么是带一个由实数和字符串组成的值的 “check”。程序可以检查一笔 #tt("money"); 看应用了哪个构造子，并可以取出构造子所携带的相关值。这在 ML 中是用“模式匹配”来完成的：
 
 ```sml
-val evaluate = (* calculate value of a piece of money *)
+val evaluate = (* 计算一笔钱的金额 *)
      fn COIN c => c
       | BILL b => b * 100
       | CHECK{amount=r, from="Joe Deadbeat"} = floor(r*50)
@@ -159,7 +159,7 @@ datatype c = D | E of pair
 
 #b[Constant（常量）：]; 表示常量数据构造子的一个非装箱整数。任一数据类型的常量构造子从零开始连续编号。
 
-#b[Transparent（透明）：]; 在只有一个构造子的数据类型中，携带值的构造子根本不需要表示；$c$($v$) 将与 $v$ 具有相同的表示。
+#b[Transparent（透明）：]; 在只有一个构造子的数据类型中，携带值的构造子根本不需要表示；$c(v)$ 将与 $v$ 具有相同的表示。
 
 #b[TransB：]; 透明装箱：在没有其他携带值构造子的数据类型中，已知应用于总是装箱类型的携带值构造子可以是透明的（如果使用假设 1）。
 
@@ -237,7 +237,7 @@ fun member(x, a::rest) = x=a orelse member(x,rest)
   | member(x, nil) = false
 ```
 
-这是一个多态函数（类型为 $α × α$ list $→$ bool），$x$ 的类型在编译时无法知道。不过，类型检查规则会保证 α 不能是函数类型或包含函数类型的数据结构。
+这是一个多态函数（类型为 $α × α "list" → "bool"$），$x$ 的类型在编译时无法知道。不过，类型检查规则会保证 $α$ 不能是函数类型或包含函数类型的数据结构。
 
 然而，在某些情况下，类型是已知的：
 
@@ -277,7 +277,7 @@ fun eqtree(LEAF i, LEAF j) = Integer.=(i,j)
 
 我们现在描述一种 “mini-ML” 语言，Standard ML 程序可以被翻译为这种语言。这一翻译会显著简化程序，并包含本章前面描述的所有优化。
 
-mini-ML 是一种无类型语言；不过，任何 mini-ML 程序原则上都可以嵌入到参数多态（二阶）lambda 演算 \[75\] 中。mini-ML 程序不能作为 ML 程序进行类型检查，原因有二：mini-ML 没有 #tt("let"); 表达式，而 ML 的参数化模块（函子）被编码为 mini-ML 的普通函数。
+mini-ML 是一种无类型语言；不过，任何 mini-ML 程序原则上都可以嵌入到参数多态（二阶）λ 演算 \[75\] 中。mini-ML 程序不能作为 ML 程序进行类型检查，原因有二：mini-ML 没有 #tt("let"); 表达式，而 ML 的参数化模块（函子）被编码为 mini-ML 的普通函数。
 
 mini-ML 的数据类型是 Standard ML 的一个子集：
 
@@ -285,7 +285,7 @@ mini-ML 的数据类型是 Standard ML 的一个子集：
 
 - 带构造子的数据类型，与 Standard ML 中一样；
 
-- $n$ 元组，$n ≥$ 0；
+- $n$ 元组，$n ≥ 0$；
 
 - 可变数组；
 
@@ -372,7 +372,7 @@ fn xyz => (fn x => (fn y => (fn z => M)
 
 其中 \#$i$ 是选取 $n$ 元组第 $i$ 个字段的运算符。
 
-在 Standard ML 中，创建指向存储的可变引用的 #tt("ref"); 运算符被当作构造子；表达式中使用 #tt("ref"); 会创建一个 ref 单元，模式中使用 #tt("ref"); 则会取出其内容。内容的修改由赋值运算符（#tt(":=");）完成。在 mini-ML 中，我们放弃了 #tt("ref"); 是构造子的假象，引入了两个新的原始函数：#tt("makeref");($x$) 用于创建一个 ref 并把它初始化为 $x$，读取运算符（写作感叹号 #tt("!");）用于取出其内容。赋值运算符不变。
+在 Standard ML 中，创建指向存储的可变引用的 #tt("ref"); 运算符被当作构造子；表达式中使用 #tt("ref"); 会创建一个 ref 单元，模式中使用 #tt("ref"); 则会取出其内容。内容的修改由赋值运算符（#tt(":=");）完成。在 mini-ML 中，我们放弃了 #tt("ref"); 是构造子的假象，引入了两个新的原始函数：#tt("makeref");$(x)$ 用于创建一个 ref 并把它初始化为 $x$，读取运算符（写作感叹号 #tt("!");）用于取出其内容。赋值运算符不变。
 
 mini-ML 中的异常处理比 Standard ML 中简单。ML 中的异常处理器是对 #it[exn];（异常）类型的模式匹配；在 mini-ML 中，处理器只是一个以 #it[exn]; 为参数的函数。决策树被用来简化异常模式匹配，正如对 #tt("fn"); 和 #tt("case"); 表达式一样。
 
@@ -424,11 +424,11 @@ val D = J
 
 - 异常的 #tt("RAISE");（抛出）；
 
-- 在异常 #tt("HANDLE");r（处理器）作用域中对表达式求值；
+- 在异常处理器（#tt("HANDLE");）的作用域中对表达式求值；
 
 - 一个原始运算符（#tt("PRIM");）。
 
-lambda 语言并不真的是 lambda 演算：它是一种带有隐含状态的按值调用语言。副作用隐藏在 #tt("primop"); 中，这些原始操作与 CPS 语言的大致相同，包括诸如对存储的赋值（#tt(":=");）之类的操作。
+lambda 语言并不真的是 λ 演算：它是一种带有隐含状态的按值调用语言。副作用隐藏在 #tt("primop"); 中，这些原始操作与 CPS 语言的大致相同，包括诸如对存储的赋值（#tt(":=");）之类的操作。
 
 #figure(
   [

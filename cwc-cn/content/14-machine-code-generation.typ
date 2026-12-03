@@ -97,7 +97,7 @@ record([(r2, SELp(0, OFFp 0)),  #a
 
 ML 变量存在 A 寄存器中，#b[select];（读取）和 #b[jump]; 等操作自然只需一条 68020 指令。要做算术运算，则必须先把一个操作数移到 D 寄存器，执行运算（另一个源操作数可以是 A 寄存器），再把结果移回 A 寄存器，开销相当大。此外，ML 的语义要求算术溢出时触发中断，而 68020 没有自动触发中断的机制。因此，每条需要检测溢出的算术指令之后，都要执行一条 #b[trapv];（溢出时引发陷阱）。操作数来回移动，加上额外的溢出检测指令，以及所有处理器都需要的整数低位标记的去除和插入，使得这台处理器的算术运算代价很高。
 
-堆上限寄存器使用“自然”的表示，即堆末端减 4096，#it[不再];用 #it[maxint]; 减去该值。检查时先比较 dataptr 与上限寄存器，再在结果为负时引发陷阱。这两条指令都很短（16 位），执行也快。
+堆上限寄存器使用“自然”的表示，即堆末端减 4096，而#it[不是];用 #it[maxint]; 减去该值。检查时先比较 dataptr 与上限寄存器，再在结果为负时引发陷阱。这两条指令都很短（16 位），执行也快。
 
 专用寄存器分配器或良好的窥孔优化器可以减少 A、D 寄存器间的数据搬移，但我们尚未尝试。
 
@@ -291,29 +291,29 @@ end
   [
 ```sml
         # dataptr=r12, datalimit=r13
-        .word  0b1111110  # bit mask indicating live registers
-        .word  f-L0       # offset to beginning of code string
+        .word  0b1111110  # 位掩码，指明哪些寄存器是活的
+        .word  f-L0       # 到代码串开头的偏移
 f:      # clos=r1, l=r2, k0=r3, k1=r4, k2=r5, k3=r6
-        r0 = r12+r13      # will overflow on heap exhaustion
-        r7 = r2 & 1       # bitwise and to test boxity of l
-        if r7<>0 goto L1  # branch away if nil
+        r0 = r12+r13      # 堆耗尽时会溢出
+        r7 = r2 & 1       # 按位与，测试 l 是否装箱
+        if r7<>0 goto L1  # 若为 nil 则跳走
         r8 = M[r2+0]      # a=r8
-        r2 = M[r2+4]      # r=r2  (targeting for variable r)
+        r2 = M[r2+4]      # r=r2（为变量 r 定向）
         if r8<>0 goto L2  # if ieql(0, a)
-        M[r12] = 33       # store tag for a pair
-        M[r12+4] = r3     # store first word of pair
-        M[r12+8] = r4     # store second word of pair
+        M[r12] = 33       # 存入序对的标记
+        M[r12+4] = r3     # 存入序对的第一个字
+        M[r12+8] = r4     # 存入序对的第二个字
         r4 = r12+4        # h1=r4
-        r12 = r12+12      # adjust dataptr
+        r12 = r12+12      # 调整 dataptr
         r3 = h0           # h0=r3
         goto f
 L2:     goto f
-L1:     r2 = 0            # first argument of k0
-        jump r3           # invoke k0
-        .word 0b1111000   # register mask for h0
-        .word h0-L0       # offset to beginning of code string
+L1:     r2 = 0            # k0 的第一个参数
+        jump r3           # 调用 k0
+        .word 0b1111000   # h0 的寄存器掩码
+        .word h0-L0       # 到代码串开头的偏移
 h0:     # n=r2, h1=r4, k2'=r5, k3'=r6
-        r0 = r12+r13      # will overflow on heap exhaustion
+        r0 = r12+r13      # 堆耗尽时会溢出
         r3 = M[r4+0]      # k0'=r3
         r4 = M[r4+4]      # k1'=r4
         r2 = r2+2         # n'=r2
