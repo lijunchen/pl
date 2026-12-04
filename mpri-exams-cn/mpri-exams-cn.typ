@@ -73,3 +73,4 @@
 #include "content/partiel-2020-2021.typ"
 #include "content/intermediaire-2020-2021.typ"
 #include "content/final-2020-2021.typ"
+#include "content/partiel-2021-2022.typ"
