@@ -3,15 +3,15 @@
 // 第 5 章（第 1 部分：5.1–5.3 节，原书 pp. 209–226 / PDF pp. 235–252）矢量插图。
 
 // 节点排版辅助函数（带 ch05-p1- 前缀以避免合并冲突）。
-#let ch05-p1-nt(s) = text(font: ("Liberation Sans", "DejaVu Sans"), style: "oblique", size: 8.4pt, s)
-#let ch05-p1-tm(s) = text(font: "DejaVu Sans Mono", size: 8.2pt, s)
+#let _ch05-p1-nt(s) = text(font: ("Liberation Sans", "DejaVu Sans"), style: "oblique", size: 8.4pt, s)
+#let _ch05-p1-tm(s) = text(font: "DejaVu Sans Mono", size: 8.2pt, s)
 
 // 5.2 节边注图 1：a[i,j] 的近源 AST（PDF p.238）。
 #let ch05-p1-mfig-near-ast = diagram(128, 56, width: 36%, {
-  label(64, 12, ch05-p1-tm("subscript"))
-  label(24, 44, ch05-p1-tm("a"))
-  label(64, 44, ch05-p1-tm("i"))
-  label(104, 44, ch05-p1-tm("j"))
+  label(64, 12, _ch05-p1-tm("subscript"))
+  label(24, 44, _ch05-p1-tm("a"))
+  label(64, 44, _ch05-p1-tm("i"))
+  label(104, 44, _ch05-p1-tm("j"))
   arrow((54, 19), (28, 37), pen: 0.6pt, size: 3.5)
   arrow((64, 20), (64, 37), pen: 0.6pt, size: 3.5)
   arrow((74, 19), (100, 37), pen: 0.6pt, size: 3.5)
@@ -20,42 +20,42 @@
 // 5.2 节边注图 2：a[i,j] 的低层树（PDF p.238）。
 #let ch05-p1-mfig-low-tree = diagram(176, 170, width: 49%, {
   // 第 0 层
-  label(132, 12, ch05-p1-tm("load"))
+  label(132, 12, _ch05-p1-tm("load"))
   // 第 1 层
-  label(132, 36, ch05-p1-tm("+"))
+  label(132, 36, _ch05-p1-tm("+"))
   arrow((132, 19), (132, 29), pen: 0.6pt, size: 3.5)
 
   // 第 2 层
-  label(106, 60, ch05-p1-tm("×"))
-  label(158, 60, ch05-p1-tm("@a"))
+  label(106, 60, _ch05-p1-tm("×"))
+  label(158, 60, _ch05-p1-tm("@a"))
   arrow((126, 41), (111, 54), pen: 0.6pt, size: 3.5)
   arrow((138, 41), (153, 54), pen: 0.6pt, size: 3.5)
 
   // 第 3 层
-  label(80, 84, ch05-p1-tm("+"))
-  label(132, 84, ch05-p1-tm("4"))
+  label(80, 84, _ch05-p1-tm("+"))
+  label(132, 84, _ch05-p1-tm("4"))
   arrow((100, 65), (85, 78), pen: 0.6pt, size: 3.5)
   arrow((112, 65), (127, 78), pen: 0.6pt, size: 3.5)
 
   // 第 4 层
-  label(56, 108, ch05-p1-tm("×"))
-  label(118, 108, ch05-p1-tm("-"))
+  label(56, 108, _ch05-p1-tm("×"))
+  label(118, 108, _ch05-p1-tm("-"))
   arrow((74, 89), (61, 102), pen: 0.6pt, size: 3.5)
   arrow((86, 89), (112, 102), pen: 0.6pt, size: 3.5)
 
   // 第 5 层
-  label(36, 132, ch05-p1-tm("-"))
-  label(78, 132, ch05-p1-tm("10"))
-  label(104, 132, ch05-p1-tm[r#sub[j]])
-  label(134, 132, ch05-p1-tm("1"))
+  label(36, 132, _ch05-p1-tm("-"))
+  label(78, 132, _ch05-p1-tm("10"))
+  label(104, 132, _ch05-p1-tm[r#sub[j]])
+  label(134, 132, _ch05-p1-tm("1"))
   arrow((51, 113), (40, 126), pen: 0.6pt, size: 3.5)
   arrow((61, 113), (73, 126), pen: 0.6pt, size: 3.5)
   arrow((114, 113), (106, 125), pen: 0.6pt, size: 3.5)
   arrow((122, 113), (131, 125), pen: 0.6pt, size: 3.5)
 
   // 第 6 层
-  label(18, 156, ch05-p1-tm[r#sub[i]])
-  label(54, 156, ch05-p1-tm("1"))
+  label(18, 156, _ch05-p1-tm[r#sub[i]])
+  label(54, 156, _ch05-p1-tm("1"))
   arrow((32, 137), (21, 149), pen: 0.6pt, size: 3.5)
   arrow((40, 137), (51, 149), pen: 0.6pt, size: 3.5)
 })
@@ -63,32 +63,32 @@
 // 图 5.3(a)：左递归文法下 "175" 的语法树（PDF p.242）。
 #let ch05-p1-fig-5-3-a = diagram(136, 130, width: 75%, {
   // 第 0 层
-  label(80, 12, ch05-p1-nt("Number"))
+  label(80, 12, _ch05-p1-nt("Number"))
   // 第 1 层
-  label(80, 40, ch05-p1-nt("DList"))
+  label(80, 40, _ch05-p1-nt("DList"))
   arrow((80, 19), (80, 33), pen: 0.6pt, size: 3.5)
   // 第 2 层
-  label(52, 68, ch05-p1-nt("DList"))
-  label(108, 68, ch05-p1-tm("digit"))
-  label(108, 80, ch05-p1-tm("'5'"))
+  label(52, 68, _ch05-p1-nt("DList"))
+  label(108, 68, _ch05-p1-tm("digit"))
+  label(108, 80, _ch05-p1-tm("'5'"))
   arrow((74, 46), (56, 61), pen: 0.6pt, size: 3.5)
   arrow((86, 46), (104, 61), pen: 0.6pt, size: 3.5)
   // 第 3 层
-  label(28, 104, ch05-p1-tm("digit"))
-  label(28, 116, ch05-p1-tm("'1'"))
-  label(76, 104, ch05-p1-tm("digit"))
-  label(76, 116, ch05-p1-tm("'7'"))
+  label(28, 104, _ch05-p1-tm("digit"))
+  label(28, 116, _ch05-p1-tm("'1'"))
+  label(76, 104, _ch05-p1-tm("digit"))
+  label(76, 116, _ch05-p1-tm("'7'"))
   arrow((47, 74), (32, 96), pen: 0.6pt, size: 3.5)
   arrow((57, 74), (72, 96), pen: 0.6pt, size: 3.5)
 })
 
 // 5.3.2 节边注图：a - 2 × b 的 AST（PDF p.244）。
 #let ch05-p1-mfig-ast-expr = diagram(108, 80, width: 31%, {
-  label(44, 12, ch05-p1-tm("-"))
-  label(22, 40, ch05-p1-tm("a"))
-  label(66, 40, ch05-p1-tm("×"))
-  label(46, 68, ch05-p1-tm("2"))
-  label(86, 68, ch05-p1-tm("b"))
+  label(44, 12, _ch05-p1-tm("-"))
+  label(22, 40, _ch05-p1-tm("a"))
+  label(66, 40, _ch05-p1-tm("×"))
+  label(46, 68, _ch05-p1-tm("2"))
+  label(86, 68, _ch05-p1-tm("b"))
   arrow((39, 17), (25, 34), pen: 0.6pt, size: 3.5)
   arrow((49, 17), (63, 34), pen: 0.6pt, size: 3.5)
   arrow((62, 45), (49, 62), pen: 0.6pt, size: 3.5)
@@ -97,13 +97,13 @@
 
 // 5.3.3 节边注图：嵌套 if 语句的 AST（PDF p.250）。
 #let ch05-p1-mfig-ast-if = diagram(132, 84, width: 37%, {
-  label(66, 12, ch05-p1-tm("if"))
-  label(24, 42, ch05-p1-tm[e#sub[1]])
-  label(66, 42, ch05-p1-tm("if"))
-  label(108, 42, ch05-p1-tm("null"))
-  label(34, 72, ch05-p1-tm[e#sub[2]])
-  label(66, 72, ch05-p1-tm[s#sub[1]])
-  label(98, 72, ch05-p1-tm[s#sub[2]])
+  label(66, 12, _ch05-p1-tm("if"))
+  label(24, 42, _ch05-p1-tm[e#sub[1]])
+  label(66, 42, _ch05-p1-tm("if"))
+  label(108, 42, _ch05-p1-tm("null"))
+  label(34, 72, _ch05-p1-tm[e#sub[2]])
+  label(66, 72, _ch05-p1-tm[s#sub[1]])
+  label(98, 72, _ch05-p1-tm[s#sub[2]])
   arrow((59, 17), (28, 35), pen: 0.6pt, size: 3.5)
   arrow((66, 19), (66, 35), pen: 0.6pt, size: 3.5)
   arrow((73, 17), (103, 35), pen: 0.6pt, size: 3.5)
@@ -311,13 +311,13 @@
 }
 
 // 辅助宏：在 diagram() 画布内居中绘制带斜杠的 b 空格符号。
-#let ch05-p3-blank-at(cx, cy) = {
+#let _ch05-p3-blank-at(cx, cy) = {
   label(cx, cy, text(font: "DejaVu Sans Mono", size: 8pt)[b])
   segment((cx - 3.2, cy + 3.4), (cx + 3.2, cy - 3.4), pen: 0.55pt)
 }
 
 // 辅助宏：示意图中的眼睛图标（图 5.15）。
-#let ch05-p3-eye(cx, cy, dir: "down") = {
+#let _ch05-p3-eye(cx, cy, dir: "down") = {
   let to-pt(p) = p.map(x => x * 1pt)
   if dir == "down" {
     segment((cx, cy - 5), (cx - 9, cy + 4.5), pen: 0.65pt)
@@ -382,7 +382,7 @@
 // 图 5.15：地址空间的不同视图（p. 281 / 原书 p. 255）
 #let ch05-p3-fig-5-15 = diagram(436, 188, width: 96%, {
   // 顶部：编译器视图
-  ch05-p3-eye(96, 12, dir: "down")
+  _ch05-p3-eye(96, 12, dir: "down")
   label(136, 12, text(size: 8.2pt)[编译器视图])
 
   // 四个虚拟地址空间
@@ -413,7 +413,7 @@
   label(396, 62, align(center, text(size: 8.2pt)[虚拟\ 地址\ 空间]))
 
   // 右中：操作系统视图
-  ch05-p3-eye(366, 108, dir: "left")
+  _ch05-p3-eye(366, 108, dir: "left")
   label(404, 108, align(center, text(size: 8.2pt)[操作系统\ 视图]))
 
   // 物理地址空间条
@@ -434,7 +434,7 @@
   label(336, 159, text(size: 7.8pt, style: "italic")[高地址])
 
   // 底部：硬件视图
-  ch05-p3-eye(176, 176, dir: "up")
+  _ch05-p3-eye(176, 176, dir: "up")
   label(212, 176, text(size: 8.2pt)[硬件视图])
 
   // 映射箭头
@@ -570,7 +570,7 @@
     let cx = lx + (i + 0.5) * cw
     let cy = y0 + ch / 2
     if chv == "BLANK" {
-      ch05-p3-blank-at(cx, cy)
+      _ch05-p3-blank-at(cx, cy)
     } else if chv != "" {
       label(cx, cy, text(font: "DejaVu Sans Mono", size: 7.8pt, chv))
     }
@@ -590,7 +590,7 @@
     let cx = rx + (i + 0.5) * cw
     let cy = y0 + ch / 2
     if chv == "BLANK" {
-      ch05-p3-blank-at(cx, cy)
+      _ch05-p3-blank-at(cx, cy)
     } else {
       label(cx, cy, text(font: "DejaVu Sans Mono", size: 7.8pt, chv))
     }
@@ -601,7 +601,7 @@
 })
 
 // 辅助函数：右侧对齐字段标签（用于对象记录图）。
-#let ch05-p3-field-label(right-x, cy, body) = {
+#let _ch05-p3-field-label(right-x, cy, body) = {
   at(right-x - 56, cy - 8, box(width: 56pt, height: 16pt, align(right + horizon, body)))
 }
 
@@ -625,7 +625,7 @@
     text(font: "DejaVu Sans Mono", size: 7.6pt)[c:],
   )
   for (i, f) in fields.enumerate() {
-    ch05-p3-field-label(sx - 4, sy + (i + 0.5) * sh, f)
+    _ch05-p3-field-label(sx - 4, sy + (i + 0.5) * sh, f)
   }
 
   // 方法向量表
@@ -673,7 +673,7 @@
       text(font: "DejaVu Sans Mono", size: 7.6pt)[c:],
     )
     for (i, f) in fields.enumerate() {
-      ch05-p3-field-label(sx - 4, sy + (i + 0.5) * sh, f)
+      _ch05-p3-field-label(sx - 4, sy + (i + 0.5) * sh, f)
     }
     label(sx + sw / 2, sy + 0.5 * sh, circle(radius: 1.8pt, fill: black))
     label(sx + sw / 2, sy + 1.5 * sh, circle(radius: 1.8pt, fill: black))
@@ -701,7 +701,7 @@
     text(size: 7.6pt, style: "italic")[others],
   )
   for (i, f) in cfields.enumerate() {
-    ch05-p3-field-label(cx - 4, cy + (i + 0.5) * sh, f)
+    _ch05-p3-field-label(cx - 4, cy + (i + 0.5) * sh, f)
   }
   for r in range(4) {
     label(cx + sw / 2, cy + (r + 0.5) * sh, circle(radius: 1.8pt, fill: black))
@@ -777,7 +777,7 @@
     text(font: "DejaVu Sans Mono", size: 7.4pt)[h:],
   )
   for (i, lb) in labels.enumerate() {
-    ch05-p3-field-label(sx - 4, sy + (i + 0.5) * sh, lb)
+    _ch05-p3-field-label(sx - 4, sy + (i + 0.5) * sh, lb)
   }
 
   // α 的方法向量

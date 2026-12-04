@@ -247,7 +247,7 @@
 ], [
   + 经验丰富的程序员往往确信自己绝不会写出无用或不可达的代码。第 8 章中的哪些变换可能会制造出无用代码？
 
-    #margin-note[#b[提示：]写出访问按 `A[1:N,1:M]` 声明的数组元素 `A[i,j]` 的代码。]
+    #margin-note[提示：写出访问按 `A[1:N,1:M]` 声明的数组元素 `A[i,j]` 的代码。]
   + 编译器或链接器如何检测并消除不可达的过程？采用你的技术能够带来哪些收益？
 ])
 
@@ -1208,7 +1208,7 @@ OSR 建立在 Tarjan 的强连通区域查找算法之上。如图 10.13 所示�
       (3, [$n."Low" arrow.l "min"(n."Low", o."Low")$]),
       (2, [*if* $o."Num" < n."Num"$ *and*]),
       (3, [$o$ 在栈中 *then*]),
-      (3, [$n."Low" arrow.l "min"(n."Low", o."Num")$]),
+      (4, [$n."Low" arrow.l "min"(n."Low", o."Num")$]),
       (1, [*if* $n."Low" = n."Num"$ *then*]),
       (2, [$"SCC" arrow.l emptyset$]),
       (2, [*repeat until* $x = n$ *do*]),
@@ -1231,7 +1231,7 @@ OSR 建立在 Tarjan 的强连通区域查找算法之上。如图 10.13 所示�
       (1, [*for each* 节点 $n in N$ *do*]),
       (2, [*if* $n$ 不是诱导变量的]),
       (3, [有效更新 *then*]),
-      (3, [$"IsIV" arrow.l "false"$]),
+      (4, [$"IsIV" arrow.l "false"$]),
       (1, [*if* $"IsIV"$ *then*]),
       (2, [$"header" arrow.l N$ 中具有]),
       (3, [最小 RPO 编号的 $n$]),
@@ -1291,7 +1291,7 @@ OSR 建立在 Tarjan 的强连通区域查找算法之上。如图 10.13 所示�
       (5, [$bold("Reduce")(italic("op"), o, italic("rc"))$]),
       (3, [*else if* $italic("op")$ 为 $times$ *or*]),
       (4, [$"newDef"."op"$ 为 $phi$ *then*]),
-      (4, [用 $bold("Apply")(italic("op"), o, italic("rc"))$ 替换 $o$]),
+      (5, [用 $bold("Apply")(italic("op"), o, italic("rc"))$ 替换 $o$]),
       (1, [*return* $"result"$]),
     )
   ],
@@ -1302,10 +1302,10 @@ OSR 建立在 Tarjan 的强连通区域查找算法之上。如图 10.13 所示�
       (1, [*if* $"result"$ 为“未找到” *then*]),
       (2, [*if* $italic("o1")$ 是诱导变量 *and*]),
       (3, [$italic("o2")$ 是区域常量 *then*]),
-      (3, [$"result" arrow.l bold("Reduce")(italic("op"), italic("o1"), italic("o2"))$]),
+      (4, [$"result" arrow.l bold("Reduce")(italic("op"), italic("o1"), italic("o2"))$]),
       (2, [*else if* $italic("o2")$ 是诱导变量 *and*]),
       (3, [$italic("o1")$ 是区域常量 *then*]),
-      (3, [$"result" arrow.l bold("Reduce")(italic("op"), italic("o2"), italic("o1"))$]),
+      (4, [$"result" arrow.l bold("Reduce")(italic("op"), italic("o2"), italic("o1"))$]),
       (2, [*else*]),
       (3, [$"result" arrow.l bold("NewName()")$]),
       (3, [$bold("Insert")(italic("op"), italic("o1"), italic("o2"), "result")$]),

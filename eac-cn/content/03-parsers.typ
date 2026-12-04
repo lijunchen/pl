@@ -582,7 +582,7 @@
 
 经典表达式文法在配合自顶向下最左语法分析器使用时存在多个问题。其中或许最棘手的问题源于它使用了#it[左递归];（left recursion）——也就是说，它包含形如 $italic("Expr") arrow.r italic("Expr") med #tt("+") med italic("Term")$ 这样右部以左部非终结符本身开头的产生式。
 
-#margin-term([左递归（Left recursion）], [对于某个 $A in italic("NT")$ 与 $beta in (T union italic("NT"))^star$，若存在推导 $A scripts(arrow.r)^+ A beta$，则称该上下文无关文法是#it[左递归];的。也就是说，经过一步或多步推导，该文法能从 $A$ 推导出以 $A$ 开头的句型。在单步推导中发生的称为#it[直接左递归];（direct left recursion）；需要多步推导才发生的称为#it[间接左递归];（indirect left recursion）。])
+#margin-term([左递归（Left recursion）], [对于某个 $A in italic("NT")$ 与 $beta in (T union italic("NT"))^*$，若存在推导 $A scripts(arrow.r)^+ A beta$，则称该上下文无关文法是#it[左递归];的。也就是说，经过一步或多步推导，该文法能从 $A$ 推导出以 $A$ 开头的句型。在单步推导中发生的称为#it[直接左递归];（direct left recursion）；需要多步推导才发生的称为#it[间接左递归];（indirect left recursion）。])
 
 设想若图 3.3 的自顶向下语法分析器始终按产生式在文法中出现的先后顺序来应用规则，它在输入 `a + b × c` 上的头几步动作将会是：
 
@@ -601,7 +601,7 @@
 
 分析器从 #it[Expr] 开始并试图匹配 `a`。它应用规则 1，在边缘上生成句型 #it[Expr] `+` #it[Term]。此刻，它面临的依然是非终结符 #it[Expr] 和输入单词 `a`。出于一致选择，它再次应用规则 1 将 #it[Expr] 替换为 #it[Expr] `+` #it[Term]，结果面对的仍然是非终结符 #it[Expr] 与输入单词 `a`。对于这一文法和一致选择，语法分析器会无休止地扩展边缘下去。根本问题在于，用 #it[Expr] `+` #it[Term] 进行展开永远无法生成前导终结符。
 
-#margin-term([右递归（Right recursion）], [对于某个 $A in italic("NT")$ 与 $beta in (T union italic("NT"))^star$，若存在推导 $A scripts(arrow.r)^+ beta A$，则称该上下文无关文法是#it[右递归];的。])
+#margin-term([右递归（Right recursion）], [对于某个 $A in italic("NT")$ 与 $beta in (T union italic("NT"))^*$，若存在推导 $A scripts(arrow.r)^+ beta A$，则称该上下文无关文法是#it[右递归];的。])
 
 这一问题源自产生式 1 和 2 对左递归的使用，产生式 4 和 5 也存在同样的问题。使用左递归文法时，自顶向下语法分析器会无限扩展前沿，却不生成任何可供分析器匹配或拒绝的前导终结符。为解决这一问题，编译器编写者可以将左递归文法改写为仅使用#it[右递归];（right-recursion）的形式。
 
@@ -998,7 +998,7 @@ FOLLOW 集让语法分析器得以做出这一判断。如果前瞻符号 $l in 
 
 要对整个文法提取左公因子，我们必须系统地检查每一个非终结符，找出公共前缀并应用上述变换。例如在上面的模式中，我们还必须考虑对 $B$ 的右部继续提取左公因子，因为其中两个或更多的 $beta_i$ 可能仍共享某个前缀。当所有公共前缀都被消除后，这一过程便终止。
 
-提取左公因子往往能够消除回溯的需要。然而，有些上下文无关语言根本不存在任何无回溯文法，它们必须借助更通用的技术——例如下一节将要介绍的 LR(1) 语法分析器——来分析。练习 3.10 给出了一个没有无回溯文法但能由 LR(1) 语法分析器分析的语言示例。
+提取左公因子往往能够消除回溯的需要。然而，有些上下文无关语言根本不存在任何无回溯文法，它们必须借助更通用的技术——例如下一节将要介绍的 LR(1) 语法分析器——来分析。习题 3.10 给出了一个没有无回溯文法但能由 LR(1) 语法分析器分析的语言示例。
 
 给定任意上下文无关文法，编译器编写者都可以系统地消除左递归并提取公共前缀的左公因子。这些改造有可能得到一个无回溯文法；然而在一般情况下，判断一个任意上下文无关语言是否存在无回溯文法是#it[不可判定的];（undecidable）。
 
@@ -1013,13 +1013,13 @@ FOLLOW 集让语法分析器得以做出这一判断。如果前瞻符号 $l in 
     (1, [$"word" arrow.l "NextWord()"$;]),
     (1, [*if* (`Expr()`) *then*]),
     (2, [*if* (`word = eof`) *then*]),
-    (3, [报告成功;]),
+    (3, [报告成功]),
     (2, [*else* `Fail()`;]),
     (1, [*else* `Fail()`;]),
     none,
     (0, [`Fail()`]),
-    (1, [报告语法错误;]),
-    (1, [尝试错误恢复或退出;]),
+    (1, [报告语法错误]),
+    (1, [尝试错误恢复或退出]),
     none,
     (0, [`Expr()` `/*` $italic("Expr") arrow.r italic("Term") med italic("Expr")'$ `*/`]),
     (1, [*if* (`Term()`) *then*]),
@@ -1209,20 +1209,20 @@ FOLLOW 集让语法分析器得以做出这一判断。如果前瞻符号 $l in 
 自底向上语法分析器根据当前句型 $gamma_i$ 与文法，反复找出产生式 $A arrow.r beta$ 以及 $gamma_i$ 中的位置 $k$，使得将 $gamma_i$ 中结束于位置 $k$ 的子串 $beta$ 替换为 $A$ 后，恰好能得到推导中的前一步句型 $gamma_(i-1)$。
 
 #eac-fig("3.15", [简单的移进-归约语法分析器。], algo(
-  (0, [push $italic("INVALID")$ onto the stack]),
-  (0, [$italic("word") arrow.l italic("NextWord()")$]),
-  (0, [*repeat until* $(#it[top of stack] = S #b[ and ] italic("word") = mono("eof"))$ *do*]),
-  (1, [*if* the top of stack is a handle $A arrow.r beta$ *then*]),
+  (0, [将 $italic("INVALID")$ 压入栈中]),
+  (0, [$italic("word") arrow.l italic("NextWord")()$]),
+  (0, [*重复执行直到* $(#it[栈顶] = S #b[ 且 ] italic("word") = mono("eof"))$]),
+  (1, [*若* 栈顶为句柄 $A arrow.r beta$ *则*]),
   (2, [\/\/ 将 $beta$ 归约为 $A$]),
-  (2, [pop $|beta|$ symbols off the stack]),
-  (2, [push $A$ onto the stack]),
-  (1, [*else if* $(italic("word") != mono("eof"))$ *then*]),
+  (2, [从栈中弹出 $|beta|$ 个符号]),
+  (2, [将 $A$ 压入栈中]),
+  (1, [*否则若* $(italic("word") != mono("eof"))$ *则*]),
   (2, [\/\/ 将 `word` 移进栈中]),
-  (2, [push $italic("word")$ onto the stack]),
-  (2, [$italic("word") arrow.l italic("NextWord()")$]),
-  (1, [*else* \/\/ 语法分析器需要移进，但输入已耗尽]),
-  (2, [throw a syntax error]),
-  (0, [report success]),
+  (2, [将 $italic("word")$ 压入栈中]),
+  (2, [$italic("word") arrow.l italic("NextWord")()$]),
+  (1, [*否则* \/\/ 语法分析器需要移进，但输入已耗尽]),
+  (2, [抛出语法错误]),
+  (0, [报告成功]),
 ))
 
 序对 $chevron.l A arrow.r beta, k chevron.r$ 描述了从 $gamma_i$ 到 $gamma_(i-1)$ 的这一转换。我们称该序对为一个#it[句柄];（handle）。语法分析器在当前前沿上反复寻找句柄，并将 $beta$ 重写为 $A$。在基于无二义文法的合法推导中，对于所有 $0 < i <= n$，每个 $gamma_i$ 都应当恰有一个句柄。
@@ -1253,22 +1253,22 @@ FOLLOW 集让语法分析器得以做出这一判断。如果前瞻符号 $l in 
 在每一步中，移进-归约语法分析器都在已部分构造语法分析树的前沿上操作；按栈底到栈顶的顺序读取栈中内容，得到的正是推导中对应句型的一个前缀。由于每一个句型都出自某个最右推导，因此位于栈顶之后的未检视后缀完全由终结符组成。每当语法分析器需要更多右上下文时，只需调用词法分析器即可。
 
 #eac-fig("3.16", [骨架 LR(1) 语法分析器。], algo(
-  (0, [push $chevron.l italic("INVALID"), italic("INVALID") chevron.r$ onto the stack]),
-  (0, [push $chevron.l italic("start symbol"), s_0 chevron.r$ onto the stack]),
-  (0, [$italic("word") arrow.l italic("NextWord()")$]),
-  (0, [*while* $(#tt("true"))$ *do*]),
-  (1, [$italic("state") arrow.l #it[state from pair at top of stack]$]),
-  (1, [*if* $italic("Action")[italic("state"), italic("word")] =$ “#it[reduce] $A arrow.r beta$” *then*]),
-  (2, [pop $|beta|$ pairs from the stack]),
-  (2, [$italic("state") arrow.l #it[state from pair at top of stack]$]),
-  (2, [push $chevron.l A, italic("Goto")[italic("state"), A] chevron.r$ onto the stack]),
-  (1, [*else if* $italic("Action")[italic("state"), italic("word")] =$ “#it[shift] $s_i$” *then*]),
-  (2, [push $chevron.l italic("word"), s_i chevron.r$ onto the stack]),
-  (2, [$italic("word") arrow.l italic("NextWord()")$]),
-  (1, [*else if* $italic("Action")[italic("state"), italic("word")] =$ “#it[accept]” *and* $italic("word") = mono("eof")$]),
-  (2, [*then break*]),
-  (1, [*else* throw a syntax error]),
-  (0, [report success `/*` 执行了“accept”分支 `*/`]),
+  (0, [将 $chevron.l italic("INVALID"), italic("INVALID") chevron.r$ 压入栈中]),
+  (0, [将 $chevron.l italic("start symbol"), s_0 chevron.r$ 压入栈中]),
+  (0, [$italic("word") arrow.l italic("NextWord")()$]),
+  (0, [*当* $(#tt("true"))$ *执行*]),
+  (1, [$italic("state") arrow.l$ 栈顶序对中的状态]),
+  (1, [*若* $italic("Action")[italic("state"), italic("word")] =$ “#it[reduce] $A arrow.r beta$” *则*]),
+  (2, [从栈中弹出 $|beta|$ 个序对]),
+  (2, [$italic("state") arrow.l$ 栈顶序对中的状态]),
+  (2, [将 $chevron.l A, italic("Goto")[italic("state"), A] chevron.r$ 压入栈中]),
+  (1, [*否则若* $italic("Action")[italic("state"), italic("word")] =$ “#it[shift] $s_i$” *则*]),
+  (2, [将 $chevron.l italic("word"), s_i chevron.r$ 压入栈中]),
+  (2, [$italic("word") arrow.l italic("NextWord")()$]),
+  (1, [*否则若* $italic("Action")[italic("state"), italic("word")] =$ “#it[accept]” *且* $italic("word") = mono("eof")$]),
+  (2, [*则跳出循环*]),
+  (1, [*否则* 抛出语法错误]),
+  (0, [报告成功 `/*` 执行了“accept”分支 `*/`]),
 ))
 
 对于无二义文法而言，最右推导是唯一的。对于一大类无二义文法，仅凭 $gamma_i$（语法分析树的上前沿）以及对输入流有限长度的前瞻，就可以直接确定 $gamma_(i-1)$。换言之，给定前沿 $gamma_i$ 和有限的前瞻信息，语法分析器能够高效且确定地找出将 $gamma_i$ 归约为 $gamma_(i-1)$ 的句柄。
@@ -1308,7 +1308,7 @@ LR(1) 语法分析器正是此类识别句柄的移进-归约语法分析器的�
         [],
         table.cell(colspan: 3)[*Action 表*],
         table.cell(colspan: 2)[*Goto 表*],
-        [*State*], [#tt("eof")], [#underline(offset: 1.5pt, tt("("))], [#underline(offset: 1.5pt, tt(")"))], [#it[List]], [#it[Pair]],
+        [*状态*], [#tt("eof")], [#underline(offset: 1.5pt, tt("("))], [#underline(offset: 1.5pt, tt(")"))], [#it[List]], [#it[Pair]],
       ),
       [0], [], [s 3], [], [1], [2],
       [1], [acc], [s 3], [], [], [4],
@@ -1593,13 +1593,13 @@ LR 语法分析的关键在于 #it[Action] 表和 #it[Goto] 表的构造。这�
     [
       #algo(
         (0, [$italic("closure")(s)$]),
-        (1, [*while* $(s #it[ is still changing])$ *do*]),
-        (2, [*for each item* $[A arrow.r beta med bullet med C delta, mono("a")] in s$ *do*]),
+        (1, [*当* $(s #it[ 仍在变化])$ *执行*]),
+        (2, [*对每个项目* $[A arrow.r beta med bullet med C delta, mono("a")] in s$ *执行*]),
         (3, [$italic("lookahead") arrow.l delta mono("a")$]),
-        (3, [*for each production* $C arrow.r gamma in P$ *do*]),
-        (4, [*for each* $mono("b") in "FIRST"(italic("lookahead"))$ *do*]),
+        (3, [*对每条产生式* $C arrow.r gamma in P$ *执行*]),
+        (4, [*对每个* $mono("b") in "FIRST"(italic("lookahead"))$ *执行*]),
         (5, [$s arrow.l s union {[C arrow.r bullet med gamma, mono("b")]}$]),
-        (1, [*return* $s$]),
+        (1, [*返回* $s$]),
       )
       #v(0.4em)
       (a) `closure` 函数
@@ -1608,10 +1608,10 @@ LR 语法分析的关键在于 #it[Action] 表和 #it[Goto] 表的构造。这�
       #algo(
         (0, [$italic("goto")(s, x)$]),
         (1, [$t arrow.l emptyset$]),
-        (1, [*for each item* $i in s$ *do*]),
-        (2, [*if* $i$ *is* $[alpha arrow.r beta med bullet med x delta, mono("a")]$ *then*]),
+        (1, [*对每个项目* $i in s$ *执行*]),
+        (2, [*若* $i$ 为 $[alpha arrow.r beta med bullet med x delta, mono("a")]$ *则*]),
         (3, [$t arrow.l t union {[alpha arrow.r beta x med bullet med delta, mono("a")]}$]),
-        (1, [*return* $italic("closure")(t)$]),
+        (1, [*返回* $italic("closure")(t)$]),
       )
       #v(0.4em)
       (b) `goto` 函数
@@ -1644,18 +1644,18 @@ LR 语法分析的关键在于 #it[Action] 表和 #it[Goto] 表的构造。这�
 
 #eac-fig("3.23", [构造 LR(1) 规范项目集族的算法。], algo(
   (0, [$sans("CC")_0 arrow.l emptyset$]),
-  (0, [*for each* production of the form $italic("Goal") arrow.r alpha$ *do*]),
+  (0, [*对每条形如* $italic("Goal") arrow.r alpha$ 的产生式 *执行*]),
   (1, [$sans("CC")_0 arrow.l sans("CC")_0 union {[italic("Goal") arrow.r bullet med alpha, mono("eof")]}$]),
   (0, [$sans("CC")_0 arrow.l italic("closure")(sans("CC")_0)$]),
   (0, [$cal(C) thin cal(C) arrow.l { sans("CC")_0 }$]),
-  (0, [*while* $(#it[new sets are still being added to ] cal(C) thin cal(C))$ *do*]),
-  (1, [*for each* unmarked set $sans("CC")_i in cal(C) thin cal(C)$ *do*]),
-  (2, [mark $sans("CC")_i$ as processed]),
-  (2, [*for each* $x$ following a $bullet$ in an item in $sans("CC")_i$ *do*]),
+  (0, [*当* $(cal(C) thin cal(C) #it[ 中仍有新集合加入])$ *执行*]),
+  (1, [*对每个未标记集合* $sans("CC")_i in cal(C) thin cal(C)$ *执行*]),
+  (2, [将 $sans("CC")_i$ 标记为已处理]),
+  (2, [*对* $sans("CC")_i$ 中任一项目里紧跟在 $bullet$ 后的 *每个* $x$ *执行*]),
   (3, [$italic("temp") arrow.l italic("goto")(sans("CC")_i, x)$]),
-  (3, [*if* $italic("temp") in.not cal(C) thin cal(C)$ *then*]),
+  (3, [*若* $italic("temp") in.not cal(C) thin cal(C)$ *则*]),
   (4, [$cal(C) thin cal(C) arrow.l cal(C) thin cal(C) union { italic("temp") }$]),
-  (3, [record transition from $sans("CC")_i$ to $italic("temp")$ on $x$]),
+  (3, [记录在 $x$ 上从 $sans("CC")_i$ 到 $italic("temp")$ 的转移]),
 ))
 
 会找出 4 个包含“$bullet med underline(mono("("))$”的项目。针对其中每个项目，`goto` 将 $bullet$ 越过 #underline(offset: 1.5pt, tt("(")) 来创建一个新项目。这 4 个项目构成了新集合的核心——即最前面的四个项目。随后 `goto` 调用 `closure` 补全该集合。在此次构造中，该集合记为 $sans("CC")_3$：
@@ -1704,7 +1704,7 @@ LR 语法分析的关键在于 #it[Action] 表和 #it[Goto] 表的构造。这�
   [5], [$sans("CC")_13$], [$emptyset$], [$emptyset$], [$emptyset$], [$emptyset$], [$emptyset$],
 )))
 
-为了构建完整的规范项目集族，算法对集族中后续的每一个集合 $sans("CC")_i$ 重复这一过程。整个过程让人联想到子集构造算法（参见 2.6 节）。为确保算法对每个集合 $sans("CC")_i$ 仅处理一次，它采用了一种简单的标记方案：新集合创建时处于未标记状态，而在处理时将其标记，从而大幅减少了调用 `goto` 和 `closure` 的次数。
+为了构建完整的规范项目集族，算法对集族中后续的每一个集合 $sans("CC")_i$ 重复这一过程。整个过程让人联想到子集构造算法（参见 2.6 节；原文如此，实指 2.4.3 节）。为确保算法对每个集合 $sans("CC")_i$ 仅处理一次，它采用了一种简单的标记方案：新集合创建时处于未标记状态，而在处理时将其标记，从而大幅减少了调用 `goto` 和 `closure` 的次数。
 
 #margin-note[采用工作表（worklist）形式同样能达到相同效果。]
 
@@ -1788,16 +1788,16 @@ LR 语法分析的关键在于 #it[Action] 表和 #it[Goto] 表的构造。这�
 在获得文法的规范项目集族 $cal(C) thin cal(C)$ 之后，语法分析器生成器便可以通过遍历各个 $sans("CC")_i in cal(C) thin cal(C)$ 来填充 #it[Action] 表和 #it[Goto] 表。每个 $sans("CC")_i$ 成为一个语法分析器状态，其中的项目指明了相应 #it[Action] 表行中应当填入移进还是归约。
 
 #eac-fig("3.26", [LR(1) 填表算法。], algo(
-  (0, [*for each* $sans("CC")_i in cal(C) thin cal(C)$ *do*]),
-  (1, [*for each item* $I in sans("CC")_i$ *do*]),
-  (2, [*if* $I$ *is* $[A arrow.r beta med bullet med c gamma, mono("a")]$ *and* $italic("goto")(sans("CC")_i, c) = sans("CC")_j$ *then*]),
+  (0, [*对每个* $sans("CC")_i in cal(C) thin cal(C)$ *执行*]),
+  (1, [*对每个项目* $I in sans("CC")_i$ *执行*]),
+  (2, [*若* $I$ 为 $[A arrow.r beta med bullet med c gamma, mono("a")]$ *且* $italic("goto")(sans("CC")_i, c) = sans("CC")_j$ *则*]),
   (3, [$italic("Action")[i, c] arrow.l$ “#it[shift] $j$”]),
-  (2, [*else if* $I$ *is* $[A arrow.r beta med bullet, mono("a")]$ *then*]),
+  (2, [*否则若* $I$ 为 $[A arrow.r beta med bullet, mono("a")]$ *则*]),
   (3, [$italic("Action")[i, mono("a")] arrow.l$ “#it[reduce] $A arrow.r beta$”]),
-  (2, [*else if* $I$ *is* $[italic("Goal") arrow.r beta med bullet, mono("eof")]$ *then*]),
+  (2, [*否则若* $I$ 为 $[italic("Goal") arrow.r beta med bullet, mono("eof")]$ *则*]),
   (3, [$italic("Action")[i, mono("eof")] arrow.l$ “#it[accept]”]),
-  (1, [*for each* $n in italic("NT")$ *do*]),
-  (2, [*if* $italic("goto")(sans("CC")_i, n) = sans("CC")_j$ *then*]),
+  (1, [*对每个* $n in italic("NT")$ *执行*]),
+  (2, [*若* $italic("goto")(sans("CC")_i, n) = sans("CC")_j$ *则*]),
   (3, [$italic("Goto")[i, n] arrow.l j$]),
 ))
 
@@ -2079,7 +2079,7 @@ LR(1) 语法分析器在句柄识别阶段与归约动作之间交替推进。�
 
 #margin-note[对于自顶向下语法分析器，编译器编写者还需要对 `name` 的出现提取左公因子。]
 
-另一种方案是让词法分析器根据标识符的声明类型（而非微语法）来分类标识符。这一方案需要词法分析器与语法分析器之间进行握手协作；只要源语言具备先定义后使用（define-before-use）规则，这种协作就不难安排。声明会在使用发生之前被语法分析，于是语法分析器可以向词法分析器开放其内部符号表，从而将标识符区分为截然不同的类别，例如 `variable-name` 和 `function-name`。这些类别随后作为不同的非终结符出现在文法中。相应的产生式变为：
+另一种方案是让词法分析器根据标识符的声明类型（而非微语法）来分类标识符。这一方案需要词法分析器与语法分析器之间进行握手协作；只要源语言具备先定义后使用（define-before-use）规则，这种协作就不难安排。声明会在使用发生之前被语法分析，于是语法分析器可以向词法分析器开放其内部符号表，从而将标识符区分为截然不同的类别，例如 `variable-name` 和 `function-name`。这些类别随后作为不同的非终结符出现在文法中（原文如此，实指终结符）。相应的产生式变为：
 
 #margin-term([先定义后使用（Define-before-use）], [许多程序设计语言要求每个名称在代码中被使用前必须先声明。])
 
@@ -2218,7 +2218,7 @@ LR(1) 语法分析器在句柄识别阶段与归约动作之间交替推进。�
       [],
       table.cell(colspan: 9)[*Action 表*],
       table.cell(colspan: 3)[*Goto 表*],
-      [*State*], [`eof`], [`+`], [`-`], [`×`], [`÷`], [#tt("(")], [#tt(")")], [`num`], [`name`], [#it[Expr]], [#it[Term]], [#it[Factor]],
+      [*状态*], [`eof`], [`+`], [`-`], [`×`], [`÷`], [#tt("(")], [#tt(")")], [`num`], [`name`], [#it[Expr]], [#it[Term]], [#it[Factor]],
     ),
     [0], [], [], [], [], [], [s 4], [], [s 5], [s 6], [1], [2], [3],
     [1], [acc], [s 7], [s 8], [], [], [], [], [], [], [], [], [],
@@ -2288,7 +2288,7 @@ LR(1) 语法分析器在句柄识别阶段与归约动作之间交替推进。�
         [],
         table.cell(colspan: 6)[*Action 表*],
         table.cell(colspan: 3)[*Goto 表*],
-        [*State*], [`eof`], [`addsub`], [`muldiv`], [#tt("(")], [#tt(")")], [`val`], [#it[Expr]], [#it[Term]], [#it[Factor]],
+        [*状态*], [`eof`], [`addsub`], [`muldiv`], [#tt("(")], [#tt(")")], [`val`], [#it[Expr]], [#it[Term]], [#it[Factor]],
       ),
       [0], [], [], [], [s 4], [], [s 5], [1], [2], [3],
       [1], [acc], [s 6], [], [], [], [], [], [], [],
@@ -2474,9 +2474,9 @@ Knuth 奠定了 LR(1) 语法分析背后的理论基础 \[239\]。DeRemer 等人
       [1], [#it[Start]], [$arrow.r$], [#it[A]],
       [2], [], [$bar$], [#it[B]],
       [3], [#it[A]], [$arrow.r$], [#underline(offset: 1.5pt, tt("(")) #it[A] #underline(offset: 1.5pt, tt(")"))],
-      [4], [], [$bar$], [#underline(offset: 1.5pt, tt("a"))],
+      [4], [], [$bar$], [`a`],
       [5], [#it[B]], [$arrow.r$], [#underline(offset: 1.5pt, tt("(")) #it[B] #underline(offset: 1.5pt, tt("]"))],
-      [6], [], [$bar$], [#underline(offset: 1.5pt, tt("b"))],
+      [6], [], [$bar$], [`b`],
     ))
     证明该文法是 LR(1) 文法。
   ],

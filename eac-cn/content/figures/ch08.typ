@@ -527,7 +527,7 @@
     [$r_2 std.sym.arrow.l phi(r_0, r_1)$],
     [$y_0 std.sym.arrow.l a_0 + b_0$],
     [$z_0 std.sym.arrow.l c_0 + d_0$],
-    [$std.sym.arrow.r #emph[exit]$],
+    [$std.sym.arrow.r italic("exit")$],
   ))
   draw-block(156, 162, [$B_3$], (
     [$q_0 std.sym.arrow.l a_0 + b_0$],

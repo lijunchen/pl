@@ -450,7 +450,7 @@
 // 第 6 章第 2 部分（6.4–6.5 节，PDF pp. 319–335）矢量插图。
 
 // 圆角折线箭头（各拐角按半径 r 平滑过渡）。
-#let ch06-p2-routed-arrow(points, radius: 5, pen: 0.65pt, size: 4.5) = {
+#let _ch06-p2-routed-arrow(points, radius: 5, pen: 0.65pt, size: 4.5) = {
   let to-pt(p) = p.map(x => x * 1pt)
   let n = points.len()
   let elems = (curve.move(to-pt(points.first())),)
@@ -474,7 +474,7 @@
 }
 
 // 空指针 / 无效指针接地符号。
-#let ch06-p2-null-ground(x, y, dx: 14, dy: 7, pen: 0.65pt) = {
+#let _ch06-p2-null-ground(x, y, dx: 14, dy: 7, pen: 0.65pt) = {
   let gx = x + dx
   let gy = y + dy
   segment((x, y), (gx, y), pen: pen)
@@ -485,7 +485,7 @@
 }
 
 // 活动记录槽位栈：ARP 分界线在 y + 43，可寻址性槽位中心在 y + 52。
-#let ch06-p2-ar(x, y, title, w: 98, pen: 0.65pt) = {
+#let _ch06-p2-ar(x, y, title, w: 98, pen: 0.65pt) = {
   label(x + w / 2, y - 10, text(size: 8.2pt)[#emph(title)])
   let slots = (
     ([#emph[局部数据区]], 25),
@@ -516,30 +516,30 @@
   let (x1, y1) = (180, 44)
   let (x0, y0) = (314, 24)
 
-  ch06-p2-ar(x2, y2, [层级 2], w: w)
-  ch06-p2-ar(x1, y1, [层级 1], w: w)
-  ch06-p2-ar(x0, y0, [层级 0], w: w)
+  _ch06-p2-ar(x2, y2, [层级 2], w: w)
+  _ch06-p2-ar(x1, y1, [层级 1], w: w)
+  _ch06-p2-ar(x0, y0, [层级 0], w: w)
 
   // ARP 指向层级 2 AR
   label(14, y2 + 43, text(font: "DejaVu Sans Mono", size: 7.8pt)[ARP])
   arrow((26, y2 + 43), (x2, y2 + 43), pen: 0.65pt, size: 4)
 
   // 层级 2 可寻址性 -> 层级 1 ARP 分界线
-  ch06-p2-routed-arrow(
+  _ch06-p2-routed-arrow(
     ((x2 + w, y2 + 52), (x2 + w + 18, y2 + 52), (x2 + w + 18, y1 + 43), (x1, y1 + 43)),
     radius: 5,
     size: 4,
   )
 
   // 层级 1 可寻址性 -> 层级 0 ARP 分界线
-  ch06-p2-routed-arrow(
+  _ch06-p2-routed-arrow(
     ((x1 + w, y1 + 52), (x1 + w + 18, y1 + 52), (x1 + w + 18, y0 + 43), (x0, y0 + 43)),
     radius: 5,
     size: 4,
   )
 
   // 层级 0 可寻址性 -> 空指针接地符
-  ch06-p2-null-ground(x0 + w, y0 + 52)
+  _ch06-p2-null-ground(x0 + w, y0 + 52)
 })
 
 // 图 6.5：使用全局 display 表（PDF p. 328 / 原书 p. 302）。
@@ -562,37 +562,37 @@
   let (x1, y1) = (198, 92)
   let (x0, y0) = (336, 62)
 
-  ch06-p2-ar(x2, y2, [层级 2], w: w)
-  ch06-p2-ar(x1, y1, [层级 1], w: w)
-  ch06-p2-ar(x0, y0, [层级 0], w: w)
+  _ch06-p2-ar(x2, y2, [层级 2], w: w)
+  _ch06-p2-ar(x1, y1, [层级 1], w: w)
+  _ch06-p2-ar(x0, y0, [层级 0], w: w)
 
   // ARP 指向层级 2 AR
   label(15, y2 + 43, text(font: "DejaVu Sans Mono", size: 7.8pt)[ARP])
   arrow((27, y2 + 43), (x2, y2 + 43), pen: 0.65pt, size: 4)
 
   // 层级 0 表项 -> 层级 0 ARP
-  ch06-p2-routed-arrow(
+  _ch06-p2-routed-arrow(
     ((dx + dw, dy + 8), (x0 - 18, dy + 8), (x0 - 18, y0 + 43), (x0, y0 + 43)),
     radius: 5,
     size: 4,
   )
 
   // 层级 1 表项 -> 层级 1 ARP
-  ch06-p2-routed-arrow(
+  _ch06-p2-routed-arrow(
     ((dx + dw, dy + 24), (x1 - 16, dy + 24), (x1 - 16, y1 + 43), (x1, y1 + 43)),
     radius: 5,
     size: 4,
   )
 
   // 层级 2 表项 -> 从右侧进入层级 2 ARP
-  ch06-p2-routed-arrow(
+  _ch06-p2-routed-arrow(
     ((dx + dw, dy + 40), (x2 + w + 18, dy + 40), (x2 + w + 18, y2 + 43), (x2 + w, y2 + 43)),
     radius: 5,
     size: 4,
   )
 
   // 层级 3 表项 -> 无效指针接地符
-  ch06-p2-null-ground(dx + dw, dy + 56, dx: 14, dy: 7)
+  _ch06-p2-null-ground(dx + dw, dy + 56, dx: 14, dy: 7)
 })
 
 // 图 6.6：标准过程链接（PDF p. 331 / 原书 p. 305）。

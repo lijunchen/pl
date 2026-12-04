@@ -386,6 +386,7 @@ linked closure	链接闭包
 linking	链接	
 list scheduling	列表调度	
 live range	活跃范围	
+live-range splitting	活跃范围拆分	
 live variable	活跃变量	
 liveness	活跃性	
 local optimization	局部优化	

@@ -84,7 +84,7 @@ IR 的结构组织会深刻影响编译器编写者思考分析、优化与代�
       stroke: none,
       inset: (x: 0.55em, y: 0.28em),
       fill: (_, y) => if y == 0 { luma(82%) } else { none },
-      table.header([*Op*], [*Arg#sub[1]*], [*Arg#sub[2]*], [*Result*]),
+      table.header([*操作*], [*参数#sub[1]*], [*参数#sub[2]*], [*结果*]),
       [`×`], [`2`], [`c`], [`t`],
       [`-`], [`b`], [`t`], [`a`],
     )
@@ -911,7 +911,7 @@ IR 的命名空间与翻译所采用的内存模型密切相关。编译器可�
     [`multI`], [$r_4, 4$], [$arrow.r.double$], [$r_5$],
     [`loadI`], [`@a`], [$arrow.r.double$], [$r_6$],
     [`add`], [$r_5, r_6$], [$arrow.r.double$], [$r_7$],
-    [`load`], [$r_7$], [$arrow.r.double$], [$r_(a i j)$],
+    [`load`], [$r_7$], [$arrow.r.double$], [$r_italic("aij")$],
   )
   #v(0.25em)
   ILOC 代码
@@ -1311,9 +1311,9 @@ Cai 与 Paige 引入了多重集区分作为散列的替代方案 \[71\]；他�
       (1, [*else*]),
       (2, [$x arrow.l y + 2$]),
       (2, [$y arrow.l a div 2$;]),
-      (0, [$w arrow.l x + 2$]),
-      (0, [$z arrow.l y times a$]),
-      (0, [$y arrow.l y + 1$]),
+      (1, [$w arrow.l x + 2$]),
+      (1, [$z arrow.l y times a$]),
+      (1, [$y arrow.l y + 1$]),
     )
   ])
 

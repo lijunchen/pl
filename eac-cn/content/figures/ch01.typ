@@ -82,7 +82,7 @@
 
   pass(34, 20, [词法分析器])
   pass(61, 20, [语法分析器])
-  pass(88, 22, [语义繁饰器])
+  pass(88, 22, [Elaborator])
 
   pass(130, 22, [优化 1])
   pass(159, 22, [优化 2])
@@ -113,13 +113,13 @@
   label(44, 15, text(size: 8.5pt, weight: "bold")[前端])
   node-box(64, 22, 66, 18, text(size: 7.8pt)[语法分析器], fill: white)
   node-box(36, 52, 62, 18, text(size: 7.8pt)[词法分析器], fill: white)
-  node-box(64, 80, 66, 18, text(size: 7.8pt)[语义繁饰器], fill: white)
+  node-box(64, 80, 66, 18, text(size: 7.8pt)[Elaborator], fill: white)
   // 字符流进入词法分析器
   arrow((4, 61), (36, 61))
   // 词法分析器 <-> 语法分析器
   arrow((81, 52), (81, 40), pen: 0.55pt, size: 3.2)
   arrow((81, 40), (81, 52), pen: 0.55pt, size: 3.2)
-  // 语法分析器 <-> 语义繁饰器
+  // 语法分析器 <-> Elaborator
   arrow((116, 40), (116, 80), pen: 0.55pt, size: 3.2)
   arrow((116, 80), (116, 40), pen: 0.55pt, size: 3.2)
   // 语法分析器向右输出 IR

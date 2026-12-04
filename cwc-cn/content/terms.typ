@@ -392,6 +392,7 @@
     ("linking", "链接", "", "TAPL MPRI CwC Oleg EaC"),
     ("list scheduling", "列表调度", "", "EaC"),
     ("live range", "活跃范围", "", "EaC"),
+    ("live-range splitting", "活跃范围拆分", "", "EaC"),
     ("live variable", "活跃变量", "", "CwC EaC"),
     ("liveness", "活跃性", "", "CwC EaC"),
     ("local optimization", "局部优化", "", "EaC"),

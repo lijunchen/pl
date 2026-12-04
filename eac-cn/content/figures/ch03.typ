@@ -9,7 +9,7 @@
 #let _tok(cat, lex) = text(size: 8.2pt)[$chevron.l$#_tm(cat + "," + lex)$chevron.r$]
 
 // 图 3.1(b) 与 3.1(d)：(a + b) × c 的语法分析树（最右与最左推导对应同一棵树）。
-#let ch03-p1-fig-3-1-tree = diagram(200, 132, width: 96%, {
+#let _ch03-p1-fig-3-1-tree = diagram(200, 132, width: 96%, {
   // 第 0 层：根节点 Expr
   label(112, 12, _nt("Expr"))
 
@@ -50,8 +50,8 @@
   arrow((92, 103), (92, 115), pen: 0.6pt, size: 3.5)
 })
 
-#let ch03-p1-fig-3-1-b = ch03-p1-fig-3-1-tree
-#let ch03-p1-fig-3-1-d = ch03-p1-fig-3-1-tree
+#let ch03-p1-fig-3-1-b = _ch03-p1-fig-3-1-tree
+#let ch03-p1-fig-3-1-d = _ch03-p1-fig-3-1-tree
 
 // 3.2.3 节无编号行内树 1（PDF p.120 上）：else 绑定到内层 if。
 #let ch03-p1-if-inner = diagram(264, 116, width: 76%, {
@@ -350,33 +350,33 @@
 // - ch03-fig-3-27：括号文法的句柄识别 DFA（PDF p.164）
 
 // 公共样式辅助：下划线终结符括号与斜体非终结符
-#let ch03-p3-term(s) = text(size: 7.8pt, underline(offset: 1.5pt, raw(s)))
-#let ch03-p3-nt(s) = text(size: 7.8pt, style: "italic", s)
+#let _ch03-p3-term(s) = text(size: 7.8pt, underline(offset: 1.5pt, raw(s)))
+#let _ch03-p3-nt(s) = text(size: 7.8pt, style: "italic", s)
 
 // 辅助函数：绘制图 3.20 中步骤 7..12 共享的 Pair -> ( List -> Pair -> ( ) ) 子树
 // 给定该 Pair 中心坐标 (px, py)
-#let ch03-p3-pair-subtree(px, py) = {
+#let _ch03-p3-pair-subtree(px, py) = {
   let y1 = py + 23
   let y2 = py + 46
   let y3 = py + 69
-  label(px - 28, y1, ch03-p3-term("("))
-  label(px, y1, ch03-p3-nt("List"))
-  label(px + 28, y1, ch03-p3-term(")"))
+  label(px - 28, y1, _ch03-p3-term("("))
+  label(px, y1, _ch03-p3-nt("List"))
+  label(px + 28, y1, _ch03-p3-term(")"))
   arrow((px - 4, py + 5), (px - 26, y1 - 5), pen: 0.55pt, size: 3.5)
   arrow((px, py + 6), (px, y1 - 5), pen: 0.55pt, size: 3.5)
   arrow((px + 4, py + 5), (px + 26, y1 - 5), pen: 0.55pt, size: 3.5)
 
-  label(px, y2, ch03-p3-nt("Pair"))
+  label(px, y2, _ch03-p3-nt("Pair"))
   arrow((px, y1 + 6), (px, y2 - 5), pen: 0.55pt, size: 3.5)
 
-  label(px - 12, y3, ch03-p3-term("("))
-  label(px + 12, y3, ch03-p3-term(")"))
+  label(px - 12, y3, _ch03-p3-term("("))
+  label(px + 12, y3, _ch03-p3-term(")"))
   arrow((px - 3, y2 + 5), (px - 11, y3 - 5), pen: 0.55pt, size: 3.5)
   arrow((px + 3, y2 + 5), (px + 11, y3 - 5), pen: 0.55pt, size: 3.5)
 }
 
 // 辅助函数：绘制灰条背景与步骤编号
-#let ch03-p3-step-bar(num, x, y, w) = {
+#let _ch03-p3-step-bar(num, x, y, w) = {
   label(x - 12, y + 7, text(size: 7.8pt, [#num.]))
   at(x, y, rect(width: w * 1pt, height: 14pt, fill: luma(82%), stroke: none))
 }
@@ -389,109 +389,109 @@
   let rw = 180
 
   // 1. (
-  ch03-p3-step-bar(1, lx, 4, lw)
-  label(lx + 16, 11, ch03-p3-term("("))
+  _ch03-p3-step-bar(1, lx, 4, lw)
+  label(lx + 16, 11, _ch03-p3-term("("))
 
   // 2. ( (
-  ch03-p3-step-bar(2, lx, 28, lw)
-  label(lx + 16, 35, ch03-p3-term("("))
-  label(lx + 42, 35, ch03-p3-term("("))
+  _ch03-p3-step-bar(2, lx, 28, lw)
+  label(lx + 16, 35, _ch03-p3-term("("))
+  label(lx + 42, 35, _ch03-p3-term("("))
 
   // 3. ( ( )
-  ch03-p3-step-bar(3, lx, 52, lw)
-  label(lx + 16, 59, ch03-p3-term("("))
-  label(lx + 42, 59, ch03-p3-term("("))
-  label(lx + 68, 59, ch03-p3-term(")"))
+  _ch03-p3-step-bar(3, lx, 52, lw)
+  label(lx + 16, 59, _ch03-p3-term("("))
+  label(lx + 42, 59, _ch03-p3-term("("))
+  label(lx + 68, 59, _ch03-p3-term(")"))
 
   // 4. ( Pair -> ( )
-  ch03-p3-step-bar(4, lx, 76, lw)
-  label(lx + 16, 83, ch03-p3-term("("))
-  label(lx + 55, 83, ch03-p3-nt("Pair"))
-  label(lx + 43, 106, ch03-p3-term("("))
-  label(lx + 67, 106, ch03-p3-term(")"))
+  _ch03-p3-step-bar(4, lx, 76, lw)
+  label(lx + 16, 83, _ch03-p3-term("("))
+  label(lx + 55, 83, _ch03-p3-nt("Pair"))
+  label(lx + 43, 106, _ch03-p3-term("("))
+  label(lx + 67, 106, _ch03-p3-term(")"))
   arrow((lx + 52, 88), (lx + 44, 101), pen: 0.55pt, size: 3.5)
   arrow((lx + 58, 88), (lx + 66, 101), pen: 0.55pt, size: 3.5)
 
   // 5. ( List -> Pair -> ( )
-  ch03-p3-step-bar(5, lx, 120, lw)
-  label(lx + 16, 127, ch03-p3-term("("))
-  label(lx + 55, 127, ch03-p3-nt("List"))
-  label(lx + 55, 150, ch03-p3-nt("Pair"))
+  _ch03-p3-step-bar(5, lx, 120, lw)
+  label(lx + 16, 127, _ch03-p3-term("("))
+  label(lx + 55, 127, _ch03-p3-nt("List"))
+  label(lx + 55, 150, _ch03-p3-nt("Pair"))
   arrow((lx + 55, 133), (lx + 55, 145), pen: 0.55pt, size: 3.5)
-  label(lx + 43, 173, ch03-p3-term("("))
-  label(lx + 67, 173, ch03-p3-term(")"))
+  label(lx + 43, 173, _ch03-p3-term("("))
+  label(lx + 67, 173, _ch03-p3-term(")"))
   arrow((lx + 52, 155), (lx + 44, 168), pen: 0.55pt, size: 3.5)
   arrow((lx + 58, 155), (lx + 66, 168), pen: 0.55pt, size: 3.5)
 
   // 6. ( List ) -> Pair -> ( )
-  ch03-p3-step-bar(6, lx, 188, lw)
-  label(lx + 16, 195, ch03-p3-term("("))
-  label(lx + 55, 195, ch03-p3-nt("List"))
-  label(lx + 94, 195, ch03-p3-term(")"))
-  label(lx + 55, 218, ch03-p3-nt("Pair"))
+  _ch03-p3-step-bar(6, lx, 188, lw)
+  label(lx + 16, 195, _ch03-p3-term("("))
+  label(lx + 55, 195, _ch03-p3-nt("List"))
+  label(lx + 94, 195, _ch03-p3-term(")"))
+  label(lx + 55, 218, _ch03-p3-nt("Pair"))
   arrow((lx + 55, 201), (lx + 55, 213), pen: 0.55pt, size: 3.5)
-  label(lx + 43, 241, ch03-p3-term("("))
-  label(lx + 67, 241, ch03-p3-term(")"))
+  label(lx + 43, 241, _ch03-p3-term("("))
+  label(lx + 67, 241, _ch03-p3-term(")"))
   arrow((lx + 52, 223), (lx + 44, 236), pen: 0.55pt, size: 3.5)
   arrow((lx + 58, 223), (lx + 66, 236), pen: 0.55pt, size: 3.5)
 
   // 7. Pair -> ( List ) -> Pair -> ( )
-  ch03-p3-step-bar(7, lx, 256, lw)
-  label(lx + 55, 263, ch03-p3-nt("Pair"))
-  ch03-p3-pair-subtree(lx + 55, 263)
+  _ch03-p3-step-bar(7, lx, 256, lw)
+  label(lx + 55, 263, _ch03-p3-nt("Pair"))
+  _ch03-p3-pair-subtree(lx + 55, 263)
 
   // 8. List -> Pair -> ( List ) -> Pair -> ( )
-  ch03-p3-step-bar(8, lx, 346, lw)
-  label(lx + 55, 353, ch03-p3-nt("List"))
-  label(lx + 55, 376, ch03-p3-nt("Pair"))
+  _ch03-p3-step-bar(8, lx, 346, lw)
+  label(lx + 55, 353, _ch03-p3-nt("List"))
+  label(lx + 55, 376, _ch03-p3-nt("Pair"))
   arrow((lx + 55, 359), (lx + 55, 371), pen: 0.55pt, size: 3.5)
-  ch03-p3-pair-subtree(lx + 55, 376)
+  _ch03-p3-pair-subtree(lx + 55, 376)
 
   // 右栏
   // 9. List  (
-  ch03-p3-step-bar(9, rx, 4, rw)
-  label(rx + 46, 11, ch03-p3-nt("List"))
-  label(rx + 46, 34, ch03-p3-nt("Pair"))
+  _ch03-p3-step-bar(9, rx, 4, rw)
+  label(rx + 46, 11, _ch03-p3-nt("List"))
+  label(rx + 46, 34, _ch03-p3-nt("Pair"))
   arrow((rx + 46, 17), (rx + 46, 29), pen: 0.55pt, size: 3.5)
-  ch03-p3-pair-subtree(rx + 46, 34)
-  label(rx + 126, 11, ch03-p3-term("("))
+  _ch03-p3-pair-subtree(rx + 46, 34)
+  label(rx + 126, 11, _ch03-p3-term("("))
 
   // 10. List  (  )
-  ch03-p3-step-bar(10, rx, 118, rw)
-  label(rx + 46, 125, ch03-p3-nt("List"))
-  label(rx + 46, 148, ch03-p3-nt("Pair"))
+  _ch03-p3-step-bar(10, rx, 118, rw)
+  label(rx + 46, 125, _ch03-p3-nt("List"))
+  label(rx + 46, 148, _ch03-p3-nt("Pair"))
   arrow((rx + 46, 131), (rx + 46, 143), pen: 0.55pt, size: 3.5)
-  ch03-p3-pair-subtree(rx + 46, 148)
-  label(rx + 126, 125, ch03-p3-term("("))
-  label(rx + 154, 125, ch03-p3-term(")"))
+  _ch03-p3-pair-subtree(rx + 46, 148)
+  label(rx + 126, 125, _ch03-p3-term("("))
+  label(rx + 154, 125, _ch03-p3-term(")"))
 
   // 11. List  Pair
-  ch03-p3-step-bar(11, rx, 232, rw)
-  label(rx + 46, 239, ch03-p3-nt("List"))
-  label(rx + 46, 262, ch03-p3-nt("Pair"))
+  _ch03-p3-step-bar(11, rx, 232, rw)
+  label(rx + 46, 239, _ch03-p3-nt("List"))
+  label(rx + 46, 262, _ch03-p3-nt("Pair"))
   arrow((rx + 46, 245), (rx + 46, 257), pen: 0.55pt, size: 3.5)
-  ch03-p3-pair-subtree(rx + 46, 262)
+  _ch03-p3-pair-subtree(rx + 46, 262)
 
-  label(rx + 140, 239, ch03-p3-nt("Pair"))
-  label(rx + 126, 262, ch03-p3-term("("))
-  label(rx + 154, 262, ch03-p3-term(")"))
+  label(rx + 140, 239, _ch03-p3-nt("Pair"))
+  label(rx + 126, 262, _ch03-p3-term("("))
+  label(rx + 154, 262, _ch03-p3-term(")"))
   arrow((rx + 137, 244), (rx + 127, 257), pen: 0.55pt, size: 3.5)
   arrow((rx + 143, 244), (rx + 153, 257), pen: 0.55pt, size: 3.5)
 
   // 12. List -> List Pair
-  ch03-p3-step-bar(12, rx, 346, rw)
-  label(rx + 93, 353, ch03-p3-nt("List"))
-  label(rx + 46, 376, ch03-p3-nt("List"))
-  label(rx + 140, 376, ch03-p3-nt("Pair"))
+  _ch03-p3-step-bar(12, rx, 346, rw)
+  label(rx + 93, 353, _ch03-p3-nt("List"))
+  label(rx + 46, 376, _ch03-p3-nt("List"))
+  label(rx + 140, 376, _ch03-p3-nt("Pair"))
   arrow((rx + 85, 357), (rx + 51, 371), pen: 0.55pt, size: 3.5)
   arrow((rx + 101, 357), (rx + 135, 371), pen: 0.55pt, size: 3.5)
 
-  label(rx + 46, 399, ch03-p3-nt("Pair"))
+  label(rx + 46, 399, _ch03-p3-nt("Pair"))
   arrow((rx + 46, 382), (rx + 46, 394), pen: 0.55pt, size: 3.5)
-  ch03-p3-pair-subtree(rx + 46, 399)
+  _ch03-p3-pair-subtree(rx + 46, 399)
 
-  label(rx + 126, 399, ch03-p3-term("("))
-  label(rx + 154, 399, ch03-p3-term(")"))
+  label(rx + 126, 399, _ch03-p3-term("("))
+  label(rx + 154, 399, _ch03-p3-term(")"))
   arrow((rx + 137, 381), (rx + 127, 394), pen: 0.55pt, size: 3.5)
   arrow((rx + 143, 381), (rx + 153, 394), pen: 0.55pt, size: 3.5)
 })
@@ -612,90 +612,90 @@
 
 // 树节点排版辅助函数（带 ch03-p4- 前缀以避免合并冲突）：
 // 保持非终结符（倾斜无衬线）、终结符（等宽）与词法二元组格式一致。
-#let ch03-p4-nt(s) = text(font: ("Liberation Sans", "DejaVu Sans"), style: "oblique", size: 8.4pt, s)
-#let ch03-p4-tm(s) = text(font: "DejaVu Sans Mono", size: 8.2pt, s)
-#let ch03-p4-tok(cat, lex) = text(size: 8.2pt)[$chevron.l$#ch03-p4-tm(cat + "," + lex)$chevron.r$]
+#let _ch03-p4-nt(s) = text(font: ("Liberation Sans", "DejaVu Sans"), style: "oblique", size: 8.4pt, s)
+#let _ch03-p4-tm(s) = text(font: "DejaVu Sans Mono", size: 8.2pt, s)
+#let _ch03-p4-tok(cat, lex) = text(size: 8.2pt)[$chevron.l$#_ch03-p4-tm(cat + "," + lex)$chevron.r$]
 
 // 图 3.30(b)：∥ x - 3 的语法分析树（PDF p.170）
 #let ch03-p4-fig-3-30-b = diagram(180, 195, width: 92%, {
   // 第 0 层
-  label(100, 12, ch03-p4-nt("Goal"))
+  label(100, 12, _ch03-p4-nt("Goal"))
 
   // 第 1 层
-  label(100, 40, ch03-p4-nt("Expr"))
+  label(100, 40, _ch03-p4-nt("Expr"))
   arrow((100, 19), (100, 33), pen: 0.6pt, size: 3.5)
 
   // 第 2 层
-  label(58, 68, ch03-p4-nt("Expr"))
-  label(100, 68, ch03-p4-tm("-"))
-  label(142, 68, ch03-p4-nt("Term"))
+  label(58, 68, _ch03-p4-nt("Expr"))
+  label(100, 68, _ch03-p4-tm("-"))
+  label(142, 68, _ch03-p4-nt("Term"))
   arrow((95, 46), (62, 61), pen: 0.6pt, size: 3.5)
   arrow((100, 47), (100, 63), pen: 0.6pt, size: 3.5)
   arrow((105, 46), (138, 61), pen: 0.6pt, size: 3.5)
 
   // 第 3 层
-  label(58, 96, ch03-p4-nt("Term"))
-  label(142, 96, ch03-p4-nt("Value"))
+  label(58, 96, _ch03-p4-nt("Term"))
+  label(142, 96, _ch03-p4-nt("Value"))
   arrow((58, 75), (58, 89), pen: 0.6pt, size: 3.5)
   arrow((142, 75), (142, 89), pen: 0.6pt, size: 3.5)
 
   // 第 4 层
-  label(58, 124, ch03-p4-nt("Value"))
-  label(142, 124, ch03-p4-nt("Factor"))
+  label(58, 124, _ch03-p4-nt("Value"))
+  label(142, 124, _ch03-p4-nt("Factor"))
   arrow((58, 103), (58, 117), pen: 0.6pt, size: 3.5)
   arrow((142, 103), (142, 117), pen: 0.6pt, size: 3.5)
 
   // 第 5 层
   label(32, 152, text(size: 8.6pt, $parallel$))
-  label(84, 152, ch03-p4-nt("Factor"))
-  label(142, 152, ch03-p4-tok("num", "3"))
+  label(84, 152, _ch03-p4-nt("Factor"))
+  label(142, 152, _ch03-p4-tok("num", "3"))
   arrow((53, 130), (35, 145), pen: 0.6pt, size: 3.5)
   arrow((63, 130), (81, 145), pen: 0.6pt, size: 3.5)
   arrow((142, 131), (142, 145), pen: 0.6pt, size: 3.5)
 
   // 第 6 层
-  label(84, 180, ch03-p4-tok("name", "x"))
+  label(84, 180, _ch03-p4-tok("name", "x"))
   arrow((84, 159), (84, 173), pen: 0.6pt, size: 3.5)
 })
 
 // 图 3.31(b)：经典表达式文法下 a + 2 × b 的语法分析树（PDF p.173）
 #let ch03-p4-fig-3-31-b = diagram(200, 162, width: 96%, {
   // 第 0 层
-  label(64, 12, ch03-p4-nt("Goal"))
+  label(64, 12, _ch03-p4-nt("Goal"))
 
   // 第 1 层
-  label(64, 38, ch03-p4-nt("Expr"))
+  label(64, 38, _ch03-p4-nt("Expr"))
   arrow((64, 19), (64, 31), pen: 0.6pt, size: 3.5)
 
   // 第 2 层
-  label(28, 64, ch03-p4-nt("Expr"))
-  label(64, 64, ch03-p4-tm("+"))
-  label(124, 64, ch03-p4-nt("Term"))
+  label(28, 64, _ch03-p4-nt("Expr"))
+  label(64, 64, _ch03-p4-tm("+"))
+  label(124, 64, _ch03-p4-nt("Term"))
   arrow((59, 44), (32, 57), pen: 0.6pt, size: 3.5)
   arrow((64, 45), (64, 59), pen: 0.6pt, size: 3.5)
   arrow((70, 44), (119, 57), pen: 0.6pt, size: 3.5)
 
   // 第 3 层
-  label(28, 90, ch03-p4-nt("Term"))
-  label(86, 90, ch03-p4-nt("Term"))
-  label(124, 90, ch03-p4-tm("×"))
-  label(166, 90, ch03-p4-nt("Factor"))
+  label(28, 90, _ch03-p4-nt("Term"))
+  label(86, 90, _ch03-p4-nt("Term"))
+  label(124, 90, _ch03-p4-tm("×"))
+  label(166, 90, _ch03-p4-nt("Factor"))
   arrow((28, 71), (28, 83), pen: 0.6pt, size: 3.5)
   arrow((119, 70), (90, 83), pen: 0.6pt, size: 3.5)
   arrow((124, 71), (124, 85), pen: 0.6pt, size: 3.5)
   arrow((129, 70), (162, 83), pen: 0.6pt, size: 3.5)
 
   // 第 4 层
-  label(28, 116, ch03-p4-nt("Factor"))
-  label(86, 116, ch03-p4-nt("Factor"))
-  label(166, 116, ch03-p4-tok("name", "b"))
+  label(28, 116, _ch03-p4-nt("Factor"))
+  label(86, 116, _ch03-p4-nt("Factor"))
+  label(166, 116, _ch03-p4-tok("name", "b"))
   arrow((28, 97), (28, 109), pen: 0.6pt, size: 3.5)
   arrow((86, 97), (86, 109), pen: 0.6pt, size: 3.5)
   arrow((166, 97), (166, 109), pen: 0.6pt, size: 3.5)
 
   // 第 5 层
-  label(28, 144, ch03-p4-tok("name", "a"))
-  label(86, 144, ch03-p4-tok("num", "2"))
+  label(28, 144, _ch03-p4-tok("name", "a"))
+  label(86, 144, _ch03-p4-tok("num", "2"))
   arrow((28, 123), (28, 137), pen: 0.6pt, size: 3.5)
   arrow((86, 123), (86, 137), pen: 0.6pt, size: 3.5)
 })
@@ -703,33 +703,33 @@
 // 图 3.32(b)：消去 Factor 后 a + 2 × b 的语法分析树（PDF p.174）
 #let ch03-p4-fig-3-32-b = diagram(200, 136, width: 96%, {
   // 第 0 层
-  label(64, 12, ch03-p4-nt("Goal"))
+  label(64, 12, _ch03-p4-nt("Goal"))
 
   // 第 1 层
-  label(64, 38, ch03-p4-nt("Expr"))
+  label(64, 38, _ch03-p4-nt("Expr"))
   arrow((64, 19), (64, 31), pen: 0.6pt, size: 3.5)
 
   // 第 2 层
-  label(28, 64, ch03-p4-nt("Expr"))
-  label(64, 64, ch03-p4-tm("+"))
-  label(124, 64, ch03-p4-nt("Term"))
+  label(28, 64, _ch03-p4-nt("Expr"))
+  label(64, 64, _ch03-p4-tm("+"))
+  label(124, 64, _ch03-p4-nt("Term"))
   arrow((59, 44), (32, 57), pen: 0.6pt, size: 3.5)
   arrow((64, 45), (64, 59), pen: 0.6pt, size: 3.5)
   arrow((70, 44), (119, 57), pen: 0.6pt, size: 3.5)
 
   // 第 3 层
-  label(28, 90, ch03-p4-nt("Term"))
-  label(86, 90, ch03-p4-nt("Term"))
-  label(124, 90, ch03-p4-tm("×"))
-  label(166, 90, ch03-p4-tok("name", "b"))
+  label(28, 90, _ch03-p4-nt("Term"))
+  label(86, 90, _ch03-p4-nt("Term"))
+  label(124, 90, _ch03-p4-tm("×"))
+  label(166, 90, _ch03-p4-tok("name", "b"))
   arrow((28, 71), (28, 83), pen: 0.6pt, size: 3.5)
   arrow((119, 70), (90, 83), pen: 0.6pt, size: 3.5)
   arrow((124, 71), (124, 85), pen: 0.6pt, size: 3.5)
   arrow((129, 70), (160, 83), pen: 0.6pt, size: 3.5)
 
   // 第 4 层
-  label(28, 118, ch03-p4-tok("name", "a"))
-  label(86, 118, ch03-p4-tok("num", "2"))
+  label(28, 118, _ch03-p4-tok("name", "a"))
+  label(86, 118, _ch03-p4-tok("num", "2"))
   arrow((28, 97), (28, 111), pen: 0.6pt, size: 3.5)
   arrow((86, 97), (86, 111), pen: 0.6pt, size: 3.5)
 })

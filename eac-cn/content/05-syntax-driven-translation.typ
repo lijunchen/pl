@@ -39,7 +39,7 @@
 - 编译器需要理解代码中每个名称的可见性——也就是说，给定一个名称 `x`，它必须知道 `x` 绑定到了哪个实体。在获知该绑定后，它需要获取 `x` 的完整类型信息以及针对 `x` 的访问方法。
 - 编译器需要为每一种程序设计语言构造制定实现方案——从变量引用到 `case` 语句，从过程调用到堆分配无不如此。
 
-本章重点介绍一种常用于规约语法驱动计算的机制。编译器编写者指定当语法分析器按给定产生式执行归约时应当采取的动作；语法分析器生成器则安排这些动作在语法分析中的恰当时刻执行。编译器编写者利用这一机制来驱动基本的信息收集、IR 生成，以及比语法层次更深入的错误检查（例如，某条语句是否引用了未声明的标识符？）。
+本章重点介绍一种常用于指定语法驱动计算的机制。编译器编写者指定当语法分析器按给定产生式执行归约时应当采取的动作；语法分析器生成器则安排这些动作在语法分析中的恰当时刻执行。编译器编写者利用这一机制来驱动基本的信息收集、IR 生成，以及比语法层次更深入的错误检查（例如，某条语句是否引用了未声明的标识符？）。
 
 #margin-note[第 6 章与第 7 章讨论其他常见程序设计语言构造的实现。]
 
@@ -333,23 +333,23 @@ sub    r_1, r_4  ⇒ r_5
 语法分析器生成器根据为文法中每条产生式指定的翻译动作来构造 #it[PerformActions]。骨架语法分析器向该函数传入一个产生式编号；函数内部则由一条 `case` 语句构成，根据该产生式编号分支跳转到对应于此次归约的那段代码片段。
 
 #eac-fig("5.6", [支持翻译的骨架 LR(1) 语法分析器。], algo(
-  (0, [push $chevron.l italic("INVALID"), italic("INVALID"), bold(italic("INVALID")) chevron.r$ onto the stack]),
-  (0, [push $chevron.l italic("start symbol"), s_0, bold(italic("INVALID")) chevron.r$ onto the stack]),
-  (0, [$italic("word") arrow.l italic("NextWord()")$]),
-  (0, [*while* $(#tt("true"))$ *do*]),
-  (1, [$italic("state") arrow.l #it[state from] #b[#it[triple]] #it[at top of stack]$]),
-  (1, [*if* $italic("Action")[italic("state"), italic("word")] = "\"reduce" thin A arrow.r beta "\""$ *then*]),
+  (0, [将 $chevron.l italic("INVALID"), italic("INVALID"), bold(italic("INVALID")) chevron.r$ 压入栈中]),
+  (0, [将 $chevron.l italic("start symbol"), s_0, bold(italic("INVALID")) chevron.r$ 压入栈中]),
+  (0, [$italic("word") arrow.l italic("NextWord")()$]),
+  (0, [*当* $(#tt("true"))$ *执行*]),
+  (1, [$italic("state") arrow.l$ 栈顶 *#it[三元组]* 中的状态]),
+  (1, [*若* $italic("Action")[italic("state"), italic("word")] = "\"reduce" thin A arrow.r beta "\""$ *则*]),
   (2, [$bold(italic("value")) arrow.l bold(italic("PerformActions"))(A arrow.r beta)$]),
-  (2, [pop $|beta|$ #b[#it[triples]] from the stack]),
-  (2, [$italic("state") arrow.l #it[state from] #b[#it[triple]] #it[at top of stack]$]),
-  (2, [push $chevron.l A, italic("Goto")[italic("state"), A], bold(italic("value")) chevron.r$ onto the stack]),
-  (1, [*else if* $italic("Action")[italic("state"), italic("word")] = "\"shift" thin s_i "\""$ *then*]),
-  (2, [push $chevron.l italic("word"), s_i, bold(italic("lexeme")) chevron.r$ onto the stack]),
-  (2, [$italic("word") arrow.l italic("NextWord()")$]),
-  (1, [*else if* $italic("Action")[italic("state"), italic("word")] = "\"accept\"" #b[ and ] italic("word") = mono("eof")$]),
-  (2, [*then break*]),
-  (1, [*else* throw a syntax error]),
-  (0, [report success `/*` 执行了“accept”分支 `*/`]),
+  (2, [从栈中弹出 $|beta|$ 个 *#it[三元组]*]),
+  (2, [$italic("state") arrow.l$ 栈顶 *#it[三元组]* 中的状态]),
+  (2, [将 $chevron.l A, italic("Goto")[italic("state"), A], bold(italic("value")) chevron.r$ 压入栈中]),
+  (1, [*否则若* $italic("Action")[italic("state"), italic("word")] = "\"shift" thin s_i "\""$ *则*]),
+  (2, [将 $chevron.l italic("word"), s_i, bold(italic("lexeme")) chevron.r$ 压入栈中]),
+  (2, [$italic("word") arrow.l italic("NextWord")()$]),
+  (1, [*否则若* $italic("Action")[italic("state"), italic("word")] = "\"accept\""$ *且* $italic("word") = mono("eof")$]),
+  (2, [*则跳出循环*]),
+  (1, [*否则* 抛出语法错误]),
+  (0, [报告成功 `/*` 执行了“accept”分支 `*/`]),
 ))
 
 余下的细节就是将 `yacc` 记法符号 `$$`、`$1`、`$2` 等翻译为对栈的具体引用。`$$` 代表 #it[PerformActions] 的返回值。其他所有符号 #tt("$")#it[i] 则引用产生式右部第 $i$ 个符号所对应三元组的 #it[value] 字段。由于这些三元组按从右向左的次序存放在栈顶，#tt("$")#it[i] 会被翻译为距离栈顶 $|beta| - i$ 个槽位处的三元组的 #it[value] 字段。
@@ -525,7 +525,7 @@ Term → Term × ( Expr )
 `case` 语句和循环也会出现类似问题。编译器需要把原始构造的控制流编码为一组标号、条件分支和无条件跳转。语法分析栈为追踪嵌套控制流结构的相关信息提供了一种自然的方式。
 
 #section-review([
-  作为翻译的一部分，编译器生成代码的 IR 形式。为了支持这一初始翻译，语法分析器生成器提供了一套工具，用来规约与底层文法绑定的语法驱动计算。随后，语法分析器根据输入程序的实际语法来安排这些动作的执行次序。
+  作为翻译的一部分，编译器生成代码的 IR 形式。为了支持这一初始翻译，语法分析器生成器提供了一套工具，用来指定与底层文法绑定的语法驱动计算。随后，语法分析器根据输入程序的实际语法来安排这些动作的执行次序。
 
   语法驱动翻译为 IR 生成创建了一种高效机制。它能轻松适应只需要局部知识或来自语法分析较早阶段知识的决策，但无法依据语法分析较晚阶段才出现的事实来作决策。此类决策需要对 IR 进行多遍扫描，以细化和改进代码。
 ], [
@@ -907,7 +907,7 @@ JAVA 通过关键字 `public`、`private`、`protected` 和 `default` 提供了�
 
 在更大尺度上，类型信息在模块化编程和分离编译中起着重要的支撑作用。模块化编程使得程序员有可能错误指定实现在另一个文件或模块中的函数的实参数量与类型。如果语言要求程序员为任何外部定义的函数提供一个#it[类型签名];（type signature）（本质上即一个 C 函数原型），那么编译器就可以对照该类型签名来检查实参。
 
-#margin-term([类型签名（Type signature）], [对函数形式参数和返回值的类型的规约。])
+#margin-term([类型签名（Type signature）], [对函数形式参数和返回值类型的规定。])
 
 #margin-term([函数原型（Function prototype）], [C 语言包含一项规定，允许程序员声明当前并未给出定义的函数。程序员只需提供一个骨架声明，称为#it[函数原型];。])
 
@@ -1071,7 +1071,7 @@ struct Bush {
     fill: (_, y) => if y == 0 { luma(86%) } else { none },
     table.header(
       table.cell(colspan: 3, align: center)[*产生式*],
-      [*语法制导动作*],
+      [*语法驱动动作*],
     ),
     [#it[Expr]],   [$arrow.r$], [#it[Expr] `+` #it[Term]],   [#tt("{ set_type($$, ")$cal(F)_+$#tt("(type($1),type($3))); };")],
     [],             [$bar$],     [#it[Expr] `−` #it[Term]],   [#tt("{ set_type($$, ")$cal(F)_-$#tt("(type($1),type($3))); };")],
@@ -1089,7 +1089,7 @@ struct Bush {
 
 编译器必须为每个表达式及子表达式指派一个具体类型。最简单的表达式——`name` 和 `num`——具有良定义的类型。对于由引用计算得到的表达式，编译器必须结合运算与其操作数的类型来推断结果类型。
 
-为了使编译器能够推断表达式类型，必须规定运算符、操作数类型与结果类型之间的关系。概念上，我们可以把这种关系看作树上的递归函数；在实践中，这些规则有的简洁明了，有的却深奥繁复。关于 C++ 中表达式规则的专题旁白（见原书第 248 页）介绍了相关规则。由于 C++ 拥有如此多的基类型，它的规则卷帙浩繁。
+为了使编译器能够推断表达式类型，必须规定运算符、操作数类型与结果类型之间的关系。概念上，我们可以把这种关系看作树上的递归函数；在实践中，这些规则有的简洁明了，有的却深奥繁复。下文“C++ 中的数值转换”专题旁白介绍了相关规则。由于 C++ 拥有如此多的基类型，它的规则卷帙浩繁。
 
 表达式的结果类型取决于运算符以及其操作数的类型。编译器可以通过在表达式树上执行一次自底向上的遍历来指派类型：在每个节点处，根据该节点的运算符及子节点的类型来设置该节点的类型。另一种方式是，编译器可以在语法驱动翻译框架中直接完成类型指派。
 
@@ -1162,7 +1162,7 @@ unsigned int strlen(const char *s);
   + 过程调用处的类型安全常常建立在原型（即对过程实参和返回值的声明）的使用之上。请构想一种能够确保这些函数原型有效性的机制。
 ])
 
-#margin-note[#b[提示]（复习题 1）：这可能需要与链接器或运行时系统交互。]
+#margin-note[#b[提示]（复习题 2）：这可能需要与链接器或运行时系统交互。]
 
 == 5.6　存储布局
 
@@ -1423,7 +1423,7 @@ void fee() {
       align: (left, center, left),
       stroke: none,
       inset: (x: 0.45em, y: 0.25em),
-      [#it[Expr]], [$arrow.r$], [#it[Expr] + `name`],
+      [#it[Expr]], [$arrow.r$], [#it[Expr] `+` `name`],
       [], [$bar$], [`name`],
     ))
     左递归文法
@@ -1434,7 +1434,7 @@ void fee() {
       align: (left, center, left),
       stroke: none,
       inset: (x: 0.45em, y: 0.25em),
-      [#it[Expr]], [$arrow.r$], [`name` + #it[Expr]],
+      [#it[Expr]], [$arrow.r$], [`name` `+` #it[Expr]],
       [], [$bar$], [`name`],
     ))
     右递归文法
@@ -1524,7 +1524,7 @@ void fee() {
 
 强类型、静态检查的语言能够通过检测出大量错误程序，帮助程序员编写合法的程序。这些揭示错误的特性同时也增强了编译器生成高效代码的能力：它们既可以 (1) 消除运行时检查，又可以 (2) 暴露出编译器能够针对某种构造特化代码的机会，从而消除在运行时不可能发生的情况。这些优势在很大程度上解释了类型系统在程序设计语言中所扮演角色为何日益重要。
 
-然而，我们此前的示例作出了并非在所有程序设计语言中都成立的假设。例如，我们假设变量和过程都是经过声明的——程序员会为每个名称写下一份简明且具有约束力的规约。改变这些假设会彻底改变类型检查问题的性质，以及编译器可用于实现该语言的策略。
+然而，我们此前的示例作出了并非在所有程序设计语言中都成立的假设。例如，我们假设变量和过程都是经过声明的——程序员会为每个名称写下一份简明且具有约束力的声明规范。改变这些假设会彻底改变类型检查问题的性质，以及编译器可用于实现该语言的策略。
 
 有些程序设计语言要么省略声明，要么将声明视为可选信息。PYTHON 和 SCHEME 程序缺少变量声明。SMALLTALK 程序虽声明类，但对象的类仅当程序实例化该对象时才确定。支持分离编译——独立编译各个过程并在链接时组合成完整程序——的语言，也可能不要求为独立编译的过程提供声明。
 

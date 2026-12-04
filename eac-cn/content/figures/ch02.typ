@@ -285,7 +285,7 @@
 // 第 2 章第 2 部分（2.4 节）插图与边注图：图 2.3 至图 2.11 及所有正文中/边注小图
 
 // 内部辅助：带标签的直线状态转移箭头（连接圆周，避免穿过节点圆心）
-#let trans(a, b, r: 12, lbl: none, lx: 0, ly: -8, pen: 0.6pt) = {
+#let _trans(a, b, r: 12, lbl: none, lx: 0, ly: -8, pen: 0.6pt) = {
   arrow(a, b, gap: r, pen: pen, size: 4)
   if lbl != none {
     let mx = (a.at(0) + b.at(0)) / 2 + lx
@@ -353,11 +353,11 @@
 #let ch02-p2-fa-mn-pair = diagram(228, 44, width: 62%, {
   state(36, 24, text(size: 8.5pt)[$n_0$], r: 11, start: true, start-len: 16)
   state(84, 24, text(size: 8.5pt)[$n_1$], r: 11, accept: true)
-  trans((36, 24), (84, 24), r: 11, lbl: [m], lx: 0, ly: -8)
+  _trans((36, 24), (84, 24), r: 11, lbl: [m], lx: 0, ly: -8)
 
   state(152, 24, text(size: 8.5pt)[$n_0$], r: 11, start: true, start-len: 16)
   state(200, 24, text(size: 8.5pt)[$n_1$], r: 11, accept: true)
-  trans((152, 24), (200, 24), r: 11, lbl: [n], lx: 0, ly: -8)
+  _trans((152, 24), (200, 24), r: 11, lbl: [n], lx: 0, ly: -8)
 })
 
 // 2.4.1 行间小图（PDF p.72 上）：mn 的 FA
@@ -366,9 +366,9 @@
   state(82, 24, text(size: 8.5pt)[$n_1$], r: 11)
   state(130, 24, text(size: 8.5pt)[$n_2$], r: 11)
   state(178, 24, text(size: 8.5pt)[$n_3$], r: 11, accept: true)
-  trans((34, 24), (82, 24), r: 11, lbl: [m], lx: 0, ly: -8)
-  trans((82, 24), (130, 24), r: 11, lbl: [$epsilon$], lx: 0, ly: -8)
-  trans((130, 24), (178, 24), r: 11, lbl: [n], lx: 0, ly: -8)
+  _trans((34, 24), (82, 24), r: 11, lbl: [m], lx: 0, ly: -8)
+  _trans((82, 24), (130, 24), r: 11, lbl: [$epsilon$], lx: 0, ly: -8)
+  _trans((130, 24), (178, 24), r: 11, lbl: [n], lx: 0, ly: -8)
 })
 
 // 2.4.1 行间小图（PDF p.72 中）：a^* 与 ab 的 FA
@@ -379,8 +379,8 @@
   state(108, 44, text(size: 8.5pt)[$n_0$], r: 11, start: true, start-len: 16)
   state(154, 44, text(size: 8.5pt)[$n_1$], r: 11)
   state(200, 44, text(size: 8.5pt)[$n_2$], r: 11, accept: true)
-  trans((108, 44), (154, 44), r: 11, lbl: [a], lx: 0, ly: -8)
-  trans((154, 44), (200, 44), r: 11, lbl: [b], lx: 0, ly: -8)
+  _trans((108, 44), (154, 44), r: 11, lbl: [a], lx: 0, ly: -8)
+  _trans((154, 44), (200, 44), r: 11, lbl: [b], lx: 0, ly: -8)
 })
 
 // 2.4.1 行间小图（PDF p.72 下）：a^*ab 的 NFA
@@ -390,9 +390,9 @@
   state(82, 44, text(size: 8.5pt)[$n_1$], r: 11)
   state(130, 44, text(size: 8.5pt)[$n_2$], r: 11)
   state(178, 44, text(size: 8.5pt)[$n_3$], r: 11, accept: true)
-  trans((34, 44), (82, 44), r: 11, lbl: [$epsilon$], lx: 0, ly: -8)
-  trans((82, 44), (130, 44), r: 11, lbl: [a], lx: 0, ly: -8)
-  trans((130, 44), (178, 44), r: 11, lbl: [b], lx: 0, ly: -8)
+  _trans((34, 44), (82, 44), r: 11, lbl: [$epsilon$], lx: 0, ly: -8)
+  _trans((82, 44), (130, 44), r: 11, lbl: [a], lx: 0, ly: -8)
+  _trans((130, 44), (178, 44), r: 11, lbl: [b], lx: 0, ly: -8)
 })
 
 // 图 2.4：正则表达式算子的平凡 NFA（PDF p.74）
@@ -403,13 +403,13 @@
   // (a) a 的 NFA
   st(36, 24, [$n_0$], start: true, start-len: 15)
   st(82, 24, [$n_1$], accept: true)
-  trans((36, 24), (82, 24), r: r, lbl: [a], ly: -8)
+  _trans((36, 24), (82, 24), r: r, lbl: [a], ly: -8)
   label(59, 52, text(size: 8.5pt)[(a) $a$ 的 NFA])
 
   // (b) b 的 NFA
   st(152, 24, [$n_2$], start: true, start-len: 15)
   st(198, 24, [$n_3$], accept: true)
-  trans((152, 24), (198, 24), r: r, lbl: [b], ly: -8)
+  _trans((152, 24), (198, 24), r: r, lbl: [b], ly: -8)
   label(175, 52, text(size: 8.5pt)[(b) $b$ 的 NFA])
 
   // (c) ab 的 NFA
@@ -417,9 +417,9 @@
   st(306, 24, [$n_1$])
   st(352, 24, [$n_2$])
   st(398, 24, [$n_3$], accept: true)
-  trans((260, 24), (306, 24), r: r, lbl: [a], ly: -8)
-  trans((306, 24), (352, 24), r: r, lbl: [$epsilon$], ly: -8)
-  trans((352, 24), (398, 24), r: r, lbl: [b], ly: -8)
+  _trans((260, 24), (306, 24), r: r, lbl: [a], ly: -8)
+  _trans((306, 24), (352, 24), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((352, 24), (398, 24), r: r, lbl: [b], ly: -8)
   label(329, 52, text(size: 8.5pt)[(c) $a b$ 的 NFA])
 
   // (d) a | b 的 NFA
@@ -429,12 +429,12 @@
   st(84, 162, [$n_2$])
   st(130, 162, [$n_3$])
   st(176, 132, [$n_5$], accept: true)
-  trans((38, 132), (84, 102), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
-  trans((38, 132), (84, 162), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
-  trans((84, 102), (130, 102), r: r, lbl: [a], ly: -8)
-  trans((84, 162), (130, 162), r: r, lbl: [b], ly: -8)
-  trans((130, 102), (176, 132), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
-  trans((130, 162), (176, 132), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
+  _trans((38, 132), (84, 102), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
+  _trans((38, 132), (84, 162), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
+  _trans((84, 102), (130, 102), r: r, lbl: [a], ly: -8)
+  _trans((84, 162), (130, 162), r: r, lbl: [b], ly: -8)
+  _trans((130, 102), (176, 132), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
+  _trans((130, 162), (176, 132), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
   label(107, 196, text(size: 8.5pt)[(d) $a | b$ 的 NFA])
 
   // (e) a^* 的 NFA
@@ -442,9 +442,9 @@
   st(298, 132, [$n_0$])
   st(346, 132, [$n_1$])
   st(394, 132, [$n_7$], accept: true)
-  trans((250, 132), (298, 132), r: r, lbl: [$epsilon$], ly: -8)
-  trans((298, 132), (346, 132), r: r, lbl: [a], ly: -8)
-  trans((346, 132), (394, 132), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((250, 132), (298, 132), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((298, 132), (346, 132), r: r, lbl: [a], ly: -8)
+  _trans((346, 132), (394, 132), r: r, lbl: [$epsilon$], ly: -8)
   // 顶部反向 epsilon 弧：n_1 -> n_0
   curved-arrow((346, 132 - r), (298, 132 - r), bend: 36, pen: 0.6pt)
   label(322, 95, text(size: 8.2pt)[$epsilon$])
@@ -476,15 +476,15 @@
   // (a) a、b 和 c 的 NFA
   st(74, 22, [$n_0$], start: true, start-len: 14)
   st(118, 22, [$n_1$], accept: true)
-  trans((74, 22), (118, 22), r: r, lbl: [a], ly: -8)
+  _trans((74, 22), (118, 22), r: r, lbl: [a], ly: -8)
 
   st(198, 22, [$n_2$], start: true, start-len: 14)
   st(242, 22, [$n_3$], accept: true)
-  trans((198, 22), (242, 22), r: r, lbl: [b], ly: -8)
+  _trans((198, 22), (242, 22), r: r, lbl: [b], ly: -8)
 
   st(322, 22, [$n_4$], start: true, start-len: 14)
   st(366, 22, [$n_5$], accept: true)
-  trans((322, 22), (366, 22), r: r, lbl: [c], ly: -8)
+  _trans((322, 22), (366, 22), r: r, lbl: [c], ly: -8)
 
   label(220, 48, text(size: 8.5pt)[(a) $a$、$b$ 和 $c$ 的 NFA])
 
@@ -496,12 +496,12 @@
   st(70, y1 + 26, [$n_4$])
   st(114, y1 + 26, [$n_5$])
   st(154, y1, [$n_7$], accept: true)
-  trans((30, y1), (70, y1 - 26), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
-  trans((30, y1), (70, y1 + 26), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
-  trans((70, y1 - 26), (114, y1 - 26), r: r, lbl: [b], ly: -8)
-  trans((70, y1 + 26), (114, y1 + 26), r: r, lbl: [c], ly: -8)
-  trans((114, y1 - 26), (154, y1), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
-  trans((114, y1 + 26), (154, y1), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
+  _trans((30, y1), (70, y1 - 26), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
+  _trans((30, y1), (70, y1 + 26), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
+  _trans((70, y1 - 26), (114, y1 - 26), r: r, lbl: [b], ly: -8)
+  _trans((70, y1 + 26), (114, y1 + 26), r: r, lbl: [c], ly: -8)
+  _trans((114, y1 - 26), (154, y1), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
+  _trans((114, y1 + 26), (154, y1), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
   label(92, y1 + 74, text(size: 8.5pt)[(b) $(b | c)$ 的 NFA])
 
   // (c) (b | c)^* 的 NFA
@@ -513,14 +513,14 @@
   st(336, y1 + 26, [$n_5$])
   st(376, y1, [$n_7$])
   st(418, y1, [$n_9$], accept: true)
-  trans((210, y1), (252, y1), r: r, lbl: [$epsilon$], ly: -8)
-  trans((252, y1), (292, y1 - 26), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
-  trans((252, y1), (292, y1 + 26), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
-  trans((292, y1 - 26), (336, y1 - 26), r: r, lbl: [b], ly: -8)
-  trans((292, y1 + 26), (336, y1 + 26), r: r, lbl: [c], ly: -8)
-  trans((336, y1 - 26), (376, y1), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
-  trans((336, y1 + 26), (376, y1), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
-  trans((376, y1), (418, y1), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((210, y1), (252, y1), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((252, y1), (292, y1 - 26), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
+  _trans((252, y1), (292, y1 + 26), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
+  _trans((292, y1 - 26), (336, y1 - 26), r: r, lbl: [b], ly: -8)
+  _trans((292, y1 + 26), (336, y1 + 26), r: r, lbl: [c], ly: -8)
+  _trans((336, y1 - 26), (376, y1), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
+  _trans((336, y1 + 26), (376, y1), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
+  _trans((376, y1), (418, y1), r: r, lbl: [$epsilon$], ly: -8)
   // 顶部反向 epsilon 弧：n_7 -> n_6
   curved-arrow((376, y1 - r), (252, y1 - r), bend: 80, pen: 0.6pt)
   label(314, y1 - 59, text(size: 8pt)[$epsilon$])
@@ -543,16 +543,16 @@
   st(288 + dx, y0, [$n_7$])
   st(332 + dx, y0, [$n_9$], accept: true)
 
-  trans((32 + dx, y0), (76 + dx, y0), r: r, lbl: [a], ly: -8)
-  trans((76 + dx, y0), (120 + dx, y0), r: r, lbl: [$epsilon$], ly: -8)
-  trans((120 + dx, y0), (164 + dx, y0), r: r, lbl: [$epsilon$], ly: -8)
-  trans((164 + dx, y0), (204 + dx, y0 - 26), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
-  trans((164 + dx, y0), (204 + dx, y0 + 26), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
-  trans((204 + dx, y0 - 26), (248 + dx, y0 - 26), r: r, lbl: [b], ly: -8)
-  trans((204 + dx, y0 + 26), (248 + dx, y0 + 26), r: r, lbl: [c], ly: -8)
-  trans((248 + dx, y0 - 26), (288 + dx, y0), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
-  trans((248 + dx, y0 + 26), (288 + dx, y0), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
-  trans((288 + dx, y0), (332 + dx, y0), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((32 + dx, y0), (76 + dx, y0), r: r, lbl: [a], ly: -8)
+  _trans((76 + dx, y0), (120 + dx, y0), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((120 + dx, y0), (164 + dx, y0), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((164 + dx, y0), (204 + dx, y0 - 26), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
+  _trans((164 + dx, y0), (204 + dx, y0 + 26), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
+  _trans((204 + dx, y0 - 26), (248 + dx, y0 - 26), r: r, lbl: [b], ly: -8)
+  _trans((204 + dx, y0 + 26), (248 + dx, y0 + 26), r: r, lbl: [c], ly: -8)
+  _trans((248 + dx, y0 - 26), (288 + dx, y0), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
+  _trans((248 + dx, y0 + 26), (288 + dx, y0), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
+  _trans((288 + dx, y0), (332 + dx, y0), r: r, lbl: [$epsilon$], ly: -8)
   // 顶部反向 epsilon 弧：n_7 -> n_6
   curved-arrow((288 + dx, y0 - r), (164 + dx, y0 - r), bend: 80, pen: 0.6pt)
   label(226 + dx, y0 - 59, text(size: 8pt)[$epsilon$])
@@ -563,16 +563,16 @@
 })
 
 // 2.4.2 与 2.4.4 边注图（PDF p.75, p.85）：a(b | c)^* 的最小 DFA
-#let ch02-p2-mfig-a-bc-star = diagram(132, 60, width: 38%, {
+#let _ch02-p2-mfig-a-bc-star = diagram(132, 60, width: 38%, {
   let r = 11
   state(34, 40, text(size: 8.5pt)[$d_0$], r: r, start: true, start-len: 16)
   state(82, 40, text(size: 8.5pt)[$d_1$], r: r, accept: true)
-  trans((34, 40), (82, 40), r: r, lbl: [a], ly: -8)
+  _trans((34, 40), (82, 40), r: r, lbl: [a], ly: -8)
   self-loop(82, 40, r: r, angle: -70deg, loop-dist: 20, label-body: none)
   label(108, 16, text(size: 8.2pt)[b, c])
 })
-#let ch02-p2-mfig-p75 = ch02-p2-mfig-a-bc-star
-#let ch02-p2-mfig-p85 = ch02-p2-mfig-a-bc-star
+#let ch02-p2-mfig-p75 = _ch02-p2-mfig-a-bc-star
+#let ch02-p2-mfig-p85 = _ch02-p2-mfig-a-bc-star
 
 // 图 2.7(a)：重新编号后的原始 NFA（PDF p.78 上）
 #let ch02-fig-2-7a = diagram(376, 138, width: 92%, {
@@ -590,16 +590,16 @@
   st(290, y0, [$n_8$])
   st(334, y0, [$n_9$], accept: true)
 
-  trans((34, y0), (78, y0), r: r, lbl: [a], ly: -8)
-  trans((78, y0), (122, y0), r: r, lbl: [$epsilon$], ly: -8)
-  trans((122, y0), (166, y0), r: r, lbl: [$epsilon$], ly: -8)
-  trans((166, y0), (206, y0 - 24), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
-  trans((166, y0), (206, y0 + 24), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
-  trans((206, y0 - 24), (250, y0 - 24), r: r, lbl: [b], ly: -8)
-  trans((206, y0 + 24), (250, y0 + 24), r: r, lbl: [c], ly: -8)
-  trans((250, y0 - 24), (290, y0), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
-  trans((250, y0 + 24), (290, y0), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
-  trans((290, y0), (334, y0), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((34, y0), (78, y0), r: r, lbl: [a], ly: -8)
+  _trans((78, y0), (122, y0), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((122, y0), (166, y0), r: r, lbl: [$epsilon$], ly: -8)
+  _trans((166, y0), (206, y0 - 24), r: r, lbl: [$epsilon$], lx: -4, ly: -7)
+  _trans((166, y0), (206, y0 + 24), r: r, lbl: [$epsilon$], lx: -4, ly: 7)
+  _trans((206, y0 - 24), (250, y0 - 24), r: r, lbl: [b], ly: -8)
+  _trans((206, y0 + 24), (250, y0 + 24), r: r, lbl: [c], ly: -8)
+  _trans((250, y0 - 24), (290, y0), r: r, lbl: [$epsilon$], lx: 4, ly: -7)
+  _trans((250, y0 + 24), (290, y0), r: r, lbl: [$epsilon$], lx: 4, ly: 7)
+  _trans((290, y0), (334, y0), r: r, lbl: [$epsilon$], ly: -8)
 
   curved-arrow((290, y0 - r), (166, y0 - r), bend: 80, pen: 0.6pt)
   label(228, y0 - 59, text(size: 8pt)[$epsilon$])
@@ -616,9 +616,9 @@
   st(128, 25, [$d_2$], accept: true)
   st(128, 79, [$d_3$], accept: true)
 
-  trans((36, 52), (82, 52), r: r, lbl: [a], ly: -8)
-  trans((82, 52), (128, 25), r: r, lbl: [b], lx: -4, ly: -7)
-  trans((82, 52), (128, 79), r: r, lbl: [c], lx: -4, ly: 7)
+  _trans((36, 52), (82, 52), r: r, lbl: [a], ly: -8)
+  _trans((82, 52), (128, 25), r: r, lbl: [b], lx: -4, ly: -7)
+  _trans((82, 52), (128, 79), r: r, lbl: [c], lx: -4, ly: 7)
 
   self-loop(128, 25, r: r, angle: 0deg, loop-dist: 20, label-body: text(size: 8.2pt)[b], label-offset: 6)
   self-loop(128, 79, r: r, angle: 0deg, loop-dist: 20, label-body: text(size: 8.2pt)[c], label-offset: 6)
@@ -645,7 +645,7 @@
   for (yy, l1, l2) in ((24, [$d_i$], [$d_x$]), (52, [$d_j$], [$d_y$]), (80, [$d_k$], [$d_z$])) {
     nd(31, yy, l1)
     nd(99, yy, l2)
-    trans((31, yy), (99, yy), r: r, lbl: [a], ly: -7)
+    _trans((31, yy), (99, yy), r: r, lbl: [a], ly: -7)
   }
   label(65, 134, text(size: 8.5pt)[(a) `a` 未拆分 $p_1$])
 
@@ -656,7 +656,7 @@
   for (yy, l1, l2) in ((22, [$d_i$], [$d_x$]), (62, [$d_j$], [$d_y$]), (88, [$d_k$], [$d_z$])) {
     nd(163, yy, l1)
     nd(231, yy, l2)
-    trans((163, yy), (231, yy), r: r, lbl: [a], ly: -7)
+    _trans((163, yy), (231, yy), r: r, lbl: [a], ly: -7)
   }
   label(197, 134, text(size: 8.5pt)[(b) `a` 拆分了 $p_1$])
 
@@ -668,7 +668,7 @@
   for (yy, l1, l2) in ((22, [$d_i$], [$d_x$]), (62, [$d_j$], [$d_y$]), (88, [$d_k$], [$d_z$])) {
     nd(303, yy, l1)
     nd(371, yy, l2)
-    trans((303, yy), (371, yy), r: r, lbl: [a], ly: -7)
+    _trans((303, yy), (371, yy), r: r, lbl: [a], ly: -7)
   }
   label(337, 134, text(size: 8.5pt)[(c) 拆分后图 (b) 中的集合])
 })
@@ -684,11 +684,11 @@
   st(114, 60, [$s_4$])
   st(158, 60, [$s_5$], accept: true)
 
-  trans((30, 39), (72, 39), r: r, lbl: [f], ly: -8)
-  trans((72, 39), (114, 18), r: r, lbl: [e], lx: -4, ly: -7)
-  trans((72, 39), (114, 60), r: r, lbl: [i], lx: -4, ly: 7)
-  trans((114, 18), (158, 18), r: r, lbl: [e], ly: -8)
-  trans((114, 60), (158, 60), r: r, lbl: [e], ly: -8)
+  _trans((30, 39), (72, 39), r: r, lbl: [f], ly: -8)
+  _trans((72, 39), (114, 18), r: r, lbl: [e], lx: -4, ly: -7)
+  _trans((72, 39), (114, 60), r: r, lbl: [i], lx: -4, ly: 7)
+  _trans((114, 18), (158, 18), r: r, lbl: [e], ly: -8)
+  _trans((114, 60), (158, 60), r: r, lbl: [e], ly: -8)
 })
 
 // 图 2.10(c)：“fee | fie”的最小 DFA（PDF p.83 下右）
@@ -700,9 +700,9 @@
   st(118, 39, [$d_2$])
   st(162, 39, [$d_3$], accept: true)
 
-  trans((30, 39), (74, 39), r: r, lbl: [f], ly: -8)
-  trans((74, 39), (118, 39), r: r, lbl: [e, i], ly: -8)
-  trans((118, 39), (162, 39), r: r, lbl: [e], ly: -8)
+  _trans((30, 39), (74, 39), r: r, lbl: [f], ly: -8)
+  _trans((74, 39), (118, 39), r: r, lbl: [e, i], ly: -8)
+  _trans((118, 39), (162, 39), r: r, lbl: [e], ly: -8)
 })
 
 // 图 2.11：a(b | c)^* 的 DFA（PDF p.84）
@@ -717,9 +717,9 @@
     st(118 + dx, 26, [$s_2$], accept: true)
     st(118 + dx, 78, [$s_3$], accept: true)
 
-    trans((30 + dx, 52), (74 + dx, 52), r: r, lbl: [a], ly: -8)
-    trans((74 + dx, 52), (118 + dx, 26), r: r, lbl: [b], lx: -4, ly: -7)
-    trans((74 + dx, 52), (118 + dx, 78), r: r, lbl: [c], lx: -4, ly: 7)
+    _trans((30 + dx, 52), (74 + dx, 52), r: r, lbl: [a], ly: -8)
+    _trans((74 + dx, 52), (118 + dx, 26), r: r, lbl: [b], lx: -4, ly: -7)
+    _trans((74 + dx, 52), (118 + dx, 78), r: r, lbl: [c], lx: -4, ly: 7)
 
     self-loop(118 + dx, 26, r: r, angle: 0deg, loop-dist: 18, label-body: text(size: 8pt)[b], label-offset: 6)
     self-loop(118 + dx, 78, r: r, angle: 0deg, loop-dist: 18, label-body: text(size: 8pt)[c], label-offset: 6)
@@ -757,10 +757,10 @@
   st(34, 96, [$s_2$])
   st(34, 130, [$s_3$])
   st(34, 164, [$s_4$], accept: true)
-  trans((60, 28), (34, 62), r: r, lbl: [h], lx: -8, ly: -3)
-  trans((34, 62), (34, 96), r: r, lbl: [e], lx: -8, ly: 0)
-  trans((34, 96), (34, 130), r: r, lbl: [r], lx: -8, ly: 0)
-  trans((34, 130), (34, 164), r: r, lbl: [e], lx: -8, ly: 0)
+  _trans((60, 28), (34, 62), r: r, lbl: [h], lx: -8, ly: -3)
+  _trans((34, 62), (34, 96), r: r, lbl: [e], lx: -8, ly: 0)
+  _trans((34, 96), (34, 130), r: r, lbl: [r], lx: -8, ly: 0)
+  _trans((34, 130), (34, 164), r: r, lbl: [e], lx: -8, ly: 0)
 
   // 右分支：there
   st(86, 62, [$s_5$])
@@ -768,55 +768,14 @@
   st(86, 130, [$s_7$])
   st(86, 164, [$s_8$])
   st(86, 198, [$s_9$], accept: true)
-  trans((60, 28), (86, 62), r: r, lbl: [t], lx: 8, ly: -3)
-  trans((86, 62), (86, 96), r: r, lbl: [h], lx: 8, ly: 0)
-  trans((86, 96), (86, 130), r: r, lbl: [e], lx: 8, ly: 0)
-  trans((86, 130), (86, 164), r: r, lbl: [r], lx: 8, ly: 0)
-  trans((86, 164), (86, 198), r: r, lbl: [e], lx: 8, ly: 0)
+  _trans((60, 28), (86, 62), r: r, lbl: [t], lx: 8, ly: -3)
+  _trans((86, 62), (86, 96), r: r, lbl: [h], lx: 8, ly: 0)
+  _trans((86, 96), (86, 130), r: r, lbl: [e], lx: 8, ly: 0)
+  _trans((86, 130), (86, 164), r: r, lbl: [r], lx: 8, ly: 0)
+  _trans((86, 164), (86, 198), r: r, lbl: [e], lx: 8, ly: 0)
 })
 
 // 第 2 章第 3 部分（2.5–2.7、习题，PDF pp. 89–110）所有矢量插图与边注自动机
-
-// p. 89 边注图：第 2.4 节复习题 2 所用的 DFA（here | there）
-#let ch02-mfig-p89 = diagram(120, 218, width: 34%, {
-  let r = 11
-  let lbl(x, y, body) = label(x, y, text(size: 8pt, body))
-  let st(x, y, body, accept: false) = state(x, y, text(size: 8pt, body), r: r, accept: accept)
-
-  arrow((60, 3), (60, 28 - r))
-  st(60, 28, $s_0$)
-
-  st(32, 62, $s_1$)
-  st(32, 96, $s_2$)
-  st(32, 130, $s_3$)
-  st(32, 164, $s_4$, accept: true)
-
-  st(88, 62, $s_5$)
-  st(88, 96, $s_6$)
-  st(88, 130, $s_7$)
-  st(88, 164, $s_8$)
-  st(88, 198, $s_9$, accept: true)
-
-  arrow((60, 28), (32, 62), gap: r)
-  lbl(39, 41, $h$)
-  arrow((32, 62), (32, 96), gap: r)
-  lbl(23, 79, $e$)
-  arrow((32, 96), (32, 130), gap: r)
-  lbl(23, 113, $r$)
-  arrow((32, 130), (32, 164), gap: r)
-  lbl(23, 147, $e$)
-
-  arrow((60, 28), (88, 62), gap: r)
-  lbl(81, 41, $t$)
-  arrow((88, 62), (88, 96), gap: r)
-  lbl(97, 79, $h$)
-  arrow((88, 96), (88, 130), gap: r)
-  lbl(97, 113, $e$)
-  arrow((88, 130), (88, 164), gap: r)
-  lbl(97, 147, $r$)
-  arrow((88, 164), (88, 198), gap: r)
-  lbl(97, 181, $e$)
-})
 
 // p. 90 图 2.12(e)：底层 DFA（r[0...9]+）
 #let ch02-fig-2-12e = diagram(186, 66, width: 90%, {
