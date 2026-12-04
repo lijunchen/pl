@@ -69,3 +69,4 @@
 #include "content/final-2017-2018.typ"
 #include "content/partiel-2018-2019.typ"
 #include "content/partiel-2019-2020.typ"
+#include "content/partiel-2020-2021.typ"
