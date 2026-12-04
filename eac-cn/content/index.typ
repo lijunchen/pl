@@ -203,7 +203,7 @@
     [歧义分支，174],
     [条件分支，16, 176, 225, 350, 352, 353],
     [显式分支，74],
-    [顺序落空分支，182],
+    [直落分支，182],
     [未跳转分支，176, 352],
     [PC 相对分支，182],
     [跳转分支，176, 352],
@@ -423,7 +423,7 @@
 
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[F])))
 
-  #entry([顺序落空分支（Fall-through branch），176])
+  #entry([直落分支（Fall-through branch），176])
   #entry([数组的伪零址（False zero of an array），341])
   #entry(
     [有限（Finite）],
