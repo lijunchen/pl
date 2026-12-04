@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL, MPRI, CwC and EaC readers with Typst and Python. Run from the repository root."""
+"""Build the Chinese TAPL, MPRI, MPRI exams, CwC and EaC readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import hashlib
@@ -287,6 +287,31 @@ def build_oleg(project, output):
                   premise="Selected essays from okmij.org", tag="Oleg")
 
 
+def build_exams(project, output):
+    source = Path("mpri-exams-cn")
+    main = (source / "mpri-exams-cn.typ").read_text()
+    shutil.copytree(source / "content", project / "content")
+    shutil.copytree(source / "figs", project / "figs")
+    shutil.copy(Path("mpri-cn/common.typ"), project)
+    exam = (source / "exam.typ").read_text().replace('"../mpri-cn/common.typ"', '"common.typ"')
+    (project / "exam.typ").write_text(exam)
+    # The exams use the MPRI macros, so reuse the MPRI presentation rules, but not its
+    # cross-chapter counters; sections are numbered within each exam.
+    rules = (TEMPLATE / "mpri.typ").read_text()
+    rules = rules[:rules.index("// Export the final counters")]
+    rules += '#set heading(numbering: (..n) => if n.pos().len() > 1 { numbering("1.1", ..n.pos().slice(1)) })\n'
+    chapters = {}
+    for path in CHAPTER.findall(main):
+        name = Path(path).stem
+        entry = project / f"{name}.typ"
+        entry.write_text(f'{rules}\n#include "{path}"\n')
+        head, body = compile_chapter(entry)
+        chapters[name] = body.replace('<section role="doc-endnotes">',
+                                      '<section role="doc-endnotes"><h2>注释</h2>')
+    render_reader(head, chapters, "MPRI 2-4 历年试题", "期中与期末考试（2017–2026）· 中文译稿", output,
+                  premise="MPRI 2-4 exams", tag="Exams")
+
+
 CLAIM_KINDS = {
     "习题": "exercise", "解": "solution", "证明": "proof",
     "定理": "theorem", "引理": "theorem", "命题": "theorem", "推论": "theorem", "事实": "theorem", "公理": "theorem",
@@ -450,6 +475,8 @@ def main():
         )
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_mpri(Path(temp), site / "mpri-cn")
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_exams(Path(temp), site / "mpri-exams-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_cwc(Path(temp), site / "cwc-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
