@@ -50,8 +50,7 @@ Castagna (1997) 的 #sf[ML&] 演算提供了一种基于类型分派的一般重
 
 === 带类型擦除语义的动态重载
 
-为了避免 typecase 的高昂代价，可以限制重载定义，使重载消解不需要完整的类型信息，只需类型的某种近似（例如标签）。这是
-_方法即重载函数_范式下面向对象的一种可能做法：用对象的类来动态选择适当的方法。某些 Scheme 方言也采用这种机制，称为_泛型函数_（generics）。
+为了避免 typecase 的高昂代价，可以限制重载定义，使重载消解不需要完整的类型信息，只需类型的某种近似（例如标签）。这是_方法即重载函数_范式下面向对象的一种可能做法：用对象的类来动态选择适当的方法。某些 Scheme 方言也采用这种机制，称为_泛型函数_（generics）。
 
 事实上，把标签与值分开，并把标签——或者几乎等价地，把组织在字典中的实际实现——作为额外的运行时参数传递，可以获得更多自由。这种方法的一个附带好处是，语义可以描述为一个 elaboration 过程，为被重载符号的实现引入抽象和应用，而无须改变运行时环境（_即_值的表示）。示意地说，就是把未消解的被重载符号变换为额外的抽象，并把实际实现（或实现的抽象）作为额外参数四处传递，期望被重载的符号在类型充分特化之后、实际用到之前得以消解。
 
@@ -405,10 +404,10 @@ let b = search 1 [1; 2; 3];;
 ```
 缺失的类型信息可以通过类型推断重建。#footnote[译注　此处按 §10.2.1 的源程序订正列表相等的方法名、模式分支和有序搜索的递归条件，并省去 `search` 的显式类型实参。]
 
-#[*类型推断*] 在 #sf[Mini Haskell] 中进行类型推断的思路是：字典类型 $KK space tau$ 只能出现在类型方案中、不能出现在类型中，可以把它看作一个类型约束，表示_“存在一个类型为 $KK space tau$ 的字典”_（译注　原文此处写作 $KK space alpha$，与所讨论的 $KK space tau$ 不一致）。也就是说，我们可以把类型方案 $forall arrow(alpha). arrow(P) => tau$ 读作约束类型方案
+#[*类型推断*] 在 #sf[Mini Haskell] 中进行类型推断的思路是：字典类型 $KK space tau$ 只能出现在类型方案中、不能出现在类型中，可以把它看作一个类型约束，表示_“存在一个类型为 $KK space tau$ 的字典”_。#footnote[译注　原文此处写作 $KK space alpha$，与所讨论的 $KK space tau$ 不一致。]也就是说，我们可以把类型方案 $forall arrow(alpha). arrow(P) => tau$ 读作约束类型方案
 $forall arrow(alpha)[arrow(P)]. tau$，其中 $arrow(P)$ 被看作一个类型谓词，不妨称为字典谓词。因此，我们用字典谓词扩展约束：
 $ C ::= dots | KK space tau $
-对于 ground type $gt$，约束 $KK space gt$ 成立，当且仅当能在包含所有类声明和实例声明的初始环境 $Gamma_(arrow(H) arrow(h))$ 中构造一个类型为 $KK space gt$ 的字典。形式上，这要求存在字典表达式 $q$，使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space gt$。于是类成员约束的可满足性为（右侧是其展开版本；译注　原文右侧前提中的字典误作 $rho$，应为 $q$）：
+对于 ground type $gt$，约束 $KK space gt$ 成立，当且仅当能在包含所有类声明和实例声明的初始环境 $Gamma_(arrow(H) arrow(h))$ 中构造一个类型为 $KK space gt$ 的字典。形式上，这要求存在字典表达式 $q$，使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space gt$。于是类成员约束的可满足性如下（右侧是其展开形式）：#footnote[译注　原文右侧前提中的字典误作 $rho$，应为 $q$。]
 #rules(
   rule(name: "Instance", $KK space phi tau$, $phi tack KK space tau$),
   rule(name: "Instance", $Gamma_(arrow(H) arrow(h)) tack q : KK space phi tau$, $phi tack KK space tau$),
@@ -450,7 +449,7 @@ $ KK space (GG space arrow(beta)) --> KK_1 space beta_1 and dots KK_p space beta
 
 注意，在开放世界假设下这一等价只是一个逆向蕴涵：当类型 #sf[G] 上没有 #sf[K] 的实例时，重写规则 $KK space (GG space arrow(beta)) --> fls$ 仍是可靠的，但它是不完备的。
 
-现在，类型推断所需的一切都已齐备。约束生成不变：见#ref(<fig-cg-sch>)。一个约束类型方案总可以写成 $forall macron(alpha)[P_1 and P_2]. tau$，其中 $ftv(P_1) subset.eq macron(alpha)$ 且 $ftv(P_2) fresh macron(alpha)$（译注　原文前者写作 $in$）。约束 $P_2$ 于是可以被外提到外围上下文（如果有的话），这样我们只剩下
+现在，类型推断所需的一切都已齐备。约束生成不变：见#ref(<fig-cg-sch>)。一个约束类型方案总可以写成 $forall macron(alpha)[P_1 and P_2]. tau$，其中 $ftv(P_1) subset.eq macron(alpha)$ 且 $ftv(P_2) fresh macron(alpha)$。#footnote[译注　原文前者写作 $in$。]约束 $P_2$ 于是可以被外提到外围上下文（如果有的话），这样我们只剩下
 $P_1$，从而得到一个带类型上下文 $arrow(P)$ 的良构类型方案 $forall arrow(alpha). arrow(P) => tau$。
 
 要检查程序 $arrow(H) space arrow(h) space a$ 的良类型性，我们必须检查：每个表达式 $a^h$ 以及表达式 $a$ 在对它们做 elaboration 的环境中都是良类型的。这相当于检查：
@@ -461,7 +460,7 @@ $P_1$，从而得到一个带类型上下文 $arrow(P)$ 的良构类型方案 $f
 
 然而，仅做类型检查是不够的：类型重建还应当返回显式类型项 $M$，满足 $Gamma tack a leads M : tau$。再对 $M$ 做 elaboration，就得到 System #sf[F] 项 $N$。
 
-#[*类型重建*] 与 §9.3.4 一样，类型重建可以在求解过程中保留 persistent constraints。与 #sf[ML] 中一样，程序可能有多种重建方式，可以要求显式类型的项是规范的、主的，以此解决。
+#[*类型重建*] 类型重建可以按 §9.3.4 所述进行，即在求解过程中保留 persistent constraints。与 #sf[ML] 中一样，程序可能有多种重建方式，可以要求显式类型的项是规范的、主的，以此解决。
 
 #[*相干性*] 当源语言采用隐式类型时，从源语言到 System #sf[F] 代码的 elaboration 是类型重建与显式类型项的 elaboration 的复合。
 
@@ -541,7 +540,7 @@ let twice = lam(x : Int) x Int.(+) x in twice (twice 1)
 
 更进一步，字典不必包含方法本身，只需包含足以恢复方法的信息。例如，可以用一棵证明字典存在的推导树代替字典。这棵推导树可以简洁地表示，代替字典本身四处传递，在调用处再被解释，以分派到方法的适当实现。Furuse (2003b) 采用了这样的方法。
 
-这种表示的改变也可以优雅地解释为字典的一种保类型编译，称为 concretization，见 Pottier 和 Gauthier (2006) 的描述。它在某种程度上类似于去函数化，也要求目标语言配备 GADT（原文此处称 _guarded abstract data types_）。
+这种表示的改变也可以优雅地解释为字典的一种保类型编译，称为 concretization，见 Pottier 和 Gauthier (2006) 的描述。它在某种程度上类似于去函数化，也要求目标语言配备 GADT。#footnote[译注　原文把 GADT 展开为 Guarded Abstract Data Types；Pottier 与 Gauthier 所用的术语是 guarded algebraic data types，即第 6 章的广义代数数据类型。]
 
 #[*多参数类型类*] 为了允许多参数类型类，我们可以把类定义的语法扩展如下：
 $ sans("class") arrow(P) => KK space arrow(alpha) space {rho} $
@@ -706,7 +705,7 @@ let hellows = [ to_string_ ?{Int} 1; to_string_ ?{String} "hellow"; to_string_ ?
 let show_ ?{X : Stringable} (x : X.t) = print_endline (to_string_ x)
 ```
 可以定义一个函子，把 stringable 能力提升到 stringable 类型的序对上：给定两个 stringable 模块 `X` 和 `Y`，它返回类型 `X.t * Y.t` 的一个
-stringable 模块。#footnote[译注　本节按作者配套的 `stringable.ml` 订正以下两个函子：原代码中 `Stringable_Pair` 和 `Stringable_List` 的参数写作隐式参数 `?{X : Stringable}`、`?{Y : Stringable}`，此处改为 `{X : Stringable}`、`{Y : Stringable}`，并在结构体中加入 `module implicit X = X`（和 `module implicit Y = Y`），将参数显式纳入隐式模块的搜索范围；原代码中的 `(string_ y)` 订正为 `(to_string_ y)`；`String.concat "; " List.map (…) l` 补上了 `List.map (…) l` 外的括号。]
+stringable 模块。#footnote[译注　本节按作者配套的 `stringable.ml` 订正以下两个函子：原代码中 `Stringable_Pair` 和 `Stringable_List` 的参数写作隐式参数 `?{X : Stringable}`、`?{Y : Stringable}`，此处按该文件分别改为 `{X : Stringable} {Y : Stringable}` 和 `(X : Stringable)`，并在结构体中加入 `module implicit X = X`（和 `module implicit Y = Y`），将参数显式纳入隐式模块的搜索范围；原代码中的 `(string_ y)` 订正为 `(to_string_ y)`；`String.concat "; " List.map (…) l` 补上了 `List.map (…) l` 外的括号。]
 ```ocaml
 module implicit Stringable_Pair {X : Stringable} {Y : Stringable}
   : Stringable with type t = X.t * Y.t = struct
@@ -718,7 +717,7 @@ end
 ```
 类似地，我们把 stringable 能力扩展到列表：
 ```ocaml
-module implicit Stringable_List {X : Stringable}
+module implicit Stringable_List (X : Stringable)
   : Stringable with type t = X.t list = struct
   module implicit X = X
   type t = X.t list
@@ -883,7 +882,7 @@ let s = fold_ ?{Mexn} (fun x y -> if y > 0 then Val (x / y) else Exn) 126 [2;3]
 
 例如，`Ord_Int` 模块包含其父模块 `Eq_Int`，我们可以用 `EqOrd` 函子隐式地取出它。因此，为 `Eq with type t = int` 补全一个模块有两个解：`Eq_Int` 和 `EqOrd(Ord_Int)`。#footnote[译注　原文本段和下一段把这两个解写作 `Eq_int` 和 `EqInt(Ord_int)`，此处按上文的模块名和下面的错误信息订正为 `Eq_Int` 和 `EqOrd(Ord_Int)`。]这本来不成问题，因为两者返回的是同一个模块，即 `Eq_Int`。
 
-幸运的是，transparent ascription——对 applicative module 的别名机制的一种扩展 (Blaudeau et al., 2024)——能更精确地跟踪模块身份，从而静态地推断出
+幸运的是，transparent ascription——对 applicative module 的别名机制的一种扩展 (Blaudeau et al., 2024)——将能更精确地跟踪模块身份，从而静态地推断出
 `Eq_Int` 和 `EqOrd(Ord_Int)` 实际上具有相同的身份。
 
 原型中尚未实现这一点，因此下面的表达式会失败：
