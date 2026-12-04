@@ -973,7 +973,7 @@
   )
   #entry([可见性，237])
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[W])))
-  #entry([空白字符，61])
+  #entry([空白，61])
   #entry(
     [全程序],
     [方法，393],
