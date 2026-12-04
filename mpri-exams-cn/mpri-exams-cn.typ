@@ -80,3 +80,4 @@
 #include "content/partiel-2023-2024.typ"
 #include "content/final-2023-2024.typ"
 #include "content/partiel-2024-2025.typ"
+#include "content/final-2024-2025.typ"
