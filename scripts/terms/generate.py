@@ -4,8 +4,8 @@ Run from the repository root after editing terms.tsv:
 
     python3 scripts/terms/generate.py
 
-It writes tapl-cn/content/appendix-d.typ, mpri-cn/content/terms.typ, cwc-cn/content/terms.typ
-and oleg-cn/content/terms.typ.
+It writes tapl-cn/content/appendix-d.typ, mpri-cn/content/terms.typ, cwc-cn/content/terms.typ,
+oleg-cn/content/terms.typ and eac-cn/content/terms.typ.
 For each term it also records which books use it, by searching each book's text for the Chinese rendering
 (or, for a term kept in English, for the English word).
 """
@@ -47,8 +47,8 @@ def string(value):
 
 INTRO = (
     "本表收录《类型与程序设计语言》（TAPL）、《程序设计语言的类型系统》（MPRI 讲义）、"
-    "《用 continuation 编译》（CwC）与 Oleg 文集四部译稿共用的术语译名，各书均按此表统一用词。"
-    "表中按英文字母顺序排列；译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪几部译稿（PDF 中依次缩写为 T、M、C、O）。"
+    "《用 continuation 编译》（CwC）、Oleg 文集与《编译器设计》（EaC）五部译稿共用的术语译名，各书均按此表统一用词。"
+    "表中按英文字母顺序排列；译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪几部译稿（PDF 中依次缩写为 T、M、C、O、E）。"
 )
 
 TABLE = r"""
@@ -95,7 +95,13 @@ def render(heading, rows, books):
 
 def main():
     rows = load()
-    books = [("TAPL", book_text("tapl-cn")), ("MPRI", book_text("mpri-cn")), ("CwC", book_text("cwc-cn")), ("Oleg", book_text("oleg-cn"))]
+    books = [
+        ("TAPL", book_text("tapl-cn")),
+        ("MPRI", book_text("mpri-cn")),
+        ("CwC", book_text("cwc-cn")),
+        ("Oleg", book_text("oleg-cn")),
+        ("EaC", book_text("eac-cn")),
+    ]
     header = "// 由 scripts/terms/generate.py 依据 scripts/terms/terms.tsv 生成；请勿直接修改。\n"
     (ROOT / "tapl-cn/content/appendix-d.typ").write_text(
         header + render("= 附录 D　翻译术语表 <tapl-glossary>", rows, books))
@@ -105,7 +111,9 @@ def main():
         header + render("= 附录 E　翻译术语表", rows, books))
     (ROOT / "oleg-cn/content/terms.typ").write_text(
         header + render("#heading(level: 1, numbering: none)[翻译术语表] <oleg-terms>", rows, books))
-    print(f"{len(rows)} terms written to all four books")
+    (ROOT / "eac-cn/content/terms.typ").write_text(
+        header + render("= 附录 C　翻译术语表", rows, books))
+    print(f"{len(rows)} terms written to all five books")
 
 
 if __name__ == "__main__":
