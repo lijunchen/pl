@@ -61,12 +61,17 @@
 #pagebreak(to: "odd")
 #{
   set par(first-line-indent: 0pt)
-  show outline.entry.where(level: 1): it => { v(0.6em); strong(it) }
+  show outline.entry.where(level: 1): it => {
+    v(0.6em)
+    strong(it)
+    let m = query(selector(<exam-meta>).after(it.element.location())).first().value
+    block(above: 0.3em, inset: (left: 1em), text(size: 0.85em, fill: luma(90))[#m.kind#if m.date != none [，#m.date]])
+  }
   outline(title: [目录], indent: auto, depth: 2)
 }
 
-#include "content/partiel-2017-2018.typ"
 #include "content/final-2017-2018.typ"
+#include "content/partiel-2017-2018.typ"
 #include "content/partiel-2018-2019.typ"
 #include "content/partiel-2019-2020.typ"
 #include "content/final-2019-2020.typ"
@@ -82,3 +87,4 @@
 #include "content/partiel-2024-2025.typ"
 #include "content/final-2024-2025.typ"
 #include "content/partiel-2025-2026.typ"
+#include "content/final-2025-2026.typ"

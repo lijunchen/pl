@@ -20,6 +20,7 @@
 #let exam(title, kind: none, date: none, duration: none, intro: none) = {
   q-counter.update(0)
   heading(level: 1, title)
+  [#metadata((kind: kind, date: date))<exam-meta>]
   {
     set par(first-line-indent: 0pt)
     align(center, {
