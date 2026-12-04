@@ -177,7 +177,8 @@ $
 注意最后一条规则只适用于_负_类型转换。
 
 现在我们把 $LG$ 作为 $LD$ 的一个变体引入，定义为：
-$ Gamma tG M : tau quad <==> quad exists tau, M' in LD, space M = er(M') and Gamma tD M' : tau $
+$ Gamma tG M : tau quad <==> quad exists M' in LD, space M = er(M') and Gamma tD M' : tau $
+#footnote[译注　原卷在右侧还量化了 $tau$。按下面关于见证的说明，右侧应使用左侧给定的同一个 $tau$。]
 换句话说，$LG$ 的项对应于只含负类型转换 $cst(M : tau ng tau')$、不含正类型转换 $cst(M : tau ps tau')$ 的 $LD$ 项。类型转换在 $LG$ 中是隐式的：它们出现在类型推导中，但不出现在项的语法中。注意，函数标注 $lambda x : tau. M$ 中的类型 $tau$ 是 $LD$ 的类型，包括未知类型 $ukn$。
 
 下文中，要证明 $tG M : tau$，只需给出一个称为见证的项 $M' in LD$，使得 $tD M' : tau$ 且 $er(M') = M$（不需要进一步的论证）。

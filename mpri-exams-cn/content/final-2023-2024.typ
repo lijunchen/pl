@@ -216,14 +216,11 @@ $
   ]
 ]
 
-前缀和的非形式规约如下：给定由幺半群 $(M, mo, epsilon)$ 的 $n$ 个元素组成的输入 $[m_0, m_1, dots, m_n]$，#footnote[译注　原文如此；$n$ 个元素应为 $[m_0, m_1, dots, m_(n-1)]$，下文 $m'_(o u t)$ 的定义亦相应地写到 $m_n$。]前缀和操作计算 $n + 1$ 个输出元素 $([m'_0, m'_1, dots, m'_n], m_(o u t))$，定义为
+前缀和的非形式规约如下：给定由幺半群 $(M, mo, epsilon)$ 的 $n$ 个元素组成的输入 $[m_0, m_1, dots, m_(n-1)]$，#footnote[译注　原卷将最后一个输入写成 $m_n$，并在总和中多乘了这一项。这里按问题 6 的示例采用 $n$ 个输入和 $n$ 个独占前缀，再单独给出总和。]前缀和操作计算 $n + 1$ 个输出元素 $([m'_0, m'_1, dots, m'_(n-1)], m'_(o u t))$，定义为
 $
   m'_0 & = epsilon \
-  m'_1 & = epsilon mo m_0 \
-  m'_2 & = epsilon mo m_0 mo m_1 \
-  & dots \
-  m'_n & = epsilon mo m_0 mo m_1 dots mo m_(n-1) \
-  m'_(o u t) & = epsilon mo m_0 mo m_1 dots mo m_(n-1) mo m_n
+  m'_i & = m'_(i-1) mo m_(i-1) && quad 1 <= i <= n \
+  m'_(o u t) & = m'_n
 $
 前缀和有非常广泛的应用，例如多项式求值、排序、词法分析、正则表达式搜索_等等_。高效地并行化这一计算的能力，已经在并行算法领域引出了大量研究，其目标既包括硬件平台，也包括软件（GPU、集群）平台。在这一节中，我们关注一个纯粹顺序的实现。
 
@@ -246,12 +243,26 @@ $ forall M :: star. IsMonoid space M -> List space M -> List space M * M $
   ]
 ]
 
+== 代数插曲
+
+如果函子 $T :: star => star$ 支持操作 $sans("pure")$ 和二元操作 $ap$，其类型分别是
+$
+  sans("pure") & : forall alpha :: star. alpha -> T space alpha \
+  ap & : forall alpha space beta :: star. T space (alpha -> beta) -> T space alpha -> T space beta
+$
+并且满足课上介绍的定律，就称它为*应用函子*。本试卷用不到这些定律。我们把这两个操作封装成一个字典：
+$
+  IsApp & :: (star => star) => star \
+  IsApp & dfn lambda T. (forall alpha :: star. alpha -> T space alpha)
+         * (forall alpha space beta :: star. T space (alpha -> beta) -> T space alpha -> T space beta)
+$
+
 最后，如果一个可折叠函子 $F$ 支持一个类型为
 $ forall T :: star => star. forall alpha space beta :: star. IsApp space T -> (alpha -> T space beta) -> F space alpha -> T space (F space beta) $
 的操作 $italic("traverse")_F$，就说它是*可遍历的*（traversable），下文中我们把这个类型简写为 $italic("IsTraversable") space F$。
 
 #question[
-  我们断言可遍历函子提供了一种通用的累积映射概念。给定一个函数 $alpha -> gamma -> beta * gamma$，它为一个接受类型为 $alpha$ 的输入、产生类型为 $gamma$ 的输出并保持类型为 $beta$ 的局部状态的计算建模；累积映射接受一个类型为 $F space alpha$ 的值，得到一个类型为 $F space gamma$ 的输出，以及计算的最终状态，类型为 $beta$。
+  我们断言可遍历函子提供了一种通用的累积映射概念。给定一个函数 $alpha -> gamma -> beta * gamma$，它为一个接受类型为 $alpha$ 的输入、产生类型为 $beta$ 的输出并保持类型为 $gamma$ 的局部状态的计算建模；累积映射接受一个类型为 $F space alpha$ 的值，得到一个类型为 $F space beta$ 的输出，以及类型为 $gamma$ 的最终状态。#footnote[译注　原卷这两处文字互换了 $beta$ 和 $gamma$。这里按下方类型签名订正。]
 
   具体地说，这相当于如下的试探性定义：
   $
@@ -262,7 +273,7 @@ $ forall T :: star => star. forall alpha space beta :: star. IsApp space T -> (a
   其中在本应实例化支持这一计算的应用函子的地方，放了一个问号。指出这个计算中使用的函子，并定义它的应用函子结构。
 
   #answer[
-    这个函子是 $italic("State")_gamma dfn lambda beta. gamma => beta * gamma$，它对应于状态单子，因而更是一个应用函子。
+    这个函子是 $italic("State")_gamma dfn lambda beta. gamma -> beta * gamma$，#footnote[译注　原卷此处将项级函数类型的箭头印成了 $=>$。]它对应于状态单子，因而更是一个应用函子。
   ]
 ]
 

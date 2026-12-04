@@ -146,13 +146,13 @@ $ NN(p) = exists w, p redNs w $
     & quad lo(1) APP space (sb(t_0, gamma)) space (sb(t_1, gamma)) space E \
     & quad #h(0.6em) lo(2) floor.l adq space Gamma space t_0 space (A -> B) space wit(Gamma tack t_0 : A -> B) space gamma space overline(gamma) attach(floor.r, tr: #$in forall E, cp(A -> B)(E) => NN(prog(sb(t_0, gamma), E))$) \
     & quad #h(2em) (E dot (sb(t_1, gamma))) \
-    & quad #h(2em) (lambda v space attach(lr(floor.l overline(v) floor.r), tr: #$in forall t, tp(A)(t) => forall E, cp(B)(E) => NN(prog(v, E dot t))$). space overline(v) space (sb(t_1, gamma)) space (adq space Gamma space t_1 space wit(Gamma tack t_1 : A) space gamma space overline(gamma) space E space overline(E)) \
+    & quad #h(2em) (lambda v space attach(lr(floor.l overline(v) floor.r), tr: #$in forall t, tp(A)(t) => forall E, cp(B)(E) => NN(prog(v, E dot t))$). space overline(v) space (sb(t_1, gamma)) space (adq space Gamma space t_1 space A space wit(Gamma tack t_1 : A) space gamma space overline(gamma) space E space overline(E)) \
     & quad #h(0.6em) attach(floor.r, bl: 2, tr: in NN(prog(sb(t_0, gamma), E dot (sb(t_1, gamma))))) space attach(floor.r, bl: 1, tr: in NN(prog(sb((t_0 space t_1), gamma), E))) \
     & adq space Gamma space (lambda x. t) space (A -> B) space wit(Gamma tack lambda x. t : A -> B) space gamma space overline(gamma) = \
     & quad lambda E space attach(lr(floor.l overline(E) floor.r), tr: in hl(2)). space overline(E) space (lambda x. sb(t, gamma)) space (lambda t_1 space overline(t_1) space E' space overline(E'). \
     & quad #h(2em) lo(1) hl(3) space lo(2) adq space hl(4) space hl(5) space hl(6) space hl(7) space hl(8) space hl(9) space hl(10) space hl(11) space attach(floor.r, bl: 2, tr: in hl(12)) space attach(floor.r, bl: 1, tr: in hl(13)))
   $
-  你可以用一个命题（在类型标注中）或一个证明见证来填补余下的洞，从而完成这个“证明即程序”；或者，也可以从头写一个标准的数学证明。无论哪种方式，你的答案都将按其精确性评判：注意，魔鬼藏在细节之中。
+  #footnote[译注　原卷在应用情形中递归调用充分性证明时，漏写了 $t_1$ 之后的类型参数 $A$。]你可以用一个命题（在类型标注中）或一个证明见证来填补余下的洞，从而完成这个“证明即程序”；或者，也可以从头写一个标准的数学证明。无论哪种方式，你的答案都将按其精确性评判：注意，魔鬼藏在细节之中。
 ]
 
 #question[

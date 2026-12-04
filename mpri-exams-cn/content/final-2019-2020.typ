@@ -186,7 +186,7 @@ $
   $)
 为了补全这些（收缩）规则，我们引入强制上下文 $KK$，定义为 $KK ::= [thin] | KK; kappa | kappa; KK | KK -> kappa | kappa -> KK$，以及在上下文中的归约：
 #rules(rule($kappa_1 tilde.equiv KK[kappa'_1]$, $kappa_2 tilde.equiv KK[kappa'_2]$, $kappa'_1 rd kappa'_2$, $kappa_1 rd kappa_2$))
-其中 $tilde.equiv$ 是在序列算子“;”的结合律意义下的相等。
+其中 $tilde.equiv$ 是在序列算子“;”的结合律意义下的相等。#footnote[译注　原卷将第二个前提的左端印成了 $kappa_1$。这里按规则结论中的归约目标订为 $kappa_2$。]
 
 #question[
   归约以下强制项：
@@ -305,8 +305,9 @@ $GTLC$ 的类型系统复用简单类型 $lambda$ 演算类型系统的规则。
     rule(name: "CC-Id", $id : T to T$),
     rule(name: "CC-UpCast", $up(T) : T to dyn$),
     rule(name: "CC-DownCast", $down(T) : dyn to T$),
-    rule(name: "CC-Arrow", $kappa_1 : T_1 to T'_1$, $kappa_1 : T'_2 to T_2$, $kappa_1 -> kappa_2 : T'_1 -> T'_2 to T_1 -> T_2$),
+    rule(name: "CC-Arrow", $kappa_1 : T_1 to T'_1$, $kappa_2 : T'_2 to T_2$, $kappa_1 -> kappa_2 : T'_1 -> T'_2 to T_1 -> T_2$),
   )
+  #footnote[译注　原卷 #rule-name("CC-Arrow") 的第二个前提将 $kappa_2$ 误印为 $kappa_1$。]
   #rules(rule(name: "CC-Seq", $kappa_1 : T_3 to T_2$, $kappa_2 : T_2 to T_1$, $kappa_1; kappa_2 : T_3 to T_1$))
 ]
 
@@ -330,7 +331,7 @@ $GTLC$ 的类型系统复用简单类型 $lambda$ 演算类型系统的规则。
 #sol(11)[
   对归约步骤分情形分析。
 
-  _情形_ $up(T_1); down(T_2) rd cast(T_1, T_2)$。由假设，我们有 $up(T_1); down(T_2) : T_2 to T_1$。由问题 9，我们还有 $cast(T_1, T_2) : T_2 to T_1$。
+  _情形_ $up(T_1); down(T_2) rd cast(T_1, T_2)$。由 #rule-name("CC-Seq")，我们有 $up(T_1); down(T_2) : T_1 to T_2$。由问题 9，我们还有 $cast(T_1, T_2) : T_1 to T_2$。#footnote[译注　原卷此处把两处转换的源类型与目标类型写反。]
 
   _情形_ $(tilde(kappa_1) -> tilde(kappa_2)); (tilde(kappa_1)' -> tilde(kappa_2)') rd (tilde(kappa_1); tilde(kappa_1)' -> tilde(kappa_2); tilde(kappa_2)')$。由假设的反演：
   - $tilde(kappa_1) -> tilde(kappa_2) : T_1 to T_3$ #h(0.2em) $bold((1))$

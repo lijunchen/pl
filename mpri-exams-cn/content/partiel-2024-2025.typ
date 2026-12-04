@@ -225,7 +225,7 @@ Curry 风格表述的一个困难是，它们使得通过对类型推导做反�
     $ forall gamma in sem(Gamma), exists v_t v_u, quad t[gamma] rds v_t and u[gamma] rds v_u and v_t = v_u $
     我们检查预期的性质成立：
     + 若 $v, v'$ 是闭的，则对任意 $gamma in sem(emptyset)$，$v[gamma] = v$ 且 $v'[gamma] = v'$（$sem(emptyset)$ 中恰好有一个代换：空代换）。特别地，$v[gamma] = v'[gamma]$ 当且仅当 $v = v'$。
-    + 若我们有 $Gamma tack t : forall alpha. alpha -> alpha$ 和 $Gamma tack v : tau$，我们必须证明 $Gamma tack t space v eqv v$，即对 $gamma in sem(Gamma)$，我们必须证明 $t[gamma] space v[gamma] rds v'[gamma]$。由代换，我们有 $emptyset tack t[gamma] : forall alpha. alpha -> alpha$，以及 $t[gamma] space v[gamma] rds v'[gamma]$ 和 $emptyset tack v[gamma] : tau[gamma]$。我们可以应用问题 6（恒等）的结果，得出 $v'[gamma] = v[gamma]$。]
+    + 若我们有 $Gamma tack t : forall alpha. alpha -> alpha$ 和 $Gamma tack v : tau$，我们必须证明 $Gamma tack t space v eqv v$，即对 $gamma in sem(Gamma)$，我们必须证明 $t[gamma] space v[gamma] rds v[gamma]$。由代换，我们有 $emptyset tack t[gamma] : forall alpha. alpha -> alpha$，以及 $t[gamma] space v[gamma] rds v'[gamma]$ 和 $emptyset tack v[gamma] : tau[gamma]$。我们可以应用问题 6（恒等）的结果，得出 $v'[gamma] = v[gamma]$。]
 ]
 
 注：当 $t$、$v$ 是开项时，假设 $t space v rds v'$ 是相当强的限制。例如，若上下文是 $x : forall alpha. alpha -> alpha$，则对于 $t := x$，这个结果无法使用，因为 $x space v$ 不归约到一个值。我们将在下一节去掉这个限制，得到一个严格更强的命题（不带这个假设）。

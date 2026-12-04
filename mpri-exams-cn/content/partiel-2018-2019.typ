@@ -355,12 +355,13 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 #sol(8)[
   $tau_1$ 是 $chevron.l sans("val") : chevron.l chevron.r; sans("run") : chevron.l sans("ret") : chevron.l chevron.r chevron.r chevron.r$，我们有
   #rules(rule(name: "Object",
-    rule(name: "Var", $x : tau_1 tack chevron.l chevron.r : chevron.l chevron.r$),
+    rule(name: "Object", $x : tau_1 tack chevron.l chevron.r : chevron.l chevron.r$),
     rule(name: "Object",
-      rule(name: "Access", rule(name: "Var", $x : tau_1, y : chevron.l sans("ret") : chevron.l chevron.r chevron.r tack x : tau_1$),
+      rule(name: "Call", rule(name: "Var", $x : tau_1, y : chevron.l sans("ret") : chevron.l chevron.r chevron.r tack x : tau_1$),
         $x : tau_1, y : chevron.l sans("ret") : chevron.l chevron.r chevron.r tack x call sans("val") : chevron.l chevron.r$),
       $x : tau_1 tack chevron.l sans("ret") = ms y. x call sans("val") chevron.r : chevron.l sans("ret") : chevron.l chevron.r chevron.r$),
     $tack v_1 : tau_1$))
+  #footnote[译注　原卷将这里的空对象规则和方法调用规则分别标作 #rule-name("Var") 和 #rule-name("Access")。]
 ]
 
 #sol(9)[
@@ -388,7 +389,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 
   *情形 $e$ 是 $chevron.l ell_i = b_i chevron.r^(i in I)$：*这是一个对象。
 
-  *情形 $e$ 是 $v call ell_j$：*由类型反演，我们有 $emptyset tack v : tau'$ #h(0.3em) $bold((1))$，其中 $tau'$ 是 $chevron.l ell_i : b_i chevron.r^(i in I)$ 且 $j in I$。由于 $v$ 是值，它必定是一个对象。由类型反演，它必定具有形式 $chevron.l ell_i = b_i chevron.r^(i in I)$。于是 $v call ell_j$ 由规则 #rule-name("Method Call") 归约。
+  *情形 $e$ 是 $v call ell_j$：*由类型反演，我们有 $emptyset tack v : tau'$ #h(0.3em) $bold((1))$，其中 $tau'$ 是 $chevron.l ell_i : tau_i chevron.r^(i in I)$ 且 $j in I$。#footnote[译注　原卷在此对象类型中将 $tau_i$ 误写为方法体 $b_i$。]由于 $v$ 是值，它必定是一个对象。由类型反演，它必定具有形式 $chevron.l ell_i = b_i chevron.r^(i in I)$。于是 $v call ell_j$ 由规则 #rule-name("Method Call") 归约。
 
   *情形 $e$ 是 $v chevron.l ell_j <- ms x_j. b_j chevron.r$：*由类型反演，我们有 $emptyset tack v : tau$。因此它是一个闭值，_即_形如 $chevron.l ell_i = b_i chevron.r^(i in I)$ 的对象。所以 $v chevron.l ell_j <- ms x_j. b_j chevron.r$ 由 #rule-name("Method Override") 归约。
 
@@ -428,7 +429,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 
   *情形 $Gamma tack chevron.l ell_i = ms x_i. b_i chevron.r^(i in I) : tau$：*我们有 $(Gamma, x_i : tau tack b : tau_i)^(i in I)$ 且 $tau = chevron.l ell : tau_i chevron.r^(i in I)$。由归纳假设，我们有 $sem(Gamma), x_i : sem(tau) tack sem(b) : sem(tau_i)$，因此对所有 $i in I$ 有 $sem(Gamma) tack sem(lambda x_i. b) : sem(tau) -> sem(tau_i)$。所以 $sem(Gamma) tack sem(e) : {ell_i : sem(tau) -> sem(tau_i)}^(i in I)$。类型 ${ell_i : sem(tau) -> sem(tau_i)}^(i in I)$ 恰好是 $sem(tau)$ 的展开（因而等于 $sem(tau)$）。
 
-  *情形 $Gamma tack v call ell_j : tau_j$：*我们有 $Gamma tack v : tau'$，其中 $tau' eq.def chevron.l ell : tau_i chevron.r^(i in I)$ 且 $j in I$。由归纳假设，我们有 $sem(Gamma) tack sem(v) : sem(tau')$。由于 $sem(tau')$ 等于 $mu alpha. {ell_i : alpha -> sem(tau_i)}^(i in I)$，_即_也等于 ${ell_i : sem(tau') -> sem(tau_i)}^(i in I)$，我们有 $sem(Gamma), x : sem(tau') tack x call ell_j space x : sem(tau_j)$，于是对新鲜变量 $x$，由规则 #rule-name("Let") 有 $sem(Gamma) tack klet x = v kin v.ell_j space x : sem(tau_j)$，即 $sem(Gamma) tack sem(v call ell_j) : sem(tau_j)$，正如所期望的。
+  *情形 $Gamma tack v call ell_j : tau_j$：*我们有 $Gamma tack v : tau'$，其中 $tau' eq.def chevron.l ell : tau_i chevron.r^(i in I)$ 且 $j in I$。由归纳假设，我们有 $sem(Gamma) tack sem(v) : sem(tau')$。由于 $sem(tau')$ 等于 $mu alpha. {ell_i : alpha -> sem(tau_i)}^(i in I)$，_即_也等于 ${ell_i : sem(tau') -> sem(tau_i)}^(i in I)$，我们有 $sem(Gamma), x : sem(tau') tack x.ell_j space x : sem(tau_j)$，于是对新鲜变量 $x$，由规则 #rule-name("Let") 有 $sem(Gamma) tack klet x = sem(v) kin x.ell_j space x : sem(tau_j)$，即 $sem(Gamma) tack sem(v call ell_j) : sem(tau_j)$，正如所期望的。#footnote[译注　原卷在目标演算中写成了方法调用 $x call ell_j$，并误写了 $klet$ 表达式。这里采用第 2 节定义的编码。]
 
   *情形 $Gamma tack v chevron.l ell_j <- ms x_j. b_j chevron.r : tau$：*从略。
 

@@ -316,8 +316,8 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 
 #sol(2)[
   $delta$ 归约由所有如下 $delta$ 规则组成：
-  $ proj_m^L space (tau_ell)^(ell in L) space (make^L space (sigma_ell)^(ell in L) (V_ell)^(ell in L)) #h(4em) (delta_(L.m)) $
-  其中 $L$ 取遍 $LL$ 的非空子集，$m$ 属于 $L$。#footnote[译注　原文如此；按 $delta$ 规则的形式，右边应补上“$--> V_m$”。]
+  $ proj_m^L space (tau_ell)^(ell in L) space (make^L space (sigma_ell)^(ell in L) (V_ell)^(ell in L)) --> V_m #h(4em) (delta_(L.m)) $
+  其中 $L$ 取遍 $LL$ 的非空子集，$m$ 属于 $L$。#footnote[译注　原卷漏写了此归约的箭头和结果。]
 ]
 
 #sol(3)[
@@ -329,7 +329,7 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 
   _情形：常量的前进性。对任意形如 $proj_m^L space (tau_ell)^(ell in L) space V$ 的 $M$，若 $tack M : tau'$，则对某个 $M'$ 有 $M rds M'$。_
 
-  _证明。_设 $macron(alpha) tack proj_m^L space (tau_ell)^(ell in L) space V : tau$。按构造，$m in L$。由类型反演 (1)，$tau$ 必定等于 $tau_m$，并且 $macron(alpha) tack V : rcd^L space (tau_ell)^(ell in L)$。由分类引理 (2)，$V$ 必定是一个形如 $make^L space (tau_ell)^(ell in L) space (W_ell)^(ell in L)$ 的记录值。因此由 $delta_(L.m)$，$M --> W$。
+  _证明。_设 $macron(alpha) tack proj_m^L space (tau_ell)^(ell in L) space V : tau$。按构造，$m in L$。由类型反演 (1)，$tau$ 必定等于 $tau_m$，并且 $macron(alpha) tack V : rcd^L space (tau_ell)^(ell in L)$。由分类引理 (2)，$V$ 必定是一个形如 $make^L space (tau_ell)^(ell in L) space (W_ell)^(ell in L)$ 的记录值。因此由 $delta_(L.m)$，$M --> W_m$。#footnote[译注　原卷此处漏写了下标 $m$。]
 
   (1) 和 (2) 是标准的辅助引理。
 ]
@@ -364,16 +364,17 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 
 #sol(10)[
   类型的翻译：
-  $ sem(alpha) = alpha #h(2em) sem(tau -> tau) = sem(tau_1) -> sem(tau_2) #h(2em) sem({(ell : tau_ell)^(ell in L)}) = rcd^L space (tau_ell)^(ell in L) #h(2em) sem(forall alpha. tau) = forall alpha. sem(tau) $
+  $ sem(alpha) = alpha #h(2em) sem(tau_1 -> tau_2) = sem(tau_1) -> sem(tau_2) #h(2em) sem({(ell : tau_ell)^(ell in L)}) = rcd^L space (tau_ell)^(ell in L) #h(2em) sem(forall alpha. tau) = forall alpha. sem(tau) $
   类型上下文的翻译：
-  $ sem(Gamma, alpha) = sem(G), alpha #h(4em) sem(Gamma, x : tau) = sem(G), x : sem(tau) $
-  #footnote[译注　原文如此；以上各式中 $sem(G)$ 应为 $sem(Gamma)$，$sem(tau -> tau)$ 应为 $sem(tau_1 -> tau_2)$。]elaboration：
-  #rules(rule(name: "Elab-Record", $forall ell in L, space Gamma tack M_ell : tau_ell el N_ell$, $Gamma tack {ell = M_ell}^(ell in L) : {ell : tau_ell}^(ell in L) el make^L (M_ell)^(ell in L)$))
+  $ sem(Gamma, alpha) = sem(Gamma), alpha #h(4em) sem(Gamma, x : tau) = sem(Gamma), x : sem(tau) $
+  #footnote[译注　原卷在这两组公式中分别误写为 $sem(tau -> tau)$ 和 $sem(G)$。]elaboration：
+  #rules(rule(name: "Elab-Record", $forall ell in L, space Gamma tack M_ell : tau_ell el N_ell$, $Gamma tack {ell = M_ell}^(ell in L) : {ell : tau_ell}^(ell in L) el make^L space (sem(tau_ell))^(ell in L) space (N_ell)^(ell in L)$))
   #rules(
-    rule(name: "Elab-Access", $Gamma tack M : {(ell : tau_ell)^(ell in L)} el N$, $m in L$, $Gamma tack M.ell : tau_m el proj_m^L space N$),
+    rule(name: "Elab-Access", $Gamma tack M : {(ell : tau_ell)^(ell in L)} el N$, $m in L$, $Gamma tack M dot2 m : tau_m el proj_m^L space (sem(tau_ell))^(ell in L) space N$),
     rule(name: "Var", $x : tau in Gamma$, $Gamma tack x : tau el x$),
     rule(name: "Const", $c : tau in Delta$, $Gamma tack c : tau el c$),
   )
+  #footnote[译注　原卷的 #rule-name("Elab-Record") 和 #rule-name("Elab-Access") 略去了目标项的显式类型实参，且分别误用了源字段项 $M_ell$ 和标签 $ell$。这里按目标演算的语法和各自的前提订正。]
   #rules(
     rule(name: "Elab-Fun", $Gamma, x : tau tack M : sigma el N$, $Gamma tack lambda x : tau. M : tau -> sigma el lambda x : sem(tau). N$),
     rule(name: "Elab-App", $Gamma tack M_1 : sigma -> tau el N_1$, $Gamma tack M_2 : sigma el N_2$, $Gamma tack M_1 space M_2 : tau el N_1 space N_2$),
@@ -385,8 +386,8 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 ]
 
 #sol(11)[
-  $ Gamma tack M : tau el N and M --> M' quad ==> quad exists N', space Gamma tack M' : tau el N' and M' --> N' $
-  #footnote[译注　原文如此；结论的最后一项应为 $N --> N'$。]
+  $ Gamma tack M : tau el N and M --> M' quad ==> quad exists N', space Gamma tack M' : tau el N' and N --> N' $
+  #footnote[译注　原卷结论的最后一项误写为 $M' --> N'$。]
 ]
 
 #sol(12)[
