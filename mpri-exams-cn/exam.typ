@@ -1,0 +1,46 @@
+// MPRI 2-4 历年试题译本的公用定义：沿用 mpri-cn 的排版约定与宏。
+#import "../mpri-cn/common.typ": *
+
+#let q-counter = counter("exam-question")
+
+// 一份试卷：标题（一级标题）及其下的考试信息与说明。
+#let exam(title, kind: none, date: none, duration: none, intro: none) = {
+  q-counter.update(0)
+  heading(level: 1, title)
+  {
+    set par(first-line-indent: 0pt)
+    align(center, {
+      if kind != none { text(size: 1.1em, kind) }
+      if date != none or duration != none {
+        linebreak()
+        [#date]
+        if date != none and duration != none [ — ]
+        if duration != none [时长：#duration]
+      }
+    })
+    if intro != none {
+      v(0.6em)
+      block(inset: (x: 2em), text(size: 0.95em, intro))
+    }
+    v(1em)
+  }
+}
+
+// 问题：自动编号；n 可指定原题号。
+#let question(n: none, name: none, body) = block(width: 100%, above: 1.3em, below: 1.1em, breakable: true, {
+  if n == none { q-counter.step() } else { q-counter.update(n) }
+  set par(first-line-indent: 0pt)
+  block(below: 0.6em, sticky: true, strong[问题 #context q-counter.display()#if name != none [（#name）]])
+  body
+  h(1fr)
+  box(width: 0.55em, height: 0.55em, stroke: 0.5pt)
+})
+
+// 试卷所附的解答。
+#let answer(body) = block(width: 100%, above: 0.8em, below: 1.2em, breakable: true,
+  inset: (left: 1em, y: 0.3em), stroke: (left: 0.6pt + luma(140)), {
+  set par(first-line-indent: 0pt)
+  strong[解答]
+  h(0.5em)
+  body
+})
