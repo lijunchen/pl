@@ -11,6 +11,9 @@
 #let sem(..a) = $lr(⟦ #margs(a) ⟧)$
 #let osem(..a) = $lr(⦇ #margs(a) ⦈)$
 
+// 图按试卷单独编号（每份试卷从图 1 开始）。
+#let fig(body, caption: none) = figure(body, caption: caption, kind: "fig", supplement: [图], numbering: "1")
+
 #let q-counter = counter("exam-question")
 
 // 一份试卷：标题（一级标题）及其下的考试信息与说明。
