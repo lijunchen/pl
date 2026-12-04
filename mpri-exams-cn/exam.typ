@@ -1,6 +1,16 @@
 // MPRI 2-4 历年试题译本的公用定义：沿用 mpri-cn 的排版约定与宏。
 #import "../mpri-cn/common.typ": *
 
+// 数学模式中函数调用里的“;”会把实参分组；margs 把分组重新用“;”连接、组内用“,”连接。
+#let margs(a) = {
+  let ps = a.pos()
+  if ps.any(x => type(x) == array) {
+    ps.map(x => if type(x) == array { x.join($, $) } else { x }).join($; $)
+  } else { ps.join($, $) }
+}
+#let sem(..a) = $lr(⟦ #margs(a) ⟧)$
+#let osem(..a) = $lr(⦇ #margs(a) ⦈)$
+
 #let q-counter = counter("exam-question")
 
 // 一份试卷：标题（一级标题）及其下的考试信息与说明。
@@ -51,3 +61,11 @@
   block(below: 0.6em, sticky: true, strong[问题 #n])
   body
 })
+
+// 文法表：每行为 (类别, 元变量, 右部, 注释)；元变量为空时用“|”续行。
+#let bnf(..rows) = align(center, block(above: 1em, below: 1em,
+  grid(columns: 5, column-gutter: 0.8em, row-gutter: 0.55em, align: (left, right, center, left, left),
+    ..rows.pos().map(r => {
+      let (cat, v, rhs, note) = r
+      (cat, v, if v == [] or v == "" { $|$ } else { $::=$ }, rhs, note)
+    }).flatten())))

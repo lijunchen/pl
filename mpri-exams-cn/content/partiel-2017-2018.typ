@@ -12,14 +12,7 @@
 #let Rel = math.cal("R")
 #let kT = math.sans("T")
 #let kR = math.sans("R")
-// 数学模式中函数调用里的“;”会把实参分组，这里把分组重新用“;”连接。
-#let row(..a) = {
-  let ps = a.pos()
-  let body = if ps.any(x => type(x) == array) {
-    ps.map(x => if type(x) == array { x.join($, $) } else { x }).join($; $)
-  } else { ps.join($, $) }
-  $chevron.l #body chevron.r$
-}
+#let row(..a) = $chevron.l #margs(a) chevron.r$
 #let dfn = math.class("relation", $eq.def$)
 
 #exam([传名调用；可扩展记录],
