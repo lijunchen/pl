@@ -78,3 +78,4 @@
 #include "content/partiel-2022-2023.typ"
 #include "content/final-2022-2023.typ"
 #include "content/partiel-2023-2024.typ"
+#include "content/final-2023-2024.typ"
