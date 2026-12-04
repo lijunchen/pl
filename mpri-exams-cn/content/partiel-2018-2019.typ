@@ -255,7 +255,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
   #rules(rule(name: "Mu-Width", $J subset.eq I$, $mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) <= mu alpha. chevron.l ell_i : tau_i chevron.r^(i in J)$))
 ]
 
-== 解答
+#heading(level: 2, numbering: none)[解答]
 
 #sol(1)[
   如果希望从左到右求值，语法糖 $e_1 space e_2$ 的标准定义是 $klet x_1 = e_1 kin klet x_2 = e_2 kin x_1 space x_2$，其中 $x_1$ 和 $x_2$ 是新鲜变量。类似地，$e call ell$ 可以是 $klet x = e kin x call ell$ 的语法糖，其中 $x$ 是新鲜变量。

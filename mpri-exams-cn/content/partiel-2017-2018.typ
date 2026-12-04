@@ -251,7 +251,7 @@ $
   *b)* 那时记录值会是什么样的？
 ]
 
-== 解答
+#heading(level: 2, numbering: none)[解答]
 
 #sol(1)[
   我们有 $force (delta t) redv t$。事实上，$force (delta t)$ 是 $(lambda x. t) app ()$ 的语法糖，其中 $x in.not fv(t)$，而 $()$ 是一个（闭）值。因此适用归约规则 #rule-name("BetaV")。归约结果是 $t[() slash x]$，也就是 $t$。（之后 $t$ 可能还可以继续归约。）
