@@ -33,7 +33,7 @@
   counter(figure.where(kind: "fig")).update(0)
   counter(footnote).update(0)
   counter("thm-引理").update(0)
-  pagebreak(weak: true, to: "odd")
+  pagebreak(weak: true)
   v(2em)
   align(center, text(size: 1.8em, weight: "bold", it.body))
   v(0.5em)
@@ -65,4 +65,5 @@
   outline(title: [目录], indent: auto, depth: 2)
 }
 
+#include "content/partiel-2017-2018.typ"
 #include "content/final-2017-2018.typ"

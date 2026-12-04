@@ -44,3 +44,10 @@
   h(0.5em)
   body
 })
+
+// 试卷末尾“解答”一节中对第 n 题的解答。
+#let sol(n, body) = block(width: 100%, above: 1.2em, below: 1em, breakable: true, {
+  set par(first-line-indent: 0pt)
+  block(below: 0.6em, sticky: true, strong[问题 #n])
+  body
+})
