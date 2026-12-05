@@ -138,7 +138,7 @@ $
 ]
 
 #question[
-  陈述“elaboration 在 $FP$ 与 $FS$ 之间建立了一个前向模拟”这一事实。（只需写出应当成立的陈述，不必证明它。）
+  陈述“elaboration 在 $FP$ 与 $FS$ 之间建立了一个正向模拟”这一事实。（只需写出应当成立的陈述，不必证明它。）
 ]
 
 #question[
@@ -179,7 +179,7 @@ $
 ]
 
 #question[
-  证明记录常量满足假设 $(cal(A))$ 中前进性的部分。只要明确指出名称，你可以假定标准的辅助引理成立。
+  证明记录常量满足假设 $(cal(A))$ 中进展性的部分。只要明确指出名称，你可以假定标准的辅助引理成立。
 ]
 
 == 一个朴素的实现
@@ -321,13 +321,13 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 ]
 
 #sol(3)[
-  $delta$ 规则应当_保持类型_，并_保证记录析构子的前进性_。我们把 $delta$ 规则的并称为 $delta$。
+  $delta$ 规则应当_保持类型_，并_保证记录析构子的进展性_。我们把 $delta$ 规则的并称为 $delta$。
 
   _情形：$delta$ 规则的主体归约。若 $Gamma tack M : tau$ 且 $M rds M'$，则 $Gamma tack M' : tau$。_
 
   _证明。_设 $Gamma tack M : tau$ #h(0.3em) $bold((3))$ 且 $M attach(-->, br: delta_(L.m)) M'$ #h(0.3em) $bold((4))$。即 $M$ 必定形如 $proj_m^L space (tau_ell)^(ell in L) space (make^L space (sigma_ell)^(ell in L) space (V_ell)^(ell in L))$，其中 $m in L$。对 (3) 两次应用类型反演 (1)，对每个 $ell in L$ 我们有 $Gamma tack V_ell : tau_ell$，并且 $tau$ 等于 $tau_m$。特别地，我们有 $Gamma tack V_m : tau$，正如所期望的。
 
-  _情形：常量的前进性。对任意形如 $proj_m^L space (tau_ell)^(ell in L) space V$ 的 $M$，若 $tack M : tau'$，则对某个 $M'$ 有 $M rds M'$。_
+  _情形：常量的进展性。对任意形如 $proj_m^L space (tau_ell)^(ell in L) space V$ 的 $M$，若 $tack M : tau'$，则对某个 $M'$ 有 $M rds M'$。_
 
   _证明。_设 $macron(alpha) tack proj_m^L space (tau_ell)^(ell in L) space V : tau$。按构造，$m in L$。由类型反演 (1)，$tau$ 必定等于 $tau_m$，并且 $macron(alpha) tack V : rcd^L space (tau_ell)^(ell in L)$。由分类引理 (2)，$V$ 必定是一个形如 $make^L space (tau_ell)^(ell in L) space (W_ell)^(ell in L)$ 的记录值。因此由 $delta_(L.m)$，$M --> W_m$。#footnote[译注　原卷此处漏写了下标 $m$。]
 

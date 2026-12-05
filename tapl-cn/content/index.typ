@@ -284,7 +284,7 @@ call/cc，见 continuation
 
 典范形式引理（canonical forms lemma）　#link(<tapl-8-3>)[§8.3]、#link(<tapl-9-3>)[§9.3]、#link(<tapl-15-3>)[§15.3]、#link(<tapl-26-4>)[§26.4]、#link(<tapl-30-3>)[§30.3]
 
-避免变量捕获的代换（capture-avoiding substitution）　#link(<tapl-5-3>)[§5.3]
+避免捕获的代换（capture-avoiding substitution）　#link(<tapl-5-3>)[§5.3]
 
 笛卡尔积类型（cartesian product type）　#link(<tapl-11-6>)[§11.6]
 
@@ -2464,7 +2464,7 @@ stupid cast　#link(<tapl-19-4>)[§19.4]
 
 代换（substitution）　#link(<tapl-5-3>)[§5.3]、#link(<tapl-6>)[第 6 章]–#link(<tapl-6-3>)[§6.3]、#link(<tapl-7-1>)[§7.1]–#link(<tapl-7-4>)[§7.4]
 
-#h(1em)避免变量捕获的代换　#link(<tapl-5-3>)[§5.3]
+#h(1em)避免捕获的代换　#link(<tapl-5-3>)[§5.3]
 
 #h(1em)ML 实现　#link(<tapl-7-2>)[§7.2]
 
@@ -2834,7 +2834,7 @@ typecase　#link(<tapl-23-2>)[§23.2]
 
 Unit 类型（Unit type）　#link(<tapl-11-2>)[§11.2]
 
-unit 值（unit value）　#link(<tapl-11-2>)[§11.2]
+单位值（unit value）　#link(<tapl-11-2>)[§11.2]
 
 单元（Scheme 中）（units (in Scheme)）　#link(<tapl-24-2>)[§24.2]
 

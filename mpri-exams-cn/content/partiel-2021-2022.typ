@@ -80,7 +80,7 @@
 *形状*　我们定义一个幂等函数 $sh$，它把类型 $tau$ 映射为一个形状 $zeta$ 或未知类型 $ukn$。（记住 $ukn$ 本身不是形状，而是被特殊处理的。）
 $ sh unit = unit #h(4em) sh (tau -> tau') = ukn -> ukn #h(4em) sh ukn = ukn $
 
-*语义*　$LD$ 的语义由一个传值调用、从左到右求值的小步归约关系 $rD$ 给出。浅层求值上下文 $E$ 是：
+*语义*　$LD$ 的语义由一个按值调用、从左到右求值的小步归约关系 $rD$ 给出。浅层求值上下文 $E$ 是：
 $ E ::= [thin] space M | V space [thin] | #nw($cst([thin] : tau jn tau')$) $
 归约规则如下：
 $
@@ -142,7 +142,7 @@ $
 
 == 可靠性
 
-我们通过主体归约和前进性证明 $LD$ 的可靠性。
+我们通过主体归约和进展性证明 $LD$ 的可靠性。
 
 #lemma(name: "主体归约")[若 $Gamma tD M : tau$ 且 $M rD M'$，则 $Gamma tD M' : tau$。]
 
@@ -150,7 +150,7 @@ $
   证明主体归约引理。请清楚地解释证明的结构，列出所有情形，并给出 #rule-name("Cast-App") 和 #rule-name("Cast-Neg") 两种情形的完整细节；其他情形的证明可以略去。
 ]
 
-与通常一样，前进性的证明依赖于以下分类引理：
+与通常一样，进展性的证明依赖于以下分类引理：
 
 #lemma(name: "分类")[
   - _若 $tD V : unit$，则 $V$ 要么是值 $()$，要么是一个延迟的类型转换 $cst(V : unit jn unit)$。_
@@ -164,7 +164,7 @@ $
 
 _类型转换错误_是一个形如 $macron(E)[cst(cst(V : zeta ps ukn) : ukn ng zeta')]$ 的项，其中 $zeta != zeta'$，$macron(E)$ 表示深层求值上下文，照常定义为：$macron(E) ::= [thin] | E[macron(E)]$。
 
-#lemma(name: "前进性")[若 $tD M : tau$，则 $M$ 要么可以归约，要么是一个值，要么是一个类型转换错误。]
+#lemma(name: "进展性")[若 $tD M : tau$，则 $M$ 要么可以归约，要么是一个值，要么是一个类型转换错误。]
 
 这个证明很长，并且有些复杂，所以我们不要求你在这里证明这个引理。
 
@@ -235,12 +235,12 @@ $ Gamma mat Gamma' quad <==> quad dom Gamma = dom Gamma' and forall x in dom Gam
   我们的提议是：良类型项 $tG M : tau$ 的语义由任意满足 $Gamma tack M el M' : tau$ 的项 $M'$ 的语义给出。为什么这个提议有问题？（解释问题所在，但不要去解决它。）
 ]
 
-== $LD$ 中的前进性
+== $LD$ 中的进展性
 
 下面这个问题是选做的，因为它很长，而且情形分析有些复杂。只有在时间充裕时才做。
 
 #question(name: "选做")[
-  证明前进引理。
+  证明进展引理。
 ]
 
 #let rx(x) = text(fill: red, x)
@@ -336,7 +336,7 @@ $ Gamma mat Gamma' quad <==> quad dom Gamma = dom Gamma' and forall x in dom Gam
     M''_3 & dfn lambda x : ukn. cst(cst(x : ukn ng ukn -> ukn) space x : ukn ng unit) \
     M'''_3 & dfn cst((lambda x : ukn. cst(x : ukn ng ukn -> ukn) space x) : ukn -> ukn ng ukn -> unit)
   $
-  （还有许多其他解，例如插入恒等强制……）
+  （还有许多其他解，例如插入恒等强制转换……）
 ]
 
 #sol(11)[
@@ -391,9 +391,9 @@ $ Gamma mat Gamma' quad <==> quad dom Gamma = dom Gamma' and forall x in dom Gam
 
   _情形 $M$ 是 $()$ 或函数 $lambda x : tau. M'$。_此时 $M$ 是值，正如所期望的。
 
-  _情形 $M$ 是应用 $M_1 space M_2$。_由于 $[thin] space M_2$ 是求值上下文，由 (2)，$M_1$ 必定是值。因此 $M_2$ 也是一个求值上下文，$M_2$ 也必定是值。由类型反演，$tack M_1 : tau_2 -> tau$。由分类引理，要么 $M_1$ 是函数，此时 $M$ 由 #rule-name("Beta") 归约；要么 $M_1$ 是函数强制，此时 $M$ 由 #rule-name("Cast-App") 归约。矛盾。
+  _情形 $M$ 是应用 $M_1 space M_2$。_由于 $[thin] space M_2$ 是求值上下文，由 (2)，$M_1$ 必定是值。因此 $M_2$ 也是一个求值上下文，$M_2$ 也必定是值。由类型反演，$tack M_1 : tau_2 -> tau$。由分类引理，要么 $M_1$ 是函数，此时 $M$ 由 #rule-name("Beta") 归约；要么 $M_1$ 是函数强制转换，此时 $M$ 由 #rule-name("Cast-App") 归约。矛盾。
 
-  _情形 $M$ 是强制 $cst(M' : tau' jn tau'')$。_由类型反演，$tau''$ 必定是 $tau$，并且 $tau' attach(mat, tr: jn) tau$ #h(0.3em) $bold((3))$。由于 $cst([thin] : tau' jn tau)$ 是求值上下文，$M'$ 必定是一个值 $V$。我们对 $sh tau' jn sh tau$ 分情形推理：
+  _情形 $M$ 是强制转换 $cst(M' : tau' jn tau'')$。_由类型反演，$tau''$ 必定是 $tau$，并且 $tau' attach(mat, tr: jn) tau$ #h(0.3em) $bold((3))$。由于 $cst([thin] : tau' jn tau)$ 是求值上下文，$M'$ 必定是一个值 $V$。我们对 $sh tau' jn sh tau$ 分情形推理：
   - 情形 $ukn jn ukn$。这蕴涵 $tau'$ 和 $tau$ 都是 $ukn$。此时 $M$ 由 #rule-name("Cast-Id") 归约。矛盾。
   - 情形 $ukn jn zeta$。这蕴涵 $tau'$ 是 $ukn$。由 (3)，$jn$ 必定是 $ng$。此外，$sh sigma$ 是 $zeta$，否则 $M$ 会由 #rule-name("Cast-Neg") 归约。由类型反演，我们有 $tack V : ukn$。由分类引理，$V$ 必定形如 $cst(V' : zeta' ps ukn)$。此外 $zeta' = zeta$，否则 $M$ 会是类型转换错误 $cst(cst(V' : zeta' ps ukn) : ukn ng zeta)$。于是 $M$ 由规则 #rule-name("Cast-Cancel") 归约。矛盾。
   - 情形 $zeta jn ukn$。这蕴涵 $tau'$ 是 $ukn$。#footnote[译注　原文如此；按此情形，应是 $tau$ 为 $ukn$。]由 (3)，$jn$ 必定是 $ps$。此外，$sh sigma$ 是 $zeta$，否则 $M$ 会由 #rule-name("Cast-Pos") 归约。于是 $M$ 是一个浅层的正类型转换，它是值。

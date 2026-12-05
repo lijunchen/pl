@@ -291,6 +291,7 @@ guarded abstract data types		保留英文
 guarded recursive kinds		保留英文
 handler (effect handler)		保留英文
 hash consing		保留英文
+head normal form	头正规形	
 heap-limit check	堆上限检查	
 higher-order abstract syntax	高阶抽象语法	
 higher-order bounded quantifier	高阶有界量词	
@@ -606,6 +607,7 @@ semaphore	信号量
 semi-unification	半合一	
 semilattice	半格	
 sentential form	句型	
+sequencing	顺序执行	
 sharing	共享	
 side effect	副作用	
 signature	签名	
@@ -740,6 +742,8 @@ unification	合一
 unifier	合一子	
 union type	并类型	
 union-find	并查集	
+unit type	单位类型	
+unit value	单位值	
 universal domain	通用域	
 universal quantification	全称量化	
 universal set	全集	
@@ -756,6 +760,7 @@ vectorization	向量化
 virtual method	虚方法	
 virtual register	虚拟寄存器	
 weak binary operation	弱二元操作	
+weak head normal form	弱头正规形	
 weak head reduction	弱头归约	
 weak pointer	弱指针	
 weak type variable	弱类型变量	

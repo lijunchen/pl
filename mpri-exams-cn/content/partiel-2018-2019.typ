@@ -162,7 +162,7 @@ $ tau ::= chevron.l ell_i : tau_i chevron.r^(i in I) $
 ]
 
 #question[
-  陈述并证明 $obj_1$ 的前进引理。
+  陈述并证明 $obj_1$ 的进展引理。
 ]
 
 #question[
@@ -381,7 +381,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 ]
 
 #sol(10)[
-  *前进性*　若 $emptyset tack e : tau$，则 $e$ 要么是一个闭值 $chevron.l ell_i = b_i chevron.r^(i in I)$，要么存在 $e'$ 使得 $e --> e'$。
+  *进展性*　若 $emptyset tack e : tau$，则 $e$ 要么是一个闭值 $chevron.l ell_i = b_i chevron.r^(i in I)$，要么存在 $e'$ 使得 $e --> e'$。
 
   *证明*　设 $emptyset tack e : tau$，然后对 $e$ 进行结构归纳。
 

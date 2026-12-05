@@ -222,7 +222,7 @@ $ frac(t_2 bar.v mu arrow.long t'_2 bar.v mu', v_1 space t_2 bar.v mu arrow.long
 #grammar(
   ($v$, [值：], (
     ($lambda x : T . t$, [抽象值]),
-    ($"unit"$, [单元值]),
+    ($"unit"$, [单位值]),
     ($l$, [存储位置]),
   )),
 )
@@ -353,7 +353,7 @@ $ frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamma bar.v Sigma ta
   ($t$, [项：], (($x$, [变量]), ($lambda x : T . t$, [抽象]), ($t thin t$, [应用]), ($"unit"$, [常量 unit]),
     (added($"ref" t$), added[创建引用]), (added($!t$), added[解引用]), (added($t := t$), added[赋值]), (added($l$), added[存储位置]))),
   ($v$, [值：], (($lambda x : T . t$, [抽象值]), ($"unit"$, [常量 unit]), (added($l$), added[存储位置]))),
-  ($T$, [类型：], (($T -> T$, [函数类型]), ($"Unit"$, [单元类型]), (added($"Ref" T$), added[引用单元类型]))),
+  ($T$, [类型：], (($T -> T$, [函数类型]), ($"Unit"$, [单位类型]), (added($"Ref" T$), added[引用单元类型]))),
   ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]))),
   (added($mu$), added[存储：], ((added($emptyset$), added[空存储]), (added($mu, l arrow.bar v$), added[位置绑定]))),
   (added($Sigma$), added[存储定型：], ((added($emptyset$), added[空存储定型]), (added($Sigma, l : T$), added[位置定型]))),

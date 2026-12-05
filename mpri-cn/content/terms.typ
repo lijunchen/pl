@@ -20,7 +20,7 @@
     ("ahead-of-time compiler", "提前编译器", "", "EaC"),
     ("algebraic data type", "代数数据类型", "", "TAPL MPRI CwC"),
     ("algorithmic subtyping", "算法式子类型", "", "TAPL"),
-    ("algorithmic typing", "算法式定型", "", "TAPL"),
+    ("algorithmic typing", "算法式定型", "", "TAPL MPRI"),
     ("alias", "别名", "", "TAPL MPRI CwC EaC"),
     ("aliasing", "别名", "", "TAPL MPRI CwC EaC"),
     ("allocation rate", "分配率", "", "CwC"),
@@ -297,6 +297,7 @@
     ("guarded recursive kinds", "", "保留英文", "MPRI"),
     ("handler (effect handler)", "", "保留英文", "CwC Oleg EaC"),
     ("hash consing", "", "保留英文", "TAPL"),
+    ("head normal form", "头正规形", "", "MPRI"),
     ("heap-limit check", "堆上限检查", "", "CwC"),
     ("higher-order abstract syntax", "高阶抽象语法", "", "MPRI"),
     ("higher-order bounded quantifier", "高阶有界量词", "", "TAPL"),
@@ -612,6 +613,7 @@
     ("semi-unification", "半合一", "", "TAPL MPRI"),
     ("semilattice", "半格", "", "EaC"),
     ("sentential form", "句型", "", "EaC"),
+    ("sequencing", "顺序执行", "", "TAPL MPRI CwC EaC"),
     ("sharing", "共享", "", "TAPL MPRI CwC Oleg EaC"),
     ("side effect", "副作用", "", "TAPL MPRI CwC Oleg EaC"),
     ("signature", "签名", "", "TAPL MPRI CwC Oleg EaC"),
@@ -746,6 +748,8 @@
     ("unifier", "合一子", "", "TAPL MPRI"),
     ("union type", "并类型", "", "TAPL CwC"),
     ("union-find", "并查集", "", "MPRI EaC"),
+    ("unit type", "单位类型", "", "TAPL MPRI"),
+    ("unit value", "单位值", "", "TAPL MPRI"),
     ("universal domain", "通用域", "", "TAPL"),
     ("universal quantification", "全称量化", "", "TAPL MPRI Oleg"),
     ("universal set", "全集", "", "TAPL EaC"),
@@ -762,6 +766,7 @@
     ("virtual method", "虚方法", "", "TAPL EaC"),
     ("virtual register", "虚拟寄存器", "", "EaC"),
     ("weak binary operation", "弱二元操作", "", "TAPL"),
+    ("weak head normal form", "弱头正规形", "", ""),
     ("weak head reduction", "弱头归约", "", "TAPL"),
     ("weak pointer", "弱指针", "", "TAPL"),
     ("weak type variable", "弱类型变量", "", "TAPL"),
@@ -798,7 +803,7 @@
         let name = if zh == "" { text(fill: luma(90), style: "italic")[保留英文] } else { zh }
         let shown = if note == "" or note == "保留英文" { name } else { [#name#linebreak()#text(size: 7.5pt, fill: luma(90), note.trim("保留英文；", at: start))] }
         // Paper columns are narrow, so print the books as T / M / C; the web page has room for the names.
-        let books = context if target() == "html" { books } else { books.split(" ").map(b => b.first()).join(" ") }
+        let books = context if target() == "html" { books } else { books.split(" ").filter(b => b != "").map(b => b.first()).join(" ") }
         (text(lang: "en", en), shown, text(size: 7pt, fill: luma(110), books))
       }).flatten(),
     )

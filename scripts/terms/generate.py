@@ -76,7 +76,7 @@ TABLE = r"""
         let name = if zh == "" { text(fill: luma(90), style: "italic")[保留英文] } else { zh }
         let shown = if note == "" or note == "保留英文" { name } else { [#name#linebreak()#text(size: 7.5pt, fill: luma(90), note.trim("保留英文；", at: start))] }
         // Paper columns are narrow, so print the books as T / M / C; the web page has room for the names.
-        let books = context if target() == "html" { books } else { books.split(" ").map(b => b.first()).join(" ") }
+        let books = context if target() == "html" { books } else { books.split(" ").filter(b => b != "").map(b => b.first()).join(" ") }
         (text(lang: "en", en), shown, text(size: 7pt, fill: luma(110), books))
       }).flatten(),
     )

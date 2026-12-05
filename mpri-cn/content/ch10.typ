@@ -325,7 +325,7 @@ $Gamma tack q : Q$ 的输入是类型 $Q$，要推断的是字典表达式 $q$�
   )
 ] <fig-dict>
 
-#fig(caption: [字典的算法定型规则])[
+#fig(caption: [字典的算法式定型规则])[
   #rules(rule(name: "D-OVar-Inst",
     $z : forall arrow(beta). P_1 => dots P_n => KK space (GG space arrow(beta)) in Gamma$,
     $forall i in 1..n, space Gamma tack q_i : [arrow(beta) |-> g] P_i$,
@@ -361,7 +361,7 @@ elaboration 也受类型环境中可用绑定的驱动。这些绑定可以是�
 #[*字典表达式*] 字典表达式可以对字典进行计算：它们可以提取子字典，或者从作为参数接收的其他字典构建新字典。事实上，在重载的代码中，编译时并不完全知道确切的类型，因此字典必须作为参数传递，超类字典可以从中提取（实际上必须从中提取，因为我们禁止同时传递一个类及其某个超类的字典）。
 
 字典通常在类型环境 $Gamma_(arrow(H) arrow(h)), Gamma^h$ 中定型，其中 $Gamma^h$ 绑定局部定型上下文，_即_关于作为参数接收的字典的假设
-$z : KK' space beta$。因此，规则 #rule-name("D-Proj") 和 #rule-name("D-Var") 现在可能适用，_即_字典的 elaboration 会用到#ref(<fig-dict-algo>) 的全部三条规则。#footnote[译注　原文作“the elaboration of expressions uses the three rules of 10.4”，但这里的三条算法定型规则处理的是字典，故将 expressions 订正为 dictionaries。]这仍可以读作一个带回溯的证明搜索算法。证明搜索总会终止，因为按“先比较 $tau$ 的高度、再按类继承的逆序比较”的字典序，前提中的 $Q$ 总是严格小于结论中的：当没有规则适用时，搜索失败；当规则 #rule-name("D-Var") 适用时，搜索以一个成功的推导结束；当规则 #rule-name("D-Proj") 适用时，从目标 $KK space tau$ 回溯到前提 $KK' space tau$，类型的高度不变。由于 #sf[K] 是 $KK'$ 的超类，$KK prec KK'$，按继承关系的逆序，问题变小了。当 #rule-name("D-OVar-Inst") 适用时，前提要构造类型为 $KK_i space tau_j$ 的字典，其中 $tau_j$ 是 $GG space g$ 的一个类型实参，高度严格更小。#footnote[译注　原文作“$KK' space g$ with $KK' prec KK$”。按本节对超类关系的定义，$KK' prec KK$ 方向相反；这里按规则 #rule-name("D-Proj") 写作从 $KK space tau$ 到 $KK' space tau$，并说明 $KK prec KK'$。原文末句还说 $tau_j$ “is subtype of $g$”，此处译作“$GG space g$ 的一个类型实参”。]
+$z : KK' space beta$。因此，规则 #rule-name("D-Proj") 和 #rule-name("D-Var") 现在可能适用，_即_字典的 elaboration 会用到#ref(<fig-dict-algo>) 的全部三条规则。#footnote[译注　原文作“the elaboration of expressions uses the three rules of 10.4”，但这里的三条算法式定型规则处理的是字典，故将 expressions 订正为 dictionaries。]这仍可以读作一个带回溯的证明搜索算法。证明搜索总会终止，因为按“先比较 $tau$ 的高度、再按类继承的逆序比较”的字典序，前提中的 $Q$ 总是严格小于结论中的：当没有规则适用时，搜索失败；当规则 #rule-name("D-Var") 适用时，搜索以一个成功的推导结束；当规则 #rule-name("D-Proj") 适用时，从目标 $KK space tau$ 回溯到前提 $KK' space tau$，类型的高度不变。由于 #sf[K] 是 $KK'$ 的超类，$KK prec KK'$，按继承关系的逆序，问题变小了。当 #rule-name("D-OVar-Inst") 适用时，前提要构造类型为 $KK_i space tau_j$ 的字典，其中 $tau_j$ 是 $GG space g$ 的一个类型实参，高度严格更小。#footnote[译注　原文作“$KK' space g$ with $KK' prec KK$”。按本节对超类关系的定义，$KK' prec KK$ 方向相反；这里按规则 #rule-name("D-Proj") 写作从 $KK space tau$ 到 $KK' space tau$，并说明 $KK prec KK'$。原文末句还说 $tau_j$ “is subtype of $g$”，此处译作“$GG space g$ 的一个类型实参”。]
 
 #let gr(x) = text(fill: rgb("#1a9a1a"), x)
 #let bl(x) = text(fill: blue, x)

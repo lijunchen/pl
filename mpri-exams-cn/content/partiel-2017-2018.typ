@@ -15,7 +15,7 @@
 #let row(..a) = $chevron.l #margs(a) chevron.r$
 #let dfn = math.class("relation", $eq.def$)
 
-#exam([传名调用；可扩展记录],
+#exam([按名调用；可扩展记录],
   kind: [MPRI 2-4 课程期中考试],
   date: [2017/12/01],
   duration: [3 小时],
@@ -23,19 +23,19 @@
 
   答案的评判依据是其正确性，以及清晰、简洁和精确的程度。题目没有要求时，不必给出理由。#footnote[译注　原卷为英法双语对照，此处据英文译出。]])
 
-== 把传名调用编码为传值调用
+== 把按名调用编码为按值调用
 
-在这一部分，我们研究一种程序变换，其目的是在传值调用的演算中模拟传名调用的求值策略。
+在这一部分，我们研究一种程序变换，其目的是在按值调用的演算中模拟按名调用的求值策略。
 
 我们使用纯的无类型 $lambda$ 演算。
 $ t, u ::= x | lambda x. t | t app t #h(6em) v ::= lambda x. t $
-这个演算配备了传值调用策略下的小步操作语义，定义如下：
+这个演算配备了按值调用策略下的小步操作语义，定义如下：
 #rules(
   rule(name: "BetaV", $(lambda x. t) app v redv t[v slash x]$),
   rule(name: "AppL", $t redv t'$, $t app u redv t' app u$),
   rule(name: "AppVR", $u redv u'$, $v app u redv v app u'$),
 )
-传名调用策略定义如下：
+按名调用策略定义如下：
 #rules(
   rule(name: "Beta", $(lambda x. t) app u redn t[u slash x]$),
   rule(name: "AppL", $t redn t'$, $t app u redn t' app u$),
@@ -54,22 +54,22 @@ $
 请尽可能使用这些记号，而不要把它们展开成底层的项。
 
 #question[
-  指出在传值调用下由项 $force (delta t)$ 产生的归约序列。只需指出适用哪条（哪些）归约规则以及原因，以此论证你的答案。
+  指出在按值调用下由项 $force (delta t)$ 产生的归约序列。只需指出适用哪条（哪些）归约规则以及原因，以此论证你的答案。
 ]
 
 #question[
-  考虑项 $t = (lambda x. x) app (lambda x. x)$。*a)* $t$ 在传名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在传值调用下如何归约？指出适用哪些归约规则以及原因，以此论证。
+  考虑项 $t = (lambda x. x) app (lambda x. x)$。*a)* $t$ 在按名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在按值调用下如何归约？指出适用哪些归约规则以及原因，以此论证。
 ]
 
 #question[
-  考虑项 $t = (lambda x. lambda y. x) app (lambda x. x)$。*a)* $t$ 在传名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在传值调用下如何归约？指出适用哪些归约规则以及原因，以此论证。
+  考虑项 $t = (lambda x. lambda y. x) app (lambda x. x)$。*a)* $t$ 在按名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在按值调用下如何归约？指出适用哪些归约规则以及原因，以此论证。
 ]
 
 #question[
   我们猜想 $t redn u$ 蕴涵 $sem(t) redvstar sem(u)$。根据你对前面几个问题的回答，证明或否证这个猜想。
 ]
 
-我们引入传值调用的平行归约的概念，记作 $pred$，由以下规则定义：
+我们引入按值调用的并行归约的概念，记作 $pred$，由以下规则定义：
 #rules(
   rule(name: "ParaBetaV", $t_1 pred t_2$, $v_1 pred v_2$, $(lambda x. t_1) app v_1 pred t_2[v_2 slash x]$),
   rule(name: "ParaVar", $x pred x$),
@@ -135,7 +135,7 @@ $
   ell_1 : tau_1; (ell_2 : tau_2; tau) = ell_2 : tau_2; (ell_1 : tau_1; tau) quad bold((1)) #h(4em) partial tau = (ell : tau; partial tau) quad bold((2))
 $
 
-类型等价 $equiv$ 包含等式 (1) 和 (2)，并且对等价性和合同性封闭（_即_同一个构造子应用于等价的参数所得的两个类型是等价的）。注意，类型等价只作用于行，而在合同的意义下保持其余类型不变。特别地，类型是可分解的，_即_ $tau_1 -> tau_2 equiv tau_1' -> tau_2'$ 当且仅当 $tau_1 equiv tau_1'$ 且 $tau_2 equiv tau_2'$，所有类型构造子也都类似。此外，我们有：
+类型等价 $equiv$ 包含等式 (1) 和 (2)，并且对等价性和同余性封闭（_即_同一个构造子应用于等价的参数所得的两个类型是等价的）。注意，类型等价只作用于行，而在同余的意义下保持其余类型不变。特别地，类型是可分解的，_即_ $tau_1 -> tau_2 equiv tau_1' -> tau_2'$ 当且仅当 $tau_1 equiv tau_1'$ 且 $tau_2 equiv tau_2'$，所有类型构造子也都类似。此外，我们有：
 $
   (ell_1 : tau_1; rho_1) equiv (ell_2 : tau_2; rho_2) quad & <==> quad exists rho', space rho_1 equiv (ell_2 : tau_2; rho') and rho_2 equiv (ell_1 : tau_1; rho') \
   (ell : tau; rho) equiv partial sigma quad & <==> quad tau equiv sigma and rho equiv partial sigma
@@ -277,7 +277,7 @@ $
 
   *c)* 我们有
   $ (lambda x. lambda y. force x) app (delta (lambda x. force x)) redv lambda y. force (delta (lambda x. force x)) quad "由 BetaV，因为 " delta t " 是值" $
-  不能再归约。我们注意到出现了一个“强制/延迟”可约式 $force (delta (lambda x. force x))$，但它埋在一个 $lambda$ 抽象之下，因此在传值调用下不能归约。
+  不能再归约。我们注意到出现了一个“强制/延迟”可约式 $force (delta (lambda x. force x))$，但它埋在一个 $lambda$ 抽象之下，因此在按值调用下不能归约。
 ]
 
 #sol(4)[
@@ -295,9 +295,9 @@ $
 
   *情形 #rule-name("Beta")*　假设为 $(lambda x. t) app u redn t[u slash x]$。目标是
   $ sem((lambda x. t) app u) predstar sem(t[u slash x]) $
-  由程序变换的定义，左边的项是 $(lambda x. sem(t)) app (delta sem(u))$。这个项可以如下做一步平行归约：
+  由程序变换的定义，左边的项是 $(lambda x. sem(t)) app (delta sem(u))$。这个项可以如下做一步并行归约：
   $ (lambda x. sem(t)) app (delta sem(u)) pred sem(t)[delta sem(u) slash x] $
-  （这实际上也是一步普通的传值调用归约。容易验证传值调用的平行归约是自反的，因而包含普通的传值调用归约。）于是，为证明目标，只需再证明如下事实：
+  （这实际上也是一步普通的按值调用归约。容易验证按值调用的并行归约是自反的，因而包含普通的按值调用归约。）于是，为证明目标，只需再证明如下事实：
   $ sem(t)[delta sem(u) slash x] predstar sem(t[u slash x]) $
   这是一个代换引理的陈述，我们（按照题目的提示）假定它成立而不加证明。它的证明在后面给出（问题 6 和 7）。
 
@@ -305,7 +305,7 @@ $
   $ sem(t app u) predstar sem(t' app u) $
   其中（由归纳）可以假定 $sem(t) predstar sem(t')$。由变换的定义，目标是
   $ sem(t) app delta sem(u) predstar sem(t') app delta sem(u) $
-  由于允许在应用的左边做平行归约，结果立即可得。（严格地说，$t pred t'$ 蕴涵 $t app u pred t' app u$ 由 #rule-name("ParaApp") 以及平行归约的自反性得出；而 $t predstar t'$ 蕴涵 $t app u predstar t' app u$ 可以利用前一事实对归约序列归纳证明。不深入到这一细节层次也是可以接受的。）
+  由于允许在应用的左边做并行归约，结果立即可得。（严格地说，$t pred t'$ 蕴涵 $t app u pred t' app u$ 由 #rule-name("ParaApp") 以及并行归约的自反性得出；而 $t predstar t'$ 蕴涵 $t app u predstar t' app u$ 可以利用前一事实对归约序列归纳证明。不深入到这一细节层次也是可以接受的。）
 ]
 
 #sol(6)[
@@ -355,7 +355,7 @@ $
   $ force (delta sem(u)) pred sem(u) $
   如问题 1 所述，它成立。当 $y != x$ 时，这化为
   $ force y pred sem(y) $
-  它成立，因为 $sem(y)$ 就是 $force y$，而平行归约是自反的。
+  它成立，因为 $sem(y)$ 就是 $force y$，而并行归约是自反的。
 ]
 
 #sol(8)[
@@ -406,9 +406,9 @@ $
 ]
 
 #sol(15)[
-  复用参数化的框架，我们只需证明常量满足关于常量的前进性和主体归约要求。
+  复用参数化的框架，我们只需证明常量满足关于常量的进展性和主体归约要求。
 
-  *常量的前进性*　唯一的析构子是 $(\_ slash ell)$。我们必须证明，良类型的、对值的完全应用确实可以归约。设 $macron(alpha) tack V slash ell : tau$ #h(0.3em) $bold((1))$。我们证明 $V slash ell$ 可以归约。对 (1) 应用类型反演，可知对某个行 $rho$ 有 $macron(alpha) tack V : row(ell : tau; rho)$。特别地，$V$ 是一个记录值，因而具有形式 $partial W$ 或 $row(ell' : W; R)$。前一种情形由 (Shar) 归约；后一种情形，若 $ell = ell'$ 则由 (Proj) 归约，否则由 (Skip) 归约。
+  *常量的进展性*　唯一的析构子是 $(\_ slash ell)$。我们必须证明，良类型的、对值的完全应用确实可以归约。设 $macron(alpha) tack V slash ell : tau$ #h(0.3em) $bold((1))$。我们证明 $V slash ell$ 可以归约。对 (1) 应用类型反演，可知对某个行 $rho$ 有 $macron(alpha) tack V : row(ell : tau; rho)$。特别地，$V$ 是一个记录值，因而具有形式 $partial W$ 或 $row(ell' : W; R)$。前一种情形由 (Shar) 归约；后一种情形，若 $ell = ell'$ 则由 (Proj) 归约，否则由 (Skip) 归约。
 
   *常量的主体归约*　我们必须证明 $delta$ 归约保持良类型性。
 

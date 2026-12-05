@@ -27,7 +27,7 @@
 
   第 3 部分较难，建议在完成其他部分之后再做。])
 
-在这个问题中，我们研究一种称为_定界控制_（delimited control）的计算机制，它与异常机制有些相似，但比异常机制更一般。与异常类似，定界控制允许挂起当前的控制流，跳转到先前放置了处理器的某个执行点；但它还会在中止之前捕获由处理器界定的续延，这样，经过某些处理之后，计算可以在它中止的位置恢复。
+在这个问题中，我们研究一种称为_定界控制_（delimited control）的计算机制，它与异常机制有些相似，但比异常机制更一般。与异常类似，定界控制允许挂起当前的控制流，跳转到先前放置了处理器的某个执行点；但它还会在中止之前捕获由处理器界定的 continuation，这样，经过某些处理之后，计算可以在它中止的位置恢复。
 
 == 语法和语义
 
@@ -42,7 +42,7 @@ $
 - $hs M_1 space M_2$ 把 $M_1$ 求值为一个提示符 $pi$，然后在 $pi$ 之下求值 $M_2$；#footnote[译注　原文本段把 $M_1$、$M_2$ 写作 $a_1$、$a_2$。]
 - $control M_1 space M_2$ 把 $M_1$ 求值为一个提示符 $pi$，把 $M_2$ 求值为一个值 $v$，然后捕获（并移除）直到提示符 $pi$ 为止的求值上下文，把它变为一个函数传给 $v$。
 
-形式地，我们给出通常的从左到右求值顺序的传值调用语义。我们需要一个存储 $mu$ 来记录已分配的提示符。因此，语义是形如 $M st mu$ 的格局上的归约关系。
+形式地，我们给出通常的从左到右求值顺序的按值调用语义。我们需要一个存储 $mu$ 来记录已分配的提示符。因此，语义是形如 $M st mu$ 的格局上的归约关系。
 
 深度为 1 的求值上下文记作 $E$，由如下文法定义：
 $
@@ -122,7 +122,7 @@ $
   给出定型规则 #rule-name("Control") 中缺失的前提。
 ]
 
-我们希望证明这一扩展的类型可靠性。与引用的情形一样，我们需要为格局定义一个定型判断，它使用一个把提示符绑定到类型的存储类型 $Sigma$，定型规则如下：
+我们希望证明这一扩展的类型可靠性。与引用的情形一样，我们需要为格局定义一个定型判断，它使用一个把提示符绑定到类型的存储定型 $Sigma$，定型规则如下：
 #rules(
   rule(name: "Prompt", $Sigma(pi) = tau$, $macron(alpha), Sigma, Gamma tack pi : pr tau$),
   rule(name: "Config", $macron(alpha), Sigma tack M : tau$, $macron(alpha) tack mu : Sigma$, $macron(alpha) tack M st mu : tau$),
@@ -148,8 +148,8 @@ $
   _（组合性，加强版）_ _若 $macron(alpha), Sigma, Gamma tack F[M] : tau$，则存在 $sigma$，使得 $macron(alpha), Sigma, Gamma tack M : sigma$，并且对任意 $M'$ 以及 $Gamma$ 的任意以表达式变量绑定扩展的 $Gamma'$，只要 $macron(alpha), Sigma, Gamma' tack M' : sigma$，就有 $macron(alpha), Sigma, Gamma' tack F[M'] : tau$。_
 ]
 
-#question(name: "前进性")[
-  陈述前进引理并加以证明：你应当仔细描述证明的结构，并只详细处理 $hs a_1 space a_2$ 的情形；其他情形可以直接略去。你可以承认基本引理，但需要指出它们的名称。
+#question(name: "进展性")[
+  陈述进展引理并加以证明：你应当仔细描述证明的结构，并只详细处理 $hs a_1 space a_2$ 的情形；其他情形可以直接略去。你可以承认基本引理，但需要指出它们的名称。
 ]
 
 == 引用的编码
@@ -189,10 +189,10 @@ $
   C_v cdot hs_ell cdot F_ell [! ell] & reds C_v cdot italic("Read") reify(hs_ell cdot F_ell) & reds C_v cdot hs_ell cdot F_ell [v] \
   C_v cdot hs_ell cdot F_ell [ell := w] & reds C_v cdot italic("Write") (w, reify(hs_ell cdot F_ell)) & reds C_w cdot hs_ell cdot F_ell [()]
 $
-其中 $reify(F)$ 只是把上下文具体化为函数 $lambda x. F[x]$ 的缩写。也就是说，一个接收到当前续延及其提示符的命令被传给这个小小的单元解释器，然后计算才恢复。
+其中 $reify(F)$ 只是把上下文具体化为函数 $lambda x. F[x]$ 的缩写。也就是说，一个接收到当前 continuation 及其提示符的命令被传给这个小小的单元解释器，然后计算才恢复。
 
 #question[
-  操作 $control pi space v$ 捕获直到提示符 $pi$ 为止的续延，但不包括 $pi$。定义一个函数 $italic("deepcontrol")$，其行为如下：
+  操作 $control pi space v$ 捕获直到提示符 $pi$ 为止的 continuation，但不包括 $pi$。定义一个函数 $italic("deepcontrol")$，其行为如下：
   $ hs pi space (F_pi [italic("deepcontrol") space pi space v]) st mu reds v space (lambda x. hs pi space (F_pi [x])) st mu #h(4em) #rule-name("Deep-Control") $
 ]
 
@@ -304,7 +304,7 @@ $
 #sol(10)[
   *引理*　若 $macron(alpha) tack hs pi space (F_pi [control pi space v]) st mu : tau$ #h(0.3em) $bold((1))$，则 $macron(alpha) tack v space (lambda x. F_pi [x]) st mu : tau$ #h(0.3em) $bold((2))$。
 
-  *证明*　由格局类型的反演，(1) 蕴涵存在一个定义域为 $mu$ 的存储类型 $Sigma$ #h(0.3em) $bold((3))$，使得 $macron(alpha), Sigma tack hs pi space (F_pi [control pi space v]) : tau$。进而，由类型反演（规则 #rule-name("Set")），这蕴涵 $macron(alpha), Sigma tack pi : pr tau$ 以及 $macron(alpha), Sigma tack F_pi [control pi space v] : tau$ #h(0.3em) $bold((4))$。
+  *证明*　由格局类型的反演，(1) 蕴涵存在一个定义域为 $mu$ 的存储定型 $Sigma$ #h(0.3em) $bold((3))$，使得 $macron(alpha), Sigma tack hs pi space (F_pi [control pi space v]) : tau$。进而，由类型反演（规则 #rule-name("Set")），这蕴涵 $macron(alpha), Sigma tack pi : pr tau$ 以及 $macron(alpha), Sigma tack F_pi [control pi space v] : tau$ #h(0.3em) $bold((4))$。
 
   现在我们证明存在 $sigma$，使得 $macron(alpha), Sigma tack control pi space v : sigma$ #h(0.3em) $bold((5))$ 且 $macron(alpha), Sigma, x : sigma tack F_pi [x] : tau$ #h(0.3em) $bold((6))$。这些性质直接由组合性得出：对 (4) 应用组合性，取 $Gamma$ 为 $emptyset$，取 $Gamma'$ 为 $x : sigma$，因为此时 $macron(alpha), Sigma, x : sigma tack x : sigma$。
 
@@ -312,7 +312,7 @@ $
 ]
 
 #sol(11)[
-  *前进性*　设 $macron(alpha) tack M st mu : tau$ 且 $M st mu$ 不能归约。那么 $M$ 要么是一个值，要么是一个形如 $F_pi [control pi space V]$ 的_未定界的控制效应_。
+  *进展性*　设 $macron(alpha) tack M st mu : tau$ 且 $M st mu$ 不能归约。那么 $M$ 要么是一个值，要么是一个形如 $F_pi [control pi space V]$ 的_未定界的控制效应_。
 
   *证明*　对 $M$ 进行结构归纳。由假设，经格局类型的反演，我们有 $Gamma tack M : tau$ #h(0.3em) $bold((1))$，其中 $Gamma$ 是 $macron(alpha), Sigma$，$Sigma$ 满足 $dom Sigma = mu$。
 
