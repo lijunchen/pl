@@ -437,7 +437,7 @@ $ (mu f : tau. lambda x. M) space V --> [f |-> mu f : tau. lambda x. M][x |-> V]
 
 注意我们在语法上把递归定义限制为函数。我们也可以允许递归值的定义。然而，定义语法上不是值的递归表达式更为困难，因为它们的语义可能没有定义，而且高效地编译它们也成问题——目前还没有找到好的解决方案。
 
-=== 一个导出构造：let 绑定
+=== 一个派生构造：let 绑定
 
 let 绑定构造“$sans("let") x : tau = M_1 sans("in") M_2$”可以看作 $beta$-可约式“$(lambda x : tau. M_2) space M_1$”
 的语法糖。后者_只能_用如下形状的推导来定型：
@@ -449,21 +449,21 @@ let 绑定构造“$sans("let") x : tau = M_1 sans("in") M_2$”可以看作 $be
 这意味着下面的_导出规则_对 let 绑定是可靠且_完备的_（导出规则是对推导树某一前缀的缩写）：
 #rules(rule(name: "LetMono", $Gamma tack M_1 : tau_1$, $Gamma, x : tau_1 tack M_2 : tau_2$,
   $Gamma tack sans("let") x : tau_1 = M_1 sans("in") M_2 : tau_2$))
-在导出形式 $sans("let") x : tau_1 = M_1 sans("in") M_2$ 中，$M_1$ 的类型必须显式给出，尽管根据类型的唯一性，它完全由表达式 $M_1$ 决定，因而是冗余的。如果我们用原始形式 $sans("let") x = M_1 sans("in") M_2$
-取代导出形式，就可以使用如下原始定型规则。
+在派生形式 $sans("let") x : tau_1 = M_1 sans("in") M_2$ 中，$M_1$ 的类型必须显式给出，尽管根据类型的唯一性，它完全由表达式 $M_1$ 决定，因而是冗余的。如果我们用原始形式 $sans("let") x = M_1 sans("in") M_2$
+取代派生形式，就可以使用如下原始定型规则。
 #rules(rule(name: "LetMono", $Gamma tack M_1 : tau_1$, $Gamma, x : tau_1 tack M_2 : tau_2$,
   $Gamma tack sans("let") x = M_1 sans("in") M_2 : tau_2$))
 
 #remark[
-  原始形式并不一定是更好的设计选择。导出形式更为经济，因为它们不扩展核心语言，只要可能就应当使用。在显式类型的语言中，尽量减少语言构造的数目，至少与避免额外的类型标注同样重要。此外，去除冗余的类型标注是类型重建的问题，在语言的显式类型版本中我们不必为此太费心。
+  原始形式并不一定是更好的设计选择。派生形式更为经济，因为它们不扩展核心语言，只要可能就应当使用。在显式类型的语言中，尽量减少语言构造的数目，至少与避免额外的类型标注同样重要。此外，去除冗余的类型标注是类型重建的问题，在语言的显式类型版本中我们不必为此太费心。
 ]
 
-#[*顺序组合*] 顺序组合“$M_1; M_2$”是 let 绑定的一个导出构造；它可以看作额外的语法糖，展开为
+#[*顺序组合*] 顺序组合“$M_1; M_2$”是 let 绑定的一个派生构造；它可以看作额外的语法糖，展开为
 $sans("let") x : sans("unit") = M_1 sans("in") M_2$，其中 $x fresh M_2$。
 
 #exercise[从这一语法糖中恢复顺序组合的定型规则。]
 
-#[*一个导出构造：let rec*] 构造“$sans("let rec") (f : tau) space x = M_1 sans("in") M_2$”也可以看作“$sans("let") f = mu f : tau. lambda x. M_1 sans("in") M_2$”的语法糖。后者_只能_用如下形式的推导来定型：
+#[*一个派生构造：let rec*] 构造“$sans("let rec") (f : tau) space x = M_1 sans("in") M_2$”也可以看作“$sans("let") f = mu f : tau. lambda x. M_1 sans("in") M_2$”的语法糖。后者_只能_用如下形式的推导来定型：
 #rules(rule(name: "LetMono",
   rule(name: "FixAbs", $Gamma, f : tau -> tau_1; x : tau tack M_1 : tau_1$,
     $Gamma tack mu f : tau -> tau_1. lambda x. M_1 : tau -> tau_1$),

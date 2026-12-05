@@ -76,7 +76,7 @@ calling sequence	调用序列
 canonical form	典范形式	
 canonical forms lemma	典范形式引理	
 canonical structures		保留英文
-capture-avoiding substitution	避免变量捕获的代换	
+capture-avoiding substitution	避免捕获的代换	
 cascading optimization	级联优化	
 cast	类型转换	
 categorial grammar	范畴语法	

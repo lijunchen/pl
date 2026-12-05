@@ -576,7 +576,7 @@ $
 ]
 如果一个_类型重建_比同一项的任何其他类型重建都更一般，就称该重建为 #emph[principal]。_核心 ML_ 具有主类型重建。主定型推导可以在 §4.6.2 定义的典范形式中寻找。
 
-给定各个被绑定的程序变量的类型方案及其实例化方式，典范形式的项就唯一确定了（允许调整类型抽象和类型应用的次序）。求解时，可以用原始约束跟踪这些信息。绑定约束 $kd x : sigma ki C$ 及其导出形式 $kl x : sigma ki C$#footnote[译注　原文误作 $kd x : C ki C$ 与 $kl x : C ki C$。]，连同实例化约束 $x prec.eq tau$，在求解后也予以保留。我们称之为 #emph[persistent constraint]，并相应地限制约束的等价：不允许去掉 persistent constraint，也不允许把它们外提。
+给定各个被绑定的程序变量的类型方案及其实例化方式，典范形式的项就唯一确定了（允许调整类型抽象和类型应用的次序）。求解时，可以用原始约束跟踪这些信息。绑定约束 $kd x : sigma ki C$ 及其派生形式 $kl x : sigma ki C$#footnote[译注　原文误作 $kd x : C ki C$ 与 $kl x : C ki C$。]，连同实例化约束 $x prec.eq tau$，在求解后也予以保留。我们称之为 #emph[persistent constraint]，并相应地限制约束的等价：不允许去掉 persistent constraint，也不允许把它们外提。
 
 用于约束求解的重写规则可以很容易地修改为保留 persistent constraint——从而保持受限的等价概念。于是，约束的绑定结构在化简过程中保持不变，并与它所来自的表达式的绑定结构同构。（这类结点实际上可以用原始表达式中的相应结点来标注。）
 
