@@ -125,7 +125,7 @@ sort = ...
 
 例如，如果 `sort` 的实现以某种方式涉及约束 `Eq α`，这个约束可以被 elaborate 为字典项 `u α z`：由上面可以看出，`u : forall α. Ord α -> Eq α` 是来自 `Ord α` 的类定义的投影，而 `z` 是表示 `Ord α` 实例的变量。
 
-Didier Rémy 讲义的相关部分附在本文档的最后。#footnote[译注　即讲义中 Mini Haskell 一节。本译本不再重复，请参阅《程序设计语言的类型系统》中译本第 10 章 §10.2。原卷所引的是讲义的旧版本，其中的图 7.4 对应中译本第 10 章的“字典的算法类型规则”图。]它包含的细节超出了这次考试的需要，我们并不鼓励你通读。这里我们只概括关键的语法类别以及你将作为搜索过程来实现的判断：
+Didier Rémy 讲义的相关部分附在本文档的最后。#footnote[译注　即讲义中 Mini Haskell 一节。本译本不再重复，请参阅《程序设计语言的类型系统》中译本第 10 章 §10.2。原卷所引的是讲义的旧版本，其中的图 7.4 对应中译本第 10 章的“字典的算法定型规则”图。]它包含的细节超出了这次考试的需要，我们并不鼓励你通读。这里我们只概括关键的语法类别以及你将作为搜索过程来实现的判断：
 
 #grid(columns: 2, column-gutter: 3em,
   table(columns: 2, stroke: none, inset: 2pt,
@@ -140,7 +140,7 @@ Didier Rémy 讲义的相关部分附在本文档的最后。#footnote[译注　
     $| q space tau$, [类型应用],
     $| q space q$, [应用]))
 
-讲义第 158 页图 7.4：字典项的算法类型规则：
+讲义第 158 页图 7.4：字典项的算法定型规则：
 #rules(rule(name: "D-OVar-Inst",
   $z : forall arrow(beta). P_1 => dots => P_n => KK space (GG space arrow(beta)) in Gamma$,
   $forall i in 1..n, Gamma tack q_i : [arrow(beta) |-> arrow(tau)] P_i$,
@@ -193,7 +193,7 @@ type α class_expr = class_name * α
 
 === 项变量和字典项
 
-我们定义项变量的类型 `tevar`（注意：项变量既表示从一个类到其子类的投影函数 $u$，也表示用来指称具体实例并构造更大的实例项的实例变量 $h$），以及一个类型 `term`，按照课程的“算法类型规则”（第 158 页图 7.4）表示字典项 $q$：
+我们定义项变量的类型 `tevar`（注意：项变量既表示从一个类到其子类的投影函数 $u$，也表示用来指称具体实例并构造更大的实例项的实例变量 $h$），以及一个类型 `term`，按照课程的“算法定型规则”（第 158 页图 7.4）表示字典项 $q$：
 ```
 (* x, u, z *)
 type tevar = TeVar of string
@@ -543,7 +543,7 @@ type (α, 'repr) map = {
   ```
   Proj (TeVar "u", int, TeVar "i")
   ```
-  这是不正确的，因为裸的 `TeVar "i"` 对应于算法类型规则中的判断 #rule-name("D-Var")，它保留给形如 $KK space alpha$ 的类型上的局部类假设。#footnote[译注　按题目给出的类型定义，构造子应写作 `Inst`，而裸的变量应写作 `Var (TeVar "i")`。原文如此。]
+  这是不正确的，因为裸的 `TeVar "i"` 对应于算法定型规则中的判断 #rule-name("D-Var")，它保留给形如 $KK space alpha$ 的类型上的局部类假设。#footnote[译注　按题目给出的类型定义，构造子应写作 `Inst`，而裸的变量应写作 `Var (TeVar "i")`。原文如此。]
 ]
 
 #sol(8)[

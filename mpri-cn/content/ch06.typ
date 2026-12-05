@@ -237,7 +237,7 @@ let rec to_string : type a. a ty -> a -> string = fun t x -> match t with
 
 我们可以用类型相等扩展 System #sf[F] 来编码 GADT。
 
-类型相等在 System #sf[F] 中_无法_编码（但在 $sans("F")^omega$ 中可以）：它们带来了额外的东西，即类型上下文中的_局部等式_。
+类型相等在 System #sf[F] 中_无法_编码（但在 $sans("F")^omega$ 中可以）：它们带来了额外的东西，即定型上下文中的_局部等式_。
 
 我们把 $(tau_1, tau_2) space italic("eq")$ 写作 $tau_1 tilde tau_2$。
 
@@ -273,7 +273,7 @@ $
     $|$, $forall alpha. gamma$, [类型泛化],
     $|$, $gamma @ tau$, [类型实例化])
 ])
-类型规则：
+定型规则：
 #rules(
   rule(name: "Coerce", $Gamma tack M : tau_1$, $Gamma tack gamma : tau_1 tilde tau_2$,
     $Gamma tack gamma ltri M : tau_2$),
@@ -283,7 +283,7 @@ $
     $Gamma tack lambda x : tau_1 tilde tau_2. M : tau_1 tilde tau_2 -> tau$)),
 )
 
-#slide-hdr[*Fc（简化版），强制转换的类型规则*]
+#slide-hdr[*Fc（简化版），强制转换的定型规则*]
 #let hl(x) = box(fill: rgb("#c8f5c8"), inset: 3pt, x)
 #rules(
   rule(name: "Eq-Hyp", $y : tau_1 tilde tau_2 in Gamma$, $Gamma forces y : tau_1 tilde tau_2$),
@@ -336,7 +336,7 @@ $
 $
 这就是所谓的“强制转换携带 0 比特信息”。运行时无须传递证据的内容，但强制转换对归约时机的限制仍然有效。
 
-表达式与类型规则。
+表达式与定型规则。
 #rules(
   text(fill: luma(130), rule(name: "Coerce", $Gamma tack M : tau_1$,
     $Gamma tack diamond.small : tau_1 tilde tau_2$, $Gamma tack M : tau_2$)),

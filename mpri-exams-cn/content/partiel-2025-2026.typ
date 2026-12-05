@@ -55,7 +55,7 @@ $ T ::= X | n | T -> T $
 
 类型环境的语法是 $Gamma ::= emptyset | Gamma; x : T$。我们写 $Gamma; Gamma'$ 表示类型环境 $Gamma$ 和 $Gamma'$ 的连接。
 
-类型判断由以下规则归纳定义：
+定型判断由以下规则归纳定义：
 #rules(
   rule(name: "Var", $Gamma tack x : Gamma(x)$),
   rule(name: "Abs", $Gamma; x : T_1 tack t : T_2$, $Gamma tack lambda x. t : T_1 -> T_2$),
@@ -67,7 +67,7 @@ $ T ::= X | n | T -> T $
 )
 
 #question[
-  在这一题中，我们再次假定类型的语法扩展了和与积：即 $T ::= dots | 0 | 1 | T + T | T times T$。我们还假定值的语法扩展了单位值、注入和序对：即 $v ::= dots | () | inj(i) v | (v, v)$，其中 $i in {1, 2}$。我们假定类型系统扩展了单位、和与积的通常类型规则。在这一设定下：
+  在这一题中，我们再次假定类型的语法扩展了和与积：即 $T ::= dots | 0 | 1 | T + T | T times T$。我们还假定值的语法扩展了单位值、注入和序对：即 $v ::= dots | () | inj(i) v | (v, v)$，其中 $i in {1, 2}$。我们假定类型系统扩展了单位、和与积的通常定型规则。在这一设定下：
   + 给出两个居留于你在问题 2 中提出的类型 bool 的闭值。
   + 给出两个居留于你在问题 2 中提出的类型 blist 的闭值。
 ]
@@ -112,7 +112,7 @@ $ T ::= X | n | T -> T $
 
 #lemma[若 $emptyset tack t : T$，则要么 $exists t'. space t --> t'$，要么 $t$ 是值。]
 
-我们希望证明这个引理在有名义类型时仍然成立。证明对假设 $emptyset tack t : T$ 做结构归纳。因此，每条类型规则对应一种情形。我们承认课上研究过的那些情形（#rule-name("Var")、#rule-name("Abs")、#rule-name("App")）不变。
+我们希望证明这个引理在有名义类型时仍然成立。证明对假设 $emptyset tack t : T$ 做结构归纳。因此，每条定型规则对应一种情形。我们承认课上研究过的那些情形（#rule-name("Var")、#rule-name("Abs")、#rule-name("App")）不变。
 
 #question[
   给出前进性证明的两种新情形，即 #rule-name("Fold") 和 #rule-name("Unfold")。
@@ -250,7 +250,7 @@ fun i f ps ->
 ]
 
 #sol(4)[
-  是的，这个引理仍然成立；它的陈述不需要修改。证明对第一个假设，即类型判断 $x : T_1; Gamma tack t : T_2$，做结构归纳。每条类型规则对应一种情形，即在纯 $lambda$ 演算中有三种情形（#rule-name("Var")、#rule-name("Abs")、#rule-name("App")），引入名义类型后再多两种情形（#rule-name("Fold")、#rule-name("Unfold")）。
+  是的，这个引理仍然成立；它的陈述不需要修改。证明对第一个假设，即定型判断 $x : T_1; Gamma tack t : T_2$，做结构归纳。每条定型规则对应一种情形，即在纯 $lambda$ 演算中有三种情形（#rule-name("Var")、#rule-name("Abs")、#rule-name("App")），引入名义类型后再多两种情形（#rule-name("Fold")、#rule-name("Unfold")）。
 ]
 
 #sol(5)[
@@ -258,7 +258,7 @@ fun i f ps ->
   $ emptyset tack (lambda x. t) space v : T_2 $
   目标是
   $ emptyset tack t[v slash x] : T_2 $
-  尽管引入了名义类型，类型系统仍然是语法制导的：项的语法中的每个构造都对应一条类型规则。因此，对某个类型 $T_1$，第一个假设的推导必定具有如下形式：
+  尽管引入了名义类型，类型系统仍然是语法制导的：项的语法中的每个构造都对应一条定型规则。因此，对某个类型 $T_1$，第一个假设的推导必定具有如下形式：
   #rules(rule(name: "App", rule(name: "Abs", $x : T_1 tack t : T_2$, $emptyset tack lambda x. t : T_1 -> T_2$), $emptyset tack v : T_1$, $emptyset tack (lambda x. t) space v : T_2$))
   于是，目标是值代换引理（引理 1）的直接推论。
 
@@ -302,7 +302,7 @@ fun i f ps ->
 #sol(10)[
   不，这不危险。即使有这样一个循环定义，也可以证明类型可靠性。
 
-  作为选做，可以作如下说明。如果类型 $n$ 由 $ktype n equiv n$ 定义，那么它实际上是一个空类型。直观地说，类型 $n$ 之所以是空的，是因为居留于这个类型的闭值必须是无穷的值 $fold(n) (fold(n) (dots))$。由于值是有穷的，这是不可能的。更形式地，可以证明 $emptyset tack v : n$ 蕴涵矛盾。证明对假设 $emptyset tack v : n$ 做结构归纳。检查类型规则可知，值 $v$ 必定形如 $fold(n) v'$，并且假设 $emptyset tack v : n$ 的推导必定具有如下形式：
+  作为选做，可以作如下说明。如果类型 $n$ 由 $ktype n equiv n$ 定义，那么它实际上是一个空类型。直观地说，类型 $n$ 之所以是空的，是因为居留于这个类型的闭值必须是无穷的值 $fold(n) (fold(n) (dots))$。由于值是有穷的，这是不可能的。更形式地，可以证明 $emptyset tack v : n$ 蕴涵矛盾。证明对假设 $emptyset tack v : n$ 做结构归纳。检查定型规则可知，值 $v$ 必定形如 $fold(n) v'$，并且假设 $emptyset tack v : n$ 的推导必定具有如下形式：
   #rules(rule(name: "Fold", $emptyset tack v' : n$, $(ktype n equiv n) in DD$, $emptyset tack fold(n) v' : n$))
   对判断 $emptyset tack v' : n$ 应用归纳假设，得出矛盾。
 ]

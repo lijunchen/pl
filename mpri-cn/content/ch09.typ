@@ -19,21 +19,21 @@
 
 我们论证过，显式类型版本对于研究语言的元理论性质往往更方便。那么检查良类型性时应当使用哪一个？也就是说，应当用哪种语言来编写程序？
 
-类型判断是_归纳定义的_，因此，为了证明某个特定实例成立，需要给出一个_类型推导_。类型推导本质上是程序的一个版本，其中_每个_结点都标注了类型。_检查_一个类型推导是否正确通常很容易：它基本上相当于检查类型之间的等式。然而，类型推导过于冗长，人难以驾驭！要求每个结点都有类型标注是不切实际的。
+定型判断是_归纳定义的_，因此，为了证明某个特定实例成立，需要给出一个_定型推导_。定型推导本质上是程序的一个版本，其中_每个_结点都标注了类型。_检查_一个定型推导是否正确通常很容易：它基本上相当于检查类型之间的等式。然而，定型推导过于冗长，人难以驾驭！要求每个结点都有类型标注是不切实际的。
 
-一种更实用、更常见的做法是只要求足以_自底向上_重建类型的标注。换句话说，人们寻求类型规则的一种_算法解读_：在判断 $Gamma tack M : tau$ 中，参数 $Gamma$ 和 $M$ 是_输入_，而参数 $tau$ 是_输出_。此外，类型规则应当满足：结论中作为输出出现的类型，要么在某个前提中作为输出出现，要么在结论中作为输入出现；而前提中的输入应当来自结论的输入或其他前提的输出。
+一种更实用、更常见的做法是只要求足以_自底向上_重建类型的标注。换句话说，人们寻求定型规则的一种_算法解读_：在判断 $Gamma tack M : tau$ 中，参数 $Gamma$ 和 $M$ 是_输入_，而参数 $tau$ 是_输出_。此外，定型规则应当满足：结论中作为输出出现的类型，要么在某个前提中作为输出出现，要么在结论中作为输入出现；而前提中的输入应当来自结论的输入或其他前提的输出。
 
-这样就永远不需要猜测类型，只需在类型上下文中查找、实例化或检查相等。类型规则的显式类型表述正是如此。这也是 Pascal、C、C++、Java _等_语言的传统做法：过程的形式参数和局部变量都显式给出类型，表达式的类型则自底向上合成。
+这样就永远不需要猜测类型，只需在定型上下文中查找、实例化或检查相等。定型规则的显式类型表述正是如此。这也是 Pascal、C、C++、Java _等_语言的传统做法：过程的形式参数和局部变量都显式给出类型，表达式的类型则自底向上合成。
 
 然而，这带来大量冗余：_所有_函数的参数都需要标注，即使它们的类型从上下文看显而易见。原语 let 绑定、递归定义以及和类型的注入也都需要标注。随着语言的增长，越来越多的构造需要类型标注，_例如_类型应用和类型抽象。类型标注很快就会使代码变得晦涩，大型的显式类型项也冗长得让人难以驾驭！因此，用隐式类型版本编程更有吸引力。
 
-对于简单类型 $lambda$-演算和 ML，事实证明这是可能的：_即使不提供任何类型标注，一个项是否良类型也是可判定的_！我们首先介绍简单类型 $lambda$-演算的类型推断，借助其简单性引入类型约束——它是连接类型规则与类型推断算法的一个有用的中间层。然后扩展类型约束，用于 #sf[ML] 的类型推断。
+对于简单类型 $lambda$-演算和 ML，事实证明这是可能的：_即使不提供任何类型标注，一个项是否良类型也是可判定的_！我们首先介绍简单类型 $lambda$-演算的类型推断，借助其简单性引入类型约束——它是连接定型规则与类型推断算法的一个有用的中间层。然后扩展类型约束，用于 #sf[ML] 的类型推断。
 
 对于 System #sf[F]，类型推断是不可判定的。由于用显式类型 System #sf[F] 编程在实践中不可行，仍然必须进行一定程度的类型重建。通常这种算法是不完备的，_即_它会拒绝某些可能良类型的项，但用户总可以补充更多标注——至少完全标注的版本只要良类型就一定会被接受。我们将非常简要地介绍 System #sf[F] 中类型重建的几种技术。
 
 == 简单类型 $lambda$-演算的类型推断
 
-简单类型 $lambda$-演算的类型推断算法源自 Hindley。算法背后的思想很简单。由于简单类型 $lambda$-演算是_语法制导的_类型系统，一个未标注的项决定了一个与之同构的_候选类型推导_，其中所有类型都是未知的：它们是互不相同的_类型变量_。要使候选类型推导成为一个实际有效的类型推导，每个类型变量都必须被实例化为一个类型，并满足类型上的某些_相等约束_。例如，在应用结点处，实参的类型必须与函数的定义域类型相匹配。#footnote[译注　原文作“the type of the operator must match the domain type of the operator”（算子的类型必须与算子的定义域类型相匹配），显系笔误，此处按文意译出。]
+简单类型 $lambda$-演算的类型推断算法源自 Hindley。算法背后的思想很简单。由于简单类型 $lambda$-演算是_语法制导的_类型系统，一个未标注的项决定了一个与之同构的_候选定型推导_，其中所有类型都是未知的：它们是互不相同的_类型变量_。要使候选定型推导成为一个实际有效的定型推导，每个类型变量都必须被实例化为一个类型，并满足类型上的某些_相等约束_。例如，在应用结点处，实参的类型必须与函数的定义域类型相匹配。#footnote[译注　原文作“the type of the operator must match the domain type of the operator”（算子的类型必须与算子的定义域类型相匹配），显系笔误，此处按文意译出。]
 
 因此，简单类型 $lambda$-演算的类型推断分解为_约束生成_和随后的_约束求解_。简单类型是_一阶项_。因此，求解一组简单类型之间的等式就是_一阶合一_。一阶合一可以在拟线性时间内增量地完成，并具有特别简单的 #emph[solved form]。
 
@@ -574,7 +574,7 @@ $
 #block(inset: (left: 2em, right: 2em))[
   对于 $M$ 的任一分解 $C[kl x : sigma = M_1 ki M_2]$，$M'$ 都有相应的分解 $C'[kl x : sigma' = M'_1 ki M'_2]$，其中上下文 $C$ 与 $C'$ 的擦除相同，且 $sigma$ 比 $sigma'$ 更一般。
 ]
-如果一个_类型重建_比同一项的任何其他类型重建都更一般，就称该重建为 #emph[principal]。_核心 ML_ 具有主类型重建。主类型推导可以在 §4.6.2 定义的典范形式中寻找。
+如果一个_类型重建_比同一项的任何其他类型重建都更一般，就称该重建为 #emph[principal]。_核心 ML_ 具有主类型重建。主定型推导可以在 §4.6.2 定义的典范形式中寻找。
 
 给定各个被绑定的程序变量的类型方案及其实例化方式，典范形式的项就唯一确定了（允许调整类型抽象和类型应用的次序）。求解时，可以用原始约束跟踪这些信息。绑定约束 $kd x : sigma ki C$ 及其导出形式 $kl x : sigma ki C$#footnote[译注　原文误作 $kd x : C ki C$ 与 $kl x : C ki C$。]，连同实例化约束 $x prec.eq tau$，在求解后也予以保留。我们称之为 #emph[persistent constraint]，并相应地限制约束的等价：不允许去掉 persistent constraint，也不允许把它们外提。
 
@@ -650,7 +650,7 @@ $exists alpha. C$ 中，由存在量词绑定的类型变量 $alpha$ 可以被�
 然而有趣的是，约束求解的默认_策略_总是_返回主类型重建_：尽管规范允许，变量却从不被任意实例化。
 
 #exercise(id: "minimal-deriv", name: "极小推导")[
-  反过来，人们也许会寻找不那么一般的类型推导，让每个 let 绑定都尽可能特化。这样的推导存在吗？其实不一定：有的例子有两个极小且不可比较的类型重建，还有的例子有越来越小的类型重建却没有最小的。找出这两类例子。
+  反过来，人们也许会寻找不那么一般的定型推导，让每个 let 绑定都尽可能特化。这样的推导存在吗？其实不一定：有的例子有两个极小且不可比较的类型重建，还有的例子有越来越小的类型重建却没有最小的。找出这两类例子。
 ]
 
 #exercise(id: "closed-types", name: "闭类型")[
@@ -690,7 +690,7 @@ $kl f = (lambda x. x : alpha -> alpha) ki (f space 0, space f space sans("true")
 $ a ::= dots | exists macron(alpha). a | forall macron(alpha). a $
 现在，类型标注 $(a : tau)$ 包含自由类型变量就有意义了——只要这些类型变量已在某个外围项中引入。
 
-由于项现在可以包含自由类型变量，某些附加条件必须更新（例如 #rule-name("Gen") 中的 $macron(alpha) fresh Gamma, a$）。新的（以及更新后的）类型规则如下：
+由于项现在可以包含自由类型变量，某些附加条件必须更新（例如 #rule-name("Gen") 中的 $macron(alpha) fresh Gamma, a$）。新的（以及更新后的）定型规则如下：
 #rules(
   rule(name: "Exists", $Gamma tack [arrow(alpha) |-> g] a : tau$, $Gamma tack exists macron(alpha). a : tau$),
   rule(name: "Forall", $Gamma tack a : tau$, $macron(alpha) fresh Gamma$,
@@ -794,7 +794,7 @@ $f$ 所获得的类型方案。
 
 === 多态递归 <gloss-semi-unification>
 
-回顾下面的递归函数类型规则 #rule-name("FixAbs")，它导出递归定义的类型规则 #rule-name("LetRec")：
+回顾下面的递归函数定型规则 #rule-name("FixAbs")，它导出递归定义的定型规则 #rule-name("LetRec")：
 #rules(
   rule(name: "FixAbs", $Gamma, f : tau tack lambda x. a : tau$, $Gamma tack mu f. lambda x. a : tau$),
   rule(name: "LetRec", $Gamma, f : #bl($tau_1$) tack lambda x. a_1 : tau_1$,
@@ -808,7 +808,7 @@ $
 $
 在右侧，$a_1$ 内 $f$ 的所有出现都具有相同的类型 $alpha -> beta$。这在某些情况下会出问题，尤其是定义_嵌套代数数据类型_上的函数时（Bird and Meertens, 1998; Okasaki, 1999）。
 
-解决办法是引入_多态递归_，即允许由 $mu$ 绑定的变量获得多态类型方案，类型规则如下：
+解决办法是引入_多态递归_，即允许由 $mu$ 绑定的变量获得多态类型方案，定型规则如下：
 #rules(
   rule(name: "FixAbsPoly", $Gamma, f : #bl($sigma$) tack lambda x. a : #bl($sigma$)$,
     $Gamma tack mu f. lambda x. a : #bl($sigma$)$),
@@ -820,7 +820,7 @@ $
 在 System #sf[F] 中，这一问题根本不存在，无须扩展。多态递归在一定程度上改变了 Damas 和 Milner 的类型系统。现在，由 _let 绑定_的变量和由 _$mu$ 绑定_的变量都可以获得多态类型方案。把程序归约为 let-正规形后，其可定型性与简单类型 $lambda$-演算中的可定型性已不再等价。这有两个显著的后果：某些
 #sf[ML] 编译器 (Tolmach and Oliva, 1998; Cejtin et al., 2007) 所采用的_单态化_技术不再可行；此外，_类型推断_变得有问题！
 
-带多态递归的 #sf[ML] 的类型推断是不可判定的 (Henglein, 1993)，它等价于不可判定的_半合一_（semi-unification）问题。然而，只要要求_强制性的类型标注_，存在多态递归时的类型推断就会变得简单。递归定义的语法和类型规则变为：
+带多态递归的 #sf[ML] 的类型推断是不可判定的 (Henglein, 1993)，它等价于不可判定的_半合一_（semi-unification）问题。然而，只要要求_强制性的类型标注_，存在多态递归时的类型推断就会变得简单。递归定义的语法和定型规则变为：
 #rules(
   rule(name: "FixAbsPoly", $Gamma, f : sigma tack lambda x. a : sigma$,
     $Gamma tack mu bl((f : sigma)). lambda x. a : sigma$),
@@ -949,7 +949,7 @@ $
 理想情况下，同构递归类型不应带来任何运行时开销。一种解决方案是把构造子和析构子编译掉，变成使用等价递归类型的目标语言。另一种解决方案是把同构递归类型看作等价递归类型的一种限制：源语言中没有等价递归类型，而是有两个语义均为恒等函数的一元析构子 $sans("fold") D$ 和
 $bl(sans("unfold")) D$。主体归约在源语言中不成立，只在允许等价递归类型的完整语言中成立。#footnote[译注　原文此处写作 iso-recursive。把折叠或展开擦除为恒等函数，需要在目标语言中将递归类型与其展开视为相等。]析构子的应用也可以在编译期归约掉。
 
-注意同构递归类型的表达力不如等价递归类型，因为没有与类型规则 #rule-name("Uniqueness") 相对应的机制。
+注意同构递归类型的表达力不如等价递归类型，因为没有与定型规则 #rule-name("Uniqueness") 相对应的机制。
 
 例如，同构递归列表可以定义如下。一个参数化的同构递归列表类型是：$List alpha approx unit + alpha times List alpha$。空列表是：
 #bl($sans("foldlist")$) $(sans("inj")_1 ()) : forall alpha. List alpha$。计算列表长度的函数是：
@@ -1002,9 +1002,9 @@ _不是值_，而是分配一块存储并返回其位置。因此，根据值限
 
 如果像 Odersky et al. (1999) 引入的语言 #sf[HM(X)] 那样，采用_基于约束的_类型系统规范，类型推断的可靠性与完备性其实更容易证明。
 
-在 #sf[HM(X)] 中，判断具有形式 $C, Gamma tack a : tau$，称为带约束的类型判断。读作_在假设 $C$ 和类型环境 $Gamma$ 之下，程序 $a$ 具有类型 $tau$。_这里 $C$ 约束判断的自由类型变量，而 $Gamma$ 提供 $a$ 的自由程序变量的类型。约束 $C$ 取遍一阶类型约束——只是要求类型约束不含自由程序变量。#footnote[译注　原文此后还有半句“In a constrained typing judgment $C, Gamma tack a : tau$,”，句子不完整（原文到此中断），此处略去。]
+在 #sf[HM(X)] 中，判断具有形式 $C, Gamma tack a : tau$，称为带约束的定型判断。读作_在假设 $C$ 和类型环境 $Gamma$ 之下，程序 $a$ 具有类型 $tau$。_这里 $C$ 约束判断的自由类型变量，而 $Gamma$ 提供 $a$ 的自由程序变量的类型。约束 $C$ 取遍一阶类型约束——只是要求类型约束不含自由程序变量。#footnote[译注　原文此后还有半句“In a constrained typing judgment $C, Gamma tack a : tau$,”，句子不完整（原文到此中断），此处略去。]
 
-#fig(caption: [HM(X) 的类型规则])[
+#fig(caption: [HM(X) 的定型规则])[
   #rules(
     rule(name: "hm-Var", $sigma = Gamma(x)$, $C forces exists sigma$, $C, Gamma tack x : sigma$),
     rule(name: "hm-Abs", $C, (Gamma, x : tau_0) tack a : tau$, $C, Gamma tack lambda x. a : tau_0 -> tau$),
@@ -1027,15 +1027,15 @@ _不是值_，而是分配一块存储并返回其位置。因此，根据值限
 
 #sf[HM(X)] 中的参数 #sf[X] 代表约束语言的逻辑。到目前为止，我们只考虑了带相等谓词的约束。不过，也可以把相等换成非对称的子类型谓词 $<=$，使约束语言更加丰富。
 
-类型规则还用到约束之间的蕴涵谓词 $C forces C'$，它比约束等价更一般。蕴涵的定义符合预期：$C forces C'$ 当且仅当每个满足 $C$ 的 ground assignment 也满足 $C'$。
+定型规则还用到约束之间的蕴涵谓词 $C forces C'$，它比约束等价更一般。蕴涵的定义符合预期：$C forces C'$ 当且仅当每个满足 $C$ 的 ground assignment 也满足 $C'$。
 
-#sf[HM(X)] 的类型规则见#ref(<fig-hmx>)。此外，判断是在约束等价的意义下理解的。规则 #rule-name("hm-Var") 前提中的约束 $exists sigma$ 是
-$exists macron(alpha). C_0$ 的缩写，其中 $sigma$ 是 $forall macron(alpha)[C_0]. tau$。有效判断是用这些类型规则可以推导的判断。在有效判断中，$C$ 可以是不可满足的。一个程序在环境 $Gamma$ 中是良类型的，如果它对某个 $tau$ 和某个_可满足的_约束 $C$ 有一个有效判断
+#sf[HM(X)] 的定型规则见#ref(<fig-hmx>)。此外，判断是在约束等价的意义下理解的。规则 #rule-name("hm-Var") 前提中的约束 $exists sigma$ 是
+$exists macron(alpha). C_0$ 的缩写，其中 $sigma$ 是 $forall macron(alpha)[C_0]. tau$。有效判断是用这些定型规则可以推导的判断。在有效判断中，$C$ 可以是不可满足的。一个程序在环境 $Gamma$ 中是良类型的，如果它对某个 $tau$ 和某个_可满足的_约束 $C$ 有一个有效判断
 $C, Gamma tack a : tau$。
 
 当只考虑相等约束时，#sf[HM(=)] 实际上等价于 #sf[ML]：如果 $Gamma$ 和 $tau$ 只包含 Damas-Milner 类型方案，那么 $Gamma tack a : tau$ 在 #sf[ML] 中成立当且仅当 $tru, Gamma tack a : tau$ 在 #sf[HM(X)] 中成立。此外，如果 $C, Gamma tack a : tau$ 在 #sf[HM(X)] 中成立，且 $theta$ 是 $C$ 的一个幂等解，那么在 #sf[HM(X)] 中有 $tru, Gamma_theta tack a : tau_theta$，其中 $(dot)_theta$ 在把 #sf[HM(X)] 的类型方案翻译为 #sf[ML] 类型方案的同时施加代换 $theta$。#footnote[译注　本段中后几处原文写作 #sf[HM(X)]，在只考虑相等约束的上下文中即指 #sf[HM(=)]。]
 
-与 #sf[ML] 一样，这些类型规则有等价的语法制导表述。不过，还可以利用约束中的程序变量更进一步，把约束 $C$（不含自由程序变量）和类型环境 $Gamma$ 合并为一个可能含有自由程序变量的单一约束 $C$。判断具有形式 $C tack a : tau$，其中 $C$ 约束类型变量，并为程序变量指派约束类型方案。这个类型系统称为 #sf[PCB(X)]，见#ref(<fig-pcbx>)#footnote[译注　原图 #rule-name("pcb-Abs") 的结论漏写了 $lambda x.$，这里依上面的恒等函数推导补出。]。它等价于 #sf[HM(X)]——精确的比较参见（Pottier and Rémy, 2005）。
+与 #sf[ML] 一样，这些定型规则有等价的语法制导表述。不过，还可以利用约束中的程序变量更进一步，把约束 $C$（不含自由程序变量）和类型环境 $Gamma$ 合并为一个可能含有自由程序变量的单一约束 $C$。判断具有形式 $C tack a : tau$，其中 $C$ 约束类型变量，并为程序变量指派约束类型方案。这个类型系统称为 #sf[PCB(X)]，见#ref(<fig-pcbx>)#footnote[译注　原图 #rule-name("pcb-Abs") 的结论漏写了 $lambda x.$，这里依上面的恒等函数推导补出。]。它等价于 #sf[HM(X)]——精确的比较参见（Pottier and Rémy, 2005）。
 
 作为 #sf[PCB(X)] 中推导的一个例子#footnote[译注　原文在此推导树中将抽象规则标作 #rule-name("Fun")，而#ref(<fig-pcbx>) 中对应的规则名为 #rule-name("pcb-Abs")（其余规则名则直接省去 `pcb-` 前缀）。]，令 $a$ 为 $kl y = lambda x. x ki y space y$：
 #{
@@ -1054,7 +1054,7 @@ $C, Gamma tack a : tau$。
 其中 $C$ 为
 $ kl y : forall alpha alpha_0 [kl x : alpha_0 ki x prec.eq alpha]. alpha_0 -> alpha ki y prec.eq beta_2 -> beta_1 and y prec.eq beta_2 $
 
-#fig(caption: [PCB(X) 的类型规则])[
+#fig(caption: [PCB(X) 的定型规则])[
   #rules(
     rule(name: "pcb-Var", $C forces x prec.eq tau$, $C tack x : tau$),
     rule(name: "pcb-Abs", $C tack a : tau$, $kl x : tau_0 ki C tack lambda x. a : tau_0 -> tau$),
@@ -1079,8 +1079,8 @@ $
 因此，我们也有 $exists alpha. space beta_1 = alpha -> alpha tack a : beta_1$。这是一个有效的判断。它的约束可满足，但并非对每个 $beta_1$ 都成立。#footnote[译注　原文称该判断“not a satisfiable one”，混淆了约束可满足（对某个赋值成立）与恒成立（等价于 $tru$）。令 $beta_1$ 取任一形如 $gt -> gt$ 的 ground type，该约束即有解。]然而，由规则 #rule-name("pcb-Sub") 和 #rule-name("pcb-Exists")，我们有 $exists beta_1. ((exists alpha. space beta_1 = alpha -> alpha) and beta_1 = beta -> beta) tack a : beta -> beta$（译注　原文漏掉了“$=$”和一个括号），它等价于 $tru tack a : beta -> beta$，既有效又对所有 $beta$ 恒成立（原文作“both valid and satisfiable”）。
 
 #sf[ML] 的类型推断算法对 #sf[PCB(X)] 是可靠且完备的：
-- _可靠性：_ $cg(a : tau) tack a : tau$。推断出的约束足以导出相应的类型判断。
-- _完备性：_若 $C tack a : tau$，则 $C forces cg(a : tau)$。任何足以导出该类型判断的约束都蕴涵推断出的约束。
+- _可靠性：_ $cg(a : tau) tack a : tau$。推断出的约束足以导出相应的定型判断。
+- _完备性：_若 $C tack a : tau$，则 $C forces cg(a : tau)$。任何足以导出该定型判断的约束都蕴涵推断出的约束。
 
 #[*注*] 我们对 #sf[HM(X)] 的介绍并不完整。#sf[HM(X)] 的较新表述另见 Skalka 和 Pottier (2002)，#sf[HM(X)] 若干变体的详细表述见 Pottier 和 Rémy (2005)。
 
@@ -1116,7 +1116,7 @@ $
 
 #let up = sym.arrow.t.double
 #let dn = sym.arrow.b.double
-显式的简单类型 $lambda$-演算中的类型检查很容易，因为类型规则有算法解读：它们是语法制导的，而且判断可以读作函数，部分参数是输入，其余是输出。在隐式演算中，规则仍是语法制导的，但其中一些没有显而易见的算法解读。通常，在判断 $Gamma tack a : tau$ 中，$Gamma$ 和
+显式的简单类型 $lambda$-演算中的类型检查很容易，因为定型规则有算法解读：它们是语法制导的，而且判断可以读作函数，部分参数是输入，其余是输出。在隐式演算中，规则仍是语法制导的，但其中一些没有显而易见的算法解读。通常，在判断 $Gamma tack a : tau$ 中，$Gamma$ 和
 $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tack a^arrow.t : tau^arrow.b$。然而，在抽象的规则中：
 #rules(rule(name: "Abs", $Gamma, x : tau_0 tack a : tau$, $Gamma tack lambda x. a : tau_0 -> tau$))
 类型 $tau_0$ 既用作输入（在前提中），又用作结论中的输出。因此，对隐式简单类型 $lambda$-演算进行类型检查并不简单。在某些情况下，函数的类型是已知的，_例如_该函数作为参数传给一个类型已知的表达式时。这时只需检查给定的类型确实正确即可。
@@ -1149,7 +1149,7 @@ $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tac
     $emptyset tack lambda f. f space (lambda x. x) dn tau -> tau_2$))
 ] <fig-bidir-ex>
 
-形式上，需要根据返回类型已知还是未知，对类型判断作不同的算法解读。我们可以把类型判断 $Gamma tack a : tau$ 拆分为两个判断：$Gamma tack a dn tau$ 用于检查 $a$ 可以被赋予类型 $tau$，$Gamma tack a up tau$ 用于推断 $a$ 的类型 $tau$（或者带信息流地写作 $Gamma^arrow.t tack a^arrow.t dn tau^arrow.t$ 和 $Gamma^arrow.t tack a^arrow.t up tau^arrow.b$）。两个判断都由#ref(<fig-bidir>) 的规则递归定义：检查模式在需要时可以调用推断模式；反过来，标注可以把推断模式切换为检查模式。（作为特例，抽象上的类型标注可以启用推断模式。）
+形式上，需要根据返回类型已知还是未知，对定型判断作不同的算法解读。我们可以把定型判断 $Gamma tack a : tau$ 拆分为两个判断：$Gamma tack a dn tau$ 用于检查 $a$ 可以被赋予类型 $tau$，$Gamma tack a up tau$ 用于推断 $a$ 的类型 $tau$（或者带信息流地写作 $Gamma^arrow.t tack a^arrow.t dn tau^arrow.t$ 和 $Gamma^arrow.t tack a^arrow.t up tau^arrow.b$）。两个判断都由#ref(<fig-bidir>) 的规则递归定义：检查模式在需要时可以调用推断模式；反过来，标注可以把推断模式切换为检查模式。（作为特例，抽象上的类型标注可以启用推断模式。）
 
 #ref(<fig-bidir-ex>) 给出了一个双向推导的例子。类型 $tau$ 代表 $(tau_1 -> tau_1) -> tau_2$，环境 $Gamma$ 是 $f : tau$。#footnote[译注　按#ref(<fig-bidir>)，内层从推断转为检查的规则名为 I-C，最外层的 Abs-C 检查未标注形参的抽象。原图分别写作 C-I 和 $lambda f : tau$。]
 

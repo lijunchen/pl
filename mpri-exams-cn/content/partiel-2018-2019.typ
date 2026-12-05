@@ -138,7 +138,7 @@ $
 
 我们考虑 $obj_1$，它是 $obj$ 的一个_隐式类型_的一阶类型系统。对象类型是_仅有的_类型，因而由如下文法定义：
 $ tau ::= chevron.l ell_i : tau_i chevron.r^(i in I) $
-类型环境 $Gamma$ 把变量绑定到类型。空环境是 $emptyset$；在 $x in.not dom(Gamma)$ 的前提下，$Gamma, x : tau$ 用一个新绑定扩展 $Gamma$。类型判断形如 $Gamma tack e : tau$，由以下规则定义：
+类型环境 $Gamma$ 把变量绑定到类型。空环境是 $emptyset$；在 $x in.not dom(Gamma)$ 的前提下，$Gamma, x : tau$ 用一个新绑定扩展 $Gamma$。定型判断形如 $Gamma tack e : tau$，由以下规则定义：
 #rules(
   rule(name: "Var", $x : tau in Gamma$, $Gamma tack x : tau$),
   rule(name: "Object", $(Gamma, x_i : tau tack b : tau_i)^(i in I)$, $tau = chevron.l ell : tau_i chevron.r^(i in I)$, $Gamma tack chevron.l ell_i = ms x_i. b_i chevron.r^(i in I) : tau$),
@@ -152,7 +152,7 @@ $ tau ::= chevron.l ell_i : tau_i chevron.r^(i in I) $
 #question[
   考虑：
   $ v_1 eq.def chevron.l sans("val") = ms x. chevron.l chevron.r; sans("run") = ms x. chevron.l sans("ret") = ms y. x call sans("val") chevron.r chevron.r $
-  给出 $v_1$ 的类型 $tau_1$ 及其类型推导。
+  给出 $v_1$ 的类型 $tau_1$ 及其定型推导。
 ]
 
 你可以假定基本的反演引理、置换引理和弱化引理成立；你也可以假定表达式的代换引理和组合性引理成立。你不必陈述它们，但*使用时必须明确援引*。
@@ -166,7 +166,7 @@ $ tau ::= chevron.l ell_i : tau_i chevron.r^(i in I) $
 ]
 
 #question[
-  不加论证地给出语法糖 $e call ell$ 和 $e chevron.l ell upd ms x. b chevron.r$ 的导出类型规则。
+  不加论证地给出语法糖 $e call ell$ 和 $e chevron.l ell upd ms x. b chevron.r$ 的导出定型规则。
 ]
 
 == $sem(dot)$ 的类型保持
@@ -181,7 +181,7 @@ $ tau ::= alpha | tau -> tau | {ell_i : tau_i}^(i in I) | mu alpha. tau $
 
 我们只在折叠／展开规则的意义下考虑递归类型的相等：
 $ mu alpha. tau = tau[mu alpha. tau slash alpha] $
-$sans("LAM")_1$ 的类型规则是为 $obj_1$ 定义的规则 #rule-name("Var") 和 #rule-name("Let")（保持不变），再加上以下五条规则：
+$sans("LAM")_1$ 的定型规则是为 $obj_1$ 定义的规则 #rule-name("Var") 和 #rule-name("Let")（保持不变），再加上以下五条规则：
 #rules(
   rule(name: "Lam", $Gamma, x : tau_1 tack e : tau_2$, $Gamma tack lambda x. e : tau_1 -> tau_2$),
   rule(name: "App", $Gamma tack v_1 : tau_2 -> tau_1$, $Gamma tack v_2 : tau_2$, $Gamma tack v_1 space v_2 : tau_1$),
@@ -193,7 +193,7 @@ $sans("LAM")_1$ 的类型规则是为 $obj_1$ 定义的规则 #rule-name("Var") 
 )
 
 #question[
-  给出记录更新的类型规则 #rule-name("Update")。
+  给出记录更新的定型规则 #rule-name("Update")。
 ]
 
 现在我们考虑把第 2 节的编码 $sem(dot)$ 限制在 $obj_1$ 的项上，并希望证明编码的像在 $sans("LAM")_1$ 中，_即_ $sem(obj_1) subset.eq sans("LAM")_1$。
@@ -203,7 +203,7 @@ $sans("LAM")_1$ 的类型规则是为 $obj_1$ 定义的规则 #rule-name("Var") 
 ]
 
 #question[
-  给出类型的一个编码 $sem(dot)$，它可以逐点扩展为类型上下文的编码，使得对 $obj_1$ 中的任意 $e$，$Gamma tack e : tau$ 蕴涵 $sem(Gamma) tack sem(e) : sem(tau)$。
+  给出类型的一个编码 $sem(dot)$，它可以逐点扩展为定型上下文的编码，使得对 $obj_1$ 中的任意 $e$，$Gamma tack e : tau$ 蕴涵 $sem(Gamma) tack sem(e) : sem(tau)$。
 ]
 
 #question[
@@ -226,11 +226,11 @@ $ tau ::= alpha | mu alpha. tau | chevron.l ell_i : tau_i chevron.r^(i in I) $#f
 $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i [mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) slash alpha] chevron.r $
 
 #question[
-  给出一个在 $obj_1$ 中不是良类型的表达式 $e$，以及一个类型 $tau$，使得 $e : tau$ 在 $obj_2$ 中成立。给出它的类型推导。
+  给出一个在 $obj_1$ 中不是良类型的表达式 $e$，以及一个类型 $tau$，使得 $e : tau$ 在 $obj_2$ 中成立。给出它的定型推导。
 ]
 
 #question[
-  假定 $obj_2$ 被扩展到包含 $objlam$ 的所有构造，$P[k]$ 的类型会是什么？（不要求给出类型推导。）
+  假定 $obj_2$ 被扩展到包含 $objlam$ 的所有构造，$P[k]$ 的类型会是什么？（不要求给出定型推导。）
 ]
 
 == 子类型（简短但困难）
@@ -423,7 +423,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 ]
 
 #sol(16)[
-  对 $e$ 的类型推导进行归纳，每种情形都从类型反演开始。
+  对 $e$ 的定型推导进行归纳，每种情形都从类型反演开始。
 
   *情形 $Gamma tack x : tau$：*我们有 $x : tau in Gamma$，因此由 $sem(Gamma)$ 的定义，我们有 $x : sem(tau) in sem(Gamma)$，这蕴涵 $sem(Gamma) tack sem(x) : sem(tau)$。
 

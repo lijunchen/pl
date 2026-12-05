@@ -360,9 +360,9 @@ $ Gamma=f:"Bool" -> "Bool" -> "Bool", x:"Bool", y:"Bool". $
 - T-Var。$t=x$，$x:T in Gamma$。此情形不可能发生，因为没有以变量为左端的求值规则。
 - T-Abs。$t=lambda x:T_1.t_2$。此情形不可能发生。
 - T-App。$t=t_1 thin t_2$，$Gamma tack.r t_1:T_(11) -> T_(12)$，$Gamma tack.r t_2:T_(11)$，$T=T_(12)$。查看图 9-1 中左端为应用的求值规则，发现 $t --> t'$ 的推导可能基于 E-App1、E-App2 或 E-AppAbs。分别讨论：
-  - E-App1。$t_1 --> t'_1$，$t'=t'_1 thin t_2$。由 T-App 情形的假设，原类型推导有一子推导以 $Gamma tack.r t_1:T_(11) -> T_(12)$ 为结论。对其应用归纳假设，得到 $Gamma tack.r t'_1:T_(11) -> T_(12)$。结合本情形的另一假设 $Gamma tack.r t_2:T_(11)$，应用规则 T-App 即得 $Gamma tack.r t':T$。
+  - E-App1。$t_1 --> t'_1$，$t'=t'_1 thin t_2$。由 T-App 情形的假设，原定型推导有一子推导以 $Gamma tack.r t_1:T_(11) -> T_(12)$ 为结论。对其应用归纳假设，得到 $Gamma tack.r t'_1:T_(11) -> T_(12)$。结合本情形的另一假设 $Gamma tack.r t_2:T_(11)$，应用规则 T-App 即得 $Gamma tack.r t':T$。
   - E-App2。$t_1=v_1$（即 $t_1$ 是值），$t_2 --> t'_2$，$t'=v_1 thin t'_2$。证明类似。
-  - E-AppAbs。$t_1=lambda x:T_(11).t_(12)$，$t_2=v_2$，$t'=[x |-> v_2]t_(12)$。用反演引理分解 $lambda x:T_(11).t_(12)$ 的类型推导，得 $Gamma,x:T_(11) tack.r t_(12):T_(12)$。结合代换引理（9.3.8），可得 $Gamma tack.r t':T_(12)$。
+  - E-AppAbs。$t_1=lambda x:T_(11).t_(12)$，$t_2=v_2$，$t'=[x |-> v_2]t_(12)$。用反演引理分解 $lambda x:T_(11).t_(12)$ 的定型推导，得 $Gamma,x:T_(11) tack.r t_(12):T_(12)$。结合代换引理（9.3.8），可得 $Gamma tack.r t':T_(12)$。
 
 布尔常量和条件式的情形与 8.3.3 相同。
 

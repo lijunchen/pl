@@ -81,7 +81,7 @@ _良类型的_客户端却无法做到。这一编码不仅是保类型的，而
 
 除了全称类型之外，还可以用_存在类型_扩展 System #sf[F]：
 $ tau ::= dots | exists alpha. tau $
-与全称类型的情形一样，项和类型规则有_类型传递_和_类型擦除_两种解释，而在后一种解释中又有_显式_和_隐式_两种版本。我们先来看类型擦除的解释，并用显式记号引入和消去存在类型。
+与全称类型的情形一样，项和定型规则有_类型传递_和_类型擦除_两种解释，而在后一种解释中又有_显式_和_隐式_两种版本。我们先来看类型擦除的解释，并用显式记号引入和消去存在类型。
 
 === Church 风格（显式类型）的存在类型
 
@@ -193,7 +193,7 @@ $tau_0$ 完全由 $M$ 以及被打包的值的给定类型 $exists alpha. tau$ �
 === 隐式类型的存在类型
 
 直观上，pack 和 unpack 只是可以被类型擦除丢弃的类型信息。更确切地说，$sans("pack") tau', M sans("as") exists alpha. tau$ 的擦除是 $ceil(M)$（译注　原文此处 $exists alpha. tau$ 重复了一次），而
-$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 的擦除是 let 绑定 $sans("let") x = ceil(M_1) sans("in") ceil(M_2)$。#footnote[译注　原文此处的擦除结果写作 $M$ 和 $sans("let") x = M_1 sans("in") M_2$，未加擦除记号；此处写作 $ceil(M)$、$ceil(M_1)$、$ceil(M_2)$ 以明确是子项的擦除。]类型擦除之后，隐式类型 System #sf[F] 中存在类型的类型规则如下：
+$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 的擦除是 let 绑定 $sans("let") x = ceil(M_1) sans("in") ceil(M_2)$。#footnote[译注　原文此处的擦除结果写作 $M$ 和 $sans("let") x = M_1 sans("in") M_2$，未加擦除记号；此处写作 $ceil(M)$、$ceil(M_1)$、$ceil(M_2)$ 以明确是子项的擦除。]类型擦除之后，隐式类型 System #sf[F] 中存在类型的定型规则如下：
 #rules(
   rule(name: "iF-Unpack", $Gamma tack a_1 : exists alpha. tau_1$,
     $Gamma, alpha, x : tau_1 tack a_2 : tau_2$, $alpha fresh tau_2$,
@@ -216,7 +216,7 @@ $
   a_1 quad = quad sans("let") x = v space v_0 sans("in") x space (x space (lambda y. y)) quad --> quad
   v space v_0 space (v space v_0 space (lambda y. y)) quad = quad a_2
 $
-类型判断 $emptyset tack a_1 : exists alpha. alpha -> alpha$ 成立，而对任何 $tau$，$emptyset tack a_2 : tau$ 都不成立。事实上，项 $a_1$ 是良类型的，因为 $v space v_0$ 具有类型 $tau_0$，因此可以假定 $x$ 对某个未知类型 $beta$ 具有类型
+定型判断 $emptyset tack a_1 : exists alpha. alpha -> alpha$ 成立，而对任何 $tau$，$emptyset tack a_2 : tau$ 都不成立。事实上，项 $a_1$ 是良类型的，因为 $v space v_0$ 具有类型 $tau_0$，因此可以假定 $x$ 对某个未知类型 $beta$ 具有类型
 $(beta -> beta) -> (beta -> beta)$，而 $lambda y. y$ 具有类型 $beta -> beta$。然而，没有外层的存在类型时，$v space v_0$ 只能被定型为 $(forall alpha. alpha -> alpha) -> exists alpha. (alpha -> alpha)$，因为函数返回的值需要
 $alpha$ 的不同见证。这对其参数要求过高：外层应用要求实参具有全称类型，但内层应用得到的只是存在类型，因此外层应用不是良类型的。
 
@@ -254,7 +254,7 @@ $
 $
 （与基本的同构递归类型比较，在那里 $macron(beta) = emptyset$。）
 
-遗憾的是，$sans("unpack")_D$ 的“类型方案”_不是_ #sf[ML] 的类型方案。一个解决办法是使 $sans("unpack")_D$ 成为一个二元原始构造，而不是常量，并附带一条_特设的_类型规则：
+遗憾的是，$sans("unpack")_D$ 的“类型方案”_不是_ #sf[ML] 的类型方案。一个解决办法是使 $sans("unpack")_D$ 成为一个二元原始构造，而不是常量，并附带一条_特设的_定型规则：
 #rules(
   rule(name: [Unpack#sub[$D$]], $Gamma tack M_1 : D space arrow(tau)$,
     $Gamma tack M_2 : forall macron(beta). ([arrow(alpha) |-> arrow(tau)] tau -> tau_2)$,
@@ -434,7 +434,7 @@ $
   tau & ::= dots | Pi space R | #bl($forall rho. tau$) | #bl($exists rho. tau$) & quad & "– 类型" \
   R & ::= #bl($rho$) | epsilon | (tau; R) & quad & "– 行"
 $
-这使得可以对长度未知的元组的前几个字段进行推理。元组构造与析构的类型规则为：
+这使得可以对长度未知的元组的前几个字段进行推理。元组构造与析构的定型规则为：
 #rules(
   rule(name: "Tuple", $forall i in [1, n], quad Gamma tack M_i : tau_i$,
     $Gamma tack (M_1, dots, M_n) : Pi space (tau_1; dots; tau_n; epsilon)$),
@@ -587,7 +587,7 @@ Rémy (1994a)。关于原始对象的更多细节，参见 Abadi 和 Cardelli (1
 
 #heading(level: 2, numbering: none, outlined: false)[小结]
 
-保类型编译相当_有趣_。（是的，真的！）它迫使编译器编写者用类型论的术语把被编译程序的结构_完全显式化_。在实践中，构造显式的类型推导，并保证推导规模较小、能高效地进行类型检查，可能需要大量工作。
+保类型编译相当_有趣_。（是的，真的！）它迫使编译器编写者用类型论的术语把被编译程序的结构_完全显式化_。在实践中，构造显式的定型推导，并保证推导规模较小、能高效地进行类型检查，可能需要大量工作。
 
 由于我们关注的是类型保持，我们只研究了朴素的闭包转换算法。更复杂的闭包转换算法需要程序分析，例如可参见 Steckler 和
 Wand (1997)。这些算法也_可以_做到保类型。

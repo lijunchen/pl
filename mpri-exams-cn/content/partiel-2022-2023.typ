@@ -30,7 +30,7 @@
     tau & ::= alpha | tau -> tau | forall alpha. tau | g space overline(tau) \
     M & ::= x | lambda x : tau. M | M space M | Lambda alpha. M | M space tau | c
   $
-  *类型规则*
+  *定型规则*
   #rules(
     rule(name: "Var", $x : tau in Gamma$, $Gamma tack x : tau$),
     rule(name: "Const", $c : tau in Delta$, $Gamma tack c : tau$),
@@ -96,7 +96,7 @@ $ sans("type") space overline(alpha)_ell space rcd^L = {(ell : alpha_ell)^(ell i
 
 == 原始记录
 
-我们考虑另一种语言 $FP$，它用_原始记录_扩展了 #sf[F]。语法和类型规则扩展如下，其中 $L$ 取遍 $LL$ 的所有非空子集：
+我们考虑另一种语言 $FP$，它用_原始记录_扩展了 #sf[F]。语法和定型规则扩展如下，其中 $L$ 取遍 $LL$ 的所有非空子集：
 $ tau ::= dots | {(ell : tau_ell)^(ell in L)} #h(4em) M ::= dots | {(ell = M_ell)^(ell in L)} | M dot2 ell $
 #rules(
   rule(name: "Record", $forall ell in L quad Gamma tack M_ell : tau_ell$, $Gamma tack {(ell = M_ell)^(ell in L)} : {(ell : tau_ell)^(ell in L)}$),
@@ -134,7 +134,7 @@ $
 #question[
   证明 $FP$ 类型可靠性的另一种方法，是给出一个从 $FP$ 到 $FS$ 的翻译，表示为一个 elaboration 判断 $Gamma tack M : tau el N$，其中 $Gamma tack M : tau$ 在 $FP$ 中，$N$ 在 $FS$ 中；这个翻译是保持语义的，意即程序的语义可以与其翻译的语义紧密对应。
 
-  给出这样一个翻译，以及类型和类型上下文的翻译 $sem(dot)$，使得 $Gamma tack M : tau el N$ 还蕴涵 $sem(Gamma) tack N : sem(tau)$。（只需给出定义，不必证明关于它们的任何性质。）
+  给出这样一个翻译，以及类型和定型上下文的翻译 $sem(dot)$，使得 $Gamma tack M : tau el N$ 还蕴涵 $sem(Gamma) tack N : sem(tau)$。（只需给出定义，不必证明关于它们的任何性质。）
 ]
 
 #question[
@@ -365,7 +365,7 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 #sol(10)[
   类型的翻译：
   $ sem(alpha) = alpha #h(2em) sem(tau_1 -> tau_2) = sem(tau_1) -> sem(tau_2) #h(2em) sem({(ell : tau_ell)^(ell in L)}) = rcd^L space (tau_ell)^(ell in L) #h(2em) sem(forall alpha. tau) = forall alpha. sem(tau) $
-  类型上下文的翻译：
+  定型上下文的翻译：
   $ sem(Gamma, alpha) = sem(Gamma), alpha #h(4em) sem(Gamma, x : tau) = sem(Gamma), x : sem(tau) $
   #footnote[译注　原卷在这两组公式中分别误写为 $sem(tau -> tau)$ 和 $sem(G)$。]elaboration：
   #rules(rule(name: "Elab-Record", $forall ell in L, space Gamma tack M_ell : tau_ell el N_ell$, $Gamma tack {ell = M_ell}^(ell in L) : {ell : tau_ell}^(ell in L) el make^L space (sem(tau_ell))^(ell in L) space (N_ell)^(ell in L)$))

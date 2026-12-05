@@ -108,7 +108,7 @@ $
 
 == 类型可靠性
 
-以下是与定界控制操作符相关的一些新类型规则：
+以下是与定界控制操作符相关的一些新定型规则：
 #rules(
   rule(name: "Void", $Gamma tack () : unit$),
   rule(name: "NewPrompt", $Gamma tack newp tau : unit -> pr tau$),
@@ -116,13 +116,13 @@ $
 )
 #rules(rule(name: "Control", $Gamma tack M_1 : pr tau$, $Gamma tack M_2 : space ?$, $Gamma tack control M_1 space M_2 : sigma$))
 
-#question(name: "类型规则")[
+#question(name: "定型规则")[
   _（容易，但请注意其他问题依赖于这一题。）_
 
-  给出类型规则 #rule-name("Control") 中缺失的前提。
+  给出定型规则 #rule-name("Control") 中缺失的前提。
 ]
 
-我们希望证明这一扩展的类型可靠性。与引用的情形一样，我们需要为格局定义一个类型判断，它使用一个把提示符绑定到类型的存储类型 $Sigma$，类型规则如下：
+我们希望证明这一扩展的类型可靠性。与引用的情形一样，我们需要为格局定义一个定型判断，它使用一个把提示符绑定到类型的存储类型 $Sigma$，定型规则如下：
 #rules(
   rule(name: "Prompt", $Sigma(pi) = tau$, $macron(alpha), Sigma, Gamma tack pi : pr tau$),
   rule(name: "Config", $macron(alpha), Sigma tack M : tau$, $macron(alpha) tack mu : Sigma$, $macron(alpha) tack M st mu : tau$),
@@ -308,7 +308,7 @@ $
 
   现在我们证明存在 $sigma$，使得 $macron(alpha), Sigma tack control pi space v : sigma$ #h(0.3em) $bold((5))$ 且 $macron(alpha), Sigma, x : sigma tack F_pi [x] : tau$ #h(0.3em) $bold((6))$。这些性质直接由组合性得出：对 (4) 应用组合性，取 $Gamma$ 为 $emptyset$，取 $Gamma'$ 为 $x : sigma$，因为此时 $macron(alpha), Sigma, x : sigma tack x : sigma$。
 
-  对 (5) 应用类型规则 #rule-name("Control") 和 #rule-name("Store") 的反演，我们有 $macron(alpha), Sigma tack v : (sigma -> tau) -> tau$。对 (6) 应用抽象的类型规则，我们有 $macron(alpha), Sigma tack lambda x. F_pi [x] : sigma -> tau$。因此，由应用的类型规则，我们有 $macron(alpha), Sigma tack v space (lambda x. F_pi [x]) : tau$，它与 (3) 一起蕴涵 (2)，正如所期望的。
+  对 (5) 应用定型规则 #rule-name("Control") 和 #rule-name("Store") 的反演，我们有 $macron(alpha), Sigma tack v : (sigma -> tau) -> tau$。对 (6) 应用抽象的定型规则，我们有 $macron(alpha), Sigma tack lambda x. F_pi [x] : sigma -> tau$。因此，由应用的定型规则，我们有 $macron(alpha), Sigma tack v space (lambda x. F_pi [x]) : tau$，它与 (3) 一起蕴涵 (2)，正如所期望的。
 ]
 
 #sol(11)[

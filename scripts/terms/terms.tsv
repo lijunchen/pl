@@ -728,8 +728,9 @@ typed assembly language	有类型汇编语言
 typed intermediate language	有类型中间语言	
 typed lambda-calculus	有类型 λ 演算	
 typing		保留英文；MPRI 中指使项成立的 (Γ, τ) 对。typing relation 则译作定型关系
-typing context	类型上下文	
-typing derivation	类型推导	
+typing context	定型上下文	
+typing derivation	定型推导	
+typing judgment	定型判断	
 typing relation	定型关系	
 typing rule	定型规则	
 unboxed value	非装箱值	

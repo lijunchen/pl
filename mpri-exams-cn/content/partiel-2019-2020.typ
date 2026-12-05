@@ -113,7 +113,7 @@ _安全级别_ $ell$ 是 $L$ 或 $H$ 之一。这两个级别分别表示“低�
 
 我们用 $level(tau)$ 表示出现在类型 $tau$ 根部的安全级别。（这个函数由 $level(rho^ell) = ell$ 定义。）我们把 $ell lt tau$ 写作 $ell <= level(tau)$ 的简写。
 
-类型判断 $Gamma tack a : tau$ 归纳定义如下：
+定型判断 $Gamma tack a : tau$ 归纳定义如下：
 #rules(
   rule(name: "Var", $Gamma(x) = tau$, $Gamma tack x : tau$),
   rule(name: "Bool", $c in tt, ff$, $Gamma tack c : bool^ell$),
@@ -143,7 +143,7 @@ _安全级别_ $ell$ 是 $L$ 或 $H$ 之一。这两个级别分别表示“低�
 ]
 
 #question(name: "值代换")[
-  证明 $emptyset tack v : tau$ 和 $x : tau tack a : tau'$ 蕴涵 $emptyset tack a sub(x, v) : tau'$。给出证明的总体结构，并只详细处理类型规则 #rule-name("Bracket") 的情形。
+  证明 $emptyset tack v : tau$ 和 $x : tau tack a : tau'$ 蕴涵 $emptyset tack a sub(x, v) : tau'$。给出证明的总体结构，并只详细处理定型规则 #rule-name("Bracket") 的情形。
 ]
 
 #question(name: "主体归约")[
@@ -231,7 +231,7 @@ _安全级别_ $ell$ 是 $L$ 或 $H$ 之一。这两个级别分别表示“低�
   以下判断成立：
   - $emptyset tack a : bool^H$
   - $emptyset tack b : bool^ell$　（对任意安全级别 $ell$）
-  特别地，我们有 $emptyset tack b : bool^L$。假定主体归约成立，如果 $b$ 终止，那么它的结果必定是一个类型为 $bool^L$ 的值 $v$。这个值不可能是“括号”，因为 $H lt bool^L$ 不成立。（类型规则 #rule-name("Bracket") 要求每个“括号”表达式都具有高安全级别的类型。）因此，这个值必定是一个布尔常量，即 $tt$ 或 $ff$。仅凭类型检查无法预测它是两者中的哪一个。
+  特别地，我们有 $emptyset tack b : bool^L$。假定主体归约成立，如果 $b$ 终止，那么它的结果必定是一个类型为 $bool^L$ 的值 $v$。这个值不可能是“括号”，因为 $H lt bool^L$ 不成立。（定型规则 #rule-name("Bracket") 要求每个“括号”表达式都具有高安全级别的类型。）因此，这个值必定是一个布尔常量，即 $tt$ 或 $ff$。仅凭类型检查无法预测它是两者中的哪一个。
 
   由于 $a$ 具有高安全级别的类型，类型系统不能帮助我们预测它的求值结果：它可能是一个布尔常量，也可能是一个由布尔常量组成的括号。（一个项不允许低安全级别的类型，_并不_意味着这个项必定求值为括号！）
 ]
@@ -241,11 +241,11 @@ _安全级别_ $ell$ 是 $L$ 或 $H$ 之一。这两个级别分别表示“低�
 ]
 
 #sol(11)[
-  _STLC_ 的类型与 $ll$ 的类型密切相关：唯一的区别是，在 $ll$ 类型中每个结点都带有一个安全级别。可以定义一个擦除函数，它擦除所有的安全级别，把 $ll$ 类型映射为 $lambda$ 类型。这里更有意思的是反方向的函数：它通过给每个结点装饰一个安全级别，把 $lambda$ 类型映射为 $ll$ 类型。就我们的目的而言，固定一个安全级别 $ell$、用这个级别装饰每个结点就足够了。于是，若 $T$ 表示一个简单类型（$T ::= bool | T -> T$），令 $italic("decorate")_ell (T)$ 为用级别 $ell$ 装饰 $T$ 的每个结点所得的 $ll$ 类型。现在，我们想证明：若判断 $Gamma tack a : T$ 在 _STLC_ 中成立，则 $italic("decorate")_ell (Gamma) tack a : italic("decorate")_ell (T)$ 在 $lambda$ 中成立。这很容易用归纳法证明。（我们省略细节。）我们注意到，规则 #rule-name("App") 中的前提 $ell lt tau_1$ 平凡地满足，因为我们处处使用同一个安全级别 $ell$。类型规则 #rule-name("Bracket") 的存在从未被利用，因为项 $a$ 是一个 $lambda$ 项，因而不含任何括号。类型规则 #rule-name("Sub") 的存在也从未被利用。
+  _STLC_ 的类型与 $ll$ 的类型密切相关：唯一的区别是，在 $ll$ 类型中每个结点都带有一个安全级别。可以定义一个擦除函数，它擦除所有的安全级别，把 $ll$ 类型映射为 $lambda$ 类型。这里更有意思的是反方向的函数：它通过给每个结点装饰一个安全级别，把 $lambda$ 类型映射为 $ll$ 类型。就我们的目的而言，固定一个安全级别 $ell$、用这个级别装饰每个结点就足够了。于是，若 $T$ 表示一个简单类型（$T ::= bool | T -> T$），令 $italic("decorate")_ell (T)$ 为用级别 $ell$ 装饰 $T$ 的每个结点所得的 $ll$ 类型。现在，我们想证明：若判断 $Gamma tack a : T$ 在 _STLC_ 中成立，则 $italic("decorate")_ell (Gamma) tack a : italic("decorate")_ell (T)$ 在 $lambda$ 中成立。这很容易用归纳法证明。（我们省略细节。）我们注意到，规则 #rule-name("App") 中的前提 $ell lt tau_1$ 平凡地满足，因为我们处处使用同一个安全级别 $ell$。定型规则 #rule-name("Bracket") 的存在从未被利用，因为项 $a$ 是一个 $lambda$ 项，因而不含任何括号。定型规则 #rule-name("Sub") 的存在也从未被利用。
 ]
 
 #sol(12)[
-  对类型推导进行归纳。只有两条类型规则能得出 $Gamma tack br(a_1, a_2) : tau$，因此只有两种证明情形：
+  对定型推导进行归纳。只有两条定型规则能得出 $Gamma tack br(a_1, a_2) : tau$，因此只有两种证明情形：
 
   _情形_ #rule-name("Bracket")。结果是直接的。
 
@@ -253,17 +253,17 @@ _安全级别_ $ell$ 是 $L$ 或 $H$ 之一。这两个级别分别表示“低�
 ]
 
 #sol(13)[
-  首先必须把命题加强如下：类型判断 $emptyset tack v : tau$ 和 $x : tau, Gamma tack a : tau'$ 蕴涵 $Gamma tack a sub(x, v) : tau'$。（没有这一推广，规则 #rule-name("Lam") 的情形就无法通过。）然后，对类型判断 $x : tau, Gamma tack a : tau'$ 的推导进行归纳来证明加强后的命题。因此，每条类型规则对应一种情形。我们只描述以下情形：
+  首先必须把命题加强如下：定型判断 $emptyset tack v : tau$ 和 $x : tau, Gamma tack a : tau'$ 蕴涵 $Gamma tack a sub(x, v) : tau'$。（没有这一推广，规则 #rule-name("Lam") 的情形就无法通过。）然后，对定型判断 $x : tau, Gamma tack a : tau'$ 的推导进行归纳来证明加强后的命题。因此，每条定型规则对应一种情形。我们只描述以下情形：
 
   _情形_ #rule-name("Bracket")。此时 $a$ 是 $br(a_1, a_2)$，规则的前提是 $x : tau, Gamma tack a_1 : tau'$、$x : tau, Gamma tack a_2 : tau'$ 以及 $H lt tau'$。对假设 $emptyset tack v : tau$ 应用问题 10，对每个 $i in {1, 2}$ 我们有 $emptyset tack proj(v, i) : tau$。由归纳假设（应用两次），对每个 $i in {1, 2}$ 我们得到 $Gamma tack a_i sub(x, proj(v, i)) : tau'$。应用规则 #rule-name("Bracket") 即得结论；事实上，回想一下，由 $ll$ 中代换的定义，$br(a_1, a_2) sub(x, v)$ 等于 $br(a_1 sub(x, proj(v, 1)), a_2 sub(x, proj(v, 2)))$。
 ]
 
 #sol(14)[
-  命题是：$emptyset tack a : tau$ #h(0.3em) $bold((1))$ 和 $a red a'$ 蕴涵 $emptyset tack a' : tau$ #h(0.3em) $bold((2))$。我们先在类型判断 (1) 的推导不以规则 #rule-name("Sub") 的实例结尾这一受限情形下证明这个命题。我们按推出 $a red a'$ 所用的归约规则分情形推理。我们只给出以下情形：
+  命题是：$emptyset tack a : tau$ #h(0.3em) $bold((1))$ 和 $a red a'$ 蕴涵 $emptyset tack a' : tau$ #h(0.3em) $bold((2))$。我们先在定型判断 (1) 的推导不以规则 #rule-name("Sub") 的实例结尾这一受限情形下证明这个命题。我们按推出 $a red a'$ 所用的归约规则分情形推理。我们只给出以下情形：
 
   _情形_ #rule-name("Lift-Beta")。$a$ 是 $br(v_1, v_2) space v$，$a'$ 是 $br(v_1 space v, v_2 space v)$。#footnote[译注　原文如此；按 #rule-name("Lift-Beta") 的定义，$a'$ 应为 $br(v_1 space proj(v, 1), v_2 space proj(v, 2))$。] (1) 的推导必定以 #rule-name("App") 的一个实例结尾，#footnote[译注　原文作 #rule-name("Bracket")，据上下文应为 #rule-name("App")。]其前提是 $emptyset tack br(v_1, v_2) : (tau_2 -> tau)^ell$、$emptyset tack v : tau_2$ #h(0.3em) $bold((3))$ 以及 $ell lt tau$ #h(0.3em) $bold((4))$。由括号反演（问题 12），对每个 $i in {1, 2}$ 我们有 $emptyset tack v_i : (tau_2 -> tau)^ell$ #h(0.3em) $bold((5))$，以及 $H lt (tau_2 -> tau)^ell$，后者等价于 $H <= ell$ #h(0.3em) $bold((6))$。由 #rule-name("App")，对每个 $i in {1, 2}$ 我们有 $emptyset tack v_i space v : tau$ #h(0.3em) $bold((7))$。由子类型的传递性，(6) 和 (4) 蕴涵 $H lt tau$。因此，我们可以对前提 (7) 应用 #rule-name("Bracket")，从而得到所需的结论 (2)。
 
-  现在回到一般情形，即类型判断 (1) 的推导以一串 #rule-name("Sub") 实例结尾。我们对 #rule-name("Sub") 实例的个数进行归纳。基本情形已在上面处理。在归纳情形中，推导以一个 #rule-name("Sub") 实例结尾，所以我们有 $emptyset tack a : tau'$ #h(0.3em) $bold((8))$ 和 $tau' <= tau$。对 (8) 应用归纳假设，我们得到 $emptyset tack a' : tau'$。应用 #rule-name("Sub")，我们得出 $emptyset tack a' : tau$。
+  现在回到一般情形，即定型判断 (1) 的推导以一串 #rule-name("Sub") 实例结尾。我们对 #rule-name("Sub") 实例的个数进行归纳。基本情形已在上面处理。在归纳情形中，推导以一个 #rule-name("Sub") 实例结尾，所以我们有 $emptyset tack a : tau'$ #h(0.3em) $bold((8))$ 和 $tau' <= tau$。对 (8) 应用归纳假设，我们得到 $emptyset tack a' : tau'$。应用 #rule-name("Sub")，我们得出 $emptyset tack a' : tau$。
 ]
 
 #sol(15)[

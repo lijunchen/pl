@@ -60,7 +60,7 @@ Karl Crary 提议用*单例类型*（singleton type）扩展类型系统。单�
 
 == System F 与增广的 System F
 
-我们引入 System F 的通常规则，并扩展一个单例类型 $S(v : tau)$ 的引入形式。我们将_不带_类型标注地写 System F 的项——类型标注可以从类型推导中重建。
+我们引入 System F 的通常规则，并扩展一个单例类型 $S(v : tau)$ 的引入形式。我们将_不带_类型标注地写 System F 的项——类型标注可以从定型推导中重建。
 #grid(columns: 2, column-gutter: 2em,
   $
     "类型" quad & tau ::= alpha | tau_1 -> tau_2 | forall alpha. tau | S(v : tau) \
@@ -86,7 +86,7 @@ Karl Crary 提议用*单例类型*（singleton type）扩展类型系统。单�
   $(lambda x. t) space v rd t sub(x, v)$,
   rule($t rd t'$, $E[t] rd E[t']$),
 )
-注意，规则 #rule-name("Instance") 的前提是 $t : forall alpha. tau$，而结论是 $t : tau sub(alpha, tau')$，而不是 $t space [tau'] : tau sub(alpha, tau')$。事实上，项是完全无类型的。我们把这种使用无类型项的表述称为 _Curry 风格_或_外在类型_（extrinsically-typed）的系统，而把另一种使用带类型项的表述称为 _Church 风格_或_内在类型_（intrinsically-typed）的系统。#footnote[以有影响的数学家 Haskell Curry（1900–1982）和 Alonzo Church（1903–1995）命名。]两种系统中的类型推导之间存在一一对应，所以既无所得也无所失。
+注意，规则 #rule-name("Instance") 的前提是 $t : forall alpha. tau$，而结论是 $t : tau sub(alpha, tau')$，而不是 $t space [tau'] : tau sub(alpha, tau')$。事实上，项是完全无类型的。我们把这种使用无类型项的表述称为 _Curry 风格_或_外在类型_（extrinsically-typed）的系统，而把另一种使用带类型项的表述称为 _Church 风格_或_内在类型_（intrinsically-typed）的系统。#footnote[以有影响的数学家 Haskell Curry（1900–1982）和 Alonzo Church（1903–1995）命名。]两种系统中的定型推导之间存在一一对应，所以既无所得也无所失。
 
 如果你愿意，仍然可以在项中写 $t space [tau']$ 作为类型标注。有时这能提高可读性。
 
@@ -112,9 +112,9 @@ Karl Crary 提议用*单例类型*（singleton type）扩展类型系统。单�
 
 === 关于闭值的推理
 
-在这一（小）节中，我们证明一些关于形如 $emptyset tack v : tau$ 的推导，_即_针对闭值（没有自由变量）的类型推导的结果。
+在这一（小）节中，我们证明一些关于形如 $emptyset tack v : tau$ 的推导，_即_针对闭值（没有自由变量）的定型推导的结果。
 
-Curry 风格表述的一个困难是，它们使得通过对类型推导做反演来推理变得更难。在 Church 风格的表述中，如果你看到一个形如 $emptyset tack v : tau_1 -> tau_2$ 的推导，那么你可以很容易地推出 $v$ 必定形如 $lambda x. u$——#rule-name("Lam") 是这个类型的闭值唯一适用的类型规则。但在 Curry 风格的系统中情况并非如此，推导的根_总是_可以是规则 #rule-name("Instance")。
+Curry 风格表述的一个困难是，它们使得通过对定型推导做反演来推理变得更难。在 Church 风格的表述中，如果你看到一个形如 $emptyset tack v : tau_1 -> tau_2$ 的推导，那么你可以很容易地推出 $v$ 必定形如 $lambda x. u$——#rule-name("Lam") 是这个类型的闭值唯一适用的定型规则。但在 Curry 风格的系统中情况并非如此，推导的根_总是_可以是规则 #rule-name("Instance")。
 
 为了严格地推理形如 $emptyset tack v : tau$ 的推导，我们将引入一个_受限的_值判断 $Delta tr v : tau$，它不允许规则 #rule-name("Instance") 紧接在规则 #rule-name("Forall") 之下出现。
 #rules(
@@ -145,7 +145,7 @@ Curry 风格表述的一个困难是，它们使得通过对类型推导做反�
 #question(name: "去除限制")[
   证明：若 $Delta tack v : tau$ 成立，则 $Delta tr v : tau$ 成立。
 
-  #ppf[对类型推导进行归纳。对规则 #rule-name("Lam") 和 #rule-name("Singleton") 的情形是直接的。规则 #rule-name("Var") 不可能出现，因为 $Delta$ 不含项变量；规则 #rule-name("App") 也不可能出现，因为我们面对的是一个值 $v$ 而不是任意的项。只剩下规则 #rule-name("Forall") 和 #rule-name("Instance")：
+  #ppf[对定型推导进行归纳。对规则 #rule-name("Lam") 和 #rule-name("Singleton") 的情形是直接的。规则 #rule-name("Var") 不可能出现，因为 $Delta$ 不含项变量；规则 #rule-name("App") 也不可能出现，因为我们面对的是一个值 $v$ 而不是任意的项。只剩下规则 #rule-name("Forall") 和 #rule-name("Instance")：
     #rules(
       rule($Delta, alpha tack v : tau$, $Delta tack v : forall alpha. tau$),
       rule($Delta tack v : forall alpha. tau$, $Delta tack v : tau sub(alpha, tau')$),
@@ -172,7 +172,7 @@ Curry 风格表述的一个困难是，它们使得通过对类型推导做反�
 ]
 
 #question(name: "交换")[
-  在这一题中，假定我们加入了积类型 $tau_1 times tau_2$，以及项 $(t_1, t_2)$、值 $(v_1, v_2)$、求值上下文 $(E, t)$ 和 $(t, E)$，以及积的通常的类型规则。
+  在这一题中，假定我们加入了积类型 $tau_1 times tau_2$，以及项 $(t_1, t_2)$、值 $(v_1, v_2)$、求值上下文 $(E, t)$ 和 $(t, E)$，以及积的通常的定型规则。
 
   证明：若 $emptyset tack f : forall alpha beta. alpha times beta -> beta times alpha$、$emptyset tack v_1 : tau_1$、$emptyset tack v_2 : tau_2$ 且 $f space (v_1, v_2) rds v'$，则 $v' = (v_2, v_1)$。
 
@@ -188,14 +188,14 @@ Curry 风格表述的一个困难是，它们使得通过对类型推导做反�
   rule(name: "Union1", $Gamma tack t : tau_1$, $Gamma tack t : tau_1 or tau_2$),
   rule(name: "Union2", $Gamma tack t : tau_2$, $Gamma tack t : tau_1 or tau_2$),
 )
-注：有了这些新的类型规则，推论 2.1.6（受限的反演）的结果仍然成立。如果我们用并的类型规则扩展受限系统，重新证明它是容易的。我们建议直接承认这个稍加扩展的结果。
+注：有了这些新的定型规则，推论 2.1.6（受限的反演）的结果仍然成立。如果我们用并的定型规则扩展受限系统，重新证明它是容易的。我们建议直接承认这个稍加扩展的结果。
 
 #question(name: "规范并形式")[
   按照问题 5（规范单例形式）的精神，为并类型陈述并证明一个规范性结果。
 
   #ppf[我们证明：若 $emptyset tack v : tau_1 or tau_2$，则对某个 $i in {1, 2}$，我们有 $emptyset tack v : tau_i$。
 
-    通过对值的类型推导做反演，证明是直接的：在空上下文中只能使用并类型的引入规则，所有其他的引入规则要么用于非值项、要么用于非闭项，要么产生不相容的类型。]
+    通过对值的定型推导做反演，证明是直接的：在空上下文中只能使用并类型的引入规则，所有其他的引入规则要么用于非值项、要么用于非闭项，要么产生不相容的类型。]
 ]
 
 为了检查你的命题是合理的，它必须使你能形式地证明以下结论。
@@ -259,7 +259,7 @@ Curry 风格表述的一个困难是，它们使得通过对类型推导做反�
 #question(name: "项的擦除")[
   证明：若 $Gamma tack t : tau$，则我们有 $floor(Gamma) tack t : floor(tau)$。
 
-  #ppf[对类型推导进行归纳。
+  #ppf[对定型推导进行归纳。
     #let er(r) = $lr(floor.l #r floor.r)$
     #align(center, grid(columns: 3, column-gutter: 1em, row-gutter: 1em, align: horizon,
       er(rule($(x : tau) in Gamma$, $Gamma tack x : tau$)), $:=$, rule($(x : floor(tau)) in floor(Gamma)$, $floor(Gamma) tack x : floor(tau)$),
@@ -295,7 +295,7 @@ Curry 风格表述的一个困难是，它们使得通过对类型推导做反�
 
 *定理 5.2.9（System F 的基本引理）*　若在 System F（不带单例类型和并类型）中 $Gamma tack t : tau$，则 $t in sem(Gamma tack tau)$。
 
-基本引理是通过证明 System F 的每条类型规则在逻辑关系中都是可容许的来证明的：如果它的前提在关系中，那么它的结论也在关系中：
+基本引理是通过证明 System F 的每条定型规则在逻辑关系中都是可容许的来证明的：如果它的前提在关系中，那么它的结论也在关系中：
 $
   (t in sem(Gamma, x : tau tack tau')) ==> (lambda x. t) in sem(Gamma tack tau -> tau') #h(3em) t in sem(Gamma, alpha tack tau) ==> t in sem(Gamma tack forall alpha. tau) \
   t in sem(Gamma tack tau -> tau') and u in sem(Gamma tack tau) ==> (t space u) in sem(Gamma tack tau') #h(3em) t in sem(Gamma tack forall alpha. tau) ==> t in sem(Gamma tack tau sub(alpha, tau'))
@@ -305,7 +305,7 @@ $
 为了在有单例类型和并类型时建立基本引理，从而证明其正规化，只需回答下面最后一个问题。
 
 #question[
-  为 $sem(S(v : tau))_V (eta)$ 和 $sem(tau_1 or tau_2)_V (eta)$ 给出定义，并证明它们的类型规则的可容许性引理：
+  为 $sem(S(v : tau))_V (eta)$ 和 $sem(tau_1 or tau_2)_V (eta)$ 给出定义，并证明它们的定型规则的可容许性引理：
   $
     v in sem(Gamma tack tau) & ==> v in sem(Gamma tack S(v : tau)) \
     t in sem(Gamma tack tau_1) & ==> t in sem(Gamma tack tau_1 or tau_2)
@@ -352,7 +352,7 @@ $
   + 由此证明正规化。
 
   #ppf[
-    并类型的困难在于决定如何擦除 $tau_1 or tau_2$。例如，如果我们决定定义 $floor(tau_1 or tau_2) := floor(tau_1)$，那么擦除在由前提 $t : tau_1$ 引入 $t : tau_1 or tau_2$ 的类型推导中会工作良好，但当前提是 $t : tau_2$ 时，它会破坏良类型性。
+    并类型的困难在于决定如何擦除 $tau_1 or tau_2$。例如，如果我们决定定义 $floor(tau_1 or tau_2) := floor(tau_1)$，那么擦除在由前提 $t : tau_1$ 引入 $t : tau_1 or tau_2$ 的定型推导中会工作良好，但当前提是 $t : tau_2$ 时，它会破坏良类型性。
 
     我们转而把 $tau_1 or tau_2$ 擦除为一个单位类型，严格地说是 $forall alpha. alpha -> alpha$。有了这个翻译，当 $Gamma tack t : tau$ 成立时，并不再有 $floor(Gamma) tack t : floor(tau)$，因为 $t : tau_1 or tau_2$ 并不蕴涵 $t : forall alpha. alpha -> alpha$。我们必须把 $t$ 变换为一个稍有不同的项 $t'$，它满足 $floor(Gamma) tack t' : floor(tau)$。我们希望证明：若 $t$ 发散，则 $t'$ 发散——以便由 $t'$ 的正规化得到我们的正规化结果——所以我们定义 $t'$ 时必须小心。特别地，如果在 $t$ 中我们把子项 $u : tau_1 or tau_2$ 简单地替换为 $lambda x. x$（类型为 $floor(tau_1 or tau_2)$），那么这个翻译可能擦除不终止的子项 $u$，我们就无法证明发散性得以保持。
 

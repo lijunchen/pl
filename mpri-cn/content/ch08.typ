@@ -13,7 +13,7 @@
 
 == 引言
 
-到目前为止，大多数关于项的证明都是对类型推导（或者等价地，对_项_的结构）进行归纳。
+到目前为止，大多数关于项的证明都是对定型推导（或者等价地，对_项_的结构）进行归纳。
 
 逻辑关系是良类型项之间的关系，按_类型_的结构归纳定义。借助逻辑关系，可以通过对_类型_的结构进行归纳来证明项的性质。
 
@@ -111,7 +111,7 @@ $lambda$-演算的终止性证明足够简单，也足够有意思，值得在�
 
 #lemma[若 $emptyset tack M : tau$，则 $M in EE(tau)$。]
 
-证明是对 $M$（的类型推导）进行归纳。然而，抽象的情形需要一个针对开项的类似陈述。因此需要加强引理，_即_也给开项一个语义：对其自由变量的语义进行抽象，把类型为 $tau$ 的自由项变量解释为 $VV(tau)$ 中的_闭值_。
+证明是对 $M$（的定型推导）进行归纳。然而，抽象的情形需要一个针对开项的类似陈述。因此需要加强引理，_即_也给开项一个语义：对其自由变量的语义进行抽象，把类型为 $tau$ 的自由项变量解释为 $VV(tau)$ 中的_闭值_。
 
 我们为开项定义一个语义判断 $Gamma models M : tau$，使得 $Gamma tack M : tau$ 蕴涵 $Gamma models M : tau$，并且
 $emptyset models M : tau$ 表示 $M in EE(tau)$。
@@ -130,7 +130,7 @@ $
 ]
 
 #proof[
-  对类型推导进行归纳。
+  对定型推导进行归纳。
 
   *常规情形*
 
@@ -203,7 +203,7 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
   $
 ]
 
-还有一个由一组类型规则给出的等价定义；要通过对类型推导归纳来证明某些性质，就需要用到它。
+还有一个由一组定型规则给出的等价定义；要通过对定型推导归纳来证明某些性质，就需要用到它。
 
 我们把 $emptyset tack M tilde.equiv N : tau$ 简写为 $M scripts(tilde.equiv)_tau N$。
 
@@ -326,7 +326,7 @@ $(N_1, N_2) in EE(tau)$（译注　原文误作 $(N_1, M_2)$）。
 当 $Gamma tack M_1, M_2 : tau$ 时，我们希望定义一个判断 $Gamma tack M_1 tilde M_2 : tau$，表示开项 $M_1$ 和 $M_2$ 在类型
 $tau$ 上等价。
 
-解决办法是用相关值的序对来解释 $dom(Gamma)$ 中的程序变量，并把类型上下文 $Gamma$ 解释为一组 bisubstitutions。每个 $gamma$ 把类型指派 $x : tau$ 中的变量映射为类型 $tau$ 上的一对相关值：
+解决办法是用相关值的序对来解释 $dom(Gamma)$ 中的程序变量，并把定型上下文 $Gamma$ 解释为一组 bisubstitutions。每个 $gamma$ 把类型指派 $x : tau$ 中的变量映射为类型 $tau$ 上的一对相关值：
 $
   #r($GG(emptyset)$) & eq.delta {emptyset} \
   #r($GG(Gamma, x : tau)$) & eq.delta {gamma, x |-> (V_1, V_2) | gamma in GG(Gamma) and (V_1, V_2) in VV(tau)}
@@ -351,7 +351,7 @@ $
 
 #theorem(name: "自反性")[若 $Gamma tack M : tau$，则 $Gamma tack M tilde M : tau$。]
 
-这也称为逻辑关系的基本引理。证明是对类型推导进行归纳，并用到相容性引理。
+这也称为逻辑关系的基本引理。证明是对定型推导进行归纳，并用到相容性引理。
 
 ==== 相容性引理
 
@@ -417,9 +417,9 @@ $
 
   _情形 $M$ 为条件式_：对条件和两个分支使用归纳假设，再应用规则 #rule-name("C-If")。#footnote[译注　原文未列出此情形。]
 
-  _情形 $M$ 为 $M' space N$_：由类型规则 #rule-name("App") 的反演、归纳假设以及规则 #rule-name("C-App")。
+  _情形 $M$ 为 $M' space N$_：由定型规则 #rule-name("App") 的反演、归纳假设以及规则 #rule-name("C-App")。
 
-  _情形 $M$ 为 $lambda x : tau. N$_：由类型规则 #rule-name("Abs") 的反演、归纳假设以及规则 #rule-name("C-Abs")。#footnote[译注　原文在此复用了待证判断 $Gamma tack M : tau$ 中的类型元变量 $tau$ 作为形参类型；为避免重名，此处应写作 $lambda x : tau_1. N$（此时 $tau = tau_1 -> tau_2$）。]
+  _情形 $M$ 为 $lambda x : tau. N$_：由定型规则 #rule-name("Abs") 的反演、归纳假设以及规则 #rule-name("C-Abs")。#footnote[译注　原文在此复用了待证判断 $Gamma tack M : tau$ 中的类型元变量 $tau$ 作为形参类型；为避免重名，此处应写作 $lambda x : tau_1. N$（此时 $tau = tau_1 -> tau_2$）。]
 ]
 
 ==== 逻辑关系的性质
@@ -435,7 +435,7 @@ $
 #proof[
   对 $cal(C) : (Gamma triangle.r tau) ~> (Delta triangle.r sigma)$ 的证明进行归纳。
 
-  证明与自反性的证明相似——但需要上下文类型推导的语法定义（这里从略），才能对上下文的类型推导进行归纳。
+  证明与自反性的证明相似——但需要上下文定型推导的语法定义（这里从略），才能对上下文的定型推导进行归纳。
 ]
 
 #theorem(name: "逻辑等价的可靠性")[
@@ -485,7 +485,7 @@ $
 
 现在我们把观察等价和逻辑等价扩展到 System #sf[F]。
 $ tau ::= dots | alpha | forall alpha. tau #h(5em) M ::= dots | Lambda alpha. M | M space tau $
-我们把类型上下文写成 $Delta; Gamma$，其中 $Delta$ 绑定类型变量，$Gamma$ 绑定程序变量。上下文的定型变为
+我们把定型上下文写成 $Delta; Gamma$，其中 $Delta$ 绑定类型变量，$Gamma$ 绑定程序变量。上下文的定型变为
 $cal(C) : (Delta; Gamma triangle.r tau) ~> (Delta'; Gamma' triangle.r tau')$。
 
 #definition[
@@ -597,7 +597,7 @@ $
 基本引理不需要可容许性。
 
 #proof[
-  对 $Delta; Gamma tack M : tau$ 的类型推导进行归纳，使用相容性引理。
+  对 $Delta; Gamma tack M : tau$ 的定型推导进行归纳，使用相容性引理。
 ]
 
 #lemma(name: "相容性引理")[
@@ -611,7 +611,7 @@ $
 ]
 
 #proof[
-  我们分别证明每条规则。在每种情形中，类型条件都可以照搬相应的类型规则直接得出。
+  我们分别证明每条规则。在每种情形中，类型条件都可以照搬相应的定型规则直接得出。
 
   _规则 #rule-name("C-Tabs")_：设 $Delta, alpha; Gamma tack M_1 tilde M_2 : tau$（*1*）。我们证明
   $Delta; Gamma tack Lambda alpha. M_1 tilde Lambda alpha. M_2 : forall alpha. tau$（译注　原文误作 $Lambda alpha. N tilde Lambda alpha. N$）。

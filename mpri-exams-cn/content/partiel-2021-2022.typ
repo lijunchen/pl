@@ -66,7 +66,7 @@
 - 我们写 $attach(jn, tr: bot)$ 表示 $jn$ 的对偶：即 $attach(ng, tr: bot)$ 是 $ps$，$attach(ps, tr: bot)$ 是 $ng$。因此 $(attach(jn, tr: bot))^bot$ 等于 $jn$。
 - 我们写 $attach(mat, tr: ng)$ 表示 $mat$，$attach(mat, tr: ps)$ 表示 $tam$，于是 $attach(mat, tr: jn)$ 根据元变量 $jn$ 的值表示 $mat$ 或 $tam$。
 
-*定型*　$LD$ 的类型规则如下：
+*定型*　$LD$ 的定型规则如下：
 #rules(
   rule(name: "Var", $x : tau$, $Gamma tD x : tau$),
   rule(name: "Const", $Gamma tD () : unit$),
@@ -179,7 +179,7 @@ $
 现在我们把 $LG$ 作为 $LD$ 的一个变体引入，定义为：
 $ Gamma tG M : tau quad <==> quad exists M' in LD, space M = er(M') and Gamma tD M' : tau $
 #footnote[译注　原卷在右侧还量化了 $tau$。按下面关于见证的说明，右侧应使用左侧给定的同一个 $tau$。]
-换句话说，$LG$ 的项对应于只含负类型转换 $cst(M : tau ng tau')$、不含正类型转换 $cst(M : tau ps tau')$ 的 $LD$ 项。类型转换在 $LG$ 中是隐式的：它们出现在类型推导中，但不出现在项的语法中。注意，函数标注 $lambda x : tau. M$ 中的类型 $tau$ 是 $LD$ 的类型，包括未知类型 $ukn$。
+换句话说，$LG$ 的项对应于只含负类型转换 $cst(M : tau ng tau')$、不含正类型转换 $cst(M : tau ps tau')$ 的 $LD$ 项。类型转换在 $LG$ 中是隐式的：它们出现在定型推导中，但不出现在项的语法中。注意，函数标注 $lambda x : tau. M$ 中的类型 $tau$ 是 $LD$ 的类型，包括未知类型 $ukn$。
 
 下文中，要证明 $tG M : tau$，只需给出一个称为见证的项 $M' in LD$，使得 $tD M' : tau$ 且 $er(M') = M$（不需要进一步的论证）。
 
@@ -195,7 +195,7 @@ $ Gamma tG M : tau quad <==> quad exists M' in LD, space M = er(M') and Gamma tD
   设 $M_5$ 是项 $(lambda x : ukn. x space ()) space ()$。$M_5$ 在 $LG$ 中是良类型的吗？如果是，给出一个见证 $M'_5$。
 ]
 
-我们也可以直接在 $LG$ 中表达定型。做法是复用 $LD$ 的类型规则，但规则 #rule-name("Cast") 除外，它被替换为如下的实化规则：
+我们也可以直接在 $LG$ 中表达定型。做法是复用 $LD$ 的定型规则，但规则 #rule-name("Cast") 除外，它被替换为如下的实化规则：
 #rules(rule(name: "Mat", $Gamma tG M : tau$, $tau mat tau'$, $Gamma tG M : tau'$))
 下文中，你可以认为两种定义是等价的，并使用其中任意一种。
 
@@ -207,7 +207,7 @@ $ Gamma tG M : tau quad <==> quad exists M' in LD, space M = er(M') and Gamma tD
   是否有 $tS M^LS : tau^LS$ 当且仅当 $tG M^LS : tau^LS$？
 ]
 
-*精度*　我们把实化关系 $mat$ 逐点扩展到类型上下文：
+*精度*　我们把实化关系 $mat$ 逐点扩展到定型上下文：
 $ Gamma mat Gamma' quad <==> quad dom Gamma = dom Gamma' and forall x in dom Gamma, space Gamma(x) mat Gamma'(x) $
 我们还把实化关系 $mat$ 从类型扩展到 $LG$ 的项，如下：
 #rules(
@@ -285,13 +285,13 @@ $ Gamma mat Gamma' quad <==> quad dom Gamma = dom Gamma' and forall x in dom Gam
 ]
 
 #sol(5)[
-  *(1) 定型：*$LS$ 中的类型推导显然是 $LD$ 中的类型推导。反之，$tD M^LS : tau^LS$ 的类型推导不可能提及规则 #rule-name("Cast")，也不可能有 $ukn$ 的任何出现。因此，它也是 $LS$ 中的推导。
+  *(1) 定型：*$LS$ 中的定型推导显然是 $LD$ 中的定型推导。反之，$tD M^LS : tau^LS$ 的定型推导不可能提及规则 #rule-name("Cast")，也不可能有 $ukn$ 的任何出现。因此，它也是 $LS$ 中的推导。
 
   *(2) 归约：*由于 $LD$ 中的归约从不引入新的类型转换，从项 $M^LS$（因而没有类型转换）出发的归约序列不可能包含任何 #rule-name("Cast-") 归约规则。因此，从 $LS$ 出发的可能的归约序列在 $LS$ 和 $LD$ 中完全相同。
 ]
 
 #sol(6)[
-  是。_（此外，不仅类型推导的形状，而且类型推导本身也是唯一的。）_
+  是。_（此外，不仅定型推导的形状，而且定型推导本身也是唯一的。）_
 ]
 
 #sol(7)[
@@ -365,7 +365,7 @@ $ Gamma mat Gamma' quad <==> quad dom Gamma = dom Gamma' and forall x in dom Gam
 ]
 
 #sol(15)[
-  我们证明更强的性质：_若 $Gamma tG M : tau$ #h(0.3em) (1) 且 $M tam M'$ #h(0.3em) (2)，则 $Gamma tG M' : tau$ #h(0.3em) (3)_，对 $LG$ 中的类型推导和 $M tam M'$ 同时进行归纳。
+  我们证明更强的性质：_若 $Gamma tG M : tau$ #h(0.3em) (1) 且 $M tam M'$ #h(0.3em) (2)，则 $Gamma tG M' : tau$ #h(0.3em) (3)_，对 $LG$ 中的定型推导和 $M tam M'$ 同时进行归纳。
 
   _情形_ #rule-name("Var")：$M$ 是 $x$ 或 $()$。此时 $M'$ 就是 $M$，因此 (3) 就是 (1)。
 

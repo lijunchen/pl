@@ -140,7 +140,7 @@ $
   (ell_1 : tau_1; rho_1) equiv (ell_2 : tau_2; rho_2) quad & <==> quad exists rho', space rho_1 equiv (ell_2 : tau_2; rho') and rho_2 equiv (ell_1 : tau_1; rho') \
   (ell : tau; rho) equiv partial sigma quad & <==> quad tau equiv sigma and rho equiv partial sigma
 $
-我们在等价的意义下对待 System F 的类型规则。你可以假定，课程的主要结果可以推广到在等价意义下处理类型的情形。下文我们直接用“相等”表示等价意义下的相等（_即_等价）。
+我们在等价的意义下对待 System F 的定型规则。你可以假定，课程的主要结果可以推广到在等价意义下处理类型的情形。下文我们直接用“相等”表示等价意义下的相等（_即_等价）。
 
 我们用如下常量扩展表达式：
 $
@@ -153,7 +153,7 @@ $
 当记录常量被完全应用时，除非另有明确要求，我们可以省略类型应用。例如，我们写 $row(ell = M; N)$ 而不是 $row(ell = \_; \_) space tau space sigma space rho space M space N$。
 
 #question[
-  就这个例子解释，为什么在 $row(ell = \_; \_) space tau space sigma space rho space M space N$ 中可以无歧义地省略类型应用，_即_在任意类型上下文中，类型实参 $tau$、$sigma$ 和 $rho$ 都由 $M$ 和 $N$ 唯一确定。
+  就这个例子解释，为什么在 $row(ell = \_; \_) space tau space sigma space rho space M space N$ 中可以无歧义地省略类型应用，_即_在任意定型上下文中，类型实参 $tau$、$sigma$ 和 $rho$ 都由 $M$ 和 $N$ 唯一确定。
 ]
 
 #question[

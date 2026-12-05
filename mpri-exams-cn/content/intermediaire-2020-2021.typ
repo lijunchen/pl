@@ -64,7 +64,7 @@ $
 #question[
   *a)* 给出一个类型错误的表达式的例子（不必论证）。
 
-  *b)* 给出表达式 $a_0$ 和 $a_1$ 的类型和类型推导。（可以利用 $tack a : tau$ 蕴涵 $Gamma tack a : tau$ 这一事实。）
+  *b)* 给出表达式 $a_0$ 和 $a_1$ 的类型和定型推导。（可以利用 $tack a : tau$ 蕴涵 $Gamma tack a : tau$ 这一事实。）
 ]
 
 我们承认代换引理，其陈述如下：_若 $Gamma, x : tau', Gamma' tack a : tau$ 且 $Gamma tack a' : tau'$，则 $Gamma, Gamma' tack a[x <- a'] : tau$。_
@@ -118,7 +118,7 @@ $ sigma ::= unit | sigma -> sigma $
   给出从 $lambda$ 演算的类型到 $vs$ 演算的类型的翻译。
 ]
 
-我们用 $Delta$ 表示 $lambda$ 演算的类型环境，并通过公理 #rule-name("Unit")：$Delta tack () : unit$ 把常量 $()$ 当作原始构造处理。其他类型规则是简单类型 $lambda$ 演算的规则。我们想证明类型的保持：若 $tack e : sigma$，则 $tack sem(e) : sem(sigma)$。为此，我们需要把这一性质加强到开项。然而，翻译 $sem(Delta)$ 不只是一个类型环境，而是一个类型环境的集合（原因留待发现）。于是可以证明：
+我们用 $Delta$ 表示 $lambda$ 演算的类型环境，并通过公理 #rule-name("Unit")：$Delta tack () : unit$ 把常量 $()$ 当作原始构造处理。其他定型规则是简单类型 $lambda$ 演算的规则。我们想证明类型的保持：若 $tack e : sigma$，则 $tack sem(e) : sem(sigma)$。为此，我们需要把这一性质加强到开项。然而，翻译 $sem(Delta)$ 不只是一个类型环境，而是一个类型环境的集合（原因留待发现）。于是可以证明：
 
 _若 $Delta tack e : sigma$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Gamma tack sem(e) : sem(sigma)$。_
 
@@ -224,7 +224,7 @@ _若 $Delta tack e : sigma$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Ga
   a) $sem(Delta)$ 归纳定义如下：
   $ sem(emptyset) = {emptyset} #h(4em) sem(Delta, x : sigma) = {Gamma, x : {marg : sem(sigma); mval : tau} | Gamma in sem(Delta) "且" tau "任意"} $#footnote[译注　原卷此处把 $sem(Delta)$ 写作 $Delta$。]
 
-  b) 我们对 (1) 的类型推导进行归纳，证明若 $Delta tack e : sigma$ #h(0.3em) $bold((1))$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Gamma tack sem(e) : sem(sigma)$ #h(0.3em) $bold((2))$。
+  b) 我们对 (1) 的定型推导进行归纳，证明若 $Delta tack e : sigma$ #h(0.3em) $bold((1))$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Gamma tack sem(e) : sem(sigma)$ #h(0.3em) $bold((2))$。
 
   *情形 Var*　(1) 变为 $Delta tack x : sigma$。由类型反演，我们有 $x : sigma in Delta$。因此，对 $sem(Delta)$ 中的任意 $Gamma$，$Gamma$ 中有 $x : {marg : sem(sigma); mval : sigma'}$，#footnote[译注　原卷此处交换了 #sf[arg] 与 #sf[val]，这里按 a) 中的定义订正。]这由规则 #rule-name("Var") 蕴涵 $Gamma tack x : {marg : sem(sigma); mval : sigma'}$；结论 (2) 写作 $Gamma tack x.marg : sem(sigma)$，由规则 #rule-name("Send") 得到满足。
 

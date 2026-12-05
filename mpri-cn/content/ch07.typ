@@ -55,7 +55,7 @@ $
 $
   tau ::= dots | forall alpha #gn($kk kappa$). tau #h(5em) M ::= dots | Lambda alpha #gn($kk kappa$). M
 $
-类型抽象和类型应用的类型规则相应地修改。
+类型抽象和类型应用的定型规则相应地修改。
 #rules(
   rule(name: "Tabs", $Gamma, alpha : kappa tack M : tau$,
     $Gamma tack Lambda alpha #gn($kk kappa$). M : forall alpha #gn($kk kappa$). tau$),
@@ -112,7 +112,7 @@ System $sans("F")^omega$ 中类型检查的可判定性依赖于类型等价的�
     rule(name: "KApp", $Gamma tack tau_1 : kappa_2 => kappa_1$, $Gamma tack tau_2 : kappa_2$,
       $Gamma tack tau_1 space tau_2 : kappa_1$),
   )
-  *类型规则*
+  *定型规则*
   #rules(
     rule(name: "Var", $x : tau in Gamma$, $Gamma tack x : tau$),
     rule(name: "Abs", $Gamma, x : tau_1 tack M : tau_2$, $Gamma tack lambda x : tau_1. M : tau_1 -> tau_2$),

@@ -416,7 +416,7 @@ $F$-consistent 集合（consistent set）　#link(<tapl-21-1>)[§21.1]
 
 #h(1em)命名上下文　#link(<tapl-6-1>)[§6.1]
 
-#h(1em)类型上下文　#link(<tapl-9-2>)[§9.2]
+#h(1em)定型上下文　#link(<tapl-9-2>)[§9.2]
 
 continuation　#link(<tapl-14-3>)[§14.3]、#link(<tapl-24-3>)[§24.3]
 
@@ -532,7 +532,7 @@ de Bruijn
 
 #h(1em)推导树　#link(<tapl-3-5>)[§3.5]、#link(<tapl-9-2>)[§9.2]
 
-#h(1em)类型推导　#link(<tapl-8-2>)[§8.2]
+#h(1em)定型推导　#link(<tapl-8-2>)[§8.2]
 
 派生形式（derived forms）　#link(<tapl-5>)[第 5 章]、#link(<tapl-5-1>)[§5.1]、#link(<tapl-11-3>)[§11.3]
 
@@ -2792,9 +2792,9 @@ typecase　#link(<tapl-23-2>)[§23.2]
 
 类型（types）　#link(<tapl-8-2>)[§8.2]
 
-类型上下文（typing context）　#link(<tapl-9-2>)[§9.2]
+定型上下文（typing context）　#link(<tapl-9-2>)[§9.2]
 
-类型推导（typing derivations）　#link(<tapl-8-2>)[§8.2]
+定型推导（typing derivations）　#link(<tapl-8-2>)[§8.2]
 
 #h(1em)推导的脱糖　#link(<tapl-11-5>)[§11.5]
 

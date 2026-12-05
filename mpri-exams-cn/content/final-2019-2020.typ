@@ -86,7 +86,7 @@ $ lambda (x : dyn). (x + 1) $
   $compat$ 是等价关系吗？论证你的回答。
 ]
 
-类型环境照常定义为 $Gamma ::= bullet | Gamma, (x : T)$。我们省略判断 $(x : T) in Gamma$ 的定义。我们假定每个常量都有一条类型规则。以下类型规则定义了 $GTL$ 的判断 $Gamma tack t : T$：
+类型环境照常定义为 $Gamma ::= bullet | Gamma, (x : T)$。我们省略判断 $(x : T) in Gamma$ 的定义。我们假定每个常量都有一条定型规则。以下定型规则定义了 $GTL$ 的判断 $Gamma tack t : T$：
 #rules(
   rule(name: "Var", $(x : T) in Gamma$, $Gamma tack x : T$),
   rule(name: "If", $Gamma tack t_1 : kbool$, $Gamma tack t_2 : T$, $Gamma tack t_3 : T$, $Gamma tack kif t_1 kthen t_2 kelse t_3 : T$),
@@ -249,11 +249,11 @@ $
 $GTLC$ 的类型系统复用简单类型 $lambda$ 演算类型系统的规则。不过，必须为类型转换表达式和错误表达式提供规则。
 
 #question[
-  为类型转换表达式和错误表达式给出类型规则。
+  为类型转换表达式和错误表达式给出定型规则。
 ]
 
 #question[
-  定义一个类型制导的翻译，把 $GTL$ 中的类型推导翻译为 $GTLC$ 的项。这个翻译必须产生 $GTLC$ 的良类型项。
+  定义一个类型制导的翻译，把 $GTL$ 中的定型推导翻译为 $GTLC$ 的项。这个翻译必须产生 $GTLC$ 的良类型项。
 ]
 
 #question[
@@ -292,7 +292,7 @@ $GTLC$ 的类型系统复用简单类型 $lambda$ 演算类型系统的规则。
 ]
 
 #sol(6)[
-  简单类型 $lambda$ 演算的良类型项包含在 $GTL$ 的良类型项之中。事实上，简单类型 $lambda$ 演算的任何类型推导都可以用 $GTL$ 类型规则的一个子集构造出来。规则 #rule-name("Var")、#rule-name("Primitive") 和 #rule-name("Lam") 在两个系统中语法上完全相同。简单类型 $lambda$ 演算的应用规则是规则 #rule-name("App2") 的一个实例，其中类型相容性判断仅由自反性得到。
+  简单类型 $lambda$ 演算的良类型项包含在 $GTL$ 的良类型项之中。事实上，简单类型 $lambda$ 演算的任何定型推导都可以用 $GTL$ 定型规则的一个子集构造出来。规则 #rule-name("Var")、#rule-name("Primitive") 和 #rule-name("Lam") 在两个系统中语法上完全相同。简单类型 $lambda$ 演算的应用规则是规则 #rule-name("App2") 的一个实例，其中类型相容性判断仅由自反性得到。
 ]
 
 #sol(7)[

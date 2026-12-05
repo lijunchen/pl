@@ -71,7 +71,7 @@
   tnode(1.0, 2.2, $star$); tnode(2.0, 2.2, $star$)
 }))
 
-回顾一下，类型判断 $Gamma tack t : T$ 由以下三条类型规则归纳定义：
+回顾一下，定型判断 $Gamma tack t : T$ 由以下三条定型规则归纳定义：
 #rules(
   rule(name: "Var", $Gamma tack x : Gamma(x)$),
   rule(name: "Abs", $Gamma; x : U tack t : V$, $Gamma tack lambda x. t : U -> V$),
@@ -84,7 +84,7 @@
 ]
 
 #question[
-  对任意环境 $Gamma$ 和任意类型 $B$，证明类型判断 $Gamma tack x space x : B$ 不可能成立。需要一个直接的论证；这一题不依赖于上一题。
+  对任意环境 $Gamma$ 和任意类型 $B$，证明定型判断 $Gamma tack x space x : B$ 不可能成立。需要一个直接的论证；这一题不依赖于上一题。
 ]
 
 == 带递归类型的简单类型 $lambda$ 演算
@@ -104,18 +104,18 @@
 
 更一般地，我们注意到每个压缩的（contractive）方程 $X = F[X]$ 都有唯一的解。我们来说清楚这是什么意思。令_类型上下文_ $F$ 由文法 $F ::= [thin] | F -> U | T -> F$ 定义。如果 $F$ 不是空上下文 $[thin]$，就说方程 $X = F[X]$ 是_压缩的_。那么，存在唯一的类型 $A$，使得 $A = F[A]$ 成立。
 
-类型判断仍然写作 $Gamma tack t : T$，并且仍然由第 2 节中同样的三条规则归纳定义。不过现在，字母 $A, B, T, U, V$ 取遍可能无穷的类型。
+定型判断仍然写作 $Gamma tack t : T$，并且仍然由第 2 节中同样的三条规则归纳定义。不过现在，字母 $A, B, T, U, V$ 取遍可能无穷的类型。
 
 #question[
-  在关于类型 $A$ 和 $B$ 的某个假设下，证明类型判断 $x : A tack x space x : B$ 成立。
+  在关于类型 $A$ 和 $B$ 的某个假设下，证明定型判断 $x : A tack x space x : B$ 成立。
 ]
 
 #question[
-  在关于类型 $A$ 和 $B$ 的同样的假设下，证明类型判断 $f : B -> B tack C(f) : A -> B$。
+  在关于类型 $A$ 和 $B$ 的同样的假设下，证明定型判断 $f : B -> B tack C(f) : A -> B$。
 ]
 
 #question[
-  设 $B$ 是任意类型。由上一题推出类型判断 $tack fix : (B -> B) -> B$ 成立。
+  设 $B$ 是任意类型。由上一题推出定型判断 $tack fix : (B -> B) -> B$ 成立。
 ]
 
 == 带受限递归类型的简单类型 $lambda$ 演算
@@ -145,7 +145,7 @@ _类型_是良构的前类型。
 
 从此处起，我们只关注类型，而不是前类型。字母 $A, B, T, U, V$ 取遍类型。不良构的前类型不会出现在任何地方。
 
-从此处起，类型判断仍写作 $Gamma tack t : T$，由以下_四_条类型规则归纳定义。它们是前面的三条规则，再加上一条新规则 #rule-name("Sub")：
+从此处起，定型判断仍写作 $Gamma tack t : T$，由以下_四_条定型规则归纳定义。它们是前面的三条规则，再加上一条新规则 #rule-name("Sub")：
 #rules(
   rule(name: "Var", $Gamma tack x : Gamma(x)$),
   rule(name: "Abs", $Gamma; x : U tack t : V$, $Gamma tack lambda x. t : U -> V$),
@@ -161,16 +161,16 @@ _类型_是良构的前类型。
 )
 在 #rule-name("LaterArrow") 中，我们写 $A approx B$ 表示 $A <= B$ 和 $B <= A$ 都成立。
 
-子类型判断 $T <= T'$ 直观地表示类型 $T$ 比类型 $T'$ 更精确，或者说“更好”。因此，类型为 $T$ 的项也可以看作类型为 $T'$ 的项：这由类型规则 #rule-name("Sub") 表达。于是，例如 #rule-name("LaterIntro") 和 #rule-name("Sub") 合起来蕴涵类型为 $T$ 的项也具有类型 $later T$。反之则不成立。
+子类型判断 $T <= T'$ 直观地表示类型 $T$ 比类型 $T'$ 更精确，或者说“更好”。因此，类型为 $T$ 的项也可以看作类型为 $T'$ 的项：这由定型规则 #rule-name("Sub") 表达。于是，例如 #rule-name("LaterIntro") 和 #rule-name("Sub") 合起来蕴涵类型为 $T$ 的项也具有类型 $later T$。反之则不成立。
 
 接下来的三个问题在 Nakano 的类型系统中重新考察问题 6、7 和 8。
 
 #question[
-  假定方程 $A = later (A -> B)$ 成立，证明类型判断 $x : A tack x space x : later B$ 成立。
+  假定方程 $A = later (A -> B)$ 成立，证明定型判断 $x : A tack x space x : later B$ 成立。
 ]
 
 #question[
-  仍假定方程 $A = later (A -> B)$ 成立，建立类型判断 $f : later B -> B tack C(f) : A -> B$。
+  仍假定方程 $A = later (A -> B)$ 成立，建立定型判断 $f : later B -> B tack C(f) : A -> B$。
 ]
 
 #question[
@@ -199,7 +199,7 @@ _类型_是良构的前类型。
 
 === 定义一个逻辑关系
 
-下一个问题与前面的问题无关。它涉及一个带步数索引的一元逻辑关系的定义，这种关系也称为“语义类型判断”。
+下一个问题与前面的问题无关。它涉及一个带步数索引的一元逻辑关系的定义，这种关系也称为“语义定型判断”。
 
 我们固定某个项的集合 $K$。
 
@@ -215,17 +215,17 @@ _类型_是良构的前类型。
   定义一个严格序 $(n, t, T) > (n', t', T')$，使得在上面的每条性质中，左边的语义判断都大于右边出现的语义判断。证明这个序是良基的，也就是说，它不允许无穷的下降链。
 ]
 
-我们注意到，当我们定义语法类型判断 $Gamma tack t : T$ 时，并没有通过给出 $(Gamma, t, T)$ 上的一个良基序来论证这个定义的合理性。事实上，这样的良基序并不存在。我们实际上是把 $Gamma tack t : T$ 定义为满足所有类型规则的_最小_关系。这称为_归纳定义_。这种定义不需要良基序。
+我们注意到，当我们定义语法定型判断 $Gamma tack t : T$ 时，并没有通过给出 $(Gamma, t, T)$ 上的一个良基序来论证这个定义的合理性。事实上，这样的良基序并不存在。我们实际上是把 $Gamma tack t : T$ 定义为满足所有定型规则的_最小_关系。这称为_归纳定义_。这种定义不需要良基序。
 
 #question[
-  为了论证性质 1–4 构成一个有意义的定义，是否有必要像上一题那样给出一个良基序？能否把性质 1–4 看作_语义类型判断的_一个归纳定义？只需简短的回答。
+  为了论证性质 1–4 构成一个有意义的定义，是否有必要像上一题那样给出一个良基序？能否把性质 1–4 看作_语义定型判断的_一个归纳定义？只需简短的回答。
 ]
 
 这是最后一个问题！
 
 以下是文化背景。
 
-把普通的（不带索引的）语义类型判断 $models t : T$ 定义为 $forall n. space semtk(n) t : T$ 的简写。
+把普通的（不带索引的）语义定型判断 $models t : T$ 定义为 $forall n. space semtk(n) t : T$ 的简写。
 
 只要集合 $K$ 选择得当，就可以证明语法定型蕴涵语义定型：$Gamma tack t : T$ 蕴涵 $models t : T$。（项 $t$ 不一定是闭的。）
 
@@ -279,11 +279,11 @@ _类型_是良构的前类型。
 ]
 
 #sol(5)[
-  设 $Gamma tack x space x : B$ 成立。那么，由类型规则 #rule-name("App") 的反演，对某个类型 $A$，我们必定有 $Gamma tack x : A -> B$ 和 $Gamma tack x : A$。由类型规则 #rule-name("Var") 的反演，我们必定有 $Gamma(x) = A -> B$ 和 $Gamma(x) = A$。由这些等式，利用相等的传递性，我们推出 $A = A -> B$。然而这是不可能的：因为类型是归纳定义的，它们是有穷树；类型 $A$ 不可能是它自身的子树。
+  设 $Gamma tack x space x : B$ 成立。那么，由定型规则 #rule-name("App") 的反演，对某个类型 $A$，我们必定有 $Gamma tack x : A -> B$ 和 $Gamma tack x : A$。由定型规则 #rule-name("Var") 的反演，我们必定有 $Gamma(x) = A -> B$ 和 $Gamma(x) = A$。由这些等式，利用相等的传递性，我们推出 $A = A -> B$。然而这是不可能的：因为类型是归纳定义的，它们是有穷树；类型 $A$ 不可能是它自身的子树。
 ]
 
 #sol(6)[
-  我们在问题 5 中发现，为使这个判断成立，方程 $A = A -> B$ 是必要的。反之，设 $A = A -> B$ 成立。那么，由类型规则 #rule-name("Var")，我们有 $x : A tack x : A -> B$ 和 $x : A tack x : A$。所以，由类型规则 #rule-name("App")，我们得到 $x : A tack x space x : B$。
+  我们在问题 5 中发现，为使这个判断成立，方程 $A = A -> B$ 是必要的。反之，设 $A = A -> B$ 成立。那么，由定型规则 #rule-name("Var")，我们有 $x : A tack x : A -> B$ 和 $x : A tack x : A$。所以，由定型规则 #rule-name("App")，我们得到 $x : A tack x space x : B$。
 ]
 
 #sol(7)[
@@ -291,21 +291,21 @@ _类型_是良构的前类型。
   $ f : B -> B tack C(f) : A -> B $
   由 $C(f)$ 的定义，这就是：
   $ f : B -> B tack lambda x. f space (x space x) : A -> B $
-  由类型规则 #rule-name("Abs")，这个目标可以化为：
+  由定型规则 #rule-name("Abs")，这个目标可以化为：
   $ f : B -> B; x : A tack f space (x space x) : B $
-  由类型规则 #rule-name("App")，这个目标由以下两个子目标得出：
+  由定型规则 #rule-name("App")，这个目标由以下两个子目标得出：
   $ f : B -> B; x : A tack f : B -> B #h(3em) "以及" #h(3em) f : B -> B; x : A tack x space x : B $
-  第一个子目标由类型规则 #rule-name("Var") 得出。第二个由问题 6 和一个弱化引理得出。
+  第一个子目标由定型规则 #rule-name("Var") 得出。第二个由问题 6 和一个弱化引理得出。
 ]
 
 #sol(8)[
   由 $fix$ 的定义，目标是：
   $ tack lambda f. Y(f) : (B -> B) -> B $
-  由类型规则 #rule-name("Abs")，这个目标化为：
+  由定型规则 #rule-name("Abs")，这个目标化为：
   $ f : B -> B tack Y(f) : B $
   由 $Y(f)$ 的定义，这个目标也可以写作：
   $ f : B -> B tack C(f) space C(f) : B $
-  由问题 7，我们有 $f : B -> B tack C(f) : A -> B$ #h(0.3em) $bold((1))$，其中 $A$ 是满足 $A = A -> B$ 的（唯一）类型。此外，由于这个方程成立，类型判断 (1) 也可以写成 $f : B -> B tack C(f) : A$ #h(0.3em) $bold((2))$ 的形式。对判断 (1) 和 (2) 应用类型规则 #rule-name("App")，我们就得到目标。
+  由问题 7，我们有 $f : B -> B tack C(f) : A -> B$ #h(0.3em) $bold((1))$，其中 $A$ 是满足 $A = A -> B$ 的（唯一）类型。此外，由于这个方程成立，定型判断 (1) 也可以写成 $f : B -> B tack C(f) : A$ #h(0.3em) $bold((2))$ 的形式。对判断 (1) 和 (2) 应用定型规则 #rule-name("App")，我们就得到目标。
 ]
 
 #sol(9)[
@@ -354,7 +354,7 @@ _类型_是良构的前类型。
 ]
 
 #sol(11)[
-  由类型规则 #rule-name("Var")，我们有 $x : A tack x : A$ #h(0.3em) $bold((3))$。按照方程 $A = later (A -> B)$，判断 (3) 也可以写作 $x : A tack x : later (A -> B)$，由 #rule-name("Sub") 和 #rule-name("LaterArrow")，它蕴涵 $x : A tack x : later A -> later B$ #h(0.3em) $bold((4))$。此外，由 #rule-name("Sub") 和 #rule-name("LaterIntro")，判断 (3) 还蕴涵 $x : A tack x : later A$ #h(0.3em) $bold((5))$。对判断 (4) 和 (5) 应用类型规则 #rule-name("App")，得到 $x : A tack x space x : later B$。
+  由定型规则 #rule-name("Var")，我们有 $x : A tack x : A$ #h(0.3em) $bold((3))$。按照方程 $A = later (A -> B)$，判断 (3) 也可以写作 $x : A tack x : later (A -> B)$，由 #rule-name("Sub") 和 #rule-name("LaterArrow")，它蕴涵 $x : A tack x : later A -> later B$ #h(0.3em) $bold((4))$。此外，由 #rule-name("Sub") 和 #rule-name("LaterIntro")，判断 (3) 还蕴涵 $x : A tack x : later A$ #h(0.3em) $bold((5))$。对判断 (4) 和 (5) 应用定型规则 #rule-name("App")，得到 $x : A tack x space x : later B$。
 ]
 
 #sol(12)[
@@ -362,11 +362,11 @@ _类型_是良构的前类型。
   $ f : later B -> B tack C(f) : A -> B $
   由 $C(f)$ 的定义，这个目标可以写作：
   $ f : later B -> B tack lambda x. f space (x space x) : A -> B $
-  由类型规则 #rule-name("Abs")，目标可以化为：
+  由定型规则 #rule-name("Abs")，目标可以化为：
   $ f : later B -> B; x : A tack f space (x space x) : B $
-  由类型规则 #rule-name("App")，这个目标由以下两个子目标得出：
+  由定型规则 #rule-name("App")，这个目标由以下两个子目标得出：
   $ f : later B -> B; x : A tack f : later B -> B #h(3em) "以及" #h(3em) f : later B -> B; x : A tack x space x : later B $
-  第一个子目标由类型规则 #rule-name("Var") 得出。第二个由问题 11 得出（在弱化的意义下）。
+  第一个子目标由定型规则 #rule-name("Var") 得出。第二个由问题 11 得出（在弱化的意义下）。
 ]
 
 #sol(13)[
@@ -374,11 +374,11 @@ _类型_是良构的前类型。
   $ tack fix : (later B -> B) -> B $
   由 $fix$ 的定义，这个目标可以写作：
   $ tack lambda f. Y(f) : (later B -> B) -> B $
-  由类型规则 #rule-name("Abs")，这个目标化为：
+  由定型规则 #rule-name("Abs")，这个目标化为：
   $ f : later B -> B tack Y(f) : B $
   由 $Y(f)$ 的定义，这个目标也可以写作：
   $ f : later B -> B tack C(f) space C(f) : B $
-  由问题 10，存在一个（唯一的）类型 $A$，使得方程 $A = later (A -> B)$ 成立。由问题 12，我们有 $f : later B -> B tack C(f) : A -> B$ #h(0.3em) $bold((6))$。由子类型规则 #rule-name("LaterIntro")，我们有 $A -> B <= later (A -> B)$，即 $A -> B <= A$。于是，由 #rule-name("Sub")，判断 (6) 蕴涵 $f : later B -> B tack C(f) : A$ #h(0.3em) $bold((7))$。对判断 (6) 和 (7) 应用类型规则 #rule-name("App")，我们就得到目标。
+  由问题 10，存在一个（唯一的）类型 $A$，使得方程 $A = later (A -> B)$ 成立。由问题 12，我们有 $f : later B -> B tack C(f) : A -> B$ #h(0.3em) $bold((6))$。由子类型规则 #rule-name("LaterIntro")，我们有 $A -> B <= later (A -> B)$，即 $A -> B <= A$。于是，由 #rule-name("Sub")，判断 (6) 蕴涵 $f : later B -> B tack C(f) : A$ #h(0.3em) $bold((7))$。对判断 (6) 和 (7) 应用定型规则 #rule-name("App")，我们就得到目标。
 ]
 
 #sol(14)[
@@ -398,7 +398,7 @@ _类型_是良构的前类型。
 ]
 
 #sol(16)[
-  按关系 $rb$ 的定义，目标可以表述如下：设 $Gamma tack (lambda x. t_1) space t_2 : U'$ #h(0.3em) $bold((8))$，证明 $Gamma tack [t_2 slash x] t_1 : U'$。（我们把 $T$ 改名为 $U'$。）我们对类型判断 (8) 的推导进行归纳来证明这个命题。这个判断只能通过规则 #rule-name("Sub") 或 #rule-name("App") 得到，所以只需考虑这两种情形。
+  按关系 $rb$ 的定义，目标可以表述如下：设 $Gamma tack (lambda x. t_1) space t_2 : U'$ #h(0.3em) $bold((8))$，证明 $Gamma tack [t_2 slash x] t_1 : U'$。（我们把 $T$ 改名为 $U'$。）我们对定型判断 (8) 的推导进行归纳来证明这个命题。这个判断只能通过规则 #rule-name("Sub") 或 #rule-name("App") 得到，所以只需考虑这两种情形。
 
   _情形_ #rule-name("Sub")。这种情形是平凡的；只需应用归纳假设，再应用 #rule-name("Sub")。
 
@@ -438,7 +438,7 @@ _类型_是良构的前类型。
 #sol(18)[
   把性质 1–4 看作一个归纳定义，意味着把判断 $semtk(n) t : T$ 定义为满足性质 1–4 的_最小_关系。然而，“满足性质 1–4 的关系”的集合 $S$ 是否非空、是否对交封闭，并不清楚。所以，并不清楚它是否有最小的元素。
 
-  问题的根源在于，语义类型判断出现在性质 4 中的一个_负_位置上，即“$semtk(i) u : U$ 蕴涵 $dots$”。在 Coq 中，试图用 `Inductive` 关键字定义语义类型判断，会因为这个负出现而被拒绝。
+  问题的根源在于，语义定型判断出现在性质 4 中的一个_负_位置上，即“$semtk(i) u : U$ 蕴涵 $dots$”。在 Coq 中，试图用 `Inductive` 关键字定义语义定型判断，会因为这个负出现而被拒绝。
 
   如果没有这样的负出现，集合 $S$ 就会是非空的（它包含处处为真的关系），并且对交封闭，所以它确实会有一个最小的元素。
 ]
