@@ -104,7 +104,17 @@ def deduplicate_glyphs(text):
     return text
 
 
+def web_fonts(project):
+    # The PDFs use SimSun and SimHei, which the Pages runner lacks; the page itself is set in the
+    # system sans, so formulas and figures rendered by Typst use Noto Sans CJK SC to match it.
+    for path in project.rglob("*.typ"):
+        text = path.read_text()
+        if '"SimSun"' in text or '"SimHei"' in text:
+            path.write_text(text.replace('"SimSun"', '"Noto Sans CJK SC"').replace('"SimHei"', '"Noto Sans CJK SC"'))
+
+
 def compile_chapter(entry, inputs=()):
+    web_fonts(entry.parent)
     command = ["typst", "compile", "--features", "html", "--format", "html"]
     for value in inputs:
         command.extend(["--input", value])
