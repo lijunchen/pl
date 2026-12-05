@@ -5,7 +5,7 @@
 #let _app-b-sans(s) = text(font: ("Liberation Sans", "DejaVu Sans"), size: 8.2pt, [#box(width: 0pt, hide[by])#s])
 #let _app-b-sans-sm(s) = text(font: ("Liberation Sans", "DejaVu Sans"), size: 7.4pt, [#box(width: 0pt, hide[by])#s])
 #let _app-b-italic(s) = text(font: ("Liberation Sans", "DejaVu Sans"), style: "italic", size: 8.2pt, [#box(width: 0pt, hide[by])#s])
-#let _app-b-zh(s) = text(font: "Noto Sans CJK SC", size: 7.8pt, s)
+#let _app-b-zh(s) = text(font: "SimHei", size: 7.8pt, s)
 
 // 空指针接地符（三横线），中心顶部位于 (x, y)。
 #let _app-b-ground(x, y, pen: 0.65pt) = {

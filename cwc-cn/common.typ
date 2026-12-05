@@ -1,13 +1,8 @@
 // 各章共用的记法与中文字体约定（字体约定与 tapl-cn/heiti.typ、mpri-cn/common.typ 相同）。
 //
-// 正文宋体汉字用 SemiBold（600），西文仍用常规字重；强调中的汉字用直立的黑体 Medium（500），
-// 加粗用黑体 Bold（强调规则传入 400，strong 再加 300）。所需字重的安装方法见 README。
-#let heiti-font = "Noto Sans CJK SC"
-#let cjk-text = regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”—…／]+")
-#let song-weight(it) = context {
-  let fonts = lower(repr(text.font))
-  if fonts.contains("noto serif cjk sc") and not fonts.contains("noto sans cjk sc") { text(weight: 600, it) } else { it }
-}
+// 正文汉字用宋体（SimSun），强调、加粗与标题中的汉字用直立的黑体（SimHei）。两者都只有常规字重，
+// Typst 不会伪造粗体，所以强调与加粗中的汉字看上去相同。所用字体见 README。
+#let heiti-font = "SimHei"
 #let upright-han(body, weight: 500) = {
   show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”…]+"): it => context {
     if lower(repr(text.font)).contains("math") {

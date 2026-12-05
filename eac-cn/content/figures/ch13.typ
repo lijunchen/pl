@@ -4,7 +4,7 @@
 
 #let _ch13-p1-mono(s) = text(font: "DejaVu Sans Mono", size: 7.6pt, s)
 #let _ch13-p1-sm(s) = text(font: "DejaVu Sans Mono", size: 7.0pt, s)
-#let _ch13-p1-zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch13-p1-zh(s) = text(font: "SimHei", size: 8.2pt, s)
 #let _ch13-p1-lbl(s) = text(size: 8.0pt, s)
 
 // 辅助记号：带下标的寄存器与活跃范围名称。
@@ -298,7 +298,7 @@
     }
 
     // 表头行
-    cell(x, y, w-op, hdr-fill, text(font: "Noto Sans CJK SC", size: 7.5pt, weight: "bold")[操作码])
+    cell(x, y, w-op, hdr-fill, text(font: "SimHei", size: 7.5pt, weight: "bold")[操作码])
     let xx = x + w-op
     for _ in range(3) {
       for col in ("SR", "VR", "PR", "NU") {
@@ -388,7 +388,7 @@
 // 第 13 章第 2 部分（13.4 节，原书 pp. 682–699 / PDF pp. 708–725）矢量插图。
 
 #let _ch13-p2-mono(s) = text(font: "DejaVu Sans Mono", size: 7.4pt, s)
-#let _ch13-p2-zh(s) = text(font: "Noto Sans CJK SC", size: 8.0pt, s)
+#let _ch13-p2-zh(s) = text(font: "SimHei", size: 8.0pt, s)
 #let _ch13-p2-lbl(s) = text(size: 8.0pt, s)
 #let _ch13-p2-lr(sub) = text(font: "DejaVu Sans Mono", size: 7.4pt)[LR#text(size: 5.8pt, baseline: 2pt, sub)]
 
@@ -426,7 +426,7 @@
     node-box(x, y, w, h, fill: luma(88%), radius: 0pt, pen: 0.65pt, {
       set align(center)
       set par(leading: 0.25em)
-      text(font: "Noto Sans CJK SC", size: 8.0pt, style: "normal", body)
+      text(font: "SimHei", size: 8.0pt, style: "normal", body)
     })
   }
 
@@ -805,7 +805,7 @@
 // 第 13 章第 3 部分（13.5–13.6 节与习题，原书 pp. 699–712 / PDF pp. 725–738）矢量插图。
 
 #let _ch13-p3-mono(s) = text(font: "DejaVu Sans Mono", size: 7.4pt, s)
-#let _ch13-p3-zh(s) = text(font: "Noto Sans CJK SC", size: 8.0pt, s)
+#let _ch13-p3-zh(s) = text(font: "SimHei", size: 8.0pt, s)
 #let _ch13-p3-lbl(s) = text(size: 8.0pt, s)
 #let _ch13-p3-lr(sub) = text(font: "DejaVu Sans", size: 7.5pt)[LR#text(size: 5.8pt, baseline: 2pt, sub)]
 

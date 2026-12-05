@@ -17,16 +17,15 @@
     let p = here().page()
     if query(heading.where(level: 1)).any(h => h.location().page() == p) { align(center, str(p)) }
   })
-#set text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 11pt, lang: "zh", region: "cn")
-#show cjk-text: song-weight
+#set text(font: ("New Computer Modern", "SimSun"), size: 11pt, lang: "zh", region: "cn")
 #show emph: upright-han
 #show strong: upright-han.with(weight: 400)
 #set par(justify: true, first-line-indent: (amount: 2em, all: false), spacing: 0.9em, leading: 0.8em)
-#show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
+#show math.equation: set text(font: ("New Computer Modern Math", "SimSun"))
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.85em)
 #show raw.where(block: true): it => block(inset: (left: 1.5em, y: 0.3em), width: 100%, it)
 #set heading(numbering: (..n) => if n.pos().len() > 1 { numbering("1.1", ..n.pos().slice(1)) })
-#show heading: set text(font: ("New Computer Modern", "Noto Sans CJK SC"))
+#show heading: set text(font: ("New Computer Modern", "SimHei"))
 #set figure.caption(separator: [　])
 #show heading.where(level: 1): it => {
   set par(first-line-indent: 0pt)

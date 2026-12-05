@@ -4,7 +4,7 @@
 
 #let _ch14-p1-lbl(s) = text(size: 8.0pt, s)
 #let _ch14-p1-sm(s) = text(size: 7.2pt, s)
-#let _ch14-p1-zh(s) = text(font: "Noto Sans CJK SC", size: 7.8pt, s)
+#let _ch14-p1-zh(s) = text(font: "SimHei", size: 7.8pt, s)
 
 // 圆角折线（可带可选终点箭头，内拐点用二次贝塞尔平滑圆角）。
 #let _ch14-p1-round-poly(

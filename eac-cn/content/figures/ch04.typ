@@ -6,7 +6,7 @@
 #let _tm(s) = text(font: "DejaVu Sans Mono", size: 8.0pt, s)
 #let _sm(s) = text(font: "DejaVu Sans Mono", size: 7.2pt, s)
 #let _tok(cat, lex) = text(size: 7.4pt)[$chevron.l$#_sm(cat + "," + lex)$chevron.r$]
-#let _zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _zh(s) = text(font: "SimHei", size: 8.2pt, s)
 
 // 4.2 节边注图（PDF p.188）：a[i,j] 的源级树与 ILOC 代码。
 #let ch04-p1-mfig-array-ref = diagram(162, 206, width: 50%, {

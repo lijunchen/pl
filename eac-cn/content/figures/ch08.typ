@@ -49,7 +49,7 @@
 
 #let _ch08p2_tm(s) = text(font: "DejaVu Sans Mono", size: 8.2pt, s)
 #let _ch08p2_sm(s) = text(font: "DejaVu Sans Mono", size: 7.4pt, s)
-#let _ch08p2_zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch08p2_zh(s) = text(font: "SimHei", size: 8.2pt, s)
 #let _ch08p2_var(s) = text(font: "DejaVu Sans Mono", size: 8.0pt, s)
 
 // 无箭头树边（两端留出间隙）。
@@ -568,7 +568,7 @@
 
 #let _ch08p3_tm(s) = text(font: "DejaVu Sans Mono", size: 7.4pt, s)
 #let _ch08p3_lbl(s) = text(size: 7.8pt, s)
-#let _ch08p3_zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch08p3_zh(s) = text(font: "SimHei", size: 8.2pt, s)
 
 // 圆角矩形基本块节点（用于 p447 边注 CFG）。
 #let _ch08-p3-round-box(x, y, w, h, body, radius: 4pt, pen: 0.6pt) = {
@@ -829,7 +829,7 @@
 
 #let _ch08-p4-tm(s) = text(font: "DejaVu Sans Mono", size: 7.8pt, s)
 #let _ch08-p4-sm(s) = text(font: "DejaVu Sans Mono", size: 7.0pt, s)
-#let _ch08-p4-zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch08-p4-zh(s) = text(font: "SimHei", size: 8.2pt, s)
 
 // 小基本块圆角矩形（用于图 8.20）
 #let _ch08-p4-bb(cx, cy, w: 24, h: 11, stroke-col: black) = {

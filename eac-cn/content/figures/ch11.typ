@@ -4,7 +4,7 @@
 
 #let _ch11p1_tm(s) = text(font: "DejaVu Sans Mono", size: 8.0pt, s)
 #let _ch11p1_sm(s) = text(font: "DejaVu Sans Mono", size: 7.2pt, s)
-#let _ch11p1_zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch11p1_zh(s) = text(font: "SimHei", size: 8.2pt, s)
 #let _ch11p1_reg(s) = text(font: "DejaVu Sans Mono", size: 7.8pt)[r#sub(s)]
 #let _ch11p1_rarp = _ch11p1_reg([#emph[arp]])
 
@@ -62,7 +62,7 @@
   let stage-box(x, y, w, h, title, mapping) = {
     node-box(x, y, w, h, fill: luma(88%), radius: 0pt, pen: 0.65pt, {
       set align(center)
-      text(font: "Noto Sans CJK SC", size: 8.5pt, title)
+      text(font: "SimHei", size: 8.5pt, title)
       linebreak()
       v(2pt)
       text(font: "DejaVu Sans Mono", size: 7.3pt, mapping)
@@ -116,7 +116,7 @@
   })
 
   // 左上 -> 右上：Expand
-  label(198, 96, text(font: "Noto Sans CJK SC", size: 8.5pt, weight: "bold")[扩展])
+  label(198, 96, text(font: "SimHei", size: 8.5pt, weight: "bold")[扩展])
   arrow((183, 111), (213, 111), double: true, pen: 0.7pt, size: 5)
 
   // 右上：扩展后的 17 行 LLIR
@@ -142,7 +142,7 @@
 
   // 右上 -> 右下：Simplify
   arrow((294, 214), (294, 238), double: true, pen: 0.7pt, size: 5)
-  label(322, 226, text(font: "Noto Sans CJK SC", size: 8.5pt, weight: "bold")[化简])
+  label(322, 226, text(font: "SimHei", size: 8.5pt, weight: "bold")[化简])
 
   // 右下：化简后的 8 行 LLIR
   let simp-rows = (
@@ -158,7 +158,7 @@
   at(248, 250 + 7 * 13.0, code-t([M(#_ch11p1_rarp + 4) ← #_ch11p1_reg("14")]))
 
   // 右下 -> 左下：Match
-  label(198, 294, text(font: "Noto Sans CJK SC", size: 8.5pt, weight: "bold")[匹配])
+  label(198, 294, text(font: "SimHei", size: 8.5pt, weight: "bold")[匹配])
   arrow((213, 309), (183, 309), double: true, pen: 0.7pt, size: 5)
 
   // 左下：匹配后的 10 行 ILOC
@@ -286,7 +286,7 @@
     for (li, ln) in lines.enumerate() {
       at(x + 5, y + 5 + li * 12, ln)
     }
-    label(x + box-w / 2, y + box-h + 11, text(font: "Noto Sans CJK SC", size: 8.0pt)[序列 #(idx + 1)])
+    label(x + box-w / 2, y + box-h + 11, text(font: "SimHei", size: 8.0pt)[序列 #(idx + 1)])
   }
 })
 
@@ -295,7 +295,7 @@
 #let _ch11p2_tm(s) = text(font: "DejaVu Sans Mono", size: 8.0pt, s)
 #let _ch11p2_sm(s) = text(font: "DejaVu Sans Mono", size: 7.2pt, s)
 #let _ch11p2_xs(s) = text(font: "DejaVu Sans Mono", size: 6.7pt, s)
-#let _ch11p2_zh(s) = text(font: "Noto Sans CJK SC", size: 8.0pt, s)
+#let _ch11p2_zh(s) = text(font: "SimHei", size: 8.0pt, s)
 #let _ch11p2_dia(x, y) = label(x, y, text(font: "DejaVu Sans", size: 8.5pt)[◆])
 #let _ch11p2_sub(base, s, size: 7.5pt) = text(font: "DejaVu Sans Mono", size: size)[#base#sub(s)]
 
@@ -532,9 +532,9 @@
   }
 
   // 行标题
-  label(x0 + w0 / 2, y0 + h1 / 2, text(font: "Noto Sans CJK SC", size: 8.5pt, weight: "bold")[平铺])
-  label(x0 + w0 / 2, y0 + h1 + h2 / 2, text(font: "Noto Sans CJK SC", size: 8.5pt, weight: "bold")[代码])
-  label(x0 + w0 / 2, y0 + h1 + h2 + h3 / 2, text(font: "Noto Sans CJK SC", size: 8.5pt, weight: "bold")[序列])
+  label(x0 + w0 / 2, y0 + h1 / 2, text(font: "SimHei", size: 8.5pt, weight: "bold")[平铺])
+  label(x0 + w0 / 2, y0 + h1 + h2 / 2, text(font: "SimHei", size: 8.5pt, weight: "bold")[代码])
+  label(x0 + w0 / 2, y0 + h1 + h2 + h3 / 2, text(font: "SimHei", size: 8.5pt, weight: "bold")[序列])
 
   let cols = (
     (
@@ -596,7 +596,7 @@
       at(cx + 73, yy, text(size: 7.0pt)[$std.sym.arrow.r.double$])
       at(cx + 85, yy, text(font: "DejaVu Sans Mono", size: 6.7pt, dst))
     }
-    label(cx + cw / 2, y0 + h1 + h2 - 12, text(font: "Noto Sans CJK SC", size: 7.6pt, col.cost))
+    label(cx + cw / 2, y0 + h1 + h2 - 12, text(font: "SimHei", size: 7.6pt, col.cost))
 
     // 第三行：序列
     label(cx + cw / 2, y0 + h1 + h2 + 12, text(size: 7.8pt, col.seqs.at(0)))

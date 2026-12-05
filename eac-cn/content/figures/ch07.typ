@@ -4,7 +4,7 @@
 
 #let _ch07p1_mono(s) = text(font: "DejaVu Sans Mono", size: 8.0pt, s)
 #let _ch07p1_sm(s) = text(font: "DejaVu Sans Mono", size: 7.4pt, s)
-#let _ch07p1_zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch07p1_zh(s) = text(font: "SimHei", size: 8.2pt, s)
 
 #let _ch07p1_reg(idx) = text(font: "DejaVu Sans Mono", size: 7.8pt)[r#sub(idx)]
 
@@ -33,12 +33,12 @@
   // 灰色表头栏
   at(8, 4, rect(width: 124pt, height: 18pt, fill: luma(85%), stroke: none))
   at(134, 4, rect(width: 294pt, height: 18pt, fill: luma(85%), stroke: none))
-  label(70, 13, text(font: "Noto Sans CJK SC", size: 8.2pt, weight: "bold")[源代码])
-  label(281, 13, text(font: "Noto Sans CJK SC", size: 8.2pt, weight: "bold")[底层三地址代码])
+  label(70, 13, text(font: "SimHei", size: 8.2pt, weight: "bold")[源代码])
+  label(281, 13, text(font: "SimHei", size: 8.2pt, weight: "bold")[底层三地址代码])
 
   // 行标题
-  label(24, 40, text(font: "Noto Sans CJK SC", size: 8.2pt, weight: "bold")[代码])
-  label(24, 96, text(font: "Noto Sans CJK SC", size: 8.2pt, weight: "bold")[树])
+  label(24, 40, text(font: "SimHei", size: 8.2pt, weight: "bold")[代码])
+  label(24, 96, text(font: "SimHei", size: 8.2pt, weight: "bold")[树])
 
   // 第 1 列：源代码 x + y + z 及三叉树
   label(92, 40, _ch07p1_mono("x + y + z"))
@@ -337,8 +337,8 @@
 // 第 7 章（第 2 部分：7.4–7.5 节与本节回顾，原书 pp. 349–365 / PDF pp. 375–391）矢量插图与控制流图。
 
 #let _ch07-p2-code(s) = text(font: "DejaVu Sans Mono", size: 8.0pt, s)
-#let _ch07-p2-ph(s) = text(font: ("Libertinus Serif", "DejaVu Serif", "Noto Serif CJK SC"), style: "italic", size: 8.5pt, s)
-#let _ch07-p2-zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch07-p2-ph(s) = text(font: ("Libertinus Serif", "DejaVu Serif", "SimSun"), style: "italic", size: 8.5pt, s)
+#let _ch07-p2-zh(s) = text(font: "SimHei", size: 8.2pt, s)
 #let _ch07-p2-sub(s) = text(size: 6.4pt, s)
 
 #let _ch07-p2-sym(name, sub-txt) = box([#_ch07-p2-ph(name)#sub(_ch07-p2-sub(sub-txt))])

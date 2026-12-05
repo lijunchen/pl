@@ -3,7 +3,7 @@
 // 第 9 章第 1 部分（9.1–9.2 节，PDF pp. 475–494 / 原书 pp. 449–468）矢量插图。
 
 #let _ch09-p1-mono(s) = text(font: "DejaVu Sans Mono", size: 7.4pt, s)
-#let _ch09-p1-zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch09-p1-zh(s) = text(font: "SimHei", size: 8.2pt, s)
 #let _ch09-p1-lbl(s) = text(size: 8.2pt, s)
 
 // 圆角代码基本块（cx, cy 为矩形中心；label 置于矩形左侧顶端对齐）。
@@ -293,7 +293,7 @@
 // ---------------------------------------------------------------------------
 #let ch09-p2-fig-9-8 = diagram(464, 258, width: 98%, {
   let code(x, y, body) = label(x, y, text(size: 8.0pt, body))
-  let cap(x, y, body) = label(x, y, text(font: "Noto Sans CJK SC", size: 8.2pt, body))
+  let cap(x, y, body) = label(x, y, text(font: "SimHei", size: 8.2pt, body))
 
   // ===== (a) 原始代码片段 =====
   // 灰色到达定值弧线（先绘制置于底层）
@@ -613,7 +613,7 @@
 // 第 9 章第 3 部分（9.3.4–9.3.6 节，PDF pp. 506–523）矢量插图。
 
 #let _ch09-p3-tm(s) = text(font: "DejaVu Sans Mono", size: 7.8pt, s)
-#let _ch09-p3-zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch09-p3-zh(s) = text(font: "SimHei", size: 8.2pt, s)
 #let _ch09-p3-sz(s, size: 7.8pt) = text(size: size, s)
 
 // 圆角折线箭头（经过多个拐点，内拐点用二次贝塞尔平滑圆角，末段带箭头）。
@@ -1360,7 +1360,7 @@
 // 第 9 章第 4 部分（9.4–9.6 节与习题，PDF pp. 524–542 / 原书 pp. 498–516）矢量插图。
 
 #let _ch09-p4-tm(s) = text(font: "DejaVu Sans Mono", size: 7.4pt, s)
-#let _ch09-p4-zh(s) = text(font: "Noto Sans CJK SC", size: 8.2pt, s)
+#let _ch09-p4-zh(s) = text(font: "SimHei", size: 8.2pt, s)
 #let _ch09-p4-lbl(s, size: 8.0pt) = text(size: size, s)
 
 // 圆角折线箭头（经过多个拐点，内拐点用二次贝塞尔平滑圆角，末段带箭头）。

@@ -1090,7 +1090,7 @@ for (i=0;i<n;i++) {
       [], [], [`ADD`], [`.L1X`], [`A3, B3, A3`], [`; c = ca + cb`],
     )
     #v(0.35em)
-    #text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 9.5pt)[(a) 示例的 TMS320C6x 汇编代码]
+    #text(font: ("New Computer Modern", "SimSun"), size: 9.5pt)[(a) 示例的 TMS320C6x 汇编代码]
   ],
   [
     #figs.ch12-p2-fig-12-17-b

@@ -1,6 +1,6 @@
 #heading(level: 1, numbering: none)[参考文献]
 
-#set text(lang: "en", hyphenate: true, font: ("New Computer Modern", "Noto Serif CJK SC"))
+#set text(lang: "en", hyphenate: true, font: ("New Computer Modern", "SimSun"))
 #set par(first-line-indent: 0pt, justify: false)
 #set enum(numbering: "[1]", body-indent: 0.55em, spacing: 0.5em)
 

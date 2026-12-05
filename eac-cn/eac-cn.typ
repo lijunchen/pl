@@ -1,4 +1,4 @@
-#import "common.typ": upright-han, heiti-font, cjk-text, song-weight
+#import "common.typ": upright-han, heiti-font
 // 编译器设计（第 3 版）— Keith D. Cooper & Linda Torczon, Engineering a Compiler, 3rd ed. (Morgan Kaufmann / Elsevier, 2023) 的简体中文译稿。
 
 #set document(title: "编译器设计（第 3 版）", author: "Keith D. Cooper、Linda Torczon")
@@ -14,11 +14,11 @@
     block(width: 100%, stroke: (bottom: 0.4pt + luma(60%)), inset: (bottom: 3pt),
       align(if calc.even(p) { left } else { right }, prev.last().body))
   })
-#set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), "Noto Serif CJK SC"), size: 10.5pt, lang: "zh", region: "cn", hyphenate: false)
+#set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), "SimSun"), size: 10.5pt, lang: "zh", region: "cn", hyphenate: false)
 #set smartquote(enabled: false)
 #set par(justify: true, leading: 0.8em, spacing: 1.1em)
 // 公式中的汉字用正文宋体，而非由系统随意回退到其他中文字体。
-#show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
+#show math.equation: set text(font: ("New Computer Modern Math", "SimSun"))
 // 西文中的撇号保留西文字体（如 Thompson’s、compiler’s）。
 #show regex("[A-Za-z]’|’[A-Za-z0-9]"): set text(font: "New Computer Modern")
 #set raw(theme: none)
@@ -28,7 +28,6 @@
   inset: 0.65em, fill: luma(97%), radius: 2pt, align(left, listing),
 )
 #show figure.caption: set text(size: 0.9em)
-#show cjk-text: song-weight
 #show emph: upright-han
 #show strong: upright-han.with(weight: 400)
 #show heading: set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), heiti-font))

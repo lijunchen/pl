@@ -1,4 +1,4 @@
-#import "common.typ": upright-han, heiti-font, cjk-text, song-weight
+#import "common.typ": upright-han, heiti-font
 // Oleg 文集 — Oleg Kiselyov 发表在 okmij.org 上的若干文章的简体中文译稿。
 
 #set document(title: "Oleg 文集", author: "Oleg Kiselyov")
@@ -14,11 +14,11 @@
     block(width: 100%, stroke: (bottom: 0.4pt + luma(60%)), inset: (bottom: 3pt),
       align(if calc.even(p) { left } else { right }, prev.last().body))
   })
-#set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), "Noto Serif CJK SC"), size: 10.5pt, lang: "zh", region: "cn", hyphenate: false)
+#set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), "SimSun"), size: 10.5pt, lang: "zh", region: "cn", hyphenate: false)
 #set smartquote(enabled: false)
 #set par(justify: true, leading: 0.8em, spacing: 1.1em)
 // 公式中的汉字用正文宋体，而非由系统随意回退到其他中文字体。
-#show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
+#show math.equation: set text(font: ("New Computer Modern Math", "SimSun"))
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.88em, ligatures: false)
 // 含中文注释的代码块全用 Noto Sans Mono CJK SC：它的西文字宽恰为汉字的一半，注释的结尾才能对齐。
 #show raw.where(block: true): it => {
@@ -30,7 +30,6 @@
 )
 // 西文里的撇号和破折号（如 Int’l、Software—Practice）仍用西文字体，不随中文标点改用全角字形。
 #show regex("[A-Za-z]’|’[A-Za-z0-9]|[A-Za-z]—[A-Za-z]"): set text(font: "New Computer Modern")
-#show cjk-text: song-weight
 #show emph: upright-han
 #show strong: upright-han.with(weight: 400)
 #show heading: set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), heiti-font))
