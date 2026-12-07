@@ -95,17 +95,19 @@
 
 // 推导树。infer(结论, 前提…, name: 规则名)；前提可以是公式，也可以是嵌套的 infer。
 // 规则名写在横线右侧。整棵树用 derivation(...) 包起来居中排出（HTML 版排成一幅 SVG）。
-#let infer(conclusion, ..premises, name: none) = context {
+// 横线用 grid.hline 画出，其长度自动等于上下两行中较宽者所定的列宽，无需测量，
+// 因而多层嵌套的推导树也只排版一次。
+#let infer(conclusion, ..premises, name: none) = {
   let prem = premises.pos()
-  let top = if prem.len() == 0 { [] } else {
+  let top = if prem.len() == 0 { box(height: 0.4em) } else {
     grid(columns: prem.len(), column-gutter: 1.8em, align: bottom, ..prem)
   }
-  let width = calc.max(measure(top).width, measure(conclusion).width)
-  let label = if name == none { [] } else { text(size: 0.85em, name) }
-  box(grid(columns: 2, column-gutter: 0.35em, row-gutter: 2.5pt, align: (center + bottom, left + horizon),
+  let label = if name == none { [] } else { move(dy: -0.62em, text(size: 0.85em, name)) }
+  box(grid(columns: 2, column-gutter: 0.35em, align: (center + bottom, left),
+    inset: (x: 0pt, y: 1.6pt),
     top, [],
-    line(length: width, stroke: 0.5pt), label,
-    conclusion, [],
+    grid.hline(y: 1, end: 1, stroke: 0.5pt),
+    conclusion, box(height: 0pt, label),
   ))
 }
 

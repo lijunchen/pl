@@ -706,10 +706,10 @@ $ "let" f = fix f . (lambda rho_1, dots, rho_k, rho' . (lambda x . t_1) at rho')
 
 其中
 
-$ t_14 &= (lambda x . t_1) at rho' & T_14 &= (T -> ef(phi_1, T_1), rho') \
-  t_13 &= (lambda rho_1, dots, rho_k, rho' . t_14) at rho & T_13 &= (Pi rho_1, dots, rho_k, rho' . ef(rho', T_14), rho) \
-  & & T_12 &= forall epsilon_1 . dots forall epsilon_n . T_13 \
-  t_11 &= fix f . t_13 & T_11 &= forall X_1 . dots forall X_m . T_12. $
+$ t_14 &= (lambda x . t_1) at rho' & quad quad T_14 &= (T -> ef(phi_1, T_1), rho') \
+  t_13 &= (lambda rho_1, dots, rho_k, rho' . t_14) at rho & quad quad T_13 &= (Pi rho_1, dots, rho_k, rho' . ef(rho', T_14), rho) \
+  & & quad quad T_12 &= forall epsilon_1 . dots forall epsilon_n . T_13 \
+  t_11 &= fix f . t_13 & quad quad T_11 &= forall X_1 . dots forall X_m . T_12. $
 
 与 let 多态通常的做法一样，每当 $t_2$ 中提到 $f$ 时，它的类型方案都必须立即完全实例化。这一原则被推广到效应抽象和区域抽象：每当 $t_2$ 或 $t_1$ 中提到 $f$ 时，它们也都必须完全实例化（对区域抽象而言则是被应用）。因此，原来的 TT 类型系统一般不允许表达式具有类型 $(Pi rho . ef(phi, T), p)$；特别地，区域抽象不能作为参数传给函数，也不能从函数中返回。
 
