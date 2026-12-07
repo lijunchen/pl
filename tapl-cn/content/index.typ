@@ -1774,7 +1774,7 @@ row kind　#link(<tapl-29-1>)[§29.1]
 
 推理规则（rule, inference）　#link(<tapl-3-2>)[§3.2]
 
-规则模式（rule schema）　#link(<tapl-3-2>)[§3.2]
+规则模板（rule schema）　#link(<tapl-3-2>)[§3.2]
 
 规则名称（rules）
 
