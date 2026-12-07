@@ -126,7 +126,7 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 
 下面是一个重要结果的例子，它对于（受限的）推导 $emptyset tr v : tau$ 很容易证明，而对于（不受限的）推导 $emptyset tack v : tau$ 要难证明得多。
 
-#question(name: "规范单例形式——受限版")[
+#question(name: "典范单例形式——受限版")[
   证明：若 $emptyset tr v : S(v' : tau)$，则 $v = v'$。
 
   #ppf[由反演：在形如 $S(v' : tau)$ 的目标上唯一适用的受限规则是 #rule-name("R-Singleton")，所以我们有 $v = v'$。]
@@ -155,11 +155,11 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 
 *推论 2.1.6（受限的反演）*　若判断 $Delta tack v : tau$ 可证，则它有一个根不是规则 #rule-name("Instance") 的推导。
 
-#question(name: "规范单例形式")[
+#question(name: "典范单例形式")[
   证明：若 $emptyset tack v : S(v' : tau)$，则 $v = v'$。
 
   #ppf[证明这个结果有两种稍有不同的方法。
-    + 我们可以使用引理问题 2（规范单例形式——受限版）。这需要一个（受限的）推导 $emptyset tr v : S(v' : tau)$，我们由假设通过问题 4（去除限制）得到它。
+    + 我们可以使用引理问题 2（典范单例形式——受限版）。这需要一个（受限的）推导 $emptyset tr v : S(v' : tau)$，我们由假设通过问题 4（去除限制）得到它。
     + 我们可以借助推论 2.1.6（受限的反演）通过反演直接证明，这更接近于本文其余部分中这类结果的证明方式。形如 $emptyset tack v : S(v' : tau)$ 的判断的根上的规则不可能是 #rule-name("Var") 或 #rule-name("App")（它们不能用于闭值），不可能是 #rule-name("Lam") 或 #rule-name("Forall")（它们产生不相容的类型），由推论 2.1.6（受限的反演）也不可能是 #rule-name("Instance")，因此它必定是 #rule-name("Singleton")，结果是直接的。]
 ]
 
@@ -168,7 +168,7 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 #question(name: "恒等")[
   证明：若 $emptyset tack f : forall alpha. alpha -> alpha$、$emptyset tack v : tau$ 且 $f space v rds v'$，则 $v' = v$。
 
-  #ppf[把 $f : forall alpha. alpha -> alpha$ 在类型 $alpha := tau$ 上实例化，我们有 $f : tau -> tau$，我们还有 $emptyset tack v : tau$，所以我们有 $emptyset tack f space v : tau$。把它在 $alpha := S(v : tau)$ 上实例化，我们有 $emptyset tack f : S(v : tau) -> S(v : tau)$，并且我们还有 $emptyset tack v : S(v : tau)$，所以我们有 $emptyset tack f space v : S(v : tau)$。由主体归约，我们有 $emptyset tack v' : S(v : tau)$。因此，由问题 5（规范单例形式），我们有 $v' = v$。]
+  #ppf[把 $f : forall alpha. alpha -> alpha$ 在类型 $alpha := tau$ 上实例化，我们有 $f : tau -> tau$，我们还有 $emptyset tack v : tau$，所以我们有 $emptyset tack f space v : tau$。把它在 $alpha := S(v : tau)$ 上实例化，我们有 $emptyset tack f : S(v : tau) -> S(v : tau)$，并且我们还有 $emptyset tack v : S(v : tau)$，所以我们有 $emptyset tack f space v : S(v : tau)$。由主体归约，我们有 $emptyset tack v' : S(v : tau)$。因此，由问题 5（典范单例形式），我们有 $v' = v$。]
 ]
 
 #question(name: "交换")[
@@ -176,9 +176,9 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 
   证明：若 $emptyset tack f : forall alpha beta. alpha times beta -> beta times alpha$、$emptyset tack v_1 : tau_1$、$emptyset tack v_2 : tau_2$ 且 $f space (v_1, v_2) rds v'$，则 $v' = (v_2, v_1)$。
 
-  #ppf[我们首先指出积类型的一个规范性结果：若 $emptyset tack v : tau_1 times tau_2$，则 $v = v_1 times v_2$，其中 $v_1, v_2$ 满足 $emptyset tack v_1 : tau_1$ 和 $emptyset tack v_2 : tau_2$。
+  #ppf[我们首先指出积类型的一个典范性结果：若 $emptyset tack v : tau_1 times tau_2$，则 $v = v_1 times v_2$，其中 $v_1, v_2$ 满足 $emptyset tack v_1 : tau_1$ 和 $emptyset tack v_2 : tau_2$。
 
-    在类型 $alpha := S(v_1 : tau_1)$ 和 $beta := S(v_2 : tau_2)$ 上实例化 $f$，我们有 $emptyset tack f space (v_1, v_2) : S(v_2 : tau_2) times S(v_1 : tau_1)$。由积类型的规范性，$v'$ 必定形如 $(v'_2, v'_1)$，其中 $v'_2 : S(v_2 : tau_2)$ 且 $v'_1 : S(v_1 : tau_1)$。由问题 5（规范单例形式），我们有 $v'_1 = v_1$ 和 $v'_2 = v_2$，所以 $v' = (v_2, v_1)$。]
+    在类型 $alpha := S(v_1 : tau_1)$ 和 $beta := S(v_2 : tau_2)$ 上实例化 $f$，我们有 $emptyset tack f space (v_1, v_2) : S(v_2 : tau_2) times S(v_1 : tau_1)$。由积类型的典范性，$v'$ 必定形如 $(v'_2, v'_1)$，其中 $v'_2 : S(v_2 : tau_2)$ 且 $v'_1 : S(v_1 : tau_1)$。由问题 5（典范单例形式），我们有 $v'_1 = v_1$ 和 $v'_2 = v_2$，所以 $v' = (v_2, v_1)$。]
 ]
 
 === 多重结果
@@ -190,8 +190,8 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 )
 注：有了这些新的定型规则，推论 2.1.6（受限的反演）的结果仍然成立。如果我们用并的定型规则扩展受限系统，重新证明它是容易的。我们建议直接承认这个稍加扩展的结果。
 
-#question(name: "规范并形式")[
-  按照问题 5（规范单例形式）的精神，为并类型陈述并证明一个规范性结果。
+#question(name: "典范并形式")[
+  按照问题 5（典范单例形式）的精神，为并类型陈述并证明一个典范性结果。
 
   #ppf[我们证明：若 $emptyset tack v : tau_1 or tau_2$，则对某个 $i in {1, 2}$，我们有 $emptyset tack v : tau_i$。
 
@@ -203,7 +203,7 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 #question(name: "布尔")[
   证明：若 $emptyset tack f : forall alpha. alpha -> alpha -> alpha$、$emptyset tack v_1 : tau$、$emptyset tack v_2 : tau$ 且 $f space v_1 space v_2 rds v'$，则 $v' = v_1$ 或 $v' = v_2$。
 
-  #ppf[我们在类型 $alpha := S(v_1 : tau) or S(v_2 : tau)$ 上实例化 $f$；由主体归约，我们有 $emptyset tack v' : S(v_1 : tau) or S(v_2 : tau)$。由问题 8（规范并形式），再由问题 5（规范单例形式），我们得出 $v' = v_1$ 或 $v' = v_2$。]
+  #ppf[我们在类型 $alpha := S(v_1 : tau) or S(v_2 : tau)$ 上实例化 $f$；由主体归约，我们有 $emptyset tack v' : S(v_1 : tau) or S(v_2 : tau)$。由问题 8（典范并形式），再由问题 5（典范单例形式），我们得出 $v' = v_1$ 或 $v' = v_2$。]
 ]
 
 === 结论

@@ -201,7 +201,7 @@ $arrow(beta)$ 中某个未知类型 $beta$ 而尚不能构建。
 
 如上所述，$arrow(P)$ 与类声明 $H_KK$ 的定型上下文无关。要看清这一点，设类 $KK'$ 是 #sf[K] 的直接超类，使得创建字典 $KK space alpha$ 需要存在字典 $KK' space alpha$；那么，实例声明 $KK space GG$（其中 #sf[G] 是零元的）不需要以类型为 $KK' space GG$ 的字典为参数：要么这样的字典已经可以构建，实例定义无须把它作为参数；要么它永远无法构建——由于实例定义是递归定义的，所有实例都已可见——此时程序必须被拒绝。
 
-我们把定型上下文 $KK_1 space alpha_1, dots KK_k space alpha_k$ 限制为_规范的_#anchor("mh-canonical-context")，定义为满足以下两个条件：(1) $alpha_i$ 是 $arrow(beta)$ 中的某个
+我们把定型上下文 $KK_1 space alpha_1, dots KK_k space alpha_k$ 限制为_典范的_#anchor("mh-canonical-context")，定义为满足以下两个条件：(1) $alpha_i$ 是 $arrow(beta)$ 中的某个
 $beta_j$；(2) 若两个不同位置 $i$ 和 $j$ 上的 $KK_i$ 和 $KK_j$ 相关，_即_ $KK_i prec KK_j$ 或 $KK_j prec KK_i$ 或 $KK_i = KK_j$，则 $alpha_i$ 和 $alpha_j$ 不同。后一个条件避免了例如在 $KK_i prec KK_j$ 时同时有两个字典 $KK_i space beta$ 和 $KK_j space beta$ 的情况，因为前者已包含在后者之中。
 
 实例声明 $h$ 的 elaboration 结果是一个三元组 $(z_h, N^h, sigma_h)$，其中 $z_h$ 是一个标识符，用于引用展开后的体 $N^h$，其类型为
@@ -259,8 +259,8 @@ $
 $ q ::= u | z | q space tau | q space q $
 变量 $u$ 和 $z$ 只是变量 $x$ 的特例。变量 $u$ 用于方法（以及访问子字典），而变量 $z$ 用于字典参数和类实例，_即_字典或构建字典的函数。
 
-表达式的 elaboration 规则见#ref(<fig-mh-elab>)。其中大多数规则只是把子表达式的 elaboration 包装起来。在规则 #rule-name("Let") 中，我们要求 $sigma$ 是规范的，_即_具有形式
-$forall arrow(alpha). arrow(P) => T$，其中 $arrow(P)$ 为空或满足#pref("mh-canonical-context")的规范性条件。规则 #rule-name("App") 和 #rule-name("Abs") 不适用于类型为 $sigma$ 的被重载表达式，而只适用于类型为 $tau$ 的简单表达式。
+表达式的 elaboration 规则见#ref(<fig-mh-elab>)。其中大多数规则只是把子表达式的 elaboration 包装起来。在规则 #rule-name("Let") 中，我们要求 $sigma$ 是典范的，_即_具有形式
+$forall arrow(alpha). arrow(P) => T$，其中 $arrow(P)$ 为空或满足#pref("mh-canonical-context")的典范性条件。规则 #rule-name("App") 和 #rule-name("Abs") 不适用于类型为 $sigma$ 的被重载表达式，而只适用于类型为 $tau$ 的简单表达式。
 
 值得关注的规则是重载表达式的 elaboration 规则，特别是补出源程序中省略的字典抽象（规则 #rule-name("OAbs")）和字典应用（规则 #rule-name("OApp")）的规则。规则
 #rule-name("OAbs") 按期望类型的要求，把字典抽象压入上下文 $Gamma$。相反，规则 #rule-name("OApp") 寻找一个合适的构建字典的函数，并把它应用于所需的子字典。
@@ -414,7 +414,7 @@ $ C ::= dots | KK space tau $
 )
 我们用蕴涵来推理类成员约束。对每个类声明 $sans("class") KK_1 space alpha, dots KK_n space alpha => KK space alpha space {rho}$，我们有：
 #tagged([*(K1)*], $KK space alpha forces KK_1 space alpha and dots KK_n space alpha$)
-借助这条规则，可以把任意简单约束集化为规范的约束集。
+借助这条规则，可以把任意简单约束集化为典范的约束集。
 
 #proof[
   设 $phi tack KK space alpha$，_即_由规则 #rule-name("Instance")，对某个字典 $q$ 有 $Gamma_(arrow(H) arrow(h)) tack q : KK space (phi alpha)$。由 $Gamma_(arrow(H) arrow(h))$ 中的类声明，我们知道 $KK space alpha$ 是一个记录类型定义，包含类型为 $KK_i space alpha$ 的字段 $u_(KK_i)^KK$。因此，字典值 $q$ 包含类型为 $KK_i space (phi alpha)$ 的字段值。所以，对所有 $1..n$ 中的 $i$ 有 $phi tack KK_i space alpha$，这蕴涵

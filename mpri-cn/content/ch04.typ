@@ -1260,7 +1260,7 @@ $italic(x)sans("ML")$ 中的一个项 $M_2$，它可由 $N_2$ 经零步或多步
 
 $beta$-归约步骤可以发生在任何求值上下文中，并且是两种形式之一。如果它是普通的 $beta$-归约：
 $ (lambda x : tau. Q) space V --> [x |-> V] Q $
-归约后的项仍属于 $italic(x)sans("ML")$，因为 $x$ 绑定的是一个单态类型，在 $Q$ 中的每次出现都不带类型实参。#footnote[译注　原书此处写作 $italic(e)sans("ML")$，但要证的是规范形子集 $italic(x)sans("ML")$ 在这一步下保持封闭。原文还说 $x$ 在 $M$ 中的出现，按上式应为 $Q$。]然而，如果它是一个 let-归约
+归约后的项仍属于 $italic(x)sans("ML")$，因为 $x$ 绑定的是一个单态类型，在 $Q$ 中的每次出现都不带类型实参。#footnote[译注　原书此处写作 $italic(e)sans("ML")$，但要证的是正规形子集 $italic(x)sans("ML")$ 在这一步下保持封闭。原文还说 $x$ 在 $M$ 中的出现，按上式应为 $Q$。]然而，如果它是一个 let-归约
 $ sans("let") x : forall arrow(alpha). tau = V sans("in") Q --> [x |-> V] Q $
 那么 $Q$ 中 $x$ 的出现（形如 $x space arrow(tau)$）就变成 $V space arrow(tau)$，并可能含有 $iota$-可约式——而这在
 $italic(x)sans("ML")$ 中是不允许的。幸运的是，$V$ 必定具有形式 $Lambda arrow(alpha). V'$，其中 $arrow(alpha)$ 的元数等于 $arrow(tau)$ 的元数。因此，我们可以立即执行一系列 $iota$-归约，把项带回 $italic(x)sans("ML")$ 中并处于
