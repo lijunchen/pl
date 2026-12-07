@@ -130,7 +130,7 @@ constraint-based typing	基于约束的定型
 constraint-based typing rule	基于约束的定型规则	
 constructive logic	构造逻辑	
 constructive type theory	构造类型论	
-constructor	构造子	
+constructor	构造子	面向对象语言中的 constructor：TAPL 译作构造器，其余各书讲 C++/Java 时译作构造函数
 constructor class	构造子类	
 context	上下文	
 context-free grammar	上下文无关文法	
@@ -354,7 +354,7 @@ kind		保留英文；kinding 同
 kinding		保留英文
 Knaster-Tarski fixed point theorem	Knaster–Tarski 不动点定理	
 known function	已知函数	
-label	标签	
+label	标签	含代码中作分支目标的 label
 lambda cube	λ 立方体	
 lambda-term	λ 项	
 large kind		保留英文
@@ -370,7 +370,7 @@ left factoring	提取左公因子
 left recursion	左递归	
 let binding	let 绑定	
 let-directional typing		保留英文
-let-normal form	let-正规形	
+let-normal form	let 正规形	
 let-polymorphism	let 多态	
 level (of a type)	层级	OCaml 类型检查器中标识类型变量所属 let 区域的整数；Rémy 称为 rank
 lexeme	词素	
@@ -453,6 +453,7 @@ nested algebraic data type	嵌套代数数据类型
 nested induction	嵌套归纳	
 nominal type system	名义类型系统	
 non-expansive term		保留英文
+node	节点	不作结点
 nondeterministic finite automaton	非确定有限自动机	
 nonterminal symbol	非终结符	
 normal form	正规形	
@@ -588,7 +589,7 @@ reverse postorder	逆后序
 rewriting	重写	
 rigid	刚性的	
 row variable	行变量	
-rule schema	规则模式	
+rule schema	规则模板	
 run-time code generation	运行时代码生成	
 run-time error	运行时错误	
 run-time monitoring	运行时监控	
