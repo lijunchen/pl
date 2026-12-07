@@ -1060,6 +1060,11 @@ for (i=0;i<n;i++) {
   gutter: 0.8em,
   align: bottom + center,
   [
+    #let kernel-sep = context if target() == "html" {
+      html.elem("hr", attrs: (class: "eac-dashed-rule"))
+    } else {
+      line(length: 100%, stroke: (thickness: 0.65pt, dash: (2.2pt, 1.8pt)))
+    }
     #set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 7.4pt)
     #table(
       columns: (auto, auto, auto, auto, auto, auto),
@@ -1077,7 +1082,7 @@ for (i=0;i<n;i++) {
       [`||`], [], [`ZERO`], [`.L2`], [`B3`], [`; 将 B 侧累加器清零`],
       [`||`], [], [`ZERO`], [`.D1`], [`A1`], [`; 将 A 侧加载值清零`],
       [`||`], [], [`ZERO`], [`.D2`], [`B1`], [`; 将 B 侧加载值清零`],
-      table.cell(colspan: 6, inset: (x: 0pt, y: 2.5pt), line(length: 100%, stroke: (thickness: 0.65pt, dash: (2.2pt, 1.8pt)))),
+      table.cell(colspan: 6, inset: (x: 0pt, y: 2.5pt), kernel-sep),
       [`LOOP:`], [], [`LDW`], [`.D1`], [`*A4++, A1`], [`; 加载 a[i] 与 a[i+1]`],
       [`||`], [], [`LDW`], [`.D2`], [`*B4++, B1`], [`; 加载 b[i] 与 b[i+1]`],
       [`||`], [], [`MPY`], [`.M1X`], [`A1, B1, A2`], [`; a[i] * b[i]`],
@@ -1086,7 +1091,7 @@ for (i=0;i<n;i++) {
       [`||`], [], [`ADD`], [`.L2`], [`B2, B3, B3`], [`; cb += a[i+1] * b[i+1]`],
       [`||`], [`[B0]`], [`SUB`], [`.S2`], [`B0, 1, B0`], [`; 递减循环计数器`],
       [`||`], [`[B0]`], [`B`], [`.S1`], [`LOOP`], [`; 跳转到循环`],
-      table.cell(colspan: 6, inset: (x: 0pt, y: 2.5pt), line(length: 100%, stroke: (thickness: 0.65pt, dash: (2.2pt, 1.8pt)))),
+      table.cell(colspan: 6, inset: (x: 0pt, y: 2.5pt), kernel-sep),
       [], [], [`ADD`], [`.L1X`], [`A3, B3, A3`], [`; c = ca + cb`],
     )
     #v(0.35em)

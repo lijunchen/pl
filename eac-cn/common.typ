@@ -236,16 +236,21 @@
 }
 
 // 多栏并排图面板（用于 (a) / (b) 等子图）。
-#let panels(cols: 2, ..items) = context {
+#let panels(cols: 2, widths: none, ..items) = context {
   if target() == "html" {
+    let style = if widths != none {
+      "--grid-cols:" + widths.map(w => "minmax(0, " + str(w) + "fr)").join(" ")
+    } else {
+      "--cols:" + str(cols)
+    }
     html.elem(
       "div",
-      attrs: (class: "eac-panels", style: "--cols:" + str(cols)),
+      attrs: (class: "eac-panels", style: style),
       items.pos().map(p => html.elem("div", attrs: (class: "eac-panel"), p)).join(),
     )
   } else {
     grid(
-      columns: (1fr,) * cols,
+      columns: if widths != none { widths.map(w => w * 1fr) } else { (1fr,) * cols },
       gutter: 1em,
       align: bottom + center,
       ..items.pos(),

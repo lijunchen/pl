@@ -427,8 +427,23 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .eac-term { border-inline-start-color: var(--type); }
 .eac-margin-head { margin: 0 0 .2em !important; color: var(--type); font-size: .96em; }
 .eac-margin > :last-child { margin-bottom: 0; }
-.eac-mfig .tapl-figure { width: min(100%, 24rem); margin: .4em auto; }
+.eac-margin .eac-figure { margin: .5em auto; font-size: .96rem; }
 .eac-mfig pre { margin: .4em auto; max-width: 28rem; }
+
+.sl-markdown-content .eac-figure {
+  margin: 1.2em auto;
+  max-width: 100%;
+  font-size: 1.03125rem;
+}
+.sl-markdown-content .eac-figure > svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto !important;
+}
+@media (prefers-color-scheme: dark) {
+  .eac-figure > svg { filter: invert(.9) hue-rotate(180deg); }
+}
 
 .eac-digression {
   margin: 1.6em 0; padding: .85em 1.2em;
@@ -455,7 +470,7 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .eac-review > :last-child { margin-bottom: 0; }
 
 .eac-algo {
-  margin: 1.2em 0; padding: .75em 1.05em; overflow-x: auto;
+  margin: 1.2em 0; padding: .75em 1.05em; overflow-x: auto; text-align: left;
   background: var(--raised); border: 1px solid var(--line);
   border-inline-start: 3px solid var(--rule); border-radius: 0 4px 4px 0;
   font-size: .94em; line-height: 1.75;
@@ -464,11 +479,15 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .eac-algo .algo-gap { height: .45em; }
 
 .eac-panels {
-  display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(min-content, 1fr));
+  display: grid;
+  grid-template-columns: var(--grid-cols, repeat(var(--cols, 2), minmax(0, 1fr)));
   gap: 1rem 1.5rem; align-items: start; margin: .8em 0; overflow-x: auto;
 }
 .eac-panel { min-width: 0; text-align: center; }
 .eac-panel pre { text-align: left; margin: .2em 0 .4em; }
+.sl-markdown-content .eac-panel table { text-align: left; width: fit-content; max-width: 100%; margin: .2em auto .4em; }
+.eac-panel .eac-figure { margin: .4em auto; }
+.sl-markdown-content hr.eac-dashed-rule { border-top: 1.5px dashed var(--muted); margin: .25em 0; }
 @media (max-width: 45em) {
   .eac-panels { grid-template-columns: 1fr; }
 }

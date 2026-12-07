@@ -1043,6 +1043,7 @@ $phi$ 函数可以有任意多个操作数。要把 SSA 形式纳入三地址 IR
 #b[栈模型]　值的主要居所在内存中。编译器用显式的操作（如 `push` 和 `pop`）把活跃的值压栈或出栈。基于栈的 IR 和 ISA 通常还有重排栈元素的操作（如 `swap`）。
 
 #eac-fig("4.8", [不同内存模型下的三操作数加法。], [
+  #let vcenter(body) = context if target() == "html" { body } else { box(height: 5.4em, align(horizon, body)) }
   #set text(size: 0.88em)
   #grid(
     columns: (auto, auto, auto),
@@ -1069,12 +1070,12 @@ $phi$ 函数可以有任意多个操作数。要把 SSA 形式纳入三地址 IR
       (a) 内存到内存模型
     ],
     [
-      #box(height: 5.4em, align(horizon, [`add` $"vr"_a, "vr"_b arrow.r.double "vr"_c$]))
+      #vcenter([`add` $"vr"_a, "vr"_b arrow.r.double "vr"_c$])
       #v(0.5em)
       (b) 寄存器到寄存器模型
     ],
     [
-      #box(height: 5.4em, align(horizon, table(
+      #vcenter(table(
         columns: (auto, auto, auto),
         align: (left, center, left),
         stroke: none,
@@ -1083,7 +1084,7 @@ $phi$ 函数可以有任意多个操作数。要把 SSA 形式纳入三地址 IR
         [`push @a`], [], [],
         [`add`], [], [],
         [`pop`], [$arrow.r.double$], [`@c`],
-      )))
+      ))
       #v(0.5em)
       (c) 栈模型
     ],

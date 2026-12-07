@@ -195,6 +195,34 @@ CWC_ENTRY = """#import "style.typ": web
 """
 # CwC and the Oleg essays keep syntax highlighting for their SML, OCaml and Haskell listings.
 CODE_ENTRY = CWC_ENTRY.replace("#set raw(theme: none)\n", "")
+# EaC uses Typst grids for multi-panel figures and side-by-side comparisons; render them as
+# responsive CSS grids rather than unbounded SVG frames (where fr tracks collapse to 0pt).
+EAC_ENTRY = """#import "style.typ": web
+#show: web
+#set raw(theme: none)
+#show grid: it => context {
+  if target() != "html" { return it }
+  let cols = if type(it.columns) == int { (auto,) * it.columns } else if type(it.columns) == array { it.columns } else { (it.columns,) }
+  let all-auto = cols.all(c => c == auto)
+  let tpl = cols.map(c => {
+    if c == auto { "auto" }
+    else if type(c) == fraction { "minmax(0, " + str(c / 1fr) + "fr)" }
+    else { "minmax(0, 1fr)" }
+  }).join(" ")
+  let styles = ("--grid-cols:" + tpl,)
+  if all-auto { styles.push("justify-content:center") }
+  let al = if type(it.align) == alignment { it.align } else { auto }
+  if al != auto {
+    if al.y == horizon { styles.push("align-items:center") }
+    else if al.y == bottom { styles.push("align-items:end") }
+  }
+  html.elem("div", attrs: (class: "eac-panels", style: styles.join(";")), {
+    for cell in it.children {
+      if cell.func() == grid.cell { html.elem("div", attrs: (class: "eac-panel"), cell.body) }
+    }
+  })
+}
+"""
 
 
 def build_cwc(project, output):
@@ -264,7 +292,7 @@ def build_eac(project, output):
         name = Path(path).stem
         name = {"index": "book-index"}.get(name, name)
         entry = project / f"{name}.typ"
-        entry.write_text(f'{CWC_ENTRY}#include "{path}"\n')
+        entry.write_text(f'{EAC_ENTRY}#include "{path}"\n')
         head, body = compile_chapter(entry)
         chapters[name] = body.replace('<section role="doc-endnotes">',
                                       '<section role="doc-endnotes"><h2>注释</h2>')

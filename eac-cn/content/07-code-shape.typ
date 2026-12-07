@@ -536,14 +536,9 @@ IR 可以用#it[静态坐标];（static coordinate）表示词法作用域语言
 
 图 7.5 给出了一个来自 PL/I 的示例。过程 `main` 两次调用 `fee`，面板 (b) 和 (c) 分别展示了这两个调用点对应的内情向量。如果所有数组访问都使用地址多项式的伪零址版本，那么内情向量中保存的将是 `A` 每一维的长度，而不是上界和下界。
 
-#eac-fig("7.5", [内情向量。], [
-  #grid(
-    columns: (2.05fr, 1fr, 1fr),
-    column-gutter: 0.7em,
-    row-gutter: 0.45em,
-    align: (left + bottom, center + bottom, center + bottom),
-    [
-      #set text(size: 0.8em)
+#eac-fig("7.5", [内情向量。], context {
+  let code = [
+    #set text(size: 0.8em)
 ```
 program main;
   begin;
@@ -557,14 +552,39 @@ procedure fee(A)
     ...
   end fee;
 ```
-    ],
-    [#figs.ch07-p1-fig-7-5-b],
-    [#figs.ch07-p1-fig-7-5-c],
-    align(center)[(a) 传递整个数组的 PL/I 代码],
-    align(center)[(b) 第一个调用点的内情向量],
-    align(center)[(c) 第二个调用点的内情向量],
-  )
-])
+  ]
+  if target() == "html" {
+    panels(
+      cols: 3,
+      widths: (2.05, 1, 1),
+      [
+        #code
+        (a) 传递整个数组的 PL/I 代码
+      ],
+      [
+        #figs.ch07-p1-fig-7-5-b
+        (b) 第一个调用点的内情向量
+      ],
+      [
+        #figs.ch07-p1-fig-7-5-c
+        (c) 第二个调用点的内情向量
+      ],
+    )
+  } else {
+    grid(
+      columns: (2.05fr, 1fr, 1fr),
+      column-gutter: 0.7em,
+      row-gutter: 0.45em,
+      align: (left + bottom, center + bottom, center + bottom),
+      code,
+      [#figs.ch07-p1-fig-7-5-b],
+      [#figs.ch07-p1-fig-7-5-c],
+      align(center)[(a) 传递整个数组的 PL/I 代码],
+      align(center)[(b) 第一个调用点的内情向量],
+      align(center)[(c) 第二个调用点的内情向量],
+    )
+  }
+})
 
 为了访问参数数组中的元素，编译器发出的地址多项式与访问局部数组时相同，只是它从内情向量中提取基地址与各维边界值。这样一来，由不同调用点发起的过程激活便可以使用同一段代码去访问各自传入的不同数组。同样的技术也可用于支持动态确定大小并分配的数组——在分配内存时，编译器即可构造好一个供后续引用使用的内情向量。
 

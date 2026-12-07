@@ -8,11 +8,14 @@
 
 #let canvas(w, h, body) = box(width: w * 1pt, height: h * 1pt, body)
 
-// 统一封装：PDF 直接缩放至版心宽度，HTML 则置于有限宽度容器中并输出矢量帧。
+// 统一封装：PDF 直接缩放至版心宽度，HTML 则按原始画布尺寸输出矢量帧。
 #let diagram(w, h, body, width: 92%) = context {
   let pic = canvas(w, h, body)
   if target() == "html" {
-    html.elem("div", attrs: (class: "tapl-figure"), html.frame(box(width: 448pt, fit(width, pic))))
+    html.elem("div", attrs: (class: "eac-figure"), {
+      set text(size: 11pt)
+      html.frame(pic)
+    })
   } else {
     fit(width, pic)
   }
