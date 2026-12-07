@@ -158,7 +158,7 @@ Coquand, Thierry. An analysis of Girard’s paradox. 载于 #emph[IEEE Symposium
 
 Coquand, Thierry. An algorithm for testing conversion in type theory. 载于 G. Huet 和 G. Plotkin 编，#emph[Logical Frameworks]，第 255–279 页。Cambridge University Press，1991 年。
 
-Coquand, Thierry. Pattern matching with dependent types. 载于 #emph[Workshop on Types for Proofs and Programs (TYPES), Båstad, Sweden], 非正式论文集. 见 #link("ftp://ftp.cs.chalmers.se/pub/cs-reports/baastad.92/proc.ps.Z")，1992 年 6 月。
+Coquand, Thierry. Pattern matching with dependent types. 载于 #emph[Workshop on Types for Proofs and Programs (TYPES), Båstad, Sweden]，非正式论文集。见 #link("ftp://ftp.cs.chalmers.se/pub/cs-reports/baastad.92/proc.ps.Z")，1992 年 6 月。
 
 Coquand, Thierry and Gérard Huet. The calculus of constructions. #emph[Information and Computation], 76(2–3):95–120, February/，1988 年 3 月。
 
