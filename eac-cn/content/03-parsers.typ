@@ -1841,7 +1841,7 @@ LR(1) 语法分析器运行时交替执行两类动作：移进与归约。移�
 
 LR(1) 语法分析器在识别句柄与归约之间交替前进。它不断把单词移进栈中，直到到达 DFA 的某个终止状态，然后把句柄归约为其左部的非终结符。归约把一个个句柄识别阶段衔接起来：利用栈中露出的状态所编码的左上下文，在反映刚识别出的非终结符的状态下重新启动句柄识别 DFA。在图 3.19 对 #underline(offset: 1.5pt, tt("(")) #underline(offset: 1.5pt, tt("(")) #underline(offset: 1.5pt, tt(")")) #underline(offset: 1.5pt, tt(")")) #underline(offset: 1.5pt, tt("(")) #underline(offset: 1.5pt, tt(")")) 的分析中，语法分析器为第一个 #underline(offset: 1.5pt, tt("(")) 压栈的状态，与在另一个 #underline(offset: 1.5pt, tt("(")) 之后读入 #underline(offset: 1.5pt, tt("(")) 时压栈的状态不同；正是这些压栈的状态使它能找出正确的句柄。
 
-这个句柄识别 DFA 直接编码在 #it[Action] 表和 #it[Goto] 表中。每条深色边对应一个移进动作；例如 $italic("Action")\[1, underline(mono("(")) \]$ 中的 `shift 3`，在 DFA 中就是一条从 $sans("CC")_1$ 到 $sans("CC")_3$、标号为 #underline(offset: 1.5pt, tt("(")) 的边。每条灰色边对应归约之后的一次转移：若 $i$ 是露出的状态且 $italic("Goto")\[i, x\] = j$，DFA 中就有一条从 $sans("CC")_i$ 到 $sans("CC")_j$、标号为非终结符 $x$ 的灰色边。因此，图 3.27 中的 DFA 可以直接从图 3.17(b) 的 #it[Action] 表与 #it[Goto] 表中读出来。
+这个句柄识别 DFA 直接编码在 #it[Action] 表和 #it[Goto] 表中。每条深色边对应一个移进动作；例如 $italic("Action")\[1, underline(mono("(")) \]$ 中的 `shift 3`，在 DFA 中就是一条从 $sans("CC")_1$ 到 $sans("CC")_3$、标签为 #underline(offset: 1.5pt, tt("(")) 的边。每条灰色边对应归约之后的一次转移：若 $i$ 是露出的状态且 $italic("Goto")\[i, x\] = j$，DFA 中就有一条从 $sans("CC")_i$ 到 $sans("CC")_j$、标签为非终结符 $x$ 的灰色边。因此，图 3.27 中的 DFA 可以直接从图 3.17(b) 的 #it[Action] 表与 #it[Goto] 表中读出来。
 
 === 3.4.3　构表中的错误
 
