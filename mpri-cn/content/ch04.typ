@@ -590,7 +590,7 @@ $Gamma tack tau_1$ 和 $Gamma tack tau_2$，从而同时跟踪类型的良构性
 在前面的例子中，子类型判断 $Gamma tack tau_1 <= tau_2$ 由包裹上下文 $Lambda arrow(beta). [thin] space arrow(tau)$
 见证。由于这个上下文只由类型抽象和类型应用组成，它只改变放入洞中的项的类型而不改变其行为，因此称为 _retyping context_。更一般地，我们可以允许在表达式外面任意包裹类型抽象和类型应用。与例子中一样，它们永远不改变类型擦除。因此 retyping context 由如下文法定义：
 $ cal(R) ::= [thin] | Lambda alpha. cal(R) | cal(R) space tau $
-（注意这里的 retyping context 可以任意深，这与前面定义的单结点求值上下文 $E$ 不同。）
+（注意这里的 retyping context 可以任意深，这与前面定义的单节点求值上下文 $E$ 不同。）
 
 我们也可以为 retyping context 定义定型判断 $Gamma tack cal(R)[tau_1] : tau_2$：当 $x$ 对 $Gamma$ 和 $cal(R)$ 都新鲜#footnote[译注　原文仅要求“$x$ 不出现在 $cal(R)$ 中”；译文补上了对 $Gamma$ 新鲜的条件，以保证 $Gamma, x : tau_1$ 良构。]时，令此判断等价于 $Gamma, x : tau_1 tack cal(R)[x] : tau_2$。也可以用原始定型规则直接定义这个判断。由定型的组合性可得_若 $Gamma tack M : tau_1$ 且 $Gamma tack cal(R)[tau_1] : tau_2$，则 $Gamma tack cal(R)[M] : tau_2$。_
 

@@ -62,8 +62,8 @@
     [clash], [检测不同构造子被迫相等的冲突，此时约束无解。], [#ref(<gloss-solved-form>, supplement: none)],
     [error propag.；administrative rules], [error propag. 将失败传播到整个约束。三条整理规则 elim dupl.、elim triv.、elim true 分别消去重复项、平凡约束和合取中的 true。], [#ref(<gloss-solved-form>, supplement: none)],
     [principal；principality], [在这里，若其他每个类型重建都是某个重建的特例，就称该重建是 principal。principality 指存在这种最一般结果的性质。], [#ref(<gloss-ground-instance>, supplement: none)、#ref(<gloss-principal>, supplement: none)],
-    [persistent constraint], [求解时保留的约束结点，用来记录源程序的绑定或实例化位置，供之后重建显式类型项。], [#ref(<gloss-principal>, supplement: none)],
-    [resolved；resolved form], [resolved 标记已经处理、为类型重建而保留的结点。从 resolved form 去掉这类结点，就得到等价的 solved form。], [#ref(<gloss-principal>, supplement: none)],
+    [persistent constraint], [求解时保留的约束节点，用来记录源程序的绑定或实例化位置，供之后重建显式类型项。], [#ref(<gloss-principal>, supplement: none)],
+    [resolved；resolved form], [resolved 标记已经处理、为类型重建而保留的节点。从 resolved form 去掉这类节点，就得到等价的 solved form。], [#ref(<gloss-principal>, supplement: none)],
     [MLF], [为部分类型推断设计的 System F 扩展。程序员只需标注被多态使用的函数参数，系统推断其余类型信息。], [#ref(<gloss-mlf>, supplement: none)],
   )
 
