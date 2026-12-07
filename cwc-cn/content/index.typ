@@ -459,7 +459,7 @@
   #entry([`unboxedassign`, 31, 32])
   #entry([`unboxedupdate`, 31])
   #entry([去柯里化，76–8, 81, 184, 185, 188])
-  #entry([联合类型，#emph[见];数据类型])
+  #entry([并类型，#emph[见];数据类型])
   #entry([`value`, 12, 13])
   #entry([`VAR`, 12, 13])
   #entry([`var`, 12])
