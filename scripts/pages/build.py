@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL, MPRI, MPRI exams, CwC and EaC readers with Typst and Python. Run from the repository root."""
+"""Build the Chinese TAPL, ATAPL, MPRI, MPRI exams, CwC, Oleg and EaC readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import hashlib
@@ -12,7 +12,6 @@ import tempfile
 
 SOURCE = Path("tapl-cn")
 TEMPLATE = Path(__file__).resolve().parent
-LABEL = r"<(tapl-[\w-]+)>"
 CHAPTER = re.compile(r'^#include "([^"]+)"$', re.MULTILINE)
 
 
@@ -31,9 +30,12 @@ def format_rules(match):
     return "#rule-row(" + ", ".join(rules) + ")"
 
 
-def prepare(project):
-    main = (SOURCE / "tapl-cn.typ").read_text()
-    chapters = {path: (SOURCE / path).read_text() for path in CHAPTER.findall(main)}
+def prepare(project, source=SOURCE):
+    # ATAPL shares TAPL's layout: one Typst file per chapter, labels prefixed with the book's name.
+    prefix = source.name.removesuffix("-cn")
+    LABEL = rf"<({prefix}-[\w-]+)>"
+    main = (source / f"{source.name}.typ").read_text()
+    chapters = {path: (source / path).read_text() for path in CHAPTER.findall(main)}
     owners = {
         label: chapter_name(Path(path))
         for path, body in chapters.items()
@@ -41,7 +43,9 @@ def prepare(project):
     }
     shutil.copy(TEMPLATE / "style.typ", project)
     shutil.copy(SOURCE / "heiti.typ", project)
-    shutil.copytree(SOURCE / "content/figures", project / "figures")
+    shutil.copytree(source / "content/figures", project / "figures")
+    if not (project / "figures/drawing.typ").exists():
+        shutil.copy(SOURCE / "content/figures/drawing.typ", project / "figures")
 
     def page(name, body):
         header = '#import "style.typ": web, rule-row, rule\n#import "heiti.typ": heiti-font\n'
@@ -135,6 +139,21 @@ def build_tapl(project, output):
     render_reader(head, chapters, "类型与程序设计语言", "Benjamin C. Pierce 著 · 中文译稿",
                   output, groups=groups, premise="Types and Programming Languages", tag="TAPL")
     return groups.keys()
+
+
+def build_atapl(project, output):
+    groups = prepare(project, Path("atapl-cn"))
+    # The introduction to Part II has only a centered title in the PDF; the reader lists each page by its heading.
+    part = project / "part2.typ"
+    part.write_text(re.sub(r'#align\(center, text\([^)]*\)\[(.+?)\]\)\n#v\(1em\)',
+                           r"= 第二部分导言：\1", part.read_text(), count=1))
+    chapters = {}
+    for name in groups:
+        head, body = compile_chapter(project / f"{name}.typ")
+        chapters[name] = body.replace('<section role="doc-endnotes">',
+                                      '<section role="doc-endnotes"><h3>注释</h3>')
+    render_reader(head, chapters, "类型与程序设计语言高级专题", "Benjamin C. Pierce 主编 · 中文译稿",
+                  output, groups=groups, premise="Advanced Topics in Types and Programming Languages", tag="ATAPL")
 
 
 def build_mpri(project, output):
@@ -511,6 +530,8 @@ def main():
             f'<meta http-equiv="refresh" content="0;url={target}">'
             f'<a href="{target}">前往章节</a></html>'
         )
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_atapl(Path(temp), site / "atapl-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_mpri(Path(temp), site / "mpri-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
