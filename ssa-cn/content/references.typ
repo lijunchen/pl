@@ -5,6 +5,8 @@
 
 #set par(first-line-indent: 0pt, hanging-indent: 2.4em, spacing: 0.55em, justify: false)
 #set text(size: 0.92em)
+// 页码范围的连接号用西文字体，以免回退到宋体。
+#show "–": set text(font: "New Computer Modern")
 
 #par[\[1\] A. V. Aho and S. C. Johnson. Optimal code generation for expression trees. J. ACM, 23(3):488–501, 1976.] <ssa-ref-1>
 
