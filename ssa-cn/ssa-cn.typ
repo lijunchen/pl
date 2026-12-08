@@ -70,4 +70,5 @@
 = 第二部分　分析
 
 #include "content/ch07.typ"
+#include "content/ch08.typ"
 #include "content/references.typ"
