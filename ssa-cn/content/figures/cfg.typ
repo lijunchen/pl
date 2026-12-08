@@ -110,3 +110,29 @@
   at(0, 0, curve(stroke: st, curve.move(to-pt(points.first())), ..points.slice(1).map(p => curve.line(to-pt(p)))))
   if head { drawing-head(points.last(), direction(points.at(-2), points.last()), pen: pen, size: 3.6) }
 }
+
+// 照原图坐标画的直线箭头（可虚线、着色）；ox、oy 为整体平移量。
+#let sa(x1, y1, x2, y2, ox: 0, oy: 0, dashed: false, color: black, pen: 0.55pt, head: true) = {
+  let p = (x1 + ox, y1 + oy)
+  let q = (x2 + ox, y2 + oy)
+  let st = (thickness: pen, paint: color, dash: if dashed { "dashed" } else { none })
+  at(0, 0, line(start: p.map(v => v * 1pt), end: q.map(v => v * 1pt), stroke: st))
+  if head {
+    let d = direction(p, q)
+    let base = offset(q, d, -3.6)
+    let nrm = (-d.at(1), d.at(0))
+    for side in (-1, 1) {
+      at(0, 0, line(start: q.map(v => v * 1pt), end: offset(base, nrm, side * 1.5).map(v => v * 1pt), stroke: (thickness: pen, paint: color)))
+    }
+  }
+}
+
+// 无箭头的折线（着色）。
+#let polyline(..pts, color: black, pen: 0.6pt, dashed: false) = {
+  let points = pts.pos()
+  at(0, 0, curve(stroke: (thickness: pen, paint: color, dash: if dashed { "dashed" } else { none }),
+    curve.move(points.first().map(v => v * 1pt)), ..points.slice(1).map(p => curve.line(p.map(v => v * 1pt)))))
+}
+
+// 子图说明文字（置于图下）。
+#let subcap(x, y, body) = label(x, y, text(size: 8pt, body))
