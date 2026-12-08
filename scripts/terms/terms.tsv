@@ -12,12 +12,15 @@ ad-hoc polymorphism	特设多态
 administrative rules		保留英文
 admissible	可容许的	
 affine type	仿射类型	
+affinity	亲和	
+aggressive coalescing	激进合并	
 ahead-of-time compiler	提前编译器	
 algebraic data type	代数数据类型	
 algorithmic equivalence	算法等价	
 algorithmic subtyping	算法式子类型	
 algorithmic typing	算法式定型	
 alias	别名	
+alias analysis	别名分析	
 aliasing	别名	
 allocation rate	分配率	
 alpha-conversion	α 转换	
@@ -31,6 +34,7 @@ applicative functor		保留英文
 applicative module		保留英文
 argument flattening	参数扁平化	
 arithmetic expressions	算术表达式	
+array SSA form	数组 SSA 形式	
 arrow type	箭头类型	
 associated type	关联类型	
 atomic type	原子类型	
@@ -38,6 +42,7 @@ attribute grammar	属性文法
 automatic storage management	自动存储管理	
 avoidance problem	回避问题	
 axiomatic semantics	公理语义	
+back edge	回边	
 back end	后端	
 backward branch	后向分支	
 Barendregt convention	Barendregt 约定	
@@ -100,6 +105,7 @@ closure-passing (style)		保留英文
 coalescing	合并	
 code generation	代码生成	
 code motion	代码移动	
+code selection	代码选择	
 code shape	代码形态	
 coercion	强制转换	
 coherence	相干性	
@@ -124,6 +130,7 @@ confluence	合流性
 congruence	同余	
 congruence rule	同余规则	
 conjunction	合取	
+conservative coalescing	保守合并	
 constant folding	常量折叠	
 constant propagation	常量传播	
 constraint	约束	
@@ -149,9 +156,11 @@ contractiveness	收缩性
 contravariant	逆变	
 control dependence	控制依赖	
 control-flow graph	控制流图	
+conventional SSA	常规 SSA	CSSA
 coproduct	余积	
 copy coalescing	复制合并	
 copy folding	复本折叠	
+copy propagation	复制传播	
 copying garbage collection	复制式垃圾回收	
 coroutine	协程	
 correctness by construction	依构造保证正确	
@@ -180,8 +189,10 @@ dead-variable elimination	死变量消除
 decidability	可判定性	
 decomposition		保留英文
 decreasing chain	下降链	
+def-use chain	定值-使用链	
 default method	默认方法	
 definedness	有定义性	
+definition	定值	指变量的赋值点
 definitional interpreter	定义性解释器	
 defunctionalization	去函数化	
 delegation	委托	
@@ -216,6 +227,7 @@ downcast	向下转换
 dynamic dispatch	动态分派	
 dynamic type testing	动态类型测试	
 dynamic typing	动态类型	
+edge splitting	边分割	
 effect	效应	
 effect type system	效应类型系统	
 elaboration		保留英文
@@ -268,6 +280,7 @@ first-order unification	一阶合一
 fix-pack		保留英文
 fixed point	不动点	
 flat closure	扁平闭包	
+floor-planning	布图规划	
 forward branch	前向分支	
 forward simulation	正向模拟	
 frame stack	帧栈	
@@ -284,6 +297,8 @@ fusion		保留英文
 Galois connection		保留英文；“Galois 连接”
 game semantics	博弈语义	
 garbage collection	垃圾回收	
+gated SSA	门控 SSA	
+gating function	门控函数	
 general recursion	一般递归	
 generalization	泛化	
 generalized algebraic data type	广义代数数据类型	
@@ -308,6 +323,7 @@ guarded abstract data types		保留英文
 guarded recursive kinds		保留英文
 handler (effect handler)		保留英文
 hash consing		保留英文
+hashed SSA	散列 SSA	HSSA
 head normal form	头正规形	
 heap-limit check	堆上限检查	
 Herbrand universe		保留英文；“Herbrand 域”
@@ -318,9 +334,11 @@ higher-order polymorphism	高阶多态
 hoisting	提升	
 hot-method optimization	热方法优化	
 hot-trace optimization	热踪迹优化	
+hyper-block	超块	
 idempotent substitution	幂等代换	
 identity extension		保留英文
 identity function	恒等函数	
+if-conversion	if 转换	
 immediate dominator	直接支配节点	
 implicit module	隐式模块	
 implicit parameter	隐式参数	
@@ -350,6 +368,7 @@ instruction selection	指令选择
 intensional polymorphism	内涵多态	
 intensional type analysis	内涵类型分析	
 interface type	接口类型	
+interference	冲突	指寄存器分配中变量间的冲突
 interference graph	冲突图	
 intermediate language	中间语言	
 intermediate representation	中间表示	
@@ -366,7 +385,10 @@ iso-existential type		保留英文
 iso-recursive	同构递归	
 isolated (type constructor)	孤立的	
 isorecursive type	同构递归类型	
+iterated dominance frontier	迭代支配边界	
 join		保留英文
+join node	汇合节点	
+join set	汇合集	
 judgment	判断	
 just-in-time compiler	即时编译器	
 kernel / full (F<:)		保留英文；指 F<: 的两种子类型规则变体
@@ -412,6 +434,7 @@ live range	活跃范围
 live-range splitting	活跃范围拆分	
 live variable	活跃变量	
 liveness	活跃性	
+liveness check	活跃性检查	
 local optimization	局部优化	
 local type inference	局部类型推断	
 location	位置	
@@ -419,6 +442,7 @@ logical equivalence	逻辑等价
 logical framework	逻辑框架	
 logical relation	逻辑关系	
 lookahead	前瞻	
+loop nesting forest	循环嵌套森林	
 loop unrolling	循环展开	
 loop-carried dependence	循环携带依赖	
 loop-invariant code motion	循环不变代码外提	
@@ -429,6 +453,7 @@ manifest type		保留英文；“manifest 类型”
 marshaling	编组	
 Martin-Löf type theory	Martin-Löf 类型论	
 matching		保留英文；指对象类型之间的匹配关系，不同于 pattern matching（模式匹配）
+may-alias	可能别名	
 meet		保留英文
 meet operator	交汇算子	
 merged closure	合并闭包	
@@ -438,6 +463,7 @@ metatheory	元理论
 metavariable	元变量	
 method overriding	方法覆盖	
 Milner-Mycroft Calculus	Milner–Mycroft 演算	
+minimal SSA	最小 SSA	
 minimal type	最小类型	
 minimal typing	最小定型	
 mixfix		保留英文
@@ -464,6 +490,8 @@ multi-method	多方法
 multi-parameter type class	多参数类型类	
 multi-step evaluation	多步求值	
 multiple inheritance	多重继承	
+multiplexer	多路选择器	
+must-alias	必然别名	
 mutable	可变的	
 mutation law	变异律	
 mutually recursive	相互递归	
@@ -510,6 +538,7 @@ outside-in		保留英文
 overlapping instance	重叠的实例	
 overloading	重载	
 pair	序对	
+parallel copy	并行复制	
 parallel reduction	并行归约	
 parametric overloading	参数化重载	
 parametricity	参数性	
@@ -520,6 +549,7 @@ partial evaluation	部分求值
 partial function	偏函数	
 partial occurs check	部分出现检查	
 partial order	偏序	
+partial redundancy	部分冗余	
 partial redundancy elimination	部分冗余消除	
 partial type inference	部分类型推断	
 partially abstract type	部分抽象类型	
@@ -537,7 +567,9 @@ phase distinction	阶段区分
 phase splitting	阶段分离	
 physical register	物理寄存器	
 pi-calculus	π 演算	
+pinning	钉定	指把变量绑定到特定寄存器
 pipeline interlock	流水线互锁	
+points-to graph	指向图	
 polarity	极性	
 polymorphic	多态的	
 polymorphic recursion	多态递归	
@@ -578,6 +610,7 @@ proof theory	证明论
 proof-carrying code	携带证明的代码	
 proper type		保留英文
 propositions as types	命题即类型	
+pruned SSA	剪枝 SSA	
 pseudo-operation	伪操作	
 pure lambda-calculus	纯 λ 演算	
 pure type system	纯类型系统	
@@ -592,7 +625,9 @@ record	记录
 recursive type	递归类型	
 redex	可约式	
 reducibility candidate	可约性候选集	
+reducible CFG	可约 CFG	
 reducible graph	可约图	
+reducible loop	可约循环	
 reduction	归约	
 redundant expression	冗余表达式	
 reference	引用	
@@ -645,6 +680,7 @@ sealing	密封
 second-order lambda-calculus	二阶 λ 演算	
 semantic proof	语义证明	
 semaphore	信号量	
+semi-pruned SSA	半剪枝 SSA	
 semi-unification	半合一	
 semilattice	半格	
 sentential form	句型	
@@ -665,10 +701,16 @@ solved form		保留英文
 soundness	可靠性	
 space complexity	空间复杂度	
 span-dependent instruction	跨度相关指令	
+sparse analysis	稀疏分析	
 spilling	溢出	
+SSA destruction	SSA 消解	
+SSA form	SSA 形式	
 static coordinate	静态坐标	
 static distance	静态距离	
 static link	静态链	
+static single assignment	静态单赋值	
+static single information	静态单信息	SSI
+static single use	静态单使用	SSU
 static single-assignment form (SSA)	静态单赋值形式	
 step-indexed logical relations		保留英文
 step-indexing		保留英文
@@ -676,8 +718,10 @@ store	存储
 store type	存储类型	
 store typing	存储定型	
 stratified polymorphism	分层多态	
+strength reduction	强度削减	
 strict dominance	严格支配	
 strict language	严格语言	
+strict SSA	严格 SSA	
 strong binary operation	强二元操作	
 strong normalization	强正规化	
 strong update	强更新	
@@ -706,6 +750,7 @@ superscalar	超标量
 supertype	超类型	
 surface syntax	表层语法	
 surjective pairing	满射配对	
+swap problem	交换问题	
 symbol table	符号表	
 symbolic evaluation	符号求值	
 symmetric relation	对称关系	
@@ -721,6 +766,7 @@ tag-free garbage collection	无标签垃圾回收
 tagging	加标签	
 tagless-final		保留英文
 tail call	尾调用	
+tail duplication	尾复制	
 tail recursion	尾递归	
 tail-call optimization	尾调用优化	
 term	项	
@@ -733,6 +779,7 @@ total function	全函数
 total order	全序	
 trace	踪迹	
 trace scheduling	踪迹调度	
+transformed SSA	变换后的 SSA	TSSA
 transitive closure	传递闭包	
 transitive relation	传递关系	
 translucent sum	半透明和	
@@ -742,6 +789,7 @@ tree-height balancing	树高平衡
 tree-pattern matching	树模式匹配	
 true dependence	真依赖	
 tuple	元组	
+two-address mode	两地址模式	
 typability	可定型性	
 type	类型	
 type abstraction	类型抽象	
@@ -804,17 +852,21 @@ universal type	全称类型
 untyped arithmetic expression	无类型算术表达式	
 untyped lambda-calculus	无类型 λ 演算	
 upcast	向上转换	
+upward-exposed use	向上暴露的使用	
 value	值	
 value flow analysis	值流分析	
 value numbering	值编号	
 value restriction	值限制	
+value state dependence graph	值状态依赖图	VSDG
 variable capture	变量捕获	
+variable-variable	可变变量	PHP 特性
 variance	变型	
 variant type	变体类型	
 vectorization	向量化	
 verification condition	验证条件	
 virtual method	虚方法	
 virtual register	虚拟寄存器	
+virtual variable	虚拟变量	
 weak binary operation	弱二元操作	
 weak head normal form	弱头正规形	
 weak head normalization	弱头正规化	
@@ -833,3 +885,7 @@ wildcard binding	通配绑定
 worklist	工作表	
 Y combinator	Y 组合子	
 Z combinator	Z 组合子	
+zero version	零版本	
+φ-function	φ 函数	
+φ-web	φ 网	
+ψ-function	ψ 函数	

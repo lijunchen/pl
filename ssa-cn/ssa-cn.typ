@@ -93,5 +93,6 @@
 #include "content/ch22.typ"
 #include "content/ch23.typ"
 #include "content/ch24.typ"
+#include "content/terms.typ"
 #include "content/references.typ"
 #include "content/index.typ"

@@ -120,7 +120,7 @@
   #entry([常规 SSA，C-SSA（conventional SSA, C-SSA），36, 298])
   #entry([常规，使 SSA 成为（conventional, making SSA），38])
   #entry([复制，插入（copies, insertion），298])
-  #entry([复制折叠（copy folding），16, 286, 300, 306])
+  #entry([复本折叠（copy folding），16, 286, 300, 306])
   #entry([复制模式，$phi$ 运算的语义（copy mode, semantic of $phi$-operator），310])
   #entry([复制传播（copy-propagation），40])
   #entry([CPS，见 continuation])
@@ -278,7 +278,7 @@
   #entry([入口活跃（live-in），115, 116])
   #entry([出口活跃（live-out），115])
   #entry([活跃范围（live-range），18, 21, 28, 114, 115, 216])
-  #entry([活跃范围分割（live-range splitting），28, 33, 59])
+  #entry([活跃范围拆分（live-range splitting），28, 33, 59])
   #entry(
     [活跃性（liveness），19, 113, 114, 214, 253],
     [$phi$ 函数，115, 305, 310],
@@ -291,7 +291,7 @@
   #entry([循环头（loop header），118])
   #entry([循环嵌套森林（loop nesting forest），45, 53, 87, 113, 258])
   #entry([循环闭合（loop-closed），83])
-  #entry([丢失复制问题（lost-copy problem），85, 299, 300, 305])
+  #entry([丢失复本问题（lost-copy problem），85, 299, 300, 305])
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[M])))
 
   #entry([具体化，复制的（materialization, of copies），310])
@@ -356,7 +356,7 @@
   #entry([PRE，推测（PRE, speculative），147])
   #entry([谓词（predicate），205, 206])
   #entry([谓词提升（predicate promotion），260])
-  #entry([谓词化执行（predicated execution），205, 257, 281, 287])
+  #entry([谓词执行（predicated execution），205, 257, 281, 287])
   #entry([谓词化切换指令（predicated switching instruction），260])
   #entry([谓词化切换，SSA（predicated switching, SSA-），260])
   #entry([谓词化（predication），209])
@@ -394,7 +394,7 @@
   #entry([寄存器提升（register promotion），149])
   #entry([寄存器元组（register tuples），256])
   #entry([寄存器，状态（registers, status），255])
-  #entry([重新实体化（rematerialization），203])
+  #entry([重物质化（rematerialization），203])
   #entry([重命名，表达式的（renaming, of expressions），142])
   #entry([重命名，变量的（renaming, of variable），28, 33, 45, 208, 286, 297])
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[S])))

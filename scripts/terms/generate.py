@@ -5,7 +5,7 @@ Run from the repository root after editing terms.tsv:
     python3 scripts/terms/generate.py
 
 It writes tapl-cn/content/appendix-d.typ, mpri-cn/content/terms.typ, cwc-cn/content/terms.typ,
-oleg-cn/content/terms.typ, eac-cn/content/terms.typ and atapl-cn/content/terms.typ.
+oleg-cn/content/terms.typ, eac-cn/content/terms.typ, atapl-cn/content/terms.typ and ssa-cn/content/terms.typ.
 For each term it also records which books use it, by searching each book's text for the Chinese rendering
 (or, for a term kept in English, for the English word).
 """
@@ -47,9 +47,9 @@ def string(value):
 
 INTRO = (
     "本表收录《类型与程序设计语言》（TAPL）、《程序设计语言的类型系统》（MPRI 讲义）、"
-    "《用 continuation 编译》（CwC）、Oleg 文集、《编译器设计》（EaC）与《类型与程序设计语言高级专题》（ATAPL）"
-    "六部译稿共用的术语译名，各书均按此表统一用词。"
-    "表中按英文字母顺序排列；译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪几部译稿（PDF 中依次缩写为 T、M、C、O、E、A）。"
+    "《用 continuation 编译》（CwC）、Oleg 文集、《编译器设计》（EaC）、《类型与程序设计语言高级专题》（ATAPL）"
+    "与《基于 SSA 的编译器设计》（SSA）七部译稿共用的术语译名，各书均按此表统一用词。"
+    "表中按英文字母顺序排列；译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪几部译稿（PDF 中依次缩写为 T、M、C、O、E、A、S）。"
 )
 
 TABLE = r"""
@@ -103,6 +103,7 @@ def main():
         ("Oleg", book_text("oleg-cn")),
         ("EaC", book_text("eac-cn")),
         ("ATAPL", book_text("atapl-cn")),
+        ("SSA", book_text("ssa-cn")),
     ]
     header = "// 由 scripts/terms/generate.py 依据 scripts/terms/terms.tsv 生成；请勿直接修改。\n"
     (ROOT / "tapl-cn/content/appendix-d.typ").write_text(
@@ -117,7 +118,9 @@ def main():
         header + render("= 附录 C　翻译术语表", rows, books))
     (ROOT / "atapl-cn/content/terms.typ").write_text(
         header + render("= 附录 B　翻译术语表 <atapl-terms>", rows, books))
-    print(f"{len(rows)} terms written to all six books")
+    (ROOT / "ssa-cn/content/terms.typ").write_text(
+        header + render("= 翻译术语表 <ssa-terms>", rows, books))
+    print(f"{len(rows)} terms written to all seven books")
 
 
 if __name__ == "__main__":
