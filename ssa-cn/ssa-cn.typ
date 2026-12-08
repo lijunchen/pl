@@ -92,4 +92,5 @@
 #include "content/ch21.typ"
 #include "content/ch22.typ"
 #include "content/ch23.typ"
+#include "content/ch24.typ"
 #include "content/references.typ"
