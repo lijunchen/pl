@@ -590,7 +590,7 @@
   bl(172.6, 144.6, text(size: 8pt, [(a) CFG]))
   at(55.2 - 90, 340.5, box(width: 180pt, height: 0pt, align(center, text(size: 8pt, top-edge: "baseline", bottom-edge: "baseline")[(b) 基于活跃性的朴素多路选择器放置])))
   bl(255.9, 340.5, text(size: 8pt, [(c) 基于 φ 函数的多路选择器放置]))
-})
+}, grow: (12, 3, 0, 0))
 
 #let fig-23-5 = fig(340.0, 235.0, {
   sa(8.4, 36.1, 107.9, 36.1, head: false, pen: 0.80pt)

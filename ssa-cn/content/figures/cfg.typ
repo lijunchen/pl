@@ -46,8 +46,11 @@
 }
 
 // 按原书的绝对尺寸排图（译本版心约 374pt，原书约 345pt，故放大 8%）；容器较窄时缩小以适应。
-#let fig(w, h, body, scale: 1) = context {
-  let pic = canvas(w, h, body)
+// grow：(左, 上, 右, 下) 各向外扩的余量，用于收纳超出原画布的曲线或文字，以免越出版心。
+#let fig(w, h, body, scale: 1, grow: (0, 0, 0, 0)) = context {
+  let (gl, gt, gr, gb) = grow
+  let (w, h) = (w + gl + gr, h + gt + gb)
+  let pic = canvas(w, h, place(top + left, dx: gl * 1pt, dy: gt * 1pt, body))
   if target() == "html" {
     html.elem("div", attrs: (class: "eac-figure"), {
       set text(size: 11pt)

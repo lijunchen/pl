@@ -446,7 +446,7 @@
   bl(40.5, 96.2, text(size: 8pt, [(a) 初始的常规 SSA 代码]))
   bl(168.4, 96.2, text(size: 8pt, [(b) 变换后的 SSA 代码]))
   bl(289.9, 96.2, text(size: 8pt, [(c) φ 隔离之后]))
-})
+}, grow: (5, 0, 0, 0))
 
 #let fig-21-4 = fig(340.0, 108.0, {
   bl(58.7, 17.1, text(size: 8.0pt, emph("p")))  // Utopia-Ita

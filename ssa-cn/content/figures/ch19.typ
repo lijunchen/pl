@@ -216,7 +216,7 @@
   bl(113.8, 180.0, text(size: 10.4pt, raw("CST:")))  // F18
   bl(127.2, 180.0, text(size: 9.2pt, "2"))  // Utopia-Reg
   bl(133.2, 180.0, text(size: 9.2pt, emph("N")))  // Utopia-Ita
-})
+}, grow: (0, 0, 16, 0))
 
 #let fig-19-4 = fig(430.0, 400.0, {
   at(5.5, 236.3, rect(width: 164.9pt, height: 149.1pt, fill: rgb("#d9d9ff"), stroke: (paint: luma(0%), thickness: 0.40pt)))

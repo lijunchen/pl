@@ -97,7 +97,7 @@
   at(200 + ox, 159.5 + oy, small[(D) 支配边])
   at(200 + ox, 171 + oy, small[J（汇合）边])
   subcap(237 + ox, 191 + oy, [(b) DJ 图])
-})
+}, grow: (0, 0, 4, 0))
 
 // 图 4.2：DF 公式的图示。
 #let depth-lines(x0, x1, ys) = for y in ys {
@@ -188,7 +188,7 @@
     }
     for (k, c) in p.cap.enumerate() { at(x0 + 2, 104 + k * 9.5 + oy, small(c)) }
   }
-})
+}, grow: (0, 0, 0, 6))
 
 // 图 4.4：(a) TDMSC-I 执行过程中的快照；(b) 再现贯穿示例。
 #let fig-4-4 = fig(330, 165, {
