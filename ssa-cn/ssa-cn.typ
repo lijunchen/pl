@@ -64,4 +64,5 @@
 #include "content/ch02.typ"
 #include "content/ch03.typ"
 #include "content/ch04.typ"
+#include "content/ch05.typ"
 #include "content/references.typ"
