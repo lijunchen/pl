@@ -122,7 +122,8 @@
 $ hat(B_i) = "prob"(q) times hat(iv(B_i, S_q)) + "prob"(overline(q)) times hat(iv(B_i, S_overline(q))) = hat([B_i]) + "prob"(q) times #brl . $
 
 设 $"path"_p = iv("head", B_1, ..., B_n, "exit")$ 和 $"path"_nb(p) = iv("head", B'_1, ..., B'_m, "exit")$ 是以 $p$ 为分支成立条件的两条路径。那么 if 转换之前的总代价可化简为
-$ "cost"_"control" = hat("path"_p) + hat("path"_overline(p)) = hat(["head"]) + "prob"(p) times (#brl + sum_(i=0)^n hat([B_i])) + "prob"(overline(p)) times sum_(i=0)^m hat([B'_i]) $
+$ "cost"_"control" &= hat("path"_p) + hat("path"_overline(p)) \
+  &= hat(["head"]) + "prob"(p) times (#brl + sum_(i=0)^n hat([B_i])) + "prob"(overline(p)) times sum_(i=0)^m hat([B'_i]) $
 这要与 if 转换之后的代价相比较：
 $ "cost"_"predicated" = hat(["head" compose (limits(circle.big)_(i=1)^n B_i) compose (limits(circle.big)_(i=1)^m B'_i)]) $
 其中 $compose$ 是组合函数，它把基本块合并在一起，删除相关的分支，并创建谓词操作。
