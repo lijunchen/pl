@@ -58,7 +58,7 @@
 
 #par[\[25\] W. Baxter and H. R. Bauer, III. The program dependence graph and vectorization. In POPL ’89: Proceedings of the 16th ACM SIGPLAN-SIGACT symposium on Principles of programming languages, pages 1–11, New York, NY, USA, 1989. ACM.] <ssa-ref-25>
 
-#par[\[26\] L. Belady. A Study of Replacement of Algorithms for a Virtual Storage Computer. IBM Systems Journal, 5:78???101, 1966.] <ssa-ref-26>
+#par[\[26\] L. Belady. A Study of Replacement of Algorithms for a Virtual Storage Computer. IBM Systems Journal, 5:78–101, 1966.] <ssa-ref-26>
 
 #par[\[27\] Michael Bender and Martín Farach-Colton. The LCA problem revisited. In Gastón Gonnet, Daniel Panario, and Alfredo Viola, editors, LATIN 2000: Theoretical Informatics, volume 1776 of Lecture Notes in Computer Science, pages 88–94. Springer, 2000.] <ssa-ref-27>
 
@@ -446,7 +446,7 @@
 
 #par[\[219\] D. Novillo. A propagation engine for gcc. In Proceedings of the 2005 GCC Developers Summit, pages 175–184, 2005. http://www.gccsummit.org/2005.] <ssa-ref-219>
 
-#par[\[220\] Diego Novillo. A propagation engine for GCC. In Proceedings of the GCC Developers??? Summit, pages 175–184, 2005.] <ssa-ref-220>
+#par[\[220\] Diego Novillo. A propagation engine for GCC. In Proceedings of the GCC Developers’ Summit, pages 175–184, 2005.] <ssa-ref-220>
 
 #par[\[221\] D. Nuzman and R. Henderson. Multi-platform auto-vectorization. In CGO, 2006.] <ssa-ref-221>
 
