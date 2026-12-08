@@ -142,3 +142,21 @@
 #let ssa-proc(caption, body) = [#show figure.caption: set align(left)
 #set figure.caption(position: top)
 #figure(body, caption: caption, numbering: none, supplement: none)]
+
+// 带编号的代码陈列（原书的 (6.1) 等），右侧为编号；引用写 #eq-ref("6.1")。
+#let code-disp(num, body) = {
+  let row = grid(
+    columns: (1fr, auto, 1fr),
+    align: (left, left, right + horizon),
+    [], text(size: 0.9em, body), [(#num)],
+  )
+  [#figure(
+    context if target() == "html" {
+      html.elem("div", attrs: (class: "eac-figure"), html.frame(row))
+    } else { row },
+    kind: "ssa-code",
+    supplement: none,
+    numbering: none,
+  ) #label("ssa-eq-" + num)]
+}
+#let eq-ref(num) = link(label("ssa-eq-" + num))[(#num)]
