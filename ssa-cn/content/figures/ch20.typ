@@ -974,7 +974,6 @@
   bl(242.6, 278.6, text(size: 8.2pt, emph("r")))  // Utopia-Ita
   bl(246.0, 279.8, text(size: 5.8pt, "4"))  // Utopia-Reg
   bl(249.3, 278.6, text(size: 8.2pt, ")"))  // MathDesign
-  bl(251.5, 294.6, text(size: 8.0pt, "φ"))  // MathDesign
   bl(65.4, 141.9, text(size: 8pt, [(a) 近似菱形 DAG]))
   bl(226.9, 141.9, text(size: 8pt, [(b) 路径复制之后]))
   bl(82.9, 294.6, text(size: 8pt, [(c) 重命名／复本折叠之后]))
