@@ -853,6 +853,7 @@ untyped arithmetic expression	无类型算术表达式
 untyped lambda-calculus	无类型 λ 演算	
 upcast	向上转换	
 upward-exposed use	向上暴露的使用	
+vanilla SSA	基本 SSA	
 value	值	
 value flow analysis	值流分析	
 value numbering	值编号	

@@ -859,6 +859,7 @@
     ("untyped lambda-calculus", "无类型 λ 演算", "", "TAPL"),
     ("upcast", "向上转换", "", "TAPL"),
     ("upward-exposed use", "向上暴露的使用", "", "EaC SSA"),
+    ("vanilla SSA", "基本 SSA", "", "SSA"),
     ("value", "值", "", "TAPL MPRI CwC Oleg EaC ATAPL SSA"),
     ("value flow analysis", "值流分析", "", "ATAPL"),
     ("value numbering", "值编号", "", "EaC SSA"),
