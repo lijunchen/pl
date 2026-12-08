@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Get Pages configuration
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Restore reader build tools
         id: tools
@@ -52,7 +52,7 @@ jobs:
           export PATH="$RUNNER_TEMP/reader-tools/bin:$PATH"
           python3 scripts/pages/build.py --output _site
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -68,4 +68,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
