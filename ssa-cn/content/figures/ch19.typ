@@ -191,62 +191,21 @@
   bl(100.6, 266.3, text(size: 10.4pt, raw("VAR:")))  // F18
   bl(114.3, 266.3, text(size: 9.2pt, emph("p")))  // Utopia-Ita
   bl(188.9, 267.4, text(size: 10.4pt, raw("INC")))  // F18
-  bl(21.5, 22.8, text(size: 10.4pt, raw("fp_")))  // F18
-  bl(76.2, 22.8, text(size: 10.4pt, raw("dot_product(fp_")))  // F18
-  bl(125.4, 22.8, text(size: 10.4pt, raw("*")))  // F18
-  bl(131.0, 22.8, text(size: 9.2pt, emph("p")))  // Utopia-Ita
-  bl(137.5, 22.8, text(size: 10.4pt, raw(",")))  // F18
-  bl(153.9, 22.8, text(size: 10.4pt, raw("fp_")))  // F18
-  bl(170.3, 22.8, text(size: 10.4pt, raw("*")))  // F18
-  bl(175.4, 22.8, text(size: 9.2pt, emph("q")))  // Utopia-Ita
-  bl(181.7, 22.8, text(size: 10.4pt, raw(")")))  // F18
-  bl(192.6, 22.8, text(size: 10.4pt, raw("{")))  // F18
-  bl(30.7, 34.8, text(size: 10.4pt, raw("fp_")))  // F18
-  bl(46.1, 34.8, text(size: 9.2pt, emph("s")))  // Utopia-Ita
-  bl(54.3, 34.8, text(size: 9.2pt, "="))  // MathDesign
-  bl(62.3, 34.8, text(size: 9.2pt, "0,"))  // Utopia-Reg
-  bl(75.4, 34.8, text(size: 9.2pt, "∗"))  // MathDesign
-  bl(79.8, 34.8, text(size: 9.2pt, emph("e")))  // Utopia-Ita
-  bl(88.3, 34.8, text(size: 9.2pt, "="))  // MathDesign
-  bl(95.3, 34.8, text(size: 9.2pt, emph("p")))  // Utopia-Ita
-  bl(103.5, 34.8, text(size: 9.2pt, "+"))  // MathDesign
-  bl(112.4, 34.8, text(size: 9.2pt, emph("N")))  // Utopia-Ita
-  bl(120.6, 34.8, text(size: 10.4pt, raw(";")))  // F18
-  bl(36.1, 46.7, text(size: 10.4pt, raw("while")))  // F18
-  bl(56.8, 46.7, text(size: 9.2pt, "("))  // MathDesign
-  bl(61.0, 46.7, text(size: 9.2pt, emph("p")))  // Utopia-Ita
-  bl(69.9, 46.7, text(size: 9.2pt, "<"))  // MathDesign
-  bl(76.4, 46.7, text(size: 9.2pt, emph("e")))  // Utopia-Ita
-  bl(82.2, 46.7, text(size: 9.2pt, ")"))  // MathDesign
-  bl(91.9, 46.7, text(size: 10.4pt, raw("{")))  // F18
-  bl(33.4, 58.7, text(size: 9.2pt, emph("s")))  // Utopia-Ita
-  bl(41.6, 58.7, text(size: 9.2pt, "="))  // MathDesign
-  bl(47.7, 58.7, text(size: 9.2pt, emph("s")))  // Utopia-Ita
-  bl(57.2, 58.7, text(size: 9.2pt, "+ ("))  // MathDesign
-  bl(66.3, 58.7, text(size: 9.2pt, "∗"))  // MathDesign
-  bl(71.2, 58.7, text(size: 9.2pt, emph("p")))  // Utopia-Ita
-  bl(76.4, 58.7, text(size: 9.2pt, ")"))  // MathDesign
-  bl(80.8, 58.7, text(size: 9.2pt, "∗"))  // MathDesign
-  bl(88.6, 58.7, text(size: 9.2pt, "("))  // MathDesign
-  bl(92.2, 58.7, text(size: 9.2pt, "∗"))  // MathDesign
-  bl(96.7, 58.7, text(size: 9.2pt, emph("q")))  // Utopia-Ita
-  bl(101.8, 58.7, text(size: 9.2pt, ")"))  // MathDesign
-  bl(104.5, 58.7, text(size: 9.2pt, ";"))  // Utopia-Reg
-  bl(34.3, 70.7, text(size: 9.2pt, emph("p")))  // Utopia-Ita
-  bl(43.3, 70.7, text(size: 9.2pt, "="))  // MathDesign
-  bl(50.3, 70.7, text(size: 9.2pt, emph("p")))  // Utopia-Ita
-  bl(58.5, 70.7, text(size: 9.2pt, "+"))  // MathDesign
-  bl(67.5, 70.7, text(size: 9.2pt, "1;"))  // Utopia-Reg
-  bl(34.0, 82.6, text(size: 9.2pt, emph("q")))  // Utopia-Ita
-  bl(41.3, 82.6, text(size: 9.2pt, "="))  // MathDesign
-  bl(49.4, 82.6, text(size: 9.2pt, emph("q")))  // Utopia-Ita
-  bl(57.4, 82.6, text(size: 9.2pt, "+"))  // MathDesign
-  bl(66.3, 82.6, text(size: 9.2pt, "1;"))  // Utopia-Reg
-  bl(24.4, 94.6, text(size: 9.2pt, "}"))  // MathDesign
-  bl(38.9, 106.5, text(size: 10.4pt, raw("return")))  // F18
-  bl(62.6, 106.5, text(size: 9.2pt, emph("s")))  // Utopia-Ita
-  bl(68.3, 106.5, text(size: 10.4pt, raw(";")))  // F18
-  bl(15.2, 118.5, text(size: 9.2pt, "}"))  // MathDesign
+  // 左侧源代码：整行排版（原为逐个字形定位，换用等宽字体后字距失真）。
+  {
+    let ln(x, y, body) = at(x, y, text(size: 9.2pt, top-edge: "baseline", bottom-edge: "baseline", body))
+    let r(s) = text(size: 10.4pt, raw(s))
+    let d = math.class("unary", sym.ast)
+    ln(13, 22.8, [#r("fp_ dot_product(fp_ *")$p$#r(", fp_ *")$q$#r(") {")])
+    ln(22.5, 34.8, [#r("fp_ ")$s = 0, #d e = p + N$#r(";")])
+    ln(22.5, 46.7, [#r("while ")$(p < e)$#r(" {")])
+    ln(31, 58.7, [$s = s + (#d p) ast (#d q);$])
+    ln(31, 70.7, [$p = p + 1;$])
+    ln(31, 82.6, [$q = q + 1;$])
+    ln(22.5, 94.6, [}])
+    ln(22.5, 106.5, [#r("return ")$s$#r(";")])
+    ln(13, 118.5, [}])
+  }
   bl(282.8, 184.8, text(size: 10.4pt, raw("LD")))  // F18
   bl(322.7, 224.1, text(size: 9.2pt, "φ"))  // MathDesign
   bl(277.4, 266.3, text(size: 10.4pt, raw("VAR:")))  // F18
