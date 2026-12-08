@@ -62,4 +62,5 @@
 = 第一部分　基本 SSA
 #include "content/ch01.typ"
 #include "content/ch02.typ"
+#include "content/ch03.typ"
 #include "content/references.typ"

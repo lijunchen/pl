@@ -63,18 +63,20 @@
         set par(first-line-indent: 0pt, leading: 0.65em, spacing: 0.35em, justify: false)
         set text(size: 0.93em)
         let n = 0
+        let cells = ()
         for line in items {
           if line == none or line == "" {
-            v(0.35em)
+            cells += ([], v(0.1em))
           } else {
             let (indent, body) = line
             n += 1
-            let row = block(inset: (left: indent * 1.3em), above: 0.34em, below: 0.34em, body)
-            if numbered {
-              grid(columns: (1.4em, 1fr), align(right, text(size: 0.8em, fill: luma(45%), str(n))) , pad(left: 0.5em, row))
-            } else { row }
+            cells += (
+              if numbered { align(right, text(size: 0.8em, fill: luma(45%), str(n))) } else { [] },
+              pad(left: indent * 1.3em, body),
+            )
           }
         }
+        grid(columns: (if numbered { 1.4em } else { 0em }, 1fr), column-gutter: if numbered { 0.6em } else { 0em }, row-gutter: 0.55em, ..cells)
       },
     )
   }
@@ -117,7 +119,9 @@
   numbering: none,
   supplement: none,
 ) #label("ssa-fig-" + num)]
-#let ssa-alg(num, caption, body) = [#figure(
+#let ssa-alg(num, caption, body) = [#show figure.caption: set align(left)
+#set figure.caption(position: top)
+#figure(
   body,
   caption: [算法 #num　#caption],
   numbering: none,
