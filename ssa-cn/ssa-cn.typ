@@ -66,4 +66,8 @@
 #include "content/ch04.typ"
 #include "content/ch05.typ"
 #include "content/ch06.typ"
+
+= 第二部分　分析
+
+#include "content/ch07.typ"
 #include "content/references.typ"
