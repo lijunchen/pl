@@ -411,7 +411,7 @@ def build_ssa(project, output):
             path = include[1]
             name = chapter_name(Path(path))
             paths.append(path)
-            groups[name] = "" if name == "references" else group
+            groups[name] = "" if name in ("references", "terms", "book-index") else group
 
     chapters = {}
     targets = {}
