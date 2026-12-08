@@ -74,4 +74,8 @@
 #include "content/ch09.typ"
 #include "content/ch10.typ"
 #include "content/ch11.typ"
+
+= 第三部分　扩展
+
+#include "content/ch12.typ"
 #include "content/references.typ"
