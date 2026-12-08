@@ -78,4 +78,5 @@
 = 第三部分　扩展
 
 #include "content/ch12.typ"
+#include "content/ch13.typ"
 #include "content/references.typ"
