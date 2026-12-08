@@ -95,20 +95,20 @@
 #let bx(x, y, w, h) = nd(x + w / 2, y + h / 2, w, h)
 
 // 三次贝塞尔曲线箭头（照原图量取的四个控制点）。
-#let cubic-arrow(p0, c1, c2, p3, dashed: false, pen: 0.6pt, head: true) = {
+#let cubic-arrow(p0, c1, c2, p3, dashed: false, pen: 0.6pt, head: true, color: black) = {
   let to-pt(p) = p.map(x => x * 1pt)
-  let st = if dashed { (thickness: pen, dash: "dashed") } else { pen }
+  let st = (thickness: pen, paint: color, dash: if dashed { "dashed" } else { none })
   at(0, 0, curve(stroke: st, curve.move(to-pt(p0)), curve.cubic(to-pt(c1), to-pt(c2), to-pt(p3))))
-  if head { drawing-head(p3, direction(c2, p3), pen: pen, size: 3.6) }
+  if head { drawing-head(p3, direction(c2, p3), pen: pen, size: 3.6, color: color) }
 }
 
 // 折线（可带圆角之外的直角拐点），末段带箭头。
-#let path-arrow(..pts, dashed: false, pen: 0.6pt, head: true) = {
+#let path-arrow(..pts, dashed: false, pen: 0.6pt, head: true, color: black) = {
   let points = pts.pos()
-  let st = if dashed { (thickness: pen, dash: "dashed") } else { pen }
+  let st = (thickness: pen, paint: color, dash: if dashed { "dashed" } else { none })
   let to-pt(p) = p.map(x => x * 1pt)
   at(0, 0, curve(stroke: st, curve.move(to-pt(points.first())), ..points.slice(1).map(p => curve.line(to-pt(p)))))
-  if head { drawing-head(points.last(), direction(points.at(-2), points.last()), pen: pen, size: 3.6) }
+  if head { drawing-head(points.last(), direction(points.at(-2), points.last()), pen: pen, size: 3.6, color: color) }
 }
 
 // 照原图坐标画的直线箭头（可虚线、着色）；ox、oy 为整体平移量。

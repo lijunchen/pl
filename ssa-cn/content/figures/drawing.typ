@@ -42,11 +42,11 @@
   stroke: pen,
 ))
 
-#let head(tip, dir, pen: 0.65pt, size: 4.5) = {
+#let head(tip, dir, pen: 0.65pt, size: 4.5, color: black) = {
   let base = offset(tip, dir, -size)
   let normal = (-dir.at(1), dir.at(0))
   for side in (-1, 1) {
-    segment(tip, offset(base, normal, side * size * 0.42), pen: pen)
+    segment(tip, offset(base, normal, side * size * 0.42), pen: (thickness: pen, paint: color))
   }
 }
 
