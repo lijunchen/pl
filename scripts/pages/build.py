@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL, ATAPL, MPRI, MPRI exams, CwC, Oleg and EaC readers with Typst and Python. Run from the repository root."""
+"""Build the Chinese TAPL, ATAPL, MPRI, MPRI exams, CwC, Oleg, EaC and SSA readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import hashlib
@@ -243,6 +243,47 @@ EAC_ENTRY = """#import "style.typ": web
 }
 """
 
+SSA_ENTRY = EAC_ENTRY + """#let is-ssa-label(value) = type(value) == label and str(value).starts-with("ssa-")
+#let anchor(it) = {
+  if target() == "html" and it.has("label") and is-ssa-label(it.label) {
+    html.elem("div", attrs: (id: str(it.label)), it)
+  } else { it }
+}
+#show heading: it => context anchor(it)
+#show figure: it => context anchor(it)
+#show block: it => context anchor(it)
+#show link: it => context {
+  if target() == "html" and is-ssa-label(it.dest) {
+    html.elem("a", attrs: (href: "#" + str(it.dest)), it.body)
+  } else { it }
+}
+// Preserve the rows and indentation of the book's code displays in HTML.
+#let em-size(length) = str(length.to-absolute() / text.size) + "em"
+#show stack: it => context {
+  if target() != "html" { return it }
+  html.elem("div", attrs: (style: "display:grid;row-gap:" + em-size(it.spacing)), {
+    for child in it.children { html.elem("div", child) }
+  })
+}
+#show pad: it => context {
+  if target() != "html" { return it }
+  let css-length(value) = if value.ratio == 0% { em-size(value.length) } else {
+    "calc(" + str(value.ratio) + " + " + em-size(value.length) + ")"
+  }
+  let style = "padding-inline:" + css-length(it.left) + " " + css-length(it.right)
+  html.elem("div", attrs: (style: style), it.body)
+}
+#show h: it => context {
+  if target() != "html" { return it }
+  let amount = if type(it.amount) == fraction { 1em } else { it.amount }
+  let property = if amount.to-absolute() < 0pt { "margin-inline-start:" } else { "width:" }
+  html.elem("span", attrs: (style: "display:inline-block;" + property + em-size(amount)))[]
+}
+#show line: it => context {
+  if target() == "html" { html.elem("hr", attrs: (style: "margin-block:.2em")) } else { it }
+}
+"""
+
 
 def build_cwc(project, output):
     source = Path("cwc-cn")
@@ -342,6 +383,63 @@ def build_oleg(project, output):
                                       '<section role="doc-endnotes"><h2>注释</h2>')
     render_reader(head, chapters, "Oleg 文集", "Oleg Kiselyov 著 · 中文译稿", output,
                   premise="Selected essays from okmij.org", tag="Oleg")
+
+
+def build_ssa(project, output):
+    source = Path("ssa-cn")
+    shutil.copytree(source / "content", project / "content")
+    shutil.copy(source / "common.typ", project)
+    shutil.copy(TEMPLATE / "style.typ", project)
+    shutil.copy(SOURCE / "heiti.typ", project)
+    (project / "figures").mkdir()
+    shutil.copy(SOURCE / "content/figures/drawing.typ", project / "figures")
+
+    # The PDF title page and translator's note share a file with the PDF outline.
+    front = (source / "content/front.typ").read_text()
+    cover, note, _ = front.split("#pagebreak()", 2)
+    (project / "content/cover.typ").write_text(cover.replace("#v(1fr)", ""))
+    (project / "content/translator-note.typ").write_text(note)
+
+    groups = {"cover": "", "translator-note": ""}
+    paths = ["content/cover.typ", "content/translator-note.typ"]
+    group = ""
+    for line in (source / "ssa-cn.typ").read_text().splitlines():
+        if line.startswith("= "):
+            group = line[2:]
+        include = CHAPTER.fullmatch(line)
+        if include and include[1] != "content/front.typ":
+            path = include[1]
+            name = chapter_name(Path(path))
+            paths.append(path)
+            groups[name] = "" if name == "references" else group
+
+    chapters = {}
+    targets = {}
+    for path in paths:
+        name = chapter_name(Path(path))
+        entry = project / f"{name}.typ"
+        entry.write_text(f'{SSA_ENTRY}#include "{path}"\n')
+        head, body = compile_chapter(entry)
+        chapters[name] = body.replace('<section role="doc-endnotes">',
+                                      '<section role="doc-endnotes"><h2>注释</h2>')
+        for anchor in re.findall(r'\bid="(ssa-[^"]+)"', body):
+            if anchor in targets:
+                raise ValueError(f"Duplicate SSA anchor {anchor} in {name} and {targets[anchor]}")
+            targets[anchor] = name
+
+    # Typst compiles each reader page separately. Route label links using the exported anchors.
+    for name, body in chapters.items():
+        def link(match):
+            anchor = match[1]
+            target = targets.get(anchor)
+            if target is None:
+                raise ValueError(f"Missing SSA anchor {anchor} linked from {name}")
+            prefix = "" if target == name else f"{target}.html"
+            return f'href="{prefix}#{anchor}"'
+
+        chapters[name] = re.sub(r'\bhref="#(ssa-[^"]+)"', link, body)
+    render_reader(head, chapters, "基于 SSA 的编译器设计", "Fabrice Rastello 等 著 · 中文译稿", output,
+                  groups=groups, premise="SSA-based Compiler Design", tag="SSA")
 
 
 def build_exams(project, output):
@@ -454,7 +552,8 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         for name, label in labels.items():
             if groups and group != groups[name]:
                 group = groups[name]
-                items.append(f'<li class="part-title">{html.escape(group)}</li>')
+                if group:
+                    items.append(f'<li class="part-title">{html.escape(group)}</li>')
             active = ' aria-current="page"' if name == current else ""
             children = f"<ul>{sections}</ul>" if active and sections else ""
             items.append(f'<li><a href="{name}.html"{active}>{label}</a>{children}</li>')
@@ -542,6 +641,8 @@ def main():
         build_oleg(Path(temp), site / "oleg-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_eac(Path(temp), site / "eac-cn")
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_ssa(Path(temp), site / "ssa-cn")
     css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]
     catalog = (TEMPLATE / "index.html").read_text()
     (site / "index.html").write_text(catalog.replace('href="tapl-cn/reader.css"', f'href="tapl-cn/reader.css?v={css}"'))
