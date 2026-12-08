@@ -300,4 +300,4 @@ GVN 通常被用作进行冗余消除的一种方式，即从程序中删去冗�
 
 == 16.7　延伸阅读
 
-引用 Zhou 等人的原始论文#cite-ref(325)。引用 Chow 的原始论文#cite-ref(74)。引用在 GCC 编译器中所做的工作（该工作后来由于编译时间和内存消耗问题而被废弃，但其经验很有价值）：http://www.airs.com/dnovillo/Papers/mem-ssa.pdf，Memory SSA - A Unified Approach for Sparsely Representing Memory Operations，D. Novillo，2007 GCC Developers' Summit，Ottawa，Canada，July 2007。讨论本章与该论文之间可能存在的（记号方面的）差异。引用 Alpern、Wegman、Zadeck 关于 GVN 的论文。讨论与数组 SSA 的差异。引用 Fred 的论文中提到的关于因子化的那篇论文。给出一些关于别名分析的计算以及别名信息的表示（例如指向关系）的文献指引。补充一篇关于寄存器提升的论文的参考文献，并提到其作者称之为间接消除（indirect removal）。#footnote[译注：原书本节尚是作者的写作备忘，此处照译。]
+引用 Zhou 等人的原始论文#cite-ref(325)。#footnote[译注：原书本节尚未写成，正文只是作者列出的写作备忘（应引用哪些文献、应讨论哪些问题）。为保留其中的文献线索，此处照译，不加改写。]引用 Chow 的原始论文#cite-ref(74)。引用在 GCC 编译器中所做的工作（该工作后来由于编译时间和内存消耗问题而被废弃，但其经验很有价值）：http://www.airs.com/dnovillo/Papers/mem-ssa.pdf，Memory SSA - A Unified Approach for Sparsely Representing Memory Operations，D. Novillo，2007 GCC Developers' Summit，Ottawa，Canada，July 2007。讨论本章与该论文之间可能存在的（记号方面的）差异。引用 Alpern、Wegman、Zadeck 关于 GVN 的论文。讨论与数组 SSA 的差异。引用 Fred 的论文中提到的关于因子化的那篇论文。给出一些关于别名分析的计算以及别名信息的表示（例如指向关系）的文献指引。补充一篇关于寄存器提升的论文的参考文献，并提到其作者称之为间接消除（indirect removal）。
