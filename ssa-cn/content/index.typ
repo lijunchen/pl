@@ -120,7 +120,7 @@
   #entry([常规 SSA，C-SSA（conventional SSA, C-SSA），36, 298])
   #entry([常规，使 SSA 成为（conventional, making SSA），38])
   #entry([复制，插入（copies, insertion），298])
-  #entry([复本折叠（copy folding），16, 286, 300, 306])
+  #entry([复制折叠（copy folding），16, 286, 300, 306])
   #entry([复制模式，$phi$ 运算的语义（copy mode, semantic of $phi$-operator），310])
   #entry([复制传播（copy-propagation），40])
   #entry([CPS，见 continuation])
@@ -291,7 +291,7 @@
   #entry([循环头（loop header），118])
   #entry([循环嵌套森林（loop nesting forest），45, 53, 87, 113, 258])
   #entry([循环闭合（loop-closed），83])
-  #entry([丢失复本问题（lost-copy problem），85, 299, 300, 305])
+  #entry([丢失复制问题（lost-copy problem），85, 299, 300, 305])
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[M])))
 
   #entry([具体化，复制的（materialization, of copies），310])

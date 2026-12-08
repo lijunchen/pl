@@ -319,7 +319,7 @@
     [表示形式，779],
   )
   #entry([控制流操作（Control-flow operations），763])
-  #entry([复本折叠（Copy folding），488])
+  #entry([复制折叠（Copy folding），488])
   #entry([复制（Copying），315])
   #entry([复制式回收器（Copying collectors），315])
   #entry([关键边（Critical edge），487, 536])

@@ -159,7 +159,7 @@ control-flow graph	控制流图
 conventional SSA	常规 SSA	CSSA
 coproduct	余积	
 copy coalescing	复制合并	
-copy folding	复本折叠	
+copy folding	复制折叠	
 copy propagation	复制传播	
 copying garbage collection	复制式垃圾回收	
 coroutine	协程	
@@ -447,7 +447,7 @@ loop unrolling	循环展开
 loop-carried dependence	循环携带依赖	
 loop-invariant code motion	循环不变代码外提	
 loop-invariant computation	循环不变计算	
-lost-copy problem	丢失复本问题	
+lost-copy problem	丢失复制问题	
 machine code	机器码	
 manifest type		保留英文；“manifest 类型”
 marshaling	编组	
