@@ -33,7 +33,7 @@
 }
 
 // 伪代码算法：每行接受 (缩进层数, 内容) 元组，或 none 表示空行分隔。
-// numbered: true 时在行首加原书的行号。
+// numbered: true 时在行首加原书的行号；三元组 (缩进层数, 内容, "-") 表示不编号的行（输入、输出、注释等）。
 #let algo(numbered: false, ..lines) = context {
   let items = lines.pos()
   if target() == "html" {
@@ -43,10 +43,11 @@
         if line == none or line == "" {
           html.elem("div", attrs: (class: "algo-gap"))[]
         } else {
-          let (indent, body) = line
-          n += 1
+          let (indent, body) = line.slice(0, 2)
+          let num = numbered and line.len() == 2
+          if num { n += 1 }
           html.elem("div", attrs: (class: "algo-line", style: "--indent:" + str(indent)),
-            if numbered { [#text(size: 0.8em, fill: luma(45%))[#n]#h(0.6em)#body] } else { body })
+            if num { [#text(size: 0.8em, fill: luma(45%))[#n]#h(0.6em)#body] } else { body })
         }
       }
     })
@@ -68,10 +69,11 @@
           if line == none or line == "" {
             cells += ([], v(0.1em))
           } else {
-            let (indent, body) = line
-            n += 1
+            let (indent, body) = line.slice(0, 2)
+            let num = numbered and line.len() == 2
+            if num { n += 1 }
             cells += (
-              if numbered { align(right, text(size: 0.8em, fill: luma(45%), str(n))) } else { [] },
+              if num { align(right, text(size: 0.8em, fill: luma(45%), str(n))) } else { [] },
               pad(left: indent * 1.3em, body),
             )
           }
@@ -135,3 +137,8 @@
 
 // 原书在部分正文前留的“待补”（TODO）说明不译；原书引文框。
 #let quote-box(body) = block(width: 100%, inset: (x: 1.5em, y: 0.3em), text(style: "italic", body))
+
+// 不编号的过程／函数框（原书的 Procedure、Function），标题置顶。
+#let ssa-proc(caption, body) = [#show figure.caption: set align(left)
+#set figure.caption(position: top)
+#figure(body, caption: caption, numbering: none, supplement: none)]
