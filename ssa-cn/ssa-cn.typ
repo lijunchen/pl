@@ -88,4 +88,5 @@
 
 #include "content/ch18.typ"
 #include "content/ch19.typ"
+#include "content/ch20.typ"
 #include "content/references.typ"
