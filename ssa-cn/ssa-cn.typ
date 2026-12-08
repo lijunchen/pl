@@ -94,3 +94,4 @@
 #include "content/ch23.typ"
 #include "content/ch24.typ"
 #include "content/references.typ"
+#include "content/index.typ"
