@@ -83,4 +83,8 @@
 #include "content/ch15.typ"
 #include "content/ch16.typ"
 #include "content/ch17.typ"
+
+= 第四部分　机器代码生成与优化
+
+#include "content/ch18.typ"
 #include "content/references.typ"
