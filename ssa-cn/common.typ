@@ -162,3 +162,40 @@
   ) #label("ssa-eq-" + num)]
 }
 #let eq-ref(num) = link(label("ssa-eq-" + num))[(#num)]
+
+// 索引锚点：#ix("词条号/页码槽")，槽号后缀 a／b 表示页码范围的起止。不产生任何版面输出。
+#let ix(key) = [#metadata(key)<ssa-ix>]
+// 索引页码：收集词条 id 的全部锚点，按槽归并（范围写成 a–b），去重后按页码排序并链接到锚点。
+// HTML 无页码，改列锚点所在的节号。
+#let pg(id) = context {
+  let marks = query(<ssa-ix>).filter(m => m.value.starts-with(str(id) + "/"))
+  let slots = (:)
+  for m in marks {
+    let s = m.value.split("/").at(1).trim("a", at: end).trim("b", at: end)
+    slots.insert(s, slots.at(s, default: ()) + (m.location(),))
+  }
+  let out = ()
+  if target() == "html" {
+    for (s, locs) in slots {
+      for loc in locs {
+        // 锚点之前最近的章（一级）或节（二级）标题；章引言中的锚点归到该章。
+        let hs = query(selector(heading).before(loc)).filter(h => h.level <= 2)
+        let h = if hs.len() > 0 { hs.last() } else { none }
+        if h != none {
+          let t = h.body.at("children", default: (h.body,)).at(0)
+          let first = if t.has("text") { t.text.split("　").at(0) } else { "" }
+          let num = if h.level == 1 { first.replace(" ", "").replace("第", "第 ").replace("章", " 章") } else { "§" + first }
+          if first != "" and out.all(x => x.at(0) != num) { out.push((num, h.location())) }
+        }
+      }
+    }
+    out.map(((num, loc)) => link(loc, num)).join(", ")
+  } else {
+    for (s, locs) in slots {
+      let ps = locs.map(l => counter(page).at(l).first()).sorted()
+      let txt = if ps.first() == ps.last() { str(ps.first()) } else { str(ps.first()) + "–" + str(ps.last()) }
+      if out.all(x => x.at(1) != txt) { out.push((ps.first(), txt, locs.first())) }
+    }
+    out.sorted(key: x => x.at(0)).map(((p, txt, loc)) => link(loc, txt)).join(", ")
+  }
+}
