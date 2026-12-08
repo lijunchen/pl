@@ -117,6 +117,7 @@
 // 编号图与编号算法。num 形如 "2.3"，引用时写 #fig-ref("2.3")／#alg-ref("3.1")。
 #let ssa-fig(num, caption, body) = [#figure(
   body,
+  placement: auto,
   caption: [图 #num　#caption],
   numbering: none,
   supplement: none,
@@ -125,6 +126,7 @@
 #set figure.caption(position: top)
 #figure(
   body,
+  placement: auto,
   caption: [算法 #num　#caption],
   numbering: none,
   supplement: none,
