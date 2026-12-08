@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 第 7 章　导言 <ssa-ch7>
+= 第 7 章　引言 <ssa-ch7>
 
 #authors[M. Schordan　F. Rastello]
 
