@@ -167,7 +167,6 @@
     (n-lshift, 20, 8.5, n-add3, 18, 8.5),
     (n-load2, 22, 8.5, n-add2, 18, 8.5),
     (n-load3, 22, 8.5, n-add3, 18, 8.5),
-    (n-load3, 22, 8.5, n-add4, 18, 8.5),
     (n-load4, 22, 8.5, n-add4, 18, 8.5),
     (n-add1, 18, 8.5, n-st1, 22, 8.5),
     (n-add2, 18, 8.5, n-st2, 22, 8.5),
@@ -530,8 +529,8 @@
   // Prolog (-6 .. -1)
   op-row(30, [$-6$], [], "loadI", [`@x`], [$#math.arrow.r.double$], [$r_(@x)$], "loadI", [`@y`], [$#math.arrow.r.double$], [$r_(@y)$])
   op-row(45, [$-5$], [], "loadAO", [$r_("arp"), r_(@x)$], [$#math.arrow.r.double$], [$r_x$], "addI", [$r_(@x), 796$], [$#math.arrow.r.double$], [$r_("ub")$])
-  op-row(60, [$-4$], [], "loadAO", [$r_("arp"), r_(@y)$], [$#math.arrow.r.double$], [$r_y$], "addI", [$r_(@x), 4$], [$#math.arrow.r.double$], [$r_x$])
-  op-row(75, [$-3$], [], "loadI", [`@z`], [$#math.arrow.r.double$], [$r_(@z)$], "addI", [$r_(@y), 4$], [$#math.arrow.r.double$], [$r_y$])
+  op-row(60, [$-4$], [], "loadAO", [$r_("arp"), r_(@y)$], [$#math.arrow.r.double$], [$r_y$], "addI", [$r_(@x), 4$], [$#math.arrow.r.double$], [$r_(@x)$])
+  op-row(75, [$-3$], [], "loadI", [`@z`], [$#math.arrow.r.double$], [$r_(@z)$], "addI", [$r_(@y), 4$], [$#math.arrow.r.double$], [$r_(@y)$])
   op-row(90, [$-2$], [], "nop", [], [], [], "nop", [], [], [])
   op-row(105, [$-1$], [], "mult", [$r_x, r_y$], [$#math.arrow.r.double$], [$r_z$], "nop", [], [], [])
 
