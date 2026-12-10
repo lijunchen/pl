@@ -66,8 +66,8 @@
 #margin-note[我们给 #underline[#tt("(")] 和 #underline[#tt(")")] 加下划线，以便在视觉上与正则表达式中用于分组的 `(` 和 `)` 区分开。]
 
 #align(center)[
-  $\(#box[#underline[#tt("(")]] bar epsilon\) [a dots.h z]([a dots.h z] bar [0 dots.h 9])^*$ \
-  $((+ bar - bar times bar div) [a dots.h z]([a dots.h z] bar [0 dots.h 9])^*)^* \(#box[#underline[#tt(")")]] bar epsilon\)$
+  $\(#box[#underline[#tt("(")]] bar epsilon.alt\) [a dots.h z]([a dots.h z] bar [0 dots.h 9])^*$ \
+  $((+ bar - bar times bar div) [a dots.h z]([a dots.h z] bar [0 dots.h 9])^*)^* \(#box[#underline[#tt(")")]] bar epsilon.alt\)$
 ]
 
 这个 RE 能生成整个用括号括起来的表达式，却不能生成内部用括号标明优先级的表达式。内部的 #underline[#tt("(")] 都出现在变量名之前，内部的 #underline[#tt(")")] 都出现在变量名之后，由此我们想到下面这个 RE：
@@ -614,10 +614,10 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   inset: (x: 0.45em, y: 0.22em),
   [#it[Fee]], [$arrow.r$], [#it[Fee] $alpha$], [], [#it[Fee]], [$arrow.r$], [$beta$ $italic("Fee")'$],
   [], [$bar$], [$beta$], [], [$italic("Fee")'$], [$arrow.r$], [$alpha$ $italic("Fee")'$],
-  [], [], [], [], [], [$bar$], [$epsilon$],
+  [], [], [], [], [], [$bar$], [$epsilon.alt$],
 ))
 
-这个变换引入了新的非终结符 $italic("Fee")'$，把第一条产生式改写为在 $italic("Fee")'$ 上右递归（原书此处误作“左递归”），并把第二条产生式改写为在 $beta$ 之后生成 $italic("Fee")'$。它用产生式 $italic("Fee")' arrow.r epsilon$（$epsilon$ 表示空串）终止递归。这类产生式称为 $epsilon$ #it[产生式];（$epsilon$-production）。
+这个变换引入了新的非终结符 $italic("Fee")'$，把第一条产生式改写为在 $italic("Fee")'$ 上右递归（原书此处误作“左递归”），并把第二条产生式改写为在 $beta$ 之后生成 $italic("Fee")'$。它用产生式 $italic("Fee")' arrow.r epsilon.alt$（$epsilon.alt$ 表示空串）终止递归。这类产生式称为 $epsilon.alt$ #it[产生式];（$epsilon.alt$-production）。
 
 在经典表达式文法中，直接左递归同时出现在 #it[Expr] 和 #it[Term] 的产生式中：
 
@@ -635,11 +635,11 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   [#it[Expr]], [$arrow.r$], [#it[Expr] `+` #it[Term]], [], [#it[Expr]], [$arrow.r$], [#it[Term] $italic("Expr")'$],
   [], [$bar$], [#it[Expr] `-` #it[Term]], [], [$italic("Expr")'$], [$arrow.r$], [`+` #it[Term] $italic("Expr")'$],
   [], [$bar$], [#it[Term]], [], [], [$bar$], [`-` #it[Term] $italic("Expr")'$],
-  [], [], [], [], [], [$bar$], [$epsilon$],
+  [], [], [], [], [], [$bar$], [$epsilon.alt$],
   [#it[Term]], [$arrow.r$], [#it[Term] `×` #it[Factor]], [], [#it[Term]], [$arrow.r$], [#it[Factor] $italic("Term")'$],
   [], [$bar$], [#it[Term] `÷` #it[Factor]], [], [$italic("Term")'$], [$arrow.r$], [`×` #it[Factor] $italic("Term")'$],
   [], [$bar$], [#it[Factor]], [], [], [$bar$], [`÷` #it[Factor] $italic("Term")'$],
-  [], [], [], [], [], [$bar$], [$epsilon$],
+  [], [], [], [], [], [$bar$], [$epsilon.alt$],
 ))
 
 #margin-note[注意，我们并没有简单地将 $italic("Expr") arrow.r italic("Expr") med #tt("+") med italic("Term")$ 改写为 $italic("Expr") arrow.r italic("Term") med #tt("+") med italic("Expr")$。那样改动实际上会改变加法的结合性（见第 5.7.1 节）。]
@@ -654,15 +654,15 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   fill: (x, _) => if x == 0 or x == 5 { luma(88%) } else { none },
   [0], [#it[Goal]], [$arrow.r$], [#it[Expr]], [], [6], [$italic("Term")'$], [$arrow.r$], [`×` #it[Factor] $italic("Term")'$],
   [1], [#it[Expr]], [$arrow.r$], [#it[Term] $italic("Expr")'$], [], [7], [], [$bar$], [`÷` #it[Factor] $italic("Term")'$],
-  [2], [$italic("Expr")'$], [$arrow.r$], [`+` #it[Term] $italic("Expr")'$], [], [8], [], [$bar$], [$epsilon$],
+  [2], [$italic("Expr")'$], [$arrow.r$], [`+` #it[Term] $italic("Expr")'$], [], [8], [], [$bar$], [$epsilon.alt$],
   [3], [], [$bar$], [`-` #it[Term] $italic("Expr")'$], [], [9], [#it[Factor]], [$arrow.r$], [#underline[`(`] #it[Expr] #underline[`)`]],
-  [4], [], [$bar$], [$epsilon$], [], [10], [], [$bar$], [`num`],
+  [4], [], [$bar$], [$epsilon.alt$], [], [10], [], [$bar$], [`num`],
   [5], [#it[Term]], [$arrow.r$], [#it[Factor] $italic("Term")'$], [], [11], [], [$bar$], [`name`],
 )))
 
 上述变换消除了直接左递归。左递归还可能以 $alpha scripts(arrow.r)^+ alpha delta$ 的形式间接出现，例如经由一串规则 $alpha arrow.r beta$、$beta arrow.r gamma$ 和 $gamma arrow.r alpha delta$。间接左递归并不总是显而易见，它可能藏在一长串产生式之中。
 
-要消除全部左递归，需要一种系统的方法。图 3.6 中的算法彻底地运用两种技术来消除文法中的全部左递归：一是用#it[前向代换];（forward substitution）把间接左递归化为直接左递归，二是用前面的变换把直接左递归化为右递归。按这里的写法，算法假定原文法没有环（$A scripts(arrow.r)^+ A$），也没有 $epsilon$ 产生式。
+要消除全部左递归，需要一种系统的方法。图 3.6 中的算法彻底地运用两种技术来消除文法中的全部左递归：一是用#it[前向代换];（forward substitution）把间接左递归化为直接左递归，二是用前面的变换把直接左递归化为右递归。按这里的写法，算法假定原文法没有环（$A scripts(arrow.r)^+ A$），也没有 $epsilon.alt$ 产生式。
 
 算法给文法的非终结符任意指定一个顺序。外层循环按这个顺序逐个处理非终结符；内层循环查找所有把 $A_i$ 展开为以 $A_s$（$s < i$）开头的右部的产生式。这样的展开可能引起间接左递归。为了避免这种情况，算法把 $A_s$ 替换为 $A_s$ 的所有候选右部。这一过程最终把每一处间接左递归都化为直接左递归。外层循环的最后一步用前面的简单变换，把 $A_i$ 上的所有直接左递归化为右递归。新引入的非终结符都加在末尾，并且只涉及右递归，所以循环可以不管它们，无需再检查和转换。
 
@@ -712,7 +712,7 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   [2], [], [$bar$], [`a`],
   [3], [$B_2$], [$arrow.r$], [`a` `b` $C_3$],
   [4], [$C_3$], [$arrow.r$], [`a` `b` $C_3$],
-  [5], [], [$bar$], [$epsilon$],
+  [5], [], [$bar$], [$epsilon.alt$],
 ))
 
 #table(
@@ -726,9 +726,9 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   [$i = 2$ \ $s = 1$], [算法查找形如 $B_2 arrow.r A_1 med gamma$ 的规则。它找到规则 3，把它改写为 $B_2 arrow.r B_2 med #tt("a b") bar #tt("a b")$。\ 然后，算法对这些新规则施行消除直接左递归的变换，得到最终文法中的规则 3、4、5，并引入新符号 $C_3$。],
 )
 
-==== 带 $epsilon$ 产生式的语法分析
+==== 带 $epsilon.alt$ 产生式的语法分析
 
-消除左递归的技术引入了 $epsilon$ 产生式。图 3.3 中的自顶向下语法分析器还不会处理 $epsilon$ 产生式。好在扩展它来支持这类产生式只需很小的改动：每当语法分析器选用右部为 $epsilon$ 的产生式，它只需执行 `focus ← pop()`。这个简单的动作把注意力推进到边缘上的下一个节点（无论终结符还是非终结符）。
+消除左递归的技术引入了 $epsilon.alt$ 产生式。图 3.3 中的自顶向下语法分析器还不会处理 $epsilon.alt$ 产生式。好在扩展它来支持这类产生式只需很小的改动：每当语法分析器选用右部为 $epsilon.alt$ 的产生式，它只需执行 `focus ← pop()`。这个简单的动作把注意力推进到边缘上的下一个节点（无论终结符还是非终结符）。
 
 ==== 无回溯的语法分析
 
@@ -762,7 +762,7 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
 这个直觉很清楚。在 #it[Factor] 的文法中，每个右部都以一个不同的终结符开头，所以用于消歧的集合各含一个终结符。然而，如果有些右部以非终结符开头，构造这些集合就要困难一些。
 
 #eac-fig("3.7", [计算文法符号的 FIRST 集。], algo(
-  (0, [*for each* $alpha in (T union #tt("eof") union epsilon)$ *do*]),
+  (0, [*for each* $alpha in (T union #tt("eof") union epsilon.alt)$ *do*]),
   (1, [$"FIRST"(alpha) arrow.l alpha$]),
   none,
   (0, [*for each* $A in italic("NT")$ *do*]),
@@ -770,28 +770,28 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   none,
   (0, [*while*（FIRST 集仍在变化）*do*]),
   (1, [*for each* 形如 $A arrow.r beta_1 beta_2 dots.h beta_k$ 的 $p in P$ *do*]),
-  (2, [$"rhs" arrow.l "FIRST"(beta_1) - {epsilon}$]),
+  (2, [$"rhs" arrow.l "FIRST"(beta_1) - {epsilon.alt}$]),
   (2, [$"trailing" arrow.l "true"$]),
   (2, [*for* $i arrow.l 1$ *to* $k - 1$ *do*]),
-  (3, [*if* $epsilon in "FIRST"(beta_i)$]),
-  (4, [*then* $"rhs" arrow.l "rhs" union ("FIRST"(beta_(i+1)) - {epsilon})$]),
+  (3, [*if* $epsilon.alt in "FIRST"(beta_i)$]),
+  (4, [*then* $"rhs" arrow.l "rhs" union ("FIRST"(beta_(i+1)) - {epsilon.alt})$]),
   (3, [*else*]),
   (4, [$"trailing" arrow.l "false"$]),
   (4, [*break*]),
-  (2, [*if* $"trailing"$ *and* $epsilon in "FIRST"(beta_k)$ *then*]),
-  (3, [$"rhs" arrow.l "rhs" union {epsilon}$]),
+  (2, [*if* $"trailing"$ *and* $epsilon.alt in "FIRST"(beta_k)$ *then*]),
+  (3, [$"rhs" arrow.l "rhs" union {epsilon.alt}$]),
   (2, [$"FIRST"(A) arrow.l "FIRST"(A) union "rhs"$]),
 ))
 
-对每个文法符号 $alpha$，定义集合 $"FIRST"(alpha)$ 为能作为由 $alpha$ 推导出的某个句型的第一个单词出现的终结符集合。FIRST 的定义域是 ${ italic("NT") union T union epsilon union #tt("eof") }$，即全体文法符号；值域是 ${ T union epsilon union #tt("eof") }$，即全体文法符号除去非终结符。（注意，${ T union #tt("eof") }$ 正是词法分析器会返回的单词集合。）若 $alpha in { T union epsilon union #tt("eof") }$，则 $"FIRST"(alpha) = { alpha }$。对于非终结符 $A$，$"FIRST"(A)$ 是能作为由 $A$ 推导出的句型的第一个符号出现的全部终结符。
+对每个文法符号 $alpha$，定义集合 $"FIRST"(alpha)$ 为能作为由 $alpha$ 推导出的某个句型的第一个单词出现的终结符集合。FIRST 的定义域是 ${ italic("NT") union T union epsilon.alt union #tt("eof") }$，即全体文法符号；值域是 ${ T union epsilon.alt union #tt("eof") }$，即全体文法符号除去非终结符。（注意，${ T union #tt("eof") }$ 正是词法分析器会返回的单词集合。）若 $alpha in { T union epsilon.alt union #tt("eof") }$，则 $"FIRST"(alpha) = { alpha }$。对于非终结符 $A$，$"FIRST"(A)$ 是能作为由 $A$ 推导出的句型的第一个符号出现的全部终结符。
 
 #margin-term([FIRST 集（FIRST set）], [对于文法符号 $alpha$，$"FIRST"(alpha)$ 是可以出现在由 $alpha$ 推导出的句型最左端的终结符集合。])
 
-上面是对单个文法符号定义的 FIRST 集。把 FIRST 的定义从单个符号推广到符号串会很方便。对于符号串 $s = beta_1 beta_2 beta_3 dots.h beta_k$，定义 $"FIRST"(s)$ 为 $beta_1 beta_2 beta_3 dots.h beta_i$ 各符号 FIRST 集的并，其中 $beta_i$ 是第一个 FIRST 集不含 $epsilon$ 的符号。此外，$epsilon in "FIRST"(s)$ 当且仅当对每个 $beta_i$（$1 <= i <= k$）都有 $epsilon in "FIRST"(beta_i)$。
+上面是对单个文法符号定义的 FIRST 集。把 FIRST 的定义从单个符号推广到符号串会很方便。对于符号串 $s = beta_1 beta_2 beta_3 dots.h beta_k$，定义 $"FIRST"(s)$ 为 $beta_1 beta_2 beta_3 dots.h beta_i$ 各符号 FIRST 集的并，其中 $beta_i$ 是第一个 FIRST 集不含 $epsilon.alt$ 的符号。此外，$epsilon.alt in "FIRST"(s)$ 当且仅当对每个 $beta_i$（$1 <= i <= k$）都有 $epsilon.alt in "FIRST"(beta_i)$。
 
 #margin-note[`eof` 隐含地结束每个句子，所以它既在 FIRST 的定义域中，也在值域中。]
 
-图 3.7 是计算 FIRST 集的算法。算法先填好终结符、$epsilon$ 和 `eof` 的 FIRST 集。对于图 3.5 的右递归表达式文法，这一步得到下面的 FIRST 集：
+图 3.7 是计算 FIRST 集的算法。算法先填好终结符、$epsilon.alt$ 和 `eof` 的 FIRST 集。对于图 3.5 的右递归表达式文法，这一步得到下面的 FIRST 集：
 
 #align(center, table(
   columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
@@ -799,8 +799,8 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   stroke: none,
   inset: (x: 0.45em, y: 0.3em),
   fill: (_, y) => if y == 0 { luma(86%) } else { none },
-  table.header([], [`num`], [`name`], [`+`], [`-`], [`×`], [`÷`], [#underline[`(`]], [#underline[`)`]], [`eof`], [$epsilon$]),
-  [*FIRST*], [`num`], [`name`], [`+`], [`-`], [`×`], [`÷`], [#underline[`(`]], [#underline[`)`]], [`eof`], [$epsilon$],
+  table.header([], [`num`], [`name`], [`+`], [`-`], [`×`], [`÷`], [#underline[`(`]], [#underline[`)`]], [`eof`], [$epsilon.alt$]),
+  [*FIRST*], [`num`], [`name`], [`+`], [`-`], [`×`], [`÷`], [#underline[`(`]], [#underline[`)`]], [`eof`], [$epsilon.alt$],
 ))
 
 接着，算法遍历各条产生式。对每条产生式 $A arrow.r beta$，它用推广到符号串的定义计算 $"FIRST"(beta)$：把整个右部的 FIRST 集算到 #it[rhs] 中，再把 #it[rhs] 并入左部非终结符的 FIRST 集。到达不动点时过程停止。对于右递归表达式文法，各非终结符的 FIRST 集为：
@@ -812,7 +812,7 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   inset: (x: 0.65em, y: 0.3em),
   fill: (_, y) => if y == 0 { luma(86%) } else { none },
   table.header([], [#it[Expr]], [$italic("Expr")'$], [#it[Term]], [$italic("Term")'$], [#it[Factor]]),
-  [*FIRST*], [#underline[`(`], `name`, `num`], [`+`, `-`, $epsilon$], [#underline[`(`], `name`, `num`], [`×`, `÷`, $epsilon$], [#underline[`(`], `name`, `num`],
+  [*FIRST*], [#underline[`(`], `name`, `num`], [`+`, `-`, $epsilon.alt$], [#underline[`(`], `name`, `num`], [`×`, `÷`, $epsilon.alt$], [#underline[`(`], `name`, `num`],
 ))
 
 从概念上讲，FIRST 集简化了自顶向下语法分析器的实现。例如，在 #it[Factor] 的子文法中，有了 FIRST 集，各产生式之间该如何选择就一目了然：
@@ -840,12 +840,12 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   table.header(table.cell(colspan: 4, align: center)[*产生式*], [*FIRST 集*]),
   [6], [$italic("Term")'$], [$arrow.r$], [`×` #it[Factor] $italic("Term")'$], [{ `×` }],
   [7], [], [$bar$], [`÷` #it[Factor] $italic("Term")'$], [{ `÷` }],
-  [8], [], [$bar$], [$epsilon$], [{ $epsilon$ }],
+  [8], [], [$bar$], [$epsilon.alt$], [{ $epsilon.alt$ }],
 ))
 
-规则 6 和 7 的选择很明确；规则 8 却带来一个更棘手的问题：$"FIRST"(epsilon)$ 与词法分析器返回的任何单词都不匹配。
+规则 6 和 7 的选择很明确；规则 8 却带来一个更棘手的问题：$"FIRST"(epsilon.alt)$ 与词法分析器返回的任何单词都不匹配。
 
-直观地说，当前瞻符号不属于其他候选产生式的 FIRST 集时（在本例中，即前瞻符号既不是 `×` 也不是 `÷` 时），语法分析器应当应用 $epsilon$ 产生式。但语法分析器不能对任何单词都放行：有些单词能导出合法的推导，另一些则意味着语法错误。为了区分这两种情况，规则 8 使用的集合应当包含所有在合法地应用规则 8 之后可以打头出现的单词，即能跟在 $italic("Term")'$ 后面的单词。
+直观地说，当前瞻符号不属于其他候选产生式的 FIRST 集时（在本例中，即前瞻符号既不是 `×` 也不是 `÷` 时），语法分析器应当应用 $epsilon.alt$ 产生式。但语法分析器不能对任何单词都放行：有些单词能导出合法的推导，另一些则意味着语法错误。为了区分这两种情况，规则 8 使用的集合应当包含所有在合法地应用规则 8 之后可以打头出现的单词，即能跟在 $italic("Term")'$ 后面的单词。
 
 #eac-fig("3.8", [计算非终结符的 FOLLOW 集。], algo(
   (0, [*for each* $A in italic("NT")$ *do*]),
@@ -858,8 +858,8 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
   (2, [*for* $i arrow.l k$ *down to* $1$ *do*]),
   (3, [*if* $beta_i in italic("NT")$ *then*]),
   (4, [$"FOLLOW"(beta_i) arrow.l "FOLLOW"(beta_i) union "TRAILER"$]),
-  (4, [*if* $epsilon in "FIRST"(beta_i)$ *then*]),
-  (5, [$"TRAILER" arrow.l "TRAILER" union ("FIRST"(beta_i) - epsilon)$]),
+  (4, [*if* $epsilon.alt in "FIRST"(beta_i)$ *then*]),
+  (5, [$"TRAILER" arrow.l "TRAILER" union ("FIRST"(beta_i) - epsilon.alt)$]),
   (4, [*else* $"TRAILER" arrow.l "FIRST"(beta_i)$]),
   (3, [*else* $"TRAILER" arrow.l { beta_i }$　`//` $beta_i in T$]),
 ))
@@ -870,7 +870,7 @@ CFG $G$ 是一组描述如何构成句子的规则，即#it[产生式];（produc
 
 FOLLOW 集算法比 FIRST 集算法更精巧。它先把每个 FOLLOW 集置空，再把开始符号的 FOLLOW 集设为 `{ eof }`。算法主体遍历各条产生式，不断细化 FOLLOW 集，直到它们到达不动点。
 
-这个构造利用右部中的相邻关系，更新右部中各非终结符的 FOLLOW 集。如果某个右部中出现 $beta_i beta_(i+1)$，那么 $"FOLLOW"(beta_i)$ 应当包含 $"FIRST"(beta_(i+1))$。含 $epsilon$ 的规则使情况复杂化：若 $epsilon in "FIRST"(beta_(i+1))$，$"FOLLOW"(beta_i)$ 还应当包含能跟在 $beta_(i+1)$ 后面的符号。
+这个构造利用右部中的相邻关系，更新右部中各非终结符的 FOLLOW 集。如果某个右部中出现 $beta_i beta_(i+1)$，那么 $"FOLLOW"(beta_i)$ 应当包含 $"FIRST"(beta_(i+1))$。含 $epsilon.alt$ 的规则使情况复杂化：若 $epsilon.alt in "FIRST"(beta_(i+1))$，$"FOLLOW"(beta_i)$ 还应当包含能跟在 $beta_(i+1)$ 后面的符号。
 
 为了体现这一点，算法从 $beta_k$ 到 $beta_1$ 逆序遍历每条产生式 $A arrow.r beta_1 beta_2 dots.h beta_k$ 的右部，对每个后缀
 
@@ -878,7 +878,7 @@ FOLLOW 集算法比 FIRST 集算法更精巧。它先把每个 FOLLOW 集置空�
   $beta_k med ; med beta_(k-1) beta_k med ; med dots.h med ; med beta_1 beta_2 dots.h beta_k$
 ]
 
-构造相应的 FIRST 集。变量 #it[TRAILER] 保存这些 FIRST 集；如果某个 $beta_i$ 能推导出 $epsilon$，#it[TRAILER] 就把右边的上下文继续向前传；如果 $beta_i$ 推导不出 $epsilon$，算法就截断右边的上下文，把 #it[TRAILER] 重置为 $"FIRST"(beta_i)$。
+构造相应的 FIRST 集。变量 #it[TRAILER] 保存这些 FIRST 集；如果某个 $beta_i$ 能推导出 $epsilon.alt$，#it[TRAILER] 就把右边的上下文继续向前传；如果 $beta_i$ 推导不出 $epsilon.alt$，算法就截断右边的上下文，把 #it[TRAILER] 重置为 $"FIRST"(beta_i)$。
 
 #eac-fig("3.9", [右递归表达式文法的 START 集。], align(center, table(
   columns: (auto, auto, auto, auto),
@@ -891,11 +891,11 @@ FOLLOW 集算法比 FIRST 集算法更精巧。它先把每个 FOLLOW 集置空�
   [#it[Expr]], [$arrow.r$], [#it[Term] $italic("Expr")'$], [{ #underline[`(`], `name`, `num` }],
   [$italic("Expr")'$], [$arrow.r$], [`+` #it[Term] $italic("Expr")'$], [{ `+` }],
   [], [$bar$], [`-` #it[Term] $italic("Expr")'$], [{ `-` }],
-  [], [$bar$], [$epsilon$], [{ `eof`, #underline[`)`] }],
+  [], [$bar$], [$epsilon.alt$], [{ `eof`, #underline[`)`] }],
   [#it[Term]], [$arrow.r$], [#it[Factor] $italic("Term")'$], [{ #underline[`(`], `name`, `num` }],
   [$italic("Term")'$], [$arrow.r$], [`×` #it[Factor] $italic("Term")'$], [{ `×` }],
   [], [$bar$], [`÷` #it[Factor] $italic("Term")'$], [{ `÷` }],
-  [], [$bar$], [$epsilon$], [{ `eof`, `+`, `-`, #underline[`)`] }],
+  [], [$bar$], [$epsilon.alt$], [{ `eof`, `+`, `-`, #underline[`)`] }],
   [#it[Factor]], [$arrow.r$], [#underline[`(`] #it[Expr] #underline[`)`]], [{ #underline[`(`] }],
   [], [$bar$], [`num`], [{ `num` }],
   [], [$bar$], [`name`], [{ `name` }],
@@ -913,23 +913,23 @@ FOLLOW 集算法比 FIRST 集算法更精巧。它先把每个 FOLLOW 集置空�
   [*FOLLOW*], [`eof`, #underline[`)`]], [`eof`, #underline[`)`]], [`eof`, `+`, `-`, #underline[`)`]], [`eof`, `+`, `-`, #underline[`)`]], [`eof`, `+`, `-`, `×`, `÷`, #underline[`)`]],
 ))
 
-引入 FOLLOW 集，是为了让语法分析器能正确地展开 $epsilon$ 产生式，例如 $italic("Term")'$ 的子文法。语法分析器必须在 $italic("Term")'$ 的三个右部之间做出选择。
+引入 FOLLOW 集，是为了让语法分析器能正确地展开 $epsilon.alt$ 产生式，例如 $italic("Term")'$ 的子文法。语法分析器必须在 $italic("Term")'$ 的三个右部之间做出选择。
 
 #margin-note[
   $"FIRST"(#tt("×") med italic("Factor") med italic("Term")') = { #tt("×") }$ \
   $"FIRST"(#tt("÷") med italic("Factor") med italic("Term")') = { #tt("÷") }$
 ]
 
-前瞻符号是 `×` 或 `÷` 时，FIRST 集使选择一清二楚。难的是前瞻符号既不是 `×` 也不是 `÷` 的时候：这时语法分析器该用 $epsilon$ 展开，还是报告语法错误？
+前瞻符号是 `×` 或 `÷` 时，FIRST 集使选择一清二楚。难的是前瞻符号既不是 `×` 也不是 `÷` 的时候：这时语法分析器该用 $epsilon.alt$ 展开，还是报告语法错误？
 
-FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in "FOLLOW"(italic("Term")')$，语法分析器就应当用 $epsilon$ 展开；如果 $l$ 既不是 `×` 也不是 `÷`，又 $l in.not "FOLLOW"(italic("Term")')$，那么输入中有语法错误。
+FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in "FOLLOW"(italic("Term")')$，语法分析器就应当用 $epsilon.alt$ 展开；如果 $l$ 既不是 `×` 也不是 `÷`，又 $l in.not "FOLLOW"(italic("Term")')$，那么输入中有语法错误。
 
 把 FIRST 集与 FOLLOW 集结合起来，就能精确地定义语法分析器的正确行为。对于产生式 $A arrow.r beta$：
 
 #align(center)[
   $ "START"(A arrow.r beta) = cases(
-    "FIRST"(beta)"," quad & "if" epsilon in.not "FIRST"(beta),
-    ("FIRST"(beta) - epsilon) union "FOLLOW"(A)"," quad & italic("otherwise.")
+    "FIRST"(beta)"," quad & "if" epsilon.alt in.not "FIRST"(beta),
+    ("FIRST"(beta) - epsilon.alt) union "FOLLOW"(A)"," quad & italic("otherwise.")
   ) $
 ]
 
@@ -960,7 +960,7 @@ FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in 
   [13], [], [$bar$], [`name` #underline[`(`] #it[ArgList] #underline[`)`]],
   [15], [#it[ArgList]], [$arrow.r$], [#it[Expr] #it[MoreArgs]],
   [16], [#it[MoreArgs]], [$arrow.r$], [`,` #it[Expr] #it[MoreArgs]],
-  [17], [], [$bar$], [$epsilon$],
+  [17], [], [$bar$], [$epsilon.alt$],
 ))
 
 规则 11、12、13 都以 `name` 开头，所以它们的 START 集完全相同。前瞻符号为 `name` 时，语法分析器要展开 #it[Factor]，却没有任何依据在规则 11、12、13 之间做出选择。一个单词的前瞻不足以决定这个选择。这时，可以改写文法，使 START 集互不相交：
@@ -976,12 +976,12 @@ FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in 
   [11], [#it[Factor]], [$arrow.r$], [`name` #it[Arguments]],
   [12], [#it[Arguments]], [$arrow.r$], [#underline[`[`] #it[ArgList] #underline[`]`]],
   [13], [], [$bar$], [#underline[`(`] #it[ArgList] #underline[`)`]],
-  [14], [], [$bar$], [$epsilon$],
+  [14], [], [$bar$], [$epsilon.alt$],
 ))
 
 #margin-term([提取左公因子（Left factoring）], [从一组产生式中把公共前缀提取出来的过程。])
 
-这种改写称为#it[提取左公因子];（left factoring），它把 #it[Factor] 的推导分成两步：第一步匹配原规则 11、12、13 的公共前缀；第二步识别三个不同的后缀：#underline[`[`] #it[ArgList] #underline[`]`]、#underline[`(`] #it[ArgList] #underline[`)`] 和 $epsilon$。为此它新增了非终结符 #it[Arguments];，把 #it[Factor] 的各个候选后缀移到 #it[Arguments] 的展开中。
+这种改写称为#it[提取左公因子];（left factoring），它把 #it[Factor] 的推导分成两步：第一步匹配原规则 11、12、13 的公共前缀；第二步识别三个不同的后缀：#underline[`[`] #it[ArgList] #underline[`]`]、#underline[`(`] #it[ArgList] #underline[`)`] 和 $epsilon.alt$。为此它新增了非终结符 #it[Arguments];，把 #it[Factor] 的各个候选后缀移到 #it[Arguments] 的展开中。
 
 如果某个非终结符有多个右部共享同一个前缀，就可以提取左公因子，把这个公共前缀之后的识别交给一个新的非终结符。对于下面这样的非终结符及其产生式：
 
@@ -1034,7 +1034,7 @@ FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in 
     (2, [*if* (`Term()`) *then*]),
     (3, [*return* `ExprPrime()`;]),
     (2, [*else* `Fail()`;]),
-    (1, [`/*` $italic("Expr")' arrow.r epsilon$ `*/`]),
+    (1, [`/*` $italic("Expr")' arrow.r epsilon.alt$ `*/`]),
     (1, [*else if* (`word =` #underline[`)`] *or* `word = eof`) *then*]),
     (2, [*return true*;]),
     (1, [*else* `Fail()`;]),
@@ -1054,7 +1054,7 @@ FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in 
       (2, [*if* (`Factor()`) *then*]),
       (3, [*return* `TermPrime()`;]),
       (2, [*else* `Fail()`;]),
-      (1, [`/*` $italic("Term")' arrow.r epsilon$ `*/`]),
+      (1, [`/*` $italic("Term")' arrow.r epsilon.alt$ `*/`]),
       (1, [*else if* (`word = +` *or* `word = -` *or*]),
       (3, [`word =` #underline[`)`] *or* `word = eof`) *then*]),
       (2, [*return true*;]),
@@ -1089,12 +1089,12 @@ FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in 
   table.header(table.cell(colspan: 4, align: center)[*产生式*], [*START 集*]),
   [6], [$italic("Term")'$], [$arrow.r$], [`×` #it[Factor] $italic("Term")'$], [{ `×` }],
   [7], [], [$bar$], [`÷` #it[Factor] $italic("Term")'$], [{ `÷` }],
-  [8], [], [$bar$], [$epsilon$], [{ `eof`, `+`, `-`, #underline[`)`] }],
+  [8], [], [$bar$], [$epsilon.alt$], [{ `eof`, `+`, `-`, #underline[`)`] }],
 ))
 
 为识别 $italic("Term")'$，我们编写例程 #it[TermPrime()];。它遵循一个简单的模式：根据各右部的 START 集在三条规则（或语法错误）之间选择，然后对选中的右部，在代码中依次直接检查其中的各个符号。
 
-要检查一个非终结符（比如 $A$），代码只需调用 $A$ 的过程；要检查终结符（例如 `name`），代码直接比较，若成功，就调用词法分析器 #it[NextWord()] 推进输入流；匹配 $epsilon$ 产生式时，代码不调用 #it[NextWord()];。图 3.10 给出了表达式递归下降语法分析器的伪代码。看右上角 #it[TermPrime] 的实现：它正是按这个模式，显式地拿各个 START 集中的符号做检查，并把规则 6 和 7 的代码合在了一起。
+要检查一个非终结符（比如 $A$），代码只需调用 $A$ 的过程；要检查终结符（例如 `name`），代码直接比较，若成功，就调用词法分析器 #it[NextWord()] 推进输入流；匹配 $epsilon.alt$ 产生式时，代码不调用 #it[NextWord()];。图 3.10 给出了表达式递归下降语法分析器的伪代码。看右上角 #it[TermPrime] 的实现：它正是按这个模式，显式地拿各个 START 集中的符号做检查，并把规则 6 和 7 的代码合在了一起。
 
 构造完整的递归下降语法分析器，策略很清楚：为每个非终结符写一个过程，识别它的各个候选右部。这些过程相互调用以识别非终结符，通过直接匹配识别终结符。每个例程要么返回表示成功的标志，要么调用 #it[Fail];。
 
@@ -1120,7 +1120,7 @@ FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in 
   (2, [*if* `Table[focus, word]` 是 $A arrow.r beta_1 beta_2 dots.h beta_k$ *then*]),
   (3, [弹出 `Stack` 栈顶]),
   (3, [*for* $i arrow.l k$ *to* $1$ *by* $-1$ *do*]),
-  (4, [*if*（$beta_i != epsilon$）*then*]),
+  (4, [*if*（$beta_i != epsilon.alt$）*then*]),
   (5, [将 $beta_i$ 压入 `Stack`]),
   (2, [*else* 报告展开 $"focus"$ 时出错]),
 ))

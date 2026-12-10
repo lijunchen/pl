@@ -41,7 +41,7 @@
   #grid(columns: 2, column-gutter: 3em,
     $
       Gamma & ::= && quad italic("（上下文）") \
-      & #h(0.6em) | #h(0.6em) epsilon && quad italic("（空）") \
+      & #h(0.6em) | #h(0.6em) epsilon.alt && quad italic("（空）") \
       & #h(0.6em) | #h(0.6em) Gamma, X && quad italic("（类型变量）") \
       & #h(0.6em) | #h(0.6em) Gamma, X := tau && quad italic("（类型变量实例化）") \
       & #h(0.6em) | #h(0.6em) Gamma, x : sigma && quad italic("（项变量）") \
@@ -68,7 +68,7 @@ $ forall alpha, beta, gamma. gamma -> (alpha -> beta) $
 
 #question[
   给出一个类型 $tau$，使得类型指派
-  $ epsilon, X tack klet f = lambda x. x kin f space f : tau $
+  $ epsilon.alt, X tack klet f = lambda x. x kin f space f : tau $
   成立，并证明这个类型指派确实被满足。
 ]
 
@@ -76,9 +76,9 @@ $ forall alpha, beta, gamma. gamma -> (alpha -> beta) $
   被问到是否存在一个上下文 $Gamma$ 使得相等判断
   $ Gamma tack X -> X -> Y eqv (Y -> Z) -> Z $
   成立时，一位同学声称上下文
-  $ epsilon, Z := X -> Y, X := Y -> Z $
+  $ epsilon.alt, Z := X -> Y, X := Y -> Z $
   和
-  $ epsilon, X := Y -> Z, Z := X -> Y $
+  $ epsilon.alt, X := Y -> Z, Z := X -> Y $
   是两个有效的解。解释为什么两个答案都不正确。
 ]
 
@@ -104,11 +104,11 @@ $
 当判断 $gamma : Gamma_0 ext Gamma_1$ 成立时（图 3，第 7 页），我们说类型代换 $gamma$ _见证了_从 $Gamma_0$ 到 $Gamma_1$ 的_上下文扩展_。直观地说，上下文 $Gamma_1$ 对应于 $Gamma_0$ 的一个“更具体的”实例，其中 $Gamma_0$ 的某些类型变量可能已被实例化。但要注意，秩分隔符和项变量声明都会对类型代换施加一个关键的限制。下面两个问题说明了这一设计选择的关键方面。
 
 #question[
-  证明存在一个类型代换 $gamma_1$，它见证从 $epsilon, W, rk, X, Y, Z$ 到 $epsilon, X, Y, W := X -> Y, rk, Z$ 的上下文扩展。
+  证明存在一个类型代换 $gamma_1$，它见证从 $epsilon.alt, W, rk, X, Y, Z$ 到 $epsilon.alt, X, Y, W := X -> Y, rk, Z$ 的上下文扩展。
 ]
 
 #question[
-  论证类型代换 $emptyset[X mapsto Y][Y mapsto Y]$ 是否见证从 $epsilon, X, rk, Y$ 到 $epsilon, rk, Y$ 的上下文扩展。如果是，给出证明。否则，指出并解释失败的根本原因。
+  论证类型代换 $emptyset[X mapsto Y][Y mapsto Y]$ 是否见证从 $epsilon.alt, X, rk, Y$ 到 $epsilon.alt, rk, Y$ 的上下文扩展。如果是，给出证明。否则，指出并解释失败的根本原因。
 ]
 
 #question[
@@ -163,7 +163,7 @@ $
 如果存在一个_余因子_（co-factor）$zeta : Gamma_1 ext Gamma_2$，使得 $gamma_2 eqv zeta compose gamma_1$，就说类型代换 $gamma_2 : Gamma_0 ext Gamma_2$ _经由_另一个类型代换 $gamma_1 : Gamma_0 ext Gamma_1$ _分解_。
 
 #question[
-  通过问题 4 中定义的上下文扩展 $gamma_1$，给出从 $epsilon, W, rk, X, Y, Z$ 到 $epsilon, X, W := X -> X, Z, rk$ 的
+  通过问题 4 中定义的上下文扩展 $gamma_1$，给出从 $epsilon.alt, W, rk, X, Y, Z$ 到 $epsilon.alt, X, W := X -> X, Z, rk$ 的
   $ gamma_2 dfn emptyset[W mapsto X -> X][X mapsto X][Y mapsto X][Z mapsto Z] $
   的一个余因子 $zeta$。
 ]
@@ -194,7 +194,7 @@ _如果任何其他解 $(Gamma_2, nu, gamma_2 : Gamma_0 ext Gamma_2)$ 都经由�
 
 #question[
   我们定义
-  - $Gamma dfn epsilon, U, rk, Z, g : Z, Y, f : Y, X, x : X$
+  - $Gamma dfn epsilon.alt, U, rk, Z, g : Z, Y, f : Y, X, x : X$
   - $t dfn g space (f space x)$
 
   给出在上下文 $Gamma$ 中对 $t$ 进行类型推断的一个极小解（包括类型代换的目标上下文）。不要求证明极小性。
@@ -272,7 +272,7 @@ _以下问题涉及更具挑战性的、*研究层次*的问题。在考试剩�
   #boxed($gamma : Gamma_0 ext Gamma_1$)
   #align(center, emph[$gamma$ 见证从上下文 $Gamma_0$ 到上下文 $Gamma_1$ 的上下文扩展])
   #rules(
-    rule(name: "Subst-Emp", $emptyset : epsilon ext epsilon, Delta$),
+    rule(name: "Subst-Emp", $emptyset : epsilon.alt ext epsilon.alt, Delta$),
     rule(name: "Subst-FlexVar", $gamma : Gamma_0 ext Gamma_1$, $Gamma_1 tack tau$, $gamma[X mapsto tau] : Gamma_0, X ext Gamma_1$),
   )
   #rules(
@@ -286,7 +286,7 @@ _以下问题涉及更具挑战性的、*研究层次*的问题。在考试剩�
   #boxed($Gamma tack ctx$)
   #align(center, emph[$Gamma$ 是有效的上下文])
   #rules(
-    rule(name: "Valid-End", $epsilon tack ctx$),
+    rule(name: "Valid-End", $epsilon.alt tack ctx$),
     rule(name: "Valid-Flex", $Gamma tack ctx$, $X fresh Gamma$, $Gamma, X tack ctx$),
     rule(name: "Valid-Def", $Gamma tack tau$, $X fresh Gamma$, $Gamma, X := tau tack ctx$),
   )

@@ -334,32 +334,32 @@ $· · ·$ \
 我们的闭包转换算法的完整描述见第 10 章。不过，给出表达式自由变量的形式定义是值得的。我们使用辅助函数 #b[fvl];，它给出一个值列表中所使用的变量集合：
 
 $
-  op("fvl")(#tt("nil")) &= phi \
-  op("fvl")((#tt("VAR") v) #tt("::") l) &= {v} union op("fvl")(l) \
-  op("fvl")((#tt("LABEL") v) #tt("::") l) &= op("fvl")(l) \
-  op("fvl")((#tt("INT") i) #tt("::") l) &= op("fvl")(l) \
-  op("fvl")((#tt("REAL") r) #tt("::") l) &= op("fvl")(l) \
-  op("fvl")((#tt("STRING") s) #tt("::") l) &= op("fvl")(l)
+  op("fvl")(#tt("nil")) &= phi.alt \
+  op("fvl")((#tt("VAR") v)#tt("::");l) &= {v} union op("fvl")(l) \
+  op("fvl")((#tt("LABEL") v)#tt("::");l) &= op("fvl")(l) \
+  op("fvl")((#tt("INT") i)#tt("::");l) &= op("fvl")(l) \
+  op("fvl")((#tt("REAL") r)#tt("::");l) &= op("fvl")(l) \
+  op("fvl")((#tt("STRING") s)#tt("::");l) &= op("fvl")(l)
 $
 
 现在，自由变量的计算就相当直接了：
 
 $
-  op("fv")(#tt("APP") (v, l_a)) &= op("fvl")(v #tt("::") l_a) \
-  op("fv")(#tt("SWITCH") (v, [C_1, C_2, dots.h])) &= op("fvl")[v] union union.big_i op("fv")(C_i) \
-  op("fv")(#tt("RECORD") ([(v_1,p_1),(v_2,p_2),dots.h], w, E))
+  op("fv")(#tt("APP");(v, l_a)) &= op("fvl")(v#tt("::");l_a) \
+  op("fv")(#tt("SWITCH");(v, [C_1, C_2, dots.h])) &= op("fvl")[v] union union.big_i op("fv")(C_i) \
+  op("fv")(#tt("RECORD");([(v_1,p_1),(v_2,p_2),dots.h], w, E))
     &= op("fvl")[v_1, v_2, dots.h] union op("fv")(E) - {w} \
-  op("fv")(#tt("SELECT") (i,v,w,E)) &= op("fvl")[v] union op("fv")(E) - {w} \
-  op("fv")(#tt("OFFSET") (i,v,w,E)) &= op("fvl")[v] union op("fv")(E) - {w}
+  op("fv")(#tt("SELECT");(i,v,w,E)) &= op("fvl")[v] union op("fv")(E) - {w} \
+  op("fv")(#tt("OFFSET");(i,v,w,E)) &= op("fvl")[v] union op("fv")(E) - {w}
 $
 
 $
-  op("fv")(#tt("PRIMOP") (p, l_a, [w_1, dots.h], [C_1, dots.h])) \
+  op("fv")(#tt("PRIMOP");(p, l_a, [w_1, dots.h], [C_1, dots.h])) \
   = op("fvl")(l_a) union union.big_i op("fv")(C_i) - union.big_j {w_j}
 $
 
 $
-  op("fv")(#tt("FIX") ([(f_1, [w_(1 1), dots.h, w_(1 m_1)], B_1), dots.h,
+  op("fv")(#tt("FIX");([(f_1, [w_(1 1), dots.h, w_(1 m_1)], B_1), dots.h,
     (f_n, [w_(n 1), dots.h, w_(n m_n)], B_n)], E)) \
   = lr((op("fv")(E) union union.big_i lr((op("fv")(B_i) - union.big_(j=1)^(m_i) {w_(i j)})))) - union.big_i {f_i}
 $

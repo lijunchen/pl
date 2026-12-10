@@ -309,7 +309,7 @@ $ cal(V)_i(f) = cal(V)_(i-1)(f) union lr((union.big_(g in cal(E)(f) inter cal(K)
 $
   cal(V)_i(f) &= cal(V)_(i-1)(f) union lr((union.big_(g in cal(E)(f) - cal(C)_(i-1)) cal(V)_(i-1)(g))) \
   cal(C)_i &= cal(C)_(i-1) union {f bar.v N < abs(cal(V)_(i-1)(f))} union
-    {f bar.v cal(C)_(i-1) inter cal(E)(f) inter cal(F)(f) != phi}
+    {f bar.v cal(C)_(i-1) inter cal(E)(f) inter cal(F)(f) != phi.alt}
 $
 
 这个简单的算法确定了哪些函数需要闭包。

@@ -524,7 +524,7 @@
     [$std.sym.arrow.r B_2$],
   ))
   draw-block(156, 106, [$B_2$], (
-    [$r_2 std.sym.arrow.l phi(r_0, r_1)$],
+    [$r_2 std.sym.arrow.l phi.alt(r_0, r_1)$],
     [$y_0 std.sym.arrow.l a_0 + b_0$],
     [$z_0 std.sym.arrow.l c_0 + d_0$],
     [$std.sym.arrow.r italic("exit")$],
@@ -542,8 +542,8 @@
     [$std.sym.arrow.r B_5$],
   ))
   draw-block(324, 74, [$B_5$], (
-    [$e_2 std.sym.arrow.l phi(e_0, e_1)$],
-    [$u_2 std.sym.arrow.l phi(u_0, u_1)$],
+    [$e_2 std.sym.arrow.l phi.alt(e_0, e_1)$],
+    [$u_2 std.sym.arrow.l phi.alt(u_0, u_1)$],
     [$v_0 std.sym.arrow.l a_0 + b_0$],
     [$w_0 std.sym.arrow.l c_0 + d_0$],
     [$x_0 std.sym.arrow.l e_2 + f_0$],

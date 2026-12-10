@@ -33,7 +33,7 @@
   bl(72.5, 56.4, text(size: 6.4pt, emph("a")))  // Utopia-Ita
   bl(76.5, 56.4, text(size: 4.5pt, "0"))  // Utopia-Reg
   bl(82.0, 57.4, text(size: 6.4pt, "←"))  // MathDesign
-  bl(89.6, 56.4, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(89.6, 56.4, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(93.4, 56.4, text(size: 6.4pt, "("))  // MathDesign
   bl(96.8, 56.4, text(size: 6.4pt, emph("B")))  // Utopia-Ita
   bl(100.3, 57.4, text(size: 4.5pt, "1"))  // Utopia-Reg
@@ -78,7 +78,7 @@
   bl(231.2, 52.0, text(size: 4.5pt, "′"))  // MathDesign
   bl(231.7, 56.4, text(size: 4.5pt, "0"))  // Utopia-Reg
   bl(237.6, 54.5, text(size: 6.4pt, "←"))  // MathDesign
-  bl(244.4, 54.5, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(244.4, 54.5, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(248.2, 54.5, text(size: 6.4pt, "("))  // MathDesign
   bl(251.6, 54.5, text(size: 6.4pt, emph("B")))  // Utopia-Ita
   bl(255.1, 55.5, text(size: 4.5pt, "1"))  // Utopia-Reg
@@ -103,7 +103,7 @@
   bl(204.9, 58.8, text(size: 6.4pt, emph("B")))  // Utopia-Ita
   bl(208.5, 59.8, text(size: 4.5pt, "0"))  // Utopia-Reg
   bl(89.0, 78.7, text(size: 8pt, [(a) 初始代码]))
-  bl(238.1, 78.7, text(size: 8pt, [(b) 隔离 φ 函数之后]))
+  bl(238.1, 78.7, text(size: 8pt, [(b) 隔离 ϕ 函数之后]))
 })
 
 #let fig-21-2 = fig(340.0, 169.0, {
@@ -135,7 +135,7 @@
   bl(20.5, 23.4, text(size: 6.4pt, emph("u")))  // Utopia-Ita
   bl(24.3, 24.4, text(size: 4.5pt, "1"))  // Utopia-Reg
   bl(29.4, 24.4, text(size: 6.4pt, "←"))  // MathDesign
-  bl(37.0, 23.4, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(37.0, 23.4, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(40.8, 23.4, text(size: 6.4pt, "("))  // MathDesign
   bl(43.8, 23.4, text(size: 6.4pt, emph("u")))  // Utopia-Ita
   bl(47.7, 24.4, text(size: 4.5pt, "0"))  // Utopia-Reg
@@ -170,7 +170,7 @@
   bl(19.6, 86.6, text(size: 6.4pt, emph("t")))  // Utopia-Ita
   bl(22.4, 87.6, text(size: 4.5pt, "1"))  // Utopia-Reg
   bl(27.5, 87.6, text(size: 6.4pt, "←"))  // MathDesign
-  bl(35.1, 86.6, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(35.1, 86.6, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(38.9, 86.6, text(size: 6.4pt, "("))  // MathDesign
   bl(41.0, 86.6, text(size: 6.4pt, emph("t")))  // Utopia-Ita
   bl(43.8, 87.6, text(size: 4.5pt, "0"))  // Utopia-Reg
@@ -210,7 +210,7 @@
   bl(142.9, 86.1, text(size: 6.4pt, emph("t")))  // Utopia-Ita
   bl(145.6, 87.1, text(size: 4.5pt, "1"))  // Utopia-Reg
   bl(150.7, 87.1, text(size: 6.4pt, "←"))  // MathDesign
-  bl(158.3, 86.1, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(158.3, 86.1, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(162.1, 86.1, text(size: 6.4pt, "("))  // MathDesign
   bl(165.1, 86.1, text(size: 6.4pt, emph("u")))  // Utopia-Ita
   bl(168.9, 86.1, text(size: 6.4pt, ","))  // Utopia-Reg
@@ -253,7 +253,7 @@
   bl(271.5, 86.1, text(size: 6.4pt, emph("t")))  // Utopia-Ita
   bl(274.3, 87.1, text(size: 4.5pt, "1"))  // Utopia-Reg
   bl(278.7, 87.1, text(size: 6.4pt, "="))  // MathDesign
-  bl(284.9, 86.1, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(284.9, 86.1, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(289.3, 86.1, text(size: 6.4pt, "("))  // MathDesign
   bl(291.5, 86.1, text(size: 6.4pt, emph("t")))  // Utopia-Ita
   bl(294.2, 87.1, text(size: 4.5pt, "0"))  // Utopia-Reg
@@ -331,7 +331,7 @@
   bl(22.2, 80.8, text(size: 6.4pt, emph("a")))  // Utopia-Ita
   bl(26.2, 80.8, text(size: 4.5pt, "0"))  // Utopia-Reg
   bl(31.7, 81.8, text(size: 6.4pt, "←"))  // MathDesign
-  bl(39.3, 80.8, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(39.3, 80.8, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(43.1, 80.8, text(size: 6.4pt, "("))  // MathDesign
   bl(46.5, 80.8, text(size: 6.4pt, emph("B")))  // Utopia-Ita
   bl(50.0, 81.8, text(size: 4.5pt, "1"))  // Utopia-Reg
@@ -370,7 +370,7 @@
   bl(145.7, 80.8, text(size: 6.4pt, emph("a")))  // Utopia-Ita
   bl(149.7, 80.8, text(size: 4.5pt, "0"))  // Utopia-Reg
   bl(155.2, 81.8, text(size: 6.4pt, "←"))  // MathDesign
-  bl(162.7, 80.8, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(162.7, 80.8, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(166.5, 80.8, text(size: 6.4pt, "("))  // MathDesign
   bl(169.9, 80.8, text(size: 6.4pt, emph("B")))  // Utopia-Ita
   bl(173.5, 81.8, text(size: 4.5pt, "1"))  // Utopia-Reg
@@ -420,7 +420,7 @@
   bl(269.5, 69.9, text(size: 4.5pt, "′"))  // MathDesign
   bl(270.0, 74.3, text(size: 4.5pt, "0"))  // Utopia-Reg
   bl(275.9, 72.4, text(size: 6.4pt, "←"))  // MathDesign
-  bl(282.7, 72.4, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(282.7, 72.4, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(286.5, 72.4, text(size: 6.4pt, "("))  // MathDesign
   bl(289.9, 72.4, text(size: 6.4pt, emph("B")))  // Utopia-Ita
   bl(293.4, 73.4, text(size: 4.5pt, "1"))  // Utopia-Reg
@@ -445,7 +445,7 @@
   bl(278.7, 62.6, text(size: 4.5pt, "0"))  // Utopia-Reg
   bl(40.5, 96.2, text(size: 8pt, [(a) 初始的常规 SSA 代码]))
   bl(168.4, 96.2, text(size: 8pt, [(b) 变换后的 SSA 代码]))
-  bl(289.9, 96.2, text(size: 8pt, [(c) φ 隔离之后]))
+  bl(289.9, 96.2, text(size: 8pt, [(c) ϕ 隔离之后]))
 }, grow: (5, 0, 0, 0))
 
 #let fig-21-4 = fig(340.0, 108.0, {
@@ -590,7 +590,7 @@
   bl(28.1, 32.8, text(size: 6.4pt, emph("x")))  // Utopia-Ita
   bl(31.4, 33.8, text(size: 4.5pt, "2"))  // Utopia-Reg
   bl(39.5, 32.8, text(size: 6.4pt, "←"))  // MathDesign
-  bl(28.9, 41.2, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(28.9, 41.2, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(32.8, 41.2, text(size: 6.4pt, "("))  // MathDesign
   bl(35.4, 41.2, text(size: 6.4pt, emph("x")))  // Utopia-Ita
   bl(38.7, 42.1, text(size: 4.5pt, "1"))  // Utopia-Reg
@@ -634,7 +634,7 @@
   bl(132.4, 35.3, text(size: 4.5pt, "′"))  // MathDesign
   bl(132.6, 39.8, text(size: 4.5pt, "2"))  // Utopia-Reg
   bl(138.5, 37.9, text(size: 6.4pt, "←"))  // MathDesign
-  bl(145.3, 37.9, text(size: 6.4pt, "φ"))  // MathDesign
+  bl(145.3, 37.9, text(size: 6.4pt, "ϕ"))  // MathDesign
   bl(149.1, 37.9, text(size: 6.4pt, "("))  // MathDesign
   bl(151.7, 37.9, text(size: 6.4pt, emph("x")))  // Utopia-Ita
   bl(154.5, 37.9, text(size: 4.5pt, "′"))  // MathDesign

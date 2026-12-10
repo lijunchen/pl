@@ -236,17 +236,17 @@ $cal(O)$(#tt("OFFSET");($v \, w \, B$)) = $1 + cal(O)(B)$
 $cal(O)$(#tt("APP");($f \, arrow(a)$)) \= $1 + abs(arrow(a))$，因为调用前必须将参数放入正确的寄存器中。事实上，参数很可能已经在正确的寄存器中了；但另一方面，闭包引入阶段可能会加入更多参数来保存函数的自由变量。因此，函数应用的代价不容易预测。
 
 $
-  cal(O)(#tt("FIX") ([(f_1,v_1,B_1), (f_2,v_2,B_2), dots.h], E))
+  cal(O)(#tt("FIX");([(f_1,v_1,B_1), (f_2,v_2,B_2), dots.h], E))
     = sum_i (cal(O)(B_i) + 1) + cal(O)(E)
 $
 
 进入函数的代价与参数数目无关，因为参数通过寄存器传递。不过，每个函数都很可能出现在闭包中（除非它是#it[已知]函数），因此构建闭包要计一个操作。一般来说，我们不计在闭包中表示自由变量的代价。
 
-$ cal(O)(#tt("SWITCH") (v, [B_1,B_2,dots.h])) = 4 + sum_i (cal(O)(B_i) + 1) $
+$ cal(O)(#tt("SWITCH");(v, [B_1,B_2,dots.h])) = 4 + sum_i (cal(O)(B_i) + 1) $
 
 设置索引跳转需要几条指令，跳转表中每种情形占一个地址。
 
-$ cal(O)(#tt("PRIMOP") (p, arrow(v), arrow(w), [c_1,c_2,dots.h])) = abs(arrow(v)) + abs(arrow(w)) + sum_i cal(O)(c_i) $
+$ cal(O)(#tt("PRIMOP");(p, arrow(v), arrow(w), [c_1,c_2,dots.h])) = abs(arrow(v)) + abs(arrow(w)) + sum_i cal(O)(c_i) $
 
 估算一个原始操作的代价，可以把参数和结果的数目加起来。整数加法看起来不需要三条指令，但实现很可能需要从参数上剥去标记，或给结果加上标记。这只是近似估计。
 

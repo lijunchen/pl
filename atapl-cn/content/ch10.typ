@@ -312,9 +312,9 @@ $ cC ::= [] | C | cC and cC | exists ov(X) . cC | cdef(x, sigma, cC) | cdef(x, f
 
 *10.2.6　例〔语法模型〕*　对每个 kind $kappa$，设 $cM_kappa$ 由 kind 为 $kappa$ 的封闭类型组成。于是，ground type 就是没有任何自由类型变量的类型，它们构成所谓的 *Herbrand 域*。设每个类型构造子 $F$ 被解释为它自身。以这种方式定义 ground type 并解释类型构造子的模型被称为*语法的*模型。□
 
-*10.2.7　例〔树模型〕*　设*路径* $pi$ 是方向的有限序列。空路径写作 $epsilon$，路径 $pi$ 和 $pi'$ 的连接写作 $pi dot.c pi'$。设*树*是一个从路径到类型构造子的部分函数 $gr$，其定义域非空且前缀封闭，并且对 $gr$ 的定义域中的每条路径 $pi$，如果类型构造子 $gr(pi)$ 的签名为 $K => kappa$，那么 $pi dot.c d in dom(gr)$ 等价于 $d in dom(K)$，此外，对每个 $d in dom(K)$，类型构造子 $gr(pi dot.c d)$ 的像 kind 为 $K(d)$。如果 $pi$ 在 $gr$ 的定义域中，那么 $gr$ 的以 $pi$ 为根的子树，记作 $gr \/ pi$，是部分函数 $pi' |-> gr(pi dot.c pi')$。一棵树是*有限的*，当且仅当它具有有限的定义域。一棵树是*正则的*，当且仅当它具有有限个不同的子树。因此每棵有限树都是正则的。设 $cM_kappa$ 由使 $gr(epsilon)$ 的像 kind 为 $kappa$ 的有限（相应地，正则）树 $gr$ 组成：于是我们得到一个*有限*（相应地，*正则*）*树模型*。
+*10.2.7　例〔树模型〕*　设*路径* $pi$ 是方向的有限序列。空路径写作 $epsilon.alt$，路径 $pi$ 和 $pi'$ 的连接写作 $pi dot.c pi'$。设*树*是一个从路径到类型构造子的部分函数 $gr$，其定义域非空且前缀封闭，并且对 $gr$ 的定义域中的每条路径 $pi$，如果类型构造子 $gr(pi)$ 的签名为 $K => kappa$，那么 $pi dot.c d in dom(gr)$ 等价于 $d in dom(K)$，此外，对每个 $d in dom(K)$，类型构造子 $gr(pi dot.c d)$ 的像 kind 为 $K(d)$。如果 $pi$ 在 $gr$ 的定义域中，那么 $gr$ 的以 $pi$ 为根的子树，记作 $gr \/ pi$，是部分函数 $pi' |-> gr(pi dot.c pi')$。一棵树是*有限的*，当且仅当它具有有限的定义域。一棵树是*正则的*，当且仅当它具有有限个不同的子树。因此每棵有限树都是正则的。设 $cM_kappa$ 由使 $gr(epsilon.alt)$ 的像 kind 为 $kappa$ 的有限（相应地，正则）树 $gr$ 组成：于是我们得到一个*有限*（相应地，*正则*）*树模型*。
 
-如果 $F$ 的签名为 $K => kappa$，可以把 $F$ 解释为这样的函数：它把 $T in cM^K$ 映为由 $gr(epsilon) = F$ 以及对 $d in dom(T)$ 的 $gr \/ d = T(d)$ 所定义的 ground type $gr in cM_kappa$，即头符号为 $F$、以 $d$ 为根的子树为 $T(d)$ 的唯一 ground type。于是我们得到一个*自由*树模型。注意，自由的有限树模型与上一个例子中定义的语法模型是一致的。□
+如果 $F$ 的签名为 $K => kappa$，可以把 $F$ 解释为这样的函数：它把 $T in cM^K$ 映为由 $gr(epsilon.alt) = F$ 以及对 $d in dom(T)$ 的 $gr \/ d = T(d)$ 所定义的 ground type $gr in cM_kappa$，即头符号为 $F$、以 $d$ 为根的子树为 $T(d)$ 的唯一 ground type。于是我们得到一个*自由*树模型。注意，自由的有限树模型与上一个例子中定义的语法模型是一致的。□
 
 行（§10.8）是在一个树模型中解释的，尽管不是在自由树模型中。下面的例子给出了解释子类型谓词的不同方法。
 
@@ -336,29 +336,29 @@ $ cC ::= [] | C | cC and cC | exists ov(X) . cC | cdef(x, sigma, cC) | cdef(x, f
 
 与通常一样，约束的含义是其自由类型变量和自由程序标识符的含义的函数，这两者分别由一个 ground assignment 和一个 ground 环境给出。
 
-*10.2.10　定义*　*ground assignment* $phi$ 是一个从 $cal(V)$ 到 $cM$ 的全函数、保持 kind 的映射。ground assignment 通过 $phi(F thin T_1 ... T_n) = F(phi(T_1), ..., phi(T_n))$ 扩展到类型上。于是，对每个 kind 为 $kappa$ 的类型 $T$，$phi(T)$ 是一个 kind 为 $kappa$ 的 ground type。
+*10.2.10　定义*　*ground assignment* $phi.alt$ 是一个从 $cal(V)$ 到 $cM$ 的全函数、保持 kind 的映射。ground assignment 通过 $phi.alt(F thin T_1 ... T_n) = F(phi.alt(T_1), ..., phi.alt(T_n))$ 扩展到类型上。于是，对每个 kind 为 $kappa$ 的类型 $T$，$phi.alt(T)$ 是一个 kind 为 $kappa$ 的 ground type。
 
 *ground 类型方案* $s$ 是一个 ground type 的集合，我们要求它关于子类型是向上封闭的：即 $gr in s$ 且 $gr <= gr'$ 必须蕴涵 $gr' in s$。*ground 环境* $psi$ 是一个从标识符到 ground 类型方案的部分映射。
 
-由于类型方案和约束的语法是相互递归的，它们的解释也是如此。类型方案 $sigma$ 在 ground assignment $phi$ 和 ground 环境 $psi$ 下的解释是一个 ground 类型方案，记作 $(phi, psi) sigma$。它定义在图 10-5 中。$arrow.t$ 是向上闭包运算符，而 $sat$ 是约束满足谓词，其定义见下文。约束 $C$ 在 ground assignment $phi$ 和 ground 环境 $psi$ 下的解释是一个真值，记作 $phi, psi sat C$（读作：$phi$ 和 $psi$ *满足* $C$）。三元谓词 $sat$ 由图 10-5 中的规则定义。约束 $C$ 是*可满足的*，当且仅当对某个 $phi$ 和 $psi$，$phi, psi sat C$ 成立。否则它是*假的*（或*不可满足的*）。□
+由于类型方案和约束的语法是相互递归的，它们的解释也是如此。类型方案 $sigma$ 在 ground assignment $phi.alt$ 和 ground 环境 $psi$ 下的解释是一个 ground 类型方案，记作 $(phi.alt, psi) sigma$。它定义在图 10-5 中。$arrow.t$ 是向上闭包运算符，而 $sat$ 是约束满足谓词，其定义见下文。约束 $C$ 在 ground assignment $phi.alt$ 和 ground 环境 $psi$ 下的解释是一个真值，记作 $phi.alt, psi sat C$（读作：$phi.alt$ 和 $psi$ *满足* $C$）。三元谓词 $sat$ 由图 10-5 中的规则定义。约束 $C$ 是*可满足的*，当且仅当对某个 $phi.alt$ 和 $psi$，$phi.alt, psi sat C$ 成立。否则它是*假的*（或*不可满足的*）。□
 
 #rule-figure("10-5", [约束的含义], [], breakable: true)[
 #section[类型方案的解释]
-$ (phi, psi)(forall ov(X)[C] . T) = arrow.t {phi[vc(X) |-> vc(gr)](T) ; phi[vc(X) |-> vc(gr)], psi sat C} $
+$ (phi.alt, psi)(forall ov(X)[C] . T) = arrow.t {phi.alt[vc(X) |-> vc(gr)](T) ; phi.alt[vc(X) |-> vc(gr)], psi sat C} $
 #section[约束的解释]
-$ phi, psi sat ctrue quad ("CM-True") quad quad (P(phi(T_1), ..., phi(T_n))) / (phi, psi sat P thin T_1 ... T_n) quad ("CM-Predicate") quad quad (phi, psi sat C_1 quad phi, psi sat C_2) / (phi, psi sat C_1 and C_2) quad ("CM-And") $
-$ (phi[vc(X) |-> vc(gr)], psi sat C) / (phi, psi sat exists ov(X) . C) quad ("CM-Exists") quad quad (phi, psi[x |-> (phi, psi) sigma] sat C) / (phi, psi sat cdef(x, sigma, C)) quad ("CM-Def") quad quad (phi(T) in psi(x)) / (phi, psi sat x inst T) quad ("CM-Instance") $
+$ phi.alt, psi sat ctrue quad ("CM-True") quad quad (P(phi.alt(T_1), ..., phi.alt(T_n))) / (phi.alt, psi sat P thin T_1 ... T_n) quad ("CM-Predicate") quad quad (phi.alt, psi sat C_1 quad phi.alt, psi sat C_2) / (phi.alt, psi sat C_1 and C_2) quad ("CM-And") $
+$ (phi.alt[vc(X) |-> vc(gr)], psi sat C) / (phi.alt, psi sat exists ov(X) . C) quad ("CM-Exists") quad quad (phi.alt, psi[x |-> (phi.alt, psi) sigma] sat C) / (phi.alt, psi sat cdef(x, sigma, C)) quad ("CM-Def") quad quad (phi.alt(T) in psi(x)) / (phi.alt, psi sat x inst T) quad ("CM-Instance") $
 ]
 
-现在我们来解释这些定义。类型方案 $forall ov(X)[C] . T$ 的解释是一个 ground type 的集合，我们可以称之为该类型方案的 *ground 实例*。它包含 $T$ 在 $phi$ 的各种扩展下的像，这些扩展为全称量化的变量 $ov(X)$ 指定新的值；这些值可以是任意的，但必须使约束 $C$ 得到满足。我们隐式地要求 $vc(X)$ 和 $vc(gr)$ 具有相匹配的 kind，以使 $phi[vc(X) |-> vc(gr)]$ 仍然是一个保持 kind 的 ground assignment。这个集合是向上封闭的，因此任何位于 $sigma$ 的某个 ground 实例之上的 ground type 也是 $sigma$ 的 ground 实例。这一解释是标准的；例如见 Pottier（2001a）。
+现在我们来解释这些定义。类型方案 $forall ov(X)[C] . T$ 的解释是一个 ground type 的集合，我们可以称之为该类型方案的 *ground 实例*。它包含 $T$ 在 $phi.alt$ 的各种扩展下的像，这些扩展为全称量化的变量 $ov(X)$ 指定新的值；这些值可以是任意的，但必须使约束 $C$ 得到满足。我们隐式地要求 $vc(X)$ 和 $vc(gr)$ 具有相匹配的 kind，以使 $phi.alt[vc(X) |-> vc(gr)]$ 仍然是一个保持 kind 的 ground assignment。这个集合是向上封闭的，因此任何位于 $sigma$ 的某个 ground 实例之上的 ground type 也是 $sigma$ 的 ground 实例。这一解释是标准的；例如见 Pottier（2001a）。
 
-定义 $sat$ 的规则（图 10-5）是语法制导的。CM-True 表明约束 $ctrue$ 是一个重言式，即在每个上下文中都成立。没有规则与约束 $cfalse$ 匹配，这意味着它在任何上下文中都不成立。CM-Predicate 表明谓词应用的含义由该谓词在模型中的解释给出。更具体地说，如果 $P$ 的签名是 $kappa_1 times.o ... times.o kappa_n => dot.c$，那么由约束的良构性，每个 $T_i$ 都具有 kind $kappa_i$，因此 $phi(T_i)$ 是 $cM_(kappa_i)$ 中的一个 ground type。按照定义 10.2.5，$P$ 表示 $cM_(kappa_1) times ... times cM_(kappa_n)$ 上的一个谓词，因此该规则的前提在数学上是良构的。它与 $psi$ 无关，这是很自然的，因为谓词应用没有自由程序标识符。CM-And 要求每个合取项单独地有效。CM-Exists 允许类型变量 $vc(X)$ 在 $C$ 中表示任意的 ground type $vc(gr)$，而与它们在 $phi$ 下的像无关。CM-Def 处理形如 $cdef(x, sigma, C)$ 的类型方案引入约束。它在 $C$ 中把 $x$ 绑定到 $sigma$ 当前所表示的 ground 类型方案。最后，CM-Instance 涉及形如 $x inst T$ 的类型方案实例化约束。这样的约束有效，当且仅当 $T$ 所表示的 ground type 是 $x$ 所表示的 ground 类型方案的一个成员。
+定义 $sat$ 的规则（图 10-5）是语法制导的。CM-True 表明约束 $ctrue$ 是一个重言式，即在每个上下文中都成立。没有规则与约束 $cfalse$ 匹配，这意味着它在任何上下文中都不成立。CM-Predicate 表明谓词应用的含义由该谓词在模型中的解释给出。更具体地说，如果 $P$ 的签名是 $kappa_1 times.o ... times.o kappa_n => dot.c$，那么由约束的良构性，每个 $T_i$ 都具有 kind $kappa_i$，因此 $phi.alt(T_i)$ 是 $cM_(kappa_i)$ 中的一个 ground type。按照定义 10.2.5，$P$ 表示 $cM_(kappa_1) times ... times cM_(kappa_n)$ 上的一个谓词，因此该规则的前提在数学上是良构的。它与 $psi$ 无关，这是很自然的，因为谓词应用没有自由程序标识符。CM-And 要求每个合取项单独地有效。CM-Exists 允许类型变量 $vc(X)$ 在 $C$ 中表示任意的 ground type $vc(gr)$，而与它们在 $phi.alt$ 下的像无关。CM-Def 处理形如 $cdef(x, sigma, C)$ 的类型方案引入约束。它在 $C$ 中把 $x$ 绑定到 $sigma$ 当前所表示的 ground 类型方案。最后，CM-Instance 涉及形如 $x inst T$ 的类型方案实例化约束。这样的约束有效，当且仅当 $T$ 所表示的 ground type 是 $x$ 所表示的 ground 类型方案的一个成员。
 
 可以证明约束 $cdef(x, sigma, C)$ 与 $sb(x, sigma) C$ 具有相同的含义，后者表示在整个 $C$ 中把 $sigma$ 避免捕获地代换给 $x$。事实上，本来也可以用这一等价作为 $"def"$ 约束含义的定义，但现在的风格也不错。这证实了我们的说法：$"def"$ 形式是一种显式代换形式。
 
 由于约束是我们处理 ML-类型系统的核心，我们的大多数证明都涉及确立约束的逻辑性质。这些性质通常不是用满足谓词 $sat$ 来陈述的，它太底层了。我们转而用蕴涵断言或等价断言来进行推理。让我们首先定义这些概念。
 
-*10.2.11　定义*　我们写 $C_1 ent C_2$，并说 $C_1$ *蕴涵* $C_2$，当且仅当对每个 ground assignment $phi$ 和每个 ground 环境 $psi$，断言 $phi, psi sat C_1$ 蕴涵 $phi, psi sat C_2$。我们写 $C_1 equiv C_2$，并说 $C_1$ 与 $C_2$ 是*等价的*，当且仅当 $C_1 ent C_2$ 与 $C_2 ent C_1$ 都成立。□
+*10.2.11　定义*　我们写 $C_1 ent C_2$，并说 $C_1$ *蕴涵* $C_2$，当且仅当对每个 ground assignment $phi.alt$ 和每个 ground 环境 $psi$，断言 $phi.alt, psi sat C_1$ 蕴涵 $phi.alt, psi sat C_2$。我们写 $C_1 equiv C_2$，并说 $C_1$ 与 $C_2$ 是*等价的*，当且仅当 $C_1 ent C_2$ 与 $C_2 ent C_1$ 都成立。□
 
 换言之，当 $C_1$ 对其自由类型变量和程序标识符施加的要求比 $C_2$ 更严格时，$C_1$ 蕴涵 $C_2$。注意 $C$ 是不可满足的当且仅当 $C equiv cfalse$ 成立。不难验证蕴涵是自反的和传递的，而 $equiv$ 确实是一个等价关系。
 
@@ -433,7 +433,7 @@ C-LetSub 是环境加强引理的类似物：粗略地说，它表明，如果�
 
 我们已经给出了一些关于约束的任何解释（即在任何模型中）都有效的等价律。然而，一个重要的特殊情况是仅含相等的语法模型。事实上，在这一特定的框架中，我们基于约束的类型系统与 DM 紧密对应。简而言之，我们的目标是证明每个满足 $fpi(C) = emptyset$ 的可满足约束 $C$ 都有一个典范的 solved form，并证明这一概念对应于最一般合一子的标准概念。在把 HM(X) 与 Damas 和 Milner 的系统联系起来时（§10.3），这些结果将被利用。
 
-因此，现在让我们假定约束是在一个仅含相等的语法模型中解释的。让我们进一步假定，对每个 kind $kappa$，(i) 至少有两个像 kind 为 $kappa$ 的类型构造子，并且 (ii) 对每个像 kind 为 $kappa$ 的类型构造子 $F$，存在 $gr in cM_kappa$ 使得 $gr(epsilon) = F$。我们把违反 (i) 或 (ii) 的模型称为*退化的*；可以认为这样的模型没有多大意义。模型非退化这一假设用于定理 10.3.7 的证明。最后，在本小节中，我们只操作没有自由程序标识符的约束。
+因此，现在让我们假定约束是在一个仅含相等的语法模型中解释的。让我们进一步假定，对每个 kind $kappa$，(i) 至少有两个像 kind 为 $kappa$ 的类型构造子，并且 (ii) 对每个像 kind 为 $kappa$ 的类型构造子 $F$，存在 $gr in cM_kappa$ 使得 $gr(epsilon.alt) = F$。我们把违反 (i) 或 (ii) 的模型称为*退化的*；可以认为这样的模型没有多大意义。模型非退化这一假设用于定理 10.3.7 的证明。最后，在本小节中，我们只操作没有自由程序标识符的约束。
 
 *solved form* 是等式的合取，其中左边是不出现在右边的不同类型变量，可能被若干存在量词所包围。我们的定义与 Lassez、Maher 和 Marriott 的 solved form（1988）以及 Jouannaud 和 Kirchner 的树 solved form（1991）相同，只是我们允许前束的存在量词，这是我们更丰富的约束语言所必需的。Jouannaud 和 Kirchner 还定义了 DAG solved form，它可能指数级地更小。由于我们定义 solved form 只是为了证明的目的，此时不必考虑性能。§10.6 中给出的高效约束求解器所操作的确实是图，而不是树。类型方案引入构造和实例化构造不能出现在 solved form 中；事实上，只要所处理的约束没有自由程序标识符，它们就可以被展开消去。因此，它们在约束语言中的存在对本节所包含的结果没有影响。
 
@@ -658,30 +658,30 @@ $ "let" r = "ref" lambda z . z "in" "let" \_ = (r := lambda z . (z pl hk(1))) "i
 
 按照 Jouannaud 和 Kirchner（1991）的做法，我们把这个算法规定为一个（非确定性的）约束重写规则系统。如上所述，对于有限树模型和正则树模型，它几乎是相同的；在后一种情况下，只需去掉实现出现检查的那一条规则。换言之，该算法处理可能有环的数据结构，并且并不本质地依赖于出现检查。为了更紧密地反映实际算法的行为，特别是并查集数据结构的行为，我们修改约束的语法，把等式替换为 *multi-equation*——即涉及任意个类型、而不是恰好两个类型的等式。
 
-*10.6.1　定义*　对每个 kind $kappa$ 和每个 $n >= 1$，设有一个签名为 $kappa^n => dot.c$ 的谓词 $=^n_kappa$，其解释为（$n$ 元）相等。谓词约束 $=^n_kappa T_1 ... T_n$ 写作 $T_1 = ... = T_n$，称为 *multi-equation*。我们把约束 $ctrue$ 看作长度为 0 的 multi-equation，并用 $epsilon$ 表示任意的 multi-equation。在下文中，我们在成员的置换意义下等同 multi-equation，因此一个 kind 为 $kappa$ 的 multi-equation $epsilon$ 可以被看作一个由 kind 为 $kappa$ 的类型组成的有限多重集。我们用 $epsilon = epsilon'$ 表示连接 $epsilon$ 和 $epsilon'$ 所得到的 multi-equation。□
+*10.6.1　定义*　对每个 kind $kappa$ 和每个 $n >= 1$，设有一个签名为 $kappa^n => dot.c$ 的谓词 $=^n_kappa$，其解释为（$n$ 元）相等。谓词约束 $=^n_kappa T_1 ... T_n$ 写作 $T_1 = ... = T_n$，称为 *multi-equation*。我们把约束 $ctrue$ 看作长度为 0 的 multi-equation，并用 $epsilon.alt$ 表示任意的 multi-equation。在下文中，我们在成员的置换意义下等同 multi-equation，因此一个 kind 为 $kappa$ 的 multi-equation $epsilon.alt$ 可以被看作一个由 kind 为 $kappa$ 的类型组成的有限多重集。我们用 $epsilon.alt = epsilon.alt'$ 表示连接 $epsilon.alt$ 和 $epsilon.alt'$ 所得到的 multi-equation。□
 
 因此，我们关心的是约束语言的如下子集：
 
-$ U ::= ctrue | cfalse | epsilon | U and U | exists ov(X) . U $
+$ U ::= ctrue | cfalse | epsilon.alt | U and U | exists ov(X) . U $
 
 等式被替换为 multi-equation；没有其他谓词可用。类型方案引入形式和实例化形式不出现。
 
-*10.6.2　定义*　一个 multi-equation 是*标准的*，当且仅当它的变量成员互不相同，并且它至多有一个非变量成员。一个约束 $U$ 是*标准的*，当且仅当 $U$ 中的每个 multi-equation 都是标准的，并且在 $U$ 中（自由地或被约束地）出现的每个变量都至多是 $U$ 中一个 multi-equation 的成员。（注意，是 $epsilon$ 的成员蕴涵在 $epsilon$ 中自由出现，但二者并不等价。）□
+*10.6.2　定义*　一个 multi-equation 是*标准的*，当且仅当它的变量成员互不相同，并且它至多有一个非变量成员。一个约束 $U$ 是*标准的*，当且仅当 $U$ 中的每个 multi-equation 都是标准的，并且在 $U$ 中（自由地或被约束地）出现的每个变量都至多是 $U$ 中一个 multi-equation 的成员。（注意，是 $epsilon.alt$ 的成员蕴涵在 $epsilon.alt$ 中自由出现，但二者并不等价。）□
 
-并查集算法维护变量的等价类（即不相交的集合），并为每个类关联一个*描述符*，在我们的情况下，描述符要么不存在，要么是一个非变量项。因此，一个标准约束表示并查集算法的一个状态。一个非标准的约束可以被看作并查集算法的一个状态与控制信息的叠加。例如，形如 $epsilon = T_1 = T_2$（其中 $epsilon$ 由不同的变量组成，$T_1$ 和 $T_2$ 是非变量项）的 multi-equation，粗略地说，可以被看作等价类 $epsilon = T_1$，再加上一个待处理的请求：求解 $T_1 = T_2$ 并相应地更新该类的描述符。由于 multi-equation 同时编码状态和控制，我们对合一算法的规约仍然相当抽象。也可以给出一个更底层的描述，在其中区分状态（multi-equation 的标准合取）和控制（待处理的二元等式）。
+并查集算法维护变量的等价类（即不相交的集合），并为每个类关联一个*描述符*，在我们的情况下，描述符要么不存在，要么是一个非变量项。因此，一个标准约束表示并查集算法的一个状态。一个非标准的约束可以被看作并查集算法的一个状态与控制信息的叠加。例如，形如 $epsilon.alt = T_1 = T_2$（其中 $epsilon.alt$ 由不同的变量组成，$T_1$ 和 $T_2$ 是非变量项）的 multi-equation，粗略地说，可以被看作等价类 $epsilon.alt = T_1$，再加上一个待处理的请求：求解 $T_1 = T_2$ 并相应地更新该类的描述符。由于 multi-equation 同时编码状态和控制，我们对合一算法的规约仍然相当抽象。也可以给出一个更底层的描述，在其中区分状态（multi-equation 的标准合取）和控制（待处理的二元等式）。
 
-*10.6.3　定义*　设 $U$ 是 multi-equation 的合取。$Y$ 关于 $U$ *被 $X$ 支配*（记作 $Y prec_U X$），当且仅当 $U$ 包含一个形如 $X = F thin vc(T) = epsilon$ 的合取项，其中 $Y in ftv(ov(T))$。$U$ 是*有环的*，当且仅当 $prec_U$ 的图呈现出一个环。□
+*10.6.3　定义*　设 $U$ 是 multi-equation 的合取。$Y$ 关于 $U$ *被 $X$ 支配*（记作 $Y prec_U X$），当且仅当 $U$ 包含一个形如 $X = F thin vc(T) = epsilon.alt$ 的合取项，其中 $Y in ftv(ov(T))$。$U$ 是*有环的*，当且仅当 $prec_U$ 的图呈现出一个环。□
 
 #figure(caption: [合一], supplement: [图], numbering: _ => "10-10", kind: "atapl-fig",
 block(width: 100%, stroke: (top: 1pt, bottom: 0.5pt), inset: (y: 6pt),
 $ (exists ov(X) . U_1) and U_2 & -> exists ov(X) . (U_1 and U_2) & ("S-ExAnd") \
   & quad "若" ov(X) disj ftv(U_2) \
-  X = epsilon and X = epsilon' & -> X = epsilon = epsilon' & ("S-Fuse") \
-  X = X = epsilon & -> X = epsilon & ("S-Stutter") \
-  F thin vc(X) = F thin vc(T) = epsilon & -> vc(X) = vc(T) and F thin vc(X) = epsilon & ("S-Decompose") \
-  F thin T_1 ... T_i ... T_n = epsilon & -> exists X . (X = T_i and F thin T_1 ... X ... T_n = epsilon) quad & ("S-Name-1") \
-  & quad "若" T_i in.not cal(V) and X in.not ftv(T_1, ..., T_n, epsilon) \
-  F thin vc(T) = F' thin vc(T)' = epsilon & -> cfalse & ("S-Clash") \
+  X = epsilon.alt and X = epsilon.alt' & -> X = epsilon.alt = epsilon.alt' & ("S-Fuse") \
+  X = X = epsilon.alt & -> X = epsilon.alt & ("S-Stutter") \
+  F thin vc(X) = F thin vc(T) = epsilon.alt & -> vc(X) = vc(T) and F thin vc(X) = epsilon.alt & ("S-Decompose") \
+  F thin T_1 ... T_i ... T_n = epsilon.alt & -> exists X . (X = T_i and F thin T_1 ... X ... T_n = epsilon.alt) quad & ("S-Name-1") \
+  & quad "若" T_i in.not cal(V) and X in.not ftv(T_1, ..., T_n, epsilon.alt) \
+  F thin vc(T) = F' thin vc(T)' = epsilon.alt & -> cfalse & ("S-Clash") \
   & quad "若" F != F' \
   T & -> ctrue & ("S-Single") \
   U and ctrue & -> U & ("S-True") \
@@ -735,11 +735,11 @@ $ S; U; C & -> S; U'; C & ("S-Unify") \
   S[[] and C]; U; ctrue & -> S; U; C & ("S-Pop-And") \
   S[clet(x, forall ov(X)[[]] . T, C)]; U; ctrue & -> S[clet(x, forall ov(X) X[[]] . X, C)]; U and X = T; ctrue & ("S-Name-2") \
   & quad "若" X in.not ftv(U, T) and T in.not cal(V) \
-  S[clet(x, forall ov(X) Y[[]] . X, C)]; Y = Z = epsilon and U; ctrue & -> S[clet(x, forall ov(X) Y[[]] . theta(X), C)]; & \
-  & quad Y and Z = theta(epsilon) and theta(U); ctrue & ("S-Compress") \
+  S[clet(x, forall ov(X) Y[[]] . X, C)]; Y = Z = epsilon.alt and U; ctrue & -> S[clet(x, forall ov(X) Y[[]] . theta(X), C)]; & \
+  & quad Y and Z = theta(epsilon.alt) and theta(U); ctrue & ("S-Compress") \
   & quad "若" Y != Z and theta = sb(Y, Z) \
-  S[clet(x, forall ov(X) Y[[]] . X, C)]; Y = epsilon and U; ctrue & -> S[clet(x, forall ov(X)[[]] . X, C)]; epsilon and U; ctrue & ("S-UnName") \
-  & quad "若" Y in.not X union ftv(epsilon, U) \
+  S[clet(x, forall ov(X) Y[[]] . X, C)]; Y = epsilon.alt and U; ctrue & -> S[clet(x, forall ov(X)[[]] . X, C)]; epsilon.alt and U; ctrue & ("S-UnName") \
+  & quad "若" Y in.not X union ftv(epsilon.alt, U) \
   S[clet(x, forall ov(X) ov(Y)[[]] . X, C)]; U; ctrue & -> S[exists ov(Y) . clet(x, forall ov(X)[[]] . X, C)]; U; ctrue & ("S-LetAll") \
   & quad "若" ov(Y) disj ftv(C) and exists ov(X) . U "确定" ov(Y) \
   S[clet(x, forall ov(X)[[]] . X, C)]; U_1 and U_2; ctrue & -> S[clet(x, forall ov(X)[U_2] . X, [])]; U_1; C & ("S-Pop-Let") \
@@ -762,11 +762,11 @@ $ S[[] and C](x) & = S(x) \
 规则 S-Solve-Eq 到 S-Solve-Let 可以被称为*前向*规则，因为它们“向下进入”外部约束，使栈增长。当手头的外部约束变为 $ctrue$ 时，这一过程就停止了。这时一部分工作已经完成，求解器必须考察栈，以确定接下来做什么。这项任务由最后一组规则执行，它们可以被称为*后向*规则，因为它们“向外退出”，使栈收缩，并可能安排新的外部约束等待考察。
 这些规则编码了对最内层栈帧结构的分析。共有三种情况，分别对应于合取帧、let 帧和环境帧。存在帧的情况不必考虑，因为规则 S-Ex-2 到 S-Ex-4 允许要么把它们与 let 帧融合，要么把它们浮动到最外层，在那里它们将保持惰性。S-Pop-And 处理合取帧。该帧被弹出，它所携带的外部约束被安排等待考察。S-Pop-Env 处理环境帧。由于手头的 $"let"$ 构造的右侧已经被求解——即被变成了一个合一约束 $U$——它不可能包含 $x$ 的出现。此外，按照假设，$exists sigma$ 为真。因此，这个环境帧不再有用：它被销毁。其余的规则处理 let 帧。粗略地说，它们的目的是把状态 $S[clet(x, forall ov(X)[[]] . T, C)]; U; ctrue$ 变为 $S[clet(x, forall ov(X)[U] . T, [])]; ctrue; C$，即把当前的合一约束 $U$ 变成一个类型方案，把 let 帧变成一个环境帧，并安排 $"let"$ 构造的右侧（即外部约束 $C$）等待考察。事实上，这一过程要更复杂，因为类型方案 $forall ov(X)[U] . T$ 在成为环境帧的一部分之前必须被化简。化简过程由规则 S-Name-2 到 S-Pop-Let 描述。在下文中，我们把 $ov(X)$ 中的类型变量称为*年轻的*，把 $dtv(S) without ov(X)$ 中的类型变量称为*年老的*。前者是正在创建的类型方案的全称量词；后者包含它的自由类型变量。
 
-S-Name-2 保证正在创建的类型方案的体 $T$ 是一个类型变量，而不是一个任意的项。如果不是，那么它就被替换为一个新鲜变量 $X$，并添加等式 $X = T$ 以记住 $X$ 代表 $T$。因此，这条规则把项 $T$ 移入当前的合一问题中，在那里它可能受到 S-Name-1 的作用。这保证了共享在所有地方都被显式化。S-Compress 确定（年轻的）类型变量 $Y$ 是类型变量 $Z$ 的一个别名。然后，$Y$ 除了其定义性出现之外的每个自由出现都被替换为 $Z$。在实际的实现中，当并查集算法进行路径压缩时（Tarjan，1975，1979），这会透明地发生。我们注意到，该规则不允许把一个较年轻的类型变量代换给一个较年老的类型变量；事实上，那样做是没有意义的，因为较年轻的变量随后可能逃逸出它的作用域。换言之，用实现的术语来说，并查集算法必须稍加修改，使得在每个等价类中，代表元总是一个秩最小的类型变量。S-UnName 确定（年轻的）类型变量 $Y$ 除了在当前类型方案中的定义性出现之外没有其他出现。（特别地，在刚刚应用了 S-Compress 时就会出现这种情况。）于是，$Y$ 被完全去掉。在剩下的 multi-equation $epsilon$ 的基数为 1 的特殊情况下，它随后可以被 S-Single 去掉。换言之，S-UnName 与 S-Single 的组合能够去掉年轻的、未被使用的类型变量以及它们所代表的项。这又可能使新的类型变量有资格被 S-UnName 消除。事实上，假设当前的合一约束是无环的，一个归纳论证表明，每个年轻的类型变量都可以被去掉，除非它被 $X$ 或某个年老的类型变量所支配。（在正则树模型的框架中，可以扩展这条规则，使得不被 $X$ 或任何年老类型变量所支配的年轻的环也被去掉。）S-LetAll 是 C-LetAll 的一个有向版本。它把年轻的类型变量 $ov(Y)$ 变成年老的变量。如何判断 $exists ov(X) . U$ 是否确定 $ov(Y)$，将在后面讨论（见引理 10.6.7）。为什么 S-LetAll 是一条有趣而重要的规则，稍后将会解释。S-Pop-Let 意在当前状态关于 S-Unify、S-Name-2、S-Compress、S-UnName 和 S-LetAll 已成为正规形时，即将要创建的类型方案已被完全化简时应用。它把当前的合一约束分成两个分量 $U_1$ 和 $U_2$，其中 $U_1$ 完全由年老的变量组成，如旁条件 $ov(X) disj ftv(U_1)$ 所表达的；而 $U_2$ 只约束年轻的变量，如旁条件 $exists ov(X) . U_2 equiv ctrue$ 所表达的。注意 $U_2$ 仍可能包含年老类型变量的自由出现，因此出现在右边的类型方案 $forall ov(X)[U_2] . X$ 不一定是封闭的。这样的分解为什么必定存在并不显然；引理 10.6.10 证明了它确实存在。我们暂且这样说：S-LetAll 在保证它的存在方面起着作用，这就是它的重要性的部分来源。一旦得到了分解 $U_1 and U_2$，S-Pop-Let 的行为就很简单了。合一约束 $U_1$ 只涉及年老的变量，即不在当前 let 帧中被量化的变量；因此，它不必成为新类型方案的一部分，而可以仍然作为当前合一约束的一部分。这由 C-LetAnd 和 C-InAnd\* 证明是正当的，并且对应于 §10.3 中讨论的 hmx-Gen' 与 hmx-Gen 之间的区别。另一方面，合一约束 $U_2$ 成为新构建的类型方案 $forall ov(X)[U_2] . X$ 的一部分。性质 $exists ov(X) . U_2 equiv ctrue$ 保证新创建的环境帧满足对这类帧所施加的要求。注意，被看作年老的类型变量越多，$U_1$ 可能就越大，$U_2$ 就越小。这是 S-LetAll 有趣的另一个原因：通过允许更多的变量被看作年老的，它减小了类型方案 $forall ov(X)[U_2] . X$ 的大小，使其实例化的代价更低。
+S-Name-2 保证正在创建的类型方案的体 $T$ 是一个类型变量，而不是一个任意的项。如果不是，那么它就被替换为一个新鲜变量 $X$，并添加等式 $X = T$ 以记住 $X$ 代表 $T$。因此，这条规则把项 $T$ 移入当前的合一问题中，在那里它可能受到 S-Name-1 的作用。这保证了共享在所有地方都被显式化。S-Compress 确定（年轻的）类型变量 $Y$ 是类型变量 $Z$ 的一个别名。然后，$Y$ 除了其定义性出现之外的每个自由出现都被替换为 $Z$。在实际的实现中，当并查集算法进行路径压缩时（Tarjan，1975，1979），这会透明地发生。我们注意到，该规则不允许把一个较年轻的类型变量代换给一个较年老的类型变量；事实上，那样做是没有意义的，因为较年轻的变量随后可能逃逸出它的作用域。换言之，用实现的术语来说，并查集算法必须稍加修改，使得在每个等价类中，代表元总是一个秩最小的类型变量。S-UnName 确定（年轻的）类型变量 $Y$ 除了在当前类型方案中的定义性出现之外没有其他出现。（特别地，在刚刚应用了 S-Compress 时就会出现这种情况。）于是，$Y$ 被完全去掉。在剩下的 multi-equation $epsilon.alt$ 的基数为 1 的特殊情况下，它随后可以被 S-Single 去掉。换言之，S-UnName 与 S-Single 的组合能够去掉年轻的、未被使用的类型变量以及它们所代表的项。这又可能使新的类型变量有资格被 S-UnName 消除。事实上，假设当前的合一约束是无环的，一个归纳论证表明，每个年轻的类型变量都可以被去掉，除非它被 $X$ 或某个年老的类型变量所支配。（在正则树模型的框架中，可以扩展这条规则，使得不被 $X$ 或任何年老类型变量所支配的年轻的环也被去掉。）S-LetAll 是 C-LetAll 的一个有向版本。它把年轻的类型变量 $ov(Y)$ 变成年老的变量。如何判断 $exists ov(X) . U$ 是否确定 $ov(Y)$，将在后面讨论（见引理 10.6.7）。为什么 S-LetAll 是一条有趣而重要的规则，稍后将会解释。S-Pop-Let 意在当前状态关于 S-Unify、S-Name-2、S-Compress、S-UnName 和 S-LetAll 已成为正规形时，即将要创建的类型方案已被完全化简时应用。它把当前的合一约束分成两个分量 $U_1$ 和 $U_2$，其中 $U_1$ 完全由年老的变量组成，如旁条件 $ov(X) disj ftv(U_1)$ 所表达的；而 $U_2$ 只约束年轻的变量，如旁条件 $exists ov(X) . U_2 equiv ctrue$ 所表达的。注意 $U_2$ 仍可能包含年老类型变量的自由出现，因此出现在右边的类型方案 $forall ov(X)[U_2] . X$ 不一定是封闭的。这样的分解为什么必定存在并不显然；引理 10.6.10 证明了它确实存在。我们暂且这样说：S-LetAll 在保证它的存在方面起着作用，这就是它的重要性的部分来源。一旦得到了分解 $U_1 and U_2$，S-Pop-Let 的行为就很简单了。合一约束 $U_1$ 只涉及年老的变量，即不在当前 let 帧中被量化的变量；因此，它不必成为新类型方案的一部分，而可以仍然作为当前合一约束的一部分。这由 C-LetAnd 和 C-InAnd\* 证明是正当的，并且对应于 §10.3 中讨论的 hmx-Gen' 与 hmx-Gen 之间的区别。另一方面，合一约束 $U_2$ 成为新构建的类型方案 $forall ov(X)[U_2] . X$ 的一部分。性质 $exists ov(X) . U_2 equiv ctrue$ 保证新创建的环境帧满足对这类帧所施加的要求。注意，被看作年老的类型变量越多，$U_1$ 可能就越大，$U_2$ 就越小。这是 S-LetAll 有趣的另一个原因：通过允许更多的变量被看作年老的，它减小了类型方案 $forall ov(X)[U_2] . X$ 的大小，使其实例化的代价更低。
 
 为了完成对约束求解器的描述，还需要解释如何判定 $exists ov(X) . U$ 何时确定 $ov(Y)$，因为这个谓词出现在 S-LetAll 的旁条件中。下面的引理描述了两种重要的情形，在这两种情形下，通过考察一个等式的结构，可以发现约束 $C$ 确定它的某些自由类型变量 $ov(Y)$（定义 10.2.14）。在第一种情形中，类型变量 $ov(Y)$ 与一个在 $C$ 中自由出现的、不同的类型变量 $X$ 相等或被它支配。在这种情况下，由于模型是自由树模型，类型变量 $ov(Y)$ 的值由 $X$ 的值所确定：它们是 $X$ 在特定位置上的子树。例如，$X = Y_1 -> Y_2$ 确定 $Y_1 Y_2$，而 $exists Y_1 . (X = Y_1 -> Y_2)$ 确定 $Y_2$。在第二种情形中，类型变量 $ov(Y)$ 与一个项 $T$ 相等，而 $T$ 的所有类型变量都在 $C$ 中自由出现。同样，此时类型变量 $ov(Y)$ 的值由类型变量 $ftv(T)$ 的值所确定。例如，$X = Y_1 -> Y_2$ 确定 $X$，而 $exists Y_1 . (X = Y_1 -> Y_2)$ 不确定 $X$。在第二种情形中，实际上没有对模型作任何假设。（注意 $X = Y_1 -> Y_2$ 确定 $Y_1 Y_2$，也确定 $X$，但并不同时确定 $X Y_1 Y_2$。）
 
-*10.6.7　引理*　设 $ov(X) disj ov(Y)$。假设要么 $epsilon$ 是 $X = epsilon'$，其中 $X in.not ov(X) ov(Y)$ 且 $ov(Y) subset.eq ftv(epsilon')$；要么 $epsilon$ 是 $ov(Y) = T = epsilon'$，其中 $ftv(T) disj ov(X) ov(Y)$。那么 $exists ov(X) . (C and epsilon)$ 确定 $ov(Y)$。□
+*10.6.7　引理*　设 $ov(X) disj ov(Y)$。假设要么 $epsilon.alt$ 是 $X = epsilon.alt'$，其中 $X in.not ov(X) ov(Y)$ 且 $ov(Y) subset.eq ftv(epsilon.alt')$；要么 $epsilon.alt$ 是 $ov(Y) = T = epsilon.alt'$，其中 $ftv(T) disj ov(X) ov(Y)$。那么 $exists ov(X) . (C and epsilon.alt)$ 确定 $ov(Y)$。□
 
 得益于引理 10.6.7，人们会想到 S-LetAll 的一个高效实现。问题是：给定一个约束 $exists ov(X) . U$，其中 $U$ 是 multi-equation 的一个标准合取，确定 $ov(X)$ 的最大子集 $ov(Y)$，使得 $exists (ov(X) without ov(Y)) . U$ 确定 $ov(Y)$。由引理的第一部分，让 $ov(Y)$ 包含 $ov(X)$ 中所有（关于 $U$）直接或间接地被 $exists ov(X) . U$ 的某个自由变量所支配的成员是安全的。这些成员可以通过对 $prec_U$ 的图进行一次自顶向下的遍历，在与 $U$ 的大小成线性关系的时间内找到。由引理的第二部分，在闭包律 $X in ov(X) and (forall Y quad Y prec_U X => Y in ov(Y)) => X in ov(Y)$ 下封闭 $ov(Y)$ 是安全的。也就是说，把 $ov(X)$ 中所有其后代（关于 $U$）都已被发现是 $ov(Y)$ 成员的成员也包含进来是安全的。这一闭包计算同样可以通过对 $prec_U$ 的图进行一次自底向上的遍历，在线性时间内完成。当 $U$ 无环时，可以证明这个过程是完备的，即它确实计算出满足我们要求的最大子集 $ov(Y)$。
 
@@ -1106,17 +1106,17 @@ $ T^st & ::= X | T^st -> T^st | Pi thin R^ci \
 
 这个签名的前两行与签名 $cal(S)$ 中 $G^"Type"$ 和 $H$ 的定义一致。事实上，如上所述，我们打算以语法的方式解释这些类型构造子，因此它们中的每一个都必须在模型中有一个对应物。第三行引入了上面所暗示的符号 $L^kappa$。
 
-按照这个签名，如果 $gr$ 是一个 kind 为 $kappa".""Type"$ 的 ground type（即 $cM_(kappa".""Type")$ 的一个元素），那么它的头符号 $gr(epsilon)$ 必定具有 $G$ 或 $H$ 的形式。如果 $gr$ 是一个 kind 为 $kappa".""Row"(L)$ 的 ground type，那么它的头符号必定是 $L^kappa$，而它的直接子树（以 $cal(L) without L$ 为索引）是 kind 为 $kappa".""Type"$ 的 ground type；换言之，ground 行 $gr$ 实际上是一族以 $cal(L) without L$ 为索引的普通 ground type。因此，我们关于行表示无穷类型族的直觉在字面上成真了。
+按照这个签名，如果 $gr$ 是一个 kind 为 $kappa".""Type"$ 的 ground type（即 $cM_(kappa".""Type")$ 的一个元素），那么它的头符号 $gr(epsilon.alt)$ 必定具有 $G$ 或 $H$ 的形式。如果 $gr$ 是一个 kind 为 $kappa".""Row"(L)$ 的 ground type，那么它的头符号必定是 $L^kappa$，而它的直接子树（以 $cal(L) without L$ 为索引）是 kind 为 $kappa".""Type"$ 的 ground type；换言之，ground 行 $gr$ 实际上是一族以 $cal(L) without L$ 为索引的普通 ground type。因此，我们关于行表示无穷类型族的直觉在字面上成真了。
 
 我们已经定义了模型；还需要解释类型如何被映射到模型的元素上。
 
 *10.8.10　定义*　充实 $cal(S)$ 的类型构造子的解释定义如下。
 
-+ 设 $(G : K => kappa) in cal(S)_0$。那么，$G^"Type"$ 被解释为这样的函数：它把 $T in cM^(K".""Type")$ 映为由 $gr(epsilon) = G$ 以及对每个 $d in dom(K)$ 的 $gr \/ d = T(d)$ 所定义的 ground type $gr in cM_(kappa".""Type")$。这是一种语法解释。
-+ 设 $(H : K => kappa) in cal(S)_1$。那么，$H$ 被解释为这样的函数：它把 $T in cM^(K".""Row"(emptyset))$ 映为由 $gr(epsilon) = H$ 以及对每个 $d in dom(K)$ 的 $gr \/ d = T(d)$ 所定义的 ground type $gr in cM_(kappa".""Type")$。（由于 $H$ 是一元的，这样的 $d$ 恰好有一个。）这也是一种语法解释。
-+ 设 $(G : K => kappa) in cal(S)_0$。那么，$G^("Row"(L))$ 被解释为这样的函数：它把 $T in cM^(K".""Row"(L))$ 映为由 $gr(epsilon) = L^kappa$、$gr(ell) = G$ 以及对每个 $ell in cal(L) without L$ 和 $d in dom(K)$ 的 $gr \/ (ell dot.c d) = T(d) \/ ell$ 所定义的 ground type $gr in cM_(kappa".""Row"(L))$。因此，当应用于一族行时，类型构造子 $G^("Row"(L))$ 产生一个每个分量的头符号都为 $G$ 的行。这一定义听起来可能相当技术性；它的效果由下一小节中的等式 C-Row-GD 和 C-Row-GL 以一种更简单的方式加以概括。
-+ 把 $partial^(kappa, L)$ 解释为这样的函数：它把 $gr_1 in cM_(kappa".""Type")$ 映为由 $gr(epsilon) = L^kappa$ 以及对每个 $ell in cal(L) without L$ 的 $gr \/ ell = gr_1$ 所定义的 ground type $gr in cM_(kappa".""Row"(L))$。注意 $gr \/ ell$ 不依赖于 $ell$：$gr$ 是一个常值 ground 行。
-+ 设 $ell in.not L$。那么，$ell^(kappa, L)$ 被解释为这样的函数：它把 $(gr_1, gr_2) in cM_(kappa".""Type") times cM_(kappa".""Row"(ell"."L))$ 映为由 $gr(epsilon) = L^kappa$、$gr \/ ell = gr_1$ 以及对每个 $ell' in cal(L) without ell"."L$ 的 $gr \/ ell' = gr_2(ell')$ 所定义的 ground type $gr in cM_(kappa".""Row"(L))$。这一定义恰好就是行扩展；事实上，ground 行 $gr$ 把 $ell$ 映为 $gr_1$，并在其他每个标签 $ell'$ 处与 ground 行 $gr_2$ 一致。□
++ 设 $(G : K => kappa) in cal(S)_0$。那么，$G^"Type"$ 被解释为这样的函数：它把 $T in cM^(K".""Type")$ 映为由 $gr(epsilon.alt) = G$ 以及对每个 $d in dom(K)$ 的 $gr \/ d = T(d)$ 所定义的 ground type $gr in cM_(kappa".""Type")$。这是一种语法解释。
++ 设 $(H : K => kappa) in cal(S)_1$。那么，$H$ 被解释为这样的函数：它把 $T in cM^(K".""Row"(emptyset))$ 映为由 $gr(epsilon.alt) = H$ 以及对每个 $d in dom(K)$ 的 $gr \/ d = T(d)$ 所定义的 ground type $gr in cM_(kappa".""Type")$。（由于 $H$ 是一元的，这样的 $d$ 恰好有一个。）这也是一种语法解释。
++ 设 $(G : K => kappa) in cal(S)_0$。那么，$G^("Row"(L))$ 被解释为这样的函数：它把 $T in cM^(K".""Row"(L))$ 映为由 $gr(epsilon.alt) = L^kappa$、$gr(ell) = G$ 以及对每个 $ell in cal(L) without L$ 和 $d in dom(K)$ 的 $gr \/ (ell dot.c d) = T(d) \/ ell$ 所定义的 ground type $gr in cM_(kappa".""Row"(L))$。因此，当应用于一族行时，类型构造子 $G^("Row"(L))$ 产生一个每个分量的头符号都为 $G$ 的行。这一定义听起来可能相当技术性；它的效果由下一小节中的等式 C-Row-GD 和 C-Row-GL 以一种更简单的方式加以概括。
++ 把 $partial^(kappa, L)$ 解释为这样的函数：它把 $gr_1 in cM_(kappa".""Type")$ 映为由 $gr(epsilon.alt) = L^kappa$ 以及对每个 $ell in cal(L) without L$ 的 $gr \/ ell = gr_1$ 所定义的 ground type $gr in cM_(kappa".""Row"(L))$。注意 $gr \/ ell$ 不依赖于 $ell$：$gr$ 是一个常值 ground 行。
++ 设 $ell in.not L$。那么，$ell^(kappa, L)$ 被解释为这样的函数：它把 $(gr_1, gr_2) in cM_(kappa".""Type") times cM_(kappa".""Row"(ell"."L))$ 映为由 $gr(epsilon.alt) = L^kappa$、$gr \/ ell = gr_1$ 以及对每个 $ell' in cal(L) without ell"."L$ 的 $gr \/ ell' = gr_2(ell')$ 所定义的 ground type $gr in cM_(kappa".""Row"(L))$。这一定义恰好就是行扩展；事实上，ground 行 $gr$ 把 $ell$ 映为 $gr_1$，并在其他每个标签 $ell'$ 处与 ground 行 $gr_2$ 一致。□
 
 定义一个模型和一个解释，使我们对行的表述能够纳入本章前面提出的形式体系（§10.2）。它还为“行表示无穷类型族”这一直觉提供了基础。从形式的角度看，模型及其解释允许证明若干关于行的约束等价律，这些等价律将在下一小节中给出并讨论。当然，也可以把这些等价律当作公理来接受，并在不依赖于模型的情况下给出行的纯语法论述；在历史上，行就是这样处理的（Rémy，1993）。
 
@@ -1164,7 +1164,7 @@ $ (ell_1 : T_1 ; T'_1) = (ell_2 : T_2 ; T'_2) & equiv exists X . (T'_1 = (ell_2 
 
 *10.8.17　习题〔推荐，★，↛〕*　重构图 10-13 中各律所缺的所有 kind 信息。□
 
-现在让我们逐一审视这四条变异律。为简洁起见，在下面的非形式解释中，我们假定固定了一个满足左边等式的 ground assignment $phi$，并用“ground type $T$”来表示“ground type $phi(T)$”。C-Mutate-LL 涉及两个行之间的等式，这两个行都是由扩展给出的，但具有不同的头标签 $ell_1$ 和 $ell_2$。当这个等式被满足时，它的两个成员必定表示同一个 ground 行。因此，ground 行 $T'_1$ 必须把 $ell_2$ 映为 ground type $T_2$，而对称地，ground 行 $T'_2$ 必须把 $ell_1$ 映为 ground type $T_1$。这可以用两个形如 $T'_1 = (ell_2 : T_2 ; ...)$ 和 $T'_2 = (ell_1 : T_1 ; ...)$ 的等式来表达。此外，由于 ground 行 $T'_1$ 和 $T'_2$ 在它们的公共标签上必须一致，这两个等式中的省略号必定表示同一个 ground 行。这是通过让两个等式共享一个新鲜的、被存在量化的行变量 $X$ 来表达的。C-Mutate-DL 涉及两个行之间的等式，其中一个以常值行的形式给出，另一个由扩展给出。那么，由于 ground 行 $partial T$ 把每个标签都映为 ground type $T$，ground type $T'$ 必须与 ground type $T$ 一致，而 ground 行 $T''$ 必须把其定义域中的每个标签都映为 ground type $T$。这由等式 $T = T'$ 和 $partial T = T''$ 来表达。C-Mutate-GD 和 C-Mutate-GL 涉及两个行之间的等式，其中一个以行构造子 $G$ 的应用的形式给出，另一个要么以常值行的形式给出，要么由扩展给出。同样，这些律利用了这样一个事实：ground 行 $G thin T_1 ... T_n$ 是通过把类型构造子 $G$ 逐点应用于 ground 行 $T_1, ..., T_n$ 而得到的。如果像在 C-Mutate-GD 中那样，它与常值 ground 行 $partial T$ 一致，那么每个 $T_i$ 本身必定是一个形如 $partial X_i$ 的常值 ground 行，并且 $T$ 必定与 $G thin X_1 ... X_n$ 一致。C-Mutate-GL 以类似的方式得出。
+现在让我们逐一审视这四条变异律。为简洁起见，在下面的非形式解释中，我们假定固定了一个满足左边等式的 ground assignment $phi.alt$，并用“ground type $T$”来表示“ground type $phi.alt(T)$”。C-Mutate-LL 涉及两个行之间的等式，这两个行都是由扩展给出的，但具有不同的头标签 $ell_1$ 和 $ell_2$。当这个等式被满足时，它的两个成员必定表示同一个 ground 行。因此，ground 行 $T'_1$ 必须把 $ell_2$ 映为 ground type $T_2$，而对称地，ground 行 $T'_2$ 必须把 $ell_1$ 映为 ground type $T_1$。这可以用两个形如 $T'_1 = (ell_2 : T_2 ; ...)$ 和 $T'_2 = (ell_1 : T_1 ; ...)$ 的等式来表达。此外，由于 ground 行 $T'_1$ 和 $T'_2$ 在它们的公共标签上必须一致，这两个等式中的省略号必定表示同一个 ground 行。这是通过让两个等式共享一个新鲜的、被存在量化的行变量 $X$ 来表达的。C-Mutate-DL 涉及两个行之间的等式，其中一个以常值行的形式给出，另一个由扩展给出。那么，由于 ground 行 $partial T$ 把每个标签都映为 ground type $T$，ground type $T'$ 必须与 ground type $T$ 一致，而 ground 行 $T''$ 必须把其定义域中的每个标签都映为 ground type $T$。这由等式 $T = T'$ 和 $partial T = T''$ 来表达。C-Mutate-GD 和 C-Mutate-GL 涉及两个行之间的等式，其中一个以行构造子 $G$ 的应用的形式给出，另一个要么以常值行的形式给出，要么由扩展给出。同样，这些律利用了这样一个事实：ground 行 $G thin T_1 ... T_n$ 是通过把类型构造子 $G$ 逐点应用于 ground 行 $T_1, ..., T_n$ 而得到的。如果像在 C-Mutate-GD 中那样，它与常值 ground 行 $partial T$ 一致，那么每个 $T_i$ 本身必定是一个形如 $partial X_i$ 的常值 ground 行，并且 $T$ 必定与 $G thin X_1 ... X_n$ 一致。C-Mutate-GL 以类似的方式得出。
 
 *10.8.18　引理*　图 10-13 中的每条等价律都成立。□
 
@@ -1172,19 +1172,19 @@ $ (ell_1 : T_1 ; T'_1) = (ell_2 : T_2 ; T'_2) & equiv exists X . (T'_1 = (ell_2 
 
 我们现在扩展 §10.6 中给出的合一算法，使之支持行。扩展后的算法意在求解这样的合一问题，其中类型的语法和解释如上面关于行的语法和含义的讨论中所定义。它的规约由图 10-10 中原来的重写规则组成，但去掉了 S-Clash，并用图 10-14 中给出的规则来替换它。事实上，在有行时 S-Clash 不再有效：并非所有不同的类型构造子都是不相容的。
 
-扩展后的算法以四条变异规则为特色，它们与图 10-13 的变异律直接对应；它还包括 S-Clash 的一个弱化版本，称为 S-Clash'，它在 S-Decompose 和各变异规则都不适用时适用。（让我们指出，在 S-Decompose 中，元变量 $F$ 取遍签名 $cal(S)$ 中的所有类型构造子，因此 S-Decompose 适用于形如 $partial X = partial T = epsilon$ 或 $(ell : X ; X') = (ell : T ; T') = epsilon$ 的 multi-equation。）其中三条变异规则可能会分配新鲜的类型变量，它们必须对规则的左边是新鲜的。这四条变异规则非常紧密地复述了这四条变异律。两个细小的区别是：(i) 变异规则处理的是 multi-equation，而不是等式；以及 (ii) 在规则右边出现不止一次的任何子项都被要求是一个类型变量，而不是一个任意的类型。这两个特点都不是行所特有的：它们都可以在标准合一算法的定义（图 10-10）中找到，在那里它们有助于对共享进行推理。
+扩展后的算法以四条变异规则为特色，它们与图 10-13 的变异律直接对应；它还包括 S-Clash 的一个弱化版本，称为 S-Clash'，它在 S-Decompose 和各变异规则都不适用时适用。（让我们指出，在 S-Decompose 中，元变量 $F$ 取遍签名 $cal(S)$ 中的所有类型构造子，因此 S-Decompose 适用于形如 $partial X = partial T = epsilon.alt$ 或 $(ell : X ; X') = (ell : T ; T') = epsilon.alt$ 的 multi-equation。）其中三条变异规则可能会分配新鲜的类型变量，它们必须对规则的左边是新鲜的。这四条变异规则非常紧密地复述了这四条变异律。两个细小的区别是：(i) 变异规则处理的是 multi-equation，而不是等式；以及 (ii) 在规则右边出现不止一次的任何子项都被要求是一个类型变量，而不是一个任意的类型。这两个特点都不是行所特有的：它们都可以在标准合一算法的定义（图 10-10）中找到，在那里它们有助于对共享进行推理。
 
 #figure(caption: [行合一（对图 10-10 的改动）], supplement: [图], numbering: _ => "10-14", kind: "atapl-fig",
 block(width: 100%, stroke: (top: 1pt, bottom: 0.5pt), inset: (y: 6pt), text(size: 0.92em,
-$ (ell_1 : X_1 ; X'_1) = (ell_2 : T_2 ; T'_2) = epsilon & -> exists X . (X'_1 = (ell_2 : T_2 ; X) and T'_2 = (ell_1 : X_1 ; X)) & \
-  & quad and (ell_1 : X_1 ; X'_1) = epsilon & ("S-Mutate-LL") \
+$ (ell_1 : X_1 ; X'_1) = (ell_2 : T_2 ; T'_2) = epsilon.alt & -> exists X . (X'_1 = (ell_2 : T_2 ; X) and T'_2 = (ell_1 : X_1 ; X)) & \
+  & quad and (ell_1 : X_1 ; X'_1) = epsilon.alt & ("S-Mutate-LL") \
   & quad "若" ell_1 != ell_2 \
-  partial X = (ell : T ; T') = epsilon & -> X = T and partial X = T' and partial X = epsilon & ("S-Mutate-DL") \
-  G thin T_1 ... T_n = partial X = epsilon & -> exists X_1 ... X_n . (G thin X_1 ... X_n = X and and.big_(i=1)^n (T_i = partial X_i)) & \
-  & quad and partial X = epsilon & ("S-Mutate-GD") \
-  G thin T_1 ... T_n = (ell : X ; X') = epsilon & -> exists X_1 ... X_n, X'_1 ... X'_n . (G thin X_1 ... X_n = X and G thin X'_1 ... X'_n = X' & \
-  & quad and and.big_(i=1)^n (T_i = (ell : X_i ; X'_i))) and (ell : X ; X') = epsilon & ("S-Mutate-GL") \
-  F thin vc(T) = F' thin vc(T)' = epsilon & -> cfalse & ("S-Clash'") \
+  partial X = (ell : T ; T') = epsilon.alt & -> X = T and partial X = T' and partial X = epsilon.alt & ("S-Mutate-DL") \
+  G thin T_1 ... T_n = partial X = epsilon.alt & -> exists X_1 ... X_n . (G thin X_1 ... X_n = X and and.big_(i=1)^n (T_i = partial X_i)) & \
+  & quad and partial X = epsilon.alt & ("S-Mutate-GD") \
+  G thin T_1 ... T_n = (ell : X ; X') = epsilon.alt & -> exists X_1 ... X_n, X'_1 ... X'_n . (G thin X_1 ... X_n = X and G thin X'_1 ... X'_n = X' & \
+  & quad and and.big_(i=1)^n (T_i = (ell : X_i ; X'_i))) and (ell : X ; X') = epsilon.alt & ("S-Mutate-GL") \
+  F thin vc(T) = F' thin vc(T)' = epsilon.alt & -> cfalse & ("S-Clash'") \
   & quad "若" F != F' "且上面四条规则都不适用" $
 )))
 

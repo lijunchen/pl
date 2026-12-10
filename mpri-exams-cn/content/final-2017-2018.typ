@@ -91,7 +91,7 @@ $ f space (a plus.o_(hat(A)) d a) = f space a plus.o_(hat(B)) f' space a space d
 
 我们先定义简单类型和上下文的语法：
 $
-  tau & ::= iota && quad "基类型" #h(4em) && Gamma & ::= epsilon && quad "空上下文" \
+  tau & ::= iota && quad "基类型" #h(4em) && Gamma & ::= epsilon.alt && quad "空上下文" \
   & #h(0.6em) | #h(0.6em) tau -> tau && quad "函数类型" && & #h(0.6em) | #h(0.6em) Gamma, x : tau && quad "上下文扩展"
 $
 以及如下定义的类型族 $nabla : star => star$：
@@ -106,7 +106,7 @@ $
 $
 我们把 $nabla$ 如下扩展到类型环境：
 $
-  nabla(epsilon) & = epsilon \
+  nabla(epsilon.alt) & = epsilon.alt \
   nabla(Gamma; (x : tau)) & = nabla(Gamma); d x : nabla(tau)
 $
 对任意类型 $tau$，我们把四元组 $(tau, nabla(tau), plus.o_tau, minus.o_tau)$ 称为_擦除的变化结构_（erased change structure），记作 $tilde(tau)$。
@@ -159,9 +159,9 @@ $
 
 我们用 $sem(bullet)$ 表示 $lambda$ 项的标准解释：如课上所见，它是一个函数，把 $lambda$ 演算的每个项映射到它在类型论中作为一个项的解释。我们还考虑一个把简单类型 $lambda$ 项解释到类型论中的微分解释函数，记作 $d sem(bullet)$。这个微分解释以值标识符的环境 $rho$ 和变化标识符的环境 $d rho$ 为参数，而 $lambda$ 项的标准解释只以环境 $rho$ 为参数。环境的语法如下：
 $
-  rho & ::= epsilon && quad "空的值环境" \
+  rho & ::= epsilon.alt && quad "空的值环境" \
   & #h(0.6em) | #h(0.6em) rho; (x = v) && quad "用 " x " 的指称扩展 " rho \
-  d rho & ::= epsilon && quad "空的变化环境" \
+  d rho & ::= epsilon.alt && quad "空的变化环境" \
   & #h(0.6em) | #h(0.6em) d rho; (d x = d v) && quad "用 " d x " 的指称扩展 " d rho
 $
 对每个基类型 $iota$，给定一个集合 $I_iota$，其元素是 $iota$ 的居留元的指称。我们还假定这个集合带有一个变化结构 $hat(I_iota)$，使得 $forall v in I_iota, Delta_(hat(I_iota)) v subset.eq sem(nabla_iota)$。

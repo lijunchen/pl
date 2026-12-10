@@ -51,7 +51,7 @@
       & #h(0.6em) | #h(0.6em) unit && quad "（基类型）" \
       & #h(0.6em) | #h(0.6em) A -> B && quad "（函数）" \
       Gamma & ::= && quad "（上下文）" \
-      & #h(0.6em) | #h(0.6em) epsilon && quad "（空）" \
+      & #h(0.6em) | #h(0.6em) epsilon.alt && quad "（空）" \
       & #h(0.6em) | #h(0.6em) Gamma, x : A && quad "（变量声明）"
     $)
   #box(stroke: 0.5pt, inset: 3pt, $Gamma tack t : A$)
@@ -239,7 +239,7 @@ $
   & #h(0.6em) | #h(0.6em) kappa alpha. t && quad "（上下文捕获）" \
   & #h(0.6em) | #h(0.6em) E hk t && quad "（上下文应用）" \
   Delta & ::= && quad "（余上下文）" \
-  & #h(0.6em) | #h(0.6em) epsilon && quad "（空）" \
+  & #h(0.6em) | #h(0.6em) epsilon.alt && quad "（空）" \
   & #h(0.6em) | #h(0.6em) Delta, alpha : A && quad "（余变量声明）"
 $
 
@@ -281,7 +281,7 @@ $
 
 #question[
   设 $A$ 和 $B$ 是任意类型。给出一个类型为 $((A -> B) -> A) -> A$ 的朴素项 #sf[peirce]，_即_我们必须有
-  $ epsilon tk sans("peirce") : ((A -> B) -> A) -> A | epsilon $
+  $ epsilon.alt tk sans("peirce") : ((A -> B) -> A) -> A | epsilon.alt $
 ]
 
 #question[

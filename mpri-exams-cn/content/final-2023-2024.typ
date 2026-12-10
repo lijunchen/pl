@@ -143,11 +143,11 @@ $
   ]
 ]
 
-回顾一下，配备了二元运算 $mo : M -> M -> M$ 和零元运算 $epsilon : M$ 的类型 $M$，如果满足以下性质，就是一个*幺半群*（monoid）：
+回顾一下，配备了二元运算 $mo : M -> M -> M$ 和零元运算 $epsilon.alt : M$ 的类型 $M$，如果满足以下性质，就是一个*幺半群*（monoid）：
 
-#rule-name("Left-Identity")：对所有 $m : M$，我们有 $epsilon mo m = m$。
+#rule-name("Left-Identity")：对所有 $m : M$，我们有 $epsilon.alt mo m = m$。
 
-#rule-name("Right-Identity")：对所有 $m : M$，我们有 $m mo epsilon = m$。
+#rule-name("Right-Identity")：对所有 $m : M$，我们有 $m mo epsilon.alt = m$。
 
 #rule-name("Compose-Associative")：对所有 $m, n, o : M$，我们有
 $ m mo (n mo o) = (m mo n) mo o $
@@ -180,13 +180,13 @@ $
   #answer[
     $
       fold(Unit) & : forall M :: star. IsMonoid space M -> Unit space M -> M \
-      fold(Unit) & dfn lambda (mo, epsilon) space (). space epsilon \
+      fold(Unit) & dfn lambda (mo, epsilon.alt) space (). space epsilon.alt \
       \
       fold(Id) & : forall M :: star. IsMonoid space M -> Id space M -> M \
-      fold(Id) & dfn lambda (mo, epsilon) space m. space m \
+      fold(Id) & dfn lambda (mo, epsilon.alt) space m. space m \
       \
       fold(Prod space F space G) & : forall M :: star. IsMonoid space M -> Prod space F space G space M -> M \
-      fold(Prod space F space G) & dfn lambda (mo, epsilon) space (m s, n s). space fold(F) space (mo, epsilon) space m s mo fold(G) space (mo, epsilon) space n s
+      fold(Prod space F space G) & dfn lambda (mo, epsilon.alt) space (m s, n s). space fold(F) space (mo, epsilon.alt) space m s mo fold(G) space (mo, epsilon.alt) space n s
     $
   ]
 ]
@@ -203,7 +203,7 @@ $
   #answer[
     $
       fold(List) & : forall M :: star. IsMonoid space M -> List space M -> M \
-      fold(List) & dfn lambda (mo, epsilon) space x. space kmatch x kwith cases([thin] . & epsilon, x :: y. & x mo fold(List) space (mo, epsilon) space y)
+      fold(List) & dfn lambda (mo, epsilon.alt) space x. space kmatch x kwith cases([thin] . & epsilon.alt, x :: y. & x mo fold(List) space (mo, epsilon.alt) space y)
     $
   ]
 ]
@@ -216,9 +216,9 @@ $
   ]
 ]
 
-前缀和的非形式规约如下：给定由幺半群 $(M, mo, epsilon)$ 的 $n$ 个元素组成的输入 $[m_0, m_1, dots, m_(n-1)]$，#footnote[译注　原卷将最后一个输入写成 $m_n$，并在总和中多乘了这一项。这里按问题 6 的示例采用 $n$ 个输入和 $n$ 个独占前缀，再单独给出总和。]前缀和操作计算 $n + 1$ 个输出元素 $([m'_0, m'_1, dots, m'_(n-1)], m'_(o u t))$，定义为
+前缀和的非形式规约如下：给定由幺半群 $(M, mo, epsilon.alt)$ 的 $n$ 个元素组成的输入 $[m_0, m_1, dots, m_(n-1)]$，#footnote[译注　原卷将最后一个输入写成 $m_n$，并在总和中多乘了这一项。这里按问题 6 的示例采用 $n$ 个输入和 $n$ 个独占前缀，再单独给出总和。]前缀和操作计算 $n + 1$ 个输出元素 $([m'_0, m'_1, dots, m'_(n-1)], m'_(o u t))$，定义为
 $
-  m'_0 & = epsilon \
+  m'_0 & = epsilon.alt \
   m'_i & = m'_(i-1) mo m_(i-1) && quad 1 <= i <= n \
   m'_(o u t) & = m'_n
 $
@@ -229,17 +229,17 @@ $ forall M :: star. IsMonoid space M -> List space M -> List space M * M $
 的函数 $ps(List)$ 为这个操作建模，其中结果的第二个分量对应于特殊的元素 $m'_(o u t)$。
 
 #question[
-  设 $(M, mo, epsilon)$ 是一个幺半群，$m, n, o$ 是这个幺半群的元素。
+  设 $(M, mo, epsilon.alt)$ 是一个幺半群，$m, n, o$ 是这个幺半群的元素。
 
-  按照上面对前缀和的描述，用幺半群元素 $m$、$n$、$o$，幺半群复合 $mo$ 和幺半群单位元 $epsilon$ 表示以下各式的结果：
-  + $ps(List) space (mo, epsilon) space [thin]$
-  + $ps(List) space (mo, epsilon) space [m]$
-  + $ps(List) space (mo, epsilon) space [m; n; o]$
+  按照上面对前缀和的描述，用幺半群元素 $m$、$n$、$o$，幺半群复合 $mo$ 和幺半群单位元 $epsilon.alt$ 表示以下各式的结果：
+  + $ps(List) space (mo, epsilon.alt) space [thin]$
+  + $ps(List) space (mo, epsilon.alt) space [m]$
+  + $ps(List) space (mo, epsilon.alt) space [m; n; o]$
 
   #answer[
-    + $ps(List) space (mo, epsilon) space [thin] = ([thin], epsilon)$
-    + $ps(List) space (mo, epsilon) space [m] = ([epsilon], epsilon mo m)$
-    + $ps(List) space (mo, epsilon) space [m; n; o] = ([epsilon; epsilon mo m; epsilon mo m mo n], epsilon mo m mo n mo o)$
+    + $ps(List) space (mo, epsilon.alt) space [thin] = ([thin], epsilon.alt)$
+    + $ps(List) space (mo, epsilon.alt) space [m] = ([epsilon.alt], epsilon.alt mo m)$
+    + $ps(List) space (mo, epsilon.alt) space [m; n; o] = ([epsilon.alt; epsilon.alt mo m; epsilon.alt mo m mo n], epsilon.alt mo m mo n mo o)$
   ]
 ]
 
@@ -285,10 +285,10 @@ $ forall T :: star => star. forall alpha space beta :: star. IsApp space T -> (a
 
 为了处理这两个方面，我们借助可遍历函子来为元素的集合建模。如果一个可遍历函子 $F$ 支持一个类型为
 $ forall M :: star. IsMonoid space M -> F space M -> F space M * M $
-的操作 $ps(F)$，使得对任意幺半群 $(M, mo, epsilon)$ 和类型为 $F space M$ 的项 $t$，我们有
+的操作 $ps(F)$，使得对任意幺半群 $(M, mo, epsilon.alt)$ 和类型为 $F space M$ 的项 $t$，我们有
 $
-  & ps(F) space (mo, epsilon) space t \
-  = & italic("map-accum") space (\_ : italic("IsTraversable") space F) space (lambda x space italic("acc"). (italic("acc"), italic("acc") mo x)) space epsilon space t
+  & ps(F) space (mo, epsilon.alt) space t \
+  = & italic("map-accum") space (\_ : italic("IsTraversable") space F) space (lambda x space italic("acc"). (italic("acc"), italic("acc") mo x)) space epsilon.alt space t
 $
 就说它*允许前缀和*（admits a prefix sum）。
 
@@ -310,21 +310,21 @@ $
     我们有：
     $
       ps(Unit) & : forall M :: star. IsMonoid space M -> unit -> unit * M \
-      ps(Unit) & dfn lambda (mo, epsilon) space (). space ((), epsilon)
+      ps(Unit) & dfn lambda (mo, epsilon.alt) space (). space ((), epsilon.alt)
     $
     因此：
     $ "work"(Unit) = 0 #h(4em) "depth"(Unit) = 0 $
     我们有：
     $
       ps(Id) & : forall M :: star. IsMonoid space M -> M -> M * M \
-      ps(Id) & dfn lambda (mo, epsilon) space x. space (epsilon, x)
+      ps(Id) & dfn lambda (mo, epsilon.alt) space x. space (epsilon.alt, x)
     $
     因此：
     $ "work"(Id) = 0 #h(4em) "depth"(Id) = 0 $
     我们有：
     $
       ps(Prod space F space G) & : forall M :: star. IsMonoid space M -> F space M * G space M -> (F space M * G space M) * M \
-      ps(Prod space F space G) & dfn lambda (mo, epsilon) space (f a, g a). \
+      ps(Prod space F space G) & dfn lambda (mo, epsilon.alt) space (f a, g a). \
       & #h(2em) klet (f a', x) = ps(F) space \_ space f a kin \
       & #h(2em) klet (g a', y) = ps(G) space \_ space g a kin \
       & #h(2em) ((f a', map(G) space (x mo) space g a'), x mo y)
@@ -379,17 +379,17 @@ $ italic("append") : forall alpha :: star. List space alpha -> List space alpha 
 在考试的余下部分，我们回到第 2 节给出的顺序实现 $ps(List)$，并且只关注它的第一个分量。因此我们定义一个简写
 $
   ps(List)^0 & : forall M :: star. IsMonoid space M -> List space M -> List space M \
-  ps(List)^0 & dfn lambda (mo, epsilon) space x. space fst space (ps(F) space (mo, epsilon) space x)
+  ps(List)^0 & dfn lambda (mo, epsilon.alt) space x. space fst space (ps(F) space (mo, epsilon.alt) space x)
 $
 $ps(List)^0$ 的一个可执行规约可以用列表的可折叠性（问题 4）给出。前 $k$ 个元素的和规定为
 $
   italic("fold-prefix") & : forall M :: star. IsMonoid space M -> List space M -> tint -> M \
-  italic("fold-prefix") & dfn lambda (mo, epsilon) space x s space k. space fold(List) space (mo, epsilon) space (italic("take") space k space x s)
+  italic("fold-prefix") & dfn lambda (mo, epsilon.alt) space x s space k. space fold(List) space (mo, epsilon.alt) space (italic("take") space k space x s)
 $
-因此，对任意幺半群 $(M, mo, epsilon)$ 和任意列表 $x s : List space M$，$ps(List)^0$ 的候选实现应当满足如下等式：
+因此，对任意幺半群 $(M, mo, epsilon.alt)$ 和任意列表 $x s : List space M$，$ps(List)^0$ 的候选实现应当满足如下等式：
 $
-  & ps(List)^0 space (mo, epsilon) space x s && #h(6em) #rule-name("Prefix0-Spec") \
-  = & map(List) space (italic("fold-prefix") space (mo, epsilon) space x s) space (italic("belowseq") space (italic("length") space x s))
+  & ps(List)^0 space (mo, epsilon.alt) space x s && #h(6em) #rule-name("Prefix0-Spec") \
+  = & map(List) space (italic("fold-prefix") space (mo, epsilon.alt) space x s) space (italic("belowseq") space (italic("length") space x s))
 $
 以下结果出自 Mary Sheeran：
 
@@ -407,22 +407,22 @@ $ ps(F)^0 space (italic("append"), [thin]) space (map(List) space (lambda x. [x]
   ]
 ]
 
-证明引理 1 的一个关键步骤是如下观察。给定幺半群 $(M, mo, epsilon)$、类型 $tau$、函数 $h : tau -> M$ 和列表 $x s : List space tau$，我们有
+证明引理 1 的一个关键步骤是如下观察。给定幺半群 $(M, mo, epsilon.alt)$、类型 $tau$、函数 $h : tau -> M$ 和列表 $x s : List space tau$，我们有
 $
-  & ps(List)^0 space (mo, epsilon) space (map(List) space h space x s) && #h(4em) #rule-name("Prefix0-Map") \
+  & ps(List)^0 space (mo, epsilon.alt) space (map(List) space h space x s) && #h(4em) #rule-name("Prefix0-Map") \
   = & map(List) space (italic("collect") space h) \
   & #h(2em) (ps(List)^0 space (italic("append"), [thin]) space (map(List) space (lambda x. [x]) space x s))
 $
 其中 $italic("collect")$ 定义为
 $
   italic("collect") & : (tau -> M) -> List space tau -> M \
-  italic("collect") & dfn lambda f. lambda x s. space fold(List) space (mo, epsilon) space (map(List) space f space x s)
+  italic("collect") & dfn lambda f. lambda x s. space fold(List) space (mo, epsilon.alt) space (map(List) space f space x s)
 $
-由 $ps(List)^0$ 的类型的参数性解释导出的自由定理断言：对任意一对幺半群 $(M, mo, epsilon)$ 和 $(N, mo, epsilon)$，对任意满足
-+ $f space epsilon = epsilon$
+由 $ps(List)^0$ 的类型的参数性解释导出的自由定理断言：对任意一对幺半群 $(M, mo, epsilon.alt)$ 和 $(N, mo, epsilon.alt)$，对任意满足
++ $f space epsilon.alt = epsilon.alt$
 + 对所有 $t, u : M$，$f space (t mo u) = (f space t) mo (f space u)$
 的函数 $f : M -> N$，以及任意列表 $x s : List space M$，我们有
-$ map(List) space f space (ps(List)^0 space (mo, epsilon) space x s) = ps(List)^0 space (mo, epsilon) space (map(List) space f space x s) $
+$ map(List) space f space (ps(List)^0 space (mo, epsilon.alt) space x s) = ps(List)^0 space (mo, epsilon.alt) space (map(List) space f space x s) $
 
 #question[
   回顾 $ps(List)^0$ 的类型的参数性解释，并证明它蕴涵这个自由定理。

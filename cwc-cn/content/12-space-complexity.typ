@@ -153,7 +153,7 @@ $("fv"(B) − arrow(v)) ∪ "fv"(arrow(a))$
 #tt("APP"); 表达式的可达变量就是那些从该表达式的自由变量可达的变量：
 
 #align(center)[
-$"fv"(#tt("APP") (#tt("VAR") f, arrow(a))) = \{ f \} ∪ "fv"(arrow(a))$
+$"fv"(#tt("APP");(#tt("VAR") f, arrow(a))) = \{ f \} ∪ "fv"(arrow(a))$
 ]
 
 现在，从 $f$ 可达的变量，按照定义，就是 $f$ 的自由变量；它们是在函数体中自由的变量，但不包括形式参数：$"fv"(f) = "fv"(B) − arrow(v)$。因此，在 #tt("APP"); 节点处自由的变量包括
@@ -266,7 +266,7 @@ fun f(n,k) =
 
 === 提升
 
-#it[提升];变换是在 continuation-passing style 程序中交换变量绑定顺序的变换。例如，如果 $\{ f \, arrow(x) \} ∩ "fv"(C) = φ$，那么
+#it[提升];变换是在 continuation-passing style 程序中交换变量绑定顺序的变换。例如，如果 $\{ f \, arrow(x) \} ∩ "fv"(C) = ϕ$，那么
 
 #align(center)[
 #tt("FIX");(\[$(f \, arrow(x) \, B)$\]$\,$ #tt("FIX");(\[$(g \, arrow(y) \, C)$\]$\, E$)) $→$ #tt("FIX");(\[$(g \, arrow(y) \, C)$\]$\,$ #tt("FIX");(\[$(f \, arrow(x) \, B)$\]$\, E$))

@@ -409,16 +409,16 @@ $forall arrow(alpha)[arrow(P)]. tau$，其中 $arrow(P)$ 被看作一个类型�
 $ C ::= dots | KK space tau $
 对于 ground type $gt$，约束 $KK space gt$ 成立，当且仅当能在包含所有类声明和实例声明的初始环境 $Gamma_(arrow(H) arrow(h))$ 中构造一个类型为 $KK space gt$ 的字典。形式上，这要求存在字典表达式 $q$，使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space gt$。于是类成员约束的可满足性如下（右侧是其展开形式）：#footnote[译注　原文右侧前提中的字典误作 $rho$，应为 $q$。]
 #rules(
-  rule(name: "Instance", $KK space phi tau$, $phi tack KK space tau$),
-  rule(name: "Instance", $Gamma_(arrow(H) arrow(h)) tack q : KK space phi tau$, $phi tack KK space tau$),
+  rule(name: "Instance", $KK space phi.alt tau$, $phi.alt tack KK space tau$),
+  rule(name: "Instance", $Gamma_(arrow(H) arrow(h)) tack q : KK space phi.alt tau$, $phi.alt tack KK space tau$),
 )
 我们用蕴涵来推理类成员约束。对每个类声明 $sans("class") KK_1 space alpha, dots KK_n space alpha => KK space alpha space {rho}$，我们有：
 #tagged([*(K1)*], $KK space alpha forces KK_1 space alpha and dots KK_n space alpha$)
 借助这条规则，可以把任意简单约束集化为典范的约束集。
 
 #proof[
-  设 $phi tack KK space alpha$，_即_由规则 #rule-name("Instance")，对某个字典 $q$ 有 $Gamma_(arrow(H) arrow(h)) tack q : KK space (phi alpha)$。由 $Gamma_(arrow(H) arrow(h))$ 中的类声明，我们知道 $KK space alpha$ 是一个记录类型定义，包含类型为 $KK_i space alpha$ 的字段 $u_(KK_i)^KK$。因此，字典值 $q$ 包含类型为 $KK_i space (phi alpha)$ 的字段值。所以，对所有 $1..n$ 中的 $i$ 有 $phi tack KK_i space alpha$，这蕴涵
-  $phi tack KK_1 space alpha and dots KK_n space alpha$。
+  设 $phi.alt tack KK space alpha$，_即_由规则 #rule-name("Instance")，对某个字典 $q$ 有 $Gamma_(arrow(H) arrow(h)) tack q : KK space (phi.alt alpha)$。由 $Gamma_(arrow(H) arrow(h))$ 中的类声明，我们知道 $KK space alpha$ 是一个记录类型定义，包含类型为 $KK_i space alpha$ 的字段 $u_(KK_i)^KK$。因此，字典值 $q$ 包含类型为 $KK_i space (phi.alt alpha)$ 的字段值。所以，对所有 $1..n$ 中的 $i$ 有 $phi.alt tack KK_i space alpha$，这蕴涵
+  $phi.alt tack KK_1 space alpha and dots KK_n space alpha$。
 ]
 
 对每个实例定义 $sans("inst") forall arrow(beta). KK_1 space beta_1, dots KK_p space beta_p => KK space (GG space arrow(beta)) space {r}$，我们有
@@ -426,11 +426,11 @@ $ C ::= dots | KK space tau $
 借助这条规则，可以把任何类约束分解为简单约束（_即_形如 $KK space alpha$ 的约束）的合取。
 
 #proof[
-  令 $h$ 为上述实例定义。我们分别证明两个方向。#footnote[译注　原文混用了 $z_h$ 和 $x_h$。下文统一用 $z_h$ 表示实例的字典构造函数，按判断的结果类型在 $phi arrow(beta)$ 处实例化。]
+  令 $h$ 为上述实例定义。我们分别证明两个方向。#footnote[译注　原文混用了 $z_h$ 和 $x_h$。下文统一用 $z_h$ 表示实例的字典构造函数，按判断的结果类型在 $phi.alt arrow(beta)$ 处实例化。]
 
-  _情形 $⫣$_：设对 ${1, dots p}$ 中的 $i$ 有 $phi tack KK_i space beta_i$。由规则 #rule-name("Instance")，对每个 $i$，存在字典 $q_i$ 使得 $Gamma_(arrow(H) arrow(h)) tack q_i : KK_i space (phi beta_i)$。因此，$Gamma_(arrow(H) arrow(h)) tack z_h space (phi arrow(beta)) space q_1 dots q_p : KK space (GG space (phi arrow(beta)))$，_即_由规则 #rule-name("Instance") 得 $phi tack KK space (GG space arrow(beta))$。
+  _情形 $⫣$_：设对 ${1, dots p}$ 中的 $i$ 有 $phi.alt tack KK_i space beta_i$。由规则 #rule-name("Instance")，对每个 $i$，存在字典 $q_i$ 使得 $Gamma_(arrow(H) arrow(h)) tack q_i : KK_i space (phi.alt beta_i)$。因此，$Gamma_(arrow(H) arrow(h)) tack z_h space (phi.alt arrow(beta)) space q_1 dots q_p : KK space (GG space (phi.alt arrow(beta)))$，_即_由规则 #rule-name("Instance") 得 $phi.alt tack KK space (GG space arrow(beta))$。
 
-  _情形 $forces$_：设 $phi tack KK space (GG space arrow(beta))$，_即_存在字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space (GG space (phi arrow(beta)))$。由类型反演（以及实例声明互不重叠），构建这样的字典的唯一方式是应用 $z_h$。因此，$q$ 必定具有形式 $z_h space (phi arrow(beta)) space q_1 dots q_p$，其中 $Gamma_(arrow(H) arrow(h)) tack q_i : KK_i space (phi beta_i)$。由规则 #rule-name("Instance")，这意味着对每个 $i$ 有 $phi tack KK_i space beta_i$，这蕴涵 $phi tack KK_1 space beta_1 and dots KK_p space beta_p$。
+  _情形 $forces$_：设 $phi.alt tack KK space (GG space arrow(beta))$，_即_存在字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space (GG space (phi.alt arrow(beta)))$。由类型反演（以及实例声明互不重叠），构建这样的字典的唯一方式是应用 $z_h$。因此，$q$ 必定具有形式 $z_h space (phi.alt arrow(beta)) space q_1 dots q_p$，其中 $Gamma_(arrow(H) arrow(h)) tack q_i : KK_i space (phi.alt beta_i)$。由规则 #rule-name("Instance")，这意味着对每个 $i$ 有 $phi.alt tack KK_i space beta_i$，这蕴涵 $phi.alt tack KK_1 space beta_1 and dots KK_p space beta_p$。
 ]
 
 注意，等价 (K2) 在开放世界假设下（以后可能添加新的实例子句）仍然成立，因为将来的另一个实例定义不能与已有的实例定义重叠。
@@ -444,7 +444,7 @@ $ KK space (GG space arrow(beta)) --> KK_1 space beta_1 and dots KK_p space beta
 借助这条规则，一旦出现形如 $KK space (GG space g)$ 的约束、而 #sf[G] 上没有 #sf[K] 的实例，就可以立即报告失败。
 
 #proof[
-  $⫣$ 方向是重言式，因此只需证明 $forces$ 方向。用反证法。设 $phi tack KK space (GG space arrow(beta))$。这蕴涵存在一个字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space (GG space (phi arrow(beta)))$。于是，$Gamma$ 中必定有某个 $z_h$，其类型方案具有形式 $forall arrow(beta). arrow(P) => KK space (GG space arrow(beta))$，_即_必定存在类 #sf[K] 在 #sf[G] 上的一个实例。
+  $⫣$ 方向是重言式，因此只需证明 $forces$ 方向。用反证法。设 $phi.alt tack KK space (GG space arrow(beta))$。这蕴涵存在一个字典 $q$ 使得 $Gamma_(arrow(H) arrow(h)) tack q : KK space (GG space (phi.alt arrow(beta)))$。于是，$Gamma$ 中必定有某个 $z_h$，其类型方案具有形式 $forall arrow(beta). arrow(P) => KK space (GG space arrow(beta))$，_即_必定存在类 #sf[K] 在 #sf[G] 上的一个实例。
 ]
 
 注意，在开放世界假设下这一等价只是一个逆向蕴涵：当类型 #sf[G] 上没有 #sf[K] 的实例时，重写规则 $KK space (GG space arrow(beta)) --> fls$ 仍是可靠的，但它是不完备的。

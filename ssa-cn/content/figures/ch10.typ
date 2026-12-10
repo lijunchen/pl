@@ -21,7 +21,7 @@
 #let cfg-loop = fig(120, 196, {
   let ox = 30
   let ys = (10, 47, 87, 125, 163)
-  let bodies = ($x <- 3$, lines($i <- phi(x, j)$, [*if* $(i < N)$]), $j <- i + 1$, $k <- phi_"exit" (i)$, [*return* $k$])
+  let bodies = ($x <- 3$, lines($i <- phi.alt(x, j)$, [*if* $(i < N)$]), $j <- i + 1$, $k <- phi.alt_"exit" (i)$, [*return* $k$])
   let hs = (13.9, 22, 13.9, 13.9, 13.9)
   for (i, body) in bodies.enumerate() {
     at(ox, ys.at(i) - 9, text(size: 7pt)[B#(i + 1)])
@@ -49,7 +49,7 @@
   let lh = 11.5
   let code = (
     (0, $a <- 3$), (0, $b <- 1$), (0, [*while* $dots$ *do*]),
-    (1, $c <- phi(a, f)$), (1, $d <- phi(b, g)$), (1, $e <- d + 7$), (1, $f <- e + c$), (1, $g <- d + 5$),
+    (1, $c <- phi.alt(a, f)$), (1, $d <- phi.alt(b, g)$), (1, $e <- d + 7$), (1, $f <- e + c$), (1, $g <- d + 5$),
   )
   let caps = ([(a) 初始条件边], [(b) 搜索 $c$], [(c) 回溯，找到 $c$], [(d) 循环链])
   let G(..pts) = cubic-arrow(..pts, pen: 0.9pt)
@@ -74,16 +74,16 @@
     at(0, 0, curve(stroke: green + 0.9pt, curve.move(a.map(v => v * 1pt)), curve.cubic(c1.map(v => v * 1pt), c2.map(v => v * 1pt), b.map(v => v * 1pt))))
     ghead(b, direction(c2, b), color: green)
   }
-  // (a) φ(a, f) 中的 a 指向 a ← 3
+  // (a) ϕ(a, f) 中的 a 指向 a ← 3
   A(0, 44, row(3) - 3, 10, row(0) + 3, bend: -16)
-  // (b) φ(a, f) 中的 f → f 的定值；再沿 e、d 依次回溯
+  // (b) ϕ(a, f) 中的 f → f 的定值；再沿 e、d 依次回溯
   A(1, 53, row(3) - 2, 24, row(6) + 2, bend: 26)
   A(1, 38, row(6) - 2, 24, row(5) + 2)
   A(1, 38, row(5) - 2, 24, row(4) + 2)
   // (c) f ← e + c 中的 c 指向 c 的定值
   A(2, 53, row(3) - 2, 24, row(6) + 2, bend: 26)
   A(2, 53, row(6) - 3, 24, row(3) + 3)
-  // (d) 循环链：c 的定值 → f ← e + c 中的 c；f 的定值 → φ(a, f) 中的 f
+  // (d) 循环链：c 的定值 → f ← e + c 中的 c；f 的定值 → ϕ(a, f) 中的 f
   A(3, 24, row(3) + 4, 52, row(6) - 3)
   A(3, 24, row(6) + 4, 53, row(3) - 4, bend: 28)
 }, grow: (7, 0, 0, 1))

@@ -630,15 +630,15 @@ $ er(b v) &= b v & er("if" t_0 "then" t_1 "else" t_2) &= "if" er(t_0) "then" er(
 
 Tofte 和 Talpin 的区域语言区别于其他基于区域的系统（如 Hanson［1990］、Ross［1967］和 Schwartz［1975］）的特点之一，在于它有一个类型系统。这个类型系统是可靠的（见本节“语法式类型可靠性”一小节），因此良型的程序在运行时不会出错。在目前的设定中，这意味着如果项 $t$ 是良型的，那么 $evalR(t) != "wrong"$。特别地，良型的程序是内存安全的。与之相对，在上面提到的其他系统中，程序员必须手工确立内存安全性，而这本质上与确立类似 C 语言的 malloc/free 程序的内存安全性一样困难。
 
-在图 3-8 中，我们为 RAL 定义了一个区域类型系统，称为 RTL（意为“区域定型语言”，Region-Typed Language）。判断 $Gamma tack t : ef(phi, T)$ 读作：在类型环境 $Gamma$ 中，项 $t$ 具有类型 $T$ 和效应 $phi$。效应刻画了为使该项求值时不出现内存问题而必须是活跃的（即已分配的）区域。在类型中，$forall X . T$ 在 $T$ 中绑定类型变量 $X$，$Pi rho . ef(phi, T)$ 在 $T$ 和 $phi$ 中绑定区域变量 $rho$，$forall epsilon . T$ 在 $T$ 中绑定效应变量 $epsilon$。我们分别用 $"ftv"(T)$、$frv(T)$ 和 $"fev"(T)$ 表示类型 $T$ 的自由类型变量、自由区域变量和自由效应变量的集合。它们以显然的方式扩展到定型上下文上。我们分别用 $[X |-> T]$、$[rho |-> p]$ 和 $[epsilon |-> phi]$ 表示用类型 $T$ 代换类型变量 $X$、用位置 $p$ 代换区域变量 $rho$、用效应 $phi$ 代换效应变量 $epsilon$ 的避免捕获的代换。
+在图 3-8 中，我们为 RAL 定义了一个区域类型系统，称为 RTL（意为“区域定型语言”，Region-Typed Language）。判断 $Gamma tack t : ef(phi, T)$ 读作：在类型环境 $Gamma$ 中，项 $t$ 具有类型 $T$ 和效应 $phi$。效应刻画了为使该项求值时不出现内存问题而必须是活跃的（即已分配的）区域。在类型中，$forall X . T$ 在 $T$ 中绑定类型变量 $X$，$Pi rho . ef(phi, T)$ 在 $T$ 和 $phi$ 中绑定区域变量 $rho$，$forall epsilon.alt . T$ 在 $T$ 中绑定效应变量 $epsilon.alt$。我们分别用 $"ftv"(T)$、$frv(T)$ 和 $"fev"(T)$ 表示类型 $T$ 的自由类型变量、自由区域变量和自由效应变量的集合。它们以显然的方式扩展到定型上下文上。我们分别用 $[X |-> T]$、$[rho |-> p]$ 和 $[epsilon.alt |-> phi]$ 表示用类型 $T$ 代换类型变量 $X$、用位置 $p$ 代换区域变量 $rho$、用效应 $phi$ 代换效应变量 $epsilon.alt$ 的避免捕获的代换。
 
 #rule-figure("3-8", [RTL 区域类型系统], [RTL], breakable: true)[
 #section[类型表达式]
 #grammar(
   ($p$, $in "Place"$, [位置]),
-  ($epsilon$, $in "EffVar"$, [效应变量]),
+  ($epsilon.alt$, $in "EffVar"$, [效应变量]),
   ($phi$, $in cal(P)_"fin" ("Place" union "EffVar")$, [效应]),
-  ($T$, [类型表达式：], (($X$, [类型变量]), ($"bool"$, [布尔类型]), ($(T -> ef(phi, T), p)$, [函数类型]), ($(Pi rho . ef(phi, T), p)$, [区域函数]), ($forall X . T$, [类型多态]), ($forall epsilon . T$, [效应多态]))),
+  ($T$, [类型表达式：], (($X$, [类型变量]), ($"bool"$, [布尔类型]), ($(T -> ef(phi, T), p)$, [函数类型]), ($(Pi rho . ef(phi, T), p)$, [区域函数]), ($forall X . T$, [类型多态]), ($forall epsilon.alt . T$, [效应多态]))),
 )
 #section[定型规则][$Gamma tack t : ef(phi, T)$]
 $ (Gamma(x) = T) / (Gamma tack x : ef(phi, T)) quad ("RT-Var") $
@@ -654,8 +654,8 @@ $ (Gamma tack t : ef(phi, (Pi rho . ef(phi', T), p)) quad p in phi quad [rho |->
 $ (Gamma tack t : ef((phi, rho), T) quad rho in.not frv(Gamma, T)) / (Gamma tack new rho . t : ef(phi, T)) quad ("RT-New") $
 $ (Gamma tack t : ef(phi, T) quad X in.not "ftv"(Gamma)) / (Gamma tack t : ef(phi, forall X . T)) quad ("RT-TGen") $
 $ (Gamma tack t : ef(phi, forall X . T)) / (Gamma tack t : ef(phi, [X |-> T'] T)) quad ("RT-TInst") $
-$ (Gamma tack t : ef(phi, T) quad epsilon in.not "fev"(Gamma, phi)) / (Gamma tack t : ef(phi, forall epsilon . T)) quad ("RT-EGen") $
-$ (Gamma tack t : ef(phi, forall epsilon . T)) / (Gamma tack t : ef(phi, [epsilon |-> phi'] T)) quad ("RT-EInst") $
+$ (Gamma tack t : ef(phi, T) quad epsilon.alt in.not "fev"(Gamma, phi)) / (Gamma tack t : ef(phi, forall epsilon.alt . T)) quad ("RT-EGen") $
+$ (Gamma tack t : ef(phi, forall epsilon.alt . T)) / (Gamma tack t : ef(phi, [epsilon.alt |-> phi'] T)) quad ("RT-EInst") $
 ]
 
 图 3-8 中的定型规则是图 3-5中效应定型语言的定型规则的自然扩展。不过，带区域注解的语言既是类型多态的，也是效应多态的。类型系统包含引入和消去类型多态的标准规则，以及针对效应多态的显然变体。与 System F（TAPL 第 23 章）相比，我们没有用于这些引入和消去的显式语法。如前所述，语言还包含区域多态。区域多态在语法中是显式的，因为它在操作上有意义。
@@ -664,7 +664,7 @@ $ (Gamma tack t : ef(phi, forall epsilon . T)) / (Gamma tack t : ef(phi, [epsilo
 
 $ forall alpha, beta . (alpha -> ef(phi, beta)) times (alpha "list", rho) -> ef({rho, rho'} union phi, (beta "list", rho')) $
 
-（关于列表的定型规则，见本节“扩展”一小节。）然而，这样一来，我们就只能把 map 应用于潜在效应为 $phi$ 的函数。当然，我们可以检查整个程序，确保所有效应都足够大，使这不成问题；但这种做法会不必要地让许多区域保持活跃。取而代之，我们可以利用效应多态，把函数参数的效应传播到 map 的整个求值的效应中，如 $forall alpha, beta . forall epsilon . (alpha -> ef(epsilon, beta)) times (alpha "list", rho) -> ef({rho, rho'} union epsilon, (beta "list", rho'))$。
+（关于列表的定型规则，见本节“扩展”一小节。）然而，这样一来，我们就只能把 map 应用于潜在效应为 $phi$ 的函数。当然，我们可以检查整个程序，确保所有效应都足够大，使这不成问题；但这种做法会不必要地让许多区域保持活跃。取而代之，我们可以利用效应多态，把函数参数的效应传播到 map 的整个求值的效应中，如 $forall alpha, beta . forall epsilon.alt . (alpha -> ef(epsilon.alt, beta)) times (alpha "list", rho) -> ef({rho, rho'} union epsilon.alt, (beta "list", rho'))$。
 
 RTL 类型系统基于 Tofte 和 Talpin（1997）中 TT 演算的类型系统。#footnote[那篇论文中的类型系统没有显式定义。论文给出了一个从类似于我们的基础语言 BL 的语言到 TT 演算的有类型翻译。可以从这个翻译中抽取出 TT 的一个类型系统。]与 TT 相比，RTL 把效应的扩大移到了推导树的上方，使得由公理负责引入真正的效应。这稍稍简化了规则的表述和可靠性证明，而且可以建立类型系统的一条允许扩大效应的元性质。此外，RTL 系统在类型、区域和效应上具有类似 System F 的多态，比只有 let 多态的 TT 系统更宽松。原系统中的那些限制，是为了简化区域推断算法而设的。
 
@@ -708,7 +708,7 @@ $ "let" f = fix f . (lambda rho_1, dots, rho_k, rho' . (lambda x . t_1) at rho')
 
 $ t_14 &= (lambda x . t_1) at rho' & quad quad T_14 &= (T -> ef(phi_1, T_1), rho') \
   t_13 &= (lambda rho_1, dots, rho_k, rho' . t_14) at rho & quad quad T_13 &= (Pi rho_1, dots, rho_k, rho' . ef(rho', T_14), rho) \
-  & & quad quad T_12 &= forall epsilon_1 . dots forall epsilon_n . T_13 \
+  & & quad quad T_12 &= forall epsilon.alt_1 . dots forall epsilon.alt_n . T_13 \
   t_11 &= fix f . t_13 & quad quad T_11 &= forall X_1 . dots forall X_m . T_12. $
 
 与 let 多态通常的做法一样，每当 $t_2$ 中提到 $f$ 时，它的类型方案都必须立即完全实例化。这一原则被推广到效应抽象和区域抽象：每当 $t_2$ 或 $t_1$ 中提到 $f$ 时，它们也都必须完全实例化（对区域抽象而言则是被应用）。因此，原来的 TT 类型系统一般不允许表达式具有类型 $(Pi rho . ef(phi, T), p)$；特别地，区域抽象不能作为参数传给函数，也不能从函数中返回。
@@ -723,23 +723,23 @@ $ t_14 &= (lambda x . t_1) at rho' & quad quad T_14 &= (T -> ef(phi_1, T_1), rho
 
 *证明*　对定型推导作直截了当的归纳。□
 
-*3.5.2　引理*　设 $S$ 是形如 $[rho |-> p]$、$[epsilon |-> phi]$ 或 $[X |-> T]$ 的代换。若 $Gamma tack t : ef(phi, T)$ 可以用 $n$ 步推出，则 $S Gamma tack S t : ef(S phi, S T)$ 同样可以推出。□
+*3.5.2　引理*　设 $S$ 是形如 $[rho |-> p]$、$[epsilon.alt |-> phi]$ 或 $[X |-> T]$ 的代换。若 $Gamma tack t : ef(phi, T)$ 可以用 $n$ 步推出，则 $S Gamma tack S t : ef(S phi, S T)$ 同样可以推出。□
 
 *证明*　留作习题（★）。□
 
 *3.5.3　引理*　假设 $Gamma tack v : ef(phi, T)$ 有一个 $n$ 步的推导，那么它有一个至多 $n$ 步、且最后所用规则既不是（RT-TInst）也不是（RT-EInst）的推导。□
 
-*证明*　对 $n$ 作归纳。除（RT-TInst）和（RT-EInst）之外，其余情形或者是直接的，或者是归纳假设的简单应用。因此，假设推导以（RT-EInst）结束（（RT-TInst）的情形类似）。对其前提的推导应用归纳假设；这给出一个结论类型形如 $forall epsilon . T'$、但不以（RT-EInst）或（RT-TInst）结束的推导。它也不可能以（RT-Var）、（RT-If）、（RT-App）、（RT-Fix）、（RT-RApp）或（RT-New）结束，因为变量、条件、应用、不动点、区域应用和区域创建都不是值。能得出 $forall epsilon . T'$ 的唯一其他规则是（RT-EGen），因此整个推导现在必定以下面的形式结束：
+*证明*　对 $n$ 作归纳。除（RT-TInst）和（RT-EInst）之外，其余情形或者是直接的，或者是归纳假设的简单应用。因此，假设推导以（RT-EInst）结束（（RT-TInst）的情形类似）。对其前提的推导应用归纳假设；这给出一个结论类型形如 $forall epsilon.alt . T'$、但不以（RT-EInst）或（RT-TInst）结束的推导。它也不可能以（RT-Var）、（RT-If）、（RT-App）、（RT-Fix）、（RT-RApp）或（RT-New）结束，因为变量、条件、应用、不动点、区域应用和区域创建都不是值。能得出 $forall epsilon.alt . T'$ 的唯一其他规则是（RT-EGen），因此整个推导现在必定以下面的形式结束：
 
 #derivation(
   infer($Gamma tack v : ef(phi, T)$, name: [(RT-EInst)],
-    infer($Gamma tack v : ef(phi, forall epsilon . T')$, name: [(RT-EGen)],
-      $Gamma tack v : ef(phi, T')$, $epsilon in.not "fev"(Gamma, phi)$))
+    infer($Gamma tack v : ef(phi, forall epsilon.alt . T')$, name: [(RT-EGen)],
+      $Gamma tack v : ef(phi, T')$, $epsilon.alt in.not "fev"(Gamma, phi)$))
 )
 
-其中对某个 $phi'$ 有 $T = [epsilon |-> phi'] T'$。
+其中对某个 $phi'$ 有 $T = [epsilon.alt |-> phi'] T'$。
 
-现在，引理 3.5.2 给出 $[epsilon |-> phi'] Gamma tack v : ef([epsilon |-> phi'] phi, [epsilon |-> phi'] T')$ 的一个 $n - 2$ 步的推导。而由于 $epsilon in.not "fev"(Gamma, phi)$，这个结论与 $Gamma tack v : ef(phi, T)$ 相同，因此我们可以用它代替原来的推导。现在对这个新推导应用归纳假设即可。□
+现在，引理 3.5.2 给出 $[epsilon.alt |-> phi'] Gamma tack v : ef([epsilon.alt |-> phi'] phi, [epsilon.alt |-> phi'] T')$ 的一个 $n - 2$ 步的推导。而由于 $epsilon.alt in.not "fev"(Gamma, phi)$，这个结论与 $Gamma tack v : ef(phi, T)$ 相同，因此我们可以用它代替原来的推导。现在对这个新推导应用归纳假设即可。□
 
 *3.5.4　引理〔典范形式〕*
 
@@ -878,7 +878,7 @@ in m(λx.x=10)
 
 我们先假设有一位神谕告诉我们，$m$ 的“正确的”区域多态类型方案是
 
-$ forall epsilon_1, epsilon_2 . Pi rho_1, rho_2 . ef({rho_2}, (("int" -> ef({epsilon_1}, "bool"), rho_1) -> ef({epsilon_2, epsilon_1, rho_1}, "int"), rho_2)) $
+$ forall epsilon.alt_1, epsilon.alt_2 . Pi rho_1, rho_2 . ef({rho_2}, (("int" -> ef({epsilon.alt_1}, "bool"), rho_1) -> ef({epsilon.alt_2, epsilon.alt_1, rho_1}, "int"), rho_2)) $
 
 区域推断算法的驱动力，是尝试为带区域注解的程序构造 RTL 定型树。搜索过程与人们熟悉的算法 W 非常相似，边进行边合一类型以及区域变量和效应位置。对于形如 $rho in phi$ 或 $phi subset.eq phi'$ 的定型规则前提，我们还不知道该如何处理，因此先把它们收集起来，留待进一步处理。
 
@@ -895,7 +895,7 @@ $ forall epsilon_1, epsilon_2 . Pi rho_1, rho_2 . ef({rho_2}, (("int" -> ef({eps
         infer($Gamma' tack x+1 : ef(phi_4, "int")$, infer($Gamma' tack x : ef(phi_4, "int")$)))))
 )
 #set align(left)
-其中 $Gamma$ 是 $m : forall epsilon_1, epsilon_2 . Pi rho_1, rho_2 . ef({rho_2}, (("int" -> ef({epsilon_1}, "bool"), rho_1) -> ef({epsilon_2, epsilon_1, rho_1}, "int"), rho_2)), f : ("int" -> ef(phi_3, "bool"), rho_3)$，$Gamma'$ 是 $Gamma, x : "int"$。收集到的效应约束：$phi_4 subset.eq phi_5$，$rho_4 in phi_5$，${rho_5} subset.eq phi$，$phi_3 subset.eq phi_4$，$rho_3 in phi_4$，$rho_4 in phi$，$phi_5 subset.eq phi$，$rho_5 in phi$。
+其中 $Gamma$ 是 $m : forall epsilon.alt_1, epsilon.alt_2 . Pi rho_1, rho_2 . ef({rho_2}, (("int" -> ef({epsilon.alt_1}, "bool"), rho_1) -> ef({epsilon.alt_2, epsilon.alt_1, rho_1}, "int"), rho_2)), f : ("int" -> ef(phi_3, "bool"), rho_3)$，$Gamma'$ 是 $Gamma, x : "int"$。收集到的效应约束：$phi_4 subset.eq phi_5$，$rho_4 in phi_5$，${rho_5} subset.eq phi$，$phi_3 subset.eq phi_4$，$rho_3 in phi_4$，$rho_4 in phi$，$phi_5 subset.eq phi$，$rho_5 in phi$。
 ])
 
 图中还给出了收集到的效应约束的集合。幸运的是，神谕给出的类型方案中的效应多态具有这样一种形式：其中效应字段的可能实例可以用子集约束和包含约束来描述；在本例中就是 $phi_4 subset.eq phi_5$ 和 $rho_4 in phi_5$。
@@ -922,7 +922,7 @@ $ m : dots.c, f : ("int" -> ef(phi_3, "bool"), rho_3) tack "if" f(0) "then" 0 "e
 
 这就给出了 $m$ 的直接类型 $(("int" -> ef(phi_3, "bool"), rho_3) -> ef(phi, "int"), rho')$，其中 $rho'$ 是由 letrec 构造本身添加的。由于 $rho_3$ 和 $rho'$ 都不出现在 letrec 的（空）环境中，我们可以对它们作抽象，使它们成为区域参数。最后，我们可以对效应作抽象：为化简后的约束集中每个不通过子集约束与环境相联系的效应元变量引入一个效应变量。在效应多态类型中，每个 $phi$ 位置都变成按照约束必须属于该效应的效应变量和区域变量的集合。#footnote[在已发表的算法表述中，这一步的做法包括把每个潜在效应中的一个效应变量视为特殊的；它称为*句柄*，对应于整个效应。句柄与其他效应变量的区分在原始的 TT 演算中就已存在，尽管它在可靠性和正确性证明中并不起特殊作用。]因此，效应抽象只不过是封装了化简后的约束集（的传递闭包）。
 
-原来神谕是对的！$m$ 的抽象后的类型恰好就是它所说的那样，其中 $epsilon_1$ 对应于 $phi_3$，$epsilon_2$ 对应于 $phi$，$rho_1$ 对应于 $rho_3$，$rho_2$ 对应于 $rho'$。现在，对 letrec 体的分析也没有什么出人意料之处；我们得到如下带区域注解的程序：
+原来神谕是对的！$m$ 的抽象后的类型恰好就是它所说的那样，其中 $epsilon.alt_1$ 对应于 $phi_3$，$epsilon.alt_2$ 对应于 $phi$，$rho_1$ 对应于 $rho_3$，$rho_2$ 对应于 $rho'$。现在，对 letrec 体的分析也没有什么出人意料之处；我们得到如下带区域注解的程序：
 
 $ & "letrec" m[rho_1](f) = \
   & quad "if" f(0) "then" 0 \
@@ -931,7 +931,7 @@ $ & "letrec" m[rho_1](f) = \
 
 神谕对 $m$ 的类型的预测是从哪里得来的呢？Tofte 和 Birkedal（1998）通过 Mycroft 迭代来构造它：首先，在 $m$ 本身将具有类型方案
 
-$ forall epsilon_1, epsilon_2 . Pi rho_1, rho_2 . ef({rho_2}, (("int" -> ef({epsilon_1}, "bool"), rho_1) -> ef({epsilon_2}, "int"), rho_2)) $
+$ forall epsilon.alt_1, epsilon.alt_2 . Pi rho_1, rho_2 . ef({rho_2}, (("int" -> ef({epsilon.alt_1}, "bool"), rho_1) -> ef({epsilon.alt_2}, "int"), rho_2)) $
 
 这一乐观假设下分析 $m$ 的函数体，也就是说，假设多态实例的各个区域部分与效应部分之间没有任何约束。如果第一次迭代后构造出的类型方案与之不符（本例中正是如此），就以新的类型方案为假设再进行一次迭代，依此类推，直到达到不动点。
 

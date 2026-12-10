@@ -22,10 +22,10 @@
 
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[Symbols])))
 
-  #entry([$epsilon$-产生式（$epsilon$-production），103])
-  #entry([$epsilon$-转移（$epsilon$-transition），46, 60, 62, 78])
+  #entry([$epsilon.alt$-产生式（$epsilon.alt$-production），103])
+  #entry([$epsilon.alt$-转移（$epsilon.alt$-transition），46, 60, 62, 78])
   #entry(
-    [$phi$ 函数（$phi$-function），193–196, 423, 469, 470, 545],
+    [$phi.alt$ 函数（$phi.alt$-function），193–196, 423, 469, 470, 545],
     [参数，196, 470],
     [多余的，195],
     [插入，195, 471, 545],
@@ -295,7 +295,7 @@
   )
   #entry(
     [上下文无关文法（Context-free grammar），85, 88–91],
-    [$epsilon$-产生式，103],
+    [$epsilon.alt$-产生式，103],
     [二义性，92],
     [无回溯文法，106],
     [巴科斯-诺尔范式，89],
@@ -357,7 +357,7 @@
   )
   #entry(
     [死（Dead），313],
-    [死 $phi$ 函数，472, 475, 478, 515],
+    [死 $phi.alt$ 函数，472, 475, 478, 515],
     [死辅助结构，777],
     [死代码，522, 528, 567, 733],
     [死代码消除，4, 344, 444, 521, 559, 588, 595, 723, 781],
@@ -900,7 +900,7 @@
   #entry(
     [静态单赋值形式（SSA），190, 193–196, 469–496],
     [复制插入，485],
-    [插入 $phi$ 函数，475],
+    [插入 $phi.alt$ 函数，475],
     [极大 SSA 形式，471],
     [名称，471],
     [重命名变量，479],

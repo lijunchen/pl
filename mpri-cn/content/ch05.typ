@@ -427,17 +427,17 @@ $
 #[*元组、行、行变量*] 我们先引入可扩展元组。到目前为止使用的标准元组类型是：
 $
   tau & ::= dots | Pi space R & quad & "– 类型" \
-  R & ::= epsilon | (tau; R) & quad & "– 行"
+  R & ::= epsilon.alt | (tau; R) & quad & "– 行"
 $
-记号 $(tau_1 times dots times tau_n)$ 是 $Pi space (tau_1; dots; tau_n; epsilon)$ 的语法糖。我们引入_行变量_并允许对它们进行_量化_：
+记号 $(tau_1 times dots times tau_n)$ 是 $Pi space (tau_1; dots; tau_n; epsilon.alt)$ 的语法糖。我们引入_行变量_并允许对它们进行_量化_：
 $
   tau & ::= dots | Pi space R | #bl($forall rho. tau$) | #bl($exists rho. tau$) & quad & "– 类型" \
-  R & ::= #bl($rho$) | epsilon | (tau; R) & quad & "– 行"
+  R & ::= #bl($rho$) | epsilon.alt | (tau; R) & quad & "– 行"
 $
 这使得可以对长度未知的元组的前几个字段进行推理。元组构造与析构的定型规则为：
 #rules(
   rule(name: "Tuple", $forall i in [1, n], quad Gamma tack M_i : tau_i$,
-    $Gamma tack (M_1, dots, M_n) : Pi space (tau_1; dots; tau_n; epsilon)$),
+    $Gamma tack (M_1, dots, M_n) : Pi space (tau_1; dots; tau_n; epsilon.alt)$),
   rule(name: "Proj", $Gamma tack M : Pi space (tau_1; dots; tau_i; #bl($R$))$,
     $Gamma tack sans("proj")_i thin M : tau_i$),
 )

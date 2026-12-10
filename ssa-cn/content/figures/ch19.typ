@@ -180,14 +180,14 @@
   cubic-arrow((338.0, 168.1), (355.3, 139.1), (355.3, 139.1), (248.3, 63.7), pen: 0.40pt, head: true)
   cubic-arrow((322.5, 168.5), (315.5, 160.2), (311.2, 155.9), (303.5, 149.4), pen: 0.40pt, head: true)
   bl(234.6, 14.5, text(size: 10.4pt, raw("ret")))  // F18
-  bl(234.4, 56.4, text(size: 9.2pt, "φ"))  // MathDesign
+  bl(234.4, 56.4, text(size: 9.2pt, "ϕ"))  // MathDesign
   bl(234.6, 99.8, text(size: 10.4pt, raw("ADD")))  // F18
   bl(234.6, 142.3, text(size: 10.4pt, raw("MUL")))  // F18
-  bl(291.1, 141.4, text(size: 9.2pt, "φ"))  // MathDesign
+  bl(291.1, 141.4, text(size: 9.2pt, "ϕ"))  // MathDesign
   bl(329.0, 182.4, text(size: 10.4pt, raw("CST:")))  // F18
   bl(342.4, 182.4, text(size: 9.2pt, "0"))  // Utopia-Reg
   bl(186.4, 184.8, text(size: 10.4pt, raw("LD")))  // F18
-  bl(146.1, 224.1, text(size: 9.2pt, "φ"))  // MathDesign
+  bl(146.1, 224.1, text(size: 9.2pt, "ϕ"))  // MathDesign
   bl(100.6, 266.3, text(size: 10.4pt, raw("VAR:")))  // F18
   bl(114.3, 266.3, text(size: 9.2pt, emph("p")))  // Utopia-Ita
   bl(188.9, 267.4, text(size: 10.4pt, raw("INC")))  // F18
@@ -207,7 +207,7 @@
     ln(13, 118.5, [}])
   }
   bl(282.8, 184.8, text(size: 10.4pt, raw("LD")))  // F18
-  bl(322.7, 224.1, text(size: 9.2pt, "φ"))  // MathDesign
+  bl(322.7, 224.1, text(size: 9.2pt, "ϕ"))  // MathDesign
   bl(277.4, 266.3, text(size: 10.4pt, raw("VAR:")))  // F18
   bl(290.7, 266.3, text(size: 9.2pt, emph("q")))  // Utopia-Ita
   bl(365.4, 267.4, text(size: 10.4pt, raw("INC")))  // F18

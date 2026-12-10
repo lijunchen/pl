@@ -562,36 +562,36 @@ VCGen 的可靠性定理是说：如果验证条件成立，并且 $"Dom"(M)$ �
 
 *5.4.3　定理〔VCGen 的可靠性〕*　设 $rho_1$ 是一个使 $models_M rho_1 "Pre"$ 成立的状态。若 $"Dom"(M) subset.eq "Addr"$ 且 $models_M "VC"$，则从 $(1, rho_1)$ 开始的执行要么能永远取得进展，要么一直进展到在状态 $rho$ 中到达一条返回指令，而这时 $models_M rho "Post"$。□
 
-我们对执行步数作归纳，证明要么我们已到达返回指令，要么还能进一步取得进展。与所有归纳证明一样，最微妙的问题是归纳假设的选择。非形式地说，我们的归纳假设是：对每个执行状态，都有一个“相应的”符号求值器状态。为了表达这种对应的概念，我们必须考虑具体执行状态 $rho$（把寄存器名映为值）与符号求值状态 $sigma$（把寄存器名映为使用表达式构造子和变量的符号表达式）之间的区别。为了在这两种状态概念之间架起桥梁，我们需要一个把出现在 $sigma$ 中的变量映为值的映射 $phi$。对于包含变量的符号表达式 $e$，我们写 $(phi thin e)$ 表示按 $phi$ 的规定替换 $e$ 中的变量并对结果求值所得的结果。相应地，我们写 $phi compose sigma$ 表示一个从寄存器名到值的映射，它把每个寄存器名 $r_i$ 映为值 $phi (sigma thin r_i)$。因此，$phi compose sigma$ 是一个具体执行状态。
+我们对执行步数作归纳，证明要么我们已到达返回指令，要么还能进一步取得进展。与所有归纳证明一样，最微妙的问题是归纳假设的选择。非形式地说，我们的归纳假设是：对每个执行状态，都有一个“相应的”符号求值器状态。为了表达这种对应的概念，我们必须考虑具体执行状态 $rho$（把寄存器名映为值）与符号求值状态 $sigma$（把寄存器名映为使用表达式构造子和变量的符号表达式）之间的区别。为了在这两种状态概念之间架起桥梁，我们需要一个把出现在 $sigma$ 中的变量映为值的映射 $phi.alt$。对于包含变量的符号表达式 $e$，我们写 $(phi.alt thin e)$ 表示按 $phi.alt$ 的规定替换 $e$ 中的变量并对结果求值所得的结果。相应地，我们写 $phi.alt compose sigma$ 表示一个从寄存器名到值的映射，它把每个寄存器名 $r_i$ 映为值 $phi.alt (sigma thin r_i)$。因此，$phi.alt compose sigma$ 是一个具体执行状态。
 
-我们在 $rho$ 与 $sigma$ 之间施加的主要关系是：存在一个映射 $phi$，使得 $rho = phi compose sigma$。完整的归纳假设把这些状态与程序计数器 $i$ 联系起来，定义如下：
+我们在 $rho$ 与 $sigma$ 之间施加的主要关系是：存在一个映射 $phi.alt$，使得 $rho = phi.alt compose sigma$。完整的归纳假设把这些状态与程序计数器 $i$ 联系起来，定义如下：
 
-$ "IH"(i, rho, sigma, phi) eq.def rho = phi compose sigma "且" models_M phi ("SE"(i, sigma)) $
+$ "IH"(i, rho, sigma, phi.alt) eq.def rho = phi.alt compose sigma "且" models_M phi.alt ("SE"(i, sigma)) $
 
 可靠性证明的核心是下面这条引理：
 
-*5.4.4　定理〔进展性〕*　设 $Pi$ 是一个程序，使得 $models_M "VC"$ 且 $"Dom"(M) subset.eq "Addr"$。对任何执行状态 $(i, rho)$ 以及使 $"IH"(i, rho, sigma, phi)$ 成立的 $sigma$ 和 $phi$，要么：
+*5.4.4　定理〔进展性〕*　设 $Pi$ 是一个程序，使得 $models_M "VC"$ 且 $"Dom"(M) subset.eq "Addr"$。对任何执行状态 $(i, rho)$ 以及使 $"IH"(i, rho, sigma, phi.alt)$ 成立的 $sigma$ 和 $phi.alt$，要么：
 
 - $Pi_i = "return"$，且 $models_M rho "Post"$；要么
-- 存在新的状态 $rho'$、$sigma'$ 和映射 $phi'$，使得 $(i, rho) arrow.r.squiggly (i', rho')$ 且 $"IH"(i', rho', sigma', phi')$。□
+- 存在新的状态 $rho'$、$sigma'$ 和映射 $phi.alt'$，使得 $(i, rho) arrow.r.squiggly (i', rho')$ 且 $"IH"(i', rho', sigma', phi.alt')$。□
 
-*证明*　证明对当前指令作情形分析。由于我们有 $models_M phi "SE"(i, sigma)$，我们知道 $"SE"(i, sigma)$ 有定义，因此程序计数器有效，并且 $Pi_i$ 是一条有效的指令。这里我们只给出最有意思的情形。
+*证明*　证明对当前指令作情形分析。由于我们有 $models_M phi.alt "SE"(i, sigma)$，我们知道 $"SE"(i, sigma)$ 有定义，因此程序计数器有效，并且 $Pi_i$ 是一条有效的指令。这里我们只给出最有意思的情形。
 
-*情形*　$Pi_i = "return"$。在这种情形中，$"SE"(i, sigma) = sigma "Post"$，由 $models_M phi "SE"(i, sigma)$ 以及 $rho = phi compose sigma$，我们可以推出 $models_M rho "Post"$。
+*情形*　$Pi_i = "return"$。在这种情形中，$"SE"(i, sigma) = sigma "Post"$，由 $models_M phi.alt "SE"(i, sigma)$ 以及 $rho = phi.alt compose sigma$，我们可以推出 $models_M rho "Post"$。
 
-*情形*　$Pi_i = "load" r_d "from" e$。在这种情形中，$"SE"(i, sigma) = addr (sigma thin e) and "SE"(i + 1, sigma[r_d <- sigma (sel rM e)])$。令 $sigma' = sigma[r_d <- sigma (sel rM e)]$，$rho' = rho[r_d <- rho (sel rM e)]$，$i' = i + 1$，$phi' = phi$。为了证明进展性，我们必须证明 $rho thin e in "Addr"$。归纳假设 $"IH"(i, rho, sigma, phi)$ 保证 $models_M (addr (phi (sigma thin e)))$，这又意味着 $(rho thin e) in "Dom"(M)$。由于我们要求内存定型只在有效地址上有定义，我们就得到了进展性条件。
+*情形*　$Pi_i = "load" r_d "from" e$。在这种情形中，$"SE"(i, sigma) = addr (sigma thin e) and "SE"(i + 1, sigma[r_d <- sigma (sel rM e)])$。令 $sigma' = sigma[r_d <- sigma (sel rM e)]$，$rho' = rho[r_d <- rho (sel rM e)]$，$i' = i + 1$，$phi.alt' = phi.alt$。为了证明进展性，我们必须证明 $rho thin e in "Addr"$。归纳假设 $"IH"(i, rho, sigma, phi.alt)$ 保证 $models_M (addr (phi.alt (sigma thin e)))$，这又意味着 $(rho thin e) in "Dom"(M)$。由于我们要求内存定型只在有效地址上有定义，我们就得到了进展性条件。
 
-接下来，我们必须证明归纳假设得以保持。这一证明中唯一有意思的部分是 $phi' compose sigma' = rho'$，这又要求证明 $phi (sigma (sel rM e)) = rho (sel rM e)$。这由 $phi compose sigma = rho$ 得出。
+接下来，我们必须证明归纳假设得以保持。这一证明中唯一有意思的部分是 $phi.alt' compose sigma' = rho'$，这又要求证明 $phi.alt (sigma (sel rM e)) = rho (sel rM e)$。这由 $phi.alt compose sigma = rho$ 得出。
 
-*情形*　$Pi_i = "INV" I$。在这种情形中，$"SE"(i, sigma) = sigma I$。我们知道 $models_M phi (sigma I)$，因而 $models_M rho I$。对于不变式指令，执行总能取得进展，我们必须选择 $i' = i + 1$ 和 $rho' = rho$。我们知道 $models_M "VC"$，因而
+*情形*　$Pi_i = "INV" I$。在这种情形中，$"SE"(i, sigma) = sigma I$。我们知道 $models_M phi.alt (sigma I)$，因而 $models_M rho I$。对于不变式指令，执行总能取得进展，我们必须选择 $i' = i + 1$ 和 $rho' = rho$。我们知道 $models_M "VC"$，因而
 
 $ models_M forall x_1 . dots forall x_n . sigma_0 I => "SE"(i + 1, sigma_0) $
 
-其中 $sigma_0 = {r_1 = x_1, dots, r_n = x_n}$。我们选择 $sigma' = sigma_0$，并如下选择 $phi'$：
+其中 $sigma_0 = {r_1 = x_1, dots, r_n = x_n}$。我们选择 $sigma' = sigma_0$，并如下选择 $phi.alt'$：
 
-$ phi' = {x_1 = rho thin r_1, dots, x_n = rho thin r_n} $
+$ phi.alt' = {x_1 = rho thin r_1, dots, x_n = rho thin r_n} $
 
-这保证了 $rho = phi' compose sigma'$，也保证了 $models_M phi' "SE"(i + 1, sigma')$，从而完成了证明的这一情形。□
+这保证了 $rho = phi.alt' compose sigma'$，也保证了 $models_M phi.alt' "SE"(i + 1, sigma')$，从而完成了证明的这一情形。□
 
 *5.4.5　习题〔推荐，★，↛〕*　通过证明其余情形（赋值、条件分支和内存写入）来完成定理 5.4.4 的证明。□
 

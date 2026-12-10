@@ -112,7 +112,7 @@ ILOC 中的第一大类操作是基本计算操作集合。ILOC 为这些操作�
 
 == A.4　数据传送操作
 
-ILOC 中的第二大类操作允许编译器或汇编级程序员指定数据传送。本节还包含两类专用操作：条件传送操作，以及 $phi$ 函数（参见第 4.6.2 节）的表示形式。
+ILOC 中的第二大类操作允许编译器或汇编级程序员指定数据传送。本节还包含两类专用操作：条件传送操作，以及 $phi.alt$ 函数（参见第 4.6.2 节）的表示形式。
 
 ==== 内存操作
 
@@ -182,13 +182,13 @@ ILOC 没有立即数存储操作。
   [`c_c2c`], [$r_b, r_1, r_2$], [$r_3$], [$r_1 arrow.r.double r_3$，#it[若] $r_b = mono("true")$ \ $r_2 arrow.r.double r_3$，#it[否则]],
 )
 
-==== 表示 $phi$ 函数
+==== 表示 $phi.alt$ 函数
 
-当编译器构建 SSA 形式时，必须对 $phi$ 函数进行表示。在 ILOC 中，表示 $phi$ 函数的自然方式就是将其写作一条 ILOC 操作：
+当编译器构建 SSA 形式时，必须对 $phi.alt$ 函数进行表示。在 ILOC 中，表示 $phi.alt$ 函数的自然方式就是将其写作一条 ILOC 操作：
 
-#align(center)[`phi` $r_i, r_j, r_k arrow.r.double r_m$]
+#align(center)[`phi.alt` $r_i, r_j, r_k arrow.r.double r_m$]
 
-用以表示 $phi$ 函数 $r_m arrow.l phi(r_i, r_j, r_k)$。由于 SSA 形式的本质，`phi` 操作可以接收任意数量的源操作数，但它总是只定义单个目标寄存器。以这种方式表示 $phi$ 函数，会在 IR 的实现中引发若干有趣的工程问题。
+用以表示 $phi.alt$ 函数 $r_m arrow.l phi.alt(r_i, r_j, r_k)$。由于 SSA 形式的本质，`phi.alt` 操作可以接收任意数量的源操作数，但它总是只定义单个目标寄存器。以这种方式表示 $phi.alt$ 函数，会在 IR 的实现中引发若干有趣的工程问题。
 
 == A.5　控制流操作
 
@@ -262,7 +262,7 @@ ILOC 支持两种分支模型。图 A.1(a) 所示的标准 ILOC 模型使用一�
 
 这一记法表明：如果 $r_p$ 包含值 `true`，则 $r_3$ 接收 $r_1$ 与 $r_2$ 的值之和；如果 $r_p$ 不包含 `true`，则 $r_3$ 保持不变。
 
-从原则上讲，任何 ILOC 操作都可以带有谓词。但在实践中，对某些操作（例如 `phi` 或 `jump`）施加谓词并无意义。（带谓词的 `jump` 无非就是一条假路径指向紧邻下一条操作的 `cbr`。）
+从原则上讲，任何 ILOC 操作都可以带有谓词。但在实践中，对某些操作（例如 `phi.alt` 或 `jump`）施加谓词并无意义。（带谓词的 `jump` 无非就是一条假路径指向紧邻下一条操作的 `cbr`。）
 
 #eac-fig("A.1", [条件分支语法。], [
   #figs.app-a-cond-table(
@@ -347,7 +347,7 @@ ILOC 支持两种分支模型。图 A.1(a) 所示的标准 ILOC 模型使用一�
   [`c2i`], [$r_1$], [$r_2$], [#it[将字符转换为整数]],
   [`i2c`], [$r_1$], [$r_2$], [#it[将整数转换为字符]],
   table.hline(stroke: 0.5pt),
-  [`phi`], [$r_1, r_2, r_3$], [$r_4$], [$phi(r_1, r_2, r_3) arrow.r.double r_4$ \ #it[可带任意数量的源操作数]],
+  [`phi.alt`], [$r_1, r_2, r_3$], [$r_4$], [$phi.alt(r_1, r_2, r_3) arrow.r.double r_4$ \ #it[可带任意数量的源操作数]],
   table.hline(stroke: 0.5pt),
   [`c_i2i`], [$r_b, r_1, r_2$], [$r_3$], [$r_1 arrow.r.double r_3$，#it[若] $r_b = mono("true")$ \ $r_2 arrow.r.double r_3$，#it[否则]],
   [`c_c2c`], [$r_b, r_1, r_2$], [$r_3$], [$r_1 arrow.r.double r_3$，#it[若] $r_b = mono("true")$ \ $r_2 arrow.r.double r_3$，#it[否则]],

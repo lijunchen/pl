@@ -621,7 +621,7 @@
   ))
 }
 
-// SSA 图中由 φ 顶部连向 + 底部的弧形回边。
+// SSA 图中由 ϕ 顶部连向 + 底部的弧形回边。
 // side = -1 表示向左侧绕行，side = 1 表示向右侧绕行。
 #let _ch10-p3-loop-arc(cx, y-phi, y-plus, r: 11, side: -1, span: 29, pen: 0.6pt, size: 3.8) = {
   let p-top = (cx + side * r * 0.42, y-phi - r * 0.91)
@@ -676,7 +676,7 @@
   let n-plus = (cx, y-plus, 2 * r, 2 * r)
 
   _ch10-p3-draw-circle(n-init, init-body)
-  _ch10-p3-draw-circle(n-phi, [$phi$])
+  _ch10-p3-draw-circle(n-phi, [$phi.alt$])
   _ch10-p3-draw-circle(n-inc, inc-body)
   _ch10-p3-draw-circle(n-plus, [`+`])
 
@@ -710,7 +710,7 @@
   let ni-inc1 = (82, 178, d, d)
   let ni-plus = (52, 214, d, d)
   _ch10-p3-draw-circle(ni-init, [`1`])
-  _ch10-p3-draw-circle(ni-phi, [$phi$])
+  _ch10-p3-draw-circle(ni-phi, [$phi.alt$])
   _ch10-p3-draw-circle(ni-inc1, [`1`])
   _ch10-p3-draw-circle(ni-plus, [`+`])
   label(70, 38, text(size: 7.8pt)[$r_(i_0)$])
@@ -757,7 +757,7 @@
   let ns-phi = (206, 62, d, d)
   let ns-plus = (206, 214, d, d)
   _ch10-p3-draw-circle(ns-init, [`0`])
-  _ch10-p3-draw-circle(ns-phi, [$phi$])
+  _ch10-p3-draw-circle(ns-phi, [$phi.alt$])
   _ch10-p3-draw-circle(ns-plus, [`+`])
   label(188, 38, text(size: 7.8pt)[$r_(s_0)$])
   label(188, 76, text(size: 7.8pt)[$r_(s_1)$])
@@ -825,7 +825,7 @@
   let n4-copy = (x4 + 30, y-copy, 32, 16)
   let nload = (392, 144, 32, 16)
   _ch10-p3-draw-circle(n5-init, [`0`])
-  _ch10-p3-draw-circle(n5-phi, [$phi$])
+  _ch10-p3-draw-circle(n5-phi, [$phi.alt$])
   _ch10-p3-draw-circle(n5-plus, [`+`])
   _ch10-p3-draw-pill(nload, _ch10-p3-tm("load"))
   label(x5 - 16, 59, text(size: 7.8pt)[$r_(s_0)$])
@@ -887,7 +887,7 @@
   let n4-copy = (x4 + 30, y-copy, 32, 16)
   let nload = (394, 126, 32, 16)
   _ch10-p3-draw-circle(n5-init, [`0`])
-  _ch10-p3-draw-circle(n5-phi, [$phi$])
+  _ch10-p3-draw-circle(n5-phi, [$phi.alt$])
   _ch10-p3-draw-circle(n5-plus, [`+`])
   _ch10-p3-draw-pill(nload, _ch10-p3-tm("load"))
   label(x5 - 16, 41, text(size: 7.8pt)[$r_(s_0)$])

@@ -438,7 +438,7 @@ foo: {sp : uptr(int), r1 : code{...}}
 #rule-figure("4-6", [TAL-1 的类型], [])[
 #grammar(
   ($tau$, [操作数类型：], (($dots.c$, [同 TAL-0]), ($ptr(sigma)$, [共享数据指针]), ($uptr(sigma)$, [唯一数据指针]), ($forall rho . tau$, [对分配类型的量化]))),
-  ($sigma$, [分配类型：], (($epsilon$, [空]), ($tau$, [值类型]), ($sigma_1, sigma_2$, [相邻]), ($rho$, [分配类型变量]))),
+  ($sigma$, [分配类型：], (($epsilon.alt$, [空]), ($tau$, [值类型]), ($sigma_1, sigma_2$, [相邻]), ($rho$, [分配类型变量]))),
 )
 ]
 
@@ -451,9 +451,9 @@ $ (Psi; Gamma tack h : sigma) / (Psi; Gamma tack uptr(h) : uptr(sigma)) quad ("S
 
 图 4-6 给出了一组用于对 TAL-1 的值分类的新类型。$tau$ 类型用于对值和操作数分类，而 $sigma$ 类型用于对在堆上分配的数据分类。我们添加了三种新的操作数类型，分别对应于共享指针（$ptr(sigma)$）、唯一指针（$uptr(sigma)$）以及对分配类型的多态（$forall rho . tau$）。
 
-分配类型（$sigma$）由操作数类型的序列构成。语法支持嵌套结构（即树），但我们隐式地把相邻关系当作以 $epsilon$ 为单位元的结合运算。因此，例如：
+分配类型（$sigma$）由操作数类型的序列构成。语法支持嵌套结构（即树），但我们隐式地把相邻关系当作以 $epsilon.alt$ 为单位元的结合运算。因此，例如：
 
-$ ptr(int, (rho, (int, epsilon))) = ptr((int, rho), int) $
+$ ptr(int, (rho, (int, epsilon.alt))) = ptr((int, rho), int) $
 
 分配类型还支持变量（$rho$），它们对于抽象一块内存很有用。也就是说，$alpha$ 可以用来抽象单个字长的类型，而 $rho$ 可以用来抽象任意大小的类型。我们将会看到，对分配类型的多态是高效支持过程的关键。
 
@@ -476,7 +476,7 @@ $ (Psi; Gamma tack sp : uptr(sigma) quad n >= 0) / (Psi tack salloc n : Gamma ->
 $ (Psi; Gamma tack sp : uptr(tau_1, dots, tau_n, sigma)) / (Psi tack sfree n : Gamma -> Gamma[sp : uptr(sigma)]) quad ("S-Sfree") $
 ]
 
-salloc 和 sfree 的规则是直截了当的。对于 $sfree n$，我们检查栈上至少有 $n$ 个值，以避免下溢。注意，这条规则不允许消去分配类型变量（$rho$），这反映了一般而言我们不知道 $rho$ 占用了多少个字这一事实。例如，$rho$ 可能被实例化为 $epsilon$，这时就一个值也没有。对装入和存储也有类似的限制——我们至少必须知道直到所投影或存储的那个字分量为止的各部分的大小。
+salloc 和 sfree 的规则是直截了当的。对于 $sfree n$，我们检查栈上至少有 $n$ 个值，以避免下溢。注意，这条规则不允许消去分配类型变量（$rho$），这反映了一般而言我们不知道 $rho$ 占用了多少个字这一事实。例如，$rho$ 可能被实例化为 $epsilon.alt$，这时就一个值也没有。对装入和存储也有类似的限制——我们至少必须知道直到所投影或存储的那个字分量为止的各部分的大小。
 
 为了防止机器卡住，salloc 理想情况下应当检查向栈中添加 $n$ 个字是否会超过 MAXSTACK。但可惜，我们并不总能确定栈的当前长度。特别地，如果栈的类型包含一个分配类型变量 $rho$，我们就有麻烦了。绕过这个问题的一种办法是修改抽象机，通过定义一个迁移（例如跳转到一个预定义的标签），使它在溢出时不会卡住。这对应于由非法访问引起的机器陷阱。
 

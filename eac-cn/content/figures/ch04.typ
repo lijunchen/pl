@@ -528,7 +528,7 @@
   arrow((85, 18), (108, 37), pen: 0.6pt, size: 3.6)
 })
 
-// 4.6.2 节边注图（PDF p. 222 / 原书 p. 196）：case 语句末尾的 φ 函数
+// 4.6.2 节边注图（PDF p. 222 / 原书 p. 196）：case 语句末尾的 ϕ 函数
 #let ch04-p2-mfig-p222 = diagram(196, 94, width: 78%, {
   label(98, 12, text(size: 8.4pt)[基于 $y_0$ 的 `switch`])
 
@@ -537,7 +537,7 @@
   label(122, 46, text(size: 8.5pt)[$x_3 std.sym.arrow.l$])
   label(170, 46, text(size: 8.5pt)[$x_4 std.sym.arrow.l$])
 
-  label(98, 82, text(size: 8.5pt)[$x_5 std.sym.arrow.l phi(x_1, x_2, x_3, x_4)$])
+  label(98, 82, text(size: 8.5pt)[$x_5 std.sym.arrow.l phi.alt(x_1, x_2, x_3, x_4)$])
 
   arrow((84, 21), (30, 38), pen: 0.6pt, size: 3.5)
   arrow((94, 21), (76, 38), pen: 0.6pt, size: 3.5)

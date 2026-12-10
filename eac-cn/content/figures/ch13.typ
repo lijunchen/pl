@@ -549,7 +549,7 @@
     code-r([#ssa("d", "1") ← #ssa("c", "0")]),
   ))
   _ch13-p2-code-block(ax, 150, 96, 44, [$B_3$], (
-    code-r([#ssa("d", "2") ← $phi$(#ssa("d", "0"), #ssa("d", "1"))]),
+    code-r([#ssa("d", "2") ← $phi.alt$(#ssa("d", "0"), #ssa("d", "1"))]),
     code-r([#dots ← #ssa("a", "0")]),
     code-r([#dots ← #ssa("d", "2")]),
   ))

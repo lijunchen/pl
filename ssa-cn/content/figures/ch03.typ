@@ -45,8 +45,8 @@
 #let fig-3-2 = running(
   bx(111.9, 15.7, 47.8, 13.9), bx(104.9, 52.6, 62.0, 13.9), bx(85.0, 89.5, 42.2, 20.8),
   bx(144.6, 89.5, 42.2, 32.1), bx(104.9, 133.4, 62.0, 23.2), bx(104.9, 179.7, 62.0, 33.3),
-  (A: align(center, $x <- phi(x, x)$), B: lines($y <- 0$, $x <- 0$), C: lines($"tmp" <- x$, $x <- y$, $y <- "tmp"$),
-   D: lines($x <- phi(x, x)$, $x <- f(x, y)$), E: lines(h(0.8em) + $x <- phi(x, x)$, [], h(2.6em) + $"ret" x$)),
+  (A: align(center, $x <- phi.alt(x, x)$), B: lines($y <- 0$, $x <- 0$), C: lines($"tmp" <- x$, $x <- y$, $y <- "tmp"$),
+   D: lines($x <- phi.alt(x, x)$, $x <- f(x, y)$), E: lines(h(0.8em) + $x <- phi.alt(x, x)$, [], h(2.6em) + $"ret" x$)),
   217,
   names: (r: (121.2, 10), A: (123.3, 47), B: (90, 84), C: (187.4, 84), D: (110, 128), E: (113.7, 173)),
 )
@@ -54,11 +54,11 @@
 #let fig-3-4-cfg = running(
   bx(54.5, 9.5, 47.8, 13.9), bx(47.4, 46.4, 62.0, 23.2), bx(27.5, 92.7, 42.2, 22.3),
   bx(87.1, 92.7, 42.2, 33.1), bx(47.4, 138.1, 62.0, 33.2), bx(47.4, 194.3, 62.0, 41.6),
-  (A: lines($x_1 <- phi(x_5, bot)$, $y_1 <- phi(y_4, bot)$),
+  (A: lines($x_1 <- phi.alt(x_5, bot)$, $y_1 <- phi.alt(y_4, bot)$),
    B: lines($y_2 <- 0$, $x_2 <- 0$),
    C: lines($"tmp" <- x_1$, $x_3 <- y_1$, $y_3 <- "tmp"$),
-   D: lines($x_4 <- phi(x_2, x_3)$, $y_4 <- phi(y_2, y_3)$, $x_5 <- f(x_4, y_4)$),
-   E: lines($x_6 <- phi(x_5, x_3)$, $y_5 <- phi(y_4, y_3)$, h(2.2em) + $"ret" x_6$)),
+   D: lines($x_4 <- phi.alt(x_2, x_3)$, $y_4 <- phi.alt(y_2, y_3)$, $x_5 <- f(x_4, y_4)$),
+   E: lines($x_6 <- phi.alt(x_5, x_3)$, $y_5 <- phi.alt(y_4, y_3)$, h(2.2em) + $"ret" x_6$)),
   245,
   names: (r: (63.8, 3.8), A: (61.2, 40.8), B: (31.8, 87), C: (130.5, 87), D: (41.2, 134.8), E: (52.1, 188.7)),
   loop-x: 10.4, right-x: 115, w: 140,
@@ -71,7 +71,7 @@
 // 图 3.3：示例 CFG 及其 DJ 图、DF 图和 DF⁺ 图。
 #let fig-3-3 = fig(330, 128, {
   let (ox, oy) = (4, 6)
-  // (a) CFG：扁圆角框，粗框表示需插入 $phi$ 函数的基本块。
+  // (a) CFG：扁圆角框，粗框表示需插入 $phi.alt$ 函数的基本块。
   let pill(x, y, thick: false, body: []) = bb(bx(x + ox, y + oy, 28.7, 8.3), text(size: 7pt, body), radius: 4pt, pen: if thick { 1.5pt } else { 0.6pt }, inset: 2pt)
   pill(1.2, 5.4)
   pill(31.9, 20.7)
@@ -142,8 +142,8 @@
   let S(x1, y1, x2, y2) = sa(x1, y1, x2, y2, ox: ox, oy: oy)
   B(68.4, 1.5, 47.7, 17.4, $a_j <- dots$)
   B(212.2, 1.5, 47.7, 17.4, $a_j <- dots$)
-  B(45.0, 43.1, 94.5, 20.2, $a_i <- phi(dots, a_j, a_i)$)
-  B(196.6, 43.1, 79.1, 20.2, $a_i <- phi(dots, a_j)$)
+  B(45.0, 43.1, 94.5, 20.2, $a_i <- phi.alt(dots, a_j, a_i)$)
+  B(196.6, 43.1, 79.1, 20.2, $a_i <- phi.alt(dots, a_j)$)
   S(44.5, 31.8, 56.6, 43.8)
   S(92.2, 19.1, 92.2, 39.9)
   S(85.5, 63.4, 74.0, 80.8)
@@ -154,7 +154,7 @@
   wavy(169.6 + ox, 52 + oy, $T 1(a_i)$)
   B(72.3, 125.0, 47.7, 17.4, $a_j <- dots$)
   B(199.6, 125.0, 47.7, 17.4, $a_j <- dots$)
-  B(48.4, 166.6, 95.5, 20.2, $a_i <- phi(a_j, dots, a_j)$)
+  B(48.4, 166.6, 95.5, 20.2, $a_i <- phi.alt(a_j, dots, a_j)$)
   B(46.0, 207.9, 45.4, 15.6, $dots <- a_i$)
   B(100.9, 207.9, 45.4, 15.6, $dots <- a_i$)
   B(172.9, 207.9, 46.4, 17.4, $dots <- a_j$)

@@ -52,13 +52,13 @@
   let lb(x, y, body) = label(x, y, small(body))
   bb(bx(49 + ox, 27.6 + oy, 45.7, 12.7), m($v <- dots$), inset: 2pt)
   lb(43 + ox, 34 + oy, [1])
-  bb(bx(49 + ox, 50 + oy, 45.7, 12.7), m($v <- phi(dots)$), inset: 2pt)
+  bb(bx(49 + ox, 50 + oy, 45.7, 12.7), m($v <- phi.alt(dots)$), inset: 2pt)
   lb(43 + ox, 56.4 + oy, [2])
   bb(bx(49 + ox, 72.3 + oy, 45.7, 12.7), m($v <- dots$), inset: 2pt)
   lb(43 + ox, 78.7 + oy, [3])
   bb(bx(111.9 + ox, 50 + oy, 28.7, 12.7), m($dots <- v$), inset: 2pt)
   lb(113.9 + ox, 45.6 + oy, [11])
-  for (y, n, body) in ((94.7, "4", $v <- dots$), (117, "5", $v <- phi(dots)$), (139.4, "6", $v <- phi(dots)$), (161.7, "7", $v <- v + 1$)) {
+  for (y, n, body) in ((94.7, "4", $v <- dots$), (117, "5", $v <- phi.alt(dots)$), (139.4, "6", $v <- phi.alt(dots)$), (161.7, "7", $v <- v + 1$)) {
     bb(bx(11.5 + ox, y + oy, 45.7, 12.7), m(body), inset: 2pt)
     lb(5.5 + ox, y + 6.4 + oy, n)
   }

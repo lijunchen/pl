@@ -284,7 +284,7 @@
   label(120, 12, text(size: 8.5pt)[$a_1 std.sym.arrow.l dots.h$])
   arrow((44, 19), (74, 34), pen: 0.6pt, size: 3.4)
   arrow((116, 19), (86, 34), pen: 0.6pt, size: 3.4)
-  label(80, 44, text(size: 8.5pt)[$a_2 std.sym.arrow.l phi(a_0, a_1)$])
+  label(80, 44, text(size: 8.5pt)[$a_2 std.sym.arrow.l phi.alt(a_0, a_1)$])
   label(80, 58, text(size: 8.5pt)[$std.sym.arrow.l a_2 times b_0$])
 })
 
@@ -357,7 +357,7 @@
   segment((412, 69), (382, 91), pen: 0.65pt)
   // x_3 汇合点
   segment((382, 91), (382, 96), pen: 0.65pt)
-  code(382, 103, [$x_3 std.sym.arrow.l phi(x_2, x_0)$])
+  code(382, 103, [$x_3 std.sym.arrow.l phi.alt(x_2, x_0)$])
   segment((382, 110), (382, 116), pen: 0.65pt)
   // 内部菱形 2
   segment((382, 116), (352, 129), pen: 0.65pt)
@@ -367,14 +367,14 @@
   segment((412, 137), (382, 158), pen: 0.65pt)
   // x_5 与 z_1 块
   segment((382, 158), (382, 162), pen: 0.65pt)
-  code(382, 169, [$x_5 std.sym.arrow.l phi(x_4, x_3)$])
+  code(382, 169, [$x_5 std.sym.arrow.l phi.alt(x_4, x_3)$])
   code(382, 180, [$z_1 std.sym.arrow.l x_5 times q_0$])
   segment((382, 187), (382, 191), pen: 0.65pt)
   segment((382, 191), (342, 201), pen: 0.65pt)
   // 底部块
   segment((342, 201), (342, 205), pen: 0.65pt)
-  code(342, 212, [$x_6 std.sym.arrow.l phi(x_1, x_5)$])
-  code(342, 223, [$z_2 std.sym.arrow.l phi(z_0, z_1)$])
+  code(342, 212, [$x_6 std.sym.arrow.l phi.alt(x_1, x_5)$])
+  code(342, 223, [$z_2 std.sym.arrow.l phi.alt(z_0, z_1)$])
   code(342, 234, [$s_0 std.sym.arrow.l w_0 - x_6$])
   cap(342, 251, [(b) 将 $x$ 与 $z$ 转换为 SSA 形式])
 })
@@ -561,17 +561,17 @@
 })
 
 // ---------------------------------------------------------------------------
-// 图 9.13：插入 φ 函数后的示例代码（PDF p. 504 / 原书 p. 478）
+// 图 9.13：插入 ϕ 函数后的示例代码（PDF p. 504 / 原书 p. 478）
 // ---------------------------------------------------------------------------
 #let ch09-p2-fig-9-13 = diagram(258, 434, width: 62%, {
   let blocks = (
     ("0", 76, 6, 64, 20, ([$i std.sym.arrow.l 1$],)),
     ("1", 76, 44, 64, 88, (
-      [$a std.sym.arrow.l phi(a, a)$],
-      [$b std.sym.arrow.l phi(b, b)$],
-      [$c std.sym.arrow.l phi(c, c)$],
-      [$d std.sym.arrow.l phi(d, d)$],
-      [$i std.sym.arrow.l phi(i, i)$],
+      [$a std.sym.arrow.l phi.alt(a, a)$],
+      [$b std.sym.arrow.l phi.alt(b, b)$],
+      [$c std.sym.arrow.l phi.alt(c, c)$],
+      [$d std.sym.arrow.l phi.alt(d, d)$],
+      [$i std.sym.arrow.l phi.alt(i, i)$],
       [$a std.sym.arrow.l dots.h$],
       [$c std.sym.arrow.l dots.h$],
     )),
@@ -580,15 +580,15 @@
     ("6", 88, 200, 56, 20, ([$d std.sym.arrow.l dots.h$],)),
     ("8", 166, 200, 56, 20, ([$c std.sym.arrow.l dots.h$],)),
     ("7", 126, 236, 64, 44, (
-      [$c std.sym.arrow.l phi(c, c)$],
-      [$d std.sym.arrow.l phi(d, d)$],
+      [$c std.sym.arrow.l phi.alt(c, c)$],
+      [$d std.sym.arrow.l phi.alt(d, d)$],
       [$b std.sym.arrow.l dots.h$],
     )),
     ("3", 74, 298, 70, 88, (
-      [$a std.sym.arrow.l phi(a, a)$],
-      [$b std.sym.arrow.l phi(b, b)$],
-      [$c std.sym.arrow.l phi(c, c)$],
-      [$d std.sym.arrow.l phi(d, d)$],
+      [$a std.sym.arrow.l phi.alt(a, a)$],
+      [$b std.sym.arrow.l phi.alt(b, b)$],
+      [$c std.sym.arrow.l phi.alt(c, c)$],
+      [$d std.sym.arrow.l phi.alt(d, d)$],
       [$y std.sym.arrow.l a + b$],
       [$z std.sym.arrow.l c + d$],
       [$i std.sym.arrow.l i + 1$],
@@ -842,11 +842,11 @@
   ), lhs-x: 34)
 
   _ch09-p3-cfg-box(100, 38, 88, 86, [$B_1:$], (
-    ([$a_1$], [$phi(a_0, a_3)$]),
-    ([$b_1$], [$phi(b_0, b_3)$]),
-    ([$c_1$], [$phi(c_0, c_4)$]),
-    ([$d_1$], [$phi(d_0, d_3)$]),
-    ([$i_1$], [$phi(i_0, i_2)$]),
+    ([$a_1$], [$phi.alt(a_0, a_3)$]),
+    ([$b_1$], [$phi.alt(b_0, b_3)$]),
+    ([$c_1$], [$phi.alt(c_0, c_4)$]),
+    ([$d_1$], [$phi.alt(d_0, d_3)$]),
+    ([$i_1$], [$phi.alt(i_0, i_2)$]),
     ([$a_2$], [$dots.h$]),
     ([$c_2$], [$dots.h$]),
   ), lhs-x: 28)
@@ -871,16 +871,16 @@
   ), lhs-x: 28)
 
   _ch09-p3-cfg-box(164, 224, 86, 42, [$B_7:$], (
-    ([$c_5$], [$phi(c_2, c_6)$]),
-    ([$d_6$], [$phi(d_5, d_4)$]),
+    ([$c_5$], [$phi.alt(c_2, c_6)$]),
+    ([$d_6$], [$phi.alt(d_5, d_4)$]),
     ([$b_4$], [$dots.h$]),
   ), lhs-x: 28)
 
   _ch09-p3-cfg-box(100, 286, 88, 86, [$B_3:$], (
-    ([$a_3$], [$phi(a_2, a_4)$]),
-    ([$b_3$], [$phi(b_2, b_4)$]),
-    ([$c_4$], [$phi(c_3, c_5)$]),
-    ([$d_3$], [$phi(d_2, d_6)$]),
+    ([$a_3$], [$phi.alt(a_2, a_4)$]),
+    ([$b_3$], [$phi.alt(b_2, b_4)$]),
+    ([$c_4$], [$phi.alt(c_3, c_5)$]),
+    ([$d_3$], [$phi.alt(d_2, d_6)$]),
     ([$y$], [$a_3 + b_3$]),
     ([$z$], [$c_4 + d_3$]),
     ([$i_2$], [$i_1 + 1$]),
@@ -916,7 +916,7 @@
   label(118, 12, text(size: 7.8pt)[$a_1 std.sym.arrow.l dots.h$])
   arrow((42, 20), (76, 36), pen: 0.6pt, size: 3.4)
   arrow((118, 20), (84, 36), pen: 0.6pt, size: 3.4)
-  label(80, 44, text(size: 7.8pt)[$a_2 std.sym.arrow.l phi(a_0, a_1)$])
+  label(80, 44, text(size: 7.8pt)[$a_2 std.sym.arrow.l phi.alt(a_0, a_1)$])
   label(82, 56, text(size: 7.8pt)[$std.sym.arrow.l a_2 times b$])
   label(80, 72, _ch09-p3-zh("SSA 形式的代码"))
 
@@ -945,11 +945,11 @@
   ), lhs-x: 32)
 
   _ch09-p3-cfg-box(100, 96, 88, 86, [$B_1:$], (
-    ([$a_1$], [$phi(a_0, a_3)$]),
-    ([$b_1$], [$phi(b_0, b_3)$]),
-    ([$c_1$], [$phi(c_0, c_4)$]),
-    ([$d_1$], [$phi(d_0, d_3)$]),
-    ([$i_1$], [$phi(i_0, i_2)$]),
+    ([$a_1$], [$phi.alt(a_0, a_3)$]),
+    ([$b_1$], [$phi.alt(b_0, b_3)$]),
+    ([$c_1$], [$phi.alt(c_0, c_4)$]),
+    ([$d_1$], [$phi.alt(d_0, d_3)$]),
+    ([$i_1$], [$phi.alt(i_0, i_2)$]),
     ([$a_2$], [$dots.h$]),
     ([$c_2$], [$dots.h$]),
   ), lhs-x: 28)
@@ -990,8 +990,8 @@
   ), lhs-x: 28)
 
   _ch09-p3-cfg-box(168, 300, 88, 86, [$B_7:$], (
-    ([$c_5$], [$phi(c_2, c_6)$]),
-    ([$d_6$], [$phi(d_5, d_4)$]),
+    ([$c_5$], [$phi.alt(c_2, c_6)$]),
+    ([$d_6$], [$phi.alt(d_5, d_4)$]),
     ([$b_4$], [$dots.h$]),
     ([$a_3$], [$a_4$]),
     ([$b_3$], [$b_4$]),
@@ -1000,10 +1000,10 @@
   ), lhs-x: 28)
 
   _ch09-p3-cfg-box(100, 412, 88, 86, [$B_3:$], (
-    ([$a_3$], [$phi(a_2, a_4)$]),
-    ([$b_3$], [$phi(b_2, b_4)$]),
-    ([$c_4$], [$phi(c_3, c_5)$]),
-    ([$d_3$], [$phi(d_2, d_6)$]),
+    ([$a_3$], [$phi.alt(a_2, a_4)$]),
+    ([$b_3$], [$phi.alt(b_2, b_4)$]),
+    ([$c_4$], [$phi.alt(c_3, c_5)$]),
+    ([$d_3$], [$phi.alt(d_2, d_6)$]),
     ([$dots.h$], [$a_3 + b_3$]),
     ([$dots.h$], [$c_4 + d_3$]),
     ([$i_2$], [$i_1 + 1$]),
@@ -1116,13 +1116,13 @@
   )
   _ch09-p3-loop-panel(c2, 4,
     (([$i_0$], al, [$1$]),),
-    (([$i_1$], al, [$phi(i_0, i_2)$]), ([$y_0$], al, [$i_1$]), ([$i_2$], al, [$i_1 + 1$])),
+    (([$i_1$], al, [$phi.alt(i_0, i_2)$]), ([$y_0$], al, [$i_1$]), ([$i_2$], al, [$i_1 + 1$])),
     (([$z_0$], al, [$y_0 + dots.h$]),),
     [(b) 剪枝 SSA 形式], spine-dx: 28, loop-w: 58, cap-y: 118,
   )
   _ch09-p3-loop-panel(c3, 4,
     (([$i_0$], al, [$1$]),),
-    (([$i_1$], al, [$phi(i_0, i_2)$]), ([$i_2$], al, [$i_1 + 1$])),
+    (([$i_1$], al, [$phi.alt(i_0, i_2)$]), ([$i_2$], al, [$i_1 + 1$])),
     (([$z_0$], al, [$i_1 + dots.h$]),),
     [(c) 复制折叠之后], spine-dx: 28, loop-w: 58, cap-y: 118,
   )
@@ -1167,13 +1167,13 @@
   )
   _ch09-p3-loop-panel(c2, 2,
     (([$x_0$], al, [$dots.h$]), ([$y_0$], al, [$dots.h$])),
-    (([$x_1$], al, [$phi(x_0, x_2)$]), ([$y_1$], al, [$phi(y_0, y_2)$]), ([$t_0$], al, [$x_1$]), ([$x_2$], al, [$y_1$]), ([$y_2$], al, [$t_0$])),
+    (([$x_1$], al, [$phi.alt(x_0, x_2)$]), ([$y_1$], al, [$phi.alt(y_0, y_2)$]), ([$t_0$], al, [$x_1$]), ([$x_2$], al, [$y_1$]), ([$y_2$], al, [$t_0$])),
     (),
     [(b) 剪枝 SSA 形式], spine-dx: 28, loop-w: 62, cap-y: 146, cap-dx: 50,
   )
   _ch09-p3-loop-panel(c3, 30,
     (([$x_0$], al, [$dots.h$]), ([$y_0$], al, [$dots.h$])),
-    (([$x_1$], al, [$phi(x_0, y_1)$]), ([$y_1$], al, [$phi(y_0, x_1)$])),
+    (([$x_1$], al, [$phi.alt(x_0, y_1)$]), ([$y_1$], al, [$phi.alt(y_0, x_1)$])),
     (),
     [(c) 复制折叠之后], spine-dx: 28, loop-w: 62, cap-y: 146, cap-dx: 50,
   )
@@ -1233,19 +1233,19 @@
   )
   _ch09-p3-loop-panel(c2, 62,
     (([$x_0$], al, [$dots.h$]), ([$y_0$], al, [$dots.h$])),
-    (([$x_1$], al, [$phi(x_0, y_1)$]), ([$y_1$], al, [$phi(y_0, x_1)$])),
+    (([$x_1$], al, [$phi.alt(x_0, y_1)$]), ([$y_1$], al, [$phi.alt(y_0, x_1)$])),
     (),
     [(b) 剪枝 SSA 形式，\ 已折叠复制], spine-dx: 24, loop-w: 64, cap-y: 189, cap-dx: 48,
   )
   _ch09-p3-loop-panel(c3, 4,
     (([$x_0$], al, [$dots.h$]), ([$y_0$], al, [$dots.h$]), ([$x'_0$], a1, [$x_0$]), ([$y'_0$], a1, [$y_0$])),
-    (([$x'_1$], al, [$phi(x'_0, y'_1)$]), ([$y'_1$], al, [$phi(y'_0, x'_1)$]), ([$x_1$], a3, [$x'_1$]), ([$y_1$], a3, [$y'_1$]), ([$x'_1$], a2, [$x_1$]), ([$y'_1$], a2, [$y_1$])),
+    (([$x'_1$], al, [$phi.alt(x'_0, y'_1)$]), ([$y'_1$], al, [$phi.alt(y'_0, x'_1)$]), ([$x_1$], a3, [$x'_1$]), ([$y_1$], a3, [$y'_1$]), ([$x'_1$], a2, [$x_1$]), ([$y'_1$], a2, [$y_1$])),
     (),
-    [(c) 隔离 $phi$ 函数], spine-dx: 24, loop-w: 68, cap-y: 184, cap-dx: 50,
+    [(c) 隔离 $phi.alt$ 函数], spine-dx: 24, loop-w: 68, cap-y: 184, cap-dx: 50,
   )
   _ch09-p3-loop-panel(c4, 4,
     (([$x$], al, [$dots.h$]), ([$y$], al, [$dots.h$]), ([$a$], a1, [$x$]), ([$b$], a1, [$y$])),
-    (([$a$], al, [$phi(a, b)$]), ([$b$], al, [$phi(b, a)$]), ([$x$], a3, [$a$]), ([$y$], a3, [$b$]), ([$a$], a2, [$x$]), ([$b$], a2, [$y$])),
+    (([$a$], al, [$phi.alt(a, b)$]), ([$b$], al, [$phi.alt(b, a)$]), ([$x$], a3, [$a$]), ([$y$], a3, [$b$]), ([$a$], a2, [$x$]), ([$b$], a2, [$y$])),
     (),
     [(d) 重命名所有变量], spine-dx: 24, loop-w: 54, cap-y: 184, cap-dx: 44,
   )
@@ -1255,7 +1255,7 @@
     (([$x$], al, [$dots.h$]), ([$y$], al, [$dots.h$]), ([$a$], a1, [$x$]), ([$b$], a1, [$y$]), ([$a$], a4, [$a$]), ([$b$], a4, [$b$])),
     (([$x$], a3, [$a$]), ([$y$], a3, [$b$]), ([$a$], a2, [$x$]), ([$b$], a2, [$y$]), ([$a$], a5, [$b$]), ([$b$], a5, [$a$])),
     (),
-    [(e) 消除 $phi$ 函数], spine-dx: 24, loop-w: 50, cap-y: 420, cap-dx: 42,
+    [(e) 消除 $phi.alt$ 函数], spine-dx: 24, loop-w: 50, cap-y: 420, cap-dx: 42,
   )
   _ch09-p3-loop-panel(c2, 218,
     (([$x$], al, [$dots.h$]), ([$y$], al, [$dots.h$]), ([$a$], al, [$x$]), ([$b$], al, [$y$]), ([$a$], al, [$a$]), ([$b$], al, [$b$])),
@@ -1351,7 +1351,7 @@
   let al = [$std.sym.arrow.l$]
   _ch09-p3-loop-panel(16, 4,
     (([$x_0$], al, [$17$]),),
-    (([$x_1$], al, [$phi(x_0, x_2)$]), ([$x_2$], al, [$x_1 + i_12$])),
+    (([$x_1$], al, [$phi.alt(x_0, x_2)$]), ([$x_2$], al, [$x_1 + i_12$])),
     (),
     [], spine-dx: 28, loop-w: 62, cap-y: 88,
   )

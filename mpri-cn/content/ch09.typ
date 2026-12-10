@@ -58,16 +58,16 @@ $
 
 约束在 Herbrand 全域中解释，也就是在所有 #emph[ground types] 构成的集合中解释：
 $ gt ::= F space arrow(gt) $
-ground type 不含变量。这一定义中的基础情形是 $F$ 的元数为零时。我们假定至少有一个元数为零的构造子，从而模型非空。#emph[ground assignment] $phi$ 是从类型变量到 ground type 的全映射。ground assignment 可以同态地扩展为从类型到 ground type 的全映射。
+ground type 不含变量。这一定义中的基础情形是 $F$ 的元数为零时。我们假定至少有一个元数为零的构造子，从而模型非空。#emph[ground assignment] $phi.alt$ 是从类型变量到 ground type 的全映射。ground assignment 可以同态地扩展为从类型到 ground type 的全映射。
 
-约束的解释采取判断的形式 $phi tack C$，读作：_$phi$ 满足 $C$_，或 _$phi$ 是 $C$ 的一个解_。这一判断归纳定义如下：
+约束的解释采取判断的形式 $phi.alt tack C$，读作：_$phi.alt$ 满足 $C$_，或 _$phi.alt$ 是 $C$ 的一个解_。这一判断归纳定义如下：
 #rules(
-  rule($phi tack tru$),
-  rule($phi tau_1 = phi tau_2$, $phi tack tau_1 = tau_2$),
-  rule($phi tack C_1$, $phi tack C_2$, $phi tack C_1 and C_2$),
-  rule($phi[alpha |-> gt] tack C$, $phi tack exists alpha. C$),
+  rule($phi.alt tack tru$),
+  rule($phi.alt tau_1 = phi.alt tau_2$, $phi.alt tack tau_1 = tau_2$),
+  rule($phi.alt tack C_1$, $phi.alt tack C_2$, $phi.alt tack C_1 and C_2$),
+  rule($phi.alt[alpha |-> gt] tack C$, $phi.alt tack exists alpha. C$),
 )
-约束 $C$ 是_可满足的_，当且仅当存在一个满足 $C$ 的 ground assignment $phi$。当 $C_1$ 和 $C_2$ 具有相同的解时，我们写 $C_1 equiv C_2$。问题_“给定约束 $C$，$C$ 可满足吗？”_就是_一阶合一_。
+约束 $C$ 是_可满足的_，当且仅当存在一个满足 $C$ 的 ground assignment $phi.alt$。当 $C_1$ 和 $C_2$ 具有相同的解时，我们写 $C_1 equiv C_2$。问题_“给定约束 $C$，$C$ 可满足吗？”_就是_一阶合一_。
 
 通过定义一个从_候选判断_到约束的映射 $cg(Gamma tack a : tau)$（如#ref(<fig-cg-stlc>) 所示），类型推断被归约为约束求解。由于使用了存在量化，$cg(Gamma tack a : tau)$ 中自由出现的名字都在 $Gamma$ 或 $tau$ 中自由出现。这使新鲜性附加条件保持_局部_——不必非形式地要求类型变量“全局新鲜”。
 
@@ -185,16 +185,16 @@ $ ((f : gt_3 -> gt_7), space gt_3 -> gt_3 -> gt_7 times gt_7) $
 只要适当变换全域，问题就归结为寻找一个项的 #emph[ground typing]。（对每个类型变量引入一个零元类型构造子。于是扩展全域中的 ground typing 与原全域中的 typing 一一对应。）
 
 #theorem(name: "可靠性与完备性")[
-  $phi tack cg(Gamma tack a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。
+  $phi.alt tack cg(Gamma tack a : tau)$ 当且仅当 $phi.alt Gamma tack a : phi.alt tau$。
 ]
 
-换句话说，假定 $dom(Gamma) = fv(a)$，$phi$ 满足约束 $cg(Gamma tack a : tau)$ 当且仅当 $(phi Gamma, phi tau)$ 是 $a$ 的一个 ground typing。正向蕴涵是可靠性；逆向蕴涵是完备性。证明是对 $a$ 进行结构归纳。#h(1fr) #text(size: 0.8em)[（证明见#pref("proof-cg-sound")）]
+换句话说，假定 $dom(Gamma) = fv(a)$，$phi.alt$ 满足约束 $cg(Gamma tack a : tau)$ 当且仅当 $(phi.alt Gamma, phi.alt tau)$ 是 $a$ 的一个 ground typing。正向蕴涵是可靠性；逆向蕴涵是完备性。证明是对 $a$ 进行结构归纳。#h(1fr) #text(size: 0.8em)[（证明见#pref("proof-cg-sound")）]
 
 #exercise(name: "推荐")[写出证明的细节。]
 
 #corollary[
   令 $fv(a) = {x_1, dots, x_n}$，其中 $n >= 0$。令 $alpha_0, dots, alpha_n$ 为两两不同的类型变量。则 $a$ 的 ground typing 由
-  $((x_i : phi alpha_i)_(i in 1..n), phi alpha_0)$ 描述，其中 $phi$ 取遍 $cg((x_i : alpha_i)_(i in 1..n) tack a : alpha_0)$ 的所有解。
+  $((x_i : phi.alt alpha_i)_(i in 1..n), phi.alt alpha_0)$ 描述，其中 $phi.alt$ 取遍 $cg((x_i : alpha_i)_(i in 1..n) tack a : alpha_0)$ 的所有解。
 ]
 
 #corollary[
@@ -206,16 +206,16 @@ $ ((f : gt_3 -> gt_7), space gt_3 -> gt_3 -> gt_7 times gt_7) $
   $
     (exists macron(alpha). U_1) and U_2 & --> exists macron(alpha). (U_1 and U_2) && #h(4em) "（extrusion）" \
     & quad "若" macron(alpha) fresh U_2 \
-    alpha = epsilon and alpha = epsilon' & --> alpha = epsilon = epsilon' && #h(4em) "（fusion）" \
-    F space arrow(alpha) = F space g = epsilon & --> arrow(alpha) = g and F space arrow(alpha) = epsilon && #h(4em) "（decomposition）" \
-    F space tau_1 space dots space tau_i space dots space tau_n = epsilon & --> exists alpha. (alpha = tau_i and F space tau_1 space dots space alpha space dots space tau_n = epsilon) && #h(4em) "（naming）" \
-    & quad "若" tau_i "不是变量" and alpha fresh tau_1, dots, tau_n, epsilon \
-    F space g = F' space g' = epsilon & --> fls && #h(4em) "（clash）" \
+    alpha = epsilon.alt and alpha = epsilon.alt' & --> alpha = epsilon.alt = epsilon.alt' && #h(4em) "（fusion）" \
+    F space arrow(alpha) = F space g = epsilon.alt & --> arrow(alpha) = g and F space arrow(alpha) = epsilon.alt && #h(4em) "（decomposition）" \
+    F space tau_1 space dots space tau_i space dots space tau_n = epsilon.alt & --> exists alpha. (alpha = tau_i and F space tau_1 space dots space alpha space dots space tau_n = epsilon.alt) && #h(4em) "（naming）" \
+    & quad "若" tau_i "不是变量" and alpha fresh tau_1, dots, tau_n, epsilon.alt \
+    F space g = F' space g' = epsilon.alt & --> fls && #h(4em) "（clash）" \
     & quad "若" F != F' \
     U & --> fls && #h(4em) "（出现检查）" \
     & quad "若" U "是循环的" \
     cal(U)[fls] & --> fls && #h(4em) "（error propag.）" \
-    #g($alpha = alpha = epsilon$) & #g($--> alpha = epsilon$) && #h(4em) #g("（elim dupl.）") \
+    #g($alpha = alpha = epsilon.alt$) & #g($--> alpha = epsilon.alt$) && #h(4em) #g("（elim dupl.）") \
     #g($F space g$) & #g($--> tru$) && #h(4em) #g("（elim triv.）") \
     #g($U and tru$) & #g($--> U$) && #h(4em) #g("（elim true）")
   $
@@ -226,15 +226,15 @@ $ ((f : gt_3 -> gt_7), space gt_3 -> gt_3 -> gt_7 times gt_7) $
 约束求解算法通常表述为一个（非确定性的）_约束重写规则_系统，它必须满足：归约保持意义，_即_ $C_1 --> C_2$ 蕴涵 $C_1 equiv C_2$；归约终止；并且每个正规形要么是（字面上的）“#sf[false]”，要么是可满足的。正规形称为 #emph[solved form]。
 
 我们的约束是一阶项上的等式。它们可以用一阶合一求解。合一算法本身也可以描述为约束求解。不过，为了描述高效的算法，我们先扩展约束的语法，按照 Pottier 和 Rémy (2005, §10.6) 的做法，用 _multi-equation_ 取代普通的二元等式：
-$ U ::= tru | fls | epsilon | U and U | exists macron(alpha). U $
-multi-equation $epsilon$ 是类型的多重集。其解释由下式给出
-#rules(rule($forall tau in epsilon, quad phi tau = gt$, $phi tack epsilon$))
-也就是说，$phi$ 满足 $epsilon$ 当且仅当 $phi$ 把 $epsilon$ 的所有成员映射到同一个 ground type。
+$ U ::= tru | fls | epsilon.alt | U and U | exists macron(alpha). U $
+multi-equation $epsilon.alt$ 是类型的多重集。其解释由下式给出
+#rules(rule($forall tau in epsilon.alt, quad phi.alt tau = gt$, $phi.alt tack epsilon.alt$))
+也就是说，$phi.alt$ 满足 $epsilon.alt$ 当且仅当 $phi.alt$ 把 $epsilon.alt$ 的所有成员映射到同一个 ground type。
 
 化简规则见#ref(<fig-unif>)。（详细表述参见 Pottier 和 Rémy (2005, §10.6)。）最后三条灰色规则是 administrative rules，用来消去重复项和平凡约束。
 
 出现检查定义如下：我们说 $alpha$（相对于 $U$）_支配_ $beta$，如果 $U$ 包含一个形如 $F space tau_1 dots beta dots tau_n = alpha = dots$
-的 multi-equation。约束 $U$ 是_循环的_，当且仅当它的支配关系是循环的。循环约束是不可满足的：事实上，如果 $phi$ 满足 $U$ 且 $alpha$ 是一个循环的成员，那么 ground type $phi alpha$ 必定是它自身的真子项，矛盾。因此，出现检查重写规则是保持意义的。
+的 multi-equation。约束 $U$ 是_循环的_，当且仅当它的支配关系是循环的。循环约束是不可满足的：事实上，如果 $phi.alt$ 满足 $U$ 且 $alpha$ 是一个循环的成员，那么 ground type $phi.alt alpha$ 必定是它自身的真子项，矛盾。因此，出现检查重写规则是保持意义的。
 
 #emph[solved form] 要么是 #sf[false]，要么是 $exists macron(alpha). U$，其中 $U$ 是 multi-equation 的合取，每个 multi-equation 至多包含一个非变量项，没有两个 multi-equation 共享变量，并且支配关系是无环的。每个不是 #sf[false] 的 solved form 都是可满足的。事实上，通过对支配关系进行良基递归，很容易构造出一个解。
 
@@ -250,7 +250,7 @@ multi-equation $epsilon$ 是类型的多重集。其解释由下式给出
 == ML 的类型推断
 
 #let wo = sym.without
-#let bin = $binom(phi, psi)$
+#let bin = $binom(phi.alt, psi)$
 #let kd = math.sans("def")
 #let kl = math.sans("let")
 #let ki = math.sans("in")
@@ -296,15 +296,15 @@ Damas 和 Milner 类型系统的类型推断比一阶合一稍多一些：还涉
 $ C ::= dots | x = tau | kd x : tau ki C $
 其思想是这样解释约束，使如下等价律成立：
 $ kd x : tau ki C quad equiv quad [x |-> tau] C $
-#sf[def] 形式是一种_显式代换_形式。更确切地说，下面是约束的新解释。与之前一样，赋值 $phi$ 把类型变量 $alpha$ 映射到 ground type。此外，赋值 $psi$ 把项变量 $x$ 映射到 ground type。满足判断现在具有形式 $phi, psi tack C$。我们关心的新规则是：
+#sf[def] 形式是一种_显式代换_形式。更确切地说，下面是约束的新解释。与之前一样，赋值 $phi.alt$ 把类型变量 $alpha$ 映射到 ground type。此外，赋值 $psi$ 把项变量 $x$ 映射到 ground type。满足判断现在具有形式 $phi.alt, psi tack C$。我们关心的新规则是：
 #rules(
-  rule($psi x = phi tau$, $phi, psi tack x = tau$),
-  rule($phi, psi[x |-> phi tau] tack C$, $phi, psi tack kd x : tau ki C$),
+  rule($psi x = phi.alt tau$, $phi.alt, psi tack x = tau$),
+  rule($phi.alt, psi[x |-> phi.alt tau] tack C$, $phi.alt, psi tack kd x : tau ki C$),
 )
 （其余规则只需在前提和结论中传递同一个 $psi$。）约束生成变为从表达式 $a$ 和类型 $tau$ 到约束 $cg(a : tau)$ 的映射。不再需要参数 $Gamma$。约束生成定义在#ref(<fig-cg-def>) 中。
 
 #theorem(name: "可靠性与完备性")[
-  设 $fv(a) = dom(Gamma)$。则 $phi, phi Gamma tack cg(a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。
+  设 $fv(a) = dom(Gamma)$。则 $phi.alt, phi.alt Gamma tack cg(a : tau)$ 当且仅当 $phi.alt Gamma tack a : phi.alt tau$。
 ]
 
 #fig(caption: [带程序变量的约束])[
@@ -339,21 +339,21 @@ $
 $
 利用这些定律，一个闭约束可以重写为一个合一约束（大小可能指数增长）。新的构造并没有增加多少表达力，它们增加的东西恰好足以让约束生成独立地表述。
 
-约束的解释必须重新定义，因为环境 $psi$ 现在把程序变量映射到 ground type 的集合。环境 $phi$ 仍把类型变量映射到 ground type。因此，类型变量 $alpha$
+约束的解释必须重新定义，因为环境 $psi$ 现在把程序变量映射到 ground type 的集合。环境 $phi.alt$ 仍把类型变量映射到 ground type。因此，类型变量 $alpha$
 仍表示一个 ground type。变量 $x$ 现在表示由 ground types 构成的一个_集合_。实例化约束被解释为_集合成员关系_。新形式约束的规则为：
 #rules(
-  rule($phi tau in psi x$, $phi, psi tack x prec.eq tau$),
-  rule($phi tau in bin sigma$, $phi, psi tack sigma prec.eq tau$),
-  rule($phi, psi[x |-> bin sigma] tack C$, $phi, psi tack kd x : sigma ki C$),
+  rule($phi.alt tau in psi x$, $phi.alt, psi tack x prec.eq tau$),
+  rule($phi.alt tau in bin sigma$, $phi.alt, psi tack sigma prec.eq tau$),
+  rule($phi.alt, psi[x |-> bin sigma] tack C$, $phi.alt, psi tack kd x : sigma ki C$),
 )
-$forall macron(alpha)[C]. tau$ 在 $phi$ 和 $psi$ 下的解释，记作 $bin (forall macron(alpha)[C]. tau)$，是所有 $phi' tau$ 组成的集合，其中 $phi$ 和 $phi'$ 在 $macron(alpha)$ 之外一致，并且 $phi'$ 和 $psi$ 满足 $C$：
+$forall macron(alpha)[C]. tau$ 在 $phi.alt$ 和 $psi$ 下的解释，记作 $bin (forall macron(alpha)[C]. tau)$，是所有 $phi.alt' tau$ 组成的集合，其中 $phi.alt$ 和 $phi.alt'$ 在 $macron(alpha)$ 之外一致，并且 $phi.alt'$ 和 $psi$ 满足 $C$：
 $
-  bin (forall macron(alpha)[C]. tau) eq.delta {phi' tau | (phi' wo macron(alpha) = phi wo macron(alpha)) and (phi', psi tack C)}
+  bin (forall macron(alpha)[C]. tau) eq.delta {phi.alt' tau | (phi.alt' wo macron(alpha) = phi.alt wo macron(alpha)) and (phi.alt', psi tack C)}
 $
-若 $C$ 为空，则 $bin (forall macron(alpha)[C]. tau)$ 是 ${(phi[macron(alpha) |-> overline(gt)]) tau}$（其中 $overline(gt)$ 取遍与 $macron(alpha)$ 等长的 ground type 序列）。若 $macron(alpha)$ 和 $C$ 都为空，则 $bin tau$ 是 $phi tau$。#footnote[译注　严格说来应为单元素集 ${phi tau}$，原文在这个特例中把单元素集简记为它的元素。]
+若 $C$ 为空，则 $bin (forall macron(alpha)[C]. tau)$ 是 ${(phi.alt[macron(alpha) |-> overline(gt)]) tau}$（其中 $overline(gt)$ 取遍与 $macron(alpha)$ 等长的 ground type 序列）。若 $macron(alpha)$ 和 $C$ 都为空，则 $bin tau$ 是 $phi.alt tau$。#footnote[译注　严格说来应为单元素集 ${phi.alt tau}$，原文在这个特例中把单元素集简记为它的元素。]
 
-例如，$forall alpha[exists beta. alpha = beta -> gamma]. alpha -> alpha$ 在 $phi$ 和 $psi$ 下的解释，是所有形如
-$(t -> phi gamma) -> (t -> phi gamma)$ 的 ground type 的集合，其中 $t$ 取遍 ground type。这也是一个无约束类型方案
+例如，$forall alpha[exists beta. alpha = beta -> gamma]. alpha -> alpha$ 在 $phi.alt$ 和 $psi$ 下的解释，是所有形如
+$(t -> phi.alt gamma) -> (t -> phi.alt gamma)$ 的 ground type 的集合，其中 $t$ 取遍 ground type。这也是一个无约束类型方案
 $forall beta. (beta -> gamma) -> (beta -> gamma)$ 的解释。事实上，这是一种普遍的情形：
 
 #lemma[每个约束类型方案都等价于一个标准类型方案。#footnote[译注　这里须排除无解的情形。例如 $forall alpha[fls]. alpha$ 表示空集，而普通 ML 类型方案至少有一个 ground instance。]]
@@ -367,8 +367,8 @@ $
   kl x : forall macron(alpha)[C]. tau ki C' quad eq.delta quad exists macron(alpha). C and kd x : forall macron(alpha)[C]. tau ki C'
 $
 这等价于为 let 绑定直接提供如下解释：
-#rules(rule($bin sigma != emptyset$, $phi, psi[x |-> bin sigma] tack C$,
-  $phi, psi tack kl x : sigma ki C$))
+#rules(rule($bin sigma != emptyset$, $phi.alt, psi[x |-> bin sigma] tack C$,
+  $phi.alt, psi tack kl x : sigma ki C$))
 #sf[ML] 的约束生成定义在#ref(<fig-cg-ml>) 中。缩写 $sch(a)$ 是 $a$ 的一个_主约束类型方案_：它的预期解释是 $a$ 所容许的所有 ground type 的集合。
 
 #fig(caption: [ML 的约束生成])[
@@ -409,11 +409,11 @@ let 展开可以用简单类型定型。_
 
 #lemma[$cg(a : tau)$ 的大小关于 $a$ 和 $tau$ 的大小之和是线性的。]
 
-可靠性与完备性的陈述形式不变，只是 $Gamma$ 现在包含 Damas-Milner 类型方案。由于 $Gamma$ 把变量绑定到类型方案，我们把 $phi(Gamma)$
-定义为把 $binom(phi, emptyset)$ 逐点作用于 $Gamma$。
+可靠性与完备性的陈述形式不变，只是 $Gamma$ 现在包含 Damas-Milner 类型方案。由于 $Gamma$ 把变量绑定到类型方案，我们把 $phi.alt(Gamma)$
+定义为把 $binom(phi.alt, emptyset)$ 逐点作用于 $Gamma$。
 
 #theorem(name: "可靠性与完备性")[
-  设 $fv(a) = dom(Gamma)$。则 $phi, phi Gamma tack cg(a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。
+  设 $fv(a) = dom(Gamma)$。则 $phi.alt, phi.alt Gamma tack cg(a : tau)$ 当且仅当 $phi.alt Gamma tack a : phi.alt tau$。
 ]
 
 #[*要点*] 注意约束生成具有_线性复杂度_；约束生成与约束求解是_分离的_。因此约束适合于高效且模块化的实现。特别地，随着程序设计语言不断扩充，约束语言仍能保持_小巧_。
@@ -714,7 +714,7 @@ $exists alpha. (cg(x_1 : alpha) and cg(x_2 : alpha) and dots)$，它要求 $x_1$
 也许令人意外，全称情形的约束生成更难。一个项 $a$ 具有类型方案，比如 $forall alpha. alpha -> alpha$，当且仅当 $a$ _对 $alpha$ 的每个实例_都具有类型 $alpha -> alpha$，或者等价地，对一个抽象的 $alpha$ 具有该类型。为了用约束表达这一点，我们在约束语言中引入_全称量化_：
 $ C ::= dots | forall alpha. C $
 其解释符合预期：
-#rules(rule($forall gt, quad phi[alpha |-> gt], psi tack C$, $phi, psi tack forall alpha. C$))
+#rules(rule($forall gt, quad phi.alt[alpha |-> gt], psi tack C$, $phi.alt, psi tack forall alpha. C$))
 （为了求解这些约束，我们将使用合一算法的一个扩展，称为混合前缀下的合一——见 §9.4.3。）
 
 当多态由程序员_要求_、而不是由系统_推断_时，就需要约束中的全称量化。全称形式的约束生成有些微妙，朴素的定义_行不通_：
@@ -1176,21 +1176,21 @@ $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tac
 
 #proofsec("proof-cg-sound")[定理 22 的证明]
 
-我们通过对 $a$ 归纳证明 $phi tack cg(Gamma tack a : tau)$ 当且仅当 $phi Gamma tack a : phi tau$。我们分别证明两个方向的蕴涵，因为直接用等价推理容易出错：两个方向的论证相似，但往往不完全相同。因此证明有些冗长，但所有情形都很容易。#footnote[译注　原文在应用与抽象两种情形中混用了若干类型和赋值记号。这里依#ref(<fig-cg-stlc>) 对 $Gamma$ 和 $tau$ 选取新鲜类型变量，保证更新赋值后两者的解释不变。]
+我们通过对 $a$ 归纳证明 $phi.alt tack cg(Gamma tack a : tau)$ 当且仅当 $phi.alt Gamma tack a : phi.alt tau$。我们分别证明两个方向的蕴涵，因为直接用等价推理容易出错：两个方向的论证相似，但往往不完全相同。因此证明有些冗长，但所有情形都很容易。#footnote[译注　原文在应用与抽象两种情形中混用了若干类型和赋值记号。这里依#ref(<fig-cg-stlc>) 对 $Gamma$ 和 $tau$ 选取新鲜类型变量，保证更新赋值后两者的解释不变。]
 
-_情形 $a$ 为 $x$_：设 $phi Gamma tack a : phi tau$。由定型的反演，这个判断必定由规则 #rule-name("Var") 推出。因此
-$phi tau = phi Gamma(x)$。由满足关系的定义，这蕴涵 $phi tack tau = Gamma(x)$。由类型约束的定义，这就是 $phi tack cg(Gamma tack a : tau)$。
+_情形 $a$ 为 $x$_：设 $phi.alt Gamma tack a : phi.alt tau$。由定型的反演，这个判断必定由规则 #rule-name("Var") 推出。因此
+$phi.alt tau = phi.alt Gamma(x)$。由满足关系的定义，这蕴涵 $phi.alt tack tau = Gamma(x)$。由类型约束的定义，这就是 $phi.alt tack cg(Gamma tack a : tau)$。
 
-反过来，设 $phi tack cg(Gamma tack a : tau)$。由类型约束的定义，这就是 $phi tack tau = Gamma(x)$。由满足关系的反演，必有
-$phi tau = phi Gamma(x)$。因此，由规则 #rule-name("Var")，有 $phi Gamma tack a : phi tau$。
+反过来，设 $phi.alt tack cg(Gamma tack a : tau)$。由类型约束的定义，这就是 $phi.alt tack tau = Gamma(x)$。由满足关系的反演，必有
+$phi.alt tau = phi.alt Gamma(x)$。因此，由规则 #rule-name("Var")，有 $phi.alt Gamma tack a : phi.alt tau$。
 
-_情形 $a$ 为 $a_1 space a_2$_：设 $phi Gamma tack a : phi tau$。由规则 #rule-name("App")，可取 ground type $tau_2$ 使得 $phi Gamma tack a_1 : tau_2 -> phi tau$ 且 $phi Gamma tack a_2 : tau_2$。选取 $beta fresh Gamma, tau$，令 $phi' = phi[beta |-> tau_2]$。我们有 $phi' Gamma tack a_1 : phi' beta -> phi' tau$ 且 $phi' Gamma tack a_2 : phi' beta$。因此，由归纳假设，$phi' tack cg(Gamma tack a_1 : beta -> tau)$ 且 $phi' tack cg(Gamma tack a_2 : beta)$。于是，$phi tack exists beta. (cg(Gamma tack a_1 : beta -> tau) and cg(Gamma tack a_2 : beta))$，_即_ $phi tack cg(Gamma tack a : tau)$。
+_情形 $a$ 为 $a_1 space a_2$_：设 $phi.alt Gamma tack a : phi.alt tau$。由规则 #rule-name("App")，可取 ground type $tau_2$ 使得 $phi.alt Gamma tack a_1 : tau_2 -> phi.alt tau$ 且 $phi.alt Gamma tack a_2 : tau_2$。选取 $beta fresh Gamma, tau$，令 $phi.alt' = phi.alt[beta |-> tau_2]$。我们有 $phi.alt' Gamma tack a_1 : phi.alt' beta -> phi.alt' tau$ 且 $phi.alt' Gamma tack a_2 : phi.alt' beta$。因此，由归纳假设，$phi.alt' tack cg(Gamma tack a_1 : beta -> tau)$ 且 $phi.alt' tack cg(Gamma tack a_2 : beta)$。于是，$phi.alt tack exists beta. (cg(Gamma tack a_1 : beta -> tau) and cg(Gamma tack a_2 : beta))$，_即_ $phi.alt tack cg(Gamma tack a : tau)$。
 
-反过来，设 $phi tack cg(Gamma tack a : tau)$。我们有 $phi tack exists beta. (cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau))$。根据约束生成的条件可取 $beta fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_2$，使更新后的指派 $phi' = phi[beta |-> tau_2]$ 满足 $cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau)$。由归纳假设，这蕴涵 $phi' Gamma tack a_2 : phi' beta$ 且 $phi' Gamma tack a_1 : phi' beta -> phi' tau$，_即_ $phi Gamma tack a_2 : tau_2$ 且 $phi Gamma tack a_1 : tau_2 -> phi tau$。由规则 #rule-name("App")，有 $phi Gamma tack a_1 space a_2 : phi tau$。
+反过来，设 $phi.alt tack cg(Gamma tack a : tau)$。我们有 $phi.alt tack exists beta. (cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau))$。根据约束生成的条件可取 $beta fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_2$，使更新后的指派 $phi.alt' = phi.alt[beta |-> tau_2]$ 满足 $cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau)$。由归纳假设，这蕴涵 $phi.alt' Gamma tack a_2 : phi.alt' beta$ 且 $phi.alt' Gamma tack a_1 : phi.alt' beta -> phi.alt' tau$，_即_ $phi.alt Gamma tack a_2 : tau_2$ 且 $phi.alt Gamma tack a_1 : tau_2 -> phi.alt tau$。由规则 #rule-name("App")，有 $phi.alt Gamma tack a_1 space a_2 : phi.alt tau$。
 
-_情形 $a$ 为 $lambda x. a_1$_：设 $phi Gamma tack a : phi tau$。_不失一般性_地可以假定 $x fresh Gamma$。由抽象规则 #rule-name("Abs")（原文在此称作 #rule-name("Fun")），必定存在 $tau_1$ 和 $tau_2$ 使得 $phi Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi tau = tau_2 -> tau_1$。选取相异的 $beta_1, beta_2 fresh Gamma, tau$，令 $phi' = phi[beta_2 |-> tau_2, beta_1 |-> tau_1]$。则 $phi'(Gamma, x : beta_2) tack a_1 : phi' beta_1$ 和 $phi' tau = phi'(beta_2 -> beta_1)$ 都成立。前者由归纳假设给出 $phi' tack cg(Gamma, x : beta_2 tack a_1 : beta_1)$，后者给出 $phi' tack tau = beta_2 -> beta_1$。因此，$phi tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。即 $phi tack cg(Gamma tack a : tau)$。
+_情形 $a$ 为 $lambda x. a_1$_：设 $phi.alt Gamma tack a : phi.alt tau$。_不失一般性_地可以假定 $x fresh Gamma$。由抽象规则 #rule-name("Abs")（原文在此称作 #rule-name("Fun")），必定存在 $tau_1$ 和 $tau_2$ 使得 $phi.alt Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi.alt tau = tau_2 -> tau_1$。选取相异的 $beta_1, beta_2 fresh Gamma, tau$，令 $phi.alt' = phi.alt[beta_2 |-> tau_2, beta_1 |-> tau_1]$。则 $phi.alt'(Gamma, x : beta_2) tack a_1 : phi.alt' beta_1$ 和 $phi.alt' tau = phi.alt'(beta_2 -> beta_1)$ 都成立。前者由归纳假设给出 $phi.alt' tack cg(Gamma, x : beta_2 tack a_1 : beta_1)$，后者给出 $phi.alt' tack tau = beta_2 -> beta_1$。因此，$phi.alt tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。即 $phi.alt tack cg(Gamma tack a : tau)$。
 
-反过来，设 $phi tack cg(Gamma tack a : tau)$。由约束的定义，对某个不在 $Gamma$ 的定义域中的 $x$，有 $phi tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。可以选取相异的 $beta_1, beta_2 fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_1$、$tau_2$，使更新后的指派 $phi' = phi[beta_2 |-> tau_2, beta_1 |-> tau_1]$ 同时满足 $cg(Gamma, x : beta_2 tack a_1 : beta_1)$ 和 $tau = beta_2 -> beta_1$。由归纳假设，$phi'(Gamma, x : beta_2) tack a_1 : phi' beta_1$ 且 $phi' tau = phi'(beta_2 -> beta_1)$。即 $phi Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi tau = tau_2 -> tau_1$。因此，由规则 #rule-name("Abs")，有 $phi Gamma tack a : phi tau$。
+反过来，设 $phi.alt tack cg(Gamma tack a : tau)$。由约束的定义，对某个不在 $Gamma$ 的定义域中的 $x$，有 $phi.alt tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。可以选取相异的 $beta_1, beta_2 fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_1$、$tau_2$，使更新后的指派 $phi.alt' = phi.alt[beta_2 |-> tau_2, beta_1 |-> tau_1]$ 同时满足 $cg(Gamma, x : beta_2 tack a_1 : beta_1)$ 和 $tau = beta_2 -> beta_1$。由归纳假设，$phi.alt'(Gamma, x : beta_2) tack a_1 : phi.alt' beta_1$ 且 $phi.alt' tau = phi.alt'(beta_2 -> beta_1)$。即 $phi.alt Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi.alt tau = tau_2 -> tau_1$。因此，由规则 #rule-name("Abs")，有 $phi.alt Gamma tack a : phi.alt tau$。
 
 #solution(id: "minimal-deriv")[参见 Bjørner (1994)。]
 

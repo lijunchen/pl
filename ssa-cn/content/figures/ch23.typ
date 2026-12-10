@@ -239,7 +239,7 @@
   bl(130.2, 118.4, text(size: 8.0pt, emph("t")))  // Utopia-Ita
   bl(133.5, 120.0, text(size: 5.6pt, "3"))  // Utopia-Reg
   bl(139.8, 120.0, text(size: 8.0pt, "←"))  // MathDesign
-  bl(149.3, 118.4, text(size: 8.0pt, "φ"))  // MathDesign
+  bl(149.3, 118.4, text(size: 8.0pt, "ϕ"))  // MathDesign
   bl(153.9, 118.4, text(size: 8.0pt, "("))  // MathDesign
   bl(156.7, 118.4, text(size: 8.0pt, emph("t")))  // Utopia-Ita
   bl(159.9, 120.0, text(size: 5.6pt, "1"))  // Utopia-Reg
@@ -360,7 +360,7 @@
   bl(66.0, 151.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(69.7, 153.5, text(size: 5.6pt, "3"))  // Utopia-Reg
   bl(76.1, 153.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(85.6, 151.9, text(size: 8.0pt, "φ"))  // MathDesign
+  bl(85.6, 151.9, text(size: 8.0pt, "ϕ"))  // MathDesign
   bl(90.2, 151.9, text(size: 8.0pt, "("))  // MathDesign
   bl(93.9, 151.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(97.6, 153.5, text(size: 5.6pt, "1"))  // Utopia-Reg
@@ -534,7 +534,7 @@
   bl(150.3, 115.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(154.0, 116.7, text(size: 5.6pt, "3"))  // Utopia-Reg
   bl(160.4, 116.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(169.8, 115.1, text(size: 8.0pt, "φ"))  // MathDesign
+  bl(169.8, 115.1, text(size: 8.0pt, "ϕ"))  // MathDesign
   bl(174.4, 115.1, text(size: 8.0pt, "("))  // MathDesign
   bl(178.1, 115.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(181.8, 116.7, text(size: 5.6pt, "1"))  // Utopia-Reg
@@ -589,7 +589,7 @@
   bl(299.7, 268.3, text(size: 8.0pt, "BB3"))  // Utopia-Reg
   bl(172.6, 144.6, text(size: 8pt, [(a) CFG]))
   at(55.2 - 90, 340.5, box(width: 180pt, height: 0pt, align(center, text(size: 8pt, top-edge: "baseline", bottom-edge: "baseline")[(b) 基于活跃性的朴素多路选择器放置])))
-  bl(255.9, 340.5, text(size: 8pt, [(c) 基于 φ 函数的多路选择器放置]))
+  bl(255.9, 340.5, text(size: 8pt, [(c) 基于 ϕ 函数的多路选择器放置]))
 }, grow: (12, 3, 0, 0))
 
 #let fig-23-5 = fig(340.0, 235.0, {
@@ -682,7 +682,7 @@
   bl(22.8, 198.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(26.5, 200.4, text(size: 5.6pt, "3"))  // Utopia-Reg
   bl(32.9, 200.4, text(size: 8.0pt, "←"))  // MathDesign
-  bl(42.3, 198.8, text(size: 8.0pt, "φ"))  // MathDesign
+  bl(42.3, 198.8, text(size: 8.0pt, "ϕ"))  // MathDesign
   bl(47.1, 200.4, text(size: 5.6pt, emph("if")))  // Utopia-Ita
   bl(50.6, 198.8, text(size: 8.0pt, "("))  // MathDesign
   bl(54.1, 198.8, text(size: 8.0pt, emph("p")))  // Utopia-Ita
@@ -1271,7 +1271,7 @@
   bbx(26, 26, 98, 66, "BB2", $x_2 = ...$)
   bbx(120, 26, 200, 66, "BB3", $x_3 = ...$)
   bbx(222, 26, 302, 66, "BB4", $x_4 = ...$)
-  bbx(88, 110, 230, 148, "BB5", $x_5 = phi(x_2, x_3, x_4)$)
+  bbx(88, 110, 230, 148, "BB5", $x_5 = phi.alt(x_2, x_3, x_4)$)
   bbx(107, 188, 222, 226, "BB6", $y_1 = K x_5$)
   ln(62, 66, 105, 110, head: true)
   ln(160, 66, 160, 110, head: true)
@@ -1293,7 +1293,7 @@
   bbx(468, 26, 548, 66, "BB3", $x_3 = ...$)
   bbx(570, 26, 650, 66, "BB4", $x_4 = ...$)
   bbx(432, 110, 578, 148, "BB5")
-  bbx(432, 188, 578, 248, "BB6", $x_5 = phi(x_2, x_3, x_4)$, $y_1 = K x_5$)
+  bbx(432, 188, 578, 248, "BB6", $x_5 = phi.alt(x_2, x_3, x_4)$, $y_1 = K x_5$)
   ln(410, 66, 455, 110, head: true)
   ln(508, 66, 508, 110, head: true)
   ln(610, 66, 560, 110, head: true)
