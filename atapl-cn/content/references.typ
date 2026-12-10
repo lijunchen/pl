@@ -194,7 +194,7 @@ Dreyer, Derek, Karl Crary, and Robert Harper. A type system for higher-order mod
 
 Dussart, Dirk, Fritz Henglein, and Christian Mossin. Polymorphic recursion and subtype qualifications: Polymorphic binding-time analysis in polynomial time. 载于 #emph[International Symposium on Static Analysis (SAS) , Paris, France], #emph[Lecture Notes in Computer Science] 第 983 卷，第 118–135 页。Springer-Verlag，1995 年 7 月。
 
-Emms, Martin and Hans LeiSS. Extending the type checker for SML by polymorphic recursion—A correctness proof. 技术报告 96-101, Centrum für Informations- und Sprachverarbeitung, Universität München，1996 年。
+Emms, Martin and Hans Leiß. Extending the type checker for SML by polymorphic recursion—A correctness proof. 技术报告 96-101, Centrum für Informations- und Sprachverarbeitung, Universität München，1996 年。
 
 Erhard, Thomas. A categorical semantics of constructions. 载于 #emph[IEEE Symposium on Logic in Computer Science (LICS), Edinburgh, Scotland]，第 264–273 页，1988 年 7 月。
 
