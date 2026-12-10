@@ -268,7 +268,7 @@ $emptyset tack E[M] : tau$ *(3)*，其中 $E$ 是一个_求值上下文_。目�
 在纯 $lambda$-演算中只有三种情形：变量；$lambda$-抽象；应用。变量的情形是空的，因为变量在空环境中永远不是良类型的。$lambda$-抽象的情形是直接的，因为 $lambda$-抽象是一个值。在仅剩的应用情形中，我们证明 $M$
 总是可归约的。
 
-设 $emptyset tack M : tau_1$ 且 $M$ 是一个应用 $M_1 space M_2$。由定型规则的反演，存在类型 $tau_2$#footnote[译注　原文作“there exist types $tau_1$ and $tau_2$”；$tau_1$ 已在前面给定，此处只保留 $tau_2$。]使得 $emptyset tack M_1 : tau_2 -> tau_1$ 且 $emptyset tack M_2 : tau_2$。由归纳假设，$M_1$ 要么可归约，要么是一个值 $V_1$。如果 $M_1$ 可归约，那么 $M$ 也可归约，因为 $[thin] space M_2$ 是一个求值上下文，证毕。否则，由归纳假设，$M_2$ 要么可归约，要么是一个值 $V_2$。如果 $M_2$ 可归约，那么 $M$ 也可归约，因为 $V_1 space [thin]$ 是一个求值上下文，证毕。否则，由于 $V_1$ 是类型为 $tau_2 -> tau_1$#footnote[译注　原文此处作 $tau_1 -> tau_2$，与前文 $M_1 : tau_2 -> tau_1$ 不一致，据上下文改正。]的值，根据值分类（下面的引理 10），它必定是一个 $lambda$-抽象，因此 $V_1 space V_2$ 是一个 $beta$-可约式，从而可归约。
+设 $emptyset tack M : tau_1$ 且 $M$ 是一个应用 $M_1 space M_2$。由定型规则的反演，存在类型 $tau_2$#footnote[译注　原文作“there exist types $tau_1$ and $tau_2$”；$tau_1$ 已在前面给定，此处只保留 $tau_2$。]使得 $emptyset tack M_1 : tau_2 -> tau_1$ 且 $emptyset tack M_2 : tau_2$。由归纳假设，$M_1$ 要么可归约，要么是一个值 $V_1$。如果 $M_1$ 可归约，那么 $M$ 也可归约，因为 $[thin] space M_2$ 是一个求值上下文，结论成立。否则，由归纳假设，$M_2$ 要么可归约，要么是一个值 $V_2$。如果 $M_2$ 可归约，那么 $M$ 也可归约，因为 $V_1 space [thin]$ 是一个求值上下文，结论成立。否则，由于 $V_1$ 是类型为 $tau_2 -> tau_1$#footnote[译注　原文此处作 $tau_1 -> tau_2$，与前文 $M_1 : tau_2 -> tau_1$ 不一致，据上下文改正。]的值，根据值分类（下面的引理 10），它必定是一个 $lambda$-抽象，因此 $V_1 space V_2$ 是一个 $beta$-可约式，从而可归约。
 
 有趣的是，这个证明是构造性的：它对应于一个在良类型项中寻找当前活跃可约式的算法。
 
@@ -290,7 +290,7 @@ $emptyset tack E[M] : tau$ *(3)*，其中 $E$ 是一个_求值上下文_。目�
 
 在纯 $lambda$-演算中，分类是平凡的，因为_每个值都是 $lambda$-抽象_。即使没有良类型性假设，进展性也成立，_即_在无类型 $lambda$-演算中也成立，因为_闭项不会卡住！_#footnote[译注　原文作“no term is ever stuck!”（没有项会卡住！），未限定为闭项；此处加上“闭”字，因为含自由变量的项（如 $x space M$）是不可归约的非值。]
 
-然而，随着程序设计语言及其类型系统用新特性加以扩展，类型可靠性就不再平凡了。大多数类型可靠性证明都不深但篇幅庞大。作者们常常想跳过“容易”的情形，但其中可能暗藏陷阱！
+然而，随着程序设计语言及其类型系统不断加入新特性，类型可靠性就不再平凡了。大多数类型可靠性证明都不深但篇幅庞大。作者们常常想跳过“容易”的情形，但其中可能暗藏陷阱！
 
 这就需要机械化证明：既确保覆盖所有情形，又能自动处理平凡的情形。
 
@@ -405,7 +405,7 @@ $ tau ::= dots | tau + tau $
 $ V ::= dots | sans("inj")_i V sans("as") tau $
 并相应地修改定型规则和归约规则。#footnote[译注　原文此处仅给出了值的文法 $V ::= dots | sans("inj")_i V sans("as") tau$；完整起见，表达式与求值上下文的文法也应相应加上类型标注，即 $M ::= dots | sans("inj")_i M sans("as") tau$ 与 $E ::= dots | sans("inj")_i [thin] sans("as") tau$。]尽管后一种变体更冗长（因此在实践中不被采用），但它更易于处理，因而通常是元理论研究所选用的变体。
 
-#exercise[描述用 option 类型进行的扩展。]
+#exercise[描述如何用 option 类型扩展这一演算。]
 
 === 扩展的模块性
 
@@ -417,12 +417,12 @@ $ V ::= dots | sans("inj")_i V sans("as") tau $
 - 新的求值上下文，但仅用于在新构造子之下传播归约。
 
 于是，在每种情形中，
-- 主体归约得以保持，因为新可约式的类型被新的归约规则所保持；
+- 主体归约得以保持，因为新的归约规则保持新可约式的类型；
 - 进展性得以保持，因为类型系统保证新的析构子只会作用于至少有一条新归约规则适用的值。
 
 此外，这些扩展是相互独立的：它们可以单独添加到 $lambda$-演算中，也可以混合在一起。事实上，除了值的分类引理之外，我们从未对其他扩展（“$dots$”）做过任何假设；而分类引理非形式地要求_其他形状的值具有其他形状的类型_。在我们给出的扩展中显然如此：单位值具有单位类型，序对具有积类型，经注入构造的值具有和类型。
 
-事实上，所有这些扩展都可以表述为 $lambda$-演算用常量进行的一个更一般扩展的若干实例；在关于常量的定型规则与归约规则之间满足合理假设的前提下，可以统一地为这一扩展建立类型可靠性。这正是我们将在下一章（§4）中采用的方法。
+事实上，所有这些扩展都可以表述为同一个更一般的扩展（即带常量的 $lambda$-演算）的若干实例；只要常量的定型规则与归约规则之间满足合理的假设，就可以统一地证明类型可靠性。这正是我们将在下一章（§4）中采用的方法。
 
 === 递归函数
 
@@ -463,13 +463,13 @@ $sans("let") x : sans("unit") = M_1 sans("in") M_2$，其中 $x fresh M_2$。
 
 #exercise[从这一语法糖中恢复顺序执行的定型规则。]
 
-#[*一个派生构造：let rec*] 构造“$sans("let rec") (f : tau) space x = M_1 sans("in") M_2$”也可以看作“$sans("let") f = mu f : tau. lambda x. M_1 sans("in") M_2$”的语法糖。后者_只能_用如下形式的推导来定型：
+#[*一个派生构造：let rec*] 构造“$sans("let rec") (f : tau) space x = M_1 sans("in") M_2$”也可以看作“$sans("let") f = mu f : tau. lambda x. M_1 sans("in") M_2$”的语法糖。后者_只能_用如下形式的推导来定型：#footnote[译注　推导中省略了对 $lambda x : tau. M_1$ 应用规则 #rule-name("Abs") 的一步。原文结论中的 $mu f : tau -> tau_2$ 已按前提改正。]
 #rules(rule(name: "LetMono",
   rule(name: "FixAbs", $Gamma, f : tau -> tau_1; x : tau tack M_1 : tau_1$,
     $Gamma tack mu f : tau -> tau_1. lambda x. M_1 : tau -> tau_1$),
   $Gamma, f : tau -> tau_1 tack M_2 : tau_2$,
   $Gamma tack sans("let") f = mu f : tau -> tau_1. lambda x. M_1 sans("in") M_2 : tau_2$))
-（译注　推导中省略了对 $lambda x : tau. M_1$ 应用规则 #rule-name("Abs") 的一步。原文结论中的 $mu f : tau -> tau_2$ 已按前提改正。）这意味着下面的_导出规则_是可靠_且_完备的：
+这意味着下面的_导出规则_是可靠_且_完备的：
 #rules(rule(name: "LetRecMono", $Gamma, f : tau -> tau_1; x : tau tack M_1 : tau_1$,
   $Gamma, f : tau -> tau_1 tack M_2 : tau_2$,
   $Gamma tack sans("let rec") (f : tau -> tau_1) space x = M_1 sans("in") M_2 : tau_2$))
@@ -618,9 +618,9 @@ $ (sans("ref") 3) := 1; ! (sans("ref") 3) $
 
 === 语言定义
 
-形式上，我们为简单类型 $lambda$-演算扩展_内存位置_：
+形式上，我们用_内存位置_扩展简单类型 $lambda$-演算：#footnote[译注　原文值的文法误作 $V ::= f dots | ell$，多出一个 $f$。]
 $ M ::= dots | ell #h(4em) V ::= dots | ell $
-（译注　原文值的文法误作 $V ::= f dots | ell$，多出一个 $f$。）内存位置只是一个原子（也就是一个名字）。位置 $ell$ 上的值通过_内存_（或_存储_）间接获得。内存 $mu$ 是从位置到闭值的有限映射。_格局_是一对 $M slash mu$，由一个项和一个存储组成。操作语义（下面给出）对格局而不是表达式进行归约。
+内存位置只是一个原子（也就是一个名字）。位置 $ell$ 上的值通过_内存_（或_存储_）间接获得。内存 $mu$ 是从位置到闭值的有限映射。_格局_是一对 $M slash mu$，由一个项和一个存储组成。操作语义（下面给出）对格局而不是表达式进行归约。
 
 语义维持一个_无悬空指针_不变式：出现在 $M$ 中或 $mu$ 的像中的位置都属于 $mu$ 的定义域。初始时存储为空，而且按照约定，内存位置不能出现在源程序中，因此项中不含位置。所以不变式成立。
 
@@ -690,12 +690,12 @@ $
   M slash mu --> M' slash mu' quad "且" quad Sigma, emptyset tack E[M] : tau quad "且" quad
   tack mu : Sigma
 $
-假定组合性成立，存在 $tau'$ 使得：
+假定组合性成立，存在 $tau'$ 使得：#footnote[译注　原文此处漏掉了量词，作“and $M'$,”。]
 $
   Sigma, emptyset tack M : tau' quad "且" quad forall M', quad
   (Sigma, emptyset tack M' : tau') => (Sigma, emptyset tack E[M'] : tau)
 $
-（译注　原文此处漏掉了量词，作“and $M'$,”。）然后，由归纳假设，存在 $Sigma'$ 使得：
+然后，由归纳假设，存在 $Sigma'$ 使得：
 $ Sigma', emptyset tack M' : tau' quad "且" quad tack mu' : Sigma' $
 到这里_我们卡住了_。上下文 $E$ 在 $Sigma$ 下良类型，而项 $M'$ 在 $Sigma'$ 下良类型，因此无法把二者组合起来。我们缺少一个关键性质：_存储定型随时间增长_。也就是说，尽管可以分配新的内存位置，_已有位置的类型不会改变_。这通过加强主体归约的陈述来形式化：
 
@@ -711,7 +711,7 @@ $ Sigma', emptyset tack M' : tau' quad "且" quad tack mu' : Sigma' $
   若 $Sigma subset.eq Sigma'$ 且 $Sigma, Gamma tack M : tau$，则 $Sigma', Gamma tack M : tau$。
 ]
 
-这使得可以建立组合性的一个加强版本：
+由此可以得到组合性的一个加强版本：
 
 #lemma(name: "组合性")[
   设 $Sigma, emptyset tack E[M] : tau$。则存在 $tau'$ 使得：
@@ -725,13 +725,13 @@ $
   Sigma, emptyset tack E[M] : tau quad "且" quad tack mu : Sigma quad "且" quad
   M slash mu --> M' slash mu'
 $
-由组合性，存在 $tau'$ 使得：
+由组合性，存在 $tau'$ 使得：#footnote[译注　原文最后的结论误作 $tau'$，按组合性引理应为 $tau$。]
 $
   & Sigma, emptyset tack M : tau' \
   & forall Sigma', forall M', quad (Sigma subset.eq Sigma') => (Sigma', emptyset tack M' : tau')
     => (Sigma', emptyset tack E[M'] : tau)
 $
-（译注　原文最后的结论误作 $tau'$，按组合性引理应为 $tau$。）由归纳假设，存在 $Sigma'$ 使得：
+由归纳假设，存在 $Sigma'$ 使得：
 $
   Sigma', emptyset tack M' : tau' quad "且" quad tack mu' : Sigma' quad "且" quad
   Sigma subset.eq Sigma'
@@ -854,7 +854,7 @@ Wright 和 Felleisen (1994)。
       $Gamma tack V_2 : tau_2 #h(0.2em) bold((3))$, $Gamma tack (V_1, V_2) : tau_1 times tau_2$),
     $(2)$))
   其中 $tau$ 即为 $tau_i$。我们必须证明 $Gamma tack V_i : tau_i$，而这正是假设 (1) 或 (3)
-  之一。（译注　原文此处的归约规则缺少右侧的 $V_i$，并误写作“$tau$ 具有形式 $tau_1 -> tau_2$”和“$Gamma tack V scripts(:)_i tau_i$”，假设编号 (2) 误作“(2??)”，此处均已改正。）
+  之一。#footnote[译注　原文此处的归约规则缺少右侧的 $V_i$，并误写作“$tau$ 具有形式 $tau_1 -> tau_2$”和“$Gamma tack V scripts(:)_i tau_i$”，假设编号 (2) 误作“(2??)”，此处均已改正。]
 ]
 
 #solution(id: "pairs-rl")[
