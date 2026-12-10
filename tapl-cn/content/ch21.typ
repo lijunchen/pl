@@ -540,47 +540,47 @@ $)
 
 另一种概念——自底向上的子表达式——避开了这个问题：它先计算子表达式，再用 μ 类型代换递归变量，而非先代换后计算。这一改动将带来简洁的有限性证明。
 
-*21.9.6　定义*　若有序对 $(S,T)$ 属于以下生成函数的最小不动点，则称 μ 类型 $S$ 是 μ 类型 $T$ 的*自底向上的子表达式*，记作 $S ≼ T$。
+*21.9.6　定义*　若有序对 $(S,T)$ 属于以下生成函数的最小不动点，则称 μ 类型 $S$ 是 μ 类型 $T$ 的*自底向上的子表达式*，记作 $S ⪯ T$。
 #subgen(bu, $lr(\{([X arrow.bar mu X . T]S,mu X . T) bar.v (S,T) in R\})$)□
 
 子表达式的新旧定义只在处理以 μ 绑定子开头的类型的分句上不同。为了得到自顶向下的子表达式，要先展开类型，再收集展开结果的子表达式。为了得到自底向上的子表达式，则先收集主体的（未必闭合的）子表达式，然后应用展开代换将它们闭合。
 
-*21.9.7　习题〔★★〕*　用一组推理规则给出 $S ≼ T$ 的等价定义。□
+*21.9.7　习题〔★★〕*　用一组推理规则给出 $S ⪯ T$ 的等价定义。□
 
 一个表达式只有有限多个自底向上的子表达式，这很容易证明。
 
-*21.9.8　引理*　对每个 $T$，$lr(\{S bar.v S ≼ T\})$ 都有限。□
+*21.9.8　引理*　对每个 $T$，$lr(\{S bar.v S ⪯ T\})$ 都有限。□
 
-*证明*　对 $T$ 直接做结构归纳，利用下列由 $bu$ 和 $≼$ 的定义得到的观察：
+*证明*　对 $T$ 直接做结构归纳，利用下列由 $bu$ 和 $⪯$ 的定义得到的观察：
 
-- 若 $T="Top"$ 或 $T=X$，则 $lr(\{S bar.v S ≼ T\}) = lr(\{T\})$。
-- 若 $T=T_1 times T_2$ 或 $T=T_1 arrow T_2$，则 $lr(\{S bar.v S ≼ T\}) = lr(\{T\}) union lr(\{S bar.v S ≼ T_1\}) union lr(\{S bar.v S ≼ T_2\})$。
-- 若 $T=mu X . T'$，则 $lr(\{S bar.v S ≼ T\}) = lr(\{T\}) union lr(\{[X arrow.bar T]S bar.v S ≼ T'\})$。□
+- 若 $T="Top"$ 或 $T=X$，则 $lr(\{S bar.v S ⪯ T\}) = lr(\{T\})$。
+- 若 $T=T_1 times T_2$ 或 $T=T_1 arrow T_2$，则 $lr(\{S bar.v S ⪯ T\}) = lr(\{T\}) union lr(\{S bar.v S ⪯ T_1\}) union lr(\{S bar.v S ⪯ T_2\})$。
+- 若 $T=mu X . T'$，则 $lr(\{S bar.v S ⪯ T\}) = lr(\{T\}) union lr(\{[X arrow.bar T]S bar.v S ⪯ T'\})$。□
 
 为了证明自底向上的子表达式包含自顶向下的子表达式，还需要以下引理描述自底向上的子表达式与代换的关系。
 
-*21.9.9　引理*　若 $S ≼ [X arrow.bar Q]T$，则或者 $S ≼ Q$，或者存在 $S' ≼ T$ 使 $S=[X arrow.bar Q]S'$。□
+*21.9.9　引理*　若 $S ⪯ [X arrow.bar Q]T$，则或者 $S ⪯ Q$，或者存在 $S' ⪯ T$ 使 $S=[X arrow.bar Q]S'$。□
 
 *证明*　对 $T$ 做结构归纳。
 
 *情形*　$T="Top"$。只有 $bu$ 的自反性分句允许 `Top` 为有序对的右分量，故必有 $S="Top"$。取 $S'="Top"$ 即得所需结论。
 
-*情形*　$T=Y$。若 $Y=X$，则 $S ≼ [X arrow.bar Q]T = Q$，所需结果由假设即得。若 $Y != X$，则 $[X arrow.bar Q]T=Y$。只有 $bu$ 的自反性分句能支撑此对，故 $S=Y$。取 $S'=Y$ 即得。
+*情形*　$T=Y$。若 $Y=X$，则 $S ⪯ [X arrow.bar Q]T = Q$，所需结果由假设即得。若 $Y != X$，则 $[X arrow.bar Q]T=Y$。只有 $bu$ 的自反性分句能支撑此对，故 $S=Y$。取 $S'=Y$ 即得。
 
-*情形*　$T=T_1 times T_2$。有 $S ≼ [X arrow.bar Q]T = [X arrow.bar Q]T_1 times [X arrow.bar Q]T_2$。根据 $bu$ 的定义，$S$ 可以通过三种方式成为该积类型的自底向上子表达式，逐一考察。
+*情形*　$T=T_1 times T_2$。有 $S ⪯ [X arrow.bar Q]T = [X arrow.bar Q]T_1 times [X arrow.bar Q]T_2$。根据 $bu$ 的定义，$S$ 可以通过三种方式成为该积类型的自底向上子表达式，逐一考察。
 
 - *子情形*　$S=[X arrow.bar Q]T$。取 $S'=T$。
-- *子情形*　$S ≼ [X arrow.bar Q]T_1$。根据归纳假设，或者 $S ≼ Q$（此时得证），或者对某个 $S' ≼ T_1$ 有 $S=[X arrow.bar Q]S'$。后一种情形依 $bu$ 的定义得所需的 $S' ≼ T_1 times T_2$。
-- *子情形*　$S ≼ [X arrow.bar Q]T_2$。类似。
+- *子情形*　$S ⪯ [X arrow.bar Q]T_1$。根据归纳假设，或者 $S ⪯ Q$（此时得证），或者对某个 $S' ⪯ T_1$ 有 $S=[X arrow.bar Q]S'$。后一种情形依 $bu$ 的定义得所需的 $S' ⪯ T_1 times T_2$。
+- *子情形*　$S ⪯ [X arrow.bar Q]T_2$。类似。
 
 *情形*　$T=T_1 arrow T_2$。类似于积情形。
 
-*情形*　$T=mu Y . T'$。有 $S ≼ [X arrow.bar Q]T=mu Y . [X arrow.bar Q]T'$。$S$ 可以通过两种方式成为该 μ 类型的自底向上子表达式。
+*情形*　$T=mu Y . T'$。有 $S ⪯ [X arrow.bar Q]T=mu Y . [X arrow.bar Q]T'$。$S$ 可以通过两种方式成为该 μ 类型的自底向上子表达式。
 
 - *子情形*　$S=[X arrow.bar Q]T$。取 $S'=T$。
-- *子情形*　$S=[Y arrow.bar mu Y . [X arrow.bar Q]T']S_1$ 且 $S_1 ≼ [X arrow.bar Q]T'$。应用归纳假设有两个可能。
-  - $S_1 ≼ Q$。按绑定变量命名约定，$Y in.not op(italic("FV"))(Q)$，因此 $Y in.not op(italic("FV"))(S_1)$。那么 $S=[Y arrow.bar mu Y . [X arrow.bar Q]T']S_1=S_1$，所以 $S ≼ Q$。
-  - 存在 $S_2 ≼ T'$ 使 $S_1=[X arrow.bar Q]S_2$。此时
+- *子情形*　$S=[Y arrow.bar mu Y . [X arrow.bar Q]T']S_1$ 且 $S_1 ⪯ [X arrow.bar Q]T'$。应用归纳假设有两个可能。
+  - $S_1 ⪯ Q$。按绑定变量命名约定，$Y in.not op(italic("FV"))(Q)$，因此 $Y in.not op(italic("FV"))(S_1)$。那么 $S=[Y arrow.bar mu Y . [X arrow.bar Q]T']S_1=S_1$，所以 $S ⪯ Q$。
+  - 存在 $S_2 ⪯ T'$ 使 $S_1=[X arrow.bar Q]S_2$。此时
     $ S &= [Y arrow.bar mu Y . [X arrow.bar Q]T']S_1 \
     &= [Y arrow.bar mu Y . [X arrow.bar Q]T'][X arrow.bar Q]S_2 \
     &= [X arrow.bar Q][Y arrow.bar mu Y . T']S_2. $
@@ -588,9 +588,9 @@ $)
 
 证明的最后一步是说明，μ 类型的所有自顶向下子表达式都能在其自底向上的子表达式中找到。
 
-*21.9.10　命题*　若 $S ⊑ T$，则 $S ≼ T$。□
+*21.9.10　命题*　若 $S ⊑ T$，则 $S ⪯ T$。□
 
-*证明*　我们要证明 $mu td subset.eq mu bu$。根据归纳原理，只需证明 $mu bu$ 为 $td$-closed 的，即 $td(mu bu) subset.eq mu bu$。换言之，要证明 $(A,B) in td(mu bu)$ 蕴含 $(A,B) in mu bu = bu(mu bu)$。若 $td$ 中每个可能从 $mu bu$ 生成 $(A,B)$ 的分句，都有一个同样能从 $mu bu$ 生成 $(A,B)$ 的 $bu$ 分句与之对应，后者就成立。除最后一个分句外，$td$ 的分句都与 $bu$ 相应的分句完全相同，结论显然。在最后一个分句中，有 $(A,B)=(S,mu X . T) in td(mu bu)$ 且 $(S,[X arrow.bar mu X . T]T) in mu bu$，等价地，$S ≼ [X arrow.bar mu X . T]T$。根据引理 21.9.9，或者 $S ≼ mu X . T$，这正是所需的 $(S,mu X . T) in mu bu$；或者存在 $(S',T) in mu bu$ 使 $S=[X arrow.bar mu X . T]S'$。后一种情形由 $bu$ 的最后一个分句给出 $(S,mu X . T) in bu(mu bu)=mu bu$。□
+*证明*　我们要证明 $mu td subset.eq mu bu$。根据归纳原理，只需证明 $mu bu$ 为 $td$-closed 的，即 $td(mu bu) subset.eq mu bu$。换言之，要证明 $(A,B) in td(mu bu)$ 蕴含 $(A,B) in mu bu = bu(mu bu)$。若 $td$ 中每个可能从 $mu bu$ 生成 $(A,B)$ 的分句，都有一个同样能从 $mu bu$ 生成 $(A,B)$ 的 $bu$ 分句与之对应，后者就成立。除最后一个分句外，$td$ 的分句都与 $bu$ 相应的分句完全相同，结论显然。在最后一个分句中，有 $(A,B)=(S,mu X . T) in td(mu bu)$ 且 $(S,[X arrow.bar mu X . T]T) in mu bu$，等价地，$S ⪯ [X arrow.bar mu X . T]T$。根据引理 21.9.9，或者 $S ⪯ mu X . T$，这正是所需的 $(S,mu X . T) in mu bu$；或者存在 $(S',T) in mu bu$ 使 $S=[X arrow.bar mu X . T]S'$。后一种情形由 $bu$ 的最后一个分句给出 $(S,mu X . T) in bu(mu bu)=mu bu$。□
 
 综合本节所得的事实，得到最终的结果。
 
