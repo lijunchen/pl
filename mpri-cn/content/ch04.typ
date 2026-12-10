@@ -154,7 +154,7 @@ $ Lambda alpha. (lambda y : alpha. y) space V --> Lambda alpha. V $
 一个表面上的缺点是，类型擦除语义不支持 _typecase_；不过，可以把运行时的_类型描述_视为_值_来模拟 typecase
 （Crary et al., 2002）。
 
-相反，_类型擦除_语义有若干优点：它不改变无类型项的语义；它与 #sf[ML] 的语义一致——更一般地，与大多数程序设计语言的语义一致。加入副作用时，它会把困难暴露出来，而类型传递语义则会把这些困难掩盖起来。
+另一方面，_类型擦除_语义有若干优点：它不改变无类型项的语义；它与 #sf[ML] 的语义一致——更一般地，与大多数程序设计语言的语义一致。加入副作用时，它会把困难暴露出来，而类型传递语义则会把这些困难掩盖起来。
 
 出于所有这些原因，我们偏爱类型擦除语义，并在本课程余下部分采用它。注意，我们允许在类型抽象之下求值，是选择类型擦除语义的结果——而不是反过来。
 
@@ -642,7 +642,7 @@ $
   italic("ch") quad eq.delta quad lambda x. lambda y. sans("if") space M space sans("then") space x space sans("else") space y
   quad : quad forall beta. beta -> beta -> beta
 $
-然而，许多表达式在 System $sans("F")_eta$ 中仍没有最一般的类型。为了看清困难所在，考虑 _ch_ 对 _id_ 的应用 _chid_。它如何被定型？如果我们保持 _id_ 为多态，那么 _chid_ 的类型为
+然而，许多表达式在 System $sans("F")_eta$ 中仍没有最一般的类型。为了看清困难所在，考虑 _ch_ 对 _id_ 的应用 _chid_。它该如何定型？如果我们保持 _id_ 为多态，那么 _chid_ 的类型为
 $(forall alpha. alpha -> alpha) -> (forall alpha. alpha -> alpha)$，记为 $tau_1$；反之，如果我们实例化 _id_，那么
 _chid_ 的类型为 $forall alpha. (alpha -> alpha) -> (alpha -> alpha)$，记为 $tau_2$——就像在 #sf[ML] 中类型方案在使用时自动被实例化那样。这两个类型在 System #sf[F] 中不可比较。尽管在 System $sans("F")_eta$ 中有 $tau_2 <= tau_1$#footnote[译注　原文误作 $tau_1 <= tau_2$。由 #rule-name("Distributivity") 可得 $tau_2 <= tau_1$，下面的强制转换上下文也正是由类型 $tau_2$ 构造出类型 $tau_1$；反方向因参数位置的逆变而不成立。]
 （由强制转换上下文
@@ -1024,7 +1024,7 @@ $ sans("let") x = a_1 sans("in") a_2 quad --> quad a_1; [x |-> a_1] a_2 $
 $ sans("let") x = a_1 sans("in") a_2 quad --> quad [x |-> a_1] a_2 $
 这一直观提示了类型检查和类型推断算法。然而，这些算法_不实用_，因为它们具有_内在的_指数复杂度；而且分离编译也使归约到 let 正规形无法进行。
 
-下面，我们研究 Damas 和 Milner 类型系统的一个直接表述，它不涉及 let 正规形。它是_实用的_：它能导出一个高效的类型推断算法（见第 9 章）；并且它支持分离编译。
+下面，我们研究 Damas 和 Milner 类型系统的一种直接表述，它不涉及 let 正规形。这种表述是_实用的_：由它可以得到一个高效的类型推断算法（见第 9 章），而且它支持分离编译。
 
 === 定义
 
