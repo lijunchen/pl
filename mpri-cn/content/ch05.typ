@@ -158,7 +158,7 @@ $)
   存在类型的 $delta_exists$ 归约是宽松的，它允许归约类型错误的项。给出该规则的一个更严格的版本。关于 $delta$-规则的主体归约和进展性的证明（习题 35）需要做哪些修改？
 ]
 
-注意，我们的 $delta_exists$-归约把“对 pack 的结果执行 unpack”归约为一个多态函数，它把自己的参数应用于被打包的值。这仍然是一种CPS 编码。似乎更自然的做法是把 $sans("unpack")_(exists alpha. tau)$ 当作二元析构子，从而避免这一中间步骤，得到更直观的归约规则：
+注意，我们的 $delta_exists$-归约把“对 pack 的结果执行 unpack”归约为一个多态函数，它把自己的参数应用于被打包的值。这仍然是一种 CPS 编码。似乎更自然的做法是把 $sans("unpack")_(exists alpha. tau)$ 当作二元析构子，从而避免这一中间步骤，得到更直观的归约规则：
 #tagged($(delta_exists)$, $
   sans("unpack")_(exists alpha. tau_0) (sans("pack")_(exists alpha. tau) space tau' space V) space tau_1 space (Lambda alpha. lambda x : tau. M)
   quad --> quad [x |-> V][alpha |-> tau'] M
@@ -192,7 +192,7 @@ $tau_0$ 完全由 $M$ 以及被打包的值的给定类型 $exists alpha. tau$ �
 
 === 隐式类型的存在类型
 
-直观上，pack 和 unpack 只是可以被类型擦除丢弃的类型信息。更确切地说，$sans("pack") tau', M sans("as") exists alpha. tau$ 的擦除是 $ceil(M)$（译注　原文此处 $exists alpha. tau$ 重复了一次），而
+直观上，pack 和 unpack 只是可以被类型擦除丢弃的类型信息。更确切地说，$sans("pack") tau', M sans("as") exists alpha. tau$ 的擦除是 $ceil(M)$#footnote[译注　原文此处 $exists alpha. tau$ 重复了一次。]，而
 $sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 的擦除是 let 绑定 $sans("let") x = ceil(M_1) sans("in") ceil(M_2)$。#footnote[译注　原文此处的擦除结果写作 $M$ 和 $sans("let") x = M_1 sans("in") M_2$，未加擦除记号；此处写作 $ceil(M)$、$ceil(M_1)$、$ceil(M_2)$ 以明确是子项的擦除。]类型擦除之后，隐式类型 System #sf[F] 中存在类型的定型规则如下：
 #rules(
   rule(name: "iF-Unpack", $Gamma tack a_1 : exists alpha. tau_1$,
@@ -200,18 +200,18 @@ $sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 的擦除是 let 绑�
     $Gamma tack sans("let") x = a_1 sans("in") a_2 : tau_2$),
   rule(name: "iF-Pack", $Gamma tack a : [alpha |-> tau'] tau$, $Gamma tack a : exists alpha. tau$),
 )
-注意，这里的 let 绑定并不是当作立即应用的语法糖来类型检查的。它的语义保持不变：
+注意，这里的 let 绑定并不是当作立即应用的语法糖来类型检查的。它的语义保持不变：#footnote[译注　原文求值上下文文法中漏写了“$|$”。]
 $
   E ::= dots | sans("let") x = [thin] sans("in") M #h(4em)
   sans("let") x = V sans("in") M --> [x |-> V] M
 $
-（译注　原文求值上下文文法中漏写了“$|$”。）语义仍然是类型擦除的吗？是的，但有一个微妙之处！这只在按值调用中成立。在按名调用语义中，let 绑定的表达式在参数代换之前不会被归约，也就是说，规则会是：
+语义仍然是类型擦除的吗？是的，但有一个微妙之处！这只在按值调用中成立。在按名调用语义中，let 绑定的表达式在参数代换之前不会被归约，也就是说，规则会是：
 $ sans("let") x = a_1 sans("in") a_2 --> [x |-> a_1] a_2 $
 在有存在类型的情况下，这会破坏主体归约！这最早是由 Sørensen 和 Urzyczyn (2006) 注意到的。另见 Fujita and Schubert (2009, §9)。
 
 为了看清这一点，令 $tau_0$ 为 $exists alpha. (alpha -> alpha) -> (alpha -> alpha)$，令 $v_0$ 为类型 $sans("bool")$ 的一个值。然后，令 $v_1$ 和 $v_2$ 为类型 $tau_0$ 的两个值，具有不相容的见证类型，例如取
 $lambda f. lambda x. 1 + (f space (1 + x))$ 和
-$lambda f. lambda x. italic("not") space (f space (italic("not") space x))$。令 $v$ 为类型 $sans("bool") -> tau_0$ 的函数 $lambda b. sans("if") b sans("then") v_1 sans("else") v_2$，它根据参数 $b$ 返回 $v_1$ 或 $v_2$ 之一（译注　原文此处大写为 $V_1$、$V_2$，与前文的 $v_1$、$v_2$ 不一致）。于是我们有归约
+$lambda f. lambda x. italic("not") space (f space (italic("not") space x))$。令 $v$ 为类型 $sans("bool") -> tau_0$ 的函数 $lambda b. sans("if") b sans("then") v_1 sans("else") v_2$，它根据参数 $b$ 返回 $v_1$ 或 $v_2$ 之一#footnote[译注　原文此处大写为 $V_1$、$V_2$，与前文的 $v_1$、$v_2$ 不一致。]。于是我们有归约
 $
   a_1 quad = quad sans("let") x = v space v_0 sans("in") x space (x space (lambda y. y)) quad --> quad
   v space v_0 space (v space v_0 space (lambda y. y)) quad = quad a_2
