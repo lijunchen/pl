@@ -52,7 +52,7 @@ $ & (mu Y . chevron.l "zero" : "Unit", "succ" : Y chevron.r) -> \
 
 然而，从所研究的语言中省略类型定义并不总是可能的或切实可行的。在某些情况下，类型定义明确地是语言本身的一部分。例如，ML 语言允许用户使用 `type` 关键字进行类型定义。C 和 C++ 允许用 `typedef` 关键字作类似的定义。
 
-另一方面，语言的实现可能会保留定义而不是把它们代换掉；展开所有定义可能导致类型大得多。诸如 DAG 表示和散列合并（Shao、League 和 Monnier，1998）这样的技术可以缓解这一问题，但其结果的可读性可能会大大降低：如果一个类型最初是用缩写写出的，那么在显示该类型时（例如，如 TAPL §11.4 中所讨论的，在类型检查期间报告错误时）往往希望保留这些缩写。
+另一方面，语言的实现可能会保留定义而不是把它们代换掉；展开所有定义可能使类型变得大得多。诸如 DAG 表示和散列合并（Shao、League 和 Monnier，1998）这样的技术可以缓解这一问题，但其结果的可读性可能会大大降低：如果一个类型最初是用缩写写出的，那么在显示该类型时（例如，如 TAPL §11.4 中所讨论的，在类型检查期间报告错误时）往往希望保留这些缩写。
 
 如果语言或其实现中包含类型定义，我们仍然希望知道诸如类型安全这样的性质继续成立，并且我们的算法（例如用于类型检查或代码变换的算法）是正确的。然而，加入定义机制可能会以并不立即显然的方式改变类型系统的性质。例如，设 $X$ 是一个把类型映为类型的算子。在 $F^omega$ 中，类型等价 $X thin T_1 equiv X thin T_2$ 成立当且仅当 $T_1 equiv T_2$。但如果 $X$ 被定义为常值算子 $lambda Y kk * . Int$，那么 $X thin T_1 equiv X thin T_2$ 就突然对任意的 $T_1$ 和 $T_2$ 都成立了。
 
@@ -88,7 +88,7 @@ module nn = diag(n’)
 
 9.2 节通过考虑一个基于半透明和的二等模块演算 $lLM$，把第 8 章的部分内容形式化。我们同样可以选择只指定 kind，或者同时指定 kind 和定义，但现在所有的类型定义都出现在模块接口中。这需要规定一个模块和接口的语言，并且还引入了一种有限形式的依赖类型（因为包含项的模块可以出现在类型中）。
 
-最后，9.3 节定义 $lS$，它是 $llet$ 的推广，把定义纳入 kind 系统本身。kind $*$ 归类所有普通的类型，而新的、更精确的 *singleton kind* $S(T)$ 只归类那些与 $T$ 等价的普通类型。这使得在任何指定 kind 的地方都可以进行定义。然后，我们通过证明可以用阶段分离变换把模块翻译掉，来把 $lLM$ 与 $lS$ 联系起来。
+最后，9.3 节定义 $lS$，它是 $llet$ 的推广，把定义纳入 kind 系统本身。kind $*$ 归类所有普通的类型，而新的、更精确的 *singleton kind* $Sg(T)$ 只归类那些与 $T$ 等价的普通类型。这使得在任何指定 kind 的地方都可以进行定义。然后，我们证明可以用阶段分离变换把模块翻译掉，从而把 $lLM$ 与 $lS$ 联系起来。
 
 所有三个系统都被描述为 $Fw$ 的变体，$Fw$ 是用积类型和外延性（eta）扩展的高阶多态 λ 演算。这个基础语言的类型和 kind 在图 9-1 中给出，项在图 9-2 中给出。尽管不是系统形式上的一部分，许多例子仍将假定存在人们熟悉的基本类型（例如 Nat 或 Bool）和项（例如数值常量和加法）。
 
@@ -216,15 +216,15 @@ derivation(
 
 *9.1.2　命题〔有效性〕*
 
-+ 若对任何判断形式 $cal(J)$ 有 $Gamma tack cal(J)$，则 $Gamma tack wf$。
++ 对任何判断形式 $cal(J)$，若 $Gamma tack cal(J)$，则 $Gamma tack wf$。
 + 若 $Gamma_1, Gamma_2 tack wf$，则 $Gamma_1 tack wf$ 且 $dom(Gamma_1) inter dom(Gamma_2) = emptyset$。
 + 若 $Gamma tack T kk K$，则 $"FV"(T) subset.eq dom(Gamma)$。
 + 若 $Gamma tack S equiv T kk K$，则 $Gamma tack S kk K$ 且 $Gamma tack T kk K$。□
 
 *9.1.3　命题〔代换〕*
 
-+ 若对任何判断形式 $cal(J)$ 有 $Gamma_1, X kk K, Gamma_2 tack cal(J)$，并且 $Gamma_1 tack T kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) cal(J)$。
-+ 若对任何判断形式 $cal(J)$ 有 $Gamma_1, X kk K = S, Gamma_2 tack cal(J)$，并且 $Gamma_1 tack S equiv T kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) cal(J)$。
++ 对任何判断形式 $cal(J)$，若 $Gamma_1, X kk K, Gamma_2 tack cal(J)$ 且 $Gamma_1 tack T kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) cal(J)$。
++ 对任何判断形式 $cal(J)$，若 $Gamma_1, X kk K = S, Gamma_2 tack cal(J)$ 且 $Gamma_1 tack S equiv T kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) cal(J)$。
 + 若 $Gamma_1, X kk K, Gamma_2 tack S kk L$ 且 $Gamma_1 tack T equiv T' kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) S equiv sb(X, T') S kk L$。□
 
 *9.1.4　习题〔★★，推荐〕*　解释为什么如果从 T-TLet 中省略前提 $Gamma tack T_2 kk *$，类型系统就会是不可靠的。□
@@ -261,7 +261,7 @@ $ (Gamma atk S_1 peq T_1 kk * quad Gamma atk S_2 peq T_2 kk *) / (Gamma atk S_1 
 $ (Gamma atk S_1 seq T_1 arrow.t K_1 => K_2 quad Gamma atk S_2 peq T_2 kk K_1) / (Gamma atk S_1 thin S_2 seq T_1 thin T_2 arrow.t K_2) $
 ]
 
-#footnote[原书图 9-5 结构类型等价规则的前提中把 $kk *$ 误作 $arrow.t *$，这里已径改。——译者注]方便的是，这个比较算法的正确性可以用与第 6 章相同的逻辑关系证明来证明，只需作少许修改。这里我们感兴趣的是由 kind 归类的类型的等价，但这恰好对应于第 6 章中所考虑的由类型归类的项的等价问题。特别地，这里的 kind $*$ 对应于第 6 章中的基本类型 $b$。把逻辑等价关系改写为针对类型和 kind 的关系（并稍加简化，因为我们没有“unit kind”），就得到：
+#footnote[原书图 9-5 结构类型等价规则的前提中把 $kk *$ 误作 $arrow.t *$，这里已径改。——译者注]方便的是，要证明这个比较算法的正确性，可以沿用第 6 章的逻辑关系证明，只需作少许修改。这里我们感兴趣的是由 kind 归类的类型的等价，但这恰好对应于第 6 章中所考虑的由类型归类的项的等价问题。特别地，这里的 kind $*$ 对应于第 6 章中的基本类型 $b$。把逻辑等价关系改写为针对类型和 kind 的关系（并稍加简化，因为我们没有“unit kind”），就得到：
 
 *9.1.6　定义〔逻辑等价〕*　逻辑等价定义如下：
 
@@ -409,13 +409,13 @@ $ & Pi m : (Sigma m' : mb(*) . mb(!m')). \
 
 剩下的模块表达式是密封运算 $M :> I$。这就是第 8 章中的 generative 密封运算，它接受模块 $M$，隐藏关于该模块的所有信息，只保留接口 $I$ 中明确提到的信息。它用于信息隐藏的目的，以创建抽象（不透明）类型。
 
-语法中分离出了一个模块的语法集合，用第 8 章的术语来说，它们是*确定*的（具有在编译时可预测的类型分量）。只有确定的模块才允许出现在类型中。有些非值（例如 $mb(mb(Nat kk *)\, mb(Bool kk *)).1$）在语法上是确定的，因而可以出现在类型中。这一设计源于如下事实：我们必须允许诸如 $!m.1$ 这样的模块投影出现在类型中，同时又希望类型的语法在把变量替换为值（例如把 $m$ 替换为 $mb(mb(Nat kk *)\, mb(Bool kk *))$）之下是封闭的。#footnote[另一种选择是重新定义代换，使之归约所引入的任何新的“从序对值中投影”（Lillibridge，1997）。]
+语法中单独分出了一类模块，用第 8 章的术语来说，它们是*确定*的（具有在编译时可预测的类型分量）。只有确定的模块才允许出现在类型中。有些非值（例如 $mb(mb(Nat kk *)\, mb(Bool kk *)).1$）在语法上是确定的，因而可以出现在类型中。这一设计源于如下事实：我们必须允许诸如 $!m.1$ 这样的模块投影出现在类型中，同时又希望类型的语法在把变量替换为值（例如把 $m$ 替换为 $mb(mb(Nat kk *)\, mb(Bool kk *))$）之下是封闭的。#footnote[另一种选择是重新定义代换，使之归约所引入的任何新的“从序对值中投影”（Lillibridge，1997）。]
 
 === 定型与求值规则
 
 $lLM$ 的静态语义见图 9-6。判断 $Gamma tack I$ 定义了接口的良构性，它要求接口中的所有类型都是良构的。更有趣的是子接口关系 $Gamma tack I <: I'$，尽管 $lLM$ 没有子类型关系，它也是非平凡的。这里关键的规则是 SI-Forget，它规定具有透明接口的模块可以当作具有相应的不透明接口来使用；接口中的类型定义在无关紧要时可以忽略。其他基本接口的子类型与等价相一致。为简单起见，SI-Pi 规定函子的接口在其定义域上是不变的（逆变也是一个合理的选择），但除此之外，依赖接口都是协变的。
 
-*9.2.1　习题〔★〕*　为上面的 `diag` 函子找出一个语法上不同（但等价）的精确接口，以及一个 `diag` 也满足的严格更不精确的接口。□
+*9.2.1　习题〔★〕*　为上面的 `diag` 函子找出一个语法上不同（但等价）的精确接口，以及一个 `diag` 也满足、但精确程度严格更低的接口。□
 
 *9.2.2　习题〔★，推荐〕*　语言 $lLM$ 有子接口关系，但没有子类型。假设我们加入子类型，例如 $Nat <: "Top"$。接口 $mb(Nat)$ 与 $mb("Top")$ 应当有什么关系？$mb(* = Nat)$ 与 $mb(* = "Top")$ 呢？□
 
@@ -427,9 +427,9 @@ $lLM$ 只增加了一条 kinding 规则 K-MProj，它表明：只要 $W$ 的接�
 
 规则 M-Term 和 M-Type 为两类原始模块给出精确的接口；透明接口可以按照 M-Sub 的规定由 subsumption 削弱。
 
-规则 M-Var 到 M-Apply 与其他带依赖类型的系统中的规则类似。唯一可能令人惊讶的，是规则 M-Snd 和 M-Apply 中对非依赖接口的要求。在许多系统中，对其归类者带有依赖的项的应用（或从中投影）可以用代换来处理，但代换一般的模块可能会导致不良构的类型，因为只有语法上确定的模块才可以出现在类型中。
+规则 M-Var 到 M-Apply 与其他带依赖类型的系统中的规则类似。唯一可能令人惊讶的，是规则 M-Snd 和 M-Apply 中对非依赖接口的要求。在许多系统中，即使一个对象的归类者带有依赖，对它的应用（或从它作的投影）也可以用代换来处理；但代入一般的模块可能会得到不良构的类型，因为只有语法上确定的模块才可以出现在类型中。
 
-规则 M-Self 由下面的观察来证明其合理性：假设一个确定的模块 $W$ 满足接口 $mb(K)$。现在考虑接口 $mb(K = !W)$；这是一个包含单个类型的模块的接口，该类型具体就是 $W$ 中所包含的类型。显然 $W$ 本身满足这一描述，因而应当具有后一个接口。M-Self 保证这总是可证明的。规则 M-Self1 和 M-Self2 是类似的，它们允许把 M-Self 规则应用于更大模块的子模块。例如，同时使用这三条规则，我们可以得出
+规则 M-Self 的合理性来自下面的观察：假设一个确定的模块 $W$ 满足接口 $mb(K)$。现在考虑接口 $mb(K = !W)$；这是一个包含单个类型的模块的接口，该类型具体就是 $W$ 中所包含的类型。显然 $W$ 本身满足这一描述，因而应当具有后一个接口。M-Self 保证这总是可证明的。规则 M-Self1 和 M-Self2 是类似的，它们允许把 M-Self 规则应用于更大模块的子模块。例如，同时使用这三条规则，我们可以得出
 
 $ m : mb(*) times mb(*) tack m : mb(* = !m.1) times mb(* = !m.2) $
 
@@ -439,7 +439,7 @@ $ m : mb(*) times mb(*) tack m : mb(* = !m.1) times mb(* = !m.2) $
 
 $ (Gamma tack W : Sigma m : I_1 . I_2) / (Gamma tack W.2 : sb(m, W.1) I_2) quad ("M-SndW") quad quad (Gamma tack M_1 : Pi m : I_1 . I_2 quad Gamma tack W_2 : I_1) / (Gamma tack M_1 thin W_2 : sb(m, W_2) I_2) quad ("M-ApplyW") $
 
-例如，假设我们有 $M_1 : Pi m : mb(*) . mb(* = !m times !m)$ 和 $W_2 : mb(*)$。$M_1$ 的接口是依赖的，所以我们不能直接用 M-Apply 来对应用 $M_1 thin W_2$ 进行类型检查，但我们可以利用 SI-Pi、SI-Forget、SI-Opaque 和 M-Sub 证明 $M_1$ 满足严格更不精确的接口 $Pi m : mb(* = !W_2) . mb(* = !m times !m)$，因而 $M_1$ 满足等价的接口 $Pi m : mb(* = !W_2) . mb(* = !W_2 times !W_2)$，也就是说，我们有 $M_1 : mb(* = !W_2) -> mb(* = !W_2 times !W_2)$。现在由 M-Self 我们有 $W_2 : mb(* = !W_2)$，所以 M-Apply 的前提得到满足，我们得到 $M_1 thin W_2 : mb(* = !W_2 times !W_2)$，这恰好是可容许规则 M-ApplyW 所预言的。
+例如，假设我们有 $M_1 : Pi m : mb(*) . mb(* = !m times !m)$ 和 $W_2 : mb(*)$。$M_1$ 的接口是依赖的，所以我们不能直接用 M-Apply 来对应用 $M_1 thin W_2$ 进行类型检查，但我们可以利用 SI-Pi、SI-Forget、SI-Opaque 和 M-Sub 证明 $M_1$ 满足一个精确程度严格更低的接口 $Pi m : mb(* = !W_2) . mb(* = !m times !m)$，因而 $M_1$ 满足等价的接口 $Pi m : mb(* = !W_2) . mb(* = !W_2 times !W_2)$，也就是说，我们有 $M_1 : mb(* = !W_2) -> mb(* = !W_2 times !W_2)$。现在由 M-Self 我们有 $W_2 : mb(* = !W_2)$，所以 M-Apply 的前提得到满足，我们得到 $M_1 thin W_2 : mb(* = !W_2 times !W_2)$，这恰好是可容许规则 M-ApplyW 所预言的。
 
 最后，M-Seal 规则是 subsumption 的一种显式形式，它隐藏了所指定的接口中没有提到的一切信息。模块
 
@@ -455,7 +455,7 @@ $ mb(mb(Bool kk *)\, mb("true")) :> Sigma m' : mb(*) . mb(!m') $
 
 而任何使用该模块的代码都会继续通过类型检查。
 
-模块的求值关系看起来与任何带序对的 λ 演算的求值关系非常相似。唯一全新的规则是 EM-Seal。这个密封运算是 generative 的，它通过在每次执行密封运算时模仿创建一个新的抽象类型来影响类型检查，但一旦我们检查了抽象得到尊重，就可以忽略密封；当程序开始运行时，它没有任何可观察的效果。
+模块的求值关系看起来与任何带序对的 λ 演算的求值关系非常相似。唯一全新的规则是 EM-Seal。这个密封运算是 generative 的：每执行一次密封，它都模拟创建一个全新的抽象类型，从而影响类型检查。但一旦我们检查过抽象确实得到尊重，就可以忽略密封；当程序开始运行时，它没有任何可观察的效果。
 
 === 类型等价与类型检查
 
@@ -497,7 +497,7 @@ $ Gamma atk (lambda X kk K_11 . T_12) T_2 whr sb(X, T_2) T_12 quad quad (Gamma a
 
 *9.2.4　习题〔★，↛〕*　验证按照图 9-7 所示的弱头归约定义，我们有 $m : (Sigma m' : mb(*) . mb(* = !m')) atk !m.2 whn !m.1$。□
 
-然而，诸如 $lLM$ 这样的模块语言的性质的证明可能很快就变得困难，因为类型等价关系现在是借助静态语义的所有其他判断来定义的，包括模块的良构性（通过 Q-MProj），因而也包括项的良构性。不过，对于与 $lLM$ 密切相关的系统，可靠性和可判定性的结果已经得到证明（Lillibridge，1997；Dreyer、Crary 和 Harper，2003）。
+然而，对于 $lLM$ 这样的模块语言，其性质的证明可能很快就变得困难，因为类型等价关系现在是借助静态语义的所有其他判断来定义的，包括模块的良构性（通过 Q-MProj），因而也包括项的良构性。不过，对于与 $lLM$ 密切相关的系统，可靠性和可判定性的结果已经得到证明（Lillibridge，1997；Dreyer、Crary 和 Harper，2003）。
 
 == 9.3　singleton kind <atapl-9-3>
 
@@ -637,12 +637,12 @@ $ "size"(*) & eq.def 1 \
 
 *9.3.2　命题〔弱化〕*
 
-+ 若对任何 $lS$ 判断形式 $cal(J)$ 有 $Gamma_1, Gamma_3 tack cal(J)$，且 $Gamma_1, Gamma_2, Gamma_3 tack wf$，则 $Gamma_1, Gamma_2, Gamma_3 tack cal(J)$。
++ 对任何 $lS$ 判断形式 $cal(J)$，若 $Gamma_1, Gamma_3 tack cal(J)$ 且 $Gamma_1, Gamma_2, Gamma_3 tack wf$，则 $Gamma_1, Gamma_2, Gamma_3 tack cal(J)$。
 + 若 $Gamma_1, X kk K, Gamma_2 tack cal(J)$ 且 $Gamma_1 tack L <: K$，则 $Gamma_1, X kk L, Gamma_2 tack cal(J)$。□
 
 *9.3.3　命题〔代换〕*
 
-+ 若对任何判断形式 $cal(J)$ 有 $Gamma_1, X kk K, Gamma_2 tack cal(J)$，且 $Gamma_1 tack T kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) cal(J)$。
++ 对任何判断形式 $cal(J)$，若 $Gamma_1, X kk K, Gamma_2 tack cal(J)$ 且 $Gamma_1 tack T kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) cal(J)$。
 + 若 $Gamma_1, X kk K, Gamma_2 tack S kk L$ 且 $Gamma_1 tack T equiv T' kk K$，则 $Gamma_1, sb(X, T) Gamma_2 tack sb(X, T) S equiv sb(X, T') S kk sb(X, T) L$。□
 
 *9.3.4　命题〔有效性〕*
@@ -666,7 +666,7 @@ $ "size"(*) & eq.def 1 \
 + 若 $Gamma tack S equiv T kk K$ 且 $Gamma tack K <: L$，则 $Gamma tack "S"(S kk K) <: "S"(T kk L)$。
 + 若 $Gamma tack T kk K$，则 $Gamma tack "S"(T kk K) <: "S"(T kk "S"(T kk K))$。□
 
-*证明*　我们只给出第一部分的证明，它对 $K$ 的大小作归纳得出。设 $Gamma tack T kk K$。
+*证明*　我们只给出第一部分的证明，对 $K$ 的大小作归纳。设 $Gamma tack T kk K$。
 
 *情形* $K = *$，所以 $"S"(T kk K) = Sg(T)$。
 
@@ -862,7 +862,7 @@ $ tr(x) & := x quad quad & tr({t_1, t_2}) & := {tr(t_1), tr(t_2)} \
 
 类型的翻译 $tr(T)$ 非常简单。阶段分离之所以可能，是因为类型中对模块的引用只涉及这些模块中的类型。因此，我们可以把所有形如 $!W$ 的模块投影替换为 $W$ 的静态部分 $ps(W)$。类似地，项的翻译遍历并翻译所有类型，并把每一个从模块中投影出值的 $!M$ 替换为 $M$ 的动态部分。
 
-上下文的翻译翻译类型，保持 kind 不变（因为 $lLM$ 的 kind 不包含类型、项或变量），并把关于模块变量 $m$ 的每个假设替换为关于两个相应变量 $Xm$ 和 $xm$ 的假设。
+翻译上下文时，翻译其中的类型，保持 kind 不变（因为 $lLM$ 的 kind 不包含类型、项或变量），并把关于模块变量 $m$ 的每个假设替换为关于两个相应变量 $Xm$ 和 $xm$ 的假设。
 
 *9.3.11　习题〔★★，推荐〕*　计算 `diag` 函子的 $lLM$ 定义的静态部分和动态部分。它们与上面给出的直观翻译有何不同？□
 
