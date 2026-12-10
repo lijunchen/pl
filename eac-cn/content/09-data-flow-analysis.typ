@@ -78,7 +78,7 @@
   #table(
     columns: (auto, auto, auto),
     align: (center, center, center),
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.65em, y: 0.25em),
     fill: (_, y) => if y == 0 { luma(86%) } else { none },
     table.header([*$n$*], [*#sc[Dom]*], [*#sc[IDom]*]),
@@ -138,7 +138,7 @@ $
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.4em, y: 0.28em),
     fill: (_, y) => if y <= 1 { luma(86%) } else { none },
     table.header(
@@ -191,7 +191,7 @@ RPO 遍历会以一种一致的次序，在访问节点之前尽可能多地先�
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.5em, y: 0.28em),
     fill: (_, y) => if y == 0 { luma(86%) } else { none },
     table.header([], [*$B_0$*], [*$B_1$*], [*$B_2$*], [*$B_3$*], [*$B_4$*], [*$B_5$*], [*$B_6$*], [*$B_7$*], [*$B_8$*]),
@@ -208,7 +208,7 @@ RPO 遍历会以一种一致的次序，在访问节点之前尽可能多地先�
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.4em, y: 0.28em),
     fill: (_, y) => if y <= 1 { luma(86%) } else { none },
     table.header(
@@ -232,7 +232,7 @@ RPO 遍历会以一种一致的次序，在访问节点之前尽可能多地先�
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.6em, y: 0.28em),
     fill: (_, y) => if y == 0 { luma(86%) } else { none },
     table.header([], [*$B_0$*], [*$B_1$*], [*$B_2$*], [*$B_3$*], [*$B_4$*], [*$B_5$*]),
@@ -247,7 +247,7 @@ RPO 遍历会以一种一致的次序，在访问节点之前尽可能多地先�
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.6em, y: 0.28em),
     fill: (_, y) => if y <= 1 { luma(86%) } else { none },
     table.header(
@@ -297,7 +297,7 @@ $
     #table(
       columns: (auto, auto, auto),
       align: (center, center, center),
-      stroke: (y: 0.4pt + luma(82%), x: none),
+      stroke: (x: none, y: 0.4pt + luma(82%)),
       inset: (x: 0.65em, y: 0.28em),
       fill: (_, y) => if y == 0 { luma(86%) } else { none },
       table.header([], [*#sc[UEVar]*], [*#sc[VarKill]*]),
@@ -333,7 +333,7 @@ $
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.3em, y: 0.28em),
     fill: (_, y) => if y <= 1 { luma(86%) } else { none },
     table.header(
@@ -366,7 +366,7 @@ $"LiveOut"(n)$ 应当包含 $v$，当且仅当 $v$ 在基本块 $n$ 的末尾处
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.3em, y: 0.28em),
     fill: (_, y) => if y <= 1 { luma(86%) } else { none },
     table.header(
@@ -393,7 +393,7 @@ $"LiveOut"(n)$ 应当包含 $v$，当且仅当 $v$ 在基本块 $n$ 的末尾处
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.5em, y: 0.28em),
     fill: (_, y) => if y == 0 { luma(86%) } else { none },
     table.header([], [*$B_0$*], [*$B_1$*], [*$B_2$*], [*$B_3$*], [*$B_4$*], [*$B_5$*], [*$B_6$*], [*$B_7$*], [*$B_8$*]),
@@ -680,7 +680,7 @@ $"MayMod"(p)$ 初始化为在 $p$ 中局部修改、在 $p$ 之外可见的所�
   #table(
     columns: 10,
     align: (left, center, center, center, center, center, center, center, center, center),
-    stroke: (y: 0.4pt + luma(80%)),
+    stroke: (x: none, y: 0.4pt + luma(80%)),
     inset: (x: 0.42em, y: 0.35em),
     fill: (_, y) => if y == 0 { luma(85%) } else { none },
     table.header([], [$B_0$], [$B_1$], [$B_2$], [$B_3$], [$B_4$], [$B_5$], [$B_6$], [$B_7$], [$B_8$]),
@@ -834,7 +834,7 @@ $"DF"(p)$ 简而言之就是满足这两条准则的所有节点构成的集合�
     #table(
       columns: 6,
       align: (left, center, center, center, center, center),
-      stroke: (y: 0.4pt + luma(80%)),
+      stroke: (x: none, y: 0.4pt + luma(80%)),
       inset: (x: 0.45em, y: 0.32em),
       fill: (_, y) => if y == 0 { luma(85%) } else { none },
       table.header([], [$B_0$], [$B_1$], [$B_2$], [$B_3$], [$B_4$]),
@@ -844,7 +844,7 @@ $"DF"(p)$ 简而言之就是满足这两条准则的所有节点构成的集合�
     #table(
       columns: 5,
       align: (left, center, center, center, center),
-      stroke: (y: 0.4pt + luma(80%)),
+      stroke: (x: none, y: 0.4pt + luma(80%)),
       inset: (x: 0.45em, y: 0.32em),
       fill: (_, y) => if y == 0 { luma(85%) } else { none },
       table.header([], [$B_5$], [$B_6$], [$B_7$], [$B_8$]),
@@ -856,7 +856,7 @@ $"DF"(p)$ 简而言之就是满足这两条准则的所有节点构成的集合�
     #table(
       columns: 2,
       align: (center, center),
-      stroke: (y: 0.4pt + luma(80%)),
+      stroke: (x: none, y: 0.4pt + luma(80%)),
       inset: (x: 0.9em, y: 0.32em),
       fill: (_, y) => if y == 0 { luma(85%) } else { none },
       table.header([#b[名称]], [#b[Blocks]]),
@@ -888,7 +888,7 @@ $B_1$ 中对 `a` 的定值会在 $"DF"(B_1) = \{ B_1 \}$ 的每一个基本块�
   #table(
     columns: 6,
     align: (left, center, center, center, center, center),
-    stroke: (y: 0.4pt + luma(80%)),
+    stroke: (x: none, y: 0.4pt + luma(80%)),
     inset: (x: 0.55em, y: 0.35em),
     fill: (_, y) => if y == 0 { luma(85%) } else { none },
     table.header([], [`a`], [`b`], [`c`], [`d`], [`i`]),
@@ -1566,7 +1566,7 @@ $T_1$ 与 $T_2$ 未能归约该图，根源在于图本身的一项基本性质�
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
     align: center + horizon,
-    stroke: (y: 0.4pt + luma(82%), x: none),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.55em, y: 0.28em),
     fill: (_, y) => if y == 0 { luma(86%) } else { none },
     table.header([], [*$B_0$*], [*$B_1$*], [*$B_2$*], [*$B_3$*], [*$B_4$*], [*$B_5$*], [*$B_6$*], [*$B_7$*], [*$B_8$*]),
@@ -1588,7 +1588,7 @@ $T_1$ 与 $T_2$ 未能归约该图，根源在于图本身的一项基本性质�
     #table(
       columns: (auto, auto, auto, auto, auto, auto, auto),
       align: center + horizon,
-      stroke: (y: 0.4pt + luma(82%), x: none),
+      stroke: (x: none, y: 0.4pt + luma(82%)),
       inset: (x: 0.45em, y: 0.25em),
       fill: (_, y) => if y == 0 { luma(86%) } else { none },
       table.header([], [*$B_0$*], [*$B_1$*], [*$B_2$*], [*$B_3$*], [*$B_4$*], [*$B_5$*]),
@@ -1602,7 +1602,7 @@ $T_1$ 与 $T_2$ 未能归约该图，根源在于图本身的一项基本性质�
     #table(
       columns: (auto, auto, auto, auto, auto, auto, auto),
       align: center + horizon,
-      stroke: (y: 0.4pt + luma(82%), x: none),
+      stroke: (x: none, y: 0.4pt + luma(82%)),
       inset: (x: 0.5em, y: 0.28em),
       fill: (_, y) => if y <= 1 { luma(86%) } else { none },
       table.header(

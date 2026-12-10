@@ -191,7 +191,7 @@ FA 也可能在输入中遇到词法错误。某个字符 $x_j$ 可能把它带�
 #align(center, table(
   columns: 12,
   align: center,
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.45em, y: 0.3em),
   fill: (_, y) => if y == 0 { luma(86%) } else { none },
   table.header(
@@ -600,7 +600,7 @@ $Q$ 可能变得很大，最多可有 $|2^N|$ 个不同的状态。NFA 的非确
   #align(center, table(
     columns: 6,
     align: (center, center, center, center, center, center),
-    stroke: (y: 0.4pt + luma(82%)),
+    stroke: (x: none, y: 0.4pt + luma(82%)),
     inset: (x: 0.65em, y: 0.35em),
     fill: (_, y) => if y < 2 { luma(88%) } else { none },
     table.header(
@@ -932,7 +932,7 @@ PYTHON 的做法正好相反：空格不仅有意义，而且行首空格的数�
       #table(
         columns: (auto, auto, auto),
         align: (center, center, center),
-        stroke: (y: 0.4pt + luma(80%)),
+        stroke: (x: none, y: 0.4pt + luma(80%)),
         inset: (x: 0.7em, y: 0.3em),
         fill: (_, y) => if y == 0 { luma(86%) } else { none },
         table.header([`r`], [`0...9`], [*其他*]),
@@ -957,7 +957,7 @@ PYTHON 的做法正好相反：空格不仅有意义，而且行首空格的数�
       #table(
         columns: (auto, auto, auto, auto),
         align: (center, center, center, center),
-        stroke: (y: 0.4pt + luma(80%)),
+        stroke: (x: none, y: 0.4pt + luma(80%)),
         inset: (x: 0.55em, y: 0.3em),
         fill: (_, y) => if y == 0 { luma(86%) } else { none },
         table.header([*$s_0$*], [*$s_1$*], [*$s_2$*], [*$s_e$*]),

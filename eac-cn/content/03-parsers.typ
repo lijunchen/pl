@@ -1345,7 +1345,7 @@ LR(1) 语法分析器是这类识别句柄的移进-归约语法分析器的一�
 #eac-fig("3.18", [LR(1) 语法分析器在 #underline(offset: 1.5pt, tt("(")) #underline(offset: 1.5pt, tt(")")) 上的状态变化。], align(center, table(
   columns: (auto, auto, auto, auto, auto, auto),
   align: (center, center, center, left, center, center),
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.6em, y: 0.3em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
   table.header([*迭代*], [*状态*], [*单词*], [*栈*], [*句柄*], [*动作*]),
@@ -1376,7 +1376,7 @@ LR(1) 语法分析器是这类识别句柄的移进-归约语法分析器的一�
 #eac-fig("3.19", [LR(1) 语法分析器在 #underline(offset: 1.5pt, tt("(")) #underline(offset: 1.5pt, tt("(")) #underline(offset: 1.5pt, tt(")")) #underline(offset: 1.5pt, tt(")")) #underline(offset: 1.5pt, tt("(")) #underline(offset: 1.5pt, tt(")")) 上的状态变化。], align(center, table(
   columns: (auto, auto, auto, auto, auto, auto),
   align: (center, center, center, left, center, center),
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.55em, y: 0.25em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
   table.header([*迭代*], [*状态*], [*单词*], [*栈*], [*句柄*], [*动作*]),
@@ -1425,7 +1425,7 @@ LR(1) 语法分析器的运行，核心在于它能在栈上找到句柄。回�
 #align(center, table(
   columns: (auto, auto, auto, auto, auto, auto),
   align: (center, center, center, left, center, center),
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.6em, y: 0.3em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
   table.header([*迭代*], [*状态*], [*单词*], [*栈*], [*句柄*], [*动作*]),
@@ -1682,7 +1682,7 @@ LR(1) 语法分析器背后的思想，实际上定义了一族按前瞻符号�
 #eac-fig("3.24", [括号文法上 LR(1) 构造过程的追踪记录。], align(center, table(
   columns: (auto, auto, auto, auto, auto, auto, auto),
   align: (center, center, center, center, center, center, center),
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.65em, y: 0.25em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
   table.header([*迭代*], [*集合*], [#it[Goal]], [#it[List]], [#it[Pair]], [#underline(offset: 1.5pt, tt("("))], [#underline(offset: 1.5pt, tt(")"))]),
@@ -1864,7 +1864,7 @@ LR(1) 构表的第二个例子，是边注中经典 if–then–else 结构的�
 #eac-fig("3.28", [`if-then-else` 文法上 LR(1) 构造过程的追踪记录。], align(center, table(
   columns: (auto, auto, auto, auto, auto, auto, auto),
   align: (center, center, center, center, center, center, center),
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.6em, y: 0.25em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
   table.header([*迭代*], [*项目集*], [#it[Goal]], [#it[Stmt]], [`ifthen`], [`else`], [`assign`]),

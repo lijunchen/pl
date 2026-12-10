@@ -337,7 +337,7 @@
 }
 
 // 第 596 页边注图：add 与 addI 的操作树（PDF p.622 / 原书 p.596）。
-#let ch11-p2-mfig-p596 = diagram(136, 198, width: 92%, {
+#let ch11-p2-mfig-p596 = diagram(136, 198, width: 42%, {
   let op-tree(cy, left-leaf, right-leaf, instr) = {
     let cx = 68
     label(cx - 12, cy - 5, _ch11p2_sub("r", "k"))
@@ -355,7 +355,7 @@
 })
 
 // 第 597 页边注图 1：LLIR 树及其前缀描述（PDF p.623 / 原书 p.597）。
-#let ch11-p2-mfig-p597-prefix = diagram(148, 222, width: 95%, {
+#let ch11-p2-mfig-p597-prefix = diagram(148, 222, width: 46%, {
   // 树 1
   label(74, 10, _ch11p2_tm("+"))
   arrow((69, 15), (53, 30), pen: 0.6pt, size: 3.5)
@@ -386,7 +386,7 @@
 })
 
 // 第 597 页边注图 2：LLIR 树及其模式（PDF p.623 / 原书 p.597）。
-#let ch11-p2-mfig-p597-pattern = diagram(140, 74, width: 92%, {
+#let ch11-p2-mfig-p597-pattern = diagram(140, 74, width: 44%, {
   label(77, 10, _ch11p2_sub("Reg", "0"))
   label(70, 20, _ch11p2_tm("+"))
   arrow((65, 25), (49, 40), pen: 0.6pt, size: 3.5)
@@ -434,7 +434,7 @@
 })
 
 // 第 602 页边注图 1：示例子树（PDF p.628 / 原书 p.602）。
-#let ch11-p2-mfig-p602-subtree = diagram(116, 88, width: 85%, {
+#let ch11-p2-mfig-p602-subtree = diagram(116, 88, width: 36%, {
   _ch11p2_dia(58, 12)
   arrow((58, 19), (58, 33), pen: 0.6pt, size: 3.5)
   label(58, 39, _ch11p2_tm("+"))
@@ -447,7 +447,7 @@
 })
 
 // 第 602 页边注图 2：示例子树的平铺（PDF p.628 / 原书 p.602）。
-#let ch11-p2-mfig-p602-tiling = diagram(112, 104, width: 85%, {
+#let ch11-p2-mfig-p602-tiling = diagram(112, 104, width: 35%, {
   _ch11p2_tiling-tree(10, 5, "5", "9", "19", "24", gray-leaves: true)
 })
 
@@ -605,7 +605,7 @@
 })
 
 // 第 604 页边注图：二元模式、一元模式与叶节点（PDF p.630 / 原书 p.604）。
-#let ch11-p2-mfig-p604 = diagram(162, 64, width: 92%, {
+#let ch11-p2-mfig-p604 = diagram(162, 64, width: 50%, {
   let node(x, y) = label(x, y, circle(radius: 4.0pt, fill: white, stroke: 0.65pt))
 
   // 二元模式

@@ -249,7 +249,7 @@ JIT 编译可能带来复杂的翻译方案。例如，JAVA 的执行模型既�
 #align(center, table(
   columns: (auto, auto),
   align: (center, left),
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.7em, y: 0.3em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
   table.header([*规则*], [*原型句（Prototype Sentence）*]),
@@ -383,44 +383,48 @@ a ← t3
 代码生成的第一阶段把 IR 操作改写为目标机操作，这个过程称为指令选择。指令选择结合上下文，把每个 IR 操作映射为一个或多个目标机操作。为说明这个过程，我们来看如何把示例表达式 `a ← a × 2 × b × c × d` 改写为 ILOC 代码；边注中再次列出了这个赋值的低层 IR。
 
 #eac-fig("1.4", [ILOC 示例。], [
-```
-loadAI  r_arp, @a => r_a   // 加载 'a'
-loadI   2         => r_2   // 将常量 2 装入 r_2
-loadAI  r_arp, @b => r_b   // 加载 'b'
-loadAI  r_arp, @c => r_c   // 加载 'c'
-loadAI  r_arp, @d => r_d   // 加载 'd'
-mult    r_a, r_2  => r_a   // r_a ← a × 2
-mult    r_a, r_b  => r_a   // r_a ← (a × 2) × b
-mult    r_a, r_c  => r_a   // r_a ← (a × 2 × b) × c
-mult    r_a, r_d  => r_a   // r_a ← (a × 2 × b × c) × d
-storeAI r_a       => r_arp, @a  // 将 r_a 写回 'a'
-```
+#align(center, table(
+  columns: (auto, auto, auto, auto, auto),
+  align: (left, left, center, left, left),
+  stroke: none,
+  inset: (x: 0.35em, y: 0.16em),
+  [`loadAI`], [`r`#sub[`arp`]`, @a`], [$arrow.r.double$], [`r`#sub[`a`]], text(fill: luma(35%))[`// 加载 'a'`],
+  [`loadI`], [`2`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 将常量 2 装入 r`#sub[`2`]],
+  [`loadAI`], [`r`#sub[`arp`]`, @b`], [$arrow.r.double$], [`r`#sub[`b`]], text(fill: luma(35%))[`// 加载 'b'`],
+  [`loadAI`], [`r`#sub[`arp`]`, @c`], [$arrow.r.double$], [`r`#sub[`c`]], text(fill: luma(35%))[`// 加载 'c'`],
+  [`loadAI`], [`r`#sub[`arp`]`, @d`], [$arrow.r.double$], [`r`#sub[`d`]], text(fill: luma(35%))[`// 加载 'd'`],
+  [`mult`], [`r`#sub[`a`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`a`]], text(fill: luma(35%))[`// r`#sub[`a`]` ← a × 2`],
+  [`mult`], [`r`#sub[`a`]`, r`#sub[`b`]], [$arrow.r.double$], [`r`#sub[`a`]], text(fill: luma(35%))[`// r`#sub[`a`]` ← (a × 2) × b`],
+  [`mult`], [`r`#sub[`a`]`, r`#sub[`c`]], [$arrow.r.double$], [`r`#sub[`a`]], text(fill: luma(35%))[`// r`#sub[`a`]` ← (a × 2 × b) × c`],
+  [`mult`], [`r`#sub[`a`]`, r`#sub[`d`]], [$arrow.r.double$], [`r`#sub[`a`]], text(fill: luma(35%))[`// r`#sub[`a`]` ← (a × 2 × b × c) × d`],
+  [`storeAI`], [`r`#sub[`a`]], [$arrow.r.double$], [`r`#sub[`arp`]`, @a`], text(fill: luma(35%))[`// 将 r`#sub[`a`]` 写回 'a'`],
+))
 ])
 
 图 1.4 是编译器可能生成的一段 ILOC 序列。它只用到四种 ILOC 操作：
 
-#margin-term([`r_arp`], [专门用来存放当前活动记录指针的寄存器。局部数据区从 `r_arp` 中的地址加上一个固定偏移处开始。])
+#margin-term([$r_"arp"$], [专门用来存放当前活动记录指针的寄存器。局部数据区从 $r_"arp"$ 中的地址加上一个固定偏移处开始。])
 
 #align(center, table(
-  columns: (auto, auto),
-  align: (left, left),
-  stroke: (y: 0.4pt + luma(80%)),
+  columns: (auto, auto, auto, auto, auto),
+  align: (left, left, center, left, left),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.8em, y: 0.35em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
-  table.header([*ILOC 操作*], [*含义*]),
-  [`loadAI r1, c2 => r3`], [`Memory(r1 + c2) → r3`],
-  [`loadI  c1     => r2`], [`c1 → r2`],
-  [`mult   r1, r2 => r3`], [`r1 × r2 → r3`],
-  [`storeAI r1    => r2, c3`], [`r1 → Memory(r2 + c3)`],
+  table.header(table.cell(colspan: 4)[*ILOC 操作*], [*含义*]),
+  [`loadAI`], [`r`#sub[`1`]`, c`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`3`]], [`Memory(r`#sub[`1`]` + c`#sub[`2`]`) → r`#sub[`3`]],
+  [`loadI`], [`c`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`2`]], [`c`#sub[`1`]` → r`#sub[`2`]],
+  [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`3`]], [`r`#sub[`1`]` × r`#sub[`2`]` → r`#sub[`3`]],
+  [`storeAI`], [`r`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`2`]`, c`#sub[`3`]], [`r`#sub[`1`]` → Memory(r`#sub[`2`]` + c`#sub[`3`]`)`],
 ))
 
-这段代码假定 `a`、`b`、`c` 和 `d` 分别位于相对于 `r_arp` 中地址偏移 `@a`、`@b`、`@c` 和 `@d` 处。代码先把所有相关的值装入寄存器，依次做乘法，再把结果存回 `a` 的内存位置。
+这段代码假定 `a`、`b`、`c` 和 `d` 分别位于相对于 $r_"arp"$ 中地址偏移 `@a`、`@b`、`@c` 和 `@d` 处。代码先把所有相关的值装入寄存器，依次做乘法，再把结果存回 `a` 的内存位置。
 
-代码假定#it[虚拟寄存器];（virtual register）要多少有多少。它用 `r_a`（存放 `a`）和 `r_arp`（存放具名变量数据区的起始地址）这样的符号名来命名寄存器。指令选择器指望之后的寄存器分配器把这些虚拟寄存器映射到目标机的物理寄存器上。
+代码假定#it[虚拟寄存器];（virtual register）要多少有多少。它用 $r_a$（存放 `a`）和 $r_"arp"$（存放具名变量数据区的起始地址）这样的符号名来命名寄存器。指令选择器指望之后的寄存器分配器把这些虚拟寄存器映射到目标机的物理寄存器上。
 
 #margin-term([虚拟寄存器（Virtual register）], [编译器使用的符号化寄存器名，指代可以放在寄存器中的值。])
 
-指令选择器可以利用目标机上的特殊操作。例如，若硬件提供立即数乘法操作 `multI`，就可以把 `mult r_a, r_2 => r_a` 换成 `multI r_a, 2 => r_a`，省去 `loadI 2 => r_2`，还少用一个寄存器。又如，若加法比乘法快，就可以用 `add r_a, r_a => r_a` 取代整个 `loadI`–`mult` 序列，运行起来应该更快。第 11 章介绍两种指令选择技术，它们都用模式匹配为 IR 操作挑选高效的实现。
+指令选择器可以利用目标机上的特殊操作。例如，若硬件提供立即数乘法操作 `multI`，就可以把 `mult r`#sub[`a`]`, r`#sub[`2`]` => r`#sub[`a`] 换成 `multI r`#sub[`a`]`, 2 => r`#sub[`a`]，省去 `loadI 2 => r`#sub[`2`]，还少用一个寄存器。又如，若加法比乘法快，就可以用 `add r`#sub[`a`]`, r`#sub[`a`]` => r`#sub[`a`] 取代整个 `loadI`–`mult` 序列，运行起来应该更快。第 11 章介绍两种指令选择技术，它们都用模式匹配为 IR 操作挑选高效的实现。
 
 #margin-term([物理寄存器（Physical register）], [目标机 ISA 中实际存在的寄存器的名称。])
 
@@ -428,17 +432,21 @@ storeAI r_a       => r_arp, @a  // 将 r_a 写回 'a'
 
 在指令选择期间，编译器有意不理会目标机物理寄存器数量有限这一事实，而是使用虚拟寄存器，假定有“足够多”的寄存器可用。实际上，编译早期产生的值往往多于硬件所能提供的物理寄存器。寄存器分配器必须把这些虚拟寄存器映射到物理寄存器上。因此，分配器必须决定代码的每一点上哪些值驻留在物理寄存器中，然后改写代码，体现它的决策。例如，一个力求少用寄存器的分配器可能把上面的代码改写成：
 
-```
-loadAI  r_arp, @a => r_1   // 加载 'a'
-add     r_1, r_1  => r_1   // r_1 ← a × 2
-loadAI  r_arp, @b => r_2   // 加载 'b'
-mult    r_1, r_2  => r_1   // r_1 ← (a × 2) × b
-loadAI  r_arp, @c => r_2   // 加载 'c'
-mult    r_1, r_2  => r_1   // r_1 ← (a × 2 × b) × c
-loadAI  r_arp, @d => r_2   // 加载 'd'
-mult    r_1, r_2  => r_1   // r_1 ← (a × 2 × b × c) × d
-storeAI r_1       => r_arp, @a  // 将 r_1 写回 'a'
-```
+#block(breakable: false, width: 100%, align(center, table(
+  columns: (auto, auto, auto, auto, auto),
+  align: (left, left, center, left, left),
+  stroke: none,
+  inset: (x: 0.35em, y: 0.16em),
+  [`loadAI`], [`r`#sub[`arp`]`, @a`], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// 加载 'a'`],
+  [`add`], [`r`#sub[`1`]`, r`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← a × 2`],
+  [`loadAI`], [`r`#sub[`arp`]`, @b`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'b'`],
+  [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2) × b`],
+  [`loadAI`], [`r`#sub[`arp`]`, @c`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'c'`],
+  [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2 × b) × c`],
+  [`loadAI`], [`r`#sub[`arp`]`, @d`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'd'`],
+  [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2 × b × c) × d`],
+  [`storeAI`], [`r`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`arp`]`, @a`], text(fill: luma(35%))[`// 将 r`#sub[`1`]` 写回 'a'`],
+)))
 
 这个序列只用三个寄存器，而不是六个。
 
@@ -452,26 +460,26 @@ storeAI r_1       => r_arp, @a  // 将 r_1 写回 'a'
 
 为了生成执行得快的代码，代码生成器往往需要重排操作的次序，以适应目标机特有的性能约束。不同操作的执行时间可能相差很大：访存操作可能要几十乃至几百个周期，某些算术运算，尤其是乘法和除法，也要好几个周期。这些长延迟操作对编译后代码性能的影响举足轻重。
 
-暂且假定 `loadAI` 和 `storeAI` 操作需要 3 个周期，`mult` 需要 2 个周期，其他操作都需要 1 个周期。下表给出前面那段代码在这些假定下的执行情况。`Start` 列是每个操作开始执行的周期，`End` 列是它完成的周期。
+暂且假定 `loadAI` 和 `storeAI` 操作需要 3 个周期，`mult` 需要 2 个周期，其他操作都需要 1 个周期。下表给出前面那段代码在这些假定下的执行情况。“开始”列是每个操作开始执行的周期，“结束”列是它完成的周期。
 
 #margin-term([运行耗时（续）], [一段顺序执行的代码块，其运行耗时就是执行完整个代码块所需的处理器周期总数乘以每个周期的时长。])
 
 #align(center, table(
-  columns: (auto, auto, auto),
-  align: (right, right, left),
-  stroke: (y: 0.4pt + luma(80%)),
-  inset: (x: 0.7em, y: 0.25em),
+  columns: (auto, auto, auto, auto, auto, auto, auto),
+  align: (right, right, left, left, center, left, left),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
+  inset: (x: 0.42em, y: 0.25em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
-  table.header([*Start（开始）*], [*End（结束）*], [*代码*]),
-  [1], [3], [`loadAI  r_arp, @a => r_1   // 加载 'a'`],
-  [4], [4], [`add     r_1, r_1  => r_1   // r_1 ← a × 2`],
-  [5], [7], [`loadAI  r_arp, @b => r_2   // 加载 'b'`],
-  [8], [9], [`mult    r_1, r_2  => r_1   // r_1 ← (a × 2) × b`],
-  [10], [12], [`loadAI  r_arp, @c => r_2   // 加载 'c'`],
-  [13], [14], [`mult    r_1, r_2  => r_1   // r_1 ← (a × 2 × b) × c`],
-  [15], [17], [`loadAI  r_arp, @d => r_2   // 加载 'd'`],
-  [18], [19], [`mult    r_1, r_2  => r_1   // r_1 ← (a × 2 × b × c) × d`],
-  [20], [22], [`storeAI r_1       => r_arp, @a  // 将 r_1 写回 'a'`],
+  table.header([*开始*], [*结束*], table.cell(colspan: 5)[*代码*]),
+  [1], [3], [`loadAI`], [`r`#sub[`arp`]`, @a`], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// 加载 'a'`],
+  [4], [4], [`add`], [`r`#sub[`1`]`, r`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← a × 2`],
+  [5], [7], [`loadAI`], [`r`#sub[`arp`]`, @b`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'b'`],
+  [8], [9], [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2) × b`],
+  [10], [12], [`loadAI`], [`r`#sub[`arp`]`, @c`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'c'`],
+  [13], [14], [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2 × b) × c`],
+  [15], [17], [`loadAI`], [`r`#sub[`arp`]`, @d`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'd'`],
+  [18], [19], [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2 × b × c) × d`],
+  [20], [22], [`storeAI`], [`r`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`arp`]`, @a`], text(fill: luma(35%))[`// 将 r`#sub[`1`]` 写回 'a'`],
 ))
 
 这个由九个操作组成的序列要 22 个周期才能执行完。可见，单纯把寄存器用量压到最低，并没有换来快速的执行。
@@ -481,21 +489,21 @@ storeAI r_1       => r_arp, @a  // 将 r_1 写回 'a'
 指令调度器负责重排代码中的操作，尽量减少因等待操作数而浪费的周期。当然，调度器必须保证重排后的序列与原序列算出完全相同的结果。在许多情况下，调度器可以大大改善“朴素”代码的性能。对于我们的例子，调度器可能生成下面的序列：
 
 #align(center, table(
-  columns: (auto, auto, auto),
-  align: (right, right, left),
-  stroke: (y: 0.4pt + luma(80%)),
-  inset: (x: 0.7em, y: 0.25em),
+  columns: (auto, auto, auto, auto, auto, auto, auto),
+  align: (right, right, left, left, center, left, left),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
+  inset: (x: 0.42em, y: 0.25em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
-  table.header([*Start（开始）*], [*End（结束）*], [*代码*]),
-  [1], [3], [`loadAI  r_arp, @a => r_1   // 加载 'a'`],
-  [2], [4], [`loadAI  r_arp, @b => r_2   // 加载 'b'`],
-  [3], [5], [`loadAI  r_arp, @c => r_3   // 加载 'c'`],
-  [4], [4], [`add     r_1, r_1  => r_1   // r_1 ← a × 2`],
-  [5], [6], [`mult    r_1, r_2  => r_1   // r_1 ← (a × 2) × b`],
-  [6], [8], [`loadAI  r_arp, @d => r_2   // 加载 'd'`],
-  [7], [8], [`mult    r_1, r_3  => r_1   // r_1 ← (a × 2 × b) × c`],
-  [9], [10], [`mult    r_1, r_2  => r_1   // r_1 ← (a × 2 × b × c) × d`],
-  [11], [13], [`storeAI r_1       => r_arp, @a  // 将 r_1 写回 'a'`],
+  table.header([*开始*], [*结束*], table.cell(colspan: 5)[*代码*]),
+  [1], [3], [`loadAI`], [`r`#sub[`arp`]`, @a`], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// 加载 'a'`],
+  [2], [4], [`loadAI`], [`r`#sub[`arp`]`, @b`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'b'`],
+  [3], [5], [`loadAI`], [`r`#sub[`arp`]`, @c`], [$arrow.r.double$], [`r`#sub[`3`]], text(fill: luma(35%))[`// 加载 'c'`],
+  [4], [4], [`add`], [`r`#sub[`1`]`, r`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← a × 2`],
+  [5], [6], [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2) × b`],
+  [6], [8], [`loadAI`], [`r`#sub[`arp`]`, @d`], [$arrow.r.double$], [`r`#sub[`2`]], text(fill: luma(35%))[`// 加载 'd'`],
+  [7], [8], [`mult`], [`r`#sub[`1`]`, r`#sub[`3`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2 × b) × c`],
+  [9], [10], [`mult`], [`r`#sub[`1`]`, r`#sub[`2`]], [$arrow.r.double$], [`r`#sub[`1`]], text(fill: luma(35%))[`// r`#sub[`1`]` ← (a × 2 × b × c) × d`],
+  [11], [13], [`storeAI`], [`r`#sub[`1`]], [$arrow.r.double$], [`r`#sub[`arp`]`, @a`], text(fill: luma(35%))[`// 将 r`#sub[`1`]` 写回 'a'`],
 ))
 
 这个版本只要 13 个周期就能执行完。它只比最少的用量多用一个寄存器，却在除第 8、10、12 周期以外的每个周期都开始一个新操作。当然，还有其他等价的调度，也有用更多寄存器、长度相同的调度。第 12 章介绍几种广泛使用的指令调度技术。

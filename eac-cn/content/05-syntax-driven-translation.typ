@@ -154,7 +154,7 @@ DList  : DList digit { $$ = $1 * 10 + CToI($2); } ;
 #eac-fig("5.2", [数字 “175” 的语法分析器动作。], align(center, table(
   columns: (auto, auto, auto, auto, auto),
   align: (center, center, center, left, center),
-  stroke: (y: 0.4pt + luma(80%)),
+  stroke: (x: none, y: 0.4pt + luma(80%)),
   inset: (x: 0.65em, y: 0.3em),
   fill: (_, y) => if y == 0 { luma(88%) } else { none },
   table.header([*迭代*], [*状态*], [*单词*], [*栈*], [*动作*]),
@@ -309,13 +309,17 @@ AST 与输入程序的语法结构之间有直接而明显的对应，三地址�
 #it[NumberIntoReg] 和 #it[ValueIntoReg] 这样的辅助函数，必须输出体现具名实体访问方法的三地址码。如果 IR 像 ILOC 那样只有低层操作，这些函数可能会相当复杂。另一种做法是在三地址码中引入保留必要信息的高层操作，等编译器完全掌握了存储映射和访问方法之后，再把这些操作细化。
 
 #margin-figure(caption: [`a - 2 × b` 的 ILOC 代码], [
-```
-loadAI r_arp, @a ⇒ r_1
-loadI  2         ⇒ r_2
-loadAI r_arp, @b ⇒ r_3
-mult   r_2, r_3  ⇒ r_4
-sub    r_1, r_4  ⇒ r_5
-```
+#align(center, table(
+  columns: (auto, auto, auto, auto),
+  align: (left, left, center, left),
+  stroke: none,
+  inset: (x: 0.35em, y: 0.16em),
+  [`loadAI`], [`r`#sub[`arp`]`, @a`], [$arrow.r.double$], [`r`#sub[`1`]],
+  [`loadI`], [`2`], [$arrow.r.double$], [`r`#sub[`2`]],
+  [`loadAI`], [`r`#sub[`arp`]`, @b`], [$arrow.r.double$], [`r`#sub[`3`]],
+  [`mult`], [`r`#sub[`2`]`, r`#sub[`3`]], [$arrow.r.double$], [`r`#sub[`4`]],
+  [`sub`], [`r`#sub[`1`]`, r`#sub[`4`]], [$arrow.r.double$], [`r`#sub[`5`]],
+))
 ])
 
 把这个语法驱动翻译方案用于表达式 `a - 2 × b`，得到边注中的 ILOC 代码。这段代码假定 $r_"arp"$ 存放指向过程局部数据区的指针，`@a` 和 `@b` 是程序存放 `a` 和 `b` 的值的位置相对于 $r_"arp"$ 的偏移。代码最后把结果留在 $r_5$ 中。
@@ -422,10 +426,14 @@ sub    r_1, r_4  ⇒ r_5
 当编译器编写者需要依据多条产生式中的信息做决定时，就会出现一种更微妙的非局部计算。例如，考虑扩展图 5.5 的框架，让它在翻译表达式时输出立即数乘法操作（ILOC 中的 `multI`）。比如在单遍编译器中，直接在初始 IR 中输出 `multI` 可能很重要。
 
 #margin-figure(caption: [`a × 2` 的 ILOC 代码], [
-```
-loadI 2        ⇒ r_i
-mult  r_a, r_i ⇒ r_j
-```
+#align(center, table(
+  columns: (auto, auto, auto, auto),
+  align: (left, left, center, left),
+  stroke: none,
+  inset: (x: 0.35em, y: 0.16em),
+  [`loadI`], [`2`], [$arrow.r.double$], [`r`#sub[`i`]],
+  [`mult`], [`r`#sub[`a`]`, r`#sub[`i`]], [$arrow.r.double$], [`r`#sub[`j`]],
+))
 ])
 
 对于表达式 `a × 2`，图 5.5 的框架会产生类似边注中的代码。（代码假定 `a` 在 $r_a$ 中。）按 $italic("Factor") arrow.r #tt("number")$ 归约时输出 `loadI`，这发生在按 $italic("Term") arrow.r italic("Term") times italic("Factor")$ 归约之前。
@@ -1360,7 +1368,7 @@ unsigned int strlen(const char *s);
     #align(center, text(size: 9.2pt, table(
       columns: (auto, auto, auto),
       align: (center, center, center),
-      stroke: (y: 0.4pt + luma(80%)),
+      stroke: (x: none, y: 0.4pt + luma(80%)),
       inset: (x: 0.55em, y: 0.28em),
       fill: (_, y) => if y == 0 { luma(86%) } else { none },
       table.header([*名称*], [*字节数*], [*约束*]),

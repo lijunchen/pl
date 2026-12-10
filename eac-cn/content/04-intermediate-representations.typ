@@ -1113,7 +1113,7 @@ $phi.alt$ 函数可以有任意多个操作数。要把 SSA 形式纳入三地�
   #table(
     columns: (auto, 1fr),
     align: (left, left),
-    stroke: (y: 0.4pt + luma(70%)),
+    stroke: (x: none, y: 0.4pt + luma(70%)),
     inset: (x: 0.6em, y: 0.35em),
     fill: (_, y) => if y == 0 { luma(85%) } else { none },
     table.header([*操作*], [*含义*]),
@@ -1191,7 +1191,7 @@ $phi.alt$ 函数可以有任意多个操作数。要把 SSA 形式纳入三地�
   #table(
     columns: (2.2em, auto, auto, auto),
     align: (center + horizon, left, left, left),
-    stroke: (y: 0.4pt + luma(80%)),
+    stroke: (x: none, y: 0.4pt + luma(80%)),
     inset: (x: 0.7em, y: 0.42em),
     fill: (x, y) => if y == 0 { luma(84%) } else if x == 0 { luma(90%) } else { none },
     table.header([], [*作用域*], [*生命周期*], [*存放位置*]),
