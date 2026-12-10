@@ -182,7 +182,7 @@ let get (type a b) (p : (a, b) prod) : bool =
 - 可以优化数据表示，上面的和类型编码就是一个例子。
 - GADT 可以用来编码类型类，所用技术类似于去函数化（Pottier and Gauthier, 2006）。
 
-== 把 GADT 归约为类型相等 GADT <gloss-coercion>
+== 把 GADT 化归为类型相等 GADT <gloss-coercion>
 
 只需一个表示类型相等的 GADT，再加上存在类型，就能编码所有 GADT。
 ```ocaml
@@ -209,7 +209,7 @@ let s = to_string (Tpair (Eq, Tlist (Eq, Tint Eq), Tint Eq)) ([1; 2; 3], 0)
 - 每个构造子的结果都可以取任意类型参数。#footnote[译注　这两条在原文 PDF 中被右页边距截断，视觉上截于“We enlarge the domain of e”和“But require a proof evidence / holds to restrict the possibl”（PDF 文本层中分别为 `eac` 和 `possible`），原意即“扩大每个构造子的定义域（结果范围）”“但要求提供（相等）成立的证明，以限制可能的值”。此处按上下文意译。]
 - 构造子要求额外传入一个类型相等的证明，从而_限制实际可构造的值_。
 
-#slide-hdr[*把 GADT 归约为类型相等（以及存在类型）*]
+#slide-hdr[*把 GADT 化归为类型相等（以及存在类型）*]
 
 所有 GADT 都可以借助这一个表示类型相等的 GADT 来编码。
 ```ocaml
@@ -249,7 +249,7 @@ $
 - 检查 $E$ 和 $M_3$ 时没有这一假设。#footnote[译注　原文此处作 $M_0$，上式中作 $M_3$。]
 - 从等式得到的信息仅在其静态作用域内有效，不能用于外围上下文或程序后续的执行过程。
 
-#slide-hdr[*Fc（简化版）* #h(1fr) *_为 System #sf[F] 添加 相等强制转换_*]
+#slide-hdr[*Fc（简化版）* #h(1fr) *_为 System #sf[F] 添加相等强制转换_*]
 #let ltri = math.class("binary", sym.lt.closed)
 
 #grid(columns: (1fr, 1.2fr), column-gutter: 1em,
@@ -356,7 +356,7 @@ Scherer 和 Rémy 说明了即便某些假定的类型等式可能没有证据�
 
 相等强制转换构成了描述类型转换的一个小型逻辑系统。
 
-类型转换可以用更多的操作来丰富。
+还可以为类型转换加入更多的操作。
 
 Crétin 和 Rémy 引入了一种非常一般的强制转换形式。
 
