@@ -628,7 +628,7 @@ $ er(b v) &= b v & er("if" t_0 "then" t_1 "else" t_2) &= "if" er(t_0) "then" er(
 
 == 3.5　Tofte–Talpin 类型系统 <atapl-3-5>
 
-Tofte 和 Talpin 的区域语言区别于其他基于区域的系统（如 Hanson［1990］、Ross［1967］和 Schwartz［1975］）的特点之一，在于它有一个类型系统。这个类型系统是可靠的（第 117 页），因此良型的程序在运行时不会出错。在目前的设定中，这意味着如果项 $t$ 是良型的，那么 $evalR(t) != "wrong"$。特别地，良型的程序是内存安全的。与之相对，在上面提到的其他系统中，程序员必须手工确立内存安全性，而这本质上与确立类似 C 语言的 malloc/free 程序的内存安全性一样困难。
+Tofte 和 Talpin 的区域语言区别于其他基于区域的系统（如 Hanson［1990］、Ross［1967］和 Schwartz［1975］）的特点之一，在于它有一个类型系统。这个类型系统是可靠的（见本节“语法式类型可靠性”一小节），因此良型的程序在运行时不会出错。在目前的设定中，这意味着如果项 $t$ 是良型的，那么 $evalR(t) != "wrong"$。特别地，良型的程序是内存安全的。与之相对，在上面提到的其他系统中，程序员必须手工确立内存安全性，而这本质上与确立类似 C 语言的 malloc/free 程序的内存安全性一样困难。
 
 在图 3-8 中，我们为 RAL 定义了一个区域类型系统，称为 RTL（意为“区域定型语言”，Region-Typed Language）。判断 $Gamma tack t : ef(phi, T)$ 读作：在类型环境 $Gamma$ 中，项 $t$ 具有类型 $T$ 和效应 $phi$。效应刻画了为使该项求值时不出现内存问题而必须是活跃的（即已分配的）区域。在类型中，$forall X . T$ 在 $T$ 中绑定类型变量 $X$，$Pi rho . ef(phi, T)$ 在 $T$ 和 $phi$ 中绑定区域变量 $rho$，$forall epsilon . T$ 在 $T$ 中绑定效应变量 $epsilon$。我们分别用 $"ftv"(T)$、$frv(T)$ 和 $"fev"(T)$ 表示类型 $T$ 的自由类型变量、自由区域变量和自由效应变量的集合。它们以显然的方式扩展到定型上下文上。我们分别用 $[X |-> T]$、$[rho |-> p]$ 和 $[epsilon |-> phi]$ 表示用类型 $T$ 代换类型变量 $X$、用位置 $p$ 代换区域变量 $rho$、用效应 $phi$ 代换效应变量 $epsilon$ 的避免捕获的代换。
 
@@ -658,13 +658,13 @@ $ (Gamma tack t : ef(phi, T) quad epsilon in.not "fev"(Gamma, phi)) / (Gamma tac
 $ (Gamma tack t : ef(phi, forall epsilon . T)) / (Gamma tack t : ef(phi, [epsilon |-> phi'] T)) quad ("RT-EInst") $
 ]
 
-图 3-8 中的定型规则是图 3-5（第 103 页）中效应定型语言的定型规则的自然扩展。不过，带区域注解的语言既是类型多态的，也是效应多态的。类型系统包含引入和消去类型多态的标准规则，以及针对效应多态的显然变体。与 System F（TAPL 第 23 章）相比，我们没有用于这些引入和消去的显式语法。如前所述，语言还包含区域多态。区域多态在语法中是显式的，因为它在操作上有意义。
+图 3-8 中的定型规则是图 3-5中效应定型语言的定型规则的自然扩展。不过，带区域注解的语言既是类型多态的，也是效应多态的。类型系统包含引入和消去类型多态的标准规则，以及针对效应多态的显然变体。与 System F（TAPL 第 23 章）相比，我们没有用于这些引入和消去的显式语法。如前所述，语言还包含区域多态。区域多态在语法中是显式的，因为它在操作上有意义。
 
 效应多态是类型多态与高阶函数的自然补充。考虑列表 map 这样的高阶多态函数：它以一个函数和一个列表为参数，把该函数应用于列表中的每个元素。在不带区域的基础语言中，map 具有类型 $forall alpha, beta . (alpha -> beta) times alpha "list" -> beta "list"$。在带区域注解的语言中，把与 map 等价的函数应用于这样的参数，其效应是什么？它当然必须包括应用参数函数的效应，比如说 $phi$，因此带区域注解的 map 函数的类型必须在整个函数的潜在效应中反映这一点：
 
 $ forall alpha, beta . (alpha -> ef(phi, beta)) times (alpha "list", rho) -> ef({rho, rho'} union phi, (beta "list", rho')) $
 
-（关于列表的定型规则，见第 121 页。）然而，这样一来，我们就只能把 map 应用于潜在效应为 $phi$ 的函数。当然，我们可以检查整个程序，确保所有效应都足够大，使这不成问题；但这种做法会不必要地让许多区域保持活跃。取而代之，我们可以利用效应多态，把函数参数的效应传播到 map 的整个求值的效应中，如 $forall alpha, beta . forall epsilon . (alpha -> ef(epsilon, beta)) times (alpha "list", rho) -> ef({rho, rho'} union epsilon, (beta "list", rho'))$。
+（关于列表的定型规则，见本节“扩展”一小节。）然而，这样一来，我们就只能把 map 应用于潜在效应为 $phi$ 的函数。当然，我们可以检查整个程序，确保所有效应都足够大，使这不成问题；但这种做法会不必要地让许多区域保持活跃。取而代之，我们可以利用效应多态，把函数参数的效应传播到 map 的整个求值的效应中，如 $forall alpha, beta . forall epsilon . (alpha -> ef(epsilon, beta)) times (alpha "list", rho) -> ef({rho, rho'} union epsilon, (beta "list", rho'))$。
 
 RTL 类型系统基于 Tofte 和 Talpin（1997）中 TT 演算的类型系统。#footnote[那篇论文中的类型系统没有显式定义。论文给出了一个从类似于我们的基础语言 BL 的语言到 TT 演算的有类型翻译。可以从这个翻译中抽取出 TT 的一个类型系统。]与 TT 相比，RTL 把效应的扩大移到了推导树的上方，使得由公理负责引入真正的效应。这稍稍简化了规则的表述和可靠性证明，而且可以建立类型系统的一条允许扩大效应的元性质。此外，RTL 系统在类型、区域和效应上具有类似 System F 的多态，比只有 let 多态的 TT 系统更宽松。原系统中的那些限制，是为了简化区域推断算法而设的。
 
@@ -1091,7 +1091,7 @@ ML Kit#footnote[#link("http://www.it-c.dk/research/mlkit")]本质上实现了 §
 
 Cyclone#footnote[#link("http://www.cs.cornell.edu/projects/cyclone/")]是为防止违反安全性而设计的 C 方言，它把区域既用作一种内存管理纪律，又用作（通过类型可靠性）保证安全性的手段。Cyclone 包括三种区域：唯一的全局（或堆）区域；栈区域（对应于由语句块分配的栈帧）；以及动态区域（对应于我们的词法作用域区域）。
 
-Cyclone 没有像 Tofte 和 Talpin 系统中那样使用效应变量，而是使用一个类型上的运算符（它没有操作上的意义）。`regions_of` 运算符表示在一个类型中自由出现的区域变量；关键的技巧在于，作用于类型变量的 `regions_of` 运算符只是保持抽象，直到该类型变量被实例化。直观上，函数参数的效应不是通过效应变量来传播，而是通过 `regions_of` 运算符来传播。回到第 115 页的 map 例子，我们得到 map 的如下 Cyclone 类型：
+Cyclone 没有像 Tofte 和 Talpin 系统中那样使用效应变量，而是使用一个类型上的运算符（它没有操作上的意义）。`regions_of` 运算符表示在一个类型中自由出现的区域变量；关键的技巧在于，作用于类型变量的 `regions_of` 运算符只是保持抽象，直到该类型变量被实例化。直观上，函数参数的效应不是通过效应变量来传播，而是通过 `regions_of` 运算符来传播。回到 §3.5 中的 map 例子，我们得到 map 的如下 Cyclone 类型：
 
 $ forall alpha, beta . (alpha -> beta) times (alpha "list", rho) -> ef({rho, rho'} union "regions_of"(alpha -> beta), (beta "list", rho')) $
 
