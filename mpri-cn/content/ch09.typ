@@ -483,7 +483,8 @@ $
 $
   exists alpha_0 alpha_1 alpha_2 beta. lr(( mat(delim: #none, align: #left,
     alpha = alpha_0 -> alpha_1 -> alpha_2 -> beta;
-    kd Gamma ki kl assocx : forall beta. List (alpha_0 times beta) -> beta ki exists beta_1 beta_2. lr(( display(mat(delim: #none, align: #left,
+    kd Gamma ki kl assocx : forall beta. List (alpha_0 times beta) -> beta ki;
+    quad exists beta_1 beta_2. lr(( display(mat(delim: #none, align: #left,
       beta = beta_1 times beta_2;
       forall i in {1, 2}\, List (alpha_0 times beta_i) = alpha_i)) ))) ))
 $

@@ -8,7 +8,7 @@ _多态_是一个项_同时_具有多个不同类型的能力。多态是_不可
 $ forall alpha. (alpha -> alpha -> sans("bool")) -> sans("list") space alpha -> sans("list") space alpha $
 把 $alpha$ 分别取为整数、布尔等类型，就得到相应的单态_实例_：
 $
-  (sans("int") -> sans("int") -> sans("bool")) -> sans("list") space sans("int") -> sans("list") space sans("int") #h(2em)
+  (sans("int") -> sans("int") -> sans("bool")) -> sans("list") space sans("int") -> sans("list") space sans("int") \
   (sans("bool") -> sans("bool") -> sans("bool")) -> sans("list") space sans("bool") -> sans("list") space sans("bool") #h(2em) dots
 $
 要在没有多态的情况下达到这一效果，只有两条路：针对每种类型手工复制列表排序函数（_万万不可！_），或使用子类型，宣称该函数可以对元素具有_任意_类型的列表排序：
