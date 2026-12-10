@@ -52,11 +52,11 @@ ILOC 抽象机拥有无限多个寄存器。它提供寄存器到寄存器操作
   [], [$bar$], [#tt("label")],
 )
 
-遗憾的是，正如真实的汇编语言一样，操作码与其操作数形式之间的关系并非完全系统化。为每个操作码规定操作数形式最简便的方法便是列表说明。第 A.6 节中的各张表格列出了本书中所出现的每一条 ILOC 操作的完整操作码集合及其操作数。
+遗憾的是，正如真实的汇编语言一样，操作码与其操作数形式之间的关系没有系统的规律可循。要说明每个操作码的操作数形式，最简便的办法是列表。第 A.6 节中的各张表格完整列出了本书中出现的所有 ILOC 操作的操作码及其操作数。
 
 操作数可以是以下三种类型之一：寄存器（`register`）、数（`number`）或标签（`label`）。每个操作数的类型由操作码以及该操作数在操作中的位置共同决定。在示例中，我们对寄存器既使用数字编号名称（$r_(10)$），也使用符号名称（$r_i$）。数即为简单的正整数。标签则如前所定义，为字母数字串 $([A"-"Z] bar [a"-"z])([A"-"Z] bar [a"-"z] bar [0"-"9])^*$。
 
-#margin-note[虽然标签的定义从形式上也允许 `r10` 和 `ri` 作为标签，但我们避免使用可能产生其他歧义解释的标签。]
+#margin-note[虽然标签的定义从形式上也允许 `r10` 和 `ri` 作为标签，但我们避免使用可能另有含义的标签。]
 
 算术操作有一个结果；部分存储操作有两个结果，所有分支操作也都有两个结果。
 
@@ -66,8 +66,8 @@ ILOC 抽象机拥有无限多个寄存器。它提供寄存器到寄存器操作
 
 本书通篇示例中所用的 ILOC 代码遵循一组简单的命名约定。
 
-+ 变量的内存偏移量通过在变量名前加上 `@` 字符来符号化地表示。
-+ 用户可以假定拥有无限供应的寄存器。这些寄存器以简单的整数命名（如 $r_(1776)$），或者以符号名称命名（如 $r_i$）。
++ 变量的内存偏移量用符号表示，即在变量名前加上 `@` 字符。
++ 用户可以假定寄存器的数量没有限制。这些寄存器以简单的整数命名（如 $r_(1776)$），或者以符号名称命名（如 $r_i$）。
 + 寄存器 $r_italic("arp")$ 保留用于指向当前活动记录的指针。因此，操作 `loadAI` $r_italic("arp"), mono("@x") arrow.r.double r_1$ 从当前活动记录中偏移量为 `@x` 处加载一个整数并存入 $r_1$。
 
 ILOC 注释以字符串 `//` 开头，直至该行末尾结束。我们假定词法分析器会滤除这些注释。
@@ -88,7 +88,7 @@ ILOC 中的第一大类操作是基本计算操作集合。ILOC 为这些操作�
 
 前四个操作码实现标准算术操作。后两个操作码实现逻辑移位操作。
 
-真实的 ILOC 处理器或功能完备的编译器需要不止一种算术数据类型。这会导出带类型的操作码或多态操作码。MSCP 编译器曾为各种长度的整数和浮点数以及指针分别配备了互异的算术操作。
+真实的 ILOC 处理器或功能完备的编译器需要不止一种算术数据类型。这会导出带类型的操作码或多态操作码。MSCP 编译器曾为各种长度的整数和浮点数以及指针分别配备了不同的算术操作。
 
 下一组操作码规定寄存器-立即数操作，每个操作都以一个寄存器和一个立即数常量为输入。不可交换的操作有两种形式，常量可以作为第一个值，也可以作为第二个值。例如，`rsubI` 用立即数常量 $c_2$ 减去 $r_1$ 中的值。
 
@@ -104,7 +104,7 @@ ILOC 中的第一大类操作是基本计算操作集合。ILOC 为这些操作�
   [`rshiftI`], [$r_1, c_2$], [$r_3$], [$r_1 gt.double c_2 arrow.r.double r_3$],
 )
 
-寄存器-立即数操作基于以下三个独立原因而颇具实用价值：
+寄存器-立即数操作之所以有用，有三个各自独立的理由：
 
 - 它允许编译器或汇编级程序员直接在操作中使用较小的常量。因此，它减少了对寄存器的需求，还可能省去一条将常量加载进寄存器的操作。
 - 它直接从指令流中（因而也即从指令缓存中）“读取”常量。绝大多数处理器对指令和数据分别设有独立的缓存和数据通路；因此，立即数操作消耗的内存接口数据侧资源更少。
@@ -184,15 +184,15 @@ ILOC 没有立即数存储操作。
 
 ==== 表示 $phi.alt$ 函数
 
-当编译器构建 SSA 形式时，必须对 $phi.alt$ 函数进行表示。在 ILOC 中，表示 $phi.alt$ 函数的自然方式就是将其写作一条 ILOC 操作：
+当编译器构建 SSA 形式时，必须设法表示 $phi.alt$ 函数。在 ILOC 中，表示 $phi.alt$ 函数的自然方式就是将其写作一条 ILOC 操作：
 
-#align(center)[`phi.alt` $r_i, r_j, r_k arrow.r.double r_m$]
+#align(center)[`phi` $r_i, r_j, r_k arrow.r.double r_m$]
 
-用以表示 $phi.alt$ 函数 $r_m arrow.l phi.alt(r_i, r_j, r_k)$。由于 SSA 形式的本质，`phi.alt` 操作可以接收任意数量的源操作数，但它总是只定义单个目标寄存器。以这种方式表示 $phi.alt$ 函数，会在 IR 的实现中引发若干有趣的工程问题。
+用以表示 $phi.alt$ 函数 $r_m arrow.l phi.alt(r_i, r_j, r_k)$。由于 SSA 形式的本质，`phi` 操作可以接收任意数量的源操作数，但它总是只定义单个目标寄存器。以这种方式表示 $phi.alt$ 函数，会在 IR 的实现中引发若干有趣的工程问题。
 
 == A.5　控制流操作
 
-控制流操作使 ILOC 程序能够按顺序组织带标签操作块的执行。ILOC 包含跳转、比较与条件分支操作。为方便第 7.4.2 节的讨论，ILOC 还包含一套用于表示带谓词操作的语法。
+控制流操作让 ILOC 程序能够安排各个带标签操作块的执行次序。ILOC 包含跳转、比较与条件分支操作。为方便第 7.4.2 节的讨论，ILOC 还包含一套用于表示带谓词操作的语法。
 
 尽管控制流操作仍然符合大多数 ILOC 操作的三地址形式，但其各个操作数的含义有所不同。作为视觉提示，凡涉及控制权转移（或向程序计数器赋值）的操作，均使用单线箭头 `→` 来分隔源操作数与目标。
 
@@ -207,7 +207,7 @@ ILOC 没有立即数存储操作。
   [], [$bar$], [#it[Compare]], [#tt("register,register")], [$arrow.r.double$ #tt("register")],
 ))
 
-ILOC 提供了两种风格的 #it[Branch] 和 #it[Compare] 操作，以便第 7.4.2 节讨论各自对应的控制流构造翻译方法。
+ILOC 提供了两种风格的 #it[Branch] 和 #it[Compare] 操作，以便第 7.4.2 节针对每种风格分别讨论控制流构造的翻译。
 
 ==== 跳转操作
 
@@ -218,7 +218,7 @@ ILOC 同时具有#it[立即数跳转];（jump immediate）和#it[寄存器跳转
   [`jump`], [—], [$r_1$], [$r_1 arrow.r mono("PC")$],
 )
 
-`jump` 操作具有二义性，因为其目标地址存放在寄存器中。编译器可能无法推导出一条 `jump` 所对应的正确可能目标标签集合。这一效应会使控制流图（CFG）的构造变得复杂，并可能降低数据流分析所能推导出信息的质量。基于这些原因，凡是可行且切合实际的场合，我们都优先选用 `jumpI` 而非 `jump`。
+`jump` 操作的去向不明确，因为其目标地址存放在寄存器中，编译器可能无法推断出一条 `jump` 究竟有哪些可能的目标标签。这会使控制流图（CFG）的构造变得复杂，并可能降低数据流分析所能推导出信息的质量。基于这些原因，凡是可行且切合实际的场合，我们都优先选用 `jumpI` 而非 `jump`。
 
 有时，编译器必须生成 `jump` 而非 `jumpI`。针对这类情形，ILOC 包含一条伪操作（pseudooperation），使编译器能够为一条 `jump` 操作记录其可能的目标标签集合。`tbl` 伪操作接收两个参数：一个寄存器和一个立即数标签。
 
@@ -262,7 +262,7 @@ ILOC 支持两种分支模型。图 A.1(a) 所示的标准 ILOC 模型使用一�
 
 这一记法表明：如果 $r_p$ 包含值 `true`，则 $r_3$ 接收 $r_1$ 与 $r_2$ 的值之和；如果 $r_p$ 不包含 `true`，则 $r_3$ 保持不变。
 
-从原则上讲，任何 ILOC 操作都可以带有谓词。但在实践中，对某些操作（例如 `phi.alt` 或 `jump`）施加谓词并无意义。（带谓词的 `jump` 无非就是一条假路径指向紧邻下一条操作的 `cbr`。）
+从原则上讲，任何 ILOC 操作都可以带有谓词。但在实践中，对某些操作（例如 `phi` 或 `jump`）施加谓词并无意义。（带谓词的 `jump` 无非就是一条假路径指向紧邻下一条操作的 `cbr`。）
 
 #eac-fig("A.1", [条件分支语法。], [
   #figs.app-a-cond-table(
@@ -278,21 +278,21 @@ ILOC 支持两种分支模型。图 A.1(a) 所示的标准 ILOC 模型使用一�
   #v(1.0em)
   #figs.app-a-cond-table(
     [`comp`], [$r_1, r_2$], [$italic("cc")_3$], table.cell(colspan: 2)[#it[设置] $italic("cc")_3$],
-    [`cbr_LT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("LT")$ \ #it[否则]],
-    [`cbr_LE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("LE")$ \ #it[否则]],
-    [`cbr_EQ`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("EQ")$ \ #it[否则]],
-    [`cbr_GE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("GE")$ \ #it[否则]],
-    [`cbr_GT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("GT")$ \ #it[否则]],
-    [`cbr_NE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("NE")$ \ #it[否则]],
+    [`cbr_LT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("LT")$ \ #it[否则]],
+    [`cbr_LE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("LE")$ \ #it[否则]],
+    [`cbr_EQ`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("EQ")$ \ #it[否则]],
+    [`cbr_GE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("GE")$ \ #it[否则]],
+    [`cbr_GT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("GT")$ \ #it[否则]],
+    [`cbr_NE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("NE")$ \ #it[否则]],
   )
-  #align(center)[(b) 用于建模带条件码 ISA 的分支语法]
+  #align(center)[(b) 模拟带条件码的 ISA 的分支语法]
 ])
 
-#margin-note[原书图 A.1(b) 与第 A.6 节汇总表中，`cbr_LT` 至 `cbr_NE` 的源操作数列均写作 $italic("cc")_1$，而含义列仍沿用了上一行 `comp` 的目标寄存器名 $italic("cc")_3$（实指源操作数 $italic("cc")_1$ 中的条件码）。]
+#margin-note[图 A.1(b) 与第 A.6 节汇总表中，`cbr_LT` 至 `cbr_NE` 测试的是源操作数 $italic("cc")_1$（原书含义列误作 $italic("cc")_3$）。]
 
 == A.6　操作码汇总表
 
-以下各页包含列出了全部 ILOC 操作及其含义的汇总表，仅供查阅参考。
+以下各页的汇总表列出了全部 ILOC 操作及其含义，供查阅参考。
 
 #figs.app-a-op-table(
   title: [算术操作],
@@ -347,7 +347,7 @@ ILOC 支持两种分支模型。图 A.1(a) 所示的标准 ILOC 模型使用一�
   [`c2i`], [$r_1$], [$r_2$], [#it[将字符转换为整数]],
   [`i2c`], [$r_1$], [$r_2$], [#it[将整数转换为字符]],
   table.hline(stroke: 0.5pt),
-  [`phi.alt`], [$r_1, r_2, r_3$], [$r_4$], [$phi.alt(r_1, r_2, r_3) arrow.r.double r_4$ \ #it[可带任意数量的源操作数]],
+  [`phi`], [$r_1, r_2, r_3$], [$r_4$], [$phi.alt(r_1, r_2, r_3) arrow.r.double r_4$ \ #it[可带任意数量的源操作数]],
   table.hline(stroke: 0.5pt),
   [`c_i2i`], [$r_b, r_1, r_2$], [$r_3$], [$r_1 arrow.r.double r_3$，#it[若] $r_b = mono("true")$ \ $r_2 arrow.r.double r_3$，#it[否则]],
   [`c_c2c`], [$r_b, r_1, r_2$], [$r_3$], [$r_1 arrow.r.double r_3$，#it[若] $r_b = mono("true")$ \ $r_2 arrow.r.double r_3$，#it[否则]],
@@ -374,10 +374,10 @@ ILOC 支持两种分支模型。图 A.1(a) 所示的标准 ILOC 模型使用一�
 #figs.app-a-cond-table(
   title: [备选条件分支语法],
   [`comp`], [$r_1, r_2$], [$italic("cc")_3$], table.cell(colspan: 2)[#it[将] $italic("cc")_3$ #it[设为以下值之一：] \ `{LT, LE, EQ, GE, GT, NE}`],
-  [`cbr_LT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("LT")$ \ #it[否则]],
-  [`cbr_LE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("LE")$ \ #it[否则]],
-  [`cbr_EQ`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("EQ")$ \ #it[否则]],
-  [`cbr_GE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("GE")$ \ #it[否则]],
-  [`cbr_GT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("GT")$ \ #it[否则]],
-  [`cbr_NE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_3 = mono("NE")$ \ #it[否则]],
+  [`cbr_LT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("LT")$ \ #it[否则]],
+  [`cbr_LE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("LE")$ \ #it[否则]],
+  [`cbr_EQ`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("EQ")$ \ #it[否则]],
+  [`cbr_GE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("GE")$ \ #it[否则]],
+  [`cbr_GT`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("GT")$ \ #it[否则]],
+  [`cbr_NE`], [$italic("cc")_1$], [$l_2, l_3$], [$l_2 arrow.r mono("PC")$ \ $l_3 arrow.r mono("PC")$], [#it[若] $italic("cc")_1 = mono("NE")$ \ #it[否则]],
 )
