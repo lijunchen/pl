@@ -69,7 +69,7 @@ ground type 不含变量。这一定义中的基础情形是 $F$ 的元数为零
 )
 约束 $C$ 是_可满足的_，当且仅当存在一个满足 $C$ 的 ground assignment $phi.alt$。当 $C_1$ 和 $C_2$ 具有相同的解时，我们写 $C_1 equiv C_2$。问题_“给定约束 $C$，$C$ 可满足吗？”_就是_一阶合一_。
 
-通过定义一个从_候选判断_到约束的映射 $cg(Gamma tack a : tau)$（如#ref(<fig-cg-stlc>) 所示），类型推断被归约为约束求解。由于使用了存在量化，$cg(Gamma tack a : tau)$ 中自由出现的名字都在 $Gamma$ 或 $tau$ 中自由出现。这使新鲜性附加条件保持_局部_——不必非形式地要求类型变量“全局新鲜”。
+通过定义一个从_候选判断_到约束的映射 $cg(Gamma tack a : tau)$（如#ref(<fig-cg-stlc>) 所示），类型推断就化归为约束求解。由于使用了存在量化，$cg(Gamma tack a : tau)$ 中自由出现的名字都在 $Gamma$ 或 $tau$ 中自由出现。这使新鲜性附加条件保持_局部_——不必非形式地要求类型变量“全局新鲜”。
 
 === 一个详细的例子 <gloss-ground-typing>
 
@@ -140,14 +140,14 @@ $
     alpha_1 = alpha_3 -> alpha_7 quad and quad alpha_1 = alpha_5 -> alpha_8;
     alpha_0 = alpha_1 -> alpha_3 -> alpha_5 -> alpha_7 times alpha_8) ))
 $
-我们可以在 $alpha_1$ 处应用传递性和结构分解，并消去三个类型变量（$alpha_1$、$alpha_5$、$alpha_8$）：
+我们可以在 $alpha_1$ 处应用传递性和结构分解，并消去三个类型变量（$alpha_1$、$alpha_5$、$alpha_8$）：#footnote[译注　原文此式末尾有一个多余的字符“$z$”，已删去。]
 $
   C & equiv exists alpha_1 alpha_3 alpha_5 alpha_7 alpha_8. lr(( mat(delim: #none, align: #left,
     alpha_1 = alpha_3 -> alpha_7 quad and quad alpha_3 = alpha_5 quad and quad alpha_7 = alpha_8;
     alpha_0 = alpha_1 -> alpha_3 -> alpha_5 -> alpha_7 times alpha_8) )) \
   & equiv exists alpha_3 alpha_7. (alpha_0 = (alpha_3 -> alpha_7) -> alpha_3 -> alpha_3 -> alpha_7 times alpha_7)
 $
-（译注　原文此式末尾有一个多余的字符“$z$”，已删去。）现在我们得到了一个 #emph[solved form]。总结一下，我们检查了如下等价成立：
+现在我们得到了一个 #emph[solved form]。总结一下，我们检查了如下等价成立：
 $
   cg(emptyset tack lambda f x y. (f space x, space f space y) : alpha_0) equiv exists alpha_3 alpha_7. ((alpha_3 -> alpha_7) -> alpha_3 -> alpha_3 -> alpha_7 times alpha_7 = alpha_0)
 $
@@ -180,7 +180,7 @@ $ ((f : gt_3 -> gt_7), space gt_3 -> gt_3 -> gt_7 times gt_7) $
   _一对 $(Gamma, tau)$ 是 $a$ 的一个 typing，当且仅当 $dom(Gamma) = fv(a)$ 且判断 $Gamma tack a : tau$ 有效。_
 ]
 
-类型推断问题是判断一个项 $a$ 是否有 typing，并在有解时描述所有这样的 typings。
+类型推断问题是判断一个项 $a$ 是否有 typing；若有，则进一步描述它的所有 typing。
 
 只要适当变换全域，问题就归结为寻找一个项的 #emph[ground typing]。（对每个类型变量引入一个零元类型构造子。于是扩展全域中的 ground typing 与原全域中的 typing 一一对应。）
 
@@ -358,7 +358,7 @@ $forall beta. (beta -> gamma) -> (beta -> gamma)$ 的解释。事实上，这是
 
 #lemma[每个约束类型方案都等价于一个标准类型方案。#footnote[译注　这里须排除无解的情形。例如 $forall alpha[fls]. alpha$ 表示空集，而普通 ML 类型方案至少有一个 ground instance。]]
 
-这一结果成立，是因为约束可以归约为合一约束，而合一约束要么无解，要么有主解。这是一个重要的性质，因为它意味着类型推断问题有主解，可定型的程序有主类型。对于更一般的约束（例如子类型约束），这一性质不成立。然而，这时可以把类型方案推广为约束类型方案，借此把若干可能的类型归并在一起，从而恢复类型推断的 principality：类型推断可以得到主_约束类型方案_。
+这一结果成立，是因为约束可以化归为合一约束，而合一约束要么无解，要么有主解。这是一个重要的性质，因为它意味着类型推断问题有主解，可定型的程序有主类型。对于更一般的约束（例如子类型约束），这一性质不成立。然而，这时可以把类型方案推广为约束类型方案，借此把若干可能的类型归并在一起，从而恢复类型推断的 principality：类型推断可以得到主_约束类型方案_。
 
 注意，如果 $x$ 不在 $C$ 中自由出现，$kd x : sigma ki C$ 就等价于 $C$——无论 $sigma$ 中出现的约束是否可解。为了强制 $sigma$ 中的约束可解，我们使用 #sf[def] 构造的一个变体：
 $ kl x : sigma ki C quad eq.delta quad kd x : sigma ki ((exists alpha. x prec.eq alpha) and C) $
@@ -564,12 +564,12 @@ $cg(a : tau)$ 与 $sch(a) prec.eq tau$ 之间的等价，反过来也可以用�
 
 elaboration 得到的项不是唯一的，因为总可以加入冗余的类型抽象和类型应用。此外，局部的 let 绑定也可能使用非主的类型方案——即使最终类型是主类型。
 
-例如，隐式类型的项 $kl x = lambda y. y ki x space 1$ 可以显式定型为以下两者之一
+例如，隐式类型的项 $kl x = lambda y. y ki x space 1$ 可以显式定型为以下两者之一：#footnote[译注　原文右式写作 $Lambda x. lambda x : sans("int"). x$，此处按文意改正。]
 $
   kl x : sans("int") -> sans("int") = lambda y : sans("int"). y ki x space 1 #h(3em)
   kl x : forall alpha. alpha -> alpha = Lambda alpha. lambda y : alpha. y ki x space sans("int") space 1
 $
-（译注　原文右式写作 $Lambda x. lambda x : sans("int"). x$，此处按文意改正。）哪一个更好？单态的项可以编译得更高效，因此去掉无用的多态可能有好处。
+哪一个更好？单态的项可以编译得更高效，因此去掉无用的多态可能有好处。
 
 不过，通常推断的是更一般的显式类型项。给定具有相同类型擦除的显式类型项 $M$ 和 $M'$，如果 $M$ 中所有 let 绑定都被赋予了比 $M'$ 中更一般的类型方案，我们就说 $M$ 比 $M'$ _更一般_，_即_：
 #block(inset: (left: 2em, right: 2em))[
@@ -601,7 +601,7 @@ $
       beta = beta_1 times beta_2;
       forall i in {1, 2}\, quad exists gamma_2. (assocx prec.eq gamma_2 -> beta_i and l_i prec.eq gamma_2))) ))) )) ]). alpha
 $
-由于 $x : alpha_0$ 在 $Gamma$ 中（译注　原文误作 $alpha_9$），内层约束可以如下求解：
+由于 $x : alpha_0$ 在 $Gamma$ 中#footnote[译注　原文误作 $alpha_9$。]，内层约束可以如下求解：
 $
   & exists gamma_2. (assoc prec.eq gamma_2 -> gamma_1 and x prec.eq gamma_2) \
   equiv & exists gamma_2. (assoc prec.eq gamma_2 -> gamma_1 and #bl($x prec.eq gamma_2$) and alpha_0 prec.eq gamma_2) quad equiv quad assoc prec.eq alpha_0 -> gamma_1 and #bl($x prec.eq alpha_0$)
@@ -1077,7 +1077,7 @@ $
   & equiv exists beta_2 alpha_1 alpha_2. quad alpha_1 -> alpha_1 = beta_2 -> beta_1 quad and quad alpha_2 -> alpha_2 = beta_2 \
   & equiv exists alpha. space beta_1 = alpha -> alpha
 $
-因此，我们也有 $exists alpha. space beta_1 = alpha -> alpha tack a : beta_1$。这是一个有效的判断。它的约束可满足，但并非对每个 $beta_1$ 都成立。#footnote[译注　原文称该判断“not a satisfiable one”，混淆了约束可满足（对某个赋值成立）与恒成立（等价于 $tru$）。令 $beta_1$ 取任一形如 $gt -> gt$ 的 ground type，该约束即有解。]然而，由规则 #rule-name("pcb-Sub") 和 #rule-name("pcb-Exists")，我们有 $exists beta_1. ((exists alpha. space beta_1 = alpha -> alpha) and beta_1 = beta -> beta) tack a : beta -> beta$（译注　原文漏掉了“$=$”和一个括号），它等价于 $tru tack a : beta -> beta$，既有效又对所有 $beta$ 恒成立（原文作“both valid and satisfiable”）。
+因此，我们也有 $exists alpha. space beta_1 = alpha -> alpha tack a : beta_1$。这是一个有效的判断。它的约束可满足，但并非对每个 $beta_1$ 都成立。#footnote[译注　原文称该判断“not a satisfiable one”，混淆了约束可满足（对某个赋值成立）与恒成立（等价于 $tru$）。令 $beta_1$ 取任一形如 $gt -> gt$ 的 ground type，该约束即有解。]然而，由规则 #rule-name("pcb-Sub") 和 #rule-name("pcb-Exists")，我们有 $exists beta_1. ((exists alpha. space beta_1 = alpha -> alpha) and beta_1 = beta -> beta) tack a : beta -> beta$#footnote[译注　原文漏掉了“$=$”和一个括号。]，它等价于 $tru tack a : beta -> beta$，这个判断既有效，其约束又对所有 $beta$ 恒成立。#footnote[译注　原文作“both valid and satisfiable”。]
 
 #sf[ML] 的类型推断算法对 #sf[PCB(X)] 是可靠且完备的：
 - _可靠性：_ $cg(a : tau) tack a : tau$。推断出的约束足以导出相应的定型判断。
@@ -1111,7 +1111,7 @@ $
   kl f = Lambda^? alpha_1. dots Lambda^? alpha_n. M_1 ki M_2 quad eq.delta quad
   kl f = Lambda alpha_1. dots Lambda alpha_n. M_1 ki [f |-> f space ? dots ?] M_2
 $
-这一语言中的类型推断仍然归约为二阶合一。
+这一语言中的类型推断仍可归结为二阶合一。
 
 === 双向类型推断
 
@@ -1158,7 +1158,7 @@ $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tac
 
 #[*直谓多态*] 存在直谓多态时的双向类型推断是一个有趣的子情形。直谓多态是对 System #sf[F] 中非直谓多态的一种限制：在直谓多态中，类型是分层的，多态类型只能用简单类型实例化。
 
-有趣的是，此时部分类型推断仍可归结为混合前缀下的类型约束（Rémy, 2005; Jones et al., 2006）。遗憾的是，直谓多态对程序设计语言来说限制太强：多态值常常需要放进构造子为多态的数据结构中，而直谓多态不允许用多态类型隐式地实例化多态构造子（译注　原文此处作“impredicative”，按文意应为“predicative”）。
+有趣的是，此时部分类型推断仍可归结为混合前缀下的类型约束（Rémy, 2005; Jones et al., 2006）。遗憾的是，直谓多态对程序设计语言来说限制太强：多态值常常需要放进构造子为多态的数据结构中，而直谓多态不允许用多态类型隐式地实例化多态构造子#footnote[译注　原文此处作“impredicative”，按文意应为“predicative”。]。
 
 也可以使用类型层级：秩为 $n$ 的多态类型可以用秩严格更低的多态类型实例化。这提高了表达力，但 #sf[F] 仍比所有 $sans("F")^n$ 的并更有表达力。
 
@@ -1170,7 +1170,7 @@ $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tac
 
 === #sf[MLF] 中的部分类型推断 <gloss-mlf>
 
-语言 #sf[MLF]（Le Botlan and Rémy, 2009; Rémy and Yakobowski, 2008）是 System #sf[F] 的一个扩展，专为部分类型推断而设计——实际上是为在 System #sf[F] 中进行 #sf[ML] 风格的类型推断。也就是说，推断算法执行一阶合一和积极的 #sf[ML] 风格 let 泛化，只不过是在有二阶类型的情况下。有趣的是，在 #sf[MLF] 中只有被多态地使用的函数参数需要标注；类型抽象和类型应用总是隐式的（译注　原文作“type abstractions and type annotation”，按文意应为类型应用）。然而，为了类型推断，#sf[MLF] 引入了更丰富的类型，用原文的话说，可以写出“more principal types”，但这些类型也更难读懂。#sf[MLF] 的类型推断方法可以看作把 #sf[ML] 基于约束的类型推断推广到多态类型。
+语言 #sf[MLF]（Le Botlan and Rémy, 2009; Rémy and Yakobowski, 2008）是 System #sf[F] 的一个扩展，专为部分类型推断而设计——实际上是为在 System #sf[F] 中进行 #sf[ML] 风格的类型推断。也就是说，推断算法执行一阶合一和积极的 #sf[ML] 风格 let 泛化，只不过是在有二阶类型的情况下。有趣的是，在 #sf[MLF] 中只有被多态地使用的函数参数需要标注；类型抽象和类型应用总是隐式的#footnote[译注　原文作“type abstractions and type annotation”，按文意应为类型应用。]。然而，为了类型推断，#sf[MLF] 引入了更丰富的类型，用原文的话说，可以写出“more principal types”，但这些类型也更难读懂。#sf[MLF] 的类型推断方法可以看作把 #sf[ML] 基于约束的类型推断推广到多态类型。
 
 #pagebreak(weak: true)
 == 证明与习题解答
@@ -1189,7 +1189,7 @@ _情形 $a$ 为 $a_1 space a_2$_：设 $phi.alt Gamma tack a : phi.alt tau$。�
 
 反过来，设 $phi.alt tack cg(Gamma tack a : tau)$。我们有 $phi.alt tack exists beta. (cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau))$。根据约束生成的条件可取 $beta fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_2$，使更新后的指派 $phi.alt' = phi.alt[beta |-> tau_2]$ 满足 $cg(Gamma tack a_2 : beta) and cg(Gamma tack a_1 : beta -> tau)$。由归纳假设，这蕴涵 $phi.alt' Gamma tack a_2 : phi.alt' beta$ 且 $phi.alt' Gamma tack a_1 : phi.alt' beta -> phi.alt' tau$，_即_ $phi.alt Gamma tack a_2 : tau_2$ 且 $phi.alt Gamma tack a_1 : tau_2 -> phi.alt tau$。由规则 #rule-name("App")，有 $phi.alt Gamma tack a_1 space a_2 : phi.alt tau$。
 
-_情形 $a$ 为 $lambda x. a_1$_：设 $phi.alt Gamma tack a : phi.alt tau$。_不失一般性_地可以假定 $x fresh Gamma$。由抽象规则 #rule-name("Abs")（原文在此称作 #rule-name("Fun")），必定存在 $tau_1$ 和 $tau_2$ 使得 $phi.alt Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi.alt tau = tau_2 -> tau_1$。选取相异的 $beta_1, beta_2 fresh Gamma, tau$，令 $phi.alt' = phi.alt[beta_2 |-> tau_2, beta_1 |-> tau_1]$。则 $phi.alt'(Gamma, x : beta_2) tack a_1 : phi.alt' beta_1$ 和 $phi.alt' tau = phi.alt'(beta_2 -> beta_1)$ 都成立。前者由归纳假设给出 $phi.alt' tack cg(Gamma, x : beta_2 tack a_1 : beta_1)$，后者给出 $phi.alt' tack tau = beta_2 -> beta_1$。因此，$phi.alt tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。即 $phi.alt tack cg(Gamma tack a : tau)$。
+_情形 $a$ 为 $lambda x. a_1$_：设 $phi.alt Gamma tack a : phi.alt tau$。_不失一般性_地可以假定 $x fresh Gamma$。由抽象规则 #rule-name("Abs")#footnote[译注　原文在此称作 #rule-name("Fun")。]，必定存在 $tau_1$ 和 $tau_2$ 使得 $phi.alt Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi.alt tau = tau_2 -> tau_1$。选取相异的 $beta_1, beta_2 fresh Gamma, tau$，令 $phi.alt' = phi.alt[beta_2 |-> tau_2, beta_1 |-> tau_1]$。则 $phi.alt'(Gamma, x : beta_2) tack a_1 : phi.alt' beta_1$ 和 $phi.alt' tau = phi.alt'(beta_2 -> beta_1)$ 都成立。前者由归纳假设给出 $phi.alt' tack cg(Gamma, x : beta_2 tack a_1 : beta_1)$，后者给出 $phi.alt' tack tau = beta_2 -> beta_1$。因此，$phi.alt tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。即 $phi.alt tack cg(Gamma tack a : tau)$。
 
 反过来，设 $phi.alt tack cg(Gamma tack a : tau)$。由约束的定义，对某个不在 $Gamma$ 的定义域中的 $x$，有 $phi.alt tack exists beta_1 beta_2. (cg(Gamma, x : beta_2 tack a_1 : beta_1) and tau = beta_2 -> beta_1)$。可以选取相异的 $beta_1, beta_2 fresh Gamma, tau$。按存在量化的解释，存在 ground type $tau_1$、$tau_2$，使更新后的指派 $phi.alt' = phi.alt[beta_2 |-> tau_2, beta_1 |-> tau_1]$ 同时满足 $cg(Gamma, x : beta_2 tack a_1 : beta_1)$ 和 $tau = beta_2 -> beta_1$。由归纳假设，$phi.alt'(Gamma, x : beta_2) tack a_1 : phi.alt' beta_1$ 且 $phi.alt' tau = phi.alt'(beta_2 -> beta_1)$。即 $phi.alt Gamma, x : tau_2 tack a_1 : tau_1$ 且 $phi.alt tau = tau_2 -> tau_1$。因此，由规则 #rule-name("Abs")，有 $phi.alt Gamma tack a : phi.alt tau$。
 
