@@ -152,7 +152,7 @@ CLU　#link(<atapl-8-11>)[§8.11]
 
 #h(1em)与互模拟等价的比较　#link(<atapl-7-8>)[§7.8]
 
-continuation 传递风格与区域（continuation-passing style and regions）　#link(<atapl-3-7>)[§3.7]
+continuation-passing style 与区域（continuation-passing style and regions）　#link(<atapl-3-7>)[§3.7]
 
 收缩（contraction），见结构性质
 
@@ -730,7 +730,7 @@ Quest　#link(<atapl-2-8>)[§2.8]
 
 区域（regions），另见效应类型系统　#link(<atapl-3-1>)[§3.1]–#link(<atapl-3-8>)[§3.8]
 
-#h(1em)与 continuation 传递风格　#link(<atapl-3-7>)[§3.7]
+#h(1em)与 continuation-passing style　#link(<atapl-3-7>)[§3.7]
 
 #h(1em)擦除　#link(<atapl-3-4>)[§3.4]–#link(<atapl-3-5>)[§3.5]
 
