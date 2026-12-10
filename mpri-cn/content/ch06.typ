@@ -111,7 +111,7 @@ end
 ```)
 幻影类型保证 `get` 永远不会失败，因此运行时可以去掉 `option` 包装。
 
-然而，字段是否存在的信息一旦丢失，就无法通过这个接口在运行时恢复。例如，一个有值的字段可以被当作缺失的字段使用，以后就无法再检查它是否有值。#footnote[译注　原文此句语法残缺：“_e.g._ one cannot check is a field present field can be treated as absent”，此处按其大意译出。]
+然而，字段是否存在的信息一旦丢失，就无法通过这个接口在运行时恢复。例如，一个有值的字段可以当作缺失的字段使用，以后就无法再检查它是否有值。#footnote[译注　原文此句语法残缺：“_e.g._ one cannot check is a field present field can be treated as absent”，此处按其大意译出。]
 
 借助这个接口可以模拟多态记录。#footnote[译注　下面代码开头的 `open F` 为译者所加，原文没有。]
 ```ocaml

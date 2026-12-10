@@ -24,7 +24,7 @@
 
 重载有许多变体。它们可以按重载如何被_引入_和_消解_来分类。
 
-分类的第一个要素是对重载定义所加的限制。任意的定义都可以被重载吗？例如，数值可以被重载吗？同一个符号的所有重载定义都是一个共同类型方案的实例吗？这些类型方案是任意的吗？重载定义是原始的（预先存在的）、自动的（由其他定义机械生成的），还是用户定义的？重载定义可以重叠吗？重载定义可以有局部作用域吗？
+分类的第一个要素是对重载定义所加的限制。任意的定义都可以重载吗？例如，数值可以重载吗？同一个符号的所有重载定义都是一个共同类型方案的实例吗？这些类型方案是任意的吗？重载定义是原始的（预先存在的）、自动的（由其他定义机械生成的），还是用户定义的？重载定义可以重叠吗？重载定义可以有局部作用域吗？
 
 然而，分类的主要依据仍是消解策略——它也可能间接地约束引入重载的方式。我们区分_静态_和_动态_消解策略。
 
@@ -56,7 +56,7 @@ Castagna (1997) 的 #sf[ML&] 演算提供了一种基于类型分派的一般重
 
 例如，程序上下文 $sans("let") f = lambda x. x + x sans("in") [thin]$ 可以展开为
 $sans("let") f = lambda(+). lambda x. x + x sans("in") [thin]$。如果把 $f space 1.0$ 放进这个原始程序上下文的洞中，它就可以展开为
-$f space (+.) space 1.0$，再将它填入展开后的程序上下文。elaboration 可以在类型检查之后通过翻译定型推导来进行。elaboration 之后，类型不再需要，可以被擦除。单态化或其他化简可以减少由重载消解引入的抽象和应用的数目。
+$f space (+.) space 1.0$，再将它填入展开后的程序上下文。elaboration 可以在类型检查之后通过翻译定型推导来进行。elaboration 之后，类型不再需要，可以擦除。单态化或其他化简可以减少由重载消解引入的抽象和应用的数目。
 
 这一技术已在 ML 的背景下从不同侧面得到广泛研究：Wadler 和 Blott (1989) 很早就引入的类型类，至今仍是最流行、使用最广的框架。Rouaix
 (1990) 和 Kaes (1992) 提出了其他同时期的解决方案。Odersky et al. (1995) 也提出了类型类的一种简化，但因限制过多而没有流行开来。关于类型类的研究仍在继续 (Morris and Jones, 2010)。
@@ -118,7 +118,7 @@ let rec search X (OrdX : Ord X) (x : X) (l : List X) : Bool =
   match l with [] -> false
     | h::t -> equal X (EqOrd X OrdX) x h || (lt X OrdX h x && search X OrdX x t)
 ```
-于是，使用重载函数，例如 `search Int 1 [1; 2; 3]`，会展开为代码 `search Int OrdInt 1 [1; 2; 3]`，其中适当类型的字典 #sf[OrdInt] 已被构建并作为额外参数传入。这里，目标语言是显式类型的 System #sf[F]，它具有类型擦除语义，因此类型参数 _Int_ 可以被丢弃，而字典参数
+于是，使用重载函数，例如 `search Int 1 [1; 2; 3]`，会展开为代码 `search Int OrdInt 1 [1; 2; 3]`，其中适当类型的字典 #sf[OrdInt] 已被构建并作为额外参数传入。这里，目标语言是显式类型的 System #sf[F]，它具有类型擦除语义，因此类型参数 _Int_ 可以丢弃，而字典参数
 #sf[OrdInt] 被保留：实际执行的代码因此是 `search OrdInt 1 [1; 2; 3]`（其中 #sf[OrdInt] 本身的类型信息也已被剥除）。
 
 #let KK = math.upright(math.sans(symbol("K")))
@@ -449,7 +449,7 @@ $ KK space (GG space arrow(beta)) --> KK_1 space beta_1 and dots KK_p space beta
 
 注意，在开放世界假设下这一等价只是一个逆向蕴涵：当类型 #sf[G] 上没有 #sf[K] 的实例时，重写规则 $KK space (GG space arrow(beta)) --> fls$ 仍是可靠的，但它是不完备的。
 
-现在，类型推断所需的一切都已齐备。约束生成不变：见#ref(<fig-cg-sch>)。一个约束类型方案总可以写成 $forall macron(alpha)[P_1 and P_2]. tau$，其中 $ftv(P_1) subset.eq macron(alpha)$ 且 $ftv(P_2) fresh macron(alpha)$。#footnote[译注　原文前者写作 $in$。]约束 $P_2$ 于是可以被外提到外围上下文（如果有的话），这样我们只剩下
+现在，类型推断所需的一切都已齐备。约束生成不变：见#ref(<fig-cg-sch>)。一个约束类型方案总可以写成 $forall macron(alpha)[P_1 and P_2]. tau$，其中 $ftv(P_1) subset.eq macron(alpha)$ 且 $ftv(P_2) fresh macron(alpha)$。#footnote[译注　原文前者写作 $in$。]约束 $P_2$ 于是可以外提到外围上下文（如果有的话），这样我们只剩下
 $P_1$，从而得到一个带定型上下文 $arrow(P)$ 的良构类型方案 $forall arrow(alpha). arrow(P) => tau$。
 
 要检查程序 $arrow(H) space arrow(h) space a$ 的良类型性，我们必须检查：每个表达式 $a^h$ 以及表达式 $a$ 在对它们做 elaboration 的环境中都是良类型的。这相当于检查：
@@ -679,7 +679,7 @@ stringable 模块是这样的模块：它定义了一个类型 $t$，以及一�
 ```ocaml
 module type Stringable = sig type t val to_string : t -> string end
 ```
-标准库的模块 `Int` 和 `Bool` 已经满足这个接口。我们声明它们可以被隐式地使用：
+标准库的模块 `Int` 和 `Bool` 已经满足这个接口。我们声明它们可以隐式地使用：
 ```ocaml
 module implicit Int = Int
 module implicit Bool = Bool

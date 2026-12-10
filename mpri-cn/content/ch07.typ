@@ -20,7 +20,7 @@
 我们用函数 #sf[pair_map] 来说明这一局限。它定义为
 $lambda f x y. (f space x, space f space y)$，它接收一个函数和一对参数，返回把该函数应用于每个参数所得结果组成的序对。（本可以把参数作为一个序对接收——名字 #sf[pair_map] 即由此而来——但分开接收稍微简单一些。）
 
-这个函数在 System #sf[F] 中可以被赋予如下两个_不相容的_类型：
+这个函数在 System #sf[F] 中可以赋予如下两个_不相容的_类型：
 $
   forall alpha_1. forall alpha_2. quad & (alpha_1 -> alpha_2) -> alpha_1 -> alpha_1 -> alpha_2 times alpha_2 \
   forall alpha_1. forall alpha_2. & (forall alpha. alpha -> alpha) -> alpha_1 -> alpha_2 -> alpha_1 times alpha_2

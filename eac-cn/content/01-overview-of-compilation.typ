@@ -37,7 +37,7 @@
 
 典型的“源”语言可能是 C、C++、JAVA、ML 或 RUBY；“目标”语言通常是某种处理器的指令集。
 
-#margin-term([指令集（Instruction set）], [处理器所提供操作的集合即为其#it[指令集];。指令集的整体设计常被称为#it[指令集架构];（instruction set architecture，简称 ISA）。])
+#margin-term([指令集（Instruction set）], [处理器所提供操作的集合即为其#it[指令集];。指令集的整体设计常称为#it[指令集架构];（instruction set architecture，简称 ISA）。])
 
 有些编译器输出的目标程序用的是面向人的程序设计语言，而不是某种计算机的汇编语言。这类编译器生成的程序还要再经翻译，才能在计算机上直接执行。许多研究型编译器输出 C 程序；由于绝大多数计算机都配有 C 编译器，目标程序因此可以在所有这些系统上执行，代价只是针对最终的目标平台再多编译一次。以程序设计语言而非计算机指令集为目标的编译器通常称为#it[源到源翻译器];（source-to-source translator）。
 

@@ -564,7 +564,7 @@ $cg(a : tau)$ 与 $sch(a) prec.eq tau$ 之间的等价，反过来也可以用�
 
 elaboration 得到的项不是唯一的，因为总可以加入冗余的类型抽象和类型应用。此外，局部的 let 绑定也可能使用非主的类型方案——即使最终类型是主类型。
 
-例如，隐式类型的项 $kl x = lambda y. y ki x space 1$ 可以被显式定型为以下两者之一
+例如，隐式类型的项 $kl x = lambda y. y ki x space 1$ 可以显式定型为以下两者之一
 $
   kl x : sans("int") -> sans("int") = lambda y : sans("int"). y ki x space 1 #h(3em)
   kl x : forall alpha. alpha -> alpha = Lambda alpha. lambda y : alpha. y ki x space sans("int") space 1
@@ -585,7 +585,7 @@ $
 $
   kd x : sigma ki cal(R)[x prec.eq tau] quad equiv quad kd x : sigma ki cal(R)[#bl($x prec.eq tau$) and sigma prec.eq tau]
 $
-来进行环境访问，其中原始约束 #bl($x prec.eq tau$) 被保留并标记为 resolved，而不是去掉。类似地，只要 $x$ 只在 $C$ 中可去除的约束里自由出现，约束 $kd x : sigma ki C$ 可以被标记为 resolved，我们写作 #bl($kd x : sigma ki$) $C$。约束的 resolved form 是一个等价的 persistent constraint，使得去掉所有 persistent 节点后得到一个处于 solved form 的等价约束。
+来进行环境访问，其中原始约束 #bl($x prec.eq tau$) 被保留并标记为 resolved，而不是去掉。类似地，只要 $x$ 只在 $C$ 中可去除的约束里自由出现，约束 $kd x : sigma ki C$ 可以标记为 resolved，我们写作 #bl($kd x : sigma ki$) $C$。约束的 resolved form 是一个等价的 persistent constraint，使得去掉所有 persistent 节点后得到一个处于 solved form 的等价约束。
 
 例如，沿用上一节的例子和记号，我们来找一个项 $M$，其擦除 $a$ 定义为：
 $
@@ -646,7 +646,7 @@ $x : alpha_0; l_1 : List (alpha_0 times beta_1); l_2 : List (alpha_0 times beta_
 #[*模块化的类型重建*] 这种方法的一个缺点是，类型重建机制还依赖于记录_程序定型_过程的约束，单靠_类型_约束不够，因此关注点没有清晰地分离。要实现模块化，可以逐个处理语言构造，分别规定如何生成约束，以及在约束求解后如何构造它的 elaboration。详见 Pottier (2014)。
 
 #[*主类型重建*] 注意，尽管约束框架保证推断出主类型（因为它把原始约束变换为_等价约束_），却不保证重建结果也是 principal。事实上，在约束
-$exists alpha. C$ 中，由存在量词绑定的类型变量 $alpha$ 可以被实例化为满足约束 $C$ 的_任何_类型，而不一定是最一般的那个。
+$exists alpha. C$ 中，由存在量词绑定的类型变量 $alpha$ 可以实例化为满足约束 $C$ 的_任何_类型，而不一定是最一般的那个。
 
 然而有趣的是，约束求解的默认_策略_总是_返回主类型重建_：尽管规范允许，变量却从不被任意实例化。
 
@@ -869,7 +869,7 @@ is not included in val id : $alpha -> alpha$]
 == 等价递归类型与同构递归类型
 
 #let unit = math.sans("unit")
-单靠积类型和和类型无法描述_无界大小_的_数据结构_，例如列表和树。事实上，如果类型文法是 $tau ::= unit | tau times tau | tau + tau$，那么显然每个类型都只描述_有限_个值。对每个 $k$，长度至多为 $k$ 的列表的类型都可以用这个文法表达，但长度无界的列表的类型却不能：“一个列表要么为空，要么是一个元素与一个列表组成的对。”我们需要类似这样的东西：
+单靠积类型与和类型无法描述_无界大小_的_数据结构_，例如列表和树。事实上，如果类型文法是 $tau ::= unit | tau times tau | tau + tau$，那么显然每个类型都只描述_有限_个值。对每个 $k$，长度至多为 $k$ 的列表的类型都可以用这个文法表达，但长度无界的列表的类型却不能：“一个列表要么为空，要么是一个元素与一个列表组成的对。”我们需要类似这样的东西：
 $ List alpha quad #text(fill: blue, $diamond.small$) quad unit + alpha times List alpha $
 但 #text(fill: blue, $diamond.small$) 代表什么？是_相等_，还是某种_同构_？
 
@@ -1150,7 +1150,7 @@ $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tac
     $emptyset tack lambda f. f space (lambda x. x) dn tau -> tau_2$))
 ] <fig-bidir-ex>
 
-形式上，需要根据返回类型已知还是未知，对定型判断作不同的算法解读。我们可以把定型判断 $Gamma tack a : tau$ 拆分为两个判断：$Gamma tack a dn tau$ 用于检查 $a$ 可以被赋予类型 $tau$，$Gamma tack a up tau$ 用于推断 $a$ 的类型 $tau$（或者带信息流地写作 $Gamma^arrow.t tack a^arrow.t dn tau^arrow.t$ 和 $Gamma^arrow.t tack a^arrow.t up tau^arrow.b$）。两个判断都由#ref(<fig-bidir>) 的规则递归定义：检查模式在需要时可以调用推断模式；反过来，标注可以把推断模式切换为检查模式。（作为特例，抽象上的类型标注可以启用推断模式。）
+形式上，需要根据返回类型已知还是未知，对定型判断作不同的算法解读。我们可以把定型判断 $Gamma tack a : tau$ 拆分为两个判断：$Gamma tack a dn tau$ 用于检查 $a$ 可以赋予类型 $tau$，$Gamma tack a up tau$ 用于推断 $a$ 的类型 $tau$（或者带信息流地写作 $Gamma^arrow.t tack a^arrow.t dn tau^arrow.t$ 和 $Gamma^arrow.t tack a^arrow.t up tau^arrow.b$）。两个判断都由#ref(<fig-bidir>) 的规则递归定义：检查模式在需要时可以调用推断模式；反过来，标注可以把推断模式切换为检查模式。（作为特例，抽象上的类型标注可以启用推断模式。）
 
 #ref(<fig-bidir-ex>) 给出了一个双向推导的例子。类型 $tau$ 代表 $(tau_1 -> tau_1) -> tau_2$，环境 $Gamma$ 是 $f : tau$。#footnote[译注　按#ref(<fig-bidir>)，内层从推断转为检查的规则名为 I-C，最外层的 Abs-C 检查未标注形参的抽象。原图分别写作 C-I 和 $lambda f : tau$。]
 

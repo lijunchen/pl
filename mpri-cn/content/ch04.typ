@@ -855,7 +855,7 @@ $iota$-归约的终止性间接地由 System #sf[F] 中归约的终止性得出�
 $lambda$-演算。这两个扩展能结合在一起吗？
 
 在添加引用时，我们注意到类型可靠性依赖于这样一个事实：_每个引用单元（或内存位置）都具有固定的类型。_否则，如果一个位置具有两个类型 $sans("ref") tau_1$ 和 $sans("ref") tau_2$，就可以存入一个类型为 $tau_1$ 的值，再读回一个类型为
-$tau_2$ 的值。同理，如果一个位置可以具有类型 $forall alpha. sans("ref") tau$（其中 $alpha$ 出现在 $tau$ 中），那也是不可靠的，因为它随后可以被特化为两个类型 $sans("ref") [alpha |-> tau_1] tau$ 和
+$tau_2$ 的值。同理，如果一个位置可以具有类型 $forall alpha. sans("ref") tau$（其中 $alpha$ 出现在 $tau$ 中），那也是不可靠的，因为它随后可以特化为两个类型 $sans("ref") [alpha |-> tau_1] tau$ 和
 $sans("ref") [alpha |-> tau_2] tau$。相反，位置 $ell$ 可以具有类型 $sans("ref") (forall alpha. tau)$：这表示 $ell$
 存储的是类型为 $forall alpha. tau$ 的多态值，而 $ell$ 作为一个值，被看作具有单态类型 $sans("ref") (forall alpha. tau)$。
 
