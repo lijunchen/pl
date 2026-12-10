@@ -1656,7 +1656,7 @@ Quest　#link(<tapl-1-4>)[§1.4]、#link(<tapl-26-6>)[§26.6]
 
 rcdsub 实现（rcdsub implementation）　#link(<tapl-15-1>)[§15.1]–#link(<tapl-17-3>)[§17.3]
 
-$op("reachable")_F$　#link(<tapl-21-5>)[§21.5]
+$op(italic("reachable"))_F$　#link(<tapl-21-5>)[§21.5]
 
 recon 实现（recon implementation）　#link(<tapl-22-1>)[§22.1]–#link(<tapl-22-8>)[§22.8]
 

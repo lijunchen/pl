@@ -1,4 +1,4 @@
-#import "common.typ": upright-han, heiti-font
+#import "common.typ": upright-han, heiti-font, natural-delims
 // 编译器设计（第 3 版）— Keith D. Cooper & Linda Torczon, Engineering a Compiler, 3rd ed. (Morgan Kaufmann / Elsevier, 2023) 的简体中文译稿。
 
 #set document(title: "编译器设计（第 3 版）", author: "Keith D. Cooper、Linda Torczon")
@@ -19,6 +19,7 @@
 #set par(justify: true, leading: 0.8em, spacing: 1.1em)
 // 公式中的汉字用正文宋体，而非由系统随意回退到其他中文字体。
 #show math.equation: set text(font: ("New Computer Modern Math", "SimSun"))
+#show math.lr: natural-delims
 // 西文中的撇号保留西文字体（如 Thompson’s、compiler’s）。
 #show regex("[A-Za-z]’|’[A-Za-z0-9]"): set text(font: "New Computer Modern")
 #set raw(theme: none)

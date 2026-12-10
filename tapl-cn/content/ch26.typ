@@ -86,16 +86,16 @@ $F_(<:)$ 的子类型关系其实有两种合理的定义方式，区别在于�
 #rule-figure("26-1", [有界量化（kernel $F_(<:)$）], [$-> forall "<:" "Top"$], basis: [基于 System F（图 23-1）与简单子类型（图 15-1）], breakable: true)[
 #section[语法]
 #grammar(
-  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X #added[$"<:" T$] .t$, [有界类型抽象]), ($t thin [T]$, [类型应用]),)),
-  ($v$, [值：], (($lambda x : T.t$, [抽象值]), ($lambda X #added[$"<:" T$] .t$, [有界类型抽象值]),)),
-  ($T$, [类型：], (($X$, [类型变量]), ($"Top"$, [最大类型]), ($T -> T$, [函数类型]), ($forall X #added[$"<:" T$] .T$, [有界全称类型]),)),
-  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X #added[$"<:" T$]$, [类型变量绑定]),)),
+  ($t$, [项：], (($x$, [变量]), ($lambda x : T.t$, [抽象]), ($t thin t$, [应用]), ($lambda X#added[$"<:" T$]. t$, [有界类型抽象]), ($t thin [T]$, [类型应用]),)),
+  ($v$, [值：], (($lambda x : T.t$, [抽象值]), ($lambda X#added[$"<:" T$]. t$, [有界类型抽象值]),)),
+  ($T$, [类型：], (($X$, [类型变量]), ($"Top"$, [最大类型]), ($T -> T$, [函数类型]), ($forall X#added[$"<:" T$]. T$, [有界全称类型]),)),
+  ($Gamma$, [上下文：], (($emptyset$, [空上下文]), ($Gamma, x : T$, [项变量绑定]), ($Gamma, X#added[$"<:" T$]$, [类型变量绑定]),)),
 )
 #section[求值][$t --> t'$]
 $ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
 $ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
 $ frac(t_1 --> t'_1, t_1 thin [T_2] --> t'_1 thin [T_2]) quad ("E-TApp") $
-$ (lambda X #added[$"<:" T_(11)$] .t_(12)) thin [T_2] --> [X |-> T_2]t_(12) quad ("E-TappTabs") $
+$ (lambda X#added[$"<:" T_(11)$]. t_(12)) thin [T_2] --> [X |-> T_2]t_(12) quad ("E-TappTabs") $
 $ ( lambda x : T_(11).t_(12)) thin v_2 --> [x |-> v_2]t_(12) quad ("E-AppAbs") $
 #section[子类型][#added[$Gamma tack$] $S "<:" T$]
 $ #added[$Gamma tack$] S "<:" S quad ("S-Refl") $
@@ -108,8 +108,8 @@ $ #added[$display(frac(Gamma"," X "<:" U_1 tack S_2 "<:" T_2, Gamma tack forall 
 $ frac(x : T in Gamma, Gamma tack x : T) quad ("T-Var") $
 $ frac(Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1.t_2 : T_1 -> T_2) quad ("T-Abs") $
 $ frac(Gamma tack t_1 : T_(11) -> T_(12) quad Gamma tack t_2 : T_(11), Gamma tack t_1 thin t_2 : T_(12)) quad ("T-App") $
-$ frac(Gamma"," X #added[$"<:" T_1$] tack t_2 : T_2, Gamma tack lambda X #added[$"<:" T_1$] .t_2 : forall X #added[$"<:" T_1$] .T_2) quad ("T-TAbs") $
-$ frac(Gamma tack t_1 : forall X #added[$"<:" T_(11)$] .T_(12) quad #added[$Gamma tack T_2 "<:" T_(11)$], Gamma tack t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
+$ frac(Gamma"," X#added[$"<:" T_1$] tack t_2 : T_2, Gamma tack lambda X#added[$"<:" T_1$]. t_2 : forall X#added[$"<:" T_1$]. T_2) quad ("T-TAbs") $
+$ frac(Gamma tack t_1 : forall X#added[$"<:" T_(11)$]. T_(12) quad #added[$Gamma tack T_2 "<:" T_(11)$], Gamma tack t_1 thin [T_2] : [X |-> T_2]T_(12)) quad ("T-TApp") $
 $ frac(Gamma tack t : S quad #added[$Gamma tack$] S "<:" T, Gamma tack t : T) quad ("T-Sub") $
 ]
 
@@ -164,7 +164,7 @@ $ frac(Gamma tack t_1 : forall X "<:" T_(11).T_(12) quad Gamma tack T_2 "<:" T_(
 
 #rule-figure("26-2", [“full”有界量化], [$-> forall "<:" "Top"$ #added[full]], basis: [扩展 $F_(<:)$（图 26-1）])[
 #section[新增子类型规则][$Gamma tack S "<:" T$]
-$ frac(#added[$Gamma tack T_1 "<:" S_1$] quad Gamma"," X "<:" #added[$T_1$] tack S_2 "<:" T_2, Gamma tack forall X "<:" #added[$S_1$] .S_2 "<:" forall X "<:" #added[$T_1$] .T_2) quad ("S-All") $
+$ frac(#added[$Gamma tack T_1 "<:" S_1$] quad Gamma"," X "<:"#added[$T_1$] tack S_2 "<:" T_2, Gamma tack forall X "<:"#added[$S_1$]. S_2 "<:" forall X "<:"#added[$T_1$]. T_2) quad ("S-All") $
 ]
 
 === full $F_(<:)$
@@ -442,13 +442,13 @@ $F_(<:)$ 的进展性定理直接推广了带子类型的简单类型 λ 演算�
 #rule-figure("26-3", [有界存在量化（kernel 变体）], [$-> forall "<:" "Top"$ #added[$exists$]], basis: [扩展 $F_(<:)$（图 26-1）与无界存在类型（图 24-1）])[
 #section[新增语法形式]
 #grammar(
-  ($T$, [类型：], (($dots.h$, []), (${exists X #added[$"<:" T$], T}$, [有界存在类型]))),
+  ($T$, [类型：], (($dots.h$, []), (${exists X#added[$"<:" T$], T}$, [有界存在类型]))),
 )
 #section[新增子类型规则][$Gamma tack S "<:" T$]
 $ #added[$display(frac(Gamma"," X "<:" U tack S_2 "<:" T_2, Gamma tack { exists X "<:" U","S_2} "<:" { exists X "<:" U","T_2}))$] quad ("S-Some") $
 #section[新增定型规则][$Gamma tack t : T$]
-$ frac(Gamma tack t_2 : [X |-> U]T_2 quad #added[$Gamma tack U "<:" T_1$], Gamma tack {*U","t_2} "as" { exists X #added[$"<:" T_1$]","T_2} : { exists X #added[$"<:" T_1$]","T_2}) quad ("T-Pack") $
-$ frac(Gamma tack t_1 : { exists X #added[$"<:" T_(11)$]","T_(12)} quad Gamma"," X #added[$"<:" T_(11)$]"," x : T_(12) tack t_2 : T_2 quad X in.not "FV"(T_2), Gamma tack "let" {X","x}=t_1 "in" t_2 : T_2) quad ("T-Unpack") $
+$ frac(Gamma tack t_2 : [X |-> U]T_2 quad #added[$Gamma tack U "<:" T_1$], Gamma tack {*U","t_2} "as" { exists X#added[$"<:" T_1$]","T_2} : { exists X#added[$"<:" T_1$]","T_2}) quad ("T-Pack") $
+$ frac(Gamma tack t_1 : { exists X#added[$"<:" T_(11)$]","T_(12)} quad Gamma"," X#added[$"<:" T_(11)$]"," x : T_(12) tack t_2 : T_2 quad X in.not italic("FV")(T_2), Gamma tack "let" {X","x}=t_1 "in" t_2 : T_2) quad ("T-Unpack") $
 ]
 
 *26.5.1　习题〔★〕*　写出 S-Some 的 full 变体。□

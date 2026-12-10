@@ -54,7 +54,7 @@ $ Gamma = & x ↦ 4 \
 
 *6.1.5　习题〔推荐，★★★〕*
 
-+ 定义函数 $"removenames"_Gamma (t)$，接收命名上下文 $Gamma$ 和普通项 $t$（满足 $"FV"(t) subset.eq "dom"(Gamma)$），返回对应的无名项。
++ 定义函数 $"removenames"_Gamma (t)$，接收命名上下文 $Gamma$ 和普通项 $t$（满足 $italic("FV")(t) subset.eq "dom"(Gamma)$），返回对应的无名项。
 + 定义函数 $"restorenames"_Gamma (t)$，接收无名项 $t$ 和命名上下文 $Gamma$，生成普通项。（为此需要为 $t$ 中各抽象所绑定的变量“想出”名字。可以假设 $Gamma$ 中的名字两两不同，且变量名集合 $cal(V)$ 有序，从而可以说“选取尚未出现在 $"dom"(Gamma)$ 中的第一个变量名”。）
 
 这一对函数应当满足：对任意无名项 $t$，有

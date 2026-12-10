@@ -17,3 +17,13 @@
   }
   body
 }
+
+// LaTeX 原书中的括号除非显式放大，否则保持常规大小；Typst 会按内容自动放大配对括号，
+// 连下标、撇号、上划线也会让括号略微变大。内容不高于常规括号时，取消这种自动放大。
+#let natural-delims(it) = context {
+  if it.has("size") { return it }
+  let ch = if it.body.has("children") { it.body.children } else { () }
+  if ch.len() < 3 { return it }
+  let inner = ch.slice(1, -1).join()
+  if measure($display(#inner)$).height <= measure($($).height * 1.02 { ch.join() } else { it }
+}

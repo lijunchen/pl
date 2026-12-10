@@ -89,15 +89,15 @@ $ sigma compose gamma = mat(delim: "[", align: #left,
 
 *22.3.1　定义*　*约束集* $C$ 是一组等式 ${S_i = T_i^(i in 1..n)}$。若代换实例 $sigma S$ 与 $sigma T$ 相同，则称代换 $sigma$ 使等式 $S = T$ *合一*。若 $sigma$ 使 $C$ 中的每个等式合一，则称 $sigma$ *合一*（或*满足*）$C$，也称 $sigma$ 为 $C$ 的*合一子*。□
 
-*22.3.2　定义*　图 22-1 的规则定义了*约束定型关系* $Gamma tack.r t : T bar.v_cal(X) C$。非形式地说，$Gamma tack.r t : T bar.v_cal(X) C$ 可读作“每当约束 $C$ 得到满足时，在假设 $Gamma$ 下，项 $t$ 具有类型 $T$”。在规则 CT-App 中，用 $"FV"(T)$ 表示 $T$ 中提及的所有类型变量组成的集合。
+*22.3.2　定义*　图 22-1 的规则定义了*约束定型关系* $Gamma tack.r t : T bar.v_cal(X) C$。非形式地说，$Gamma tack.r t : T bar.v_cal(X) C$ 可读作“每当约束 $C$ 得到满足时，在假设 $Gamma$ 下，项 $t$ 具有类型 $T$”。在规则 CT-App 中，用 $italic("FV")(T)$ 表示 $T$ 中提及的所有类型变量组成的集合。
 
-下标 $cal(X)$ 用来记录各个子推导引入的类型变量，以确保不同子推导创建的新鲜变量确实互不相同。初读这些规则时，不妨先忽略这些下标及涉及它们的所有前提。重读时请注意，这些标注和前提保证了两件事：其一，每当推导的最后一条规则选取一个类型变量，它必与各子推导中选取过的所有变量不同；其二，每当规则涉及两个或更多子推导，这些子推导选取的变量集合必须互不相交。还要注意，这些条件决不会妨碍我们为给定项构造推导，它们只是阻止我们在同一推导的两处把同一个名字当作“新鲜”变量使用。由于类型变量名有无穷多个，总能找到满足新鲜性要求的取法。（实际生成约束时，可以让所有新引入的名字都避开整个输入 $Gamma, t$ 中出现过的类型变量。）#footnote[译注：严格说来，图 22-1 中多前提规则的新鲜性条件尚不完备。规则 CT-App 仅要求 $cal(X)_1 inter cal(X)_2 = cal(X)_1 inter "FV"(T_2) = cal(X)_2 inter "FV"(T_1) = emptyset$，遗漏了 $cal(X)_1 inter "FV"(C_2) = cal(X)_2 inter "FV"(C_1) = emptyset$（或更强地 $cal(X)_1 inter "FV"(t_2) = cal(X)_2 inter "FV"(t_1) = emptyset$）；规则 CT-If 仅要求 $cal(X)_1, cal(X)_2, cal(X)_3$ 两两不交，遗漏了各 $cal(X)_i$ 与其他子推导的 $"FV"(T_j)$、$"FV"(C_j)$ 及 $"FV"(t_j)$（$i != j$）均不相交。若不补足这些条件（或在定理 22.3.7 中额外假设全局新鲜性 $cal(X) inter "FV"(Gamma, t) = emptyset$），某个子推导引入的“新鲜”变量可能与另一子项中原本自由出现的类型变量冲突，从而破坏完备性定理 22.3.7。]
+下标 $cal(X)$ 用来记录各个子推导引入的类型变量，以确保不同子推导创建的新鲜变量确实互不相同。初读这些规则时，不妨先忽略这些下标及涉及它们的所有前提。重读时请注意，这些标注和前提保证了两件事：其一，每当推导的最后一条规则选取一个类型变量，它必与各子推导中选取过的所有变量不同；其二，每当规则涉及两个或更多子推导，这些子推导选取的变量集合必须互不相交。还要注意，这些条件决不会妨碍我们为给定项构造推导，它们只是阻止我们在同一推导的两处把同一个名字当作“新鲜”变量使用。由于类型变量名有无穷多个，总能找到满足新鲜性要求的取法。（实际生成约束时，可以让所有新引入的名字都避开整个输入 $Gamma, t$ 中出现过的类型变量。）#footnote[译注：严格说来，图 22-1 中多前提规则的新鲜性条件尚不完备。规则 CT-App 仅要求 $cal(X)_1 inter cal(X)_2 = cal(X)_1 inter italic("FV")(T_2) = cal(X)_2 inter italic("FV")(T_1) = emptyset$，遗漏了 $cal(X)_1 inter italic("FV")(C_2) = cal(X)_2 inter italic("FV")(C_1) = emptyset$（或更强地 $cal(X)_1 inter italic("FV")(t_2) = cal(X)_2 inter italic("FV")(t_1) = emptyset$）；规则 CT-If 仅要求 $cal(X)_1, cal(X)_2, cal(X)_3$ 两两不交，遗漏了各 $cal(X)_i$ 与其他子推导的 $italic("FV")(T_j)$、$italic("FV")(C_j)$ 及 $italic("FV")(t_j)$（$i != j$）均不相交。若不补足这些条件（或在定理 22.3.7 中额外假设全局新鲜性 $cal(X) inter italic("FV")(Gamma, t) = emptyset$），某个子推导引入的“新鲜”变量可能与另一子项中原本自由出现的类型变量冲突，从而破坏完备性定理 22.3.7。]
 
 #rule-figure("22-1", [约束定型规则], [], breakable: true)[
 #section[约束定型][$Gamma tack t : T bar.v_cal(X) C$]
 $ frac(x : T in Gamma, Gamma tack.r x : T bar.v_emptyset {}) quad ("CT-Var") $
 $ frac(Gamma comma x : T_1 tack.r t_2 : T_2 bar.v_cal(X) C, Gamma tack.r lambda x : T_1 . t_2 : T_1 -> T_2 bar.v_cal(X) C) quad ("CT-Abs") $
-$ frac(Gamma tack.r t_1 : T_1 bar.v_(cal(X)_1) C_1 quad Gamma tack.r t_2 : T_2 bar.v_(cal(X)_2) C_2 \ cal(X)_1 inter cal(X)_2 = cal(X)_1 inter "FV"(T_2) = cal(X)_2 inter "FV"(T_1) = emptyset \ X " 未出现在 " cal(X)_1 comma cal(X)_2 comma T_1 comma T_2 comma C_1 comma C_2 comma Gamma comma t_1 comma t_2 " 中" \ C' = C_1 union C_2 union {T_1 = T_2 -> X}, Gamma tack.r t_1 thin t_2 : X bar.v_(cal(X)_1 union cal(X)_2 union {X}) C') quad ("CT-App") $
+$ frac(Gamma tack.r t_1 : T_1 bar.v_(cal(X)_1) C_1 quad Gamma tack.r t_2 : T_2 bar.v_(cal(X)_2) C_2 \ cal(X)_1 inter cal(X)_2 = cal(X)_1 inter italic("FV")(T_2) = cal(X)_2 inter italic("FV")(T_1) = emptyset \ X " 未出现在 " cal(X)_1 comma cal(X)_2 comma T_1 comma T_2 comma C_1 comma C_2 comma Gamma comma t_1 comma t_2 " 中" \ C' = C_1 union C_2 union {T_1 = T_2 -> X}, Gamma tack.r t_1 thin t_2 : X bar.v_(cal(X)_1 union cal(X)_2 union {X}) C') quad ("CT-App") $
 $ Gamma tack.r 0 : "Nat" bar.v_emptyset {} quad ("CT-Zero") $
 $ frac(Gamma tack.r t_1 : T bar.v_cal(X) C quad C' = C union {T = "Nat"}, Gamma tack.r "succ" thin t_1 : "Nat" bar.v_cal(X) C') quad ("CT-Succ") $
 $ frac(Gamma tack.r t_1 : T bar.v_cal(X) C quad C' = C union {T = "Nat"}, Gamma tack.r "pred" thin t_1 : "Nat" bar.v_cal(X) C') quad ("CT-Pred") $
@@ -153,7 +153,7 @@ $ tack.r lambda x:X. lambda y:Y. lambda z:Z. (x thin z)(y thin z) : S bar.v_cal(
 
 - *CT-Var*　$t = x$，$x:S in Gamma$。由 $(sigma, T)$ 是 $(Gamma, x)$ 的解及定型关系的反演引理（9.3.1），得 $T = sigma S$。于是 $(sigma, T)$ 也是 $(Gamma, x, S, {})$ 的解。
 - *CT-Abs*　$t = lambda x:T_1. t_2$，$Gamma, x:T_1 tack.r t_2 : S_2 bar.v_cal(X) C$，$S = T_1 -> S_2$。由 $(sigma, T)$ 是 $(Gamma, lambda x:T_1. t_2)$ 的解及反演引理，存在某个 $T_2$，使得 $sigma Gamma, x:sigma T_1 tack.r sigma t_2 : T_2$ 且 $T = sigma T_1 -> T_2$。由归纳假设，存在 $((Gamma, x:T_1), t_2, S_2, C)$ 的解 $(sigma', T_2)$，满足 $sigma' without cal(X) = sigma$。由于 $cal(X)$ 不包含 $T_1$ 中的任何类型变量，故 $sigma' T_1 = sigma T_1$，从而 $sigma' S = sigma'(T_1 -> S_2) = sigma T_1 -> sigma' S_2 = sigma T_1 -> T_2 = T$。因此 $(sigma', T)$ 是 $(Gamma, lambda x:T_1. t_2, T_1 -> S_2, C)$ 的解。
-- *CT-App*　$t = t_1 thin t_2$，$Gamma tack.r t_i : S_i bar.v_(cal(X)_i) C_i$（$i = 1, 2$），其中 $cal(X)_1 inter cal(X)_2 = emptyset$，$cal(X)_1 inter "FV"(S_2) = emptyset$，$cal(X)_2 inter "FV"(S_1) = emptyset$，$X$ 未在 $cal(X)_1, cal(X)_2, S_1, S_2, C_1, C_2, Gamma, t_1, t_2$ 中出现，$S = X$，$cal(X) = cal(X)_1 union cal(X)_2 union {X}$，且 $C = C_1 union C_2 union {S_1 = S_2 -> X}$。
+- *CT-App*　$t = t_1 thin t_2$，$Gamma tack.r t_i : S_i bar.v_(cal(X)_i) C_i$（$i = 1, 2$），其中 $cal(X)_1 inter cal(X)_2 = emptyset$，$cal(X)_1 inter italic("FV")(S_2) = emptyset$，$cal(X)_2 inter italic("FV")(S_1) = emptyset$，$X$ 未在 $cal(X)_1, cal(X)_2, S_1, S_2, C_1, C_2, Gamma, t_1, t_2$ 中出现，$S = X$，$cal(X) = cal(X)_1 union cal(X)_2 union {X}$，且 $C = C_1 union C_2 union {S_1 = S_2 -> X}$。
 
   由 $(sigma, T)$ 是 $(Gamma, t_1 thin t_2)$ 的解及反演引理可知，对某个 $T_1$ 有 $sigma Gamma tack.r sigma t_1 : T_1 -> T$ 且 $sigma Gamma tack.r sigma t_2 : T_1$。由归纳假设，存在 $(Gamma, t_1, S_1, C_1)$ 的解 $(sigma_1, T_1 -> T)$ 以及 $(Gamma, t_2, S_2, C_2)$ 的解 $(sigma_2, T_1)$，满足 $sigma_1 without cal(X)_1 = sigma = sigma_2 without cal(X)_2$。我们须构造代换 $sigma'$，使之满足：（1）$sigma' without cal(X) = sigma$；（2）$sigma' X = T$；（3）$sigma'$ 合一 $C_1$ 和 $C_2$；（4）$sigma'$ 合一 ${S_1 = S_2 -> X}$，即 $sigma' S_1 = sigma' S_2 -> sigma' X$。如下定义 $sigma'$：
 
@@ -164,10 +164,10 @@ $ tack.r lambda x:X. lambda y:Y. lambda z:Z. (x thin z)(y thin z) : S bar.v_cal(
       X |-> T,
     ) $
 
-  条件（1）与（2）显然成立。（3）成立是因为 $cal(X)_1$ 与 $cal(X)_2$ 互不重叠。#footnote[译注：此处仅有 $cal(X)_1 inter cal(X)_2 = emptyset$ 尚不足以保证 $sigma'$ 合一 $C_1$ 与 $C_2$，还需要 $cal(X)_1 inter "FV"(C_2) = cal(X)_2 inter "FV"(C_1) = emptyset$（见定义 22.3.2 译注），以确保 $sigma'$ 在 $C_1$ 上与 $sigma_1$ 一致、在 $C_2$ 上与 $sigma_2$ 一致。]为验证（4），先注意新鲜性附加条件保证了 $"FV"(S_1) inter (cal(X)_2 union {X}) = emptyset$，因而 $sigma' S_1 = sigma_1 S_1$；同理，$sigma' S_2 = sigma_2 S_2$。由此计算得 $sigma' S_1 = sigma_1 S_1 = T_1 -> T = sigma_2 S_2 -> T = sigma' S_2 -> sigma' X = sigma'(S_2 -> X)$。
+  条件（1）与（2）显然成立。（3）成立是因为 $cal(X)_1$ 与 $cal(X)_2$ 互不重叠。#footnote[译注：此处仅有 $cal(X)_1 inter cal(X)_2 = emptyset$ 尚不足以保证 $sigma'$ 合一 $C_1$ 与 $C_2$，还需要 $cal(X)_1 inter italic("FV")(C_2) = cal(X)_2 inter italic("FV")(C_1) = emptyset$（见定义 22.3.2 译注），以确保 $sigma'$ 在 $C_1$ 上与 $sigma_1$ 一致、在 $C_2$ 上与 $sigma_2$ 一致。]为验证（4），先注意新鲜性附加条件保证了 $italic("FV")(S_1) inter (cal(X)_2 union {X}) = emptyset$，因而 $sigma' S_1 = sigma_1 S_1$；同理，$sigma' S_2 = sigma_2 S_2$。由此计算得 $sigma' S_1 = sigma_1 S_1 = T_1 -> T = sigma_2 S_2 -> T = sigma' S_2 -> sigma' X = sigma'(S_2 -> X)$。
 - *其余情形*　类似。□
 
-*22.3.8　推论*　设 $Gamma tack.r t : S bar.v_cal(X) C$，且 $cal(X) inter "FV"(Gamma, t) = emptyset$（即推导引入的变量均未出现在输入上下文与项中）。那么 $(Gamma, t)$ 有解当且仅当 $(Gamma, t, S, C)$ 有解。□
+*22.3.8　推论*　设 $Gamma tack.r t : S bar.v_cal(X) C$，且 $cal(X) inter italic("FV")(Gamma, t) = emptyset$（即推导引入的变量均未出现在输入上下文与项中）。那么 $(Gamma, t)$ 有解当且仅当 $(Gamma, t, S, C)$ 有解。□
 
 *证明*　设 $(sigma, T)$ 是 $(Gamma, t)$ 的解。由于 $cal(X)$ 中的变量均未在 $Gamma$ 和 $t$ 中出现，从 $sigma$ 中删去这些变量的映射（即取 $sigma without cal(X)$）仍得到 $(Gamma, t)$ 的解；对其应用定理 22.3.7，即得 $(Gamma, t, S, C)$ 的一个解。反方向由定理 22.3.5 直接可得。□
 
@@ -232,7 +232,7 @@ unify(C) =
 ```
 ]
 
-附加条件 $X in.not "FV"(T)$ 与 $X in.not "FV"(S)$ 称为*出现检查*。它们的作用是防止算法生成包含循环代换（如 $X |-> X -> X$）的解——对于有限类型表达式而言，这样的解毫无意义。（若将语言扩展为容许*无限*类型表达式——即第 20、21 章意义下的递归类型——则可省略出现检查。）
+附加条件 $X in.not italic("FV")(T)$ 与 $X in.not italic("FV")(S)$ 称为*出现检查*。它们的作用是防止算法生成包含循环代换（如 $X |-> X -> X$）的解——对于有限类型表达式而言，这样的解毫无意义。（若将语言扩展为容许*无限*类型表达式——即第 20、21 章意义下的递归类型——则可省略出现检查。）
 
 *22.4.5　定理*　算法 `unify` 总会终止：当输入不可合一的约束集时报告失败，否则返回一个主合一子。更形式地说：
 
@@ -247,8 +247,8 @@ unify(C) =
 对（3），同样对计算 $"unify"(C)$ 时的递归调用次数作归纳。若 $C$ 为空，则 $"unify"(C)$ 立即返回平凡代换 $[ ]$；由于 $delta = delta compose [ ]$，有 $[ ] ⊑ delta$，满足要求。若 $C$ 非空，则 $"unify"(C)$ 从 $C$ 中选取某个约束 $S = T$，并按 $S$ 和 $T$ 的形状分情形讨论：
 
 - *$S = T$*　因为 $delta$ 合一 $C$，它也合一 $C'$。由归纳假设，$"unify"(C') = sigma$ 且 $sigma ⊑ delta$，故 $"unify"(C) = sigma$，满足要求。
-- *$S = X$ 且 $X in.not "FV"(T)$*　由于 $delta$ 合一 $S$ 和 $T$，有 $delta(X) = delta(T)$，故对任意类型 $U$ 都有 $delta(U) = delta([X |-> T]U)$。特别地，因 $delta$ 合一 $C'$，它也必合一 $[X |-> T]C'$。由归纳假设，$"unify"([X |-> T]C') = sigma'$，且对某个 $gamma$ 有 $delta = gamma compose sigma'$。因 $"unify"(C) = sigma' compose [X |-> T]$，只须证明 $delta = gamma compose (sigma' compose [X |-> T])$。任取类型变量 $Y$：若 $Y != X$，显然 $(gamma compose (sigma' compose [X |-> T]))Y = (gamma compose sigma')Y = delta Y$；若 $Y = X$，则 $(gamma compose (sigma' compose [X |-> T]))X = (gamma compose sigma')T = delta T = delta X$，如上所示。综上，对所有变量 $Y$ 均有 $delta Y = (gamma compose (sigma' compose [X |-> T]))Y$，即 $delta = gamma compose (sigma' compose [X |-> T])$。
-- *$T = X$ 且 $X in.not "FV"(S)$*　同理。
+- *$S = X$ 且 $X in.not italic("FV")(T)$*　由于 $delta$ 合一 $S$ 和 $T$，有 $delta(X) = delta(T)$，故对任意类型 $U$ 都有 $delta(U) = delta([X |-> T]U)$。特别地，因 $delta$ 合一 $C'$，它也必合一 $[X |-> T]C'$。由归纳假设，$"unify"([X |-> T]C') = sigma'$，且对某个 $gamma$ 有 $delta = gamma compose sigma'$。因 $"unify"(C) = sigma' compose [X |-> T]$，只须证明 $delta = gamma compose (sigma' compose [X |-> T])$。任取类型变量 $Y$：若 $Y != X$，显然 $(gamma compose (sigma' compose [X |-> T]))Y = (gamma compose sigma')Y = delta Y$；若 $Y = X$，则 $(gamma compose (sigma' compose [X |-> T]))X = (gamma compose sigma')T = delta T = delta X$，如上所示。综上，对所有变量 $Y$ 均有 $delta Y = (gamma compose (sigma' compose [X |-> T]))Y$，即 $delta = gamma compose (sigma' compose [X |-> T])$。
+- *$T = X$ 且 $X in.not italic("FV")(S)$*　同理。
 - *$S = S_1 -> S_2$ 且 $T = T_1 -> T_2$*　结论很直接：只需注意 $delta$ 合一 ${S_1 -> S_2 = T_1 -> T_2} union C'$ 当且仅当它合一 $C' union {S_1 = T_1, S_2 = T_2}$。
 
 若上述各分支均不适用，则 $"unify"(C)$ 失败。但这只可能源于两种情形：要么 $S$ 与 $T$ 的最外层类型构造子不同（例如 $S$ 为 `Nat` 而 $T$ 是箭头类型，或相反），要么 $S = X$ 且 $X$ 出现在不同于 $X$ 的 $T$ 中（或相反）。第一种情形显然与 $C$ 可合一矛盾。对第二种情形，由假设有 $delta S = delta T$，但若 $X$ 出现在 $T$ 内部，则 $delta T$ 必然严格大于 $delta S$，同样矛盾。因此，`unify` 若失败则 $C$ 不可合一，这与 $delta$ 是 $C$ 的合一子相矛盾，故此情形不可能发生。□
@@ -292,7 +292,7 @@ unify(C) =
 
 == 22.6　隐式类型标注 <tapl-22-6>
 
-支持类型重建的语言通常允许程序员完全省略 λ 抽象上的类型标注。实现这一点的一种方法（如 §22.2 所提到的）是让语法分析器用新鲜生成的类型变量补全省略的标注。更好的做法是在项的语法中加入无标注的抽象，并为约束定型关系增设相应规则：#footnote[译注：原书规则 CT-AbsInf 的前提仅要求 $X in.not cal(X)$，遗漏了 $X$ 相对于上下文与项的新鲜性条件 $X in.not "FV"(Gamma, t_1)$（即应要求 $X in.not cal(X) union "FV"(Gamma, t_1)$）。否则，例如在 $Gamma = y:X$ 下，规则允许为 $lambda x . y$ 选取已有变量 $X$，导出 $y:X tack.r lambda x . y : X -> X bar.v_({X}) {}$，不当地强迫 $x$ 与 $y$ 具有相同类型 $X$。]
+支持类型重建的语言通常允许程序员完全省略 λ 抽象上的类型标注。实现这一点的一种方法（如 §22.2 所提到的）是让语法分析器用新鲜生成的类型变量补全省略的标注。更好的做法是在项的语法中加入无标注的抽象，并为约束定型关系增设相应规则：#footnote[译注：原书规则 CT-AbsInf 的前提仅要求 $X in.not cal(X)$，遗漏了 $X$ 相对于上下文与项的新鲜性条件 $X in.not italic("FV")(Gamma, t_1)$（即应要求 $X in.not cal(X) union italic("FV")(Gamma, t_1)$）。否则，例如在 $Gamma = y:X$ 下，规则允许为 $lambda x . y$ 选取已有变量 $X$，导出 $y:X tack.r lambda x . y : X -> X bar.v_({X}) {}$，不当地强迫 $x$ 与 $y$ 具有相同类型 $X$。]
 
 $ frac(X in.not cal(X) quad Gamma comma x : X tack.r t_1 : T bar.v_cal(X) C, Gamma tack.r lambda x . t_1 : X -> T bar.v_(cal(X) union {X}) C) quad ("CT-AbsInf") $
 

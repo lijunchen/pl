@@ -1,4 +1,4 @@
-#import "common.typ": upright-han
+#import "common.typ": upright-han, natural-delims
 // 程序设计语言的类型系统 — Didier Rémy
 // mpri.typ（cours-mpri.pdf 的 Typst 转写，2025 年 12 月 17 日版本）的简体中文译本。
 
@@ -41,6 +41,7 @@
 #set par(justify: true, first-line-indent: (amount: 2em, all: false), spacing: 0.9em, leading: 0.8em)
 // 公式中的汉字用正文宋体，而非由系统随意回退到其他中文字体。
 #show math.equation: set text(font: ("New Computer Modern Math", "SimSun"))
+#show math.lr: natural-delims
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.85em)
 #show raw.where(block: true): it => block(inset: (left: 1.5em, y: 0.3em), width: 100%, it)
 #set heading(numbering: "1.1.1")

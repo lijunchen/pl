@@ -129,11 +129,11 @@ $ "if" t_1 "then" t_2 "else" t_3 scripts(-->)^* "if true then" t_2 "else" t_3. $
 
 *命题 A.9*　若 $t scripts(-->)^* v$，则 $t arrow.b.double v$。□
 
-*证明*　设给定序列 $t scripts(-->)^* v$ 长为 $n$。对 $(n,"size"(t))$ 作字典序归纳。若用了零步，则 $t=v$，由 B-Value 即得结论。否则按 $t$ 的形式分情形讨论。
+*证明*　设给定序列 $t scripts(-->)^* v$ 长为 $n$。对 $(n,italic("size")(t))$ 作字典序归纳。若用了零步，则 $t=v$，由 B-Value 即得结论。否则按 $t$ 的形式分情形讨论。
 
 *情形　$t="if" t_1 "then" t_2 "else" t_3$。*由引理 A.8，或者（1）$t_1 scripts(-->)^* "true"$ 且 $t_2 scripts(-->)^* v$，或者（2）$t_1 scripts(-->)^* "false"$ 且 $t_3 scripts(-->)^* v$。两种情形类似，不妨考虑（1）。引理 A.8 还表明，从 $t_1$ 到 `true`、从 $t_2$ 到 $v$ 的求值序列都短于给定的 $t$ 的序列，因此归纳假设适用，得到 $t_1 arrow.b.double "true"$ 和 $t_2 arrow.b.double v$。由 B-IfTrue 即推出 $t arrow.b.double v$。
 
-*情形　$t="succ" t_1$。*若整个项经 $n$ 步到达值，这 $n$ 步都发生在 $t_1$ 中。于是 $v="succ" italic("nv")_1$，且 $t_1$ 经 $n$ 步到达数值 $italic("nv")_1$。步数相同，但 $"size"(t_1) < "size"(t)$，仍可应用归纳假设得 $t_1 arrow.b.double italic("nv")_1$。再用 B-Succ 即得结论。其余情形类似。□
+*情形　$t="succ" t_1$。*若整个项经 $n$ 步到达值，这 $n$ 步都发生在 $t_1$ 中。于是 $v="succ" italic("nv")_1$，且 $t_1$ 经 $n$ 步到达数值 $italic("nv")_1$。步数相同，但 $italic("size")(t_1) < italic("size")(t)$，仍可应用归纳假设得 $t_1 arrow.b.double italic("nv")_1$。再用 B-Succ 即得结论。其余情形类似。□
 
 *4.2.1　解*<tapl-sol-4-2-1>　`eval` 每次调用自身，都会在调用栈上添一个 `try` 处理程序。每一步求值都有一次递归调用，因此求值步数足够多时，栈就会溢出。把看似尾调用的 `eval` 递归调用包在 `try` 里面，实质上就使它不再是尾调用。下面的版本更好一些，但可读性稍差：
 
@@ -240,9 +240,9 @@ equal (sumlist' l) c9;
 
 *5.3.3　解*<tapl-sol-5-3-3>　对 $t$ 的大小作归纳。假定大小严格小于 $t$ 的项都具有所需性质，须对 $t$ 本身证明它；若能做到，便可断定此性质对所有项成立。分三种情形讨论：
 
-- $t=x$。立即有 $abs("FV"(t))=abs({x})=1="size"(t)$。
-- $t=lambda x.t_1$。由归纳假设 $abs("FV"(t_1))<="size"(t_1)$。于是 $abs("FV"(t))=abs("FV"(t_1) without {x})<=abs("FV"(t_1))<="size"(t_1)<"size"(t)$。
-- $t=t_1 thin t_2$。归纳假设给出 $abs("FV"(t_1))<="size"(t_1)$ 和 $abs("FV"(t_2))<="size"(t_2)$。于是 $abs("FV"(t))=abs("FV"(t_1) union "FV"(t_2))<=abs("FV"(t_1))+abs("FV"(t_2))<="size"(t_1)+"size"(t_2)<"size"(t)$。
+- $t=x$。立即有 $abs("FV"(t))=abs({x})=1=italic("size")(t)$。
+- $t=lambda x.t_1$。由归纳假设 $abs("FV"(t_1))<=italic("size")(t_1)$。于是 $abs("FV"(t))=abs("FV"(t_1) without {x})<=abs("FV"(t_1))<=italic("size")(t_1)<italic("size")(t)$。
+- $t=t_1 thin t_2$。归纳假设给出 $abs("FV"(t_1))<=italic("size")(t_1)$ 和 $abs("FV"(t_2))<=italic("size")(t_2)$。于是 $abs("FV"(t))=abs("FV"(t_1) union italic("FV")(t_2))<=abs("FV"(t_1))+abs("FV"(t_2))<=italic("size")(t_1)+italic("size")(t_2)<italic("size")(t)$。
 
 *5.3.6　解*<tapl-sol-5-3-6>　完全（非确定性）β 归约的规则如下：
 
@@ -531,10 +531,10 @@ succ (!s)
 *13.3.1　解*<tapl-sol-13-3-1>　可以这样简单刻画垃圾回收：
 
 + 为模拟有限内存，取有限的位置集 $cal(L)$，并在 E-RefV 中要求新位置 $l in cal(L) without "dom"(mu)$。位置不设上限时同样可以回收垃圾，有限性仅在下面讨论内存耗尽时用到。
-+ 定义存储中位置的可达性。用 $"locations"(t)$ 表示 $t$ 中提及的位置集合。若 $l' in "locations"(mu(l))$，则称存储 $mu$ 中的位置 $l'$ 从 $l$ *一步可达*；若可从 $l$ 经零步或有限多个这样的一步到达 $l'$，则称 $l'$ 从 $l$ *可达*。最后，定义 $"reachable"(t, mu)$ 为在存储 $mu$ 中从 $"locations"(t)$ 中各位置可达的位置集合，即从项 $t$ 可达的位置集合。
++ 定义存储中位置的可达性。用 $"locations"(t)$ 表示 $t$ 中提及的位置集合。若 $l' in "locations"(mu(l))$，则称存储 $mu$ 中的位置 $l'$ 从 $l$ *一步可达*；若可从 $l$ 经零步或有限多个这样的一步到达 $l'$，则称 $l'$ 从 $l$ *可达*。最后，定义 $italic("reachable")(t, mu)$ 为在存储 $mu$ 中从 $"locations"(t)$ 中各位置可达的位置集合，即从项 $t$ 可达的位置集合。
 + 用如下关系模拟垃圾回收的动作：
-  $ frac(mu' = mu "限制于" "reachable"(t, mu), t bar.v mu scripts(-->)_("gc") t bar.v mu') quad "(E-GC)" $
-  也就是说，$mu'$ 的定义域正是 $"reachable"(t, mu)$，且在该定义域的每个位置上均与 $mu$ 取值相同。
+  $ frac(mu' = mu "限制于" italic("reachable")(t, mu), t bar.v mu scripts(-->)_("gc") t bar.v mu') quad "(E-GC)" $
+  也就是说，$mu'$ 的定义域正是 $italic("reachable")(t, mu)$，且在该定义域的每个位置上均与 $mu$ 取值相同。
 + 把求值序列定义为普通求值步骤与垃圾回收步骤的穿插，即 $(--> union scripts(-->)_("gc"))^*$。注意，不能简单地将 E-GC 添入普通单步求值关系：垃圾回收只能在“最外层”进行，此时整个待求值的项都可见。例如，若允许在应用左侧求值“内部”执行垃圾回收，就可能错误地重用实际上仍在右侧出现的位置，因为单看左侧时无法发现它们仍然可达。
 + 将上述有限内存、允许回收的语义与位置不限、从不回收的普通语义进行比较。两者从同一个良构格局 $t bar.v mu$ 出发。由于回收后可以重用位置，以下比较均允许一致地重命名位置。
   - （a）若允许回收的求值到达 $t' bar.v mu''$，普通求值也能到达相应的项和存储：把 $mu''$ 中的位置一一映入普通存储的定义域后，两边的项相同，存储在这些位置上的内容也相同，而普通存储中可以另有已经成为垃圾的位置。
@@ -1176,9 +1176,9 @@ $ F(X) = {"Top"} union {T_1 times T_2 bar.v T_1, T_2 in X} union {T_1 -> T_2 bar
 
 *21.4.2　解*<tapl-sol-21-4-2>　由余归纳原理，只须证明 $cal(U) times cal(U)$ 是 $F^("TR")$-consistent 集合，即 $cal(U) times cal(U) subset.eq F^("TR")(cal(U) times cal(U))$。设 $(x,y) in cal(U) times cal(U)$，任取 $z in cal(U)$，则 $(x,z), (z,y) in cal(U) times cal(U)$，由 $F^("TR")$ 的定义即得 $(x,y) in F^("TR")(cal(U) times cal(U))$。
 
-*21.5.2　解*<tapl-sol-21-5-2>　检视定义 21.3.1 与 21.3.2 可知，在这两个生成函数中，每个能生成的类型对都恰有一个最小生成集，其余生成集均包含它，故两者均可逆。由定义也可直接读出各自的支撑函数 $"support"_(cal(S)_f)$ 与 $"support"_cal(S)$：两者公式相同，只是 $cal(S)_f$ 的输入限于有限树类型。
+*21.5.2　解*<tapl-sol-21-5-2>　检视定义 21.3.1 与 21.3.2 可知，在这两个生成函数中，每个能生成的类型对都恰有一个最小生成集，其余生成集均包含它，故两者均可逆。由定义也可直接读出各自的支撑函数 $italic("support")_(cal(S)_f)$ 与 $italic("support")_cal(S)$：两者公式相同，只是 $cal(S)_f$ 的输入限于有限树类型。
 
-$ "support"(S,T) = cases(
+$ italic("support")(S,T) = cases(
   emptyset quad & "若" T = "Top",
   {(S_1,T_1), (S_2,T_2)} quad & "若" S = S_1 times S_2 comma T = T_1 times T_2,
   {(T_1,S_1), (S_2,T_2)} quad & "若" S = S_1 -> S_2 comma T = T_1 -> T_2,
@@ -1190,23 +1190,23 @@ $ "support"(S,T) = cases(
 
 #fit(76%, proofs.support-rules)
 
-*21.5.6　解*<tapl-sol-21-5-6>　不一定，$x in nu F without mu F$ 在支撑图中未必通向某个环，也可能导出一条无穷链。例如，定义 $F in cal(P)(NN) -> cal(P)(NN)$ 为 $F(X) = {0} union {n bar.v n + 1 in X}$。则 $mu F = {0}$，$nu F = NN$；对任意 $n in nu F without mu F$（即 $n > 0$），都有 $"support"(n) = {n + 1}$，从而生成一条无穷链。
+*21.5.6　解*<tapl-sol-21-5-6>　不一定，$x in nu F without mu F$ 在支撑图中未必通向某个环，也可能导出一条无穷链。例如，定义 $F in cal(P)(NN) -> cal(P)(NN)$ 为 $F(X) = {0} union {n bar.v n + 1 in X}$。则 $mu F = {0}$，$nu F = NN$；对任意 $n in nu F without mu F$（即 $n > 0$），都有 $italic("support")(n) = {n + 1}$，从而生成一条无穷链。
 
 *21.5.13　解*<tapl-sol-21-5-13>　先考虑部分正确性。以下两点的证明均对算法一次运行的递归结构作归纳。
 
-+ 由 $"lfp"$ 的定义易见，返回 `true` 有两种情形。若因 $X = emptyset$ 而返回 `true`，则 $X subset.eq mu F$ 平凡成立。若因 $"lfp"("support"(X)) = "true"$ 而返回 `true`，则由归纳假设得 $"support"(X) subset.eq mu F$，再由引理 21.5.8 得 $X subset.eq mu F$。
-+ 若因 $"support"(X) arrow.t$ 而返回 `false`，则由引理 21.5.8 得 $X subset.eq.not mu F$。否则必是因 $"lfp"("support"(X)) = "false"$，由归纳假设得 $"support"(X) subset.eq.not mu F$，再由引理 21.5.8 即得 $X subset.eq.not mu F$。
++ 由 $italic("lfp")$ 的定义易见，返回 `true` 有两种情形。若因 $X = emptyset$ 而返回 `true`，则 $X subset.eq mu F$ 平凡成立。若因 $italic("lfp")("support"(X)) = "true"$ 而返回 `true`，则由归纳假设得 $italic("support")(X) subset.eq mu F$，再由引理 21.5.8 得 $X subset.eq mu F$。
++ 若因 $italic("support")(X) arrow.t$ 而返回 `false`，则由引理 21.5.8 得 $X subset.eq.not mu F$。否则必是因 $italic("lfp")("support"(X)) = "false"$，由归纳假设得 $italic("support")(X) subset.eq.not mu F$，再由引理 21.5.8 即得 $X subset.eq.not mu F$。
 
-接下来刻画能保证 $"lfp"$ 对一切有限输入都终止的生成函数 $F$。为此先引入若干术语。给定有限状态生成函数 $F in cal(P)(cal(U)) -> cal(P)(cal(U))$，偏函数 $"height"_F in cal(U) ⇀ NN$（简称 $"height"$）定义为满足如下条件的最小偏函数：#footnote[不难把这一定义改述为某个单调函数的最小不动点，该函数作用在表示偏函数的关系上。]
+接下来刻画能保证 $italic("lfp")$ 对一切有限输入都终止的生成函数 $F$。为此先引入若干术语。给定有限状态生成函数 $F in cal(P)(cal(U)) -> cal(P)(cal(U))$，偏函数 $italic("height")_F in cal(U) ⇀ NN$（简称 $italic("height")$）定义为满足如下条件的最小偏函数：#footnote[不难把这一定义改述为某个单调函数的最小不动点，该函数作用在表示偏函数的关系上。]
 
-$ "height"(x) = cases(
-  0 quad & "若" "support"(x) = emptyset,
-  0 quad & "若" "support"(x) arrow.t,
-  1 + max {"height"(y) bar.v y in "support"(x)} quad & "若" "support"(x) != emptyset). $
+$ italic("height")(x) = cases(
+  0 quad & "若" italic("support")(x) = emptyset,
+  0 quad & "若" italic("support")(x) arrow.t,
+  1 + max {italic("height")(y) bar.v y in italic("support")(x)} quad & "若" italic("support")(x) != emptyset). $
 
-（注意，若 $x$ 本身位于某个可达环中，或依赖环中的元素，则 $"height"(x)$ 无定义。）若 $"height"_F$ 是全函数，则称 $F$ 为*有限高度*的。不难检验，若 $y in "support"(x)$ 且 $"height"(x)$ 与 $"height"(y)$ 均有定义，则 $"height"(y) < "height"(x)$。
+（注意，若 $x$ 本身位于某个可达环中，或依赖环中的元素，则 $italic("height")(x)$ 无定义。）若 $italic("height")_F$ 是全函数，则称 $F$ 为*有限高度*的。不难检验，若 $y in italic("support")(x)$ 且 $italic("height")(x)$ 与 $italic("height")(y)$ 均有定义，则 $italic("height")(y) < italic("height")(x)$。
 
-现在，若 $F$ 既是有限状态的又是有限高度的，则对任意有限输入集 $X subset.eq cal(U)$，$"lfp"(X)$ 必定终止。因为 $F$ 有限状态，从初始调用 $"lfp"(X)$ 派生的每个递归调用 $"lfp"(Y)$ 中，$Y$ 均有限。空集输入立即返回；因为 $F$ 有限高度，对每个非空 $Y$，非负量 $h(Y) = max {"height"(y) bar.v y in Y}$ 都有定义，且只要递归调用的输入仍非空，该量便严格减小，因而可作为 $"lfp"$ 的终止度量。
+现在，若 $F$ 既是有限状态的又是有限高度的，则对任意有限输入集 $X subset.eq cal(U)$，$italic("lfp")(X)$ 必定终止。因为 $F$ 有限状态，从初始调用 $italic("lfp")(X)$ 派生的每个递归调用 $italic("lfp")(Y)$ 中，$Y$ 均有限。空集输入立即返回；因为 $F$ 有限高度，对每个非空 $Y$，非负量 $h(Y) = max {italic("height")(y) bar.v y in Y}$ 都有定义，且只要递归调用的输入仍非空，该量便严格减小，因而可作为 $italic("lfp")$ 的终止度量。
 
 *21.8.5　解*<tapl-sol-21-8-5>　$cal(S)_d$ 的定义与 $cal(S)_m$ 相同，只是最后一个分句不含 $T != mu Y. T_1$ 和 $T != "Top"$ 两个条件。$cal(S)_d$ 不可逆，因为 $cal(G)_((mu X. "Top", mu Y. "Top"))$ 中有两个互不包含的极小生成集，分别为 ${("Top", mu Y. "Top")}$ 和 ${(mu X. "Top", "Top")}$（可与 $cal(S)_m$ 对应集合的内容对照）。
 
@@ -1834,16 +1834,16 @@ Martin Hofmann 帮我推导出了这个例子。Katiyar 和 Sankar（1992）也�
 + $∀ X "<:" Y' → Z . Y → Z'$ 和 $∀ X "<:" Y' → Z . X$ 都是 $S$ 与 $T$ 的下界，但两者没有任何公共超类型同时也是 $S$ 与 $T$ 的子类型。
 + 考察 $S → "Top"$ 与 $T → "Top"$（或者 $∀ X "<:" Y' → Z . Y → Z'$ 与 $∀ X "<:" Y' → Z . X$）。
 
-*28.7.1　解*<tapl-sol-28-7-1>　函数 $R_(X, Gamma)$ 和 $L_(X, Gamma)$ 分别将类型映到其不含 $X$ 的最小超类型和最大子类型，定义见图 A-2。（为避免繁杂，图中略去下标 $X$ 与 $Gamma$。）两者定义中的附加条件不同：每逢 $L$ 出现，都须检验它是否有定义（记为 $L(T) != "fail"$）；而得益于 `Top` 类型的存在，$R$ 总是有定义的。这些定义的正确性证明见 Ghelli 和 Pierce（1998）。
+*28.7.1　解*<tapl-sol-28-7-1>　函数 $R_(X, Gamma)$ 和 $L_(X, Gamma)$ 分别将类型映到其不含 $X$ 的最小超类型和最大子类型，定义见图 A-2。（为避免繁杂，图中略去下标 $X$ 与 $Gamma$。）两者定义中的附加条件不同：每逢 $L$ 出现，都须检验它是否有定义（记为 $L(T) != italic("fail")$）；而得益于 `Top` 类型的存在，$R$ 总是有定义的。这些定义的正确性证明见 Ghelli 和 Pierce（1998）。
 
 #rule-figure("A-2", [给定类型的不含 $X$ 的最小超类型和最大子类型], [])[
 #set par(justify: false)
 #table(columns: (auto,1fr,1fr), stroke: (bottom: 0.25pt),
 table.header([*输入*], [*$R$ 的结果*], [*$L$ 的结果*]),
-[$forall Y "<:" S. T$], [若 $X in.not "FV"(S)$，返回 $forall Y "<:" S. R(T)$；否则返回 `Top`。], [若 $L(T) != "fail"$ 且 $X in.not "FV"(S)$，返回 $forall Y "<:" S. L(T)$；否则返回 $"fail"$。],
-[${exists Y "<:" S, T}$], [若 $X in.not "FV"(S)$，返回 ${exists Y "<:" S, R(T)}$；否则返回 `Top`。], [若 $L(T) != "fail"$ 且 $X in.not "FV"(S)$，返回 ${exists Y "<:" S, L(T)}$；否则返回 $"fail"$。],
-[$S -> T$], [若 $L(S) != "fail"$，返回 $L(S) -> R(T)$；否则返回 `Top`。], [若 $L(T) != "fail"$，返回 $R(S) -> L(T)$；否则返回 $"fail"$。],
-[$X$], [返回 $T$，其中 $(X "<:" T) in Gamma$。], [返回 $"fail"$。],
+[$forall Y "<:" S. T$], [若 $X in.not italic("FV")(S)$，返回 $forall Y "<:" S. R(T)$；否则返回 `Top`。], [若 $L(T) != italic("fail")$ 且 $X in.not italic("FV")(S)$，返回 $forall Y "<:" S. L(T)$；否则返回 $italic("fail")$。],
+[${exists Y "<:" S, T}$], [若 $X in.not italic("FV")(S)$，返回 ${exists Y "<:" S, R(T)}$；否则返回 `Top`。], [若 $L(T) != italic("fail")$ 且 $X in.not italic("FV")(S)$，返回 ${exists Y "<:" S, L(T)}$；否则返回 $italic("fail")$。],
+[$S -> T$], [若 $L(S) != italic("fail")$，返回 $L(S) -> R(T)$；否则返回 `Top`。], [若 $L(T) != italic("fail")$，返回 $R(S) -> L(T)$；否则返回 $italic("fail")$。],
+[$X$], [返回 $T$，其中 $(X "<:" T) in Gamma$。], [返回 $italic("fail")$。],
 [$Y != X$], [返回 $Y$。], [返回 $Y$。],
 [$"Top"$], [返回 `Top`。], [返回 `Top`。])
 ]

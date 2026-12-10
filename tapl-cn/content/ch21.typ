@@ -176,11 +176,11 @@ $ F^("TR")(R) = F(R) union op("TR")(R) $
 
 一般而言，$F$ 可以用许多方式生成给定的元素 $x in cal(U)$。也就是说，可能不止一个集合 $X subset.eq cal(U)$ 满足 $x in F(X)$，称每个这样的集合 $X$ 为 $x$ 的一个*生成集*。由于 $F$ 单调，$x$ 的生成集的任何超集也是 $x$ 的生成集，所以将注意力限于极小生成集很合理。再进一步，可以只考虑“可逆”的生成函数，其中每个 $x$ 至多有一个极小生成集。
 
-#let supf = math.op("support")
-#let gfp = math.op("gfp")
-#let lfp = math.op("lfp")
+#let supf = math.op(math.italic("support"))
+#let gfp = math.op(math.italic("gfp"))
+#let lfp = math.op(math.italic("lfp"))
 #let pred = math.op("pred")
-#let reach = math.op("reachable")
+#let reach = math.op(math.italic("reachable"))
 *21.5.1　定义*　生成函数 $F$ 称为*可逆*，若对所有 $x in cal(U)$，集合族
 $ G_x = lr(\{X subset.eq cal(U) bar.v x in F(X)\}) $
 或者为空，或者有唯一的成员是其他所有成员的子集。当 $F$ 可逆时，定义偏函数 $supf_F in cal(U) ⇀ cal(P)(cal(U))$（*支撑*）如下。
@@ -356,9 +356,9 @@ $ supf(A_0) &= supf(A) union supf(x) \
 *21.6.6　定理*
 
 + 若 $gfp_F^(t)(emptyset,x) = A'$，则 $x in nu F$。
-+ 若 $gfp_F^(t)(emptyset,x) = "fail"$，则 $x in.not nu F$。□
++ 若 $gfp_F^(t)(emptyset,x) = italic("fail")$，则 $x in.not nu F$。□
 
-*证明*　对（1），由引理 21.6.5（1）有 $x in A'$。令该引理（2）中的 $X = emptyset$，得 $supf(A') subset.eq A'$，由引理 21.5.7，$A'$ 是 $F$-consistent 的，因此余归纳给出 $A' subset.eq nu F$，从而 $x in nu F$。对（2），使用引理 21.5.8，对 $gfp_F^t$ 的一次运行的深度做简单归纳，即可说明若对于某个 $A$ 有 $gfp_F^(t)(A,x) = "fail"$，就有 $x in.not nu F$。□
+*证明*　对（1），由引理 21.6.5（1）有 $x in A'$。令该引理（2）中的 $X = emptyset$，得 $supf(A') subset.eq A'$，由引理 21.5.7，$A'$ 是 $F$-consistent 的，因此余归纳给出 $A' subset.eq nu F$，从而 $x in nu F$。对（2），使用引理 21.5.8，对 $gfp_F^t$ 的一次运行的深度做简单归纳，即可说明若对于某个 $A$ 有 $gfp_F^(t)(A,x) = italic("fail")$，就有 $x in.not nu F$。□
 
 因为本节所有算法都是考察可达集，它们都有与原 $gfp$ 算法相同的充分终止条件：当 $F$ 为有限状态时，它们对一切有限输入都终止。
 
@@ -366,9 +366,9 @@ $ supf(A_0) &= supf(A) union supf(x) \
 
 至此，在假设生成函数 $F$ 可逆且为有限状态的前提下，我们已经建立了检验元素是否属于 $F$ 的最大不动点的通用算法；另一方面，我们也已将无穷树间的子类型关系定义为特定生成函数 $cal(S)$ 的最大不动点。自然的下一步，便是用 $cal(S)$ 实例化其中某个算法。当然，所得具体算法并非对一切输入都终止，因为一般而言，从给定一对无穷类型可达的状态集合可能是无穷的。但本节将看到，只需把无穷类型限制为具有某种良好性质的*正则类型*，就能保证可达状态集合始终有限，从而使子类型检查算法总能终止。
 
-*21.7.1　定义*　若对某个 $pi$ 有 $S = lambda sigma . T(pi, sigma)$，则称树类型 $S$ 是树类型 $T$ 的*子树*。即，将传给 $T$ 的路径参数统一加上固定前缀 $pi$，便从函数 $T$ 得到了将路径映到符号的函数 $S$；前缀 $pi$ 对应从 $T$ 的根到 $S$ 的根的路径。以 $op("subtrees")(T)$ 表示 $T$ 的所有子树的集合。□
+*21.7.1　定义*　若对某个 $pi$ 有 $S = lambda sigma . T(pi, sigma)$，则称树类型 $S$ 是树类型 $T$ 的*子树*。即，将传给 $T$ 的路径参数统一加上固定前缀 $pi$，便从函数 $T$ 得到了将路径映到符号的函数 $S$；前缀 $pi$ 对应从 $T$ 的根到 $S$ 的根的路径。以 $op(italic("subtrees"))(T)$ 表示 $T$ 的所有子树的集合。□
 
-*21.7.2　定义*　若 $op("subtrees")(T)$ 有限，即 $T$ 只有有限多个互异子树，则称树类型 $T in cal(T)$ 是*正则的*。正则树类型的集合记为 $cal(T)_r$。□
+*21.7.2　定义*　若 $op(italic("subtrees"))(T)$ 有限，即 $T$ 只有有限多个互异子树，则称树类型 $T in cal(T)$ 是*正则的*。正则树类型的集合记为 $cal(T)_r$。□
 
 *21.7.3　例*
 
@@ -380,7 +380,7 @@ $ supf(A_0) &= supf(A) union supf(x) \
 
 *21.7.4　命题*　将生成函数 $cal(S)$ 限制在正则树类型上所得的 $cal(S)_r$ 是有限状态的。□
 
-*证明*　须证对任一对正则树类型 $(S,T)$，集合 $reach_(cal(S)_r)(S,T)$ 有限。注意，$reach_(cal(S)_r)(S,T) subset.eq (op("subtrees")(S) times op("subtrees")(T)) union (op("subtrees")(T) times op("subtrees")(S))$（因箭头类型的定义域逆变，可达对的两个分量可能互换位置）。由于 $op("subtrees")(S)$ 与 $op("subtrees")(T)$ 均有限，右侧集合也有限。□
+*证明*　须证对任一对正则树类型 $(S,T)$，集合 $reach_(cal(S)_r)(S,T)$ 有限。注意，$reach_(cal(S)_r)(S,T) subset.eq (op(italic("subtrees"))(S) times op(italic("subtrees"))(T)) union (op(italic("subtrees"))(T) times op(italic("subtrees"))(S))$（因箭头类型的定义域逆变，可达对的两个分量可能互换位置）。由于 $op(italic("subtrees"))(S)$ 与 $op(italic("subtrees"))(T)$ 均有限，右侧集合也有限。□
 
 由此可知，用 $cal(S)$ 实例化上述任一成员资格检查算法，即可得到正则树类型上子类型关系的判定过程。当然，要在实际实现中使用，正则树必须以某种有限结构表示。下一节讨论其中一种表示，即 μ 记法。
 
@@ -391,7 +391,7 @@ $ supf(A_0) &= supf(A) union supf(x) \
 *21.8.1　定义*　令 $X$ 遍历固定的可数类型变量集 $lr(\{X_1,X_2,dots\})$。*原始 μ 类型*的集合 $cal(T)_m^("raw")$ 是如下文法定义的表达式集合：
 $ T ::= X bar.v "Top" bar.v T times T bar.v T arrow T bar.v mu X . T $
 
-语法算子 $mu$ 是一个绑定子，依照惯例由此引出绑定变量与自由变量、闭的原始 μ 类型，以及仅差绑定变量重命名的原始 μ 类型等价等概念。$op("FV")(T)$ 表示原始 μ 类型 $T$ 的自由变量集合。避免变量捕获的类型代换 $[X arrow.bar S]T$ 按通常方式定义，即将原始 μ 类型 $T$ 中 $X$ 的各处自由出现代换为原始 μ 类型 $S$。□
+语法算子 $mu$ 是一个绑定子，依照惯例由此引出绑定变量与自由变量、闭的原始 μ 类型，以及仅差绑定变量重命名的原始 μ 类型等价等概念。$op(italic("FV"))(T)$ 表示原始 μ 类型 $T$ 的自由变量集合。避免变量捕获的类型代换 $[X arrow.bar S]T$ 按通常方式定义，即将原始 μ 类型 $T$ 中 $X$ 的各处自由出现代换为原始 μ 类型 $S$。□
 
 为了与正则树紧密对应，还需稍稍限制原始 μ 类型。我们希望通过无穷地展开给定 μ 类型来“读出”树类型，但有些原始 μ 类型无法合理地解释为树类型的表示。这些类型含有形如 $mu X . mu X_1 dots mu X_n . X$ 的子表达式，其中 $X_1$ 到 $X_n$ 均不同于 $X$。例如，考虑 $T = mu X . X$。将 $T$ 展开仍得 $T$，因此无法靠展开读出任何树。这引出以下限制。
 
@@ -403,7 +403,7 @@ $ T ::= X bar.v "Top" bar.v T times T bar.v T arrow T bar.v mu X . T $
 
 以下函数形式化了通常对 μ 类型的理解，即将它们视为无穷正则树类型的有限记法。
 
-#let tr = math.op("treeof")
+#let tr = math.op(math.italic("treeof"))
 *21.8.3　定义*　将闭 μ 类型映到树类型的函数 $tr$ 归纳定义如下：
 $ tr("Top")(bullet) &= "Top" \
  tr(T_1 arrow T_2)(bullet) &= class("normal", arrow) \
@@ -579,7 +579,7 @@ $)
 
 - *子情形*　$S=[X arrow.bar Q]T$。取 $S'=T$。
 - *子情形*　$S=[Y arrow.bar mu Y . [X arrow.bar Q]T']S_1$ 且 $S_1 ≼ [X arrow.bar Q]T'$。应用归纳假设有两个可能。
-  - $S_1 ≼ Q$。按绑定变量命名约定，$Y in.not op("FV")(Q)$，因此 $Y in.not op("FV")(S_1)$。那么 $S=[Y arrow.bar mu Y . [X arrow.bar Q]T']S_1=S_1$，所以 $S ≼ Q$。
+  - $S_1 ≼ Q$。按绑定变量命名约定，$Y in.not op(italic("FV"))(Q)$，因此 $Y in.not op(italic("FV"))(S_1)$。那么 $S=[Y arrow.bar mu Y . [X arrow.bar Q]T']S_1=S_1$，所以 $S ≼ Q$。
   - 存在 $S_2 ≼ T'$ 使 $S_1=[X arrow.bar Q]S_2$。此时
     $ S &= [Y arrow.bar mu Y . [X arrow.bar Q]T']S_1 \
     &= [Y arrow.bar mu Y . [X arrow.bar Q]T'][X arrow.bar Q]S_2 \
@@ -600,7 +600,7 @@ $)
 
 == 21.10　旁论：一个指数时间算法 <tapl-21-10>
 
-§21.9 开头的 $op("subtype")$ 算法（图 21-4）还可稍作简化，让它只返回布尔值而非新的假设集（见图 21-5）。所得过程 $op("subtype")^("ac")$ 对应于 Amadio 和 Cardelli（1993）的子类型检查算法。它计算的关系与 $op("subtype")$ 相同，效率却低得多，因为在 $arrow$ 和 $times$ 情形的不同递归调用之间，它没有记住已确定满足子类型关系的类型对。这一看似无害的改动导致递归调用次数激增：$op("subtype")$ 的递归调用次数与两个参数类型的子表达式总数的平方成比例（检视引理 21.9.8 和命题 21.9.11 的证明可知），而 $op("subtype")^("ac")$ 的调用次数却是指数级的。
+§21.9 开头的 $op(italic("subtype"))$ 算法（图 21-4）还可稍作简化，让它只返回布尔值而非新的假设集（见图 21-5）。所得过程 $op(italic("subtype"))^("ac")$ 对应于 Amadio 和 Cardelli（1993）的子类型检查算法。它计算的关系与 $op(italic("subtype"))$ 相同，效率却低得多，因为在 $arrow$ 和 $times$ 情形的不同递归调用之间，它没有记住已确定满足子类型关系的类型对。这一看似无害的改动导致递归调用次数激增：$op(italic("subtype"))$ 的递归调用次数与两个参数类型的子表达式总数的平方成比例（检视引理 21.9.8 和命题 21.9.11 的证明可知），而 $op(italic("subtype"))^("ac")$ 的调用次数却是指数级的。
 
 #rule-figure("21-5", [Amadio 和 Cardelli 的子类型算法], [])[
 ```
@@ -618,11 +618,11 @@ subtypeᵃᶜ(A,S,T) =
 ```
 ]
 
-下面的例子清楚展示了 $op("subtype")^("ac")$ 的指数行为。如下归纳地定义类型族 $S_n$、$T_n$：
+下面的例子清楚展示了 $op(italic("subtype"))^("ac")$ 的指数行为。如下归纳地定义类型族 $S_n$、$T_n$：
 $ S_0 &= mu X . "Top" times X & wide S_(n+1) &= mu X . X arrow S_n \
  T_0 &= mu X . "Top" times ("Top" times X) & wide T_(n+1) &= mu X . X arrow T_n . $
 
-#let subac = $op("subtype")^("ac")$
+#let subac = $op(italic("subtype"))^("ac")$
 $S_n$、$T_n$ 各仅含一处 $S_(n-1)$、$T_(n-1)$，因此展开缩写后，它们的大小与 $n$ 成线性关系。然而，检查 $S_n "<:" T_n$ 会生成指数规模的推导，可以由如下递归调用序列看出：
 $ subac(emptyset,S_n,T_n)
  &= subac(A_1,S_n arrow S_(n-1),T_n) \
@@ -655,7 +655,7 @@ $ frac(Sigma comma X "<:" Y tack.r S "<:" T, Sigma tack.r mu X . S "<:" mu Y . T
 $ frac((X "<:" Y) in Sigma, Sigma tack.r X "<:" Y) quad ("S-Assumption") $
 若当前已假设 $X "<:" Y$，就可以据此给出结论 $X "<:" Y$。
 
-实际上，在第 16 章通常的子类型算法中加入这两条规则，并扩展其余规则，使之将 $Sigma$ 从前提传至结论，就得到一个与图 21-5 的 $op("subtype")^("ac")$ 有些相似的算法，$Sigma$ 在此扮演 $A$ 的角色。差别在于：（1）仅当 `<:` *两侧*同时出现递归类型时，才“展开”它们；（2）不将递归类型代入其主体，而是让递归变量原样保留，所以很容易看出算法终止。
+实际上，在第 16 章通常的子类型算法中加入这两条规则，并扩展其余规则，使之将 $Sigma$ 从前提传至结论，就得到一个与图 21-5 的 $op(italic("subtype"))^("ac")$ 有些相似的算法，$Sigma$ 在此扮演 $A$ 的角色。差别在于：（1）仅当 `<:` *两侧*同时出现递归类型时，才“展开”它们；（2）不将递归类型代入其主体，而是让递归变量原样保留，所以很容易看出算法终止。
 
 名义类型系统（例如第 19 章的 Featherweight Java）里的子类型规则与 Amber 规则关系密切。
 

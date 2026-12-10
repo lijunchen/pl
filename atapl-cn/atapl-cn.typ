@@ -1,4 +1,4 @@
-#import "heiti.typ": upright-han, heiti-font
+#import "heiti.typ": upright-han, heiti-font, natural-delims
 // 类型与程序设计语言高级专题 — Benjamin C. Pierce 主编，Advanced Topics in Types and Programming Languages
 // （MIT Press，2005）的简体中文译稿。版式与 tapl-cn 相同。
 #set document(title: "类型与程序设计语言高级专题", author: "Benjamin C. Pierce")
@@ -7,6 +7,40 @@
 #set par(justify: true, leading: 0.78em)
 // 公式中的汉字用正文宋体，而非由系统随意回退到其他中文字体。
 #show math.equation: set text(font: ("New Computer Modern Math", "SimSun"))
+#show math.lr: natural-delims
+// 一行并排的多条推理规则若超出版心，就在规则之间换行（每条规则以 ("规则名") 结尾，或以 quad quad 隔开）。
+#let is-rule-name(c) = c.func() == math.lr and c.body.has("children") and c.body.children.len() == 3 and c.body.children.at(1).func() == text and c.body.children.at(1).text.match(regex("^[A-Za-z*]")) != none
+#let is-gap(c) = c == [ ] or c.func() == h
+#show math.equation.where(block: true): it => layout(size => {
+  let body = it.body
+  if not body.has("children") or body.children.any(c => c.func() == linebreak or repr(c.func()) == "align-point") { return it }
+  if measure(box(math.equation(block: false, math.display(body)))).width <= size.width { return it }
+  let units = ()
+  let cur = ()
+  for c in body.children {
+    if cur.len() == 0 and is-gap(c) { continue }
+    // 无规则名的规则之间以 quad quad 分隔。
+    if c.func() == h and cur.filter(x => x != [ ]).last().func() == h {
+      while is-gap(cur.last()) { let _ = cur.pop() }
+      units.push(cur); cur = (); continue
+    }
+    cur.push(c)
+    if is-rule-name(c) { units.push(cur); cur = () }
+  }
+  if cur.len() > 0 { units.push(cur) }
+  if units.len() < 2 { return it }
+  let gap = 2em
+  let rows = ((),)
+  let used = 0pt
+  for u in units {
+    let w = measure(box(math.equation(block: false, math.display(u.join())))).width
+    if rows.last().len() > 0 and used + measure(h(gap)).width + w > size.width { rows.push(()); used = 0pt }
+    if rows.last().len() > 0 { used += measure(h(gap)).width }
+    rows.last().push(u.join())
+    used += w
+  }
+  for r in rows { math.equation(block: true, r.join(h(gap))) }
+})
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.86em)
 // 西文里的撇号仍用西文字体，不随中文标点改用全角字形。
 #show regex("[A-Za-z]’|’[A-Za-z0-9]"): set text(font: "Libertinus Serif")

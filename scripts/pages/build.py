@@ -252,6 +252,7 @@ SSA_ENTRY = EAC_ENTRY + """#let is-ssa-label(value) = type(value) == label and s
 #show heading: it => context anchor(it)
 #show figure: it => context anchor(it)
 #show block: it => context anchor(it)
+#show par: it => context anchor(it)
 #show link: it => context {
   if target() == "html" and is-ssa-label(it.dest) {
     html.elem("a", attrs: (href: "#" + str(it.dest)), it.body)

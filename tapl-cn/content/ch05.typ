@@ -398,12 +398,12 @@ factorial c₃
 
 项 $t$ 的*大小*可以完全仿照定义 3.3.2 对算术表达式的做法来定义。更有意思的是，我们可以为 λ 项中自由出现的变量集合给出一个简单的归纳定义。
 
-*5.3.2　定义*　项 $t$ 的*自由变量*集合记作 $"FV"(t)$，定义如下：
-$ "FV"(x) &= \{x\} \
- "FV"(lambda x.t_1) &= "FV"(t_1) without \{x\} \
- "FV"(t_1 thin t_2) &= "FV"(t_1) union "FV"(t_2) $ □
+*5.3.2　定义*　项 $t$ 的*自由变量*集合记作 $italic("FV")(t)$，定义如下：
+$ italic("FV")(x) &= \{x\} \
+ italic("FV")(lambda x.t_1) &= italic("FV")(t_1) without \{x\} \
+ italic("FV")(t_1 thin t_2) &= italic("FV")(t_1) union italic("FV")(t_2) $ □
 
-*5.3.3　习题〔★★〕*　仔细证明对每个项 $t$ 都有 $abs("FV"(t)) <= "size"(t)$。□
+*5.3.3　习题〔★★〕*　仔细证明对每个项 $t$ 都有 $abs("FV"(t)) <= italic("size")(t)$。□
 
 === 代换
 
@@ -438,7 +438,7 @@ $ & [x mapsto s]x &&= s \
 把项 $s$ 朴素地代入项 $t$ 时，$s$ 中的自由变量变为绑定的现象称为*变量捕获*。为避免变量捕获，必须确保 $t$ 的绑定变量名与 $s$ 的自由变量名互不相同。能正确做到这一点的代换操作称为*避免捕获的代换*。（“代换”一词不加限定时，几乎总是指它。）我们可以在抽象情形的第二条子句上再添一项附加条件，以达到所需效果：
 $ & [x mapsto s]x &&= s \
   & [x mapsto s]y &&= y && quad "若" space y != x \
-  & [x mapsto s](lambda y.t_1) &&= cases(lambda y. space t_1, lambda y. space [x mapsto s]t_1) && quad mat(delim: #none, align: #left, "若" space y = x; "若" space y != x space "且" space y in.not "FV"(s)) \
+  & [x mapsto s](lambda y.t_1) &&= cases(lambda y. space t_1, lambda y. space [x mapsto s]t_1) && quad mat(delim: #none, align: #left, "若" space y = x; "若" space y != x space "且" space y in.not italic("FV")(s)) \
   & [x mapsto s](t_1 thin t_2) &&= ([x mapsto s]t_1) thin ([x mapsto s]t_2) $
 现在我们离成功只差一步：这一代换定义*只要给出结果*，就一定正确。如今的问题在于，刚才的修补使代换成了一个偏操作。例如，新定义对 `[x ↦ y z](λy. x y)` 完全没有给出结果：被代入项 `λy. x y` 的绑定变量 `y` 既不等于 `x`，又在 `(y z)` 中自由出现，因而定义中没有任何一条子句适用。
 
@@ -454,7 +454,7 @@ $ & [x mapsto s]x &&= s \
 *5.3.5　定义〔代换〕*
 $ & [x mapsto s]x &&= s \
   & [x mapsto s]y &&= y && quad "若" space y != x \
-  & [x mapsto s](lambda y.t_1) &&= lambda y. space [x mapsto s]t_1 && quad "若" space y != x space "且" space y in.not "FV"(s) \
+  & [x mapsto s](lambda y.t_1) &&= lambda y. space [x mapsto s]t_1 && quad "若" space y != x space "且" space y in.not italic("FV")(s) \
   & [x mapsto s](t_1 thin t_2) &&= ([x mapsto s]t_1) thin ([x mapsto s]t_2) $ □
 ]
 

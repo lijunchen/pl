@@ -862,7 +862,7 @@ cons : Πn:int.data → Vector[n] → Vector[n+1]
 
 以及一个遵循如下定型规则的模式匹配构造：
 
-$ (Gamma tack t_1 : "Vector"[i] quad Gamma, i = 0 tack t_2 : T quad Gamma, n : "int", x : "data", l : "Vector"[n], i = n + 1 tack t_3 : T) / (Gamma tack "match" t_1 "with" "nil" -> t_2 | "cons"[n](x, l) -> t_3 : T) quad ("Match-Vector") $
+$ (#math.vec(delim: none, gap: 0.5em, math.display($Gamma tack t_1 : "Vector"[i] quad Gamma, i = 0 tack t_2 : T$), math.display($Gamma, n : "int", x : "data", l : "Vector"[n], i = n + 1 tack t_3 : T$))) / (Gamma tack "match" t_1 "with" "nil" -> t_2 | "cons"[n](x, l) -> t_3 : T) quad ("Match-Vector") $
 
 这里有几点值得注意。类型区分普通的非依赖函数空间 $T_1 -> T_2$ 和以索引 sort 为索引的类型族 $Pi x : I . T$。Π 类型的应用用方括号书写。上下文包含索引变量到索引 sort 的绑定、类型变量到类型的绑定，以及关于索引 sort 的项的约束。这里的约束是等式；一般来说，它们可以是某种受限形式的命题，以保持可判定性。
 

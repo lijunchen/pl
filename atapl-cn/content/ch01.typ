@@ -590,7 +590,7 @@ $ (Gamma tack t : q "array"(T)) / (Gamma tack "length"(t) : lin (q "array"(T) * 
 $ (Gamma tack t_1 : q "array"(T) quad Gamma tack t_2 : T -> "unit") / (Gamma tack "free"(t_1, t_2) : "unit") quad ("T-Free") $
 #section[求值][$(S ; t) scripts(-->)_beta (S' ; t')$]
 $ (S ; q "array"(x_0, dots, x_(n-1))) scripts(-->)_beta (S, x |-> q "array"[n, x_0, dots, x_(n-1)] ; x) quad ("E-Array") $
-$ (S(x_i) = q_i j quad S = S_1, x_a |-> q "array"[n, dots, x_j, dots], S_2 quad S' = S_1, x_a |-> q "array"[n, dots, x_e, dots], S_2) / ((S ; "swap"(x_a [x_i], x_e)) scripts(-->)_beta (S' dealloc(q_i) x_i ; lin pair(x_a, x_j))) quad ("E-Swap") $
+$ (#math.vec(delim: none, gap: 0.5em, math.display($S(x_i) = q_i j$), math.display($S = S_1, x_a |-> q "array"[n, dots, x_j, dots], S_2$), math.display($S' = S_1, x_a |-> q "array"[n, dots, x_e, dots], S_2$))) / ((S ; "swap"(x_a [x_i], x_e)) scripts(-->)_beta (S' dealloc(q_i) x_i ; lin pair(x_a, x_j))) quad ("E-Swap") $
 $ (S(x) = q "array"[n, x_0, dots, x_(n-1)]) / ((S ; "length"(x)) scripts(-->)_beta (S ; lin pair(x, un n))) quad ("E-Length") $
 $ (S(x_a) = q "array"[n, x_0, dots, x_(n-1)]) / ((S ; "free"(x_a, x_f)) scripts(-->)_beta (S dealloc(q) x_a ; "App"(x_f, x_0, dots, x_(n-1)))) quad ("E-Free") $
 其中

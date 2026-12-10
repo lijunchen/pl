@@ -50,7 +50,7 @@
 #section[新增定型规则][$Gamma tack t : T$]
 $ Gamma tack "unit" : "Unit" quad ("T-Unit") $
 #section[新增派生形式]
-$ t_1 ; t_2 quad eq.def quad (lambda x : "Unit".t_2) thin t_1 quad "其中" x in.not "FV"(t_2) $
+$ t_1 ; t_2 quad eq.def quad (lambda x : "Unit".t_2) thin t_1 quad "其中" x in.not italic("FV")(t_2) $
 ]
 
 即使在纯函数式语言里，`Unit` 也并非索然无味，#footnote[读者或许会喜欢下面这个小谜题。*11.2.1　习题〔★★★〕*　在*仅*含基类型 `Unit` 的简单类型 λ 演算中，能否构造项序列 $t_1,t_2,dots$，使对每个 $n$，项 $t_n$ 的大小至多为 $O(n)$，求值到正规形却至少需要 $O(2^n)$ 步？□]但它的主要用途还是在有副作用的语言中，例如涉及引用单元赋值的语言（第 13 章将回到这个主题）。在这类语言中，我们关心的往往是表达式的副作用而非其结果，`Unit` 正适合作这类表达式的结果类型。

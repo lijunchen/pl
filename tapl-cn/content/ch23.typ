@@ -58,7 +58,7 @@ $ (lambda x : T_11 . t_12) thin v_2 --> [x |-> v_2] t_12 quad ("E-AppAbs") $
 最后，还需要规定多态抽象的类型。我们用 `Nat→Nat` 之类的类型给 `λx:Nat.x` 等普通函数分类；如今要给 `id` 这样的多态函数分类，就需要另一种定义域为类型的“箭头类型”。注意，对于作为实参传入的每个类型 $T$，`id` 都会产生一个类型为 $T arrow T$ 的函数；也就是说，`id` 的结果类型取决于实际传入的类型实参。为刻画这一依赖关系，我们将 `id` 的类型记作 `∀X.X→X`。多态抽象与应用的定型规则与项层次的相应规则类似：
 
 $ frac(Gamma"," X tack t_2 : T_2, Gamma tack lambda X . t_2 : forall X . T_2) quad ("T-TAbs") $
-$ frac(Gamma tack t_1 : forall X . T_12 quad "FV"(T_2) subset.eq "dom"(Gamma), Gamma tack t_1 thin [T_2] : [X |-> T_2] T_12) quad ("T-TApp") $
+$ frac(Gamma tack t_1 : forall X . T_12 quad italic("FV")(T_2) subset.eq "dom"(Gamma), Gamma tack t_1 thin [T_2] : [X |-> T_2] T_12) quad ("T-TApp") $
 
 注意，在关于 $t_2$ 的子推导中，上下文里加入了类型变量 $X$。我们沿用约定 5.3.4：所选变量（项变量或类型变量）的名字须与 $Gamma$ 中已绑定的所有名字不同，且 λ 绑定的类型变量可按需重命名以满足这一条件。（在 System F 的某些表述中，这一新鲜性要求作为 T-TAbs 的显式附加条件给出，而不像本书这样内置于上下文的构造规则之中。）眼下，上下文中类型变量的唯一作用就是记录作用域，并确保同一个类型变量不会被重复加入上下文：将 $x:T$ 加入 $Gamma$ 时，$T$ 的自由类型变量都须已在 $Gamma$ 中绑定；同样，T-TApp 中的类型实参 $T_2$ 也须在 $Gamma$ 下良构（图中的 `FV` 表示自由类型变量的集合）。后续章节中，我们还会为类型变量标注各种信息，例如界（第 26 章）和 kind（第 29 章）。
 
@@ -81,7 +81,7 @@ $ frac(x : T in Gamma, Gamma tack x : T) quad ("T-Var") $
 $ frac(Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1 . t_2 : T_1 -> T_2) quad ("T-Abs") $
 $ frac(Gamma tack t_1 : T_11 -> T_12 quad Gamma tack t_2 : T_11, Gamma tack t_1 thin t_2 : T_12) quad ("T-App") $
 $ #added[$display(frac(Gamma"," X tack t_2 : T_2, Gamma tack lambda X . t_2 : forall X . T_2))$] quad ("T-TAbs") $
-$ #added[$display(frac(Gamma tack t_1 : forall X . T_12 quad "FV"(T_2) subset.eq "dom"(Gamma), Gamma tack t_1 thin [T_2] : [X |-> T_2] T_12))$] quad ("T-TApp") $
+$ #added[$display(frac(Gamma tack t_1 : forall X . T_12 quad italic("FV")(T_2) subset.eq "dom"(Gamma), Gamma tack t_1 thin [T_2] : [X |-> T_2] T_12))$] quad ("T-TApp") $
 ]
 
 图 23-1 给出了多态 λ 演算的完整定义。与 $lambda_arrow$ 相比，图中新增了类型变量与全称类型、类型抽象及其值、类型应用、上下文中的类型变量绑定，以及相应的求值与定型规则。一如既往，此汇总仅定义纯演算，略去了记录等其他类型构造子、`Nat` 和 `Bool` 等基类型，以及 `let` 和 `fix` 等项语言扩展。这些额外构造都可以直接加入纯系统，后续示例将自由使用它们。

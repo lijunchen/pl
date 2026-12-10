@@ -71,15 +71,15 @@ if true then (λx:Bool. x) else (λx:Bool. not x);
 #rule-figure("9-1", [纯简单类型 λ 演算（$lambda_arrow$）], [$->$（有类型）], basis: [基于 λ（图 5-3）])[
 #section[语法]
 #grammar(
-  ($t$, [项：], (($x$, [变量]), ($lambda x #added[$class("normal", :) T$] . t$, [抽象]), ($t thin t$, [应用]))),
-  ($v$, [值：], (($lambda x #added[$class("normal", :) T$] . t$, [抽象值]),)),
+  ($t$, [项：], (($x$, [变量]), ($lambda x#added[$class("normal", :) T$]. t$, [抽象]), ($t thin t$, [应用]))),
+  ($v$, [值：], (($lambda x#added[$class("normal", :) T$]. t$, [抽象值]),)),
   (added($T$), added[类型：], ((added($T -> T$), added[函数类型]),)),
   (added($Gamma$), added[上下文：], ((added($emptyset$), added[空上下文]), (added($Gamma, x : T$), added[项变量绑定]))),
 )
 #section[求值][$t --> t'$]
 $ frac(t_1 --> t'_1, t_1 thin t_2 --> t'_1 thin t_2) quad ("E-App1") $
 $ frac(t_2 --> t'_2, v_1 thin t_2 --> v_1 thin t'_2) quad ("E-App2") $
-$ (lambda x #added[$class("normal", :) T_11$] . t_12) thin v_2 --> [x |-> v_2] t_12 quad ("E-AppAbs") $
+$ (lambda x#added[$class("normal", :) T_11$]. t_12) thin v_2 --> [x |-> v_2] t_12 quad ("E-AppAbs") $
 #section[#added[定型]][#added[$Gamma tack t : T$]]
 $ #added[$display(frac(x : T in Gamma, Gamma tack x : T))$] quad ("T-Var") $
 $ #added[$display(frac(Gamma"," x : T_1 tack t_2 : T_2, Gamma tack lambda x : T_1 . t_2 : T_1 -> T_2))$] quad ("T-Abs") $
@@ -166,7 +166,7 @@ $lambda_arrow$ 的定型规则实例可以组合成推导树，与有类型算�
 *证明*　对判断 $Gamma, x : S tack t : T$ 的推导深度作归纳，按最后使用的定型规则分情形讨论。#footnote[也可等价地按 $t$ 可能具有的形状分类，因为每个语法构造子恰对应一条定型规则。]最有意思的是变量与抽象两种情形。
 
 - *T-Var*：$t = z$，$z : T in (Gamma, x : S)$。按 $z$ 是否为 $x$ 分两种子情形。若 $z = x$，则 $T = S$ 且 $[x ↦ s] z = s$，所需的 $Gamma tack s : S$ 正是引理的假设。若 $z != x$，则 $z : T in Gamma$ 且 $[x ↦ s] z = z$，由 T-Var 即得结论。
-- *T-Abs*：$t = lambda y : T_2 . t_1$，$T = T_2 -> T_1$，$Gamma, x : S, y : T_2 tack t_1 : T_1$。根据约定 5.3.4，可设 $x != y$ 且 $y in.not "FV"(s)$。对所给子推导用置换，得 $Gamma, y : T_2, x : S tack t_1 : T_1$。置换保持推导深度，故所得推导的深度仍小于原推导。对另一已给推导（$Gamma tack s : S$）用弱化，得 $Gamma, y : T_2 tack s : S$。由归纳假设，$Gamma, y : T_2 tack [x ↦ s] t_1 : T_1$。再由 T-Abs 得 $Gamma tack lambda y : T_2 . [x ↦ s] t_1 : T_2 -> T_1$。这正是所需结论，因为按代换的定义有 $[x ↦ s] t = lambda y : T_2 . [x ↦ s] t_1$。
+- *T-Abs*：$t = lambda y : T_2 . t_1$，$T = T_2 -> T_1$，$Gamma, x : S, y : T_2 tack t_1 : T_1$。根据约定 5.3.4，可设 $x != y$ 且 $y in.not italic("FV")(s)$。对所给子推导用置换，得 $Gamma, y : T_2, x : S tack t_1 : T_1$。置换保持推导深度，故所得推导的深度仍小于原推导。对另一已给推导（$Gamma tack s : S$）用弱化，得 $Gamma, y : T_2 tack s : S$。由归纳假设，$Gamma, y : T_2 tack [x ↦ s] t_1 : T_1$。再由 T-Abs 得 $Gamma tack lambda y : T_2 . [x ↦ s] t_1 : T_2 -> T_1$。这正是所需结论，因为按代换的定义有 $[x ↦ s] t = lambda y : T_2 . [x ↦ s] t_1$。
 - *T-App*：$t = t_1 thin t_2$，$Gamma, x : S tack t_1 : T_2 -> T_1$，$Gamma, x : S tack t_2 : T_2$，$T = T_1$。归纳假设给出 $Gamma tack [x ↦ s] t_1 : T_2 -> T_1$ 与 $Gamma tack [x ↦ s] t_2 : T_2$。由 T-App 得 $Gamma tack ([x ↦ s] t_1) ([x ↦ s] t_2) : T$，即 $Gamma tack [x ↦ s](t_1 thin t_2) : T$。
 - *T-True*：$t = "true"$，$T = "Bool"$。此时 $[x ↦ s] t = "true"$，所需结果 $Gamma tack [x ↦ s] t : T$ 立即成立。
 - *T-False*：$t = "false"$，$T = "Bool"$。同理。

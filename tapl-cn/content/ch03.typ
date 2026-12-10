@@ -108,55 +108,55 @@ $S_0$ 为空集；$S_1$ 只包含常量；$S_2$ 包含常量以及用常量和�
 
 命题 3.2.6 对项集 $cal(T)$ 的显式刻画，为一条重要的推理原理提供了依据。若 $t in cal(T)$，则以下三者必居其一：（1）$t$ 是常量；（2）$t$ 形如 $"succ" t_1$、$"pred" t_1$ 或 $"iszero" t_1$，其中 $t_1$ 是较小的项；（3）$t$ 形如 $"if" t_1 "then" t_2 "else" t_3$，其中 $t_1, t_2, t_3$ 均为较小的项。这一观察有两种用途：既可在项集上归纳定义函数，也可归纳证明项的性质。例如，下面的简单归纳定义给出了一个函数，将每个项 $t$ 映到它所用常量的集合。
 
-*3.3.1　定义*　项 $t$ 中出现的常量的集合记作 $"Consts"(t)$，定义如下：
-$ & "Consts"("true") &&= \{"true"\} \
-  & "Consts"("false") &&= \{"false"\} \
-  & "Consts"(0) &&= \{0\} \
-  & "Consts"("succ" t_1) &&= "Consts"(t_1) \
-  & "Consts"("pred" t_1) &&= "Consts"(t_1) \
-  & "Consts"("iszero" t_1) &&= "Consts"(t_1) \
-  & "Consts"("if" t_1 "then" t_2 "else" t_3) &&= "Consts"(t_1) union "Consts"(t_2) union "Consts"(t_3) $ □
+*3.3.1　定义*　项 $t$ 中出现的常量的集合记作 $italic("Consts")(t)$，定义如下：
+$ & italic("Consts")("true") &&= \{"true"\} \
+  & italic("Consts")("false") &&= \{"false"\} \
+  & italic("Consts")(0) &&= \{0\} \
+  & italic("Consts")("succ" t_1) &&= italic("Consts")(t_1) \
+  & italic("Consts")("pred" t_1) &&= italic("Consts")(t_1) \
+  & italic("Consts")("iszero" t_1) &&= italic("Consts")(t_1) \
+  & italic("Consts")("if" t_1 "then" t_2 "else" t_3) &&= italic("Consts")(t_1) union italic("Consts")(t_2) union italic("Consts")(t_3) $ □
 
 项的大小也是一种可由归纳定义计算的性质。
 
-*3.3.2　定义*　项 $t$ 的*大小*记作 $"size"(t)$，定义如下：
-$ & "size"("true") &&= 1 \
-  & "size"("false") &&= 1 \
-  & "size"(0) &&= 1 \
-  & "size"("succ" t_1) &&= "size"(t_1) + 1 \
-  & "size"("pred" t_1) &&= "size"(t_1) + 1 \
-  & "size"("iszero" t_1) &&= "size"(t_1) + 1 \
-  & "size"("if" t_1 "then" t_2 "else" t_3) &&= "size"(t_1) + "size"(t_2) + "size"(t_3) + 1 $
-也就是说，$t$ 的大小是其抽象语法树中的节点数。类似地，项 $t$ 的*深度*记作 $"depth"(t)$，定义如下：
-$ & "depth"("true") &&= 1 \
-  & "depth"("false") &&= 1 \
-  & "depth"(0) &&= 1 \
-  & "depth"("succ" t_1) &&= "depth"(t_1) + 1 \
-  & "depth"("pred" t_1) &&= "depth"(t_1) + 1 \
-  & "depth"("iszero" t_1) &&= "depth"(t_1) + 1 \
-  & "depth"("if" t_1 "then" t_2 "else" t_3) &&= max("depth"(t_1), "depth"(t_2), "depth"(t_3)) + 1 $
-等价地，按定义 3.2.3，$"depth"(t)$ 是使 $t in S_i$ 的最小 $i$。□
+*3.3.2　定义*　项 $t$ 的*大小*记作 $italic("size")(t)$，定义如下：
+$ & italic("size")("true") &&= 1 \
+  & italic("size")("false") &&= 1 \
+  & italic("size")(0) &&= 1 \
+  & italic("size")("succ" t_1) &&= italic("size")(t_1) + 1 \
+  & italic("size")("pred" t_1) &&= italic("size")(t_1) + 1 \
+  & italic("size")("iszero" t_1) &&= italic("size")(t_1) + 1 \
+  & italic("size")("if" t_1 "then" t_2 "else" t_3) &&= italic("size")(t_1) + italic("size")(t_2) + italic("size")(t_3) + 1 $
+也就是说，$t$ 的大小是其抽象语法树中的节点数。类似地，项 $t$ 的*深度*记作 $italic("depth")(t)$，定义如下：
+$ & italic("depth")("true") &&= 1 \
+  & italic("depth")("false") &&= 1 \
+  & italic("depth")(0) &&= 1 \
+  & italic("depth")("succ" t_1) &&= italic("depth")(t_1) + 1 \
+  & italic("depth")("pred" t_1) &&= italic("depth")(t_1) + 1 \
+  & italic("depth")("iszero" t_1) &&= italic("depth")(t_1) + 1 \
+  & italic("depth")("if" t_1 "then" t_2 "else" t_3) &&= max("depth"(t_1), italic("depth")(t_2), italic("depth")(t_3)) + 1 $
+等价地，按定义 3.2.3，$italic("depth")(t)$ 是使 $t in S_i$ 的最小 $i$。□
 
 关于项中常量个数与其大小之间的关系，有一个简单事实，下面给出它的归纳证明。（这一性质本身自然一目了然；值得留意的是归纳证明的形式，往后还会屡次见到。）
 
-*3.3.3　引理*　项 $t$ 中不同常量的个数不超过 $t$ 的大小，即 $abs("Consts"(t)) <= "size"(t)$。□
+*3.3.3　引理*　项 $t$ 中不同常量的个数不超过 $t$ 的大小，即 $abs("Consts"(t)) <= italic("size")(t)$。□
 
 *证明*　对 $t$ 的深度作归纳。假定深度严格小于 $t$ 的所有项都满足欲证性质，须证 $t$ 本身也满足该性质。分三种情形讨论：
 
-- $t$ 是常量。直接可得 $abs("Consts"(t))=abs(\{t\})=1="size"(t)$。
-- $t="succ" t_1$、$"pred" t_1$ 或 $"iszero" t_1$。由归纳假设，$abs("Consts"(t_1))<="size"(t_1)$。于是 $abs("Consts"(t))=abs("Consts"(t_1))<="size"(t_1)<"size"(t)$。
-- $t="if" t_1 "then" t_2 "else" t_3$。由归纳假设，对 $i=1,2,3$ 有 $abs("Consts"(t_i))<="size"(t_i)$。于是
-  $ abs("Consts"(t)) &= abs("Consts"(t_1) union "Consts"(t_2) union "Consts"(t_3)) \
+- $t$ 是常量。直接可得 $abs("Consts"(t))=abs(\{t\})=1=italic("size")(t)$。
+- $t="succ" t_1$、$"pred" t_1$ 或 $"iszero" t_1$。由归纳假设，$abs("Consts"(t_1))<=italic("size")(t_1)$。于是 $abs("Consts"(t))=abs("Consts"(t_1))<=italic("size")(t_1)<italic("size")(t)$。
+- $t="if" t_1 "then" t_2 "else" t_3$。由归纳假设，对 $i=1,2,3$ 有 $abs("Consts"(t_i))<=italic("size")(t_i)$。于是
+  $ abs("Consts"(t)) &= abs("Consts"(t_1) union italic("Consts")(t_2) union italic("Consts")(t_3)) \
   &<= abs("Consts"(t_1))+abs("Consts"(t_2))+abs("Consts"(t_3)) \
-  &<= "size"(t_1)+"size"(t_2)+"size"(t_3) \
-  &< "size"(t)。 $ □
+  &<= italic("size")(t_1)+italic("size")(t_2)+italic("size")(t_3) \
+  &< italic("size")(t)。 $ □
 
 把这个证明的形式重新表述为一般推理原理，会看得更清楚。顺便也列出另外两条在证明项的性质时常用的类似原理。
 
 *3.3.4　定理〔对项的归纳原理〕*　设 $P$ 是项上的谓词。
 
-- *对深度归纳。*若对每个项 $s$，只要给定所有满足 $"depth"(r) < "depth"(s)$ 的项 $r$ 都满足 $P(r)$，就能证明 $P(s)$，则对一切 $s$ 都有 $P(s)$。
-- *对大小归纳。*若对每个项 $s$，只要给定所有满足 $"size"(r) < "size"(s)$ 的项 $r$ 都满足 $P(r)$，就能证明 $P(s)$，则对一切 $s$ 都有 $P(s)$。
+- *对深度归纳。*若对每个项 $s$，只要给定所有满足 $italic("depth")(r) < italic("depth")(s)$ 的项 $r$ 都满足 $P(r)$，就能证明 $P(s)$，则对一切 $s$ 都有 $P(s)$。
+- *对大小归纳。*若对每个项 $s$，只要给定所有满足 $italic("size")(r) < italic("size")(s)$ 的项 $r$ 都满足 $P(r)$，就能证明 $P(s)$，则对一切 $s$ 都有 $P(s)$。
 - *结构归纳。*若对每个项 $s$，只要给定 $s$ 的所有直接子项 $r$ 都满足 $P(r)$，就能证明 $P(s)$，则对一切 $s$ 都有 $P(s)$。□
 
 *证明*　留作练习（★★）。□

@@ -1,4 +1,4 @@
-#import "heiti.typ": upright-han
+#import "heiti.typ": upright-han, natural-delims
 
 
 // Lower an inline HTML frame so the formula's baseline meets the text baseline. An inline
@@ -48,6 +48,7 @@
   set text(lang: "zh", font: ("Libertinus Serif", "Noto Sans CJK SC"))
   // Chinese inside formulas and figures matches the page, which is set in the system sans.
   show math.equation: set text(font: ("New Computer Modern Math", "Noto Sans CJK SC"))
+  show math.lr: natural-delims
   show math.equation: it => context {
     if target() != "html" { return it }
     let attrs = (class: "tapl-math")

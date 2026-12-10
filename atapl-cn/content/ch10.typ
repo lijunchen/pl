@@ -389,32 +389,32 @@ $ T_1 -> T_2 <= T'_1 -> T'_2 equiv T'_1 <= T_1 and T_2 <= T'_2 quad ("C-Arrow") 
 *10.2.15　定理*　图 10-6 中的所有等价律都成立。□
 
 #figure(caption: [约束等价律], supplement: [图], numbering: _ => "10-6", kind: "atapl-fig",
-block(width: 100%, stroke: (top: 1pt, bottom: 0.5pt), inset: (y: 6pt), align(left, text(size: 0.92em)[
+block(width: 100%, stroke: (top: 1pt, bottom: 0.5pt), inset: (y: 6pt), align(left, text(size: 0.88em)[
 $ C_1 and C_2 & equiv C_2 and C_1 & & ("C-And") \
   (C_1 and C_2) and C_3 & equiv C_1 and (C_2 and C_3) & & ("C-AndAnd") \
-  C_1 and C_2 & equiv C_1 & "若" C_1 ent C_2 quad & ("C-Dup") \
+  C_1 and C_2 & equiv C_1 & #text(size: 0.8em)[$"若" C_1 ent C_2$] quad & ("C-Dup") \
   exists ov(X) . exists ov(Y) . C & equiv exists ov(X) ov(Y) . C & & ("C-ExEx") \
-  exists ov(X) . C & equiv C & "若" ov(X) disj ftv(C) quad & ("C-Ex*") \
-  (exists ov(X) . C_1) and C_2 & equiv exists ov(X) . (C_1 and C_2) & "若" ov(X) disj ftv(C_2) quad & ("C-ExAnd") \
-  exists Z . (sigma inst Z and Z <= T) & equiv sigma inst T & "若" Z in.not ftv(sigma, T) quad & ("C-ExTrans") \
+  exists ov(X) . C & equiv C & #text(size: 0.8em)[$"若" ov(X) disj ftv(C)$] quad & ("C-Ex*") \
+  (exists ov(X) . C_1) and C_2 & equiv exists ov(X) . (C_1 and C_2) & #text(size: 0.8em)[$"若" ov(X) disj ftv(C_2)$] quad & ("C-ExAnd") \
+  exists Z . (sigma inst Z and Z <= T) & equiv sigma inst T & #text(size: 0.8em)[$"若" Z in.not ftv(sigma, T)$] quad & ("C-ExTrans") \
   clet(x, sigma, cC[x inst T]) & equiv clet(x, sigma, cC[sigma inst T]) & & ("C-InId") \
-  & & "若" x in.not dpi(cC) "且" dtv(cC) disj ftv(sigma) "且" {x} union dpi(cC) disj fpi(sigma) \
-  "let" Gamma "in" C & equiv exists Gamma and C & "若" dpi(Gamma) disj fpi(C) quad & ("C-In*") \
+  & #hide[$equiv$] thick #text(size: 0.8em)[$"若" x in.not dpi(cC) "且" dtv(cC) disj ftv(sigma) "且" {x} union dpi(cC) disj fpi(sigma)$] \
+  "let" Gamma "in" C & equiv exists Gamma and C & #text(size: 0.8em)[$"若" dpi(Gamma) disj fpi(C)$] quad & ("C-In*") \
   "let" Gamma "in" (C_1 and C_2) & equiv ("let" Gamma "in" C_1) and ("let" Gamma "in" C_2) & & ("C-InAnd") \
-  "let" Gamma "in" (C_1 and C_2) & equiv ("let" Gamma "in" C_1) and C_2 & "若" dpi(Gamma) disj fpi(C_2) quad & ("C-InAnd*") \
-  "let" Gamma "in" exists ov(X) . C & equiv exists ov(X) . "let" Gamma "in" C & "若" ov(X) disj ftv(Gamma) quad & ("C-InEx") \
+  "let" Gamma "in" (C_1 and C_2) & equiv ("let" Gamma "in" C_1) and C_2 & #text(size: 0.8em)[$"若" dpi(Gamma) disj fpi(C_2)$] quad & ("C-InAnd*") \
+  "let" Gamma "in" exists ov(X) . C & equiv exists ov(X) . "let" Gamma "in" C & #text(size: 0.8em)[$"若" ov(X) disj ftv(Gamma)$] quad & ("C-InEx") \
   "let" Gamma_1; Gamma_2 "in" C & equiv "let" Gamma_2; Gamma_1 "in" C & & ("C-LetLet") \
-  & & "若" dpi(Gamma_1) disj dpi(Gamma_2) "且" dpi(Gamma_2) disj fpi(Gamma_1) "且" dpi(Gamma_1) disj fpi(Gamma_2) \
-  clet(x, forall ov(X)[C_1 and C_2] . T, C_3) & equiv C_1 and clet(x, forall ov(X)[C_2] . T, C_3) & "若" ov(X) disj ftv(C_1) quad & ("C-LetAnd") \
+  & #hide[$equiv$] thick #text(size: 0.8em)[$"若" dpi(Gamma_1) disj dpi(Gamma_2) "且" dpi(Gamma_2) disj fpi(Gamma_1) "且" dpi(Gamma_1) disj fpi(Gamma_2)$] \
+  clet(x, forall ov(X)[C_1 and C_2] . T, C_3) & equiv C_1 and clet(x, forall ov(X)[C_2] . T, C_3) & #text(size: 0.8em)[$"若" ov(X) disj ftv(C_1)$] quad & ("C-LetAnd") \
   "let" Gamma; x : forall ov(X)[C_1] . T "in" C_2 & equiv "let" Gamma; x : forall ov(X)["let" Gamma "in" C_1] . T "in" C_2 & & ("C-LetDup") \
-  & & "若" ov(X) disj ftv(Gamma) "且" dpi(Gamma) disj fpi(Gamma) \
-  clet(x, forall ov(X)[exists ov(Y) . C_1] . T, C_2) & equiv clet(x, forall ov(X) ov(Y)[C_1] . T, C_2) & "若" ov(Y) disj ftv(T) quad & ("C-LetEx") \
+  & #hide[$equiv$] thick #text(size: 0.8em)[$"若" ov(X) disj ftv(Gamma) "且" dpi(Gamma) disj fpi(Gamma)$] \
+  clet(x, forall ov(X)[exists ov(Y) . C_1] . T, C_2) & equiv clet(x, forall ov(X) ov(Y)[C_1] . T, C_2) & #text(size: 0.8em)[$"若" ov(Y) disj ftv(T)$] quad & ("C-LetEx") \
   clet(x, forall ov(X) ov(Y)[C_1] . T, C_2) & equiv exists ov(Y) . clet(x, forall ov(X)[C_1] . T, C_2) & & ("C-LetAll") \
-  & & "若" ov(Y) disj ftv(C_2) "且" exists ov(X) . C_1 "确定" ov(Y) \
-  exists X . (T <= X and clet(x, X, C)) & equiv clet(x, T, C) & "若" X in.not ftv(T, C) quad & ("C-LetSub") \
+  & #hide[$equiv$] thick #text(size: 0.8em)[$"若" ov(Y) disj ftv(C_2) "且" exists ov(X) . C_1 "确定" ov(Y)$] \
+  exists X . (T <= X and clet(x, X, C)) & equiv clet(x, T, C) & #text(size: 0.8em)[$"若" X in.not ftv(T, C)$] quad & ("C-LetSub") \
   vc(X) = vc(T) and sb(vc(X), vc(T)) C & equiv vc(X) = vc(T) and C & & ("C-Eq") \
-  ctrue & equiv exists ov(X) . (vc(X) = vc(T)) & "若" ov(X) disj ftv(ov(T)) quad & ("C-Name") \
-  sb(vc(X), vc(T)) C & equiv exists ov(X) . (vc(X) = vc(T) and C) & "若" ov(X) disj ftv(ov(T)) quad & ("C-NameEq") $
+  ctrue & equiv exists ov(X) . (vc(X) = vc(T)) & #text(size: 0.8em)[$"若" ov(X) disj ftv(ov(T))$] quad & ("C-Name") \
+  sb(vc(X), vc(T)) C & equiv exists ov(X) . (vc(X) = vc(T) and C) & #text(size: 0.8em)[$"若" ov(X) disj ftv(ov(T))$] quad & ("C-NameEq") $
 ])))
 
 我们来解释一下。C-And 和 C-AndAnd 表明合取是交换的和结合的。C-Dup 表明冗余的合取项可以自由地添加或移除，其中一个合取项是冗余的当且仅当它被另一个合取项所蕴涵。在本章中，这三条律常常被隐式地使用。C-ExEx 和 C-Ex\* 允许把连续的存在量词合并起来，并去掉冗余的存在量词，其中一个量词是冗余的当且仅当它所绑定的变量不在其作用域中自由出现。C-ExAnd 允许合取与存在量化交换，只要不发生捕获；它被称为*作用域挤出*律。当这条规则从左向右定向时，它的旁条件总是可以通过适当的 α 转换来满足。C-ExTrans 表明，类型 $T$ 是 $sigma$ 的实例，与 $T$ 是 $sigma$ 的某个实例的超类型，二者是等价的。我们注意到单态类型的实例就是它的超类型，即按定义 10.2.3，$T' inst T$ 与 $T' <= T$ 是等价的。因此，把 C-ExTrans 特化到 $sigma$ 是单态类型的情形，我们发现 $T' <= T$ 等价于 $exists Z . (T' <= Z and Z <= T)$（$Z$ 是新鲜的），这是一条标准的等价律。当从左向右定向时，它成为一条有趣的化简律：在子类型约束链中，像 $Z$ 这样的中间变量可以被去掉，只要它是局部的，正如存在量词 $exists Z$ 所表明的那样。C-InId 表明，在绑定 $x : sigma$ 的作用域内，$x$ 的每个自由出现都可以被安全地替换为 $sigma$。对自由出现的限制源于旁条件 $x in.not dpi(cC)$。当这条规则从左向右定向时，它的其他旁条件——要求上下文 $clet(x, sigma, cC)$ 不捕获 $sigma$ 的自由类型变量或自由程序标识符——总是可以通过适当的 α 转换来满足。C-In\* 补充了前一条规则，允许化简冗余的 $"let"$ 绑定。我们注意到 C-InId 和 C-In\* 提供了一个消除 $"let"$ 形式的简单过程。C-InAnd 表明 $"let"$ 形式与合取可交换；C-InAnd\* 说明了一种常见的特殊情况。C-InEx 表明它与存在量化可交换。当这条规则从左向右定向时，它的旁条件总是可以通过适当的 α 转换来满足。C-LetLet 表明 $"let"$ 形式可以交换，只要它们绑定不同的程序标识符，并且在此过程中没有自由程序标识符被捕获。C-LetAnd 允许把合取项 $C_1$ 移到约束类型方案 $forall ov(X)[C_1 and C_2] . T$ 之外，只要它不涉及任何全称量化的类型变量 $ov(X)$。当从左向右定向时，这条规则给出了一条重要的化简律：事实上，取 $forall ov(X)[C_2] . T$ 的一个实例比取 $forall ov(X)[C_1 and C_2] . T$ 的一个实例代价更低，因为后者涉及创建 $C_1$ 的一个副本，而前者不涉及。C-LetDup 允许把一系列 $"let"$ 绑定推入一个约束类型方案中，只要在此过程中不发生捕获。它不是用作化简律，而是用作某些证明中的工具。C-LetEx 表明，一组类型变量 $ov(Y)$ 是在约束类型方案内部被存在量化，还是作为该类型方案的全称量词的一部分，这没有任何区别。事实上，在这两种情况下，取该类型方案的一个实例都意味着产生一个其中 $ov(Y)$ 被存在量化的约束。C-LetAll 表明，一组类型变量 $ov(Y)$ 是作为类型方案的全称量词的一部分，还是在 $"let"$ 形式之外被存在地绑定，二者是等价的，只要这些类型变量是被确定的。换言之，当一个类型变量受到充分约束时，它是多态的还是单态的就无关紧要了。C-LetEx 和 C-LetAll 一起，在某些情况下允许把存在量词从 $"let"$ 形式的左侧提升出来。

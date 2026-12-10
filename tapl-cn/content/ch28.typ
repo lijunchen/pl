@@ -160,7 +160,7 @@ $ Gamma "⊢▶" S "<:" "Top" quad ("SA-Top") $
 $ Gamma "⊢▶" X "<:" X quad ("SA-Refl-TVar") $
 $ frac(X "<:" U in Gamma quad Gamma "⊢▶" U "<:" T, Gamma "⊢▶" X "<:" T) quad ("SA-Trans-TVar") $
 $ frac(Gamma "⊢▶" T_1 "<:" S_1 quad Gamma "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" S_1 -> S_2 "<:" T_1 -> T_2) quad ("SA-Arrow") $
-$ frac(#added[$Gamma "⊢▶" T_1 "<:" S_1$] quad Gamma"," X "<:" #added[$T_1$] "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:" #added[$S_1$] .S_2 "<:" forall X "<:" #added[$T_1$] .T_2) quad ("SA-All") $
+$ frac(#added[$Gamma "⊢▶" T_1 "<:" S_1$] quad Gamma"," X "<:"#added[$T_1$] "⊢▶" S_2 "<:" T_2, Gamma "⊢▶" forall X "<:"#added[$S_1$]. S_2 "<:" forall X "<:"#added[$T_1$]. T_2) quad ("SA-All") $
 ]
 
 与 kernel $F_(<:)$ 一样，该算法式子类型关系相对于原声明式子类型关系的可靠性与完备性，可直接由算法式关系的自反性和传递性推出。自反性的论证完全不变，但传递性则微妙得多。回想上一节 kernel $F_(<:)$ 的传递性证明（引理 28.3.2）：拿到结论为 $Γ "⊢▶" S "<:" Q$ 与 $Γ "⊢▶" Q "<:" T$ 的两个推导后，我们设法重排并重组它们的子推导，在不使用传递规则的前提下构造出 $Γ "⊢▶" S "<:" T$ 的推导，而归纳假设保证对更小的推导对能够做到这一点。现在假设两个推导都以新的 SA-All 规则收尾，分别如下：

@@ -22,6 +22,7 @@
 #show strong: upright-han.with(weight: 400)
 #set par(justify: true, first-line-indent: (amount: 2em, all: false), spacing: 0.9em, leading: 0.8em)
 #show math.equation: set text(font: ("New Computer Modern Math", "SimSun"))
+#show math.lr: natural-delims
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.85em)
 #show raw.where(block: true): it => block(inset: (left: 1.5em, y: 0.3em), width: 100%, it)
 #set heading(numbering: (..n) => if n.pos().len() > 1 { numbering("1.1", ..n.pos().slice(1)) })

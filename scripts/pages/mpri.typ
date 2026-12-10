@@ -1,4 +1,4 @@
-#import "common.typ": upright-han
+#import "common.typ": upright-han, natural-delims
 #set text(lang: "zh", font: ("Libertinus Serif", "Noto Sans CJK SC"))
 #show emph: upright-han
 #show strong: upright-han
@@ -70,6 +70,7 @@
 #show box: keep-fill
 // Chinese inside formulas and figures matches the page, which is set in the system sans.
 #show math.equation: set text(font: ("New Computer Modern Math", "Noto Sans CJK SC"))
+#show math.lr: natural-delims
 #show math.equation: it => context {
   if target() != "html" { return it }
   let tag = if it.block { "div" } else { "span" }
