@@ -285,7 +285,7 @@ $ jb(x)_eta & = eta(x) \
 + $t arrow.t$ 蕴涵 $er(t) arrow.t$ 直接由条件正确性定理的第 2 部分得出。现在假定 $t arrow.b$，即 $t$ 终止。根据可靠性定理，$t$ 不可能以一个卡住的状态终止，因此对某个值 $v$ 有 $t stt^* v$。根据条件正确性的第 1 部分，这蕴涵 $er(t) -->^* er(v)$。根据引理 3.2.9 的第 1 部分，$er(v)$ 也是一个值。由于所有的值都是终态（这很容易证明），这就表明 $er(t) arrow.b$。
 + 从右到左的蕴涵直接由条件正确性的第 1 部分得出。至于相反的方向，假定 $er(t) -->^* er(v)$。根据可靠性，$t$ 的求值不会卡住，并且根据本推论的第 1 部分，存在一个 TL 值 $v'$ 使得 $t stt^* v'$。根据条件正确性的第 1 部分，我们有 $er(t) -->^* er(v')$。由于 $-->$ 是确定性的，而根据假设我们又有 $er(t) -->^* er(v)$，我们可以得出 $er(v') = er(v)$，证毕。
 
-*3.2.19　解*<atapl-sol-3-2-19>　（概要）存在一个更好的补全。$"tt"$ 的两次出现可以赋予不同的标签。
+*3.2.19　解*<atapl-sol-3-2-19>　（概要）存在一个更好的补全。$"tt"$ 的两次出现可以被赋予不同的标签。
 
 *3.4.2　解*<atapl-sol-3-4-2>　两次递归调用都必须把 $rho_i, rho_o$ 指定为实际参数，因此所有中间参数和结果最终都会落在同样的两个区域中，即在最外层提供给函数的那两个参数区域。
 
@@ -1165,7 +1165,7 @@ $ & "let" Gamma_0 "in" jb(hk(n_1) pl hk(n_2) : T) \
 - 情形 $c$ 是 $!$。我们可以假定 $k >= 1$；否则该表达式是一个值。由 $Gamma_0(!)$ 的定义，上面的约束蕴涵 $"let" Gamma_0; rf M "in" exists Y . (rf Y -> Y <= X_1 -> ... -> X_k -> T and jb(v_1 : X_1))$，由 C-Arrow、引理 10.4.5 和 C-InEx，它又蕴涵 $exists Y . "let" Gamma_0; rf M "in" jb(v_1 : rf Y)$。因此，$v_1$ 以一个形如 $rf Y$ 的类型良型。由上面的说明，$v_1$ 必定是一个内存位置 $m$。此外，由于每个良型的格局都是封闭的，$m$ 必定是 $dom(mu)$ 的一个成员。因此，格局 $! thin v_1 ... v_k \/ mu$ 可以由 R-Deref 归约。#footnote[原书此处误作 $rf v_1 ... v_k \/ mu$，这里已径改。——译者注]
 - 情形 $c$ 是 $:=$。我们可以假定 $k >= 2$，否则该表达式是一个值。与上面一样，我们检查出 $v_1$ 必定是一个内存位置，并且是 $dom(mu)$ 的一个成员。因此，该格局可以由 R-Assign 归约。
 
-*10.8.2　解*<atapl-sol-10-8-2>　记录访问运算 $dot.c"."chevron.l ell_b chevron.r$ 可以赋予类型方案 $forall X_b . {ell_b : X_b} -> X_b$。然而，这个类型方案并不令人满意，因为它只允许在 $ell_a$ 和 $ell_c$ 都未定义的记录中访问 $ell_b$。类型方案 $forall X_a X_b . {ell_a : X_a; ell_b : X_b} -> X_b$ 也是 $dot.c"."chevron.l ell_b chevron.r$ 的一个有效类型方案，但只允许在 $ell_a$ 有定义而 $ell_c$ 未定义的记录中访问 $ell_b$。总之，对 $dot.c"."chevron.l ell_b chevron.r$ 的令人满意的描述需要一整族类型方案，其中没有一个是主类型方案（比其他的更一般）。记录扩展 $chevron.l dot.c "with" ell_b = dot.c chevron.r$ 也出现了类似的问题。
+*10.8.2　解*<atapl-sol-10-8-2>　记录访问运算 $dot.c"."chevron.l ell_b chevron.r$ 可以被赋予类型方案 $forall X_b . {ell_b : X_b} -> X_b$。然而，这个类型方案并不令人满意，因为它只允许在 $ell_a$ 和 $ell_c$ 都未定义的记录中访问 $ell_b$。类型方案 $forall X_a X_b . {ell_a : X_a; ell_b : X_b} -> X_b$ 也是 $dot.c"."chevron.l ell_b chevron.r$ 的一个有效类型方案，但只允许在 $ell_a$ 有定义而 $ell_c$ 未定义的记录中访问 $ell_b$。总之，对 $dot.c"."chevron.l ell_b chevron.r$ 的令人满意的描述需要一整族类型方案，其中没有一个是主类型方案（比其他的更一般）。记录扩展 $chevron.l dot.c "with" ell_b = dot.c chevron.r$ 也出现了类似的问题。
 
 一种可能的解决方案是为记录类型配备一个子类型关系，使得（比如说）${ell_a : T_a; ell_b : T_b}$ 和 ${ell_a : T_a; ell_b : T_b; ell_c : T_c}$ 都是 ${ell_b : T_b}$ 的子类型。那么，$forall X_b . {ell_b : X_b} -> X_b$ 就成为记录访问运算 $dot.c"."chevron.l ell_b chevron.r$ 的一个令人满意的类型方案。事实上，该运算现在适用于任何允许一个形如 ${ell_b : T_b}$ 的类型的记录，即得益于子类型，适用于任何 $ell_b$ 有定义的记录，而不管其他哪些字段有定义。
 

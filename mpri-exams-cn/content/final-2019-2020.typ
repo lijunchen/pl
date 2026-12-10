@@ -276,7 +276,7 @@ $GTLC$ 的类型系统复用简单类型 $lambda$ 演算类型系统的规则。
 ]
 
 #sol(3)[
-  第一个项不是良类型的，而第二个项是。事实上，在第一个项中，#sf[succ] 的参数类型 #strong[int] 与实际参数 #sf[true] 的类型 #strong[bool] 冲突。在第二个项中，$beta$ 可约式 $(lambda (x : dyn). x) space sans("succ")$ 可以赋予静态未知的类型 $dyn$，因此它把项 #sf[succ] 变成了一个动态检查的项。
+  第一个项不是良类型的，而第二个项是。事实上，在第一个项中，#sf[succ] 的参数类型 #strong[int] 与实际参数 #sf[true] 的类型 #strong[bool] 冲突。在第二个项中，$beta$ 可约式 $(lambda (x : dyn). x) space sans("succ")$ 可以被赋予静态未知的类型 $dyn$，因此它把项 #sf[succ] 变成了一个动态检查的项。
 ]
 
 #sol(4)[

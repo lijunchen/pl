@@ -1150,7 +1150,7 @@ $a$ 是输入，$tau$ 是输出，我们可以把它表示为 $Gamma^arrow.t tac
     $emptyset tack lambda f. f space (lambda x. x) dn tau -> tau_2$))
 ] <fig-bidir-ex>
 
-形式上，需要根据返回类型已知还是未知，对定型判断作不同的算法解读。我们可以把定型判断 $Gamma tack a : tau$ 拆分为两个判断：$Gamma tack a dn tau$ 用于检查 $a$ 可以赋予类型 $tau$，$Gamma tack a up tau$ 用于推断 $a$ 的类型 $tau$（或者带信息流地写作 $Gamma^arrow.t tack a^arrow.t dn tau^arrow.t$ 和 $Gamma^arrow.t tack a^arrow.t up tau^arrow.b$）。两个判断都由#ref(<fig-bidir>) 的规则递归定义：检查模式在需要时可以调用推断模式；反过来，标注可以把推断模式切换为检查模式。（作为特例，抽象上的类型标注可以启用推断模式。）
+形式上，需要根据返回类型已知还是未知，对定型判断作不同的算法解读。我们可以把定型判断 $Gamma tack a : tau$ 拆分为两个判断：$Gamma tack a dn tau$ 用于检查 $a$ 可以被赋予类型 $tau$，$Gamma tack a up tau$ 用于推断 $a$ 的类型 $tau$（或者带信息流地写作 $Gamma^arrow.t tack a^arrow.t dn tau^arrow.t$ 和 $Gamma^arrow.t tack a^arrow.t up tau^arrow.b$）。两个判断都由#ref(<fig-bidir>) 的规则递归定义：检查模式在需要时可以调用推断模式；反过来，标注可以把推断模式切换为检查模式。（作为特例，抽象上的类型标注可以启用推断模式。）
 
 #ref(<fig-bidir-ex>) 给出了一个双向推导的例子。类型 $tau$ 代表 $(tau_1 -> tau_1) -> tau_2$，环境 $Gamma$ 是 $f : tau$。#footnote[译注　按#ref(<fig-bidir>)，内层从推断转为检查的规则名为 I-C，最外层的 Abs-C 检查未标注形参的抽象。原图分别写作 C-I 和 $lambda f : tau$。]
 
