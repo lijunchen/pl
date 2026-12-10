@@ -1010,14 +1010,14 @@ $ lambda X_m kk * times K_0 . thin lambda x_m : T_0 times (pi_1 X_m) . thin {t_0
 #derivation(infer($Gamma_0 tack lambda z . z : int -> int$, name: [dm-Abs],
   infer($Gamma_0; z : int tack z : int$, name: [dm-Var])))
 
-事实上，这个类型推导中没有任何东西依赖于选择 $int$ 作为 $z$ 的类型。因此，我们完全可以改用一个类型变量 $X$。此外，在构成箭头类型 $X -> X$ 之后，我们可以使用 dm-Gen 对 $X$ 进行全称量化，因为 $X$ 不再出现在环境中。
+事实上，这个定型推导中没有任何东西依赖于选择 $int$ 作为 $z$ 的类型。因此，我们完全可以改用一个类型变量 $X$。此外，在构成箭头类型 $X -> X$ 之后，我们可以使用 dm-Gen 对 $X$ 进行全称量化，因为 $X$ 不再出现在环境中。
 
 #derivation(infer($Gamma_0 tack lambda z . z : forall X . X -> X$, name: [dm-Gen],
   infer($Gamma_0 tack lambda z . z : X -> X$, name: [dm-Abs],
     infer($Gamma_0; z : X tack z : X$, name: [dm-Var])),
   $X in.not ftv(Gamma_0)$))
 
-值得注意的是，虽然这个类型推导使用了一个任意的类型变量 $X$，最终的定型判断却没有自由的类型变量。因此它与 $X$ 的选择无关。在下文中，我们把上面的类型推导称为 $Delta_0$。
+值得注意的是，虽然这个定型推导使用了一个任意的类型变量 $X$，最终的定型判断却没有自由的类型变量。因此它与 $X$ 的选择无关。在下文中，我们把上面的定型推导称为 $Delta_0$。
 
 接下来，我们证明在初始环境 $Gamma_0$ 下，后继函数具有类型 $int -> int$。我们用 $Gamma_1$ 表示 $Gamma_0; z : int$，并隐式地使用 dm-Var。
 
@@ -1027,7 +1027,7 @@ $ lambda X_m kk * times K_0 . thin lambda x_m : T_0 times (pi_1 X_m) . thin {t_0
       $Gamma_1 tack pl : int -> int -> int$, $Gamma_1 tack z : int$),
     $Gamma_1 tack hk(1) : int$)))
 
-在下文中，我们把上面的类型推导称为 $Delta_1$。现在我们可以为第三个定型判断构建一个推导。我们用 $Gamma_2$ 表示 $Gamma_0; f : int -> int$。
+在下文中，我们把上面的定型推导称为 $Delta_1$。现在我们可以为第三个定型判断构建一个推导。我们用 $Gamma_2$ 表示 $Gamma_0; f : int -> int$。
 
 #derivation(infer($Gamma_0 tack lett(f, lambda z . z pl hk(1), f thin hk(2)) : int$, name: [dm-Let],
   $Delta_1$,
