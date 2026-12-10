@@ -30,7 +30,7 @@
 例如，类型为 $forall alpha. alpha -> sans("int")$ 的项能做什么？函数不能检查它的参数。因此，它必须总是返回同一个整数，也就是说，它必定是一个常函数。例如，它可以是 $lambda x. n$、$lambda x. (lambda y. y) space n$、$lambda x. (lambda y. n) space x$
 _等等_。它们有什么共同点？它们都 $beta eta$-等价于一个形如 $lambda x. n$ 的项。
 
-类型为 $forall alpha. alpha -> alpha$ 的项能做什么？它接收一个类型为 $alpha$ 的参数 $v$（译注　原文此处大写为 $V$，下文均作 $v$），必须返回一个类型为 $alpha$ 的值——但不能检查这个参数的内部结构。因此，它最终必须返回 $v$，_即_它的行为如同 $lambda x. x$——同样是在 $beta eta$ 等价的意义下。
+类型为 $forall alpha. alpha -> alpha$ 的项能做什么？它接收一个类型为 $alpha$ 的参数 $v$#footnote[译注　原文此处大写为 $V$，下文均作 $v$。]，必须返回一个类型为 $alpha$ 的值——但不能检查这个参数的内部结构。因此，它最终必须返回 $v$，_即_它的行为如同 $lambda x. x$——同样是在 $beta eta$ 等价的意义下。
 
 类型为 $forall alpha beta. alpha -> beta -> alpha$ 的项并没有太大不同，它额外接收一个类型为 $beta$ 的值 $w$，但 $v$ 和 $w$
 没有办法相互作用。所以这个函数也必须返回 $v$，_即_它的行为如同 $lambda x. lambda y. x$。
@@ -246,7 +246,7 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
 一元逻辑关系把类型解释为该类型闭值上的谓词（_即_集合）。二元逻辑关系把类型解释为该类型闭值上的二元关系，_即_该类型中相关值序对的集合。
 
 也就是说，$VV(tau)$ 是 $Val(tau) times Val(tau)$ 的子集，而 $VV(tau)$ 在逆归约下的闭包 $EE(tau)$ 是
-$Exp(tau) times Exp(tau)$ 的子集（译注　原文误作“$italic("Expressions") tau times Exp(tau)$”）。
+$Exp(tau) times Exp(tau)$ 的子集#footnote[译注　原文误作“$italic("Expressions") tau times Exp(tau)$”。]。
 
 #definition[
   _（闭项的逻辑等价）我们递归地定义类型 $tau$ 的值之间以及类型 $tau$ 的表达式之间的两个关系 $VV(tau)$ 和 $EE(tau)$：_
@@ -270,7 +270,7 @@ $
   and & (forall V_2, space M_2 ev V_2 ==> exists V_1, space M_1 ev V_1 and (V_1, V_2) in VV(tau))}
 $
 
-#[*注记*] 在 $VV(tau -> sigma)$ 中，所有值都是函数（译注　原文误作 $VV(sigma -> sigma)$）。因此，我们本可以_等价地_定义：
+#[*注记*] 在 $VV(tau -> sigma)$ 中，所有值都是函数#footnote[译注　原文误作 $VV(sigma -> sigma)$。]。因此，我们本可以_等价地_定义：
 $
   #r($VV(tau -> sigma)$) eq.delta \{((lambda x : tau. M_1), (lambda x : tau. M_2)) mid(|) & #gr($(lambda x : tau. M_1), (lambda x : tau. M_2) : tau -> sigma and$) \
   & forall (W_1, W_2) in VV(tau), \
@@ -282,7 +282,7 @@ $
 
 #[*归约下的封闭性*] 由定义以及归约的确定性可得：设 $M_1 ev N_1$ 且 $M_2 ev N_2$，并且 $(M_1, M_2) in EE(tau)$，_即_存在
 $(V_1, V_2) in VV(tau)$（*1*）使得 $M_i ev V_i$。由于归约是确定性的，必有 $M_i ev N_i ev V_i$。这与 (1) 一起蕴涵
-$(N_1, N_2) in EE(tau)$（译注　原文误作 $(N_1, M_2)$）。
+$(N_1, N_2) in EE(tau)$#footnote[译注　原文误作 $(N_1, M_2)$。]。
 
 #[*逆归约下的封闭性*] 由 $EE(tau)$ 的构造直接可得。
 
@@ -316,9 +316,7 @@ $(N_1, N_2) in EE(tau)$（译注　原文误作 $(N_1, M_2)$）。
   对于传递性，设 $V_1 scripts(approx)_(tau -> sigma) V_2$（*3*）且 $V_2 scripts(approx)_(tau -> sigma) V_3$（*4*）。为证明
   $V_1 scripts(approx)_(tau -> sigma) V_3$，我们设 $W_1 scripts(approx)_tau W_3$，并证明 $V_1 space W_1 scripts(tilde)_sigma V_3 space W_3$（*5*）。由 (3)，有 $V_1 space W_1 scripts(tilde)_sigma V_2 space W_3$（*6*）。由 $scripts(approx)_tau$ 的对称性和传递性，得到 $W_3 scripts(approx)_tau W_3$（*7*）。由 (4)，有 $V_2 space W_3 scripts(tilde)_sigma V_3 space W_3$（*8*）。于是 (5) 由对 (6) 和 (8) 应用 $scripts(tilde)_sigma$ 的传递性得出。
 
-  _注意：(7) 并没有使用尚未证明的自反性：它来自 $W_3$ 已知与 $W_1$ 相关这一事实。_
-
-  （译注　原文本证明中有若干笔误——$V_2 space M_1$ 应为 $V_2 space W_1$，由 (1) 所得应为 $V_1 space W_2 scripts(tilde)_sigma V_2 space W_1$，假设 $W_1 scripts(tilde)_tau W_3$ 应为 $W_1 scripts(approx)_tau W_3$，$scripts(tilde)_(tau_2)$ 应为 $scripts(tilde)_sigma$，最后的“(2)”应为“(5)”——译文已改正。）
+  _注意：(7) 并没有使用尚未证明的自反性：它来自 $W_3$ 已知与 $W_1$ 相关这一事实。_#footnote[译注　原文本证明中有若干笔误——$V_2 space M_1$ 应为 $V_2 space W_1$，由 (1) 所得应为 $V_1 space W_2 scripts(tilde)_sigma V_2 space W_1$，假设 $W_1 scripts(tilde)_tau W_3$ 应为 $W_1 scripts(approx)_tau W_3$，$scripts(tilde)_(tau_2)$ 应为 $scripts(tilde)_sigma$，最后的“(2)”应为“(5)”——译文已改正。]
 ]
 
 === 开项的逻辑等价 <gloss-bisubstitution>
@@ -384,7 +382,7 @@ $
 
   _规则 #rule-name("C-App")_：由前提、闭项逻辑等价关于应用的推论以及代换对应用可分配这一事实。#footnote[译注　原文此处标题误作“规则 #rule-name("C-App") 和 #rule-name("C-If")”（#rule-name("C-If") 在下一段单独证明），并将前提误称为“归纳假设”。]
 
-  我们必须证明 $Gamma tack M_1 space N_1 tilde M_2 space N_2 : sigma$（*3*）（译注　原文误作 $M_2 space M_2$）。设 $gamma$ 属于 $GG(Gamma)$。由前提
+  我们必须证明 $Gamma tack M_1 space N_1 tilde M_2 space N_2 : sigma$（*3*）#footnote[译注　原文误作 $M_2 space M_2$。]。设 $gamma$ 属于 $GG(Gamma)$。由前提
   $Gamma tack M_1 tilde M_2 : tau -> sigma$ 和 $Gamma tack N_1 tilde N_2 : tau$，有 $(gamma_1 M_1, gamma_2 M_2)$ 属于
   $EE(tau -> sigma)$，$(gamma_1 N_1, gamma_2 N_2)$ 属于 $EE(tau)$。因此
   $(gamma_1 M_1 space gamma_1 N_1, gamma_2 M_2 space gamma_2 N_2)$，_即_
@@ -392,7 +390,7 @@ $
 
   _规则 #rule-name("C-If")_：与应用的情形相似。\
   我们证明
-  $Gamma tack sans("if") M_1 sans("then") N_1 sans("else") N'_1 tilde sans("if") M_2 sans("then") N_2 sans("else") N'_2 : tau$。设 $gamma$ 属于 $GG(Gamma)$（译注　原文误作 $GG(gamma)$）。我们证明
+  $Gamma tack sans("if") M_1 sans("then") N_1 sans("else") N'_1 tilde sans("if") M_2 sans("then") N_2 sans("else") N'_2 : tau$。设 $gamma$ 属于 $GG(Gamma)$#footnote[译注　原文误作 $GG(gamma)$。]。我们证明
   $(gamma_1 (sans("if") M_1 sans("then") N_1 sans("else") N'_1), gamma_2 (sans("if") M_2 sans("then") N_2 sans("else") N'_2))$
   属于 $EE(tau)$（*1*）。
 
@@ -405,7 +403,7 @@ $
 
   _情形 $V$ 为 $ff$_：类似。
 
-  _规则 #rule-name("C-True")、#rule-name("C-False") 和 #rule-name("C-Var")_：是直接的。
+  _规则 #rule-name("C-True")、#rule-name("C-False") 和 #rule-name("C-Var")_：直接可得。
 ]
 
 #proof(name: "自反性")[
@@ -585,9 +583,7 @@ $
   $
     {(V_1, V_2) | forall rho_1, rho_2, forall S in cal(R)(rho_1, rho_2), (V_1 space rho_1, V_2 space rho_2) in EE(tau_0 theta)_(eta, beta |-> (rho_1, rho_2, S))}
   $
-  由于 $R$ 和 $S$ 是闭类型之间的关系，扩展 $alpha |-> (eta_1 sigma, eta_2 sigma, R)$ 与 $beta |-> (rho_1, rho_2, S)$ 可交换。因此，由归纳假设，我们可以把 $EE(tau_0 theta)_(eta, beta |-> (rho_1, rho_2, S))$ 替换为 $EE(tau_0)_(eta^alpha, beta |-> (rho_1, rho_2, S))$，这就给出了右侧的定义。
-
-  （译注　原文本情形中多处把 $beta$ 写作 $alpha$，并把扩展写作 $alpha |-> (tau_1, tau_2, R)$、$EE(sigma theta, beta)_eta$；此外，原文还把 $R$ 写作 $R(alpha)$。译文已按引理统一这些记号，并为函数类型和全称类型的组成部分另取了变量名。）
+  由于 $R$ 和 $S$ 是闭类型之间的关系，扩展 $alpha |-> (eta_1 sigma, eta_2 sigma, R)$ 与 $beta |-> (rho_1, rho_2, S)$ 可交换。因此，由归纳假设，我们可以把 $EE(tau_0 theta)_(eta, beta |-> (rho_1, rho_2, S))$ 替换为 $EE(tau_0)_(eta^alpha, beta |-> (rho_1, rho_2, S))$，这就给出了右侧的定义。#footnote[译注　原文本情形中多处把 $beta$ 写作 $alpha$，并把扩展写作 $alpha |-> (tau_1, tau_2, R)$、$EE(sigma theta, beta)_eta$；此外，原文还把 $R$ 写作 $R(alpha)$。译文已按引理统一这些记号，并为函数类型和全称类型的组成部分另取了变量名。]
 ]
 
 #theorem(name: "自反性，也称基本引理")[\
@@ -614,7 +610,7 @@ $
   我们分别证明每条规则。在每种情形中，类型条件都可以照搬相应的定型规则直接得出。
 
   _规则 #rule-name("C-Tabs")_：设 $Delta, alpha; Gamma tack M_1 tilde M_2 : tau$（*1*）。我们证明
-  $Delta; Gamma tack Lambda alpha. M_1 tilde Lambda alpha. M_2 : forall alpha. tau$（译注　原文误作 $Lambda alpha. N tilde Lambda alpha. N$）。
+  $Delta; Gamma tack Lambda alpha. M_1 tilde Lambda alpha. M_2 : forall alpha. tau$#footnote[译注　原文误作 $Lambda alpha. N tilde Lambda alpha. N$。]。
 
   设 $eta in DD(Delta)$ 且 $gamma in GG(Gamma)_eta$。我们证明
   $(eta_1 (gamma_1 (Lambda alpha. M_1)), eta_2 (gamma_2 (Lambda alpha. M_2))) in EE(forall alpha. tau)_eta$，_即_对任意两个 ground types
@@ -625,7 +621,7 @@ $
   $eta_i ((Lambda alpha. gamma_i M_i) space rho_i)$，它归约到 $eta_i (gamma_i (M_i [alpha |-> rho_i]))$，_即_
   $eta'_i (gamma_i (M_i))$，其中 $eta'$ 是 $eta, alpha |-> (rho_1, rho_2, R)$。
 
-  由于 $eta' in DD(Delta, alpha)$（译注　原文此处把类型扩展写在代换 $gamma$ 上，并误作 $eta_1$、$gamma'_i in DD(Delta, alpha)$；这里扩展的是类型环境 $eta$，新鲜性也针对类型变量），对 (1) 应用归纳假设，我们有
+  由于 $eta' in DD(Delta, alpha)$#footnote[译注　原文此处把类型扩展写在代换 $gamma$ 上，并误作 $eta_1$、$gamma'_i in DD(Delta, alpha)$；这里扩展的是类型环境 $eta$，新鲜性也针对类型变量。]，对 (1) 应用归纳假设，我们有
   $(eta'_1 (gamma_1 (M_1)), eta'_2 (gamma_2 (M_2))) in EE(tau)_(eta, alpha |-> (rho_1, rho_2, R))$，由此通过逆归约下的封闭性得出 (2)。
 
   _规则 #rule-name("C-Tapp")_：设 $Delta; Gamma tack M_1 tilde M_2 : forall alpha. tau$（*1*）且 $Delta tack sigma$。我们证明
@@ -664,9 +660,7 @@ $
 
   _情形 $tau$ 为 $sigma' -> sigma$_：设 $(V_1, V_2)$ 属于 $VV(sigma')_eta^♯$（*5*）。只需证明 $(N_1 space V_1, M_2 space V_2)$
   属于 $EE(sigma)_eta^♯$（*6*）。由 (1)，有 $(M_1 space V_1, M_2 space V_2)$ 属于 $EE(sigma)_eta^♯$。对 (2) 应用同余性，有
-  $N_1 space V_1 scripts(tilde.equiv)_(eta_1 (sigma)) M_1 space V_1$。于是 (6) 由归纳假设得出，因为在 $EE(sigma)_eta^♯$ 中可以作观察等价替换。
-
-  （译注　原文本证明的全称情形要证的 (4) 误写为 $(M_1 space rho_1, M_2 space rho_2)$、并混用 $eta_alpha$ 与 $eta^alpha$；箭头情形把 $(V_1, V_2)$ 的所属误作 $EE(sigma')$、把 (1) 的结论误作 $EE(sigma')$。译文已改正。）
+  $N_1 space V_1 scripts(tilde.equiv)_(eta_1 (sigma)) M_1 space V_1$。于是 (6) 由归纳假设得出，因为在 $EE(sigma)_eta^♯$ 中可以作观察等价替换。#footnote[译注　原文本证明的全称情形要证的 (4) 误写为 $(M_1 space rho_1, M_2 space rho_2)$、并混用 $eta_alpha$ 与 $eta^alpha$；箭头情形把 $(V_1, V_2)$ 的所属误作 $EE(sigma')$、把 (1) 的结论误作 $EE(sigma')$。译文已改正。]
 ]
 
 #corollary[
@@ -764,7 +758,7 @@ $scripts(tilde.equiv)_(tau theta)$——假定可容许性。
   #set par(first-line-indent: 0pt)
   #underline[解答]：由_外延性_，只需证明对 $i = 1$ 或 $i = 2$ 之一，对任意闭类型 $rho$ 以及 $V_1, V_2 : rho$，有
   $M space rho space V_1 space V_2 scripts(tilde.equiv)_rho W_i space rho space V_1 space V_2$，或者由逆归约下的封闭性，只需证明
-  $M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_i$（*1*）（译注　原文误作 $scripts(tilde.equiv)_sigma$），因为 $W_i space rho space V_1 space V_2$ 归约到 $V_i$。
+  $M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_i$（*1*）#footnote[译注　原文误作 $scripts(tilde.equiv)_sigma$。]，因为 $W_i space rho space V_1 space V_2$ 归约到 $V_i$。
 
   固定 $rho$ 和 $V_1, V_2 : rho$。考虑 $cal(R)(tB, rho)$ 中等于 ${(tt, V_1), (ff, V_2)}$ 的 $R$，令 $eta$ 为 $alpha |-> (tB, rho, R)$。由于 $R(tt, V_1)$，有 $(tt, V_1) in VV(alpha)_eta$，类似地 $(ff, V_2) in VV(alpha)_eta$。由参数性，有 $(M, M) in EE(sigma)$。因此，$(M space tB space tt space ff, M space rho space V_1 space V_2) in EE(alpha)_eta$，这意味着
   $(M space tB space tt space ff, M space rho space V_1 space V_2)$ 归约到 $R$ 中的一对值，_即_ $(tt, V_1)$ 或 $(ff, V_2)$ 之一，这蕴涵：
@@ -815,7 +809,7 @@ $scripts(tilde.equiv)_(tau theta)$——假定可容许性。
     forall rho, space forall V_1 in Val(rho -> rho), space forall V_2 in Val(rho), space exists n in NN, space
     M space nat space tS space tZ scripts(tilde.equiv)_nat tS^n space tZ and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1^n space V_2
   $
-  由于 $M space nat space tS space tZ$ 与 $rho$、$V_1$、$V_2$ 的选择无关（译注　原文误作“与 $n$ 无关”），并且所有 $tS^n space tZ$ 都属于不同的观察等价类（这很容易证明，_例如_把它应用于后继函数和原始整数 0），$n$ 也与 $rho$、$V_1$ 和 $V_2$ 的选择无关。因此，我们有：
+  由于 $M space nat space tS space tZ$ 与 $rho$、$V_1$、$V_2$ 的选择无关#footnote[译注　原文误作“与 $n$ 无关”。]，并且所有 $tS^n space tZ$ 都属于不同的观察等价类（这很容易证明，_例如_把它应用于后继函数和原始整数 0），$n$ 也与 $rho$、$V_1$ 和 $V_2$ 的选择无关。因此，我们有：
   $
     exists n in NN, space forall rho, space forall V_1 in Val(rho -> rho), space forall V_2 in Val(rho), space
     M space nat space tS space tZ scripts(tilde.equiv)_nat tS^n space tZ and M space rho space V_1 space V_2 scripts(tilde.equiv)_rho V_1^n space V_2
@@ -884,7 +878,7 @@ $map space rho_1 space rho_2 space g space W_1 ev W_2$ 的序对 $(W_1, W_2)$ �
 
 事实上，$VV(List alpha)_eta$ 中的一对 $(W_1, W_2)$ 对某个 $n$ 具有形式 $([V_1^1; dots V_1^n], [V_2^1; dots V_2^n])$，其中所有序对
 $(V_1^k, V_2^k)$ 都属于 $VV(alpha)_eta$，即 $chevron.l g chevron.r$，因此 $g space V_1^k ev V_2^k$。所以
-$[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rho_1 space rho_2 space g space W_1 ev W_2$。（译注　原文上一段把序对写作 $(V_1, V_2)$，本段把 $VV(alpha)_eta$ 写作 $VV(tau)_eta$、把 $chevron.l g chevron.r$ 误作 $angle g$，并漏写了 $map$ 的参数 $g$ 和上标 $k$，译文已改正。）
+$[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rho_1 space rho_2 space g space W_1 ev W_2$。#footnote[译注　原文上一段把序对写作 $(V_1, V_2)$，本段把 $VV(alpha)_eta$ 写作 $VV(tau)_eta$、把 $chevron.l g chevron.r$ 误作 $angle g$，并漏写了 $map$ 的参数 $g$ 和上标 $k$，译文已改正。]
 
 #exercise(name: "sort")[
   设 $sort : forall alpha. (alpha -> alpha -> tB) -> List alpha -> List alpha$ *(1)*。证明对于所有具有 ground type
@@ -910,7 +904,7 @@ $[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rh
   $cmp_1 space V_1 space W_1 tilde.equiv cmp_2 space V_2 space W_2$。由于是在类型 #sf[B] 上，观察等价与逻辑等价一致，从而证明了
   $(cmp_1 space V_1 space W_1, cmp_2 space V_2 space W_2) in EE(tB)_eta$，符合预期。
 
-  因此，(5) 成立；鉴于 $VV(List alpha)_eta$（译注　原文误作 $VV(alpha)_eta$）等于 $chevron.l map space #gr($rho_1 space rho_2$) space g chevron.r$，它读作
+  因此，(5) 成立；鉴于 $VV(List alpha)_eta$#footnote[译注　原文误作 $VV(alpha)_eta$。]等于 $chevron.l map space #gr($rho_1 space rho_2$) space g chevron.r$，它读作
   $
     forall V_1 : List rho_1, V_2 : List rho_2, \
     map space #gr($rho_1 space rho_2$) space g space V_1 ev V_2 ==> exists W_1, W_2,
@@ -987,7 +981,7 @@ $ VV(mu alpha. tau)_eta = VV([alpha |-> mu alpha. tau] tau)_eta $
 
 我们使用以自然数（“燃料”）为索引的递减关系序列，每展开一次递归类型就消耗一份燃料。
 
-#[*Step-indexing 初步*] 我们定义一个以自然数 $k in NN$ 为索引的序列 $cal(V)_k sem(tau)_eta$，它在至多 $k$ 步归约的意义下关联类型为 $tau$ 的值（译注　原文此处的索引写作 $n$，与定义中的 $k$ 不一致）。
+#[*Step-indexing 初步*] 我们定义一个以自然数 $k in NN$ 为索引的序列 $cal(V)_k sem(tau)_eta$，它在至多 $k$ 步归约的意义下关联类型为 $tau$ 的值#footnote[译注　原文此处的索引写作 $n$，与定义中的 $k$ 不一致。]。
 $
   #r($cal(V)_k sem(tB)_eta$) & = {(tt, tt), (ff, ff)} \
   #r($cal(V)_k sem(tau -> sigma)_eta$) & = {(V_1, V_2) | forall j < k, forall (W_1, W_2) in cal(V)_j sem(tau)_eta, \
@@ -1032,7 +1026,7 @@ $
   符合预期。
 
   然后我们需要证明 $delta_exists$ 满足进展性，_即_ $sans("unpack")_(exists alpha. tau)$ 的良类型完全应用总是可以归约。设
-  $Gamma tack sans("unpack")_(exists alpha. tau) space V : tau_0$。由定型的反演，必有 $Gamma tack V : exists alpha. tau$。由分类引理（需要扩展并重新检查），$V$ 必定是一个存在值，_即_具有形式 $sans("pack")_(exists alpha. tau_1) space tau' space V_0$（译注　原文将见证类型也写作 $tau_0$，与前面的结果类型重名）。因此，$sans("unpack")_(exists alpha. tau) space V$ 由 $delta_exists$ 归约。
+  $Gamma tack sans("unpack")_(exists alpha. tau) space V : tau_0$。由定型的反演，必有 $Gamma tack V : exists alpha. tau$。由分类引理（需要扩展并重新检查），$V$ 必定是一个存在值，_即_具有形式 $sans("pack")_(exists alpha. tau_1) space tau' space V_0$#footnote[译注　原文将见证类型也写作 $tau_0$，与前面的结果类型重名。]。因此，$sans("unpack")_(exists alpha. tau) space V$ 由 $delta_exists$ 归约。
 ]
 
 #solution(id: "exists-delta-strict")[
