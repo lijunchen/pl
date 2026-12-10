@@ -20,7 +20,7 @@
 
 ↛　未附解答的习题　#link(<atapl-preface>)[前言]
 
-A-正规形（A-normal form）　#link(<atapl-7-4>)[§7.4]
+A 正规形式（A-normal form）　#link(<atapl-7-4>)[§7.4]
 
 缩写（abbreviations），见类型定义
 
@@ -304,7 +304,7 @@ ECC，见扩展构造演算
 
 一等模块（first-class modules），见模块
 
-基础性携带证明的代码（FPCC）（foundational proof-carrying code (FPCC)），见携带证明的代码
+基础携带证明的代码（FPCC）（foundational proof-carrying code (FPCC)），见携带证明的代码
 
 帧（frame）
 
@@ -520,7 +520,7 @@ monad（monad）　#link(<atapl-3-3>)[§3.3]
 
 非结构子类型（nonstructural subtyping）　#link(<atapl-10-2>)[§10.2]
 
-等价性检查的“规范化再比较”算法（normalize-and-compare algorithm for equivalence checking）　#link(<atapl-6-2>)[§6.2]
+等价性检查的“正规化后比较”算法（normalize-and-compare algorithm for equivalence checking）　#link(<atapl-6-2>)[§6.2]
 
 NuPrl　#link(<atapl-2-3>)[§2.3]
 
@@ -670,7 +670,7 @@ Prolog　#link(<atapl-3-2>)[§3.2]、#link(<atapl-3-7>)[§3.7]、#link(<atapl-3-
 
 #h(1em)用隐式 LF 高效地表示证明　#link(<atapl-5-5>)[§5.5]–#link(<atapl-5-6>)[§5.6]
 
-#h(1em)基础性的　#link(<atapl-4-3>)[§4.3]、#link(<atapl-4-8>)[§4.8]、#link(<atapl-5-1>)[§5.1]
+#h(1em)基础的　#link(<atapl-4-3>)[§4.3]、#link(<atapl-4-8>)[§4.8]、#link(<atapl-5-1>)[§5.1]
 
 #h(1em)保证隐私　#link(<atapl-5-7>)[§5.7]
 
