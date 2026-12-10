@@ -304,7 +304,7 @@
 })
 
 // ---------------------------------------------------------------------------
-// 图 B.3（原书 p. 780）：CFG 的表格式表示（面板 (a)、(b)）
+// 图 B.3（原书 p. 780）：CFG 的表格式表示（(a)、(b)）
 // ---------------------------------------------------------------------------
 #let app-b-fig-B-3-a = diagram(140, 100, width: 66%, {
   let r = 12
@@ -510,10 +510,10 @@
   poly-arrow(((x0 + w / 2, y8), (138, y8), (138, ys1), (sx, ys1)), pen: 0.6pt)
 
   dot(x0 + w / 2, y6)
-  poly-arrow(((x0 + w / 2, y6), (126, y6), (126, ys2), (sx, ys2)), pen: 0.6pt)
+  poly-arrow(((x0 + w / 2, y6), (130, y6), (130, ys0), (sx, ys0)), pen: 0.6pt)
 
   dot(x0 + w / 2, y0m)
-  arrow((x0 + w / 2, y0m), (sx, ys0), pen: 0.6pt, size: 3.5)
+  poly-arrow(((x0 + w / 2, y0m), (122, y0m), (122, ys2), (sx, ys2)), pen: 0.6pt)
 
   // 左侧 h(c) -> 指向槽位 0 的编号（避免箭头穿过数字 0）
   label(28, 96, text(size: 8.2pt)[$h(sans("c"))$])
@@ -588,12 +588,12 @@
   poly-arrow(((lx + lw / 2, lcy(5)), (102, lcy(5)), (102, lcy(1)), (132, lcy(1))), pen: 0.6pt)
   poly-arrow(((lx + lw / 2, lcy(2)), (94, lcy(2)), (94, lcy(3)), (132, lcy(3))), pen: 0.6pt)
 
-  // 顶部二级索引散列表（9 格，每格宽 20pt，居中对齐向量 1）
+  // 顶部二级索引散列表（8 格，每格宽 20pt，居中对齐向量 1）
   let tx = 140
   let tw = 20
   let ty = 30
   let th = 16
-  for i in range(9) {
+  for i in range(8) {
     at(tx + i * tw, ty, rect(width: tw * 1pt, height: th * 1pt, fill: white, stroke: 0.65pt))
   }
 

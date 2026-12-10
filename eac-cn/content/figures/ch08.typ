@@ -959,6 +959,7 @@
   arrow((fx + 35, fy + 22.5), (fx + 24, fy + 34.5), pen: 0.6pt, size: 3.2)
   arrow((fx + 28, fy + 45.5), (fx + 44, fy + 58.5), pen: 0.6pt, size: 3.2)
   arrow((fx + 38, fy + 93.5), (fx + 30, fy + 104.5), pen: 0.6pt, size: 3.2)
+  arrow((fx + 20, fy + 45.5), (fx + 25, fy + 104.5), pen: 0.6pt, size: 3.2)
   arrow((fx + 30, fy + 115.5), (fx + 30, fy + fh), pen: 0.6pt, size: 3.2)
 
   // fie 的 to foe 与 return
@@ -1025,10 +1026,18 @@
   _ch08-p4-rounded-poly((
     (bx + 36, by + 227.5),
     (bx + 36, by + 234),
-    (bx + 7, by + 234),
-    (bx + 7, by + 40),
+    (bx + 5, by + 234),
+    (bx + 5, by + 40),
     (bx + 18, by + 40),
   ), r: 5, pen: 0.6pt, head-size: 3.2)
+  // bb2 -> bb5（循环出口，从内联 foe 左侧绕下）
+  _ch08-p4-rounded-poly((
+    (bx + 22, by + 45.5),
+    (bx + 22, by + 56),
+    (bx + 9.5, by + 56),
+    (bx + 9.5, by + 247),
+    (bx + 24, by + 247),
+  ), r: 4, pen: 0.6pt, head-size: 3.2)
 
   label(346, 304, _ch08-p4-zh("(b) 将 foe 内联到 fie 之后"))
 })
@@ -1356,6 +1365,14 @@
   arrow((110, 190), (138, 242), pen: 0.65pt, size: 3.6)
   arrow((186, 230), (168, 242), pen: 0.65pt, size: 3.6)
   arrow((138, 270), (120, 284), pen: 0.65pt, size: 3.6)
+
+  // B_6 -> B_5 绕过 B_7 左侧的边
+  _ch08-p4-rounded-poly((
+    (180, 190),
+    (180, 196),
+    (145, 196),
+    (145, 242),
+  ), r: 5, pen: 0.65pt, head-size: 3.6)
 
   // B_1 -> B_2 左侧绕行边
   _ch08-p4-rounded-poly((
