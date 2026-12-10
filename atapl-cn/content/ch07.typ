@@ -655,10 +655,10 @@ $ chevron.l S, t_1 chevron.r term & "当且仅当" chevron.l S, t chevron.r term
 对于可容许性，我们应用展开定理。设对所有 $n = 0, 1, ...$，$(sb(x, F_n) t, sb(x, F'_n) t') in r$ 成立。那么对任何 $(S, S') in r^s$，我们有
 
 $ chevron.l S, sb(x, F) t chevron.r term & "当且仅当对某个" n", " chevron.l S, sb(x, F_n) t chevron.r term && quad ("由定理 7.4.4") \
-  & "当且仅当对某个" n", " chevron.l S', sb(x, F'_n) t' chevron.r term && quad ("因为" (S, S') in r^s "且" (sb(x, F_n) t, sb(x, F'_n) t') in r) \
-  & "当且仅当" chevron.l S', sb(x, F') t' chevron.r term && quad ("再次由定理 7.4.4") $
+  & "当且仅当对某个" n", " chevron.l S', sb(x, F'_n) t' chevron.r term && quad ("因为" (S, S') in r^s \
+  & && quad thick "且" (sb(x, F_n) t, sb(x, F'_n) t') in r) \
+  & "当且仅当" chevron.l S', sb(x, F') t' chevron.r term && quad ("再次由定理 7.4.4") #box[#footnote[原书最后一行左边误作 $chevron.l S, sb(x, F') t' chevron.r term$。——译者注]] $
 
-#footnote[原书最后一行左边误作 $chevron.l S, sb(x, F') t' chevron.r term$。——译者注]
 因此 $(sb(x, F) t, sb(x, F') t') in (r^s)^t$；而 $r^(s t) = r$。□
 
 *7.6.9　定义〔类型在项关系上的作用〕*　类型在项关系上的作用具有如下形式：若 $T(overline(X))$ 是一个自由类型变量都在列表 $overline(X) = X_1, ..., X_n$ 之中的类型，那么给定相应的项关系列表 $r_1 in TRel(T_1, T'_1), ..., r_n in TRel(T_n, T'_n)$，我们定义一个项关系 $T[rv] in TRel(sb(overline(X), overline(T)) T, sb(overline(X), overline(T')) T)$。定义对 $T$ 的结构归纳地进行如下。
@@ -1026,7 +1026,8 @@ $ P[r]^v & eq.def ((X -> Bool) -> Bool)[r]^v \
 
 由于 $r^v = emptyset$，我们有 $funr(r^v, "Id"_Bool^(s t)) = Val(N -> Bool) times Val(Bool -> Bool)$；并且由定理 7.6.25 我们知道 $"Id"_Bool^(s t)$ 是关系 ${(t, t') | emptyset tack t cx t' : Bool}$。因此
 
-$ P[r]^v = {(v, v') | emptyset tack v thin v_1 cx v' thin v'_1 : Bool "对所有" v_1 in Val(N -> Bool) "和" v'_1 in Val(Bool -> Bool) "成立"} $
+$ P[r]^v = {(v, v') | & emptyset tack v thin v_1 cx v' thin v'_1 : Bool \
+  & "对所有" v_1 in Val(N -> Bool) "和" v'_1 in Val(Bool -> Bool) "成立"} $
 
 然而，如果取 $v_1$ 和 $v'_1$ 为值
 

@@ -114,7 +114,8 @@ $phi$ 是行变量；$partial tau$ 描述每个标签的类型都是 $tau$ 的�
 
 事实上，行还受到种类的进一步约束，使得同一个标签不能在一行中重复出现，并且单个行变量 $phi$ 的所有出现都表示同一个标签集：除了普通类型的种类 $kT$ 之外，我们还引入种类 $kR space L$，其中 $L subset cal(L)$ 是该行_不应_定义的（有限）标签集。
 $
-  (->) : kT -> kT -> kT quad quad row(\_) : kR space emptyset -> kT quad quad partial : kT -> kR space L quad quad (ell : \_; \_) : kT -> kR space ({ell} union.plus L) -> kR space L quad quad phi_L : kR space L
+  (->) : kT -> kT -> kT quad quad row(\_) : kR space emptyset -> kT quad quad partial : kT -> kR space L \
+  (ell : \_; \_) : kT -> kR space ({ell} union.plus L) -> kR space L quad quad phi_L : kR space L
 $
 注意，$(ell : \_; \_)_(ell in cal(L))$ 是一族可数多个常量，而符号 $partial$ 和 $(ell : \_; \_)_(ell in cal(L))$ 具有多个种类（$L$ 是标签的任意有限子集）。
 
@@ -145,8 +146,8 @@ $
 我们用如下常量扩展表达式：
 $
   partial : forall alpha. alpha -> row(partial alpha) quad quad
-  row(ell = \_; \_) : forall alpha. forall beta. forall phi. alpha -> row(ell : beta; phi) -> row(ell : alpha; phi) quad quad
-  \_ slash ell : forall alpha. forall phi. row(ell : alpha; phi) -> alpha
+  \_ slash ell : forall alpha. forall phi. row(ell : alpha; phi) -> alpha \
+  row(ell = \_; \_) : forall alpha. forall beta. forall phi. alpha -> row(ell : beta; phi) -> row(ell : alpha; phi)
 $
 我们把 $row(ell_1 = M_1; row(ell_2 = M_2; M))$ 写作 $row(ell_1 = M_1; ell_2 = M_2; M)$。（仅）在例子中，我们假定还有其他常量，例如整数、布尔值和条件表达式。
 

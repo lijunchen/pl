@@ -114,7 +114,7 @@
 //   #rule(name: "App", $prem_1$, $prem_2$, $concl$)
 // Premises may themselves be rules (derivation trees).
 
-#let rule-name(n) = text(font: ("New Computer Modern", "SimSun"), size: 0.7em, fill: luma(90), smallcaps(n))
+#let rule-name(n) = text(font: ("New Computer Modern", "New Computer Modern Math", "SimSun"), size: 0.7em, fill: luma(90), smallcaps(n))
 #let web-drawing(body) = context {
   if target() == "html" { html.elem("span", attrs: (class: "mpri-drawing"), html.frame(body)) } else { body }
 }
@@ -137,14 +137,9 @@
         line(length: w, stroke: 0.45pt),
         box(width: w, align(center, concl)))
     }
+    // 规则名如原书（mathpartir）置于规则左上方。
     if name == none { body } else {
-      if top == none {
-        stack(dir: ttb, spacing: 0.3em, align(left, rule-name(name)), body)
-      } else {
-        grid(columns: 2, column-gutter: 0.3em, align: (right + bottom, bottom),
-          stack(dir: ttb, rule-name(name), v(measure(concl).height + 0.2em)),
-          body)
-      }
+      stack(dir: ttb, spacing: 0.25em, align(left, rule-name(name)), body)
     }
   }))
 }
@@ -239,11 +234,16 @@
 #let sch(x) = $lr(⦇ #x ⦈)$
 
 // LaTeX 原书中的括号除非显式放大，否则保持常规大小；Typst 会按内容自动放大配对括号，
-// 连下标、撇号、上划线也会让括号略微变大。内容不高于常规括号时，取消这种自动放大。
+// 连下标、撇号、上划线、向量箭头也会让括号略微变大。内容不明显高于常规括号时，取消这种自动放大。
 #let natural-delims(it) = context {
-  if it.has("size") { return it }
+  // 显式给定大小的（如 lr(size: 120%, …)）保持不变。
+  if it.size != 100% { return it }
+  // lr(⟦ … ⟧) 内部的配对括号本身又成一层 lr。
+  if it.body.func() == math.lr { return it.body }
   let ch = if it.body.has("children") { it.body.children } else { () }
   if ch.len() < 3 { return it }
   let inner = ch.slice(1, -1).join()
-  if measure($display(#inner)$).height <= measure($($).height * 1.02 { ch.join() } else { it }
+  // 按墨迹上下界量高：常规括号约 1em，行间分数约 1.8em，求和号约 2em。
+  let ink = { set text(top-edge: "bounds", bottom-edge: "bounds"); $display(#inner)$ }
+  if measure(ink).height <= 1.45em.to-absolute() { ch.join() } else { it }
 }

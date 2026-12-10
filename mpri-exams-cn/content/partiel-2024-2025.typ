@@ -282,16 +282,13 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 我们引入单例类型和并类型，是为了不引入逻辑关系就得到参数性结果。但如果我们想要真正好的、不带额外假设的参数性结果，就需要证明正规化，而这样做的最简单的方法又是通过逻辑关系。
 
 我们回顾一下我们为 System F 使用过的一元逻辑关系的一个定义：
-#grid(columns: 2, column-gutter: 2em,
-  $
+$
     sem(alpha)_V (eta) & := eta(alpha) \
     sem(tau_1 -> tau_2)_V (eta) & := {lambda x. t | forall v in sem(tau_1)_V (eta), space ((lambda x. t) space v) in sem(tau_2)_E (eta)} \
-    sem(forall alpha. tau)_V (eta) & := {v | forall tau', forall P subset "Values"(tau'), v in sem(tau)_V (eta, alpha |-> P)}
-  $,
-  $
+    sem(forall alpha. tau)_V (eta) & := {v | forall tau', forall P subset "Values"(tau'), v in sem(tau)_V (eta, alpha |-> P)} \
     sem(tau)_E (eta) & := {t | t rds v and v in sem(tau)_V (eta)} \
     sem(Gamma tack tau) & := {t | forall gamma in sem(Gamma), space t[gamma] in sem(tau[gamma])_E (emptyset)}
-  $)
+$
 
 *定理 5.2.9（System F 的基本引理）*　若在 System F（不带单例类型和并类型）中 $Gamma tack t : tau$，则 $t in sem(Gamma tack tau)$。
 
