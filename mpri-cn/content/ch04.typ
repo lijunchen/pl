@@ -663,7 +663,7 @@ $italic("ch")_3 space italic("id")$ 例子也同样适用。
 
 这里，表达式 $M$ 的一个 typing 是使 $Gamma tack M : tau$ 成立的一对 $(Gamma, tau)$。理想情况下，一个类型系统应当满足_主定型性质_（Wells, 2002）：
 #block(inset: (left: 2em, right: 2em))[
-  _每个良类型的项 $M$ 都有一个主定型，其实例恰好是 $M$ 的所有 typings。_
+  _每个良类型的项 $M$ 都有一个主定型，其实例恰好是 $M$ 的所有 typing。_
 ]
 这一性质是否成立取决于_实例_的定义。实例关系越宽松，就越有希望拥有主定型。
 

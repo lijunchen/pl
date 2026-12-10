@@ -221,7 +221,7 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
 #proof[
   _一致性_：按定义，使用空上下文。
 
-  _同余性_：由上下文的组合性。
+  _同余性_：由上下文的组合性得出。
 
   _最粗性_：设 $equiv$ 是一个一致的同余。设 $Gamma tack M equiv N : tau$ 成立（1）。要证 $Gamma tack M tilde.equiv N : tau$。\
   设 $cal(C) : (Gamma triangle.r tau) ~> (emptyset triangle.r tB)$（2）。我们必须证明 $cal(C)[M] tilde.eq cal(C)[N]$。\
@@ -324,7 +324,7 @@ $(N_1, N_2) in EE(tau)$#footnote[译注　原文误作 $(N_1, M_2)$。]。
 当 $Gamma tack M_1, M_2 : tau$ 时，我们希望定义一个判断 $Gamma tack M_1 tilde M_2 : tau$，表示开项 $M_1$ 和 $M_2$ 在类型
 $tau$ 上等价。
 
-解决办法是用相关值的序对来解释 $dom(Gamma)$ 中的程序变量，并把定型上下文 $Gamma$ 解释为一组 bisubstitutions。每个 $gamma$ 把类型指派 $x : tau$ 中的变量映射为类型 $tau$ 上的一对相关值：
+解决办法是用相关值的序对来解释 $dom(Gamma)$ 中的程序变量，并把定型上下文 $Gamma$ 解释为一组 bisubstitution。每个 $gamma$ 把类型指派 $x : tau$ 中的变量映射为类型 $tau$ 上的一对相关值：
 $
   #r($GG(emptyset)$) & eq.delta {emptyset} \
   #r($GG(Gamma, x : tau)$) & eq.delta {gamma, x |-> (V_1, V_2) | gamma in GG(Gamma) and (V_1, V_2) in VV(tau)}
@@ -380,7 +380,7 @@ $
   $(gamma'_1 M_1, gamma'_2 M_2)$ 属于 $EE(sigma)$，这证明了 (2)，因为 $EE(sigma)$ 在逆归约下封闭，而且
   $gamma_i (lambda x : tau. M_i) space V_i = (lambda x : tau. gamma_i (M_i)) space V_i ev (gamma_i M_i)[x |-> V_i] = gamma'_i M_i$。#footnote[译注　原文作 $gamma_i (lambda x : tau. M_i) space V_i = lambda x : tau. gamma_i (M_i) space V_i ev gamma_i M_i [x |-> V_i] = gamma'_i M_i$，未加括号；译文补上括号，以标明应用与代换的作用范围。]
 
-  _规则 #rule-name("C-App")_：由前提、闭项逻辑等价关于应用的推论以及代换对应用可分配这一事实。#footnote[译注　原文此处标题误作“规则 #rule-name("C-App") 和 #rule-name("C-If")”（#rule-name("C-If") 在下一段单独证明），并将前提误称为“归纳假设”。]
+  _规则 #rule-name("C-App")_：由前提、闭项逻辑等价关于应用的推论，以及代换对应用可分配这一事实得出。#footnote[译注　原文此处标题误作“规则 #rule-name("C-App") 和 #rule-name("C-If")”（#rule-name("C-If") 在下一段单独证明），并将前提误称为“归纳假设”。]
 
   我们必须证明 $Gamma tack M_1 space N_1 tilde M_2 space N_2 : sigma$（*3*）#footnote[译注　原文误作 $M_2 space M_2$。]。设 $gamma$ 属于 $GG(Gamma)$。由前提
   $Gamma tack M_1 tilde M_2 : tau -> sigma$ 和 $Gamma tack N_1 tilde N_2 : tau$，有 $(gamma_1 M_1, gamma_2 M_2)$ 属于
@@ -415,9 +415,9 @@ $
 
   _情形 $M$ 为条件式_：对条件和两个分支使用归纳假设，再应用规则 #rule-name("C-If")。#footnote[译注　原文未列出此情形。]
 
-  _情形 $M$ 为 $M' space N$_：由定型规则 #rule-name("App") 的反演、归纳假设以及规则 #rule-name("C-App")。
+  _情形 $M$ 为 $M' space N$_：由定型规则 #rule-name("App") 的反演、归纳假设以及规则 #rule-name("C-App") 即得。
 
-  _情形 $M$ 为 $lambda x : tau. N$_：由定型规则 #rule-name("Abs") 的反演、归纳假设以及规则 #rule-name("C-Abs")。#footnote[译注　原文在此复用了待证判断 $Gamma tack M : tau$ 中的类型元变量 $tau$ 作为形参类型；为避免重名，此处应写作 $lambda x : tau_1. N$（此时 $tau = tau_1 -> tau_2$）。]
+  _情形 $M$ 为 $lambda x : tau. N$_：由定型规则 #rule-name("Abs") 的反演、归纳假设以及规则 #rule-name("C-Abs") 即得。#footnote[译注　原文在此复用了待证判断 $Gamma tack M : tau$ 中的类型元变量 $tau$ 作为形参类型；为避免重名，此处应写作 $lambda x : tau_1. N$（此时 $tau = tau_1 -> tau_2$）。]
 ]
 
 ==== 逻辑关系的性质
@@ -453,7 +453,7 @@ $
 
   _情形 #sf[B]_：在空上下文中，由一致性，$scripts(tilde.equiv)_tB$ 是行为等价 $tilde.eq$ 的子关系，而布尔闭项的行为等价与 $scripts(tilde)_tB$ 一致。
 
-  _情形 $tau -> sigma$_：由观察等价的同余性。
+  _情形 $tau -> sigma$_：由观察等价的同余性得出。
 
   由假设，有 $M_1 scripts(tilde.equiv)_(tau -> sigma) M_2$（*1*）。为证明 $M_1 scripts(tilde)_(tau -> sigma) M_2$，我们设
   $V_1 scripts(approx)_tau V_2$（*2*），然后只需证明 $M_1 space V_1 scripts(tilde)_sigma M_2 space V_2$（*3*）。
@@ -613,7 +613,7 @@ $
   $Delta; Gamma tack Lambda alpha. M_1 tilde Lambda alpha. M_2 : forall alpha. tau$#footnote[译注　原文误作 $Lambda alpha. N tilde Lambda alpha. N$。]。
 
   设 $eta in DD(Delta)$ 且 $gamma in GG(Gamma)_eta$。我们证明
-  $(eta_1 (gamma_1 (Lambda alpha. M_1)), eta_2 (gamma_2 (Lambda alpha. M_2))) in EE(forall alpha. tau)_eta$，_即_对任意两个 ground types
+  $(eta_1 (gamma_1 (Lambda alpha. M_1)), eta_2 (gamma_2 (Lambda alpha. M_2))) in EE(forall alpha. tau)_eta$，_即_对任意两个 ground type
   $rho_1$ 和 $rho_2$ 以及 $R in cal(R)(rho_1, rho_2)$，$((eta_1 (gamma_1 (Lambda alpha. M_1))) space rho_1, (eta_2 (gamma_2 (Lambda alpha. M_2))) space rho_2) in EE(tau)_(eta, alpha |-> (rho_1, rho_2, R))$
   （*2*）。
 

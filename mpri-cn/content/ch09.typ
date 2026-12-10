@@ -56,7 +56,7 @@ $
   $
 ] <fig-cg-stlc>
 
-约束在 Herbrand 全域中解释，也就是在所有 #emph[ground types] 构成的集合中解释：
+约束在 Herbrand 全域中解释，也就是在所有 #emph[ground type] 构成的集合中解释：
 $ gt ::= F space arrow(gt) $
 ground type 不含变量。这一定义中的基础情形是 $F$ 的元数为零时。我们假定至少有一个元数为零的构造子，从而模型非空。#emph[ground assignment] $phi.alt$ 是从类型变量到 ground type 的全映射。ground assignment 可以同态地扩展为从类型到 ground type 的全映射。
 
@@ -323,7 +323,7 @@ $ kd x : tau ki C quad equiv quad [x |-> tau] C $
 
 这一变体表明，约束语言的设计有一定_自由度_：改变设计，可以把工作从约束生成器_转移_到约束求解器，或者反过来。
 
-#[*丰富约束*] 为了允许多态，我们必须扩展约束的语法，使变量 $x$ 表示的不只是一个 ground type，而是#emph[一组 ground types]。
+#[*丰富约束*] 为了允许多态，我们必须扩展约束的语法，使变量 $x$ 表示的不只是一个 ground type，而是#emph[一组 ground type]。
 
 然而，不能把这些集合表示为类型方案 $forall macron(alpha). tau$，因为构造这种化简形式需要约束求解。为了避免把约束生成与约束求解混在一起，我们使用包含约束的类型方案，称为_约束类型方案_。_约束_和_约束类型方案_的语法为：
 $
@@ -340,7 +340,7 @@ $
 利用这些定律，一个闭约束可以重写为一个合一约束（大小可能指数增长）。新的构造并没有增加多少表达力，它们增加的东西恰好足以让约束生成独立地表述。
 
 约束的解释必须重新定义，因为环境 $psi$ 现在把程序变量映射到 ground type 的集合。环境 $phi.alt$ 仍把类型变量映射到 ground type。因此，类型变量 $alpha$
-仍表示一个 ground type。变量 $x$ 现在表示由 ground types 构成的一个_集合_。实例化约束被解释为_集合成员关系_。新形式约束的规则为：
+仍表示一个 ground type。变量 $x$ 现在表示由 ground type 构成的一个_集合_。实例化约束被解释为_集合成员关系_。新形式约束的规则为：
 #rules(
   rule($phi.alt tau in psi x$, $phi.alt, psi tack x prec.eq tau$),
   rule($phi.alt tau in bin sigma$, $phi.alt, psi tack sigma prec.eq tau$),
