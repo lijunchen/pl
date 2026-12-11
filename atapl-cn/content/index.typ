@@ -446,7 +446,7 @@ manifest 类型（manifest types），见类型定义
 
 #h(1em)与有类型汇编语言　#link(<atapl-4-7>)[§4.7]
 
-内存安全性（memory safety），见有类型汇编语言
+内存安全（memory safety），见有类型汇编语言
 
 Microsoft 公共语言基础结构（Microsoft Common Language Infrastructure），见公共语言基础结构
 
@@ -1026,7 +1026,7 @@ Touchstone PCC 体系结构（Touchstone PCC architecture），见携带证明�
 
 #h(1em)编码对象　#link(<atapl-4-6>)[§4.6]
 
-#h(1em)保证内存安全性　#link(<atapl-4-3>)[§4.3]–#link(<atapl-4-7>)[§4.7]
+#h(1em)保证内存安全　#link(<atapl-4-3>)[§4.3]–#link(<atapl-4-7>)[§4.7]
 
 #h(1em)与存在类型　#link(<atapl-4-6>)[§4.6]
 
