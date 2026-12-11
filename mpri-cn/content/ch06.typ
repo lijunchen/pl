@@ -8,7 +8,7 @@
 
 === 典型的类型相等 GADT
 
-普通代数数据类型（ADT）的构造子在结果类型上是满射的。也就是说，无论类型参数如何实例化，得到的类型都可以是该构造子的结果类型。#footnote[译注　原文此处文字残缺：“Algebraic data types (ADTs) are surjective: all types are inhabited. can potentially be reached”，此处按构造子在结果类型上是满射的意思译出。]以列表为例：
+代数数据类型（ADT）是满射的：它的每个实例类型都有居留项，都有可能取到。#footnote[译注　原文此处文字残缺：“Algebraic data types (ADTs) are surjective: all types are inhabited. can potentially be reached”，此处按大意译出。]以列表为例：
 ```ocaml
 type 'a list =
   | Nil : 'a list
@@ -23,7 +23,7 @@ type ('a, 'b) eq =
 ```
 构造子 `Eq` 只能构造类型形如 `('a, 'a) eq` 的值。例如，它不能构造类型为 `(int, string) eq` 的值。
 
-是否为 GADT 要_逐个构造子_来判断。即使加入了 `Any` 这样的普通构造子，`eq` 仍然是 GADT。
+判断标准针对的是_单个构造子_：再加入别的构造子（哪怕是 `Any` 这样的普通构造子），`eq` 仍然是 GADT。
 
 === 去函数化
 
@@ -109,7 +109,7 @@ module F : Field = struct
     | None -> assert false
 end
 ```)
-幻影类型保证 `get` 永远不会失败，因此运行时可以去掉 `option` 包装。
+幻影类型保证 `get` 永远不会失败（运行时可以去掉 `option` 包装）。
 
 然而，字段是否存在的信息一旦丢失，就无法通过这个接口在运行时恢复。例如，一个有值的字段可以当作缺失的字段使用，以后就无法再检查它是否有值。#footnote[译注　原文此句语法残缺：“_e.g._ one cannot check is a field present field can be treated as absent”，此处按其大意译出。]
 
@@ -150,7 +150,7 @@ let rec to_string : type a. a ty -> a -> string = fun t x -> match t with
 let s = to_string (Tpair (Tlist Tint, Tbool)) ([1; 2; 3], true)
 ```
 
-#slide-hdr[*例* #h(1fr) *编码和类型*]
+#slide-hdr[*例* #h(1fr) *和类型的编码*]
 ```ocaml
 type ('a, 'b) sum = Left of 'a | Right of 'b
 ```
@@ -171,7 +171,7 @@ let get (type a b) (p : (a, b) prod) : bool =
   let Prod (t, v, s) = p in s
 ```
 
-#exercise(id: "sumlist", name: "编码和类型")[
+#exercise(id: "sumlist", name: "和类型的编码")[
   将上面对和类型的编码特化到列表类型 `'a list`。
 ]
 
@@ -195,7 +195,7 @@ type 'a ty =
   | Tlist : ('a, 'b list) eq * 'b ty -> 'a ty     (* 'a ty -> 'a list ty *)
   | Tpair : ('a, ('b * 'c)) eq * 'b ty * 'c ty -> 'a ty
 ```
-这里各个构造子的结果都形如 `'a ty`，因此这个声明不是 GADT，只是一个存在类型！#footnote[译注　“这里各个构造子的结果都形如 `'a ty`，因此”为译者所加，原文只作“This declaration is not a GADT, just an existential type!”。]
+这个声明不是 GADT，只是一个存在类型！
 ```ocaml
 let rec to_string : type a. a ty -> a -> string = fun t x -> match t with
   | Tint Eq       -> string_of_int x
@@ -230,7 +230,7 @@ let rec to_string : type a. a ty -> a -> string = fun t x -> match t with
   | Tlist (Eq, l) -> ...
   | Tpair (Eq, a, b) -> ...
 ```
-- 模式 `Tint Eq` 相当于先匹配 `Tint p`（普通的 ADT 匹配），再对 `p` 进行一次 GADT 匹配。
+- 模式 `Tint Eq` 相当于先匹配 `Tint p`（普通的 ADT 匹配），再对 `p` 作一次 GADT 匹配。
 - `let Eq = p in ..` 在当前分支中引入类型等式 $a = italic("int")$。
 
 #slide-hdr[*GADT 的形式化*]
@@ -245,7 +245,7 @@ let rec to_string : type a. a ty -> a -> string = fun t x -> match t with
 $
   E[sans("let") x : tau_1 tilde tau_2 = M_3 sans("in") M] #h(4em) E[lambda x : tau_1 tilde tau_2. M]
 $
-- 检查 $M$ 时可以假设 $tau_1 tilde tau_2$，即类型 $tau_1$ 和 $tau_2$ 等价，因此可以在 $M$ 内部进行类型转换。
+- 检查 $M$ 时可以假设 $tau_1 tilde tau_2$，即类型 $tau_1$ 和 $tau_2$ 等价，因此可以在 $M$ 内部作类型转换。
 - 检查 $E$ 和 $M_3$ 时没有这一假设。#footnote[译注　原文此处作 $M_0$，上式中作 $M_3$。]
 - 从等式得到的信息仅在其静态作用域内有效，不能用于外围上下文或程序后续的执行过程。
 
@@ -309,7 +309,7 @@ $
     $Gamma tack tau$,
     $Gamma forces gamma @ tau : [alpha |-> tau] tau_1 tilde [alpha |-> tau] tau_2$),
 )
-#hl[只有当类型构造子是_单射_时，才能从它构造的两个类型相等反推出相应的参数相等。]
+#hl[只有_单射_类型构造子之间的等式才能分解。]
 
 #slide-hdr[*语义*]
 - 强制转换只携带类型信息，应当在运行时擦除。
@@ -320,21 +320,21 @@ $
     (gamma ltri V) space tau & --> (gamma @ tau) ltri (V space tau) \
     gamma_1 ltri (gamma_2 ltri V) & --> (gamma_2; gamma_1) ltri V
   $
-- 若在尚未获得相等证据时就进入抽象体归约，就可能试图对 $lambda x : sans("int") tilde sans("bool"). M$ 的抽象体 $M$ 求值。例如，$M = italic("not") space (x ltri 0)$ 用证据 $x$ 把整数零转换为布尔类型，再对它取反。这个项在上述上下文中是良类型的。#footnote[译注　原文在抽象中省略了证据变量，并在强制转换的位置写了目标类型 $sans("bool")$。此处按前面的规则写出证据。]
+- 否则，就可能试图归约 $lambda x : sans("int") tilde sans("bool"). M$ 中的 $M$，例如 $M$ 为 $italic("not") space (x ltri 0)$ 时；在这一上下文中，这个 $M$ 是良类型的。#footnote[译注　原文在抽象中省略了证据变量，并在强制转换的位置写了目标类型 $sans("bool")$。此处按前面的规则写出证据。]
 - 在按值调用中，抽象 $lambda x : tau_1 tilde tau_2. M$ 会暂停 $M$ 的求值。把该抽象应用于证据 $gamma$ 后，才继续对代换后的函数体 $[x |-> gamma] M$ 求值。#footnote[译注　原文将恢复求值的应用写为 $M ltri gamma$。这里按 #rule-name("Coabs") 的结论改为将该抽象应用于证据 $gamma$。]
   其他求值策略也必须遵守这一限制。
-- _编译时_仍可进行完全归约，遇到卡住的程序时，把相应的分支视为死分支即可。
+- _编译时_仍可进行完全归约，但要留意卡住的程序，把它们当作死分支处理。
 
 #slide-hdr[*类型可靠性* #h(1fr) *_语法证明_*]
 
 在带显式强制转换的系统中，证明主体归约和进展性便可得到类型可靠性。
 
-下面两条擦除规则体现了一个重要而不直观的区别。
+下面这一点很重要，却不那么显然：
 $
   gamma ltri M & quad "擦除为" quad M \
   gamma & quad "擦除为" quad diamond.small
 $
-这就是所谓的“强制转换携带 0 比特信息”。运行时无须传递证据的内容，但强制转换对归约时机的限制仍然有效。
+这就是“强制转换携带 0 比特信息”这句口号的含义，_即_运行时无须传递强制转换，但它们仍会阻碍归约。
 
 表达式与定型规则。
 #rules(
@@ -350,7 +350,7 @@ $
 
 Sulzmann et al. 提出在 System #sf[F] 中加入类型相等约束，并给出了形式化定义。
 
-Scherer 和 Rémy 说明了即便某些假定的类型等式可能没有证据，仍可恢复强归约和合流性。
+Scherer 和 Rémy 说明了，在强制转换可能没有居留项的情况下，如何恢复强归约和合流性。
 
 #slide-hdr[*类型可靠性* #h(1fr) *_语义证明_*]
 

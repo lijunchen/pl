@@ -13,9 +13,9 @@
 
 == 引言
 
-到目前为止，大多数关于项的证明都是对定型推导（或者等价地，对_项_的结构）进行归纳。
+到目前为止，涉及项的证明大多是对定型推导（或者等价地，对_项_的结构）作归纳。
 
-逻辑关系是良类型项之间的关系，按_类型_的结构归纳定义。借助逻辑关系，可以通过对_类型_的结构进行归纳来证明项的性质。
+逻辑关系是良类型项之间的关系，按_类型_的结构归纳定义。借助逻辑关系，可以对_类型_的结构作归纳来证明关于项的命题。
 
 逻辑关系可以是 $n$ 元的。不过，我们主要使用一元和二元逻辑关系。一元逻辑关系是以类型为索引的项上的谓词，或者等价地，以类型为索引的项集合。它们通常用于把类型的语义定义为项的集合，作为特例，用来证明类型可靠性或归约的终止性。二元逻辑关系是以类型为索引的关系，或以类型为索引的项对集合。它们通常用于证明程序等价和不干扰（non-interference）性质。
 
@@ -23,14 +23,14 @@
 
 === 参数性 <gloss-free-theorem>
 
-参数性是多态的一个推论。对于任意类型 $alpha$，多态函数无法检查类型为 $alpha$ 的参数的内部结构，因此必须以统一的方式处理它们。这往往意味着，在 $beta eta$-转换的意义下，多态类型实际上只有相对较少的居留项，即具有该类型的项。因此，从一个多态类型就能推出这些项的许多性质。
+参数性是多态的一个推论：多态函数无法检查多态类型的参数，因此只能参数化地对待它们。这往往意味着，在 $beta eta$-转换的意义下，多态函数的类型实际上只有相对较少的居留项（即具有该类型的项）。因此，一个多态类型可以透露关于其居留项的大量信息。
 
 ==== 寻找多态函数类型的居留项
 
 例如，类型为 $forall alpha. alpha -> sans("int")$ 的项能做什么？函数不能检查它的参数。因此，它必须总是返回同一个整数，也就是说，它必定是一个常函数。例如，它可以是 $lambda x. n$、$lambda x. (lambda y. y) space n$、$lambda x. (lambda y. n) space x$
 _等等_。它们有什么共同点？它们都 $beta eta$-等价于一个形如 $lambda x. n$ 的项。
 
-类型为 $forall alpha. alpha -> alpha$ 的项能做什么？它接收一个类型为 $alpha$ 的参数 $v$#footnote[译注　原文此处大写为 $V$，下文均作 $v$。]，必须返回一个类型为 $alpha$ 的值——但不能检查这个参数的内部结构。因此，它最终必须返回 $v$，_即_它的行为如同 $lambda x. x$——同样是在 $beta eta$ 等价的意义下。
+类型为 $forall alpha. alpha -> alpha$ 的项能做什么？它接收一个类型为 $alpha$ 的参数 $v$#footnote[译注　原文此处大写为 $V$，下文均作 $v$。]，必须返回一个类型为 $alpha$ 的值——但无法检查 $alpha$。因此，它最终必须返回 $v$，_即_它的行为如同 $lambda x. x$——同样是在 $beta eta$ 等价的意义下。
 
 类型为 $forall alpha beta. alpha -> beta -> alpha$ 的项并没有太大不同，它额外接收一个类型为 $beta$ 的值 $w$，但 $v$ 和 $w$
 没有办法相互作用。所以这个函数也必须返回 $v$，_即_它的行为如同 $lambda x. lambda y. x$。
@@ -62,7 +62,7 @@ $
 
 ==== 若干读物
 
-Reynolds (1983) 对参数性进行了广泛研究。Wadler (1989, 2007) 在 ML 社区推广了参数性。他的论文 _Theorems for free!_ 就包含了列表排序函数的例子。
+Reynolds (1983) 广泛研究了参数性。Wadler (1989, 2007) 在 ML 社区推广了参数性。他的论文 _Theorems for free!_ 就包含了列表排序函数的例子。
 
 Pitts (2000) 给出了基于操作语义的阐述。
 
@@ -111,7 +111,7 @@ $lambda$-演算的终止性证明足够简单，也足够有意思，值得在�
 
 #lemma[若 $emptyset tack M : tau$，则 $M in EE(tau)$。]
 
-证明是对 $M$（的定型推导）进行归纳。然而，抽象的情形需要一个针对开项的类似陈述。因此需要加强引理，_即_也给开项一个语义：对其自由变量的语义进行抽象，把类型为 $tau$ 的自由项变量解释为 $VV(tau)$ 中的_闭值_。
+证明是对 $M$（的定型推导）作归纳。然而，抽象的情形需要一个类似的、针对开项的陈述。因此需要加强引理，_即_也给开项一个语义：对其自由变量的语义作抽象，把类型为 $tau$ 的自由项变量解释为 $VV(tau)$ 中的_闭值_。
 
 我们为开项定义一个语义判断 $Gamma models M : tau$，使得 $Gamma tack M : tau$ 蕴涵 $Gamma models M : tau$，并且
 $emptyset models M : tau$ 表示 $M in EE(tau)$。
@@ -130,7 +130,7 @@ $
 ]
 
 #proof[
-  对定型推导进行归纳。
+  对定型推导作归纳。
 
   *常规情形*
 
@@ -146,7 +146,7 @@ $
   $Gamma models M_1 : tau_2 -> tau$ 和 $Gamma models M_2 : tau_2$。因此 $gamma M_1 in EE(tau_2 -> tau)$（*1*）且
   $gamma M_2 in EE(tau_2)$（*2*）。由 (1) 和 (2)，存在 $F in VV(tau_2 -> tau)$ 和 $V in VV(tau_2)$，使得 $gamma M_1 ev F$ 且 $gamma M_2 ev V$。按值调用先求函数、再求参数，故 $(gamma M_1) space (gamma M_2) ev F space V$。按函数类型的值关系定义，$F space V in EE(tau)$。由逆归约下的封闭性，$gamma(M_1 space M_2) in EE(tau)$。#footnote[译注　原文在函数尚未求值时先归约了参数，此处按第 2.2.2 节的求值顺序调整。]
 
-  _情形 $Gamma tack sans("if") M sans("then") M_1 sans("else") M_2 : tau$_：对 $GG(Gamma)$ 中的 $gamma$，按 $gamma M$ 的求值进行情形分析。
+  _情形 $Gamma tack sans("if") M sans("then") M_1 sans("else") M_2 : tau$_：对 $GG(Gamma)$ 中的 $gamma$，按 $gamma M$ 的求值作情形分析。
 
   *有意思的情形*
 
@@ -228,7 +228,7 @@ $Gamma tack M : tau and Gamma tack N : tau$ 简写为 $Gamma tack M, N : tau$。
   由 (1)、(2) 及同余性可得 $emptyset tack cal(C)[M] equiv cal(C)[N] : tB$，再由一致性即得所求。#footnote[译注　此处使用闭合上下文，故结论的环境为空。原文写作 $Gamma$。另外，原文把编号 (1) 标在待证结论 $Gamma tack M tilde.equiv N : tau$ 上，译文按下文用法将其标在假设 $Gamma tack M equiv N : tau$ 上。]
 ]
 
-#[*观察等价的问题*] 观察等价太难检验：它要对所有上下文进行量化（作为测试来说太多了），而许多上下文做的是相同的实验。
+#[*观察等价的问题*] 观察等价太难检验：它要对所有上下文作量化（作为测试来说太多了），而许多上下文做的是相同的实验。
 
 解决办法是利用类型来减少实验的数目：在基类型上定义并检验等价，再把这一定义机械地推广到其他类型。
 
@@ -349,7 +349,7 @@ $
 
 #theorem(name: "自反性")[若 $Gamma tack M : tau$，则 $Gamma tack M tilde M : tau$。]
 
-这也称为逻辑关系的基本引理。证明是对定型推导进行归纳，并用到相容性引理。
+这也称为逻辑关系的基本引理。证明是对定型推导作归纳，并用到相容性引理。
 
 ==== 相容性引理
 
@@ -407,7 +407,7 @@ $
 ]
 
 #proof(name: "自反性")[
-  对 $Gamma tack M : tau$ 的证明进行归纳。所有情形都很容易。我们必须证明 $Gamma tack M tilde M : tau$：
+  证明是对 $Gamma tack M : tau$ 的证明作归纳。所有情形都很容易。我们必须证明 $Gamma tack M tilde M : tau$：
 
   _情形 $M$ 为 $tt$ 或 $ff$_：由规则 #rule-name("C-True") 或规则 #rule-name("C-False") 直接可得。
 
@@ -431,9 +431,9 @@ $
 ]
 
 #proof[
-  对 $cal(C) : (Gamma triangle.r tau) ~> (Delta triangle.r sigma)$ 的证明进行归纳。
+  证明是对 $cal(C) : (Gamma triangle.r tau) ~> (Delta triangle.r sigma)$ 的证明作归纳。
 
-  证明与自反性的证明相似——但需要上下文定型推导的语法定义（这里从略），才能对上下文的定型推导进行归纳。
+  证明与自反性的证明相似——但需要上下文定型推导的语法定义（这里从略），才能对上下文的定型推导作归纳。
 ]
 
 #theorem(name: "逻辑等价的可靠性")[
@@ -441,7 +441,7 @@ $
 ]
 
 #proof[
-  逻辑等价是一致的同余，因此包含于观察等价——最粗的一致同余——之中。
+  逻辑等价是一致的同余，而观察等价是最粗的一致同余，因此前者包含于后者。
 ]
 
 #theorem(name: "逻辑等价的完备性")[
@@ -449,7 +449,7 @@ $
 ]
 
 #proof[
-  对 $tau$ 进行归纳证明。
+  证明是对 $tau$ 作归纳。
 
   _情形 #sf[B]_：在空上下文中，由一致性，$scripts(tilde.equiv)_tB$ 是行为等价 $tilde.eq$ 的子关系，而布尔闭项的行为等价与 $scripts(tilde)_tB$ 一致。
 
@@ -565,8 +565,8 @@ $
 ]
 
 #proof[
-  记 $theta = [alpha |-> sigma]$、$R = VV(sigma)_eta$、$eta^alpha = eta, alpha |-> (eta_1 sigma, eta_2 sigma, R)$。我们通过对 $tau$
-  归纳证明 $VV(tau theta)_eta = VV(tau)_(eta^alpha)$。
+  记 $theta = [alpha |-> sigma]$、$R = VV(sigma)_eta$、$eta^alpha = eta, alpha |-> (eta_1 sigma, eta_2 sigma, R)$。我们对 $tau$
+  作归纳，证明 $VV(tau theta)_eta = VV(tau)_(eta^alpha)$。
 
   _情形 $tau$ 为 $alpha$_：右侧 $VV(alpha)_(eta^alpha)$ 按定义是 $eta_R^alpha (alpha) = R = VV(sigma)_eta$，正好等于左侧。若 $tau$ 是其他类型变量，则代换与环境扩展均不改变其解释。#footnote[译注　“若 $tau$ 是其他类型变量……”一句为译者补充，原文只讨论了 $tau$ 为 $alpha$ 的情形。]
 
@@ -593,7 +593,7 @@ $
 基本引理不需要可容许性。
 
 #proof[
-  对 $Delta; Gamma tack M : tau$ 的定型推导进行归纳，使用相容性引理。
+  证明是对 $Delta; Gamma tack M : tau$ 的定型推导作归纳，并使用相容性引理。
 ]
 
 #lemma(name: "相容性引理")[
@@ -617,7 +617,7 @@ $
   $rho_1$ 和 $rho_2$ 以及 $R in cal(R)(rho_1, rho_2)$，$((eta_1 (gamma_1 (Lambda alpha. M_1))) space rho_1, (eta_2 (gamma_2 (Lambda alpha. M_2))) space rho_2) in EE(tau)_(eta, alpha |-> (rho_1, rho_2, R))$
   （*2*）。
 
-  经约束类型变量换名，可设 $alpha$ 对 $eta$ 和 $Gamma$ 都是新鲜的。于是 $(eta_i (gamma_i (Lambda alpha. M_i))) space rho_i$ 等于
+  经绑定类型变量换名，可设 $alpha$ 对 $eta$ 和 $Gamma$ 都是新鲜的。于是 $(eta_i (gamma_i (Lambda alpha. M_i))) space rho_i$ 等于
   $eta_i ((Lambda alpha. gamma_i M_i) space rho_i)$，它归约到 $eta_i (gamma_i (M_i [alpha |-> rho_i]))$，_即_
   $eta'_i (gamma_i (M_i))$，其中 $eta'$ 是 $eta, alpha |-> (rho_1, rho_2, R)$。
 
@@ -647,7 +647,7 @@ $
 #proof[
   由对称性，只需在 $N_2$ 就是 $M_2$ 时证明它：$N_1$ 就是 $M_1$ 的情形是对称的，而一般情形可以通过两次应用该引理归结为这两种情形。
 
-  我们设 $(M_1, M_2) in EE(tau)_eta^♯$（*1*）且 $M_1 scripts(tilde.equiv)_(eta_1 tau) N_1$（*2*）。我们通过对 $tau$ 归纳证明
+  我们设 $(M_1, M_2) in EE(tau)_eta^♯$（*1*）且 $M_1 scripts(tilde.equiv)_(eta_1 tau) N_1$（*2*）。我们对 $tau$ 作归纳，证明
   $(N_1, M_2) in EE(tau)_eta^♯$（*3*）。
 
   _情形 $tau$ 为 $forall alpha. sigma$_：设 $R in cal(R)^♯ (rho_1, rho_2)$。令 $eta^alpha$ 为 $eta, alpha |-> (rho_1, rho_2, R)$。只需证明 $(N_1 space rho_1, M_2 space rho_2)$ 属于 $EE(sigma)_(eta^alpha)^♯$（*4*）。由 (1)，有 $(M_1 space rho_1, M_2 space rho_2)$
@@ -679,7 +679,7 @@ $
 #proof[
   由对称性，只需在 $N_2$ 就是 $M_2$ 时证明它：$N_1$ 就是 $M_1$ 的情形是对称的，而一般情形可以通过两次应用该引理归结为这两种情形。
 
-  证明是对 $tau$ 进行归纳。
+  证明是对 $tau$ 作归纳。
 
   设 $Delta; Gamma tack M_1 scripts(tilde)^♯ M_2 : tau$（*1*）且 $Delta; Gamma tack N_1 tilde.equiv M_1 : tau$（*2*）。设 $eta$ 属于
   $DD(Delta)$，$gamma$ 属于 $GG(Gamma)_eta^♯$。我们要证明 $(eta_1 gamma_1 N_1, eta_2 gamma_2 M_2)$ 属于 $EE(tau)_eta^♯$（*3*）。
@@ -710,10 +710,10 @@ $
   - $M_1 scripts(tilde.equiv)_(forall alpha. tau) M_2 <==> forall rho, space M_1 space rho scripts(tilde.equiv)_(tau[alpha |-> rho]) M_2 space rho$。
 ]
 
-外延性的陈述不需要可容许性——它不涉及逻辑等价——但证明需要可容许性，因为证明依赖于_观察等价替换引理_。
+外延性的陈述不涉及逻辑等价，因此本身不需要可容许性；但证明依赖于_观察等价替换引理_，所以需要可容许性。
 
 #proof[
-  我们在可容许性下进行推理（记号中保持隐式）。值抽象情形中最右边的等价来自 $EE(tau)$ 在归约和逆归约下的封闭性。
+  我们在可容许性假设下推理（记号中保持隐式）。值抽象情形中最右边的等价来自 $EE(tau)$ 在归约和逆归约下的封闭性。
 
   两种情形的正方向都由 $tilde.equiv$ 的同余性得出。反方向如下：
 
@@ -937,7 +937,7 @@ $[g space V_1^1; dots g space V_1^n] ev [V_2^1; dots V_2^n]$，即 $map space rh
 
 === 存在类型
 
-对 $i in {1, 2}$，记 $P_i (rho_i, V_i) = sans("pack") rho_i, V_i sans("as") eta_i (exists alpha. tau)$。两个包相关，当且仅当可以在其见证类型之间选取关系，使所含的值相关。#footnote[译注　原文将载荷 $V_i$ 的类型写成了包的类型。这里写出载荷的实例类型，并沿用第 5 章的打包参数顺序。]
+对 $i in {1, 2}$，记 $P_i (rho_i, V_i) = sans("pack") rho_i, V_i sans("as") eta_i (exists alpha. tau)$。我们定义：#footnote[译注　原文将载荷 $V_i$ 的类型写成了包的类型。这里写出载荷的实例类型，并沿用第 5 章的打包参数顺序。]
 $
   #r($VV(exists alpha. tau)_eta$) eq.delta {(P_1(rho_1, V_1), P_2(rho_2, V_2)) mid(|) & #gr($V_1 : eta_1 (tau[alpha |-> rho_1]) and$) \
   & #gr($V_2 : eta_2 (tau[alpha |-> rho_2]) and$) \
@@ -959,12 +959,12 @@ $
   _两种情况下，所得的值对都属于 $R = VV(alpha)_eta$，所以原表达式对 $(sans("not") W_1, sans("succ") W_2)$ 属于 $EE(alpha)_eta$。_
 ]
 
-#[*表示无关性*] 对于 $exists alpha. tau$ 的两个实现 $N_1$ 和 $N_2$（见证类型分别为 $rho_1$ 和 $rho_2$），如果两者提供的操作按下述关系等价，使用该存在类型的客户端就无法区分这两个实现。#footnote[译注　条件“如果两者提供的操作按下述关系等价”为译者补充；原文只说客户端不应看出这两个实现的区别。]
+#[*表示无关性*] 设 $N_1$ 和 $N_2$ 是 $exists alpha. tau$ 的两个实现，见证类型分别为 $rho_1$ 和 $rho_2$。使用该存在类型的客户端不应看出这两个实现的区别。
 
 设 $rho_1$ 和 $rho_2$ 是两个闭的表示类型，$R$ 属于 $cal(R)(rho_1, rho_2)$。令 $eta$ 为 $alpha |-> (rho_1, rho_2, R)$。设
 $N_1 : tau[alpha |-> rho_1]$ 和 $N_2 : tau[alpha |-> rho_2]$ 是这些操作的两个等价实现，_即_ $(N_1, N_2) in EE(tau)_eta$。
 
-客户端 $M$ 具有类型 $forall alpha. tau -> sigma$，其中 $alpha in.not fv(sigma)$；它必须以参数化的方式使用实参，因此结果与见证类型无关。事实上，客户端满足 $(M, M) in EE(forall alpha. tau -> sigma)_eta$，因此 $(M space rho_1 space N_1, M space rho_2 space N_2)$ 属于
+客户端 $M$ 具有类型 $forall alpha. tau -> sigma$，其中 $alpha in.not fv(sigma)$；它必须以参数化的方式使用实参，而且结果与见证类型无关。事实上，客户端满足 $(M, M) in EE(forall alpha. tau -> sigma)_eta$，因此 $(M space rho_1 space N_1, M space rho_2 space N_2)$ 属于
 $EE(sigma)$（因为 $alpha$ 在 $sigma$ 中不自由出现），这蕴涵 $M space rho_1 space N_1 scripts(tilde.equiv)_sigma M space rho_2 space N_2$。
 
 也就是说，使用表示类型为 $rho_1$ 的实现 $N_1$ 时的行为，与使用表示类型为 $rho_2$ 的实现 $N_2$ 时的行为无法区分。

@@ -17,7 +17,7 @@ Morrisett _et al._ (1999) 的一篇经典论文展示了如何从 System #sf[F] 
 一般而言，一个保类型的编译阶段不仅涉及_项_的翻译（把 $M$ 映射为 $sem(M)$），还涉及_类型_的翻译（把 $tau$ 映射为
 $sem(tau)$），并具有如下性质：
 $ Gamma tack M : tau quad "蕴涵" quad sem(Gamma) tack sem(M) : sem(tau) $
-类型翻译蕴含了丰富的信息，仅凭它通常就能推知项的翻译形式。
+类型翻译携带了大量信息：看一看类型翻译，往往就能猜出项的翻译是什么样子。
 
 == 走向有类型的闭包转换 <gloss-closure-passing>
 
@@ -39,7 +39,7 @@ $
   & quad sans("let") italic("code") = sans("proj")_0 #bl($italic("clo")$) sans("in") \
   & quad italic("code") space (#bl($italic("clo")$), sem(a_2))
 $
-其中 ${x_1, dots, x_n}$ 是 $fv(lambda x. a)$（_code_ 和 _clo_ 须选用新鲜变量，以免发生捕获）。注意，环境的布局只需要在闭包分配处知道，而不需要在调用处知道。特别地，$sans("proj")_0 italic("clo")$ 不需要知道 _clo_ 的大小。
+其中 ${x_1, dots, x_n}$ 是 $fv(lambda x. a)$（_code_ 和 _clo_ 须选用新鲜变量，以免发生捕获）。注意，只有闭包分配处需要知道环境的布局，调用处不需要。特别地，$sans("proj")_0 italic("clo")$ 不需要知道 _clo_ 的大小。
 
 environment-passing 变体如下：
 $
@@ -60,7 +60,7 @@ $x_1 : sem(tau'_1); dots; x_n : sem(tau'_n)$ 写作 $sem(Gamma)$。滥用记号�
 $((sem(Gamma) times sem(tau_1)) -> sem(tau_2)) times sem(Gamma)$。那么，我们能否采用
 $((sem(Gamma) times sem(tau_1)) -> sem(tau_2)) times sem(Gamma)$ 作为 $sem(tau_1 -> tau_2)$ 的定义？
 
-当然不能。$Gamma$ 不能凭空出现在右端，否则类型翻译就没有良好定义。函数类型的翻译 $sem(tau_1 -> tau_2)$ 不能依赖于 $a$ 的自由变量的类型。事实上，_我们需要统一的类型翻译_，不只是因为这样更好，而是因为它描述了一种_统一的调用约定_。如果具有不同环境大小或布局的闭包得到不同的类型，那么我们将无法翻译良类型的代码：$sans("if") dots sans("then") lambda x. x + y sans("else") lambda x. x$。此外，我们希望函数调用被统一地翻译，而不需要知道闭包环境的大小和布局。
+当然不能。这个定义在数学上不是良构的，因为 $Gamma$ 不能凭空出现！也就是说，$sem(tau_1 -> tau_2)$ 这个翻译不能依赖于 $a$ 的自由变量的类型！确实，_我们需要统一的类型翻译_，这不只是因为统一的翻译看起来更好，更是因为它描述了一种_统一的调用约定_。如果具有不同环境大小或布局的闭包得到不同的类型，那么我们将无法翻译良类型的代码：$sans("if") dots sans("then") lambda x. x + y sans("else") lambda x. x$。此外，我们希望函数调用被统一地翻译，而不需要知道闭包环境的大小和布局。
 
 唯一合理的解决方案是：$exists alpha. ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha$。对环境类型的_存在量化_
 抽象掉了大小和布局上的差异。保留下来的信息恰好足以保证把代码应用于环境是合法的：这通过让变量 $alpha$ 在右侧出现两次来表达。
@@ -74,7 +74,7 @@ _良类型的_客户端却无法做到。这一编码不仅是保类型的，而
   为了在每个 $lambda$-抽象处支持假设 $dom(Gamma) = fv(lambda x. a)$，可以引入一条（可容许的）_弱化_规则：
   #rules(rule(name: "Weakening", $Gamma_1; Gamma_2 tack a : tau$, $x fresh a$,
     $Gamma_1; x : tau'; Gamma_2 tack a : tau$))
-  从结论向上构造推导时，在每个 $lambda$-抽象处优先用弱化规则去掉未使用的绑定，即可满足这一假设，使闭包具有_最小环境_。（有时也可能有意不使用最小环境，_例如_为了让多个闭包共享环境。）
+  如果在每个 $lambda$-抽象处都尽早应用弱化规则，就能满足这一假设，闭包也就具有_最小环境_。（有时也可以不采用最小环境，_例如_为了让多个闭包共享环境。）
 ]
 
 == 存在类型
@@ -103,7 +103,7 @@ $ tau ::= dots | exists alpha. tau $
 这提示了一种更简单的消去形式，大概像这样：
 #tagged(text(fill: blue, upright-han[错误！]),
   rule($Gamma tack M : exists alpha. tau$, $Gamma, alpha tack sans("unpack") M : tau$))
-非形式地，这可以表示：如果 $M$ 对某个_未知的_ $alpha$ 具有类型 $tau$，那么它就具有类型 $tau$，其中 $alpha$ 是“新鲜的”。遗憾的是，这是一条错误的规则，因为我们可以立即对 $alpha$ 进行_全称_量化，得出 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。这是荒谬的！这就把包中某个未知的见证类型当成了任意类型。#footnote[译注　原文此判断写作 $Gamma tack M : forall alpha. tau$，把整个项简写为 $M$，此处改为 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。“这就把……当成了任意类型”一句为译者所加。下句所讨论的前提 $Gamma, alpha tack M : exists alpha. tau$ 与上面规则所列的前提也有出入，此处照原文译出。]把前提 $Gamma, alpha tack M : exists alpha. tau$ 替换为 $Gamma tack M : exists alpha. tau$ 与
+非形式地，这可以表示：如果 $M$ 对某个_未知的_ $alpha$ 具有类型 $tau$，那么它就具有类型 $tau$，其中 $alpha$ 是“新鲜的”。遗憾的是，这是一条错误的规则，因为我们可以立即对 $alpha$ 进行_全称_量化，得出 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。这是荒谬的！#footnote[译注　原文此判断写作 $Gamma tack M : forall alpha. tau$，把整个项简写为 $M$，此处改为 $Gamma tack Lambda alpha. sans("unpack") M : forall alpha. tau$。下句所讨论的前提 $Gamma, alpha tack M : exists alpha. tau$ 与上面规则所列的前提也有出入，此处照原文译出。]把前提 $Gamma, alpha tack M : exists alpha. tau$ 替换为 $Gamma tack M : exists alpha. tau$ 与
 $alpha in dom(Gamma)$ 的合取，只会使规则更加宽松，所以无济于事。
 
 正确的消去规则必须迫使存在包的_使用_方式不依赖于 $alpha$ 的具体取值。因此，消去规则必须控制包的_使用者_或 _continuation_（后续计算）——也就是项 $M_2$。限制 $alpha fresh tau_2$ 阻止了写出“$sans("let") alpha, x = sans("unpack") M_1 sans("in") x$”，它等价于上面讨论的不可靠的“$sans("unpack") M$”。$alpha$ 在 $M_2$ 内被绑定，这就迫使 $M_2$ 抽象地对待它。事实上，$M_2$
@@ -118,7 +118,7 @@ $alpha in dom(Gamma)$ 的合取，只会使规则更加宽松，所以无济于�
 
 甚至可以把“$sans("unpack")$”看作一个_常量_，它具有所有类型
 $(exists alpha. tau_1) -> (forall alpha. (tau_1 -> tau_2)) -> tau_2$，也可以用 $beta$ 代表任意结果类型 $tau_2$，写成
-$forall beta. (exists alpha. tau) -> (forall alpha. (tau -> beta)) -> beta$，还可进一步写成
+$forall beta. (exists alpha. tau) -> (forall alpha. (tau -> beta)) -> beta$，更好的写法是
 $(exists alpha. tau) -> forall beta. ((forall alpha. (tau -> beta)) -> beta)$，因为 $beta$ 不应在 $tau$ 中自由出现。于是我们引入一个常量_族_“$sans("unpack")_(exists alpha. tau)$”，其类型为
 $(exists alpha. tau) -> forall beta. ((forall alpha. (tau -> beta)) -> beta)$。#footnote[译注　原文此处及上一处均写作 $exists alpha. tau -> forall beta. ((forall alpha. (tau -> beta)) -> beta)$，此处为 $exists alpha. tau$ 加上括号以明确其辖域。]注意代表 $tau_2$ 的变量 $beta$ 在 $alpha$
 之前被绑定，所以它自然不能被实例化为一个提及 $alpha$ 的类型。这反映了附加条件 $alpha fresh tau_2$。如果需要，“$sans("pack")_(exists alpha. tau)$”也可以看作一个类型为 $forall alpha. (tau -> exists alpha. tau)$ 的常量。类似地，我们可以引入一个具有所有类型 $[alpha |-> tau'] tau -> exists alpha. tau$ 的常量 $sans("pack")$，这些类型可以合并为类型 $forall alpha. (tau -> exists alpha. tau)$。
@@ -143,8 +143,8 @@ $
 $
 这一编码是一种_continuation 传递变换_（CPS 变换）。它源自 Reynolds (1983)，不过在逻辑中还有更古老的渊源。
 
-当存在类型被表述为常量时，其语义是把 $sans("pack")_(exists alpha. tau)$ 看作一元构造子、把
-$sans("unpack")_(exists alpha. tau)$ 看作一元析构子来定义的，归约规则如下：
+如果把存在类型表述为常量，其语义就这样定义：把 $sans("pack")_(exists alpha. tau)$ 看作一元构造子，把
+$sans("unpack")_(exists alpha. tau)$ 看作一元析构子，归约规则如下：
 #tagged($(delta_exists)$, $
   sans("unpack")_(exists alpha. tau_0) (sans("pack")_(exists alpha. tau) space tau' space V) quad --> quad
   Lambda beta. lambda y : forall alpha. tau -> beta. y space tau' space V
@@ -165,7 +165,7 @@ $)
 $)
 然而，这不符合我们的框架及其常量元数的概念：在那里，所有类型参数都必须先于值参数传入，二者不能交错。我们的框架可以扩展以容纳上述 $delta$-规则，但表述会变得繁琐。
 
-或者，如果存在类型是原始的，其语义通过如下扩展值和求值上下文来定义：
+或者，如果存在类型是原始构造，就这样扩展值和求值上下文来定义其语义：
 $
   V ::= dots | sans("pack") tau', V sans("as") tau #h(3em)
   E ::= dots | sans("pack") tau', [thin] sans("as") tau | sans("let") alpha, x = sans("unpack") [thin] sans("in") M
@@ -179,8 +179,8 @@ $
   检查 System #sf[F] 的主体归约和进展性证明可以扩展到存在类型。（只需检查新情形，假定标准引理仍然成立。）
 ]
 
-存在类型的归约规则会析构它的参数。因此，只有当 $M_1$ 本身是一个打包表达式时——$M_1$ 是值（或处于头正规形）时正是如此——
-$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 才能被归约。这与 $sans("let") x : tau = M_1 sans("in") M_2$ 形成对比，在后者中 $M_1$ 不必被求值，可以是一个应用（_例如_在按名调用或强归约中）。
+存在类型的归约规则会析构它的参数。因此，只有当 $M_1$ 本身是打包表达式时，
+$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 才能归约；$M_1$ 是值（或处于头正规形）时确实如此。$sans("let") x : tau = M_1 sans("in") M_2$ 则不同：其中的 $M_1$ 不必先求值，可以是一个应用（_例如_在按名调用或强归约中）。
 
 #exercise(id: "unpack-nonvalue")[
   当 $M_1$ 不是值时，$sans("let") alpha, x = sans("unpack") M_1 sans("in") M_2$ 的归约可能有问题。用一个例子说明这一点。（提示可倒过来读：式达表件条用使。）
@@ -209,7 +209,7 @@ $
 $ sans("let") x = a_1 sans("in") a_2 --> [x |-> a_1] a_2 $
 在有存在类型的情况下，这会破坏主体归约！这最早是由 Sørensen 和 Urzyczyn (2006) 注意到的。另见 Fujita and Schubert (2009, §9)。
 
-为了看清这一点，令 $tau_0$ 为 $exists alpha. (alpha -> alpha) -> (alpha -> alpha)$，令 $v_0$ 为类型 $sans("bool")$ 的一个值。然后，令 $v_1$ 和 $v_2$ 为类型 $tau_0$ 的两个值，具有不相容的见证类型，例如取
+为了看清这一点，令 $tau_0$ 为 $exists alpha. (alpha -> alpha) -> (alpha -> alpha)$，令 $v_0$ 为类型 $sans("bool")$ 的一个值。再取类型为 $tau_0$、见证类型互不相容的两个值 $v_1$ 和 $v_2$，例如
 $lambda f. lambda x. 1 + (f space (1 + x))$ 和
 $lambda f. lambda x. italic("not") space (f space (italic("not") space x))$。令 $v$ 为类型 $sans("bool") -> tau_0$ 的函数 $lambda b. sans("if") b sans("then") v_1 sans("else") v_2$，它根据参数 $b$ 返回 $v_1$ 或 $v_2$ 之一#footnote[译注　原文此处大写为 $V_1$、$V_2$，与前文的 $v_1$、$v_2$ 不一致。]。于是我们有归约
 $
@@ -218,16 +218,16 @@ $
 $
 定型判断 $emptyset tack a_1 : exists alpha. alpha -> alpha$ 成立，而对任何 $tau$，$emptyset tack a_2 : tau$ 都不成立。事实上，项 $a_1$ 是良类型的，因为 $v space v_0$ 具有类型 $tau_0$，因此可以假定 $x$ 对某个未知类型 $beta$ 具有类型
 $(beta -> beta) -> (beta -> beta)$，而 $lambda y. y$ 具有类型 $beta -> beta$。然而，没有外层的存在类型时，$v space v_0$ 只能被定型为 $(forall alpha. alpha -> alpha) -> exists alpha. (alpha -> alpha)$，因为函数返回的值需要
-$alpha$ 的不同见证。这对其参数要求过高：外层应用要求实参具有全称类型，但内层应用得到的只是存在类型，因此外层应用不是良类型的。
+$alpha$ 的不同见证。这对参数要求过高，因此外层应用不是良类型的。
 
-是否可以允许_隐式解包_呢？例如，可以规定：如果某个表达式是一个良类型 let 绑定的展开，那么它也是良类型的：
+人们可能会问，是否反而应该在语法上允许_隐式_解包。例如，有人可能会主张：如果某个表达式是一个良类型 let 绑定的展开，那么它也应当是良类型的：
 #rules(rule($Gamma tack a_1 : exists alpha. tau_1$, $Gamma, alpha, x : tau_1 tack a_2 : tau_2$,
   $alpha fresh tau_2$, $Gamma tack [x |-> a_1] a_2 : tau_2$))
 然而，这条规则不太令人满意，因为它不具有逻辑规则的特点。此外，它修补了前面的例子，但对一般情形无济于事：选取一个在一步归约之后仍不是值的 $a_1$。然后，在 let 展开之后，归约 $a_1$ 的两次出现之一。结果就不再具有形式 $[x |-> a_1] a_2$。
 
-总之，存在类型颇为棘手：如果在被解包的表达式尚未归约到头正规形时就展开 let 绑定，主体归约性质便会失效。#footnote[译注　原文作“The subject reduction property breaks if reduction is not restricted to expressions in head-normal forms”（若归约不限于头正规形的表达式，主体归约性质便会失效），此处按上文讨论的情形意译。]不过不受限制的归约仍然是安全的，因为良类型性最终可以通过进一步的归约得到恢复——因此进展性永远不会失效。
+总之，存在类型颇为棘手：如果在被解包的表达式尚未归约到头正规形时就展开 let 绑定，主体归约性质便会失效。#footnote[译注　原文作“The subject reduction property breaks if reduction is not restricted to expressions in head-normal forms”（若归约不限于头正规形的表达式，主体归约性质便会失效），此处按上文讨论的情形意译。]不过，不受限制的归约仍然是安全的：进一步的归约最终可能恢复良类型性，所以进展性永远不会失效。
 
-有趣的是，存在类型的 CPS 编码 (1) 要求先将包求值 (2)，然后才能解包 (3) 并进行代换 (4)。
+有趣的是，存在类型的 CPS 编码 (1) 要求先将包求值 (2)，然后才能解包 (3) 并作代换 (4)。
 $
   sem(sans("unpack") a_1 space (lambda x. a_2)) & = sem(a_1) space (lambda x. sem(a_2)) && #h(6em) bold((1)) \
   & --> (lambda k. k space sem(a)) space (lambda x. sem(a_2)) && #h(6em) bold((2)) \
@@ -235,12 +235,12 @@ $
   & --> [x |-> sem(a)] sem(a_2) && #h(6em) bold((4))
 $
 在按值调用设定中，$lambda k. k space sem(a)$ 会来自 $sem(sans("pack") a)$ 的归约，_即_来自
-$(lambda x. lambda k. k space x) space sem(a)$ 的归约，所以此时 $a$ 已经是值 $v$。在其他求值策略下，$a$ 本身可以不是值，只须先把 $a_1$ 归约到形如 $lambda k. k space sem(a)$ 的头正规形。#footnote[译注　原文在此将 continuation $k$ 与它的参数写反，打包函数的两个形参也相应颠倒。这里依第 5.2.1 节的编码和第 (3) 步订正。]
+$(lambda x. lambda k. k space x) space sem(a)$ 的归约，所以 $a$ 总是某个值 $v$。不过，$a$ 不一定是值；关键仍在于 $a_1$ 要先归约到某个形如 $lambda k. k space sem(a)$ 的头正规形。#footnote[译注　原文在此将 continuation $k$ 与它的参数写反，打包函数的两个形参也相应颠倒。这里依第 5.2.1 节的编码和第 (3) 步订正。]
 
 === #sf[ML] 中的存在类型 <gloss-iso-existential-type>
 
 #let cg(x) = $lr(⟪ #x ⟫)$
-如果想用存在类型扩展 #sf[ML] 会怎样？存在类型的完全类型推断是不可判定的，就像全称类型的类型推断一样。然而，如果借助用户提供的_标注_来指明在何处打包和解包，在 #sf[ML] 中引入存在类型就很容易。
+如果想用存在类型扩展 #sf[ML] 会怎样？存在类型的完全类型推断是不可判定的，就像全称类型的类型推断一样。然而，只要愿意依靠用户提供的_标注_来指明在何处打包和解包，在 #sf[ML] 中引入存在类型就很容易。
 
 这种 _iso-existential_ 方法是由 Läufer 和 Odersky (1994) 提出的。iso-existential types 被显式_声明_，很像数据类型：
 $
@@ -263,7 +263,7 @@ $
 )
 我们之前在 System #sf[F] 中见过这条规则的一个版本；这是一个 #sf[ML] 版本。项 $M_2$ 必须是多态的，这可以由 #rule-name("Gen") 来保证。
 
-iso-existential types 与 #sf[ML] 的类型推断完全相容。常量 $sans("pack")_D$ 具有一个 #sf[ML] 类型方案，因此可以按通常的方法处理。构造
+iso-existential types 与 #sf[ML] 的类型推断完全相容。常量 $sans("pack")_D$ 具有一个 #sf[ML] 类型方案，因此不成问题。构造
 $sans("unpack")_D$ 导出如下约束生成规则（参见 §9）：
 $
   cg(sans("unpack")_D thin M_1 space M_2 : tau_2) quad = quad
@@ -375,7 +375,7 @@ $
   sem(mu f. lambda x. a) & = sans("let") italic("code") = lambda(italic("env"), x). sans("let") (#bl($f$), x_1, dots, x_n) = italic("env") sans("in") sem(a) sans("in") \
   & quad sans("let rec") #bl($italic("clo")$) = (italic("code"), (#bl($italic("clo")$), x_1, dots, x_n)) sans("in") italic("clo")
 $
-其中 ${x_1, dots, x_n} = fv(mu f. lambda x. a)$。因此，通过创建一个递归闭包，我们避免了在每次调用时重建闭包。然而，这一般需要递归定义的_值_，闭包现在是_循环的_数据结构。
+其中 ${x_1, dots, x_n} = fv(mu f. lambda x. a)$。因此，通过创建一个递归闭包，我们避免了在每次调用时重建闭包。然而，这一般需要递归定义的_值_，而且闭包变成了_循环的_数据结构。
 
 下面是“fix-pack”变体的类型检查方式。设 $Gamma tack mu f : tau_1 -> tau_2. lambda x. M : tau_1 -> tau_2$ 且
 $dom(Gamma) = {x_1, dots, x_n} = fv(mu f. lambda x. M)$。#footnote[译注　原文下面代码倒数第二行写作 $sans("as") exists alpha ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha)$，此处在 $exists alpha$ 后补上点号，并删去末尾多余的右括号。]
@@ -387,13 +387,13 @@ $
   & quad quad #bl($sans("pack") sem(f : tau_1 -> tau_2, Gamma),$) (italic("code"), (italic("clo"), x_1, dots, x_n)) #bl($sans("as") exists alpha. ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha$) \
   & quad sans("in") italic("clo")
 $
-这实现了单态递归，就像 #sf[ML] 中的默认情况。要让这个递归函数可用于多个类型，可以在递归定义之外对编码结果作泛化：
+这实现的是单态递归，与 #sf[ML] 的默认情况一样。要让这个递归函数是多态的，可以事后对编码作泛化：
 $
   sem(Lambda arrow(beta). mu f : tau_1 -> tau_2. lambda x. M) = Lambda arrow(beta). sem(mu f : tau_1 -> tau_2. lambda x. M)
 $
-前提是右侧良定义。这样就能_间接地_编译多态的递归函数，前提是函数体内的递归调用都使用同一个类型。
+前提是右侧良定义。这样就能_间接地_编译多态的递归函数，只要递归本身是单态的。
 
-只需稍加修改，这一编码也能处理函数体内以不同类型调用自身的情形，将多态递归函数_直接_编译为多态闭包。#footnote[译注　原文作“Fortunately, the encoding can be straightforwardly adapted to _directly_ compile polymorphically recursive functions into polymorphic closure.”，此处略作意译。下面代码倒数第二行原文写作 $sans("as") exists alpha ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha)$，此处同样补上点号并删去多余的右括号。]
+幸运的是，这一编码稍加改造，就能把多态递归的函数_直接_编译为多态闭包。#footnote[译注　下面代码倒数第二行原文写作 $sans("as") exists alpha ((alpha times sem(tau_1)) -> sem(tau_2)) times alpha)$，此处同样补上点号并删去多余的右括号。]
 $
   & sem(mu f : #bl($forall arrow(beta). tau_1 -> tau_2$). lambda x. M) = \
   & quad sans("let") italic("code") : #bl($forall arrow(beta). (sem(f : forall arrow(beta). tau_1 -> tau_2\; Gamma) times sem(tau_1)) -> sem(tau_2)$) = \
@@ -420,7 +420,7 @@ $
 $
 其中 ${x_1, dots, x_n} = fv(lambda x. a)$。
 
-对它进行类型检查有两个困难：第一，闭包是一个元组，它的_第一个_字段（代码指针）应当_暴露_出来，而其余字段（环境）的数目和类型应当保持抽象；第二，闭包的第一个字段包含一个函数，该函数期望_闭包本身_作为它的第一个参数。
+对它作类型检查有两个困难：第一，闭包是一个元组，它的_第一个_字段（代码指针）应当_暴露_出来，而其余字段（环境）的数目和类型应当保持抽象；第二，闭包的第一个字段包含一个函数，该函数期望_闭包本身_作为它的第一个参数。
 
 为了描述这一点，我们使用两种类型论机制：首先是对元组_尾部_（也称_行_）的存在量化，使环境保持抽象；其次是_递归类型_，使闭包能够指向自身。
 
@@ -429,26 +429,26 @@ $
   tau & ::= dots | Pi space R & quad & "– 类型" \
   R & ::= epsilon.alt | (tau; R) & quad & "– 行"
 $
-记号 $(tau_1 times dots times tau_n)$ 是 $Pi space (tau_1; dots; tau_n; epsilon.alt)$ 的语法糖。我们引入_行变量_并允许对它们进行_量化_：
+记号 $(tau_1 times dots times tau_n)$ 是 $Pi space (tau_1; dots; tau_n; epsilon.alt)$ 的语法糖。我们引入_行变量_并允许对它们作_量化_：
 $
   tau & ::= dots | Pi space R | #bl($forall rho. tau$) | #bl($exists rho. tau$) & quad & "– 类型" \
   R & ::= #bl($rho$) | epsilon.alt | (tau; R) & quad & "– 行"
 $
-这使得可以对长度未知的元组的前几个字段进行推理。元组构造与析构的定型规则为：
+这样就能对长度未知的元组的前几个字段作推理。元组构造与析构的定型规则为：
 #rules(
   rule(name: "Tuple", $forall i in [1, n], quad Gamma tack M_i : tau_i$,
     $Gamma tack (M_1, dots, M_n) : Pi space (tau_1; dots; tau_n; epsilon.alt)$),
   rule(name: "Proj", $Gamma tack M : Pi space (tau_1; dots; tau_i; #bl($R$))$,
     $Gamma tack sans("proj")_i thin M : tau_i$),
 )
-这些规则无论有无行变量都适用。投影只需知道前 $i$ 个字段的类型。#footnote[译注　原文规则 Tuple 的前提写作“$forall i. in [1, n]$”，此处去掉多余的点。这组规则从 1 开始给字段编号，闭包转换公式则沿用原文的 $sans("proj")_0$ 表示取首字段。]借助行变量，这可以用_参数多态_来表达：$sans("proj")_i : forall alpha_1 dots alpha_i rho. Pi space (alpha_1; dots; alpha_i; rho) -> alpha_i$。
+这些规则无论有无行变量都适用。投影不关心第 $i$ 个之后的字段。#footnote[译注　原文规则 Tuple 的前提写作“$forall i. in [1, n]$”，此处去掉多余的点。这组规则从 1 开始给字段编号，闭包转换公式则沿用原文的 $sans("proj")_0$ 表示取首字段。]借助行变量，这可以用_参数多态_来表达：$sans("proj")_i : forall alpha_1 dots alpha_i rho. Pi space (alpha_1; dots; alpha_i; rho) -> alpha_i$。
 
 #remark[
   行由 Wand (1988) 发明，并由 Rémy (1994b) 改进，用于为_记录_上的操作赋予精确的类型。这里给出的元组情形更简单。行在
   #sf[OCaml] 中用于描述_对象_（Rémy and Vouillon, 1998）。Pottier 和 Rémy (2005) 对行有深入的解释。
 ]
 
-#[*回到采用 closure-passing 的闭包转换*] 行和递归类型使得可以定义 closure-passing 变体中类型的翻译：
+#[*回到采用 closure-passing 的闭包转换*] 有了行和递归类型，就可以定义 closure-passing 变体中的类型翻译：
 $
   sem(tau_1 -> tau_2) quad = quad exists rho. mu alpha. Pi space (((alpha times sem(tau_1)) -> sem(tau_2)) space ; rho)
 $
@@ -487,11 +487,11 @@ $
   仔细检查上述翻译在单态递归下的良类型性。
 ]
 
-这一编码难以适用于多态递归，问题在于：$f$ 的递归出现是从当前这次闭包调用中重建的，因而具有相同的类型——闭包是在类型特化之后才被调用的。
+要把这一编码用于多态递归，问题在于：$f$ 的递归出现是从闭包的当前这次调用中重建的；而闭包是在类型特化之后才调用的，所以这些出现的类型都相同。
 
-相比之下，在 environment-passing 编码中，环境包含一个用于递归调用的多态绑定，它在闭包被调用之前就已填入该闭包，_即_具有多态类型。
+相比之下，在 environment-passing 编码中，环境里有一个供递归调用使用的多态绑定，它在闭包调用之前就已填入该闭包，_即_填入时具有多态类型。
 
-我们只需稍改编码，像 environment-passing 的“fix-pack”变体那样使用递归闭包，就能在 System #sf[F] 中进行类型检查。#footnote[译注　原文此处写作 type-passing version。]
+幸运的是，只需稍改编码，像 environment-passing 的“fix-pack”变体那样使用递归闭包，就能在 System #sf[F] 中作类型检查。#footnote[译注　原文此处写作 type-passing version。]
 
 #remark[
   人们可能会想到改变闭包类型的编码 $sem(tau_1 -> tau_2)$ 来使编码奏效。然而，尽管在某些更有表达力的类型系统中这应当可行，但似乎没有简单的办法，在 System #sf[F] 中肯定做不到。
@@ -595,7 +595,7 @@ Wand (1997)。这些算法也_可以_做到保类型。
 去函数化是闭包转换的一种替代方案，它带来一个有意思的挑战，而这个挑战有一个简单的解决方案，例如可参见 Pottier 和 Gauthier
 (2006)。为_面向对象语言_设计一个高效的保类型编译器相当具有挑战性，例如可参见 Chen 和 Tarditi (2005)。
 
-人们也许会认为，System #sf[F] 中的引用可以通过把存储显式化而被翻译掉。这确实可以做到，但不是在 System #sf[F] 中，甚至也不是在 System $sans("F")^omega$ 中：这一翻译相当棘手，为了使翻译是良类型的，类型系统必须丰富到能够在存储本身是递归定义的上下文中表达存储的单调性。详见 Pottier (2011)。
+人们也许会认为，把存储显式化，就能把 System #sf[F] 中的引用翻译掉。这确实可以做到，但不是在 System #sf[F] 中，甚至也不是在 System $sans("F")^omega$ 中：这一翻译相当棘手，为了使翻译是良类型的，类型系统必须丰富到能够在存储本身是递归定义的上下文中表达存储的单调性。详见 Pottier (2011)。
 
 #exercise(id: "cps", name: "CPS 转换")[
   下面是按值调用 CPS 转换的一个无类型版本：

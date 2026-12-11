@@ -11,14 +11,14 @@
 #[*从 #sf[ML] 到 System #sf[F]。*] 简单类型缺乏多态，因此许多函数不得不针对不同类型重复编写；而 #sf[ML] 风格的_前束_
 （或秩 1）多态已经是一个相当大的改进，避免了大部分代码重复。
 
-事实上，这主要归功于_顶层_多态。#sf[ML] 虽然也允许_局部_ let 绑定的多态，但它并不那么关键，因此 #sf[Haskell] 可以要求为局部多态提供显式标注。当然，核心 #sf[ML] 仍然缺乏一等多态（即高秩多态）以及原始的存在类型。存在类型的缺失在一定程度上由 #sf[ML] 模块系统弥补了，模块系统允许类型抽象——这是大规模编程的一个关键特性。如今，#sf[ML] 也具有一等模块，它使得可以编码一等存在类型。最近，随着 GADT 的加入，也可以表达一等 iso-existential types。
+事实上，这主要归功于_顶层_多态。#sf[ML] 虽然也允许_局部_ let 绑定的多态，但它并不那么关键，因此 #sf[Haskell] 可以要求为局部多态提供显式标注。当然，核心 #sf[ML] 仍然缺乏一等多态（即高秩多态）以及原始的存在类型。存在类型的缺失在一定程度上由 #sf[ML] 模块系统弥补了，模块系统允许类型抽象——这是大规模编程的一个关键特性。如今，#sf[ML] 也有了一等模块，借助它可以编码一等存在类型。最近，随着 GADT 的加入，也可以表达一等 iso-existential types。
 
 当然，转向 System #sf[F] 使核心语言具有原始的一等存在类型和全称类型，避免了恼人的编码或限制。它能编码数据结构和更多的编程模式，从而提高了表达力。不过，System #sf[F] 的多态仍然有限……
 
 #[*System #sf[F] 的局限。*] 尽管 System #sf[F] 具有高秩多态，它有时仍然相当受限。
 
-我们用函数 #sf[pair_map] 来说明这一局限。它定义为
-$lambda f x y. (f space x, space f space y)$，它接收一个函数和一对参数，返回把该函数应用于每个参数所得结果组成的序对。（本可以把参数作为一个序对接收——名字 #sf[pair_map] 即由此而来——但分开接收稍微简单一些。）
+我们先用一个简单而颇能说明问题的例子来演示这一局限：函数 #sf[pair_map]，定义为
+$lambda f x y. (f space x, space f space y)$。它接收一个函数和一对参数，把函数分别应用于这两个参数，返回结果组成的序对。（本可以把参数作为一个序对接收——名字 #sf[pair_map] 即由此而来——但分开接收稍微简单一些。）
 
 这个函数在 System #sf[F] 中可以被赋予如下两个_不相容的_类型：
 $
@@ -27,9 +27,9 @@ $
 $
 第一个要求 $x$ 和 $y$ 具有共同的类型，第二个要求 $f$ 是多态的。反过来说，第一个允许函数的定义域和值域任意，第二个允许参数的类型任意。
 
-遗憾的是，在 System #sf[F] 中，无法给 #sf[pair_map] 一个涵盖上述两种情形的类型。要做到这一点，就得描述形如 $forall alpha. tau[alpha] -> sigma[alpha]$ 的函数类型。它们对 $alpha$ 多态，而定义域和值域可以分别由任意的单洞类型上下文 $tau$ 和 $sigma$ 给出。
+遗憾的是，在 System #sf[F] 中，无法给 #sf[pair_map] 一个涵盖上述两种类型的类型：System #sf[F] 无法描述这样的函数类型——函数对一个参数多态，而定义域和值域在其他方面任意，_即_形如 $forall alpha. tau[alpha] -> sigma[alpha]$，其中 $tau$ 和 $sigma$ 是任意的单洞类型。
 
-为了解决这一问题，我们需要对 $sigma$ 和 $tau$ 进行抽象，它们在这里是单洞上下文，_即_ kind 为 $star.op -> star.op$ 的_类型函数_：
+为了解决这一问题，我们需要对 $sigma$ 和 $tau$ 作抽象，它们在这里是单洞上下文，_即_ kind 为 $star.op -> star.op$ 的_类型函数_：
 $
   forall phi. forall psi. forall alpha_1. forall alpha_2. (forall alpha. phi space alpha -> psi space alpha) -> phi space alpha_1 -> phi space alpha_2 -> psi space alpha_1 times psi space alpha_2
 $
@@ -38,7 +38,7 @@ $
 == 从 System #sf[F] 到 System $sans("F")^omega$ <gloss-kind>
 
 #[*kind。*] 为了突出 System #sf[F] 与 System $sans("F")^omega$ 之间的微小差异，我们首先引入一个带 kind 的 System #sf[F]
-的替代表述。这完全不改变表达力：kind 用来对不同 kind 的类型变量进行分类，不过这里仅引入唯一的 kind，即 $*$；我们仍用元变量 $kappa$ 表示任意 kind，尽管它目前只有一个元素。
+的替代表述。这完全不改变表达力：kind 用来给不同 kind 的类型变量分类，不过这里仅引入唯一的 kind，即 $*$；我们仍用元变量 $kappa$ 表示任意 kind，尽管它目前只有一个元素。
 
 于是，类型的良构性 $Gamma tack tau$ 可以改写为一个 kinding 判断 $Gamma tack tau : *$，归纳定义如下：
 #rules(
@@ -144,13 +144,13 @@ System $sans("F")^omega$ 中类型检查的可判定性依赖于类型等价的�
 === 性质
 
 主要性质仍然成立，证明与 System #sf[F] 中的证明相似。#footnote[译注　英文原文此处作 System $sans("F")^omega$。按本节上下文，所指应是扩展前的 System #sf[F]。]
-- _类型可靠性。_证明通过_主体归约_和_进展性_进行。
+- _类型可靠性。_证明由_主体归约_和_进展性_给出。
 - _归约的终止性。_在没有其他可用于引入递归的构造（如递归类型、递归定义，或引用、异常、控制等副作用）时，这一性质成立。
-- _类型检查是可判定的。_这需要在类型层面进行归约以检查类型相等。可以用完全归约求出两个类型的正规形并比较，也可以只归约到头正规形。类型的正规形是存在的，因为类型语言是一个简单类型 $lambda$-演算（其中 kind 扮演类型的角色）。
+- _类型检查是可判定的。_要检查类型相等，就需要在类型层面作归约。可以用完全归约求出两个类型的正规形并比较，也可以只归约到头正规形。类型的正规形是存在的，因为类型语言是一个简单类型 $lambda$-演算（其中 kind 扮演类型的角色）。
 
 == 表达力
 
-System $sans("F")^omega$ 提高了表达力，并解决了上面讨论的 System #sf[F] 的局限：对类型算子进行抽象可以增强多态性，使更多的项具有主类型。下文用 #sf[pair_map] 展示如何获得更一般的类型，再说明如何抽象单子之类的数据结构，以及如何编码非正则数据类型和类型相等，等等。
+System $sans("F")^omega$ 提高了表达力，并解决了上面讨论的 System #sf[F] 的局限：对类型算子作抽象可以增强多态性，使更多的项具有主类型。下文用 #sf[pair_map] 展示如何获得更一般的类型，再说明如何抽象单子之类的数据结构，以及如何编码非正则数据类型和类型相等，等等。
 
 kind 标注常常使代码难以阅读。为方便起见，我们经常省略它们：用 $alpha$ 和 $beta$ 表示 kind 为 $*$ 的类型变量，用 $phi$
 和 $psi$ 表示 kind 为 $* => *$ 的类型变量，或由上下文给出的某个任意 kind $kappa$ 的类型变量。
@@ -185,7 +185,7 @@ $
 
 === 对类型算子的抽象
 
-给定一个类型算子 $phi$，一个单子由下述记录中的两个函数给出。#footnote[译注　原文作“a pair of two functions”（由两个函数组成的一对），而下式实际为一个记录，此处按下式译出。]它们还须满足相应的单子定律。
+给定一个类型算子 $phi$，一个单子由下述记录中的两个函数给出（它们还须满足某些定律）。#footnote[译注　原文作“a pair of two functions”（由两个函数组成的一对），而下式实际为一个记录，此处按下式译出。]
 $
   sans("monad") & eq.delta lambda phi. {sans("ret") : forall alpha. alpha -> phi space alpha; space sans("bind") : forall alpha. forall beta. phi space alpha -> (alpha -> phi space beta) -> phi space beta} \
   & : (* => *) => *
@@ -217,7 +217,7 @@ $
 （$sem(sans("unpack")_(exists alpha. tau))$ 也有类似的编码）。在 System #sf[F] 中，这需要为每个类型 $tau$ 编写不同的代码。事实上，当 $tau$ 变化时共享这段代码需要对 $tau$ 进行抽象，这在 System #sf[F] 中是不可能的——但在 System
 $sans("F")^omega$ 中却很自然！
 
-在 System $sans("F")^omega$ 中，我们允许存在类型对高阶 kind 的变量进行抽象：
+在 System $sans("F")^omega$ 中，我们允许存在类型对高阶 kind 的变量作抽象：
 $ sem(exists alpha. tau) eq.delta forall beta. (forall alpha. tau -> beta) -> beta $
 事实上，我们不必为此引入一个专门的构造 $exists alpha. tau$。我们可以改为引入一个以 $kappa$ 为索引、kind 分别为 $(kappa => *) => *$
 的类型常量族 $exists_kappa$#footnote[译注　原文此处误作 $kappa => *$；与下文的定义及 kind 表一致，应为 $(kappa => *) => *$。]。然后把 $exists alpha. tau$ 写成 $exists_kappa (lambda alpha. tau)$。
@@ -235,7 +235,7 @@ $
 $
 其好处在于，这一编码不必在元层面定义，而可以直接作为 System $sans("F")^omega$ 中的项一劳永逸地给出——只是以 kind 为索引。
 
-#[*利用对类型算子的抽象。*] 由于可以对类型函数进行抽象，System $sans("F")^omega$ 中存在类型的编码得以简化，原始的类型构造也可以用类型常量来代替——只有箭头类型因其特殊地位仍保留为原始构造。
+#[*利用对类型算子的抽象。*] 由于可以对类型函数作抽象，System $sans("F")^omega$ 中存在类型的编码得以简化，原始的类型构造也可以用类型常量来代替——只有箭头类型因其特殊地位仍保留为原始构造。
 $ tau = alpha | lambda alpha : kappa. tau | tau space tau | tau -> tau | sans("G") $
 左栏给出了类型常量族 $sans("G") in cal(G)$ 中各常量的 kind：
 #grid(columns: (1fr, 1fr), align: horizon,
@@ -251,7 +251,7 @@ $
   forall (phi #r($kk kappa$)). tau & eq.delta forall_kappa (lambda (phi #r($kk kappa$)). tau) \
   exists (phi #r($kk kappa$)). tau & eq.delta exists_kappa (lambda (phi #r($kk kappa$)). tau)
 $)
-为书写方便，仍可使用右栏所列的记号。它们都是语法糖。#footnote[译注　原文将 $+$ 的结果 kind 写作 $kappa$，并在右栏积类型与和类型的等式左侧漏掉了下标。此处已与等式右侧统一。]
+为方便起见，仍可提供右栏所列的记号，不过它们只是语法糖而已！#footnote[译注　原文将 $+$ 的结果 kind 写作 $kappa$，并在右栏积类型与和类型的等式左侧漏掉了下标。此处已与等式右侧统一。]
 
 #[*对 kind 的抽象。*] 尽管这本身不属于 System $sans("F")^omega$，我们也可以允许对 small kind 的直谓抽象（见第 #ref(<sec-fw-kinds>, supplement: none) 节），_即_允许形如 $lambda chi. tau$、kind 为 $forall chi. kappa$ 的类型，其中 $chi$ 对 small kind 进行抽象。于是我们可以写：
 #grid(columns: 3, column-gutter: 2em, align: horizon,
@@ -313,7 +313,7 @@ $
   & quad | sans("Zero") : forall alpha. sans("Seq") (alpha times alpha) -> sans("Seq") alpha \
   & quad | sans("One") : forall alpha. alpha -> sans("Seq") (alpha times alpha) -> sans("Seq") alpha
 $
-它在 System $sans("F")^omega$ 中的编码如下。各构造子和 $sans("fold")$ 都先给出擦除类型后的项，再给出类型及相应的显式类型项。#footnote[译注　原文在无类型的 $sans("Zero")$ 中多写了 $alpha$，又在显式类型的 $sans("Nil")$ 和 $sans("One")$ 中分别漏掉了 $n$ 和 $s$ 的类型实参 $alpha$。下式已按各分支的类型订正。]
+它在 System $sans("F")^omega$ 中可以编码如下。#footnote[译注　原文在无类型的 $sans("Zero")$ 中多写了 $alpha$，又在显式类型的 $sans("Nil")$ 和 $sans("One")$ 中分别漏掉了 $n$ 和 $s$ 的类型实参 $alpha$。下式已按各分支的类型订正。]
 #let b(x) = text(fill: blue, x)
 #let SeqT = $forall phi. (forall alpha. phi space alpha) -> (forall alpha. phi space (alpha times alpha) -> phi space alpha) -> (forall alpha. alpha -> phi space (alpha times alpha) -> phi space alpha) -> phi space alpha$
 #let SeqArgs = $lambda n : forall alpha. phi space alpha. lambda z : forall alpha. phi space (alpha times alpha) -> phi space alpha. lambda s : forall alpha. alpha -> phi space (alpha times alpha) -> phi space alpha.$
@@ -339,7 +339,7 @@ $
 $
 如果没有给出有类型的 Church 编码，可以按如下步骤重建它：
 - 首先，构造无类型的 Church 编码：
-  - 编码的类型就是按情形析构的类型：它带有参数（对 $alpha$ 多态），并对序列的结果类型进行抽象（对 $phi$ 多态），然后接收与数据类型构造子数目相同的函数，最后返回一个类型为 $phi space alpha$ 的项，因此 $phi$ 和 $alpha$ 都由使用者选择。
+  - 编码的类型就是按情形析构的类型：它带有参数（对 $alpha$ 多态），并对序列的类型作抽象（对 $phi$ 多态），然后接收与数据类型构造子数目相同的函数，最后返回一个类型为 $phi space alpha$ 的项，因此 $phi$ 和 $alpha$ 都由使用者选择。
   - 然后可以写出无类型的编码：每个构造子只是等待三个析构函数（对应三种构造子的三个动作），并把与自己对应的动作应用于自己的参数。
   - $sans("fold")$ 把 $sans("Seq") alpha$ 的消去形式作 $eta$-展开。它对 $alpha$ 多态，先接收一个类型为 $sans("Seq") alpha$ 的参数 $ell$，然后为每个构造子接收一个动作，把这些动作传给 $ell$。#footnote[译注　原文作“Fold is just the $eta$-expansion of the type of $sans("Seq") alpha$”（$sans("fold")$ 不过是 $sans("Seq") alpha$ 的类型的 $eta$-展开），此处按 $sans("fold")$ 的定义意译。原文又把 $ell$ 的类型展开写作 $lambda alpha. forall phi. (forall alpha. phi space alpha) -> (forall alpha. phi space (alpha times alpha) -> phi space alpha) -> (forall alpha. alpha -> phi space (alpha times alpha) -> phi space alpha) -> phi space alpha A$，有误（多了 $lambda alpha.$ 与末尾的 $A$），此处依上式写为 $sans("Seq") alpha$。]
 - 其次，各构造函数的类型与相应构造子的类型完全相同。
@@ -423,7 +423,7 @@ $
 其中 $chi$ 是 small kind 变量。#footnote[译注　原文 small kind 的文法漏列了 $chi$。在 $forall chi. kappa$ 中，$chi$ 可以出现在 $kappa$ 中。]直谓的 kind 多态保持 $sans("F")^omega$ 的主要性质。然而，如果我们允许非直谓的 kind 抽象，_即_用多态 kind 实例化 kind 变量，就会陷入
 Girard 悖论，类型系统将不再可靠（逻辑上不一致）。#footnote[译注　原文作“the type system would be ill-founded”，此处意译。]
 
-Hurkens (1995) 提出了这一悖论的一个简化形式，Coquand (1996) 对其进行了重新审视。这个悖论可以在允许非直谓 kind 抽象的 $sans("F")^omega$ 扩展中实现。#footnote[参见 #link("https://pauillac.inria.fr/~remy/mpri/hurkens.fw")[`https://pauillac.inria.fr/~remy/mpri/hurkens.fw`]。译注　原文此句写作“impredicative type abstraction”（非直谓类型抽象），按本节上下文指对 kind 的抽象，故译作“非直谓 kind 抽象”。]
+Hurkens (1995) 提出了这一悖论的一个简化形式，Coquand (1996) 又重新审视了它。这个悖论可以在允许非直谓 kind 抽象的 $sans("F")^omega$ 扩展中实现。#footnote[参见 #link("https://pauillac.inria.fr/~remy/mpri/hurkens.fw")[`https://pauillac.inria.fr/~remy/mpri/hurkens.fw`]。译注　原文此句写作“impredicative type abstraction”（非直谓类型抽象），按本节上下文指对 kind 的抽象，故译作“非直谓 kind 抽象”。]
 
 有了 kind 多态，第 #ref(<sec-fw-existentials>, supplement: none) 节所示的量词编码就可以用单个常量代替以 kind 为索引的常量族。它还带来了更多的主类型——例如可参见第 #ref(<sec-fw-pair-map>, supplement: none) 节关于 #sf[pair_map] 的讨论。
 
@@ -432,7 +432,7 @@ $
   sans("filled") & : * => sans("field") #h(6em) & sans("box") & : sans("field") => * \
   sans("empty") & : sans("field")
 $
-这将阻止形成诸如 $sans("box") (alpha -> sans("filled") alpha)$ 之类的类型。这使得可以构造类型为 $sans("box") theta$ 的值
+这将阻止形成诸如 $sans("box") (alpha -> sans("filled") alpha)$ 之类的类型。借此可以构造类型为 $sans("box") theta$ 的值
 $v$，其中 $theta$ 的 kind 为 #sf[field]，它静态地说明 $v$ 是填有（#sf[filled]）一个类型为 $tau$ 的值，还是为空（#sf[empty]）。#sf[OCaml] 中也用这种 kinding 规则处理对象类型的行，只是表层语法对用户隐藏了 kind：
 ```ocaml
 let get (x : < get : 'a; .. >) : 'a = x#get
@@ -446,7 +446,7 @@ Gauthier 和 Pottier (2004)。）对于高阶类型，情况更加棘手，因�
 
 此外，类型语言会变成带不动点算子的简单类型 $lambda$-演算：类型归约可能不终止。因此类型相等变得不可判定，类型检查也是如此。
 
-一个解决办法是把递归限制在基本 kind $*$ 上。这允许定义递归类型，但不允许递归的类型函数。这样的扩展已被证明是可靠且可判定的，但仅限于等价递归类型的弱形式（有展开规则而没有唯一性规则）——参见 Cai et al. (2016)。
+一个解决办法是把递归限制在基本 kind $*$ 上。这样可以定义递归类型，但不能定义递归的类型函数。这样的扩展已被证明是可靠且可判定的，但仅限于等价递归类型的弱形式（有展开规则而没有唯一性规则）——参见 Cai et al. (2016)。
 
 #[*equirecursive kinds*] 递归也可以只发生在 kind 层面，允许 kind 本身是递归的。那样，类型语言就是带递归类型的简单类型 $lambda$-演算，它等价于_无类型_ $lambda$-演算：每个项都可定型。因此，如果不加进一步的限制，类型归约可能不终止，类型相等也无法良好定义。
 
@@ -485,7 +485,7 @@ $ exists macron(phi). forall macron(alpha). tau[macron(alpha)] -> sigma[macron(a
 
 应用函子 `F` 之前先将其解包，得到一组抽象类型函数 $macron(phi)$，以及一个类型为 $forall macron(alpha). tau[macron(alpha)] -> sigma[macron(alpha), macron(phi) space macron(alpha)]$ 的函子。#footnote[译注　原文作“becoming of type $forall macron(alpha). tau[macron(alpha)] -> sigma[macron(alpha), phi space alpha]$ for some unknown $phi$”，漏了上横线；此处与上文的类型形式统一。]与前面一样，先用结构参数的抽象类型 $macron(rho)$ 实例化该函子，再将其应用于结构 $X$，便得到类型为 $sigma[macron(rho), macron(phi) space macron(rho)]$ 的结构 $Z$。
 
-这里 $macron(phi) space macron(rho)$ 是应用所创建的抽象类型。其中每个 $phi space macron(rho)$ 都是一个新的抽象类型。由于类型函数 $phi$ 本身是抽象的，我们不知道其结果类型的具体表示。#footnote[译注　原文作“Each $phi space rho$ is a new abstract type—one we know nothing about, as it is the application of an abstract type to $macron(rho)$”，此处补上 $rho$ 的上横线，并对后半句作了意译。]然而，只要函子只被打开一次、再用于两次应用，以_相同_参数（从而相同的
+这里 $macron(phi) space macron(rho)$ 是应用所创建的抽象类型。其中每个 $phi space macron(rho)$ 都是一个新的抽象类型：它是一个抽象类型对 $macron(rho)$ 的应用，我们对它一无所知。#footnote[译注　原文此处写作 $phi space rho$，此处补上 $rho$ 的上横线。]然而，只要函子只被打开一次、再用于两次应用，以_相同_参数（从而相同的
 $macron(rho)$）进行的两次连续应用将创建两个_相容的_结构，其签名具有相同的_共享_抽象类型 $macron(phi) space macron(rho)$。
 
 示意地说，原来的编码（如下方左侧所示）被替换为右侧的编码：#footnote[译注　原书此处左栏写作 $sans("unpack") (sans("F")(sans("X")))$，混用了 #sf[OCaml] 的函子应用语法并省略了抽象类型实参 $macron(rho)$；与上文 generative functor 的编码及右栏一致，应为 $sans("unpack") (sans("F") space macron(rho) space sans("X"))$。]
