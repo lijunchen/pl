@@ -75,9 +75,9 @@
   #entry([后端，编译器（back-end, compiler），#pg(39)])
   #entry([后向分析（backward analysis），#pg(40)])
   #entry([基规则（base rule），#pg(1024)])
-  #entry([基本块早点（basic-block early），#pg(41)])
+  #entry([基本块早期点（basic-block early），#pg(41)])
   #entry([基本块出口（basic-block exit），#pg(42)])
-  #entry([基本块晚点（basic-block late），#pg(43)])
+  #entry([基本块晚期点（basic-block late），#pg(43)])
   #entry([位集（bitsets），#pg(44)])
   #entry(
     [块（block）],
@@ -90,7 +90,7 @@
   #entry([C-SSA，#pg(48)])
   #entry([调用约定（calling conventions），#pg(49)])
   #entry([CFG 合并（CFG merge），#pg(50)])
-  #entry([递归链（chain of recurrences），#pg(51)])
+  #entry([递推链（chain of recurrences），#pg(51)])
   #entry([链规则（chain rule），#pg(1021)])
   #entry([混沌迭代（chaotic iteration），#pg(52)])
   #entry([$chi$ 函数（$chi$-function），#pg(1011)])
@@ -177,7 +177,7 @@
     [直接，#pg(120)],
     [树，#pg(121)],
   )
-  #entry([下安全（downsafe），#pg(122)])
+  #entry([downsafe，#pg(122)])
   #entry(
     [丢弃（dropping）],
     [$lambda$，#pg(123)],
@@ -187,7 +187,7 @@
   #entry([重复边（duplicated edges），#pg(126)])
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[E])))
 
-  #entry([早点，基本块的（early point, of a basic block），#pg(127)])
+  #entry([早期点，基本块的（early point, of a basic block），#pg(127)])
   #entry([边分割（edge splitting），#pg(128)])
   #entry([空块消除（empty block elimination），#pg(129)])
   #entry([入口节点（entry node），#pg(130)])
@@ -211,7 +211,7 @@
   #entry([FPGA，#pg(143)])
   #entry([自由，见变量])
   #entry([完全冗余（full redundancy），#pg(144)])
-  #entry([完全可预期，见下安全])
+  #entry([完全可预期，见 downsafe])
   #entry([函数式语言（functional language），#pg(145)])
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[G])))
 
@@ -246,7 +246,7 @@
   #entry([插入，$phi.alt$ 函数的（insertion, of $phi.alt$-function），#pg(163)])
   #entry([指令（instruction），#pg(164)])
   #entry([指令级并行，ILP（Instruction Level Parallelism, ILP），#pg(165)])
-  #entry([指令调度，预处理（instruction scheduling, prepass），#pg(166)])
+  #entry([指令调度，前置（instruction scheduling, prepass），#pg(166)])
   #entry(
     [指令集体系结构（instruction set architecture），#pg(167)],
     [ISA，#pg(168)],
@@ -286,7 +286,7 @@
   #entry([$lambda$ 记号（$lambda$-notation），#pg(196)])
   #block(above: 0.9em, below: 0.2em, sticky: true, par(text(size: 1.08em, strong[L])))
 
-  #entry([晚点，基本块的（late point, of a basic block），#pg(197)])
+  #entry([晚期点，基本块的（late point, of a basic block），#pg(197)])
   #entry([格，完全（lattice, complete），#pg(1002)])
   #entry([最近公共祖先（least common ancestor），#pg(198)])
   #entry([let 绑定（let-binding），#pg(199)])
@@ -375,7 +375,7 @@
   #entry([PRE，见冗余消除，#pg(261)])
   #entry([PRE，计算最优性（PRE, computational optimality），#pg(262)])
   #entry([PRE，正确性（PRE, correctness），#pg(263)])
-  #entry([PRE，生存期最优性（PRE, lifetime optimality），#pg(264)])
+  #entry([PRE，生命周期最优性（PRE, lifetime optimality），#pg(264)])
   #entry([PRE，加载的（PRE, of loads），#pg(265)])
   #entry([PRE，加载与存储的（PRE, of loads and stores），#pg(266)])
   #entry([PRE，存储的（PRE, of stores），#pg(267)])

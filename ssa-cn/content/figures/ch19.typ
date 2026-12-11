@@ -70,8 +70,8 @@
   bl(320.3, 69.3, text(size: 10.4pt, raw("SHL")))  // F18
   bl(299.1, 106.1, text(size: 10.4pt, raw("ADD")))  // F18
   bl(299.1, 148.6, text(size: 10.4pt, raw("LD")))  // F18
-  bl(45.9, 49.2, text(size: 8.2pt, "rule"))  // Utopia-Reg
-  bl(223.8, 49.2, text(size: 8.2pt, "cost"))  // Utopia-Reg
+  bl(45.9, 49.2, text(size: 8.2pt, font: heiti-font, "规则"))  // Utopia-Reg
+  bl(223.8, 49.2, text(size: 8.2pt, font: heiti-font, "代价"))  // Utopia-Reg
   bl(17.1, 60.7, text(size: 8.2pt, emph("R")))  // Utopia-Ita
   bl(21.6, 61.9, text(size: 5.5pt, "1"))  // Utopia-Reg
   bl(40.9, 60.7, text(size: 9.4pt, raw("s")))  // F59
@@ -288,8 +288,8 @@
   sa(254.3, 319.5, 254.3, 308.6, head: false, pen: 0.54pt)
   sa(254.3, 330.5, 254.3, 319.5, head: false, pen: 0.54pt)
   sa(254.3, 341.5, 254.3, 330.5, head: false, pen: 0.54pt)
-  bl(45.9, 247.0, text(size: 8.2pt, "rule"))  // Utopia-Reg
-  bl(154.8, 247.0, text(size: 8.2pt, "cost"))  // Utopia-Reg
+  bl(45.9, 247.0, text(size: 8.2pt, font: heiti-font, "规则"))  // Utopia-Reg
+  bl(154.8, 247.0, text(size: 8.2pt, font: heiti-font, "代价"))  // Utopia-Reg
   bl(17.1, 258.5, text(size: 8.2pt, emph("R")))  // Utopia-Ita
   bl(21.6, 259.8, text(size: 5.5pt, "1"))  // Utopia-Reg
   bl(45.8, 258.5, text(size: 9.4pt, raw("imm")))  // F43
@@ -491,6 +491,8 @@
   at(123.7, 49.2, ellipse(width: 42.5pt, height: 22.7pt, fill: rgb("#d9d9ff"), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(176.5, 49.2, ellipse(width: 42.5pt, height: 22.7pt, fill: rgb("#d9d9ff"), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(143.1, 6.7, ellipse(width: 56.5pt, height: 22.7pt, fill: rgb("#d9d9ff"), stroke: (paint: luma(0%), thickness: 0.40pt)))
+  at(88.0, 165.3, ellipse(width: 55.7pt, height: 22.7pt, fill: rgb("#d9d9ff"), stroke: (paint: luma(0%), thickness: 0.40pt)))
+  at(228.1, 165.3, ellipse(width: 54.5pt, height: 22.7pt, fill: rgb("#d9d9ff"), stroke: (paint: luma(0%), thickness: 0.40pt)))
   sa(163.7, 134.1, 206.6, 134.1, head: true, pen: 0.40pt)
   cubic-arrow((274.5, 123.2), (257.1, 96.4), (242.1, 82.9), (214.4, 68.7), pen: 0.40pt, head: true)
   cubic-arrow((132.7, 70.1), (112.7, 86.1), (103.2, 99.0), (94.2, 122.1), pen: 0.40pt, head: true)

@@ -3,6 +3,7 @@
 // 第 22 章插图（原书 pp. 317–336）。图 22.1、22.2、22.5 由原图矢量数据逐项转写（rawgen.py），
 // 去掉了 TikZ 软阴影；图 22.3、22.4 原为手绘草图，按其内容重画。
 #let bl(x, y, body) = at(x - 60, y, box(width: 120pt, height: 0pt, align(center, text(top-edge: "baseline", bottom-edge: "baseline", body))))
+#let ml(x, y, body, size: 8pt) = at(x, y - 0.4, box(width: 160pt, height: 0pt, align(left, text(size: size, top-edge: "baseline", bottom-edge: "baseline", body))))
 
 #let fig-22-1 = fig(340.0, 164.0, {
   at(27.0, 13.9, rect(width: 47.8pt, height: 43.2pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
@@ -99,73 +100,11 @@
   sa(296.2, 57.4, 296.2, 100.5, head: false, pen: 0.80pt)
   sa(296.2, 100.5, 270.8, 65.6, head: false, pen: 0.80pt)
   sa(270.8, 65.6, 311.8, 79.0, head: false, pen: 0.80pt)
-  bl(40.2, 23.6, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(49.7, 23.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(59.9, 23.6, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(40.2, 33.5, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(49.6, 33.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(59.8, 33.5, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(40.2, 43.5, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(49.8, 43.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(60.0, 43.5, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(42.4, 53.5, text(size: 8.0pt, "if"))  // Utopia-Reg
-  bl(55.0, 53.5, text(size: 8.0pt, "(...)"))  // Utopia-Reg
-  bl(34.9, 72.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(43.5, 72.9, text(size: 8.0pt, "←"))  // MathDesign
-  bl(53.1, 72.9, text(size: 8.0pt, "12"))  // Utopia-Reg
-  bl(34.9, 82.8, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(43.7, 82.8, text(size: 8.0pt, "←"))  // MathDesign
-  bl(51.5, 82.8, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(32.1, 103.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(40.7, 103.1, text(size: 8.0pt, "←"))  // MathDesign
-  bl(50.3, 103.1, text(size: 8.0pt, "42"))  // Utopia-Reg
-  bl(57.9, 103.1, text(size: 8.0pt, "+"))  // MathDesign
-  bl(64.2, 103.1, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(32.1, 113.1, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(40.9, 113.1, text(size: 8.0pt, "←"))  // MathDesign
-  bl(48.5, 113.1, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(41.0, 133.3, text(size: 8.0pt, "return"))  // Utopia-Reg
-  bl(57.5, 133.3, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(63.5, 133.3, text(size: 8.0pt, "+"))  // MathDesign
-  bl(70.2, 133.3, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(78.4, 133.3, text(size: 8.0pt, "+"))  // MathDesign
-  bl(84.2, 133.3, text(size: 8.0pt, emph("p")))  // Utopia-Ita
   bl(8.3, 18.9, text(size: 6.6pt, fill: rgb("#66c2a5"), emph("p")))  // Utopia-Ita
   bl(12.2, 30.3, text(size: 6.6pt, fill: rgb("#fc8d62"), emph("a")))  // Utopia-Ita
   bl(16.1, 40.3, text(size: 6.6pt, fill: rgb("#8da0cb"), emph("b")))  // Utopia-Ita
   bl(24.4, 69.7, text(size: 6.6pt, fill: rgb("#e78ac3"), emph("x")))  // Utopia-Ita
   bl(20.4, 78.1, text(size: 6.6pt, fill: rgb("#a6d854"), emph("y")))  // Utopia-Ita
-  bl(165.6, 24.6, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(175.1, 24.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(185.3, 24.6, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(165.5, 34.6, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(175.0, 34.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(185.2, 34.6, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(165.6, 44.5, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(175.1, 44.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(185.4, 44.5, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(167.8, 54.5, text(size: 8.0pt, "if"))  // Utopia-Reg
-  bl(180.4, 54.5, text(size: 8.0pt, "(...)"))  // Utopia-Reg
-  bl(123.5, 85.2, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(132.0, 85.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(141.7, 85.2, text(size: 8.0pt, "12"))  // Utopia-Reg
-  bl(123.5, 95.1, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(132.2, 95.1, text(size: 8.0pt, "←"))  // MathDesign
-  bl(140.1, 95.1, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(194.3, 85.2, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(202.9, 85.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(212.5, 85.2, text(size: 8.0pt, "42"))  // Utopia-Reg
-  bl(220.1, 85.2, text(size: 8.0pt, "+"))  // MathDesign
-  bl(226.5, 85.2, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(194.3, 95.1, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(203.1, 95.1, text(size: 8.0pt, "←"))  // MathDesign
-  bl(210.7, 95.1, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(155.0, 132.1, text(size: 8.0pt, "return"))  // Utopia-Reg
-  bl(171.5, 132.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(177.5, 132.1, text(size: 8.0pt, "+"))  // MathDesign
-  bl(184.2, 132.1, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(192.4, 132.1, text(size: 8.0pt, "+"))  // MathDesign
-  bl(198.2, 132.1, text(size: 8.0pt, emph("p")))  // Utopia-Ita
   bl(137.6, 19.9, text(size: 6.6pt, fill: rgb("#66c2a5"), emph("p")))  // Utopia-Ita
   bl(126.3, 134.9, text(size: 6.6pt, fill: rgb("#66c2a5"), emph("p")))  // Utopia-Ita
   bl(141.5, 31.4, text(size: 6.6pt, fill: rgb("#fc8d62"), emph("a")))  // Utopia-Ita
@@ -185,6 +124,24 @@
   at(268.5, 63.3, circle(radius: 2.3pt, fill: black))
   at(268.5, 90.0, circle(radius: 2.3pt, fill: black))
   at(293.8, 98.2, circle(radius: 2.3pt, fill: black))
+  ml(38, 23.6, $p <- dots.h$)
+  ml(38, 33.5, $a <- dots.h$)
+  ml(38, 43.5, $b <- dots.h$)
+  ml(39.5, 53.5, $"if" (dots.h)$)
+  ml(32.7, 72.9, $x <- 12$)
+  ml(32.7, 82.8, $y <- b$)
+  ml(29.9, 103.1, $x <- 42 + b$)
+  ml(29.9, 113.1, $y <- a$)
+  ml(30.5, 133.3, $"return" x + y + p$)
+  ml(163.3, 24.6, $p <- dots.h$)
+  ml(163.3, 34.6, $a <- dots.h$)
+  ml(163.3, 44.5, $b <- dots.h$)
+  ml(164.8, 54.5, $"if" (dots.h)$)
+  ml(121.3, 85.2, $x <- 12$)
+  ml(121.3, 95.1, $y <- b$)
+  ml(192.1, 85.2, $x <- 42 + b$)
+  ml(192.1, 95.1, $y <- a$)
+  ml(144.5, 132.1, $"return" x + y + p$)
 })
 
 #let fig-22-2 = fig(340.0, 180.0, {
@@ -294,42 +251,6 @@
   sa(180.8, 96.2, 180.8, 100.9, head: false, pen: 1.20pt, color: rgb("#a6d854"))
   sa(285.7, 96.2, 285.7, 100.9, head: false, pen: 1.20pt, color: rgb("#a6d854"))
   sa(237.5, 113.8, 237.5, 139.8, head: false, pen: 1.20pt, color: rgb("#a6d854"))
-  bl(77.7, 36.0, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(87.2, 36.0, text(size: 8.0pt, "←"))  // MathDesign
-  bl(97.5, 36.0, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(77.7, 46.0, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(87.1, 46.0, text(size: 8.0pt, "←"))  // MathDesign
-  bl(97.4, 46.0, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(77.7, 56.0, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(87.3, 56.0, text(size: 8.0pt, "←"))  // MathDesign
-  bl(97.5, 56.0, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(80.0, 65.9, text(size: 8.0pt, "if"))  // Utopia-Reg
-  bl(92.5, 65.9, text(size: 8.0pt, "(...)"))  // Utopia-Reg
-  bl(35.6, 96.6, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(44.2, 96.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(53.8, 96.6, text(size: 8.0pt, "12"))  // Utopia-Reg
-  bl(35.6, 106.6, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(44.4, 106.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(52.2, 106.6, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(106.5, 92.5, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(110.6, 89.6, text(size: 5.6pt, "′"))  // MathDesign
-  bl(117.4, 92.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(127.0, 92.5, text(size: 8.0pt, "42"))  // Utopia-Reg
-  bl(134.6, 92.5, text(size: 8.0pt, "+"))  // MathDesign
-  bl(140.9, 92.5, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(106.5, 102.5, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(115.3, 102.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(122.9, 102.5, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(106.5, 112.5, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(115.1, 112.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(122.9, 112.5, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(127.0, 109.5, text(size: 5.6pt, "′"))  // MathDesign
-  bl(67.2, 143.6, text(size: 8.0pt, "return"))  // Utopia-Reg
-  bl(83.6, 143.6, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(89.6, 143.6, text(size: 8.0pt, "+"))  // MathDesign
-  bl(96.4, 143.6, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(104.6, 143.6, text(size: 8.0pt, "+"))  // MathDesign
-  bl(110.3, 143.6, text(size: 8.0pt, emph("p")))  // Utopia-Ita
   bl(49.8, 31.3, text(size: 6.6pt, fill: rgb("#66c2a5"), emph("p")))  // Utopia-Ita
   bl(38.4, 146.4, text(size: 6.6pt, fill: rgb("#66c2a5"), emph("p")))  // Utopia-Ita
   bl(53.7, 42.8, text(size: 6.6pt, fill: rgb("#fc8d62"), emph("a")))  // Utopia-Ita
@@ -338,72 +259,6 @@
   bl(96.9, 91.8, text(size: 6.6pt, fill: rgb("#ffd92f"), emph("x")))  // Utopia-Ita
   bl(100.2, 89.4, text(size: 4.7pt, fill: rgb("#ffd92f"), "′"))  // MathDesign
   bl(44.6, 146.4, text(size: 6.6pt, fill: rgb("#a6d854"), emph("y")))  // Utopia-Ita
-  bl(267.5, 25.6, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(271.2, 27.2, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(279.2, 25.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(289.4, 25.6, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(267.2, 35.6, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(271.4, 37.2, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(279.4, 35.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(289.5, 35.6, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(267.5, 45.5, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(271.2, 47.1, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(279.3, 45.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(289.4, 45.5, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(270.8, 55.5, text(size: 8.0pt, "if"))  // Utopia-Reg
-  bl(283.4, 55.5, text(size: 8.0pt, "(...)"))  // Utopia-Reg
-  bl(192.5, 86.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(196.2, 87.7, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(202.6, 87.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(213.2, 86.1, text(size: 8.0pt, "12"))  // Utopia-Reg
-  bl(192.5, 96.1, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(195.6, 97.7, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(202.0, 97.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(210.8, 96.1, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(214.5, 97.7, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(297.3, 86.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(301.1, 87.7, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(307.5, 87.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(318.0, 86.1, text(size: 7.9pt, "42"))  // Utopia-Reg
-  bl(325.8, 86.1, text(size: 7.9pt, "+"))  // MathDesign
-  bl(331.9, 86.1, text(size: 8.0pt, emph("b")))  // Utopia-Ita
-  bl(335.6, 87.7, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(297.4, 96.1, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(300.5, 97.7, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(306.9, 97.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(315.5, 96.1, text(size: 8.0pt, emph("a")))  // Utopia-Ita
-  bl(319.6, 97.7, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(249.2, 122.7, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(252.9, 124.3, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(259.3, 124.3, text(size: 8.0pt, "←"))  // MathDesign
-  bl(268.7, 122.7, text(size: 8.0pt, "ϕ"))  // MathDesign
-  bl(273.3, 122.7, text(size: 8.0pt, "("))  // MathDesign
-  bl(277.0, 122.7, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(280.7, 124.3, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(283.8, 122.7, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(287.5, 122.7, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(291.9, 124.3, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(295.1, 122.7, text(size: 8.0pt, ")"))  // MathDesign
-  bl(249.2, 132.6, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(252.3, 134.2, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(258.7, 134.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(268.1, 132.6, text(size: 8.0pt, "ϕ"))  // MathDesign
-  bl(272.8, 132.6, text(size: 8.0pt, "("))  // MathDesign
-  bl(276.4, 132.6, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(279.6, 134.2, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(282.6, 132.6, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(286.3, 132.6, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(290.1, 134.2, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(293.3, 132.6, text(size: 8.0pt, ")"))  // MathDesign
-  bl(258.0, 142.6, text(size: 8.0pt, "return"))  // Utopia-Reg
-  bl(274.5, 142.6, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(278.2, 144.2, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(283.3, 144.2, text(size: 8.0pt, "+"))  // MathDesign
-  bl(289.7, 142.6, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(293.8, 144.2, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(298.9, 144.2, text(size: 8.0pt, "+"))  // MathDesign
-  bl(305.5, 142.6, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(309.7, 144.2, text(size: 5.6pt, "1"))  // Utopia-Reg
   bl(239.6, 20.9, text(size: 6.6pt, fill: rgb("#66c2a5"), emph("p")))  // Utopia-Ita
   bl(242.6, 22.2, text(size: 4.7pt, fill: rgb("#66c2a5"), "1"))  // Utopia-Reg
   bl(243.3, 31.1, text(size: 6.6pt, fill: rgb("#fc8d62"), emph("a")))  // Utopia-Ita
@@ -422,8 +277,29 @@
   bl(283.2, 103.1, text(size: 4.7pt, fill: rgb("#a6d854"), "2"))  // Utopia-Reg
   bl(233.9, 146.4, text(size: 6.6pt, fill: rgb("#a6d854"), emph("y")))  // Utopia-Ita
   bl(236.5, 147.7, text(size: 4.7pt, fill: rgb("#a6d854"), "3"))  // Utopia-Reg
-  bl(86.8, 166.4, text(size: 8pt, [(a) 拆分变量 x]))
+  bl(86.8, 166.4, text(size: 8pt, [(a) 拆分变量 $x$]))
   bl(251.2, 166.4, text(size: 8pt, [(b) SSA 版本]))
+  ml(75.5, 36, $p <- dots.h$)
+  ml(75.5, 46, $a <- dots.h$)
+  ml(75.5, 56, $b <- dots.h$)
+  ml(77.0, 65.9, $"if" (dots.h)$)
+  ml(33.4, 96.6, $x <- 12$)
+  ml(33.4, 106.6, $y <- b$)
+  ml(104.3, 92.5, $x' <- 42 + b$)
+  ml(104.3, 102.5, $y <- a$)
+  ml(104.3, 112.5, $x <- x'$)
+  ml(56.7, 143.6, $"return" x + y + p$)
+  ml(265.2, 25.6, $p_1 <- dots.h$)
+  ml(265.2, 35.6, $a_1 <- dots.h$)
+  ml(265.2, 45.5, $b_1 <- dots.h$)
+  ml(266.7, 55.5, $"if" (dots.h)$)
+  ml(190.3, 86.1, $x_1 <- 12$)
+  ml(190.3, 96.1, $y_1 <- b_1$)
+  ml(295.1, 86.1, $x_2 <- 42 + b_1$)
+  ml(295.2, 96.1, $y_2 <- a_1$)
+  ml(247, 122.7, $x_3 <- phi.alt(x_1, x_2)$)
+  ml(247, 132.6, $y_3 <- phi.alt(y_1, y_2)$)
+  ml(247, 142.6, $"return" x_3 + y_3 + p_1$)
 })
 
 // 原图为手绘草图，此处按其内容重画（按原作者的 TODO 备忘，循环 B 中为对 y 的使用，并去掉了 D 中的 z）。
@@ -445,16 +321,16 @@
   ttl(110, 18, "A", "1")
   bl(140, 36, text(size: 8.5pt, $x <-$))
   bl(140, 58, text(size: 8.5pt, $y <-$))
-  pt-dot(122, 78, $p_0$)
+  pt-dot(118, 78, $p_0$)
   hp(172, 66, 20)
-  sa(140, 96, 80, 126, head: true, pen: 0.7pt)
-  sa(170, 96, 210, 126, head: true, pen: 0.7pt)
+  sa(140, 96, 100, 126, head: true, pen: 0.7pt)
+  sa(195, 82, 250, 126, head: true, pen: 0.7pt)
   blk(48, 128, 60, 50)
   ttl(48, 128, "B", "50")
   pt-dot(58, 142, $p_1$)
   bl(80, 160, text(size: 8.5pt, $... <- y$))
   cubic-arrow((50, 176), (14, 196), (12, 120), (60, 127), pen: 0.7pt, head: true)
-  sa(78, 178, 78, 200, head: true, pen: 0.7pt)
+  sa(102, 178, 102, 200, head: true, pen: 0.7pt)
   blk(48, 202, 60, 32)
   ttl(48, 202, "C", "0.5")
   pt-dot(58, 214, $p_2$)
@@ -475,13 +351,13 @@
   // (a)
   blk(40, 8, 62, 46)
   bl(64, 22, text(size: 8.5pt, $x <-$))
-  pt-dot(58, 40, $p_0$)
+  pt-dot(50, 40, $p_0$)
   hp(82, 30, 16)
   sa(70, 54, 70, 76, head: true, pen: 0.7pt)
   pt-dot(58, 66, $p_1$)
   blk(40, 78, 62, 82)
   bl(48, 90, text(size: 8pt, fill: c-blu, $B$))
-  pt-dot(58, 108, $p_2$)
+  pt-dot(50, 108, $p_2$)
   bl(72, 124, text(size: 8.5pt, $<- x$))
   cubic-arrow((102, 150), (140, 170), (140, 62), (102, 82), pen: 0.7pt, head: true)
   sa(70, 160, 70, 180, head: true, pen: 0.7pt)
@@ -518,29 +394,29 @@
   sa(10.8, 39.8, 16.5, 39.8, head: true, pen: 0.80pt, color: luma(50%))
   sa(47.7, 39.8, 53.3, 39.8, head: true, pen: 0.80pt, color: luma(50%))
   sa(76.6, 48.9, 76.6, 50.0, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((76.6, 50.0), (76.6, 52.2), (74.9, 53.9), (72.7, 53.9), pen: 0.80pt, head: false)
+  cubic-arrow((76.6, 50.0), (76.6, 52.2), (74.9, 53.9), (72.7, 53.9), pen: 0.80pt, color: luma(50%), head: false)
   sa(72.7, 53.9, 55.3, 53.9, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((55.3, 53.9), (53.1, 53.9), (51.4, 52.2), (51.4, 50.0), pen: 0.80pt, head: false)
+  cubic-arrow((55.3, 53.9), (53.1, 53.9), (51.4, 52.2), (51.4, 50.0), pen: 0.80pt, color: luma(50%), head: false)
   sa(51.4, 50.0, 51.4, 42.4, head: true, pen: 0.80pt, color: luma(50%))
   sa(94.3, 39.8, 100.0, 39.8, head: true, pen: 0.80pt, color: luma(50%))
   sa(248.3, 33.9, 252.1, 33.9, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((252.1, 33.9), (254.3, 33.9), (256.1, 32.1), (256.1, 29.9), pen: 0.80pt, head: false)
+  cubic-arrow((252.1, 33.9), (254.3, 33.9), (256.1, 32.1), (256.1, 29.9), pen: 0.80pt, color: luma(50%), head: false)
   sa(256.1, 29.9, 256.1, 26.9, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((256.1, 26.9), (256.1, 24.7), (254.3, 22.9), (252.1, 22.9), pen: 0.80pt, head: false)
+  cubic-arrow((256.1, 26.9), (256.1, 24.7), (254.3, 22.9), (252.1, 22.9), pen: 0.80pt, color: luma(50%), head: false)
   sa(252.1, 22.9, 208.2, 22.9, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((208.2, 22.9), (206.0, 22.9), (204.2, 24.7), (204.2, 26.9), pen: 0.80pt, head: false)
+  cubic-arrow((208.2, 22.9), (206.0, 22.9), (204.2, 24.7), (204.2, 26.9), pen: 0.80pt, color: luma(50%), head: false)
   sa(204.2, 26.9, 204.2, 29.9, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((204.2, 29.9), (204.2, 32.1), (206.0, 33.9), (208.2, 33.9), pen: 0.80pt, head: true)
+  cubic-arrow((204.2, 29.9), (204.2, 32.1), (206.0, 33.9), (208.2, 33.9), pen: 0.80pt, color: luma(50%), head: true)
   sa(208.2, 33.9, 211.4, 33.9, head: true, pen: 0.80pt, color: luma(50%))
   sa(193.9, 56.0, 193.9, 55.6, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((193.9, 55.6), (193.9, 57.8), (192.1, 59.6), (189.9, 59.6), pen: 0.80pt, head: false)
+  cubic-arrow((193.9, 55.6), (193.9, 57.8), (192.1, 59.6), (189.9, 59.6), pen: 0.80pt, color: luma(50%), head: false)
   sa(189.9, 59.6, 55.3, 59.6, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((55.3, 59.6), (53.1, 59.6), (51.4, 57.8), (51.4, 55.6), pen: 0.80pt, head: false)
+  cubic-arrow((55.3, 59.6), (53.1, 59.6), (51.4, 57.8), (51.4, 55.6), pen: 0.80pt, color: luma(50%), head: false)
   sa(51.4, 55.6, 51.4, 42.4, head: true, pen: 0.80pt, color: luma(50%))
   sa(306.3, 48.9, 306.3, 50.0, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((306.3, 50.0), (306.3, 52.2), (304.5, 53.9), (302.3, 53.9), pen: 0.80pt, head: false)
+  cubic-arrow((306.3, 50.0), (306.3, 52.2), (304.5, 53.9), (302.3, 53.9), pen: 0.80pt, color: luma(50%), head: false)
   sa(302.3, 53.9, 289.9, 53.9, head: false, pen: 0.80pt, color: luma(50%))
-  cubic-arrow((289.9, 53.9), (287.7, 53.9), (285.9, 52.2), (285.9, 50.0), pen: 0.80pt, head: false)
+  cubic-arrow((289.9, 53.9), (287.7, 53.9), (285.9, 52.2), (285.9, 50.0), pen: 0.80pt, color: luma(50%), head: false)
   sa(285.9, 50.0, 285.9, 42.4, head: true, pen: 0.80pt, color: luma(50%))
   sa(319.0, 39.8, 324.7, 39.8, head: true, pen: 0.80pt, color: luma(50%))
   sa(324.7, 39.8, 330.4, 39.8, head: true, pen: 0.80pt, color: luma(50%))
@@ -549,12 +425,12 @@
   sa(282.2, 39.8, 287.9, 39.8, head: true, pen: 0.80pt, color: luma(50%))
   sa(100.0, 39.8, 103.0, 39.8, head: true, pen: 0.80pt, color: luma(50%))
   bl(34.9, 42.7, text(size: 8.0pt, [构建]))  // Utopia-Ita
-  bl(76.6, 41.8, text(size: 8.0pt, [简化]))  // Utopia-Ita
+  bl(76.6, 41.8, text(size: 8.0pt, [化简]))  // Utopia-Ita
   bl(152.1, 20.0, text(size: 8.0pt, [合并]))  // Utopia-Ita
   bl(132.1, 41.8, text(size: 8.0pt, emph("Briggs")))  // Utopia-Ita
   bl(169.3, 41.8, text(size: 8.0pt, emph("George")))  // Utopia-Ita
-  bl(231.1, 24.8, text(size: 8.0pt, emph("Brute")))  // Utopia-Ita
-  bl(231.1, 35.9, text(size: 8.0pt, [简化]))  // Utopia-Ita
+  bl(231.1, 20.6, text(size: 8.0pt, emph("Brute")))  // Utopia-Ita
+  bl(231.1, 35.9, text(size: 8.0pt, [化简]))  // Utopia-Ita
   bl(306.3, 42.7, text(size: 8.0pt, [选择]))  // Utopia-Ita
 })
 

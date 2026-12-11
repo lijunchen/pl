@@ -4,6 +4,18 @@
 // 图 23.8 原为位图，按其内容重画。
 #let bl(x, y, body) = at(x - 60, y, box(width: 120pt, height: 0pt, align(center, text(top-edge: "baseline", bottom-edge: "baseline", body))))
 
+// 一行代码或公式：x 为左端，y 为基线。
+#let ml(x, y, body, size: 8pt) = at(x, y - 0.4, box(width: 160pt, height: 0pt, align(left, text(size: size, top-edge: "baseline", bottom-edge: "baseline", body))))
+#let kw(s) = strong(s)
+// 总线：带箭头的双线。
+#let bus(x1, x2, y) = {
+  let s = if x2 > x1 { 1 } else { -1 }
+  for d in (-0.8, 0.8) { sa(x1, y + d, x2 - 1.5 * s, y + d, head: false, pen: 0.6pt) }
+  for d in (-2.4, 2.4) { sa(x2 - 4.2 * s, y + d, x2, y, head: false, pen: 0.8pt) }
+}
+// 菱形节点：中心与半宽、半高。
+#let diamond(x, y, a, b) = at(x - a, y - b, polygon(fill: white, stroke: 0.4pt, (a * 1pt, 0pt), (2 * a * 1pt, b * 1pt), (a * 1pt, 2 * b * 1pt), (0pt, b * 1pt)))
+
 #let fig-23-1 = fig(340.0, 488.0, {
   sa(10.2, 28.6, 109.7, 28.6, head: false, pen: 0.80pt)
   sa(10.2, 33.3, 109.7, 33.3, head: false, pen: 0.80pt)
@@ -62,12 +74,12 @@
   at(153.4, 296.1, rect(width: 34.2pt, height: 13.0pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   sa(201.1, 338.8, 194.8, 327.9, head: false, pen: 0.40pt)
   sa(194.8, 327.9, 231.4, 327.9, head: false, pen: 0.40pt)
-  sa(231.4, 327.9, 225.2, 338.8, head: true, pen: 0.40pt)
-  sa(201.1, 338.8, 225.2, 338.8, head: true, pen: 0.40pt)
-  sa(237.4, 327.9, 243.7, 338.8, head: true, pen: 0.40pt)
+  sa(231.4, 327.9, 225.2, 338.8, head: false, pen: 0.40pt)
+  sa(201.1, 338.8, 225.2, 338.8, head: false, pen: 0.40pt)
+  sa(237.4, 327.9, 243.7, 338.8, head: false, pen: 0.40pt)
   sa(237.4, 327.9, 274.0, 327.9, head: false, pen: 0.40pt)
   sa(274.0, 327.9, 267.7, 338.8, head: false, pen: 0.40pt)
-  sa(267.7, 338.8, 243.7, 338.8, head: true, pen: 0.40pt)
+  sa(267.7, 338.8, 243.7, 338.8, head: false, pen: 0.40pt)
   at(226.2, 342.4, ellipse(width: 15.9pt, height: 15.9pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(217.0, 366.7, rect(width: 34.2pt, height: 13.0pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(68.3, 389.1, rect(width: 34.2pt, height: 13.0pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
@@ -96,16 +108,8 @@
   cubic-arrow((192.9, 420.8), (187.1, 430.7), (129.1, 424.9), (122.7, 430.4), pen: 0.40pt, head: true)
   cubic-arrow((110.0, 444.6), (104.9, 453.5), (85.4, 443.7), (85.4, 451.0), pen: 0.40pt, head: true)
   bl(15.6, 42.7, text(size: 5.5pt, "1"))  // Utopia-Bol
-  bl(39.9, 42.7, text(size: 8.5pt, raw("variable")))  // LMMono9-Re
-  bl(64.4, 42.7, text(size: 8.5pt, raw("X")))  // LMMono9-Re
-  bl(75.5, 42.7, text(size: 8.5pt, raw("is")))  // LMMono9-Re
-  bl(76.0, 52.7, text(size: 8.5pt, raw("std_logic_vector(0..7)")))  // LMMono9-Re
   bl(15.6, 72.6, text(size: 5.5pt, "2"))  // Utopia-Bol
-  bl(26.2, 72.6, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(15.6, 82.6, text(size: 5.5pt, "3"))  // Utopia-Bol
-  bl(24.3, 82.6, text(size: 8.5pt, raw("X")))  // LMMono9-Re
-  bl(35.5, 82.6, text(size: 8.5pt, raw("<=")))  // LMMono9-Re
-  bl(73.2, 82.6, text(size: 8.5pt, raw("(A*B)-(C*D)+F")))  // LMMono9-Re
   bl(141.4, 14.5, text(size: 8.0pt, [寄存器]))  // Utopia-Reg
   bl(186.3, 14.5, text(size: 8.0pt, [寄存器]))  // Utopia-Reg
   bl(231.3, 14.5, text(size: 8.0pt, [寄存器]))  // Utopia-Reg
@@ -147,6 +151,10 @@
   bl(197.0, 416.0, text(size: 8.0pt, "−"))  // MathDesign
   bl(114.1, 439.8, text(size: 8.0pt, "+"))  // MathDesign
   bl(85.4, 462.6, text(size: 8.0pt, [寄存器]))  // Utopia-Reg
+  ml(23.5, 42.7, raw("variable X is"))
+  ml(32, 52.7, raw("std_logic_vector(0..7)"))
+  ml(23.5, 72.6, raw("..."))
+  ml(23.5, 82.6, raw("X <= (A*B)-(C*D)+F"))
   bl(49.1, 121.5, text(size: 8pt, [(a) VHDL 源代码]))
   bl(216.4, 121.5, text(size: 8pt, [(b) 简单的硬件设计]))
   bl(154.3, 260.6, text(size: 8pt, [(c) 流水线化的硬件设计]))
@@ -191,69 +199,19 @@
   cubic-arrow((278.7, 89.2), (278.7, 97.3), (292.7, 90.9), (296.0, 94.8), pen: 0.40pt, head: true)
   cubic-arrow((324.2, 89.2), (324.2, 96.1), (312.9, 91.8), (310.4, 94.8), pen: 0.40pt, head: true)
   bl(15.4, 64.8, text(size: 5.5pt, "1"))  // Utopia-Bol
-  bl(24.3, 64.8, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(33.1, 64.8, text(size: 8.0pt, "←"))  // MathDesign
-  bl(42.5, 64.8, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(15.4, 74.8, text(size: 5.5pt, "2"))  // Utopia-Bol
-  bl(24.6, 74.8, text(size: 8.0pt, "if"))  // Utopia-Bol
-  bl(30.5, 74.8, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(45.1, 74.8, text(size: 8.0pt, "then"))  // Utopia-Bol
   bl(15.4, 84.7, text(size: 5.5pt, "3"))  // Utopia-Bol
-  bl(38.9, 84.7, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(47.1, 84.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(54.8, 84.7, text(size: 8.0pt, emph("a")))  // Utopia-Ita
   bl(15.4, 94.7, text(size: 5.5pt, "4"))  // Utopia-Bol
-  bl(29.1, 94.7, text(size: 8.0pt, "else"))  // Utopia-Bol
   bl(15.4, 104.6, text(size: 5.5pt, "5"))  // Utopia-Bol
-  bl(38.9, 104.6, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(47.1, 104.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(55.0, 104.6, text(size: 8.0pt, emph("b")))  // Utopia-Ita
   bl(15.4, 118.4, text(size: 5.5pt, "6"))  // Utopia-Bol
   bl(15.4, 128.4, text(size: 5.5pt, "7"))  // Utopia-Bol
-  bl(24.2, 128.4, text(size: 8.0pt, emph("v")))  // Utopia-Ita
-  bl(32.8, 128.4, text(size: 8.0pt, "←"))  // MathDesign
-  bl(39.7, 128.4, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(46.6, 128.4, text(size: 8.0pt, "+"))  // MathDesign
-  bl(54.0, 128.4, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(122.1, 64.8, text(size: 5.5pt, "1"))  // Utopia-Bol
-  bl(131.0, 64.8, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(139.8, 64.8, text(size: 8.0pt, "←"))  // MathDesign
-  bl(149.2, 64.8, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(122.1, 74.8, text(size: 5.5pt, "2"))  // Utopia-Bol
-  bl(131.3, 74.8, text(size: 8.0pt, "if"))  // Utopia-Bol
-  bl(137.2, 74.8, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(151.8, 74.8, text(size: 8.0pt, "then"))  // Utopia-Bol
   bl(122.1, 84.7, text(size: 5.5pt, "3"))  // Utopia-Bol
-  bl(145.6, 84.7, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(148.8, 86.3, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(155.2, 86.3, text(size: 8.0pt, "←"))  // MathDesign
-  bl(163.8, 84.7, text(size: 8.0pt, emph("a")))  // Utopia-Ita
   bl(122.1, 94.7, text(size: 5.5pt, "4"))  // Utopia-Bol
-  bl(135.8, 94.7, text(size: 8.0pt, "else"))  // Utopia-Bol
   bl(122.1, 104.6, text(size: 5.5pt, "5"))  // Utopia-Bol
-  bl(145.6, 104.6, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(148.8, 106.2, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(155.2, 106.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(164.0, 104.6, text(size: 8.0pt, emph("b")))  // Utopia-Ita
   bl(122.1, 118.4, text(size: 5.5pt, "6"))  // Utopia-Bol
-  bl(130.2, 118.4, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(133.5, 120.0, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(139.8, 120.0, text(size: 8.0pt, "←"))  // MathDesign
-  bl(149.3, 118.4, text(size: 8.0pt, "ϕ"))  // MathDesign
-  bl(153.9, 118.4, text(size: 8.0pt, "("))  // MathDesign
-  bl(156.7, 118.4, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(159.9, 120.0, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(162.9, 118.4, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(166.4, 118.4, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(169.7, 120.0, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(172.9, 118.4, text(size: 8.0pt, ")"))  // MathDesign
   bl(122.1, 128.4, text(size: 5.5pt, "7"))  // Utopia-Bol
-  bl(130.9, 128.4, text(size: 8.0pt, emph("v")))  // Utopia-Ita
-  bl(139.5, 128.4, text(size: 8.0pt, "←"))  // MathDesign
-  bl(146.4, 128.4, text(size: 8.0pt, emph("t")))  // Utopia-Ita
-  bl(149.7, 130.0, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(154.8, 130.0, text(size: 8.0pt, "+"))  // MathDesign
-  bl(163.1, 128.4, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(278.7, 61.9, text(size: 8.0pt, "MUX"))  // Utopia-Reg
   bl(266.6, 37.3, text(size: 8.0pt, emph("t")))  // Utopia-Ita
   bl(269.8, 38.9, text(size: 5.6pt, "1"))  // Utopia-Reg
@@ -266,6 +224,19 @@
   bl(280.1, 86.2, text(size: 5.6pt, "3"))  // Utopia-Reg
   bl(303.2, 105.6, text(size: 8.0pt, "+"))  // MathDesign
   bl(302.7, 130.4, text(size: 8.0pt, emph("v")))  // Utopia-Ita
+  ml(22, 64.8, $p <- ...$)
+  ml(22, 74.8, [#kw("if") $p$ #kw("then")])
+  ml(37, 84.7, $t <- a$)
+  ml(22, 94.7, kw("else"))
+  ml(37, 104.6, $t <- b$)
+  ml(22, 128.4, $v <- t + ...$)
+  ml(128.7, 64.8, $p <- ...$)
+  ml(128.7, 74.8, [#kw("if") $p$ #kw("then")])
+  ml(143.7, 84.7, $t_1 <- a$)
+  ml(128.7, 94.7, kw("else"))
+  ml(143.7, 104.6, $t_2 <- b$)
+  ml(128.7, 118.4, $t_3 <- phi.alt(t_1, t_2)$)
+  ml(128.7, 128.4, $v <- t_3 + ...$)
   bl(54.0, 148.1, text(size: 8pt, [(a) 原始代码]))
   bl(164.2, 148.1, text(size: 8pt, [(b) SSA 形式]))
   bl(266.1, 148.1, text(size: 8pt, [(c) 硬件映射]))
@@ -280,7 +251,6 @@
   sa(99.6, 75.4, 121.8, 96.1, head: true, pen: 0.40pt)
   sa(62.9, 120.1, 82.9, 140.6, head: true, pen: 0.40pt)
   sa(125.3, 112.4, 100.2, 140.5, head: true, pen: 0.40pt)
-  at(245.3, 17.1, rect(width: 13.5pt, height: 10.9pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(224.9, 17.1, rect(width: 63.1pt, height: 29.0pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
   at(245.3, 22.8, rect(width: 13.5pt, height: 10.9pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   sa(252.0, 12.0, 252.0, 19.6, head: true, pen: 0.40pt)
@@ -315,18 +285,6 @@
   at(94.1, 264.4, rect(width: 64.7pt, height: 19.3pt, fill: none, stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
   at(209.6, 268.6, rect(width: 13.5pt, height: 11.0pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(188.5, 264.4, rect(width: 64.7pt, height: 19.4pt, fill: none, stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
-  sa(270.4, 190.9, 270.4, 307.7, head: false, pen: 0.40pt)
-  sa(270.4, 307.7, 286.4, 307.7, head: false, pen: 0.40pt)
-  sa(286.4, 307.7, 286.4, 190.9, head: false, pen: 0.40pt)
-  sa(286.4, 190.9, 270.4, 190.9, head: false, pen: 0.40pt)
-  sa(54.1, 186.0, 54.1, 302.8, head: false, pen: 0.40pt)
-  sa(54.1, 302.8, 67.7, 302.8, head: false, pen: 0.40pt)
-  sa(67.7, 302.8, 67.7, 186.0, head: false, pen: 0.40pt)
-  sa(67.7, 186.0, 54.1, 186.0, head: false, pen: 0.40pt)
-  sa(270.3, 196.6, 83.2, 196.6, head: true, pen: 0.60pt, color: luma(100%))
-  sa(270.3, 261.0, 83.2, 261.0, head: true, pen: 0.60pt, color: luma(100%))
-  sa(80.2, 254.0, 267.3, 254.0, head: true, pen: 0.60pt, color: luma(100%))
-  sa(80.2, 302.0, 267.3, 302.0, head: true, pen: 0.60pt, color: luma(100%))
   sa(229.1, 196.6, 229.1, 210.9, head: true, pen: 0.40pt)
   sa(122.1, 242.2, 122.1, 251.0, head: true, pen: 0.40pt)
   sa(213.4, 243.1, 213.4, 251.0, head: true, pen: 0.40pt)
@@ -334,43 +292,10 @@
   sa(216.4, 261.0, 216.4, 265.4, head: true, pen: 0.40pt)
   sa(122.1, 279.7, 122.1, 299.0, head: true, pen: 0.40pt)
   sa(216.4, 279.8, 216.4, 299.0, head: true, pen: 0.40pt)
-  bl(66.0, 69.5, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(69.7, 71.1, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(76.1, 71.1, text(size: 8.0pt, "←"))  // MathDesign
-  bl(86.6, 69.5, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(71.6, 58.2, text(size: 8.0pt, "BB0"))  // Utopia-Reg
-  bl(27.9, 105.7, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(36.6, 105.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(45.2, 105.7, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(49.0, 107.3, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(54.1, 107.3, text(size: 8.0pt, "+"))  // MathDesign
-  bl(62.4, 105.7, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(26.3, 115.6, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(30.0, 117.2, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(36.4, 117.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(46.9, 115.6, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(26.4, 95.3, text(size: 8.0pt, "BB1"))  // Utopia-Reg
-  bl(107.4, 106.8, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(116.1, 106.8, text(size: 8.0pt, "←"))  // MathDesign
-  bl(124.7, 106.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(128.4, 108.4, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(133.5, 108.4, text(size: 8.0pt, "+"))  // MathDesign
-  bl(141.8, 106.8, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(148.9, 95.3, text(size: 8.0pt, "BB2"))  // Utopia-Reg
-  bl(66.0, 151.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(69.7, 153.5, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(76.1, 153.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(85.6, 151.9, text(size: 8.0pt, "ϕ"))  // MathDesign
-  bl(90.2, 151.9, text(size: 8.0pt, "("))  // MathDesign
-  bl(93.9, 151.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(97.6, 153.5, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(100.6, 151.9, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(104.4, 151.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(108.7, 153.5, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(111.9, 151.9, text(size: 8.0pt, ")"))  // MathDesign
   bl(69.5, 139.8, text(size: 8.0pt, "BB3"))  // Utopia-Reg
-  bl(250.4, 23.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(254.1, 25.4, text(size: 5.6pt, "1"))  // Utopia-Reg
   bl(225.3, 13.9, text(size: 8.0pt, "BB0"))  // Utopia-Reg
   bl(250.4, 29.5, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(254.1, 31.1, text(size: 5.6pt, "1"))  // Utopia-Reg
@@ -400,6 +325,11 @@
   bl(214.7, 275.3, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(218.5, 276.9, text(size: 5.6pt, "3"))  // Utopia-Reg
   bl(178.2, 285.2, text(size: 8.0pt, "BB3"))  // Utopia-Reg
+  ml(64.5, 69.5, $x_1 <- ...$)
+  ml(24.8, 105.7, $... <- x_1 + ...$)
+  ml(24.8, 115.6, $x_2 <- ...$)
+  ml(104.2, 106.8, $... <- x_1 + ...$)
+  ml(64.5, 151.9, $x_3 <- phi.alt(x_1, x_2)$)
   bl(92.0, 171.9, text(size: 8pt, [(a) CFG]))
   bl(241.1, 171.9, text(size: 8pt, [(b) 空间映射]))
   bl(159.6, 322.7, text(size: 8pt, [(c) 时间映射]))
@@ -407,10 +337,10 @@
   at(270.4, 190.9, box(width: 16pt, height: 116.8pt, align(center + horizon, rotate(-90deg, reflow: true, text(size: 9pt)[存储]))))
   at(52.5, 184.4, rect(width: 16.0pt, height: 116.8pt, fill: white, stroke: 0.4pt, radius: 2pt))
   at(52.5, 184.4, box(width: 16pt, height: 116.8pt, align(center + horizon, rotate(-90deg, reflow: true, text(size: 9pt)[执行控制器]))))
-  sa(70.0, 254.2, 270.0, 254.2, head: true, pen: 0.6pt)
-  sa(270.0, 256.8, 70.0, 256.8, head: true, pen: 0.6pt)
-  sa(70.0, 299.2, 270.0, 299.2, head: true, pen: 0.6pt)
-  sa(270.0, 301.8, 70.0, 301.8, head: true, pen: 0.6pt)
+  bus(270.0, 80.2, 196.6)
+  bus(80.2, 270.0, 254.0)
+  bus(270.0, 80.2, 261.0)
+  bus(80.2, 270.0, 302.0)
 })
 
 #let fig-23-4 = fig(340.0, 347.0, {
@@ -492,62 +422,9 @@
   cubic-arrow((259.0, 194.4), (259.0, 223.5), (266.9, 239.4), (266.9, 265.5), pen: 0.40pt, head: true)
   sa(236.3, 279.9, 236.3, 291.7, head: true, pen: 0.40pt)
   sa(266.9, 280.2, 266.9, 294.0, head: true, pen: 0.40pt)
-  bl(150.3, 13.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(154.0, 15.5, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(160.4, 15.5, text(size: 8.0pt, "←"))  // MathDesign
-  bl(170.9, 13.9, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(150.3, 23.8, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(153.4, 25.4, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(159.8, 25.4, text(size: 8.0pt, "←"))  // MathDesign
-  bl(170.3, 23.8, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(150.6, 4.0, text(size: 8.0pt, "BB0"))  // Utopia-Reg
-  bl(112.2, 58.9, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(120.9, 58.9, text(size: 8.0pt, "←"))  // MathDesign
-  bl(129.5, 58.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(133.2, 60.5, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(138.3, 60.5, text(size: 8.0pt, "+"))  // MathDesign
-  bl(146.6, 58.9, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(110.5, 68.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(114.3, 70.4, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(120.7, 70.4, text(size: 8.0pt, "←"))  // MathDesign
-  bl(131.1, 68.8, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(112.2, 78.8, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(120.9, 78.8, text(size: 8.0pt, "←"))  // MathDesign
-  bl(129.5, 78.8, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(132.6, 80.4, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(137.8, 80.4, text(size: 8.0pt, "+"))  // MathDesign
-  bl(146.1, 78.8, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(103.3, 48.4, text(size: 8.0pt, "BB1"))  // Utopia-Reg
-  bl(191.6, 58.9, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(200.3, 58.9, text(size: 8.0pt, "←"))  // MathDesign
-  bl(208.9, 58.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(212.7, 60.5, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(217.8, 60.5, text(size: 8.0pt, "+"))  // MathDesign
-  bl(226.1, 58.9, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(191.6, 68.8, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(200.3, 68.8, text(size: 8.0pt, "←"))  // MathDesign
-  bl(208.9, 68.8, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(212.1, 70.4, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(217.2, 70.4, text(size: 8.0pt, "+"))  // MathDesign
-  bl(225.5, 68.8, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(237.1, 48.4, text(size: 8.0pt, "BB2"))  // Utopia-Reg
-  bl(150.3, 115.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(154.0, 116.7, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(160.4, 116.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(169.8, 115.1, text(size: 8.0pt, "ϕ"))  // MathDesign
-  bl(174.4, 115.1, text(size: 8.0pt, "("))  // MathDesign
-  bl(178.1, 115.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(181.8, 116.7, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(184.9, 115.1, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(188.6, 115.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(193.0, 116.7, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(196.2, 115.1, text(size: 8.0pt, ")"))  // MathDesign
-  bl(151.9, 125.0, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(160.6, 125.0, text(size: 8.0pt, "←"))  // MathDesign
-  bl(169.2, 125.0, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(172.4, 126.6, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(177.5, 126.6, text(size: 8.0pt, "+"))  // MathDesign
-  bl(185.8, 125.0, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(145.6, 103.2, text(size: 8.0pt, "BB3"))  // Utopia-Reg
   bl(68.9, 191.2, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(91.5, 190.3, text(size: 8.0pt, emph("y")))  // Utopia-Ita
@@ -587,6 +464,15 @@
   bl(234.7, 301.5, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(238.4, 303.1, text(size: 5.6pt, "3"))  // Utopia-Reg
   bl(299.7, 268.3, text(size: 8.0pt, "BB3"))  // Utopia-Reg
+  ml(148.5, 13.9, $x_1 <- ...$)
+  ml(148.5, 23.8, $y_1 <- ...$)
+  ml(108.7, 58.9, $... <- x_1 + ...$)
+  ml(108.7, 68.8, $x_2 <- ...$)
+  ml(108.7, 78.8, $... <- y_1 + ...$)
+  ml(188.1, 58.9, $... <- x_1 + ...$)
+  ml(188.1, 68.8, $... <- y_1 + ...$)
+  ml(148.5, 115.1, $x_3 <- phi.alt(x_1, x_2)$)
+  ml(148.5, 125.0, $... <- y_1 + ...$)
   bl(172.6, 144.6, text(size: 8pt, [(a) CFG]))
   at(55.2 - 90, 340.5, box(width: 180pt, height: 0pt, align(center, text(size: 8pt, top-edge: "baseline", bottom-edge: "baseline")[(b) 基于活跃性的朴素多路选择器放置])))
   bl(255.9, 340.5, text(size: 8pt, [(c) 基于 ϕ 函数的多路选择器放置]))
@@ -632,74 +518,17 @@
   sa(284.3, 166.2, 284.3, 172.0, head: true, pen: 0.40pt)
   sa(284.3, 191.4, 284.3, 198.0, head: true, pen: 0.40pt)
   bl(13.8, 50.3, text(size: 5.5pt, "1"))  // Utopia-Bol
-  bl(22.9, 50.3, text(size: 8.0pt, "if"))  // Utopia-Bol
-  bl(28.7, 50.3, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(37.3, 50.3, text(size: 8.0pt, ">"))  // MathDesign
-  bl(42.9, 50.3, text(size: 8.0pt, "0"))  // Utopia-Reg
-  bl(55.3, 50.3, text(size: 8.0pt, "then"))  // Utopia-Bol
   bl(13.8, 60.2, text(size: 5.5pt, "2"))  // Utopia-Bol
-  bl(38.1, 60.2, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(46.7, 60.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(56.2, 60.2, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(13.8, 70.2, text(size: 5.5pt, "3"))  // Utopia-Bol
-  bl(27.5, 70.2, text(size: 8.0pt, "else"))  // Utopia-Bol
   bl(13.8, 80.2, text(size: 5.5pt, "4"))  // Utopia-Bol
-  bl(38.1, 80.2, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(46.7, 80.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(56.2, 80.2, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(13.8, 93.9, text(size: 5.5pt, "5"))  // Utopia-Bol
-  bl(22.5, 93.9, text(size: 8.0pt, emph("v")))  // Utopia-Ita
-  bl(31.1, 93.9, text(size: 8.0pt, "←"))  // MathDesign
-  bl(39.0, 93.9, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(45.0, 93.9, text(size: 8.0pt, "+"))  // MathDesign
-  bl(53.6, 93.9, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(13.8, 145.2, text(size: 5.5pt, "1"))  // Utopia-Bol
-  bl(22.7, 145.2, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(31.4, 145.2, text(size: 8.0pt, "←"))  // MathDesign
-  bl(38.0, 145.2, text(size: 8.0pt, "("))  // MathDesign
-  bl(41.7, 145.2, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(45.4, 146.8, text(size: 5.6pt, "0"))  // Utopia-Reg
-  bl(50.7, 146.8, text(size: 8.0pt, ">"))  // MathDesign
-  bl(57.3, 145.2, text(size: 8.0pt, "0"))  // Utopia-Reg
-  bl(61.4, 145.2, text(size: 8.0pt, ")"))  // MathDesign
   bl(13.8, 155.1, text(size: 5.5pt, "2"))  // Utopia-Bol
-  bl(22.9, 155.1, text(size: 8.0pt, "if"))  // Utopia-Bol
-  bl(28.8, 155.1, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(43.4, 155.1, text(size: 8.0pt, "then"))  // Utopia-Bol
   bl(13.8, 165.1, text(size: 5.5pt, "3"))  // Utopia-Bol
-  bl(38.1, 165.1, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(41.8, 166.7, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(48.2, 166.7, text(size: 8.0pt, "←"))  // MathDesign
-  bl(58.7, 165.1, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(13.8, 175.0, text(size: 5.5pt, "4"))  // Utopia-Bol
-  bl(27.5, 175.0, text(size: 8.0pt, "else"))  // Utopia-Bol
   bl(13.8, 185.0, text(size: 5.5pt, "5"))  // Utopia-Bol
-  bl(38.1, 185.0, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(41.8, 186.6, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(48.2, 186.6, text(size: 8.0pt, "←"))  // MathDesign
-  bl(58.7, 185.0, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(13.8, 198.8, text(size: 5.5pt, "6"))  // Utopia-Bol
-  bl(22.8, 198.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(26.5, 200.4, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(32.9, 200.4, text(size: 8.0pt, "←"))  // MathDesign
-  bl(42.3, 198.8, text(size: 8.0pt, "ϕ"))  // MathDesign
-  bl(47.1, 200.4, text(size: 5.6pt, emph("if")))  // Utopia-Ita
-  bl(50.6, 198.8, text(size: 8.0pt, "("))  // MathDesign
-  bl(54.1, 198.8, text(size: 8.0pt, emph("p")))  // Utopia-Ita
-  bl(58.4, 198.8, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(62.1, 198.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(66.5, 200.4, text(size: 5.6pt, "1"))  // Utopia-Reg
-  bl(69.5, 198.8, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(73.3, 198.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(77.7, 200.4, text(size: 5.6pt, "2"))  // Utopia-Reg
-  bl(80.8, 198.8, text(size: 8.0pt, ")"))  // MathDesign
   bl(13.8, 208.8, text(size: 5.5pt, "7"))  // Utopia-Bol
-  bl(22.5, 208.8, text(size: 8.0pt, emph("v")))  // Utopia-Ita
-  bl(31.1, 208.8, text(size: 8.0pt, "←"))  // MathDesign
-  bl(39.0, 208.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(42.7, 210.4, text(size: 5.6pt, "3"))  // Utopia-Reg
-  bl(47.8, 210.4, text(size: 8.0pt, "+"))  // MathDesign
-  bl(56.1, 208.8, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(246.4, 35.4, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(250.1, 37.0, text(size: 5.6pt, "0"))  // Utopia-Reg
   bl(218.4, 5.9, text(size: 8.0pt, "BB0"))  // Utopia-Reg
@@ -717,6 +546,18 @@
   bl(284.3, 185.4, text(size: 8.0pt, "+"))  // MathDesign
   bl(283.8, 207.8, text(size: 8.0pt, emph("v")))  // Utopia-Ita
   bl(320.4, 122.0, text(size: 8.0pt, "BB3"))  // Utopia-Reg
+  ml(20.5, 50.3, [#kw("if") $x > 0$ #kw("then")])
+  ml(36.0, 60.2, $x <- ...$)
+  ml(20.5, 70.2, kw("else"))
+  ml(36.0, 80.2, $x <- ...$)
+  ml(20.5, 93.9, $v <- x + ...$)
+  ml(20.5, 145.2, $p <- (x_0 > 0)$)
+  ml(20.5, 155.1, [#kw("if") $p$ #kw("then")])
+  ml(36.0, 165.1, $x_1 <- ...$)
+  ml(20.5, 175, kw("else"))
+  ml(36.0, 185, $x_2 <- ...$)
+  ml(20.5, 198.8, $x_3 <- phi.alt_italic("if") (p, x_1, x_2)$)
+  ml(20.5, 208.8, $v <- x_3 + ...$)
   bl(51.4, 113.7, text(size: 8pt, [(a) 原始代码]))
   bl(48.9, 228.5, text(size: 8pt, [(b) 门控 SSA 形式]))
   bl(187.4, 228.5, text(size: 8pt, [(c) 采用空间映射的硬件电路实现]))
@@ -732,160 +573,24 @@
   sa(40.8, 99.4, 40.8, 89.1, head: false, pen: 0.40pt)
   sa(41.0, 99.2, 45.0, 99.2, head: false, pen: 0.40pt)
   sa(23.6, 105.3, 123.1, 105.3, head: false, pen: 0.80pt)
-  at(67.9, 162.8, rect(width: 53.8pt, height: 26.8pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
-  at(32.0, 199.9, rect(width: 54.2pt, height: 27.0pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
+  diamond(94.8, 176.2, 27.4, 13.6)
+  diamond(59.1, 213.4, 27.6, 13.7)
   at(31.3, 243.6, rect(width: 14.3pt, height: 13.9pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
   at(72.6, 243.6, rect(width: 14.3pt, height: 13.9pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt), radius: 3pt))
-  sa(94.8, 139.1, 94.8, 157.6, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
-  sa(85.4, 186.0, 71.5, 200.6, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
-  sa(102.6, 186.8, 114.2, 202.8, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
-  sa(52.8, 224.9, 44.5, 239.8, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
-  sa(65.5, 224.9, 73.8, 239.8, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
+  sa(94.8, 139.1, 94.8, 157.6, dashed: true, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
+  sa(85.4, 186.0, 71.5, 200.6, dashed: true, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
+  sa(102.6, 186.8, 114.2, 202.8, dashed: true, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
+  sa(52.8, 224.9, 44.5, 239.8, dashed: true, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
+  sa(65.5, 224.9, 73.8, 239.8, dashed: true, head: true, pen: 1.20pt, color: rgb("#fc8d62"))
   at(132.3, 125.1, rect(width: 10.9pt, height: 9.4pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(154.9, 125.1, rect(width: 11.1pt, height: 11.3pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(186.5, 147.8, ellipse(width: 15.9pt, height: 15.9pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
   at(185.9, 170.4, ellipse(width: 17.2pt, height: 17.2pt, fill: luma(100%), stroke: (paint: luma(0%), thickness: 0.40pt)))
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 1.36pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 1.36pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 1.20pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 1.20pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 1.04pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 1.04pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.88pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.88pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.72pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.72pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.56pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.56pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.40pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.40pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.24pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.24pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 1.36pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 1.36pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 1.20pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 1.20pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 1.04pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 1.04pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.88pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.88pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.72pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.72pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.56pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.56pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.40pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.40pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.24pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.24pt, head: false)
-  cubic-arrow((239.6, 172.0), (243.4, 172.0), (246.6, 175.1), (246.6, 179.0), pen: 0.08pt, head: false)
-  cubic-arrow((246.6, 179.0), (246.6, 182.8), (243.4, 186.0), (239.6, 186.0), pen: 0.08pt, head: false)
   cubic-arrow((237.6, 170.1), (241.5, 170.1), (244.6, 173.2), (244.6, 177.0), pen: 0.40pt, head: false)
   cubic-arrow((244.6, 177.0), (244.6, 180.9), (241.5, 184.0), (237.6, 184.0), pen: 0.40pt, head: false)
   sa(237.6, 184.0, 227.2, 184.0, head: false, pen: 0.40pt)
   sa(227.2, 184.0, 227.2, 170.1, head: false, pen: 0.40pt)
   sa(227.2, 170.1, 237.6, 170.1, head: false, pen: 0.40pt)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 1.36pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 1.36pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 1.36pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 1.36pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 1.36pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 1.36pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 1.20pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 1.20pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 1.20pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 1.20pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 1.20pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 1.20pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 1.04pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 1.04pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 1.04pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 1.04pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 1.04pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 1.04pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.88pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.88pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.88pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.88pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.88pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.88pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.72pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.72pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.72pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.72pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.72pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.72pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.56pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.56pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.56pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.56pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.56pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.56pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.40pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.40pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.40pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.40pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.40pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.40pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.24pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.24pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.24pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.24pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.24pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.24pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 1.36pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 1.36pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 1.36pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 1.36pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 1.36pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 1.36pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 1.20pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 1.20pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 1.20pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 1.20pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 1.20pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 1.20pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 1.04pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 1.04pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 1.04pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 1.04pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 1.04pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 1.04pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.88pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.88pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.88pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.88pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.88pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.88pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.72pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.72pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.72pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.72pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.72pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.72pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.56pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.56pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.56pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.56pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.56pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.56pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.40pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.40pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.40pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.40pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.40pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.40pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.24pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.24pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.24pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.24pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.24pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.24pt, head: false)
-  cubic-arrow((239.6, 194.7), (243.4, 194.7), (246.6, 197.8), (246.6, 201.7), pen: 0.08pt, head: false)
-  cubic-arrow((246.6, 201.7), (246.6, 205.5), (243.4, 208.6), (239.6, 208.6), pen: 0.08pt, head: false)
-  cubic-arrow((229.0, 204.0), (229.0, 203.2), (228.3, 202.6), (227.6, 202.6), pen: 0.08pt, head: false)
-  cubic-arrow((227.6, 202.6), (226.8, 202.6), (226.2, 203.2), (226.2, 204.0), pen: 0.08pt, head: false)
-  cubic-arrow((226.2, 204.0), (226.2, 204.8), (226.8, 205.4), (227.6, 205.4), pen: 0.08pt, head: false)
-  cubic-arrow((227.6, 205.4), (228.3, 205.4), (229.0, 204.8), (229.0, 204.0), pen: 0.08pt, head: false)
   cubic-arrow((237.6, 192.7), (241.5, 192.7), (244.6, 195.9), (244.6, 199.7), pen: 0.40pt, head: false)
   cubic-arrow((244.6, 199.7), (244.6, 203.6), (241.5, 206.7), (237.6, 206.7), pen: 0.40pt, head: false)
   sa(237.6, 206.7, 227.2, 206.7, head: false, pen: 0.40pt)
@@ -931,35 +636,13 @@
   sa(290.2, 229.9, 290.2, 236.5, head: true, pen: 0.40pt)
   sa(302.9, 229.9, 302.9, 236.5, head: true, pen: 0.40pt)
   bl(29.1, 21.5, text(size: 5.5pt, "1"))  // Utopia-Bol
-  bl(38.2, 21.5, text(size: 8.0pt, "if"))  // Utopia-Bol
-  bl(44.2, 21.5, text(size: 8.0pt, emph("P")))  // Utopia-Ita
-  bl(49.4, 21.5, text(size: 8.0pt, "("))  // MathDesign
-  bl(53.6, 21.5, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(57.9, 21.5, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(61.5, 21.5, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(66.1, 21.5, text(size: 8.0pt, ")"))  // MathDesign
-  bl(77.5, 21.5, text(size: 8.0pt, "then"))  // Utopia-Bol
   bl(29.1, 31.5, text(size: 5.5pt, "2"))  // Utopia-Bol
-  bl(55.0, 31.5, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(29.1, 41.4, text(size: 5.5pt, "3"))  // Utopia-Bol
-  bl(53.6, 41.4, text(size: 8.0pt, "if"))  // Utopia-Bol
-  bl(59.9, 41.4, text(size: 8.0pt, emph("Q")))  // Utopia-Ita
-  bl(65.8, 41.4, text(size: 8.0pt, "("))  // MathDesign
-  bl(69.4, 41.4, text(size: 8.0pt, emph("x")))  // Utopia-Ita
-  bl(73.7, 41.4, text(size: 8.0pt, ","))  // Utopia-Reg
-  bl(77.3, 41.4, text(size: 8.0pt, emph("y")))  // Utopia-Ita
-  bl(81.9, 41.4, text(size: 8.0pt, ")"))  // MathDesign
-  bl(93.3, 41.4, text(size: 8.0pt, "then"))  // Utopia-Bol
   bl(29.1, 51.4, text(size: 5.5pt, "4"))  // Utopia-Bol
-  bl(70.3, 51.4, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(29.1, 61.3, text(size: 5.5pt, "5"))  // Utopia-Bol
-  bl(58.1, 61.3, text(size: 8.0pt, "else"))  // Utopia-Bol
   bl(29.1, 71.3, text(size: 5.5pt, "6"))  // Utopia-Bol
-  bl(70.3, 71.3, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(29.1, 86.1, text(size: 5.5pt, "7"))  // Utopia-Bol
-  bl(42.7, 86.1, text(size: 8.0pt, "else"))  // Utopia-Bol
   bl(29.1, 96.1, text(size: 5.5pt, "8"))  // Utopia-Bol
-  bl(55.0, 96.1, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(84.5, 178.3, text(size: 8.0pt, emph("P")))  // Utopia-Ita
   bl(88.8, 178.3, text(size: 8.0pt, "("))  // MathDesign
   bl(93.1, 178.3, text(size: 8.0pt, emph("x")))  // Utopia-Ita
@@ -974,10 +657,10 @@
   bl(70.1, 215.5, text(size: 8.0pt, ")"))  // MathDesign
   bl(38.0, 251.0, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(79.4, 251.0, text(size: 8.0pt, "..."))  // Utopia-Reg
-  bl(66.5, 197.2, text(size: 8.5pt, fill: rgb("#fc8d62"), "true"))  // LMSans9-Re
-  bl(120.9, 199.4, text(size: 8.5pt, fill: rgb("#fc8d62"), "false"))  // LMSans9-Re
-  bl(37.1, 236.5, text(size: 8.5pt, fill: rgb("#fc8d62"), "true"))  // LMSans9-Re
-  bl(82.0, 237.1, text(size: 8.5pt, fill: rgb("#fc8d62"), "false"))  // LMSans9-Re
+  bl(63.5, 196.2, text(size: 8.5pt, fill: rgb("#fc8d62"), "true"))  // LMSans9-Re
+  bl(123.5, 197.4, text(size: 8.5pt, fill: rgb("#fc8d62"), "false"))  // LMSans9-Re
+  bl(35.6, 235.5, text(size: 8.5pt, fill: rgb("#fc8d62"), "true"))  // LMSans9-Re
+  bl(84.6, 236.1, text(size: 8.5pt, fill: rgb("#fc8d62"), "false"))  // LMSans9-Re
   bl(137.4, 131.8, text(size: 8.0pt, emph("x")))  // Utopia-Ita
   bl(160.0, 131.8, text(size: 8.0pt, emph("y")))  // Utopia-Ita
   bl(193.9, 158.5, text(size: 8.0pt, emph("P")))  // Utopia-Ita
@@ -988,6 +671,14 @@
   bl(296.1, 219.4, text(size: 8.0pt, "..."))  // Utopia-Reg
   bl(296.5, 247.7, text(size: 8.0pt, "MUX"))  // Utopia-Reg
   bl(296.1, 264.7, text(size: 8.0pt, "..."))  // Utopia-Reg
+  ml(35.5, 21.5, [#kw("if") $P(x, y)$ #kw("then")])
+  ml(51.0, 31.5, $...$)
+  ml(51.0, 41.4, [#kw("if") $Q(x, y)$ #kw("then")])
+  ml(66.5, 51.4, $...$)
+  ml(51.0, 61.3, kw("else"))
+  ml(66.5, 71.3, $...$)
+  ml(35.5, 86.1, kw("else"))
+  ml(51.0, 96.1, $...$)
   bl(67.7, 119.6, text(size: 8pt, [(a) 源代码]))
   bl(60.0, 272.5, text(size: 8pt, [(b) PDG 骨架（略去区域节点）]))
   bl(199.8, 282.5, text(size: 8pt, [(c) 硬件设计实现]))
@@ -1282,7 +973,7 @@
   ln(88, 338, 88, 500)
   ln(88, 440, 330, 440)
   ln(228, 338, 228, 440)
-  tx(160, 312, [BB4]); tx(58, 414, [BB2]); tx(160, 402, [BB6]); tx(275, 396, [BB5]); tx(190, 471, [BB3])
+  tx(160, 312, [BB4]); tx(58, 414, [BB2]); tx(160, 402, [BB6]); tx(275, 396, [BB5]); tx(174, 474, [BB3])
   ln(198, 318, 242, 356, pen: 1.4pt)
   ln(84, 372, 240, 372, pen: 1.4pt)
   ln(204, 388, 246, 388, pen: 1.4pt)
@@ -1302,7 +993,7 @@
   ln(374, 338, 678, 338)
   ln(440, 338, 440, 500)
   ln(588, 338, 588, 440)
-  ln(440, 440, 588, 440)
+  ln(440, 440, 678, 440)
   tx(525, 312, [BB4]); tx(408, 414, [BB2]); tx(517, 402, [BB6]); tx(632, 396, [BB5]); tx(545, 471, [BB3])
   ln(432, 372, 462, 372, pen: 1.4pt)
   ln(550, 330, 550, 350, pen: 1.4pt)

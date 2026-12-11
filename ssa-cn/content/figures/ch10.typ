@@ -30,7 +30,7 @@
   sa(ox + 45, 24, ox + 45, 46)
   sa(ox + 45, 69, ox + 45, 86)
   sa(ox + 45, 139, ox + 45, 162)
-  path-arrow((ox, 94), (ox - 14, 94), (ox - 14, 40), (ox + 38, 40), (ox + 38, 46.5), pen: 0.55pt)
+  path-arrow((ox + 38, 101), (ox + 38, 108), (ox - 14, 108), (ox - 14, 34), (ox + 38, 34), (ox + 38, 46.5), pen: 0.55pt)
   cubic-arrow((ox + 55, 55), (ox + 85, 70), (ox + 85, 115), (ox + 50, 124.5), pen: 0.55pt)
 })
 
@@ -75,7 +75,7 @@
     ghead(b, direction(c2, b), color: green)
   }
   // (a) ϕ(a, f) 中的 a 指向 a ← 3
-  A(0, 44, row(3) - 3, 10, row(0) + 3, bend: -16)
+  A(0, 49, row(3) - 3, 14.5, row(0) + 3, bend: -4)
   // (b) ϕ(a, f) 中的 f → f 的定值；再沿 e、d 依次回溯
   A(1, 53, row(3) - 2, 24, row(6) + 2, bend: 26)
   A(1, 38, row(6) - 2, 24, row(5) + 2)

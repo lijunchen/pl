@@ -65,7 +65,7 @@
     E(24.6 + dx, 31.2, 72.2, 18.7, [5: $x_3 <- phi.alt(x_1, x_2)$], ox: ox, oy: oy)
     E(100.7 + dx, 31.2, 56.1, 18.0, [1: $y_1 <- 6$], ox: ox, oy: oy)
     E(56.6 + dx, 61.8, 76.2, 17.8, [6: $z_1 <- x_3 + y_1$], ox: ox, oy: oy)
-    if not g { sa(36.0 + dx, 18.2, 48.3 + dx, 29.4, ox: ox, oy: oy) }
+    sa(36.0 + dx, 18.2, 48.3 + dx, 29.4, ox: ox, oy: oy, color: if g { luma(70%) } else { black })
     sa(85.4 + dx, 18.2, 73.1 + dx, 29.4, ox: ox, oy: oy)
     sa(71.1 + dx, 49.8, 82.5 + dx, 59.9, ox: ox, oy: oy)
     sa(119.1 + dx, 48.9, 106.8 + dx, 59.9, ox: ox, oy: oy)

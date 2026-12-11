@@ -165,10 +165,10 @@
   label(1 + ox, 54 + oy, rotate(-90deg, reflow: true, small[OrderedBucket]))
   let panels = (
     (x: 22, rows: ((0, (("1", false),)), (2, (("3", false),)), (3, (("4", false),)), (4, (("7", false),))), cap: ([$"DF"^+ = {}$],)),
-    (x: 64.5, rows: ((0, (("1", false),)), (2, (("3", false), ("2", false))), (3, (("4", false),)), (4, (("7", true),))), cap: ([Visit(7)], [$"DF"^+ = {2}$], [InsertNode(2)])),
-    (x: 125.5, rows: ((0, (("1", false),)), (2, (("3", false), ("2", false))), (3, (("5", false), ("4", true))), (4, (("7", true),))), cap: ([Visit(4)], [$"DF"^+ = {2, 5}$], [InsertNode(5)])),
-    (x: 186.4, rows: ((0, (("1", false),)), (2, (("3", false), ("2", false))), (3, (("6", false), ("5", true), ("4", true))), (4, (("7", true),))), cap: ([Visit(5)], [$"DF"^+ = {2, 5, 6}$], [InsertNode(6)])),
-    (x: 261.5, rows: ((0, (("1", false),)), (2, (("3", false), ("2", false))), (3, (("6", true), ("5", true), ("4", true))), (4, (("7", true),))), cap: ([Visit(6)], [$"DF"^+ = {2, 5, 6}$])),
+    (x: 64.5, rows: ((0, (("1", false),)), (1, (("2", false),)), (2, (("3", false),)), (3, (("4", false),)), (4, (("7", true),))), cap: ([Visit(7)], [$"DF"^+ = {2}$], [InsertNode(2)])),
+    (x: 125.5, rows: ((0, (("1", false),)), (1, (("2", false),)), (2, (("3", false),)), (3, (("5", false), ("4", true))), (4, (("7", true),))), cap: ([Visit(4)], [$"DF"^+ = {2, 5}$], [InsertNode(5)])),
+    (x: 186.4, rows: ((0, (("1", false),)), (1, (("2", false),)), (2, (("3", false),)), (3, (("6", false), ("5", true), ("4", true))), (4, (("7", true),))), cap: ([Visit(5)], [$"DF"^+ = {2, 5, 6}$], [InsertNode(6)])),
+    (x: 261.5, rows: ((0, (("1", false),)), (1, (("2", false),)), (2, (("3", false),)), (3, (("6", true), ("5", true), ("4", true))), (4, (("7", true),))), cap: ([Visit(6)], [$"DF"^+ = {2, 5, 6}$])),
   )
   for p in panels {
     let x0 = p.x + ox
