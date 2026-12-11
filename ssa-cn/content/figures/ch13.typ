@@ -21,7 +21,7 @@
   lb(lx, ly, [#n:])
   at(dx - 1.6, dy - 1.6, circle(radius: 1.6pt, fill: black, stroke: none))
 }
-#let new(c) = $"new" #emph(c);()$
+#let new(c) = $"new" italic(#c)()$
 #let pll = $space ∥ space$
 
 // 图 13.1 中的 CFG（左侧代码与右侧表格在正文中排）。

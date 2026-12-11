@@ -34,7 +34,7 @@ OCaml 版本：Cartwright–Felleisen 框架的现代重构。示例效应有状
 
 === 从“实用”角度看指称语义
 
-（副）效应无处不在，又颇具争议，理应加以研究。它们也确实得到了研究，尤其是 20 世纪 70 年代的维也纳指称语义学派——其目标是给 PL/I 赋予意义。我们也将使用指称语义，但偏重实用，着眼于（定义性）解释器。沿着这条路，最终会走到“可扩展效应”——一种在实际程序中管理效应的实用方式。
+（副）效应无处不在，又颇具争议，理应加以研究。它们也确实得到了研究，尤其是 20 世纪 70 年代的维也纳指称语义学派，其目标是给 PL/I 赋予意义。我们也将使用指称语义，但偏重实用，着眼于（定义性）解释器。沿着这条路，最终会走到“可扩展效应”，即一种在实际程序中管理效应的实用方式。
 
 在这一部分中，我们展示一个众所周知的问题：不稳定的指称。要用指称语义来研究和定义实际语言及其效应，它就是绊脚石；最先指出这一点的是 John Reynolds，早在 1974 年。第三部分借助来自进程演算的洞见来克服这个问题。
 
@@ -50,7 +50,7 @@ OCaml 版本：Cartwright–Felleisen 框架的现代重构。示例效应有状
     data Expr = EInt Int | EInc | EApp Expr Expr
 ```
 
-于是一个示例表达式——把字面量 2 加一两次——写作 `tinc`：
+于是，把字面量 2 加一两次的示例表达式写作 `tinc`：
 
 ```haskell
     tinc = EApp EInc (EApp EInc (EInt 2)) -- inc (inc 2)
@@ -172,7 +172,7 @@ OCaml 版本：Cartwright–Felleisen 框架的现代重构。示例效应有状
       if_ _             _  _  = DError
 ```
 
-总之，这种通过指称语义定义语言的新方式，让我们能轻松地扩展语言——复用而不是重写先前写好的定义、解释器和表达式。我们由此得到了一个方便的语义分析框架。现在我们把它应用到真正的效应上：状态。
+总之，这种通过指称语义定义语言的新方式，让我们能轻松地扩展语言：先前写好的定义、解释器和表达式都可以复用，而不必重写。我们由此得到了一个方便的语义分析框架。现在我们把它应用到真正的效应上：状态。
 
 ==== 参考文献
 
@@ -274,7 +274,7 @@ OCaml 版本：Cartwright–Felleisen 框架的现代重构。示例效应有状
 
 特别值得一提的是 Hewitt 那篇影响深远的备忘录《Viewing Control Structures as Patterns of Passing Messages》：它展示了递归、迭代以及“繁杂的”控制结构如何都可以用 actor 之间的交互来表示。有人说，进程演算后来的全部发展，就是使 Hewitt 的思想更精确、更形式化。就效应而言，这条路走到头，自然就是 Cartwright 和 Felleisen 的工作，下面我们用现代的语言、以实用的方式来重构它。
 
-同样值得一提的是 Abramsky 和 McCusker 为 Reynolds 的 Idealized Algol 给出的博弈语义——除了 `new` 之外，Idealized Algol 本质上是一门纯函数式语言。Abramsky 和 McCusker 的论文明确地把副作用称为交互：
+同样值得一提的是 Abramsky 和 McCusker 为 Reynolds 的 Idealized Algol 给出的博弈语义。除了 `new` 之外，Idealized Algol 本质上是一门纯函数式语言。Abramsky 和 McCusker 的论文明确地把副作用称为交互：
 
 #quote(block: true)[
 “我们希望这样理解 `new x in C`：它把类型为 `var[X]` 的自由标识符 `x` 绑定到一个‘对象’或‘进程’上，后者给出存储单元的行为。于是 `new x in C` 的行为就产生于 `C` 与这个存储单元之间的#emph[交互]……”
@@ -431,9 +431,9 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
     handleState s (Req r k) = Req r (handleState s . k)
 ```
 
-#emph[handler] `handleState` 就是 Cartwright 和 Felleisen 所说的那个机构，它掌管资源——在我们这里是状态——并回复请求。如果要处理的计算是 `Get` 请求，handler 就用当前状态回复，然后继续处理得到回复的计算，因为它可能还有其他请求。`handleState` 的最后一行处理 `ReqState` 以外的请求：把它们向上传播，或者说“送交上级机构”。这一行正是我们的方法与 Cartwright 和 Felleisen 的区别所在：在我们这里，没有驻扎在程序之外的中央机构。我们的 handler 是局部化的：它们是程序的一部分，形成了一套科层体制。#emph[自己处理不了的，就上报给上级。]
+#emph[handler] `handleState` 就是 Cartwright 和 Felleisen 所说的那个机构，它掌管资源（在我们这里是状态），并回复请求。如果要处理的计算是 `Get` 请求，handler 就用当前状态回复，然后继续处理得到回复的计算，因为它可能还有其他请求。`handleState` 的最后一行处理 `ReqState` 以外的请求：把它们向上传播，或者说“送交上级机构”。这一行正是我们的方法与 Cartwright 和 Felleisen 的区别所在：在我们这里，没有驻扎在程序之外的中央机构。我们的 handler 是局部化的：它们是程序的一部分，形成了一套科层体制。#emph[自己处理不了的，就上报给上级。]
 
-示例表达式 `ttS` 配上初始状态为 0 的状态 handler，即 `handleState 0 ttS`，其意义是 `DInt 5`。我们已经指出，handler 是递归的：表达式在收到回复之后，还可能发出更多的请求，这些请求同样要处理。因此严格地说，handler 所确立的数学映射是一个不动点——对于不终止的处理计算，我们必须隐式地引入 `Done bottom`。先前没有见到 bottom，是因为还没有发散的计算。顺带一提，一个不断发出 `Get` 请求的表达式并不是发散的：它的意义是一个#emph[有产出]的请求流。
+示例表达式 `ttS` 配上初始状态为 0 的状态 handler，即 `handleState 0 ttS`，其意义是 `DInt 5`。我们已经指出，handler 是递归的：表达式在收到回复之后，还可能发出更多的请求，这些请求同样要处理。因此严格地说，handler 所确立的数学映射是一个不动点；对于不终止的处理计算，我们必须隐式地引入 `Done bottom`。先前没有见到 bottom，是因为还没有发散的计算。顺带一提，一个不断发出 `Get` 请求的表达式并不是发散的：它的意义是一个#emph[有产出]的请求流。
 
 可见，Cartwright 和 Felleisen 的想法确实可行！我们加入了一个真正的效应，而不必重写先前的任何域和解释器。要引入其他种类的可变状态，乃至任何其他效应，也同样毫不费力。整数字面量的意义总是整数，可以原样用在任意带效应的表达式中。Cartwright 和 Felleisen 的想法，效果甚至比他们自己所描述的还要好：我们让 handler 本身也模块化了，每个 handler 只负责自己的请求。
 
@@ -480,7 +480,7 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
     ReqHO (ReqVar "z")
 ```
 
-（这是计算 `inc 1` 的一种花哨写法）的意义却出人意料：它是一个请求，索取绑定到变量 `z` 的值——也就是未绑定变量错误。读者能猜出哪里出了问题吗？
+（这是计算 `inc 1` 的一种花哨写法）的意义却出人意料：它是一个请求，索取绑定到变量 `z` 的值，也就是说出了未绑定变量错误。读者能猜出哪里出了问题吗？
 
 === 一等函数：采用词法作用域
 
@@ -543,7 +543,7 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
 
 细心的读者一定已经注意到，我们一直不声不响地把请求的数据类型 `ReqT` 当作可扩展的。Haskell 的数据类型是不可扩展的；本文附带的源代码只好事先定义好请求类型。这在实践中是行不通的。
 
-幸运的是，引入一个可扩展的请求类型并不太费事：嵌套余积（`Either` 类型）即可。Haskell 和其他语言中的可扩展效应库正是这样做的。最终的结果是一个真正可扩展的——而且是有类型的——框架，它能让我们的程序产生预期的效应。
+幸运的是，引入一个可扩展的请求类型并不太费事：嵌套余积（`Either` 类型）即可。Haskell 和其他语言中的可扩展效应库正是这样做的。最终得到的是一个真正可扩展、而且有类型的框架，它能让我们的程序产生预期的效应。
 
 ==== 参考文献
 

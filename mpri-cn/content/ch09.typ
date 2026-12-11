@@ -25,11 +25,11 @@
 
 这样就永远不需要猜测类型，只需从定型上下文中查出类型、将类型实例化，或检查类型是否相等。定型规则的显式类型表述正是如此。这也是 Pascal、C、C++、Java _等_语言的传统做法：过程的形式参数和局部变量都显式给出类型，表达式的类型则自底向上合成。
 
-然而，这带来大量冗余：_所有_函数的参数都需要标注，即使从上下文一眼就能看出它们的类型。原语 let 绑定、递归定义以及和类型的注入也都需要标注。语言越丰富，需要类型标注的构造就越多，_例如_类型应用和类型抽象。类型标注很快就会使代码变得晦涩，大型的显式类型项也冗长得让人难以驾驭！因此，用隐式类型版本编程更有吸引力。
+然而，这带来大量冗余：_所有_函数的参数都需要标注，即使从上下文一眼就能看出它们的类型。作为原语的 let 绑定、递归定义、和类型的注入也都需要标注。语言越丰富，需要类型标注的构造就越多，_例如_类型应用和类型抽象。类型标注很快就会使代码变得晦涩，大型的显式类型项也冗长得让人难以驾驭！因此，用隐式类型版本编程更有吸引力。
 
 对简单类型 $lambda$-演算和 ML，这确实可行：_即使不提供任何类型标注，一个项是否良类型也是可判定的_！我们首先介绍简单类型 $lambda$-演算的类型推断，并趁它简单引入类型约束，作为连接定型规则与类型推断算法的中间层。然后扩展类型约束，用于 #sf[ML] 的类型推断。
 
-对于 System #sf[F]，类型推断是不可判定的。但用显式类型 System #sf[F] 编程并不现实，所以仍然必须做一定程度的类型重建。这种算法通常是不完备的，_即_它会拒绝某些可能良类型的项，但用户总可以补充更多标注——至少完全标注的版本只要良类型就一定会被接受。我们将非常简要地介绍 System #sf[F] 中类型重建的几种技术。
+对于 System #sf[F]，类型推断是不可判定的。但用显式类型 System #sf[F] 编程并不现实，所以仍然必须做一定程度的类型重建。这种算法通常是不完备的，_即_它会拒绝某些也许其实是良类型的项；但用户总可以补充更多标注，至少完全标注的版本只要良类型，就一定会被接受。我们将非常简要地介绍 System #sf[F] 中类型重建的几种技术。
 
 == 简单类型 $lambda$-演算的类型推断
 
@@ -76,7 +76,7 @@ ground type 不含变量。这一定义的基础情形是 $F$ 的元数为零。
 我们来对闭项 $lambda f x y. (f space x, space f space y)$ 进行类型推断。问题是_构造_并_求解_约束
 $cg(emptyset tack lambda f x y. (f space x, space f space y) : alpha_0)$，记为 $C$。这两项任务可以交织进行，对人来说这样更容易；机器则可以分成先后两个阶段，先生成，再求解。分阶段有几个好处：源语言的复杂性由约束生成处理，求解不必理会，因此代码更简单、更易于维护；此外，向语言添加新的构造（一般而言）不需要新的约束形式，因而可以原样复用求解算法。
 
-求解约束，就是找出 $alpha_0$ 的所有满足该约束的 ground assignment。通常的做法是把约束依次变换为一系列等价约束，直到得到一个显然可满足、并能直接读出解的约束。
+求解约束，就是为 $alpha_0$ 找出所有满足该约束的 ground assignment。通常的做法是把约束依次变换为一系列等价约束，直到得到一个显然可满足、并能直接读出解的约束。
 
 对三个 $lambda$-抽象生成约束，我们得到：
 $
@@ -358,7 +358,7 @@ $(t -> phi.alt gamma) -> (t -> phi.alt gamma)$ 的 ground type 的集合，其�
 
 注意，如果 $x$ 不在 $C$ 中自由出现，$kd x : sigma ki C$ 就等价于 $C$——无论 $sigma$ 中出现的约束是否可解。为了强制要求 $sigma$ 中的约束可解，我们使用 #sf[def] 构造的一个变体：
 $ kl x : sigma ki C quad eq.delta quad kd x : sigma ki ((exists alpha. x prec.eq alpha) and C) $
-展开形如 $forall macron(alpha)[C]. tau$ 的约束类型方案 $sigma$ 并化简，一个等价的定义是：
+把约束类型方案 $sigma$ 展开成 $forall macron(alpha)[C]. tau$ 的形式再化简，可以得到一个等价的定义：
 $
   kl x : forall macron(alpha)[C]. tau ki C' quad eq.delta quad exists macron(alpha). C and kd x : forall macron(alpha)[C]. tau ki C'
 $
@@ -511,7 +511,7 @@ $
   sch(a) quad = quad forall alpha [cg(a : alpha)]. alpha quad equiv quad
   forall alpha_0 beta_1 beta_2. quad alpha_0 -> List (alpha_0 times beta_1) -> List (alpha_0 times beta_2) -> beta_1 times beta_2
 $
-同样，约束求解可以用_小步重写系统_来解释；同样需要检查：每一步都保持约束的含义，系统是正规化的，并且每个正规形要么是字面上的“#sf[false]”，要么是可满足的。
+与前面一样，约束求解可以用_小步重写系统_来解释，也需要检查：每一步都保持约束的含义，系统是正规化的，并且每个正规形要么是字面上的“#sf[false]”，要么是可满足的。
 
 #[*重写策略*] 不同的约束求解_策略_在复杂度、错误解释等方面表现各异。约束求解的细节参见 Pottier 和 Rémy (2005)。Jones (1999b) 以 #sf[Haskell] 为背景，给出了类型推断的另一种表述。
 
@@ -763,7 +763,7 @@ $
 系统_检查_ $alpha$ 是否被抽象地使用，这里确实如此。它还检查：$alpha$ 适当实例化后，代码具有预期的类型
 $sans("int") -> sans("int")$。
 
-接下来的两个例子很相似，说明存在变量的作用域十分重要。在第一个例子中，变量 $alpha$ 绑定在 let 构造_之外_：
+接下来的两个例子很相似，说明存在量化变量的作用域十分重要。在第一个例子中，变量 $alpha$ 绑定在 let 构造_之外_：
 $
   & cg(exists alpha. (kl f = (lambda x. x : alpha -> alpha) ki (f space 0, space f space sans("true"))) : gamma) \
   equiv & exists alpha. (kl f : alpha -> alpha ki exists gamma_1 gamma_2. (f prec.eq sans("int") -> gamma_1 and f prec.eq sans("bool") -> gamma_2 and gamma_1 times gamma_2 = gamma)) \
@@ -1021,7 +1021,7 @@ $exists macron(alpha). C_0$ 的缩写，其中 $sigma$ 是 $forall macron(alpha)
 
 只考虑相等约束时，#sf[HM(=)] 实际上等价于 #sf[ML]：如果 $Gamma$ 和 $tau$ 只包含 Damas-Milner 类型方案，那么 $Gamma tack a : tau$ 在 #sf[ML] 中成立当且仅当 $tru, Gamma tack a : tau$ 在 #sf[HM(X)] 中成立。此外，如果 $C, Gamma tack a : tau$ 在 #sf[HM(X)] 中成立，且 $theta$ 是 $C$ 的一个幂等解，那么在 #sf[HM(X)] 中有 $tru, Gamma_theta tack a : tau_theta$，其中 $(dot)_theta$ 把 #sf[HM(X)] 的类型方案翻译为 #sf[ML] 的类型方案，并在翻译时顺带施加代换 $theta$。#footnote[译注　本段中后几处原文写作 #sf[HM(X)]，在只考虑相等约束的上下文中即指 #sf[HM(=)]。]
 
-与 #sf[ML] 一样，这些定型规则有等价的语法制导表述。不过，既然约束中可以出现程序变量，就可以更进一步，把约束 $C$（不含自由程序变量）和类型环境 $Gamma$ 合并为单一的约束 $C$，其中可能含有自由程序变量。这样，判断具有形式 $C tack a : tau$，其中 $C$ 既约束类型变量，又为程序变量指派约束类型方案。这个类型系统称为 #sf[PCB(X)]，见#ref(<fig-pcbx>)#footnote[译注　原图 #rule-name("pcb-Abs") 的结论漏写了 $lambda x.$，这里依上面的恒等函数推导补出。]。它等价于 #sf[HM(X)]——精确的比较参见（Pottier and Rémy, 2005）。
+与 #sf[ML] 一样，这些定型规则有等价的语法制导表述。不过，既然约束中可以出现程序变量，就可以更进一步，把约束 $C$（不含自由程序变量）和类型环境 $Gamma$ 合并为单一的约束 $C$，其中可能含有自由程序变量。这样，判断具有形式 $C tack a : tau$，其中 $C$ 既约束类型变量，又为程序变量指派约束类型方案。这个类型系统称为 #sf[PCB(X)]，见#ref(<fig-pcbx>)#footnote[译注　原图 #rule-name("pcb-Abs") 的结论漏写了 $lambda x.$，这里依上面的恒等函数推导补出。]。它与 #sf[HM(X)] 等价，精确的比较参见 Pottier and Rémy (2005)。
 
 下面是 #sf[PCB(X)] 中推导的一个例子#footnote[译注　原文在此推导树中将抽象规则标作 #rule-name("Fun")，而#ref(<fig-pcbx>) 中对应的规则名为 #rule-name("pcb-Abs")（其余规则名则直接省去 `pcb-` 前缀）。]，令 $a$ 为 $kl y = lambda x. x ki y space y$：
 #{
@@ -1153,7 +1153,7 @@ $
 
 === #sf[MLF] 中的部分类型推断 <gloss-mlf>
 
-语言 #sf[MLF]（Le Botlan and Rémy, 2009; Rémy and Yakobowski, 2008）是 System #sf[F] 的一个扩展，专为部分类型推断而设计，确切地说，是为了在 System #sf[F] 中做 #sf[ML] 风格的类型推断。也就是说，推断算法同样执行一阶合一和激进的 #sf[ML] 风格 let 泛化，只是类型可以是二阶的。有趣的是，在 #sf[MLF] 中，只有以多态方式使用的函数参数才需要标注；类型抽象和类型应用总是隐式的#footnote[译注　原文作“type abstractions and type annotation”，按文意应为类型应用。]。然而，为了类型推断，#sf[MLF] 引入了更丰富的类型，用原文的话说，可以写出“more principal types”，但这些类型也更难读懂。#sf[MLF] 的类型推断方法可以看作把 #sf[ML] 基于约束的类型推断推广到多态类型。
+语言 #sf[MLF]（Le Botlan and Rémy, 2009; Rémy and Yakobowski, 2008）是 System #sf[F] 的一个扩展，专为部分类型推断而设计，确切地说，是为了在 System #sf[F] 中做 #sf[ML] 风格的类型推断。也就是说，推断算法同样执行一阶合一和激进的 #sf[ML] 风格 let 泛化，只是类型可以是二阶的。有趣的是，在 #sf[MLF] 中，只有以多态方式使用的函数参数才需要标注；类型抽象和类型应用总是隐式的#footnote[译注　原文作“type abstractions and type annotation”，按文意应为类型应用。]。然而，为了类型推断，#sf[MLF] 引入了更丰富的类型，能让更多表达式具有主类型（原文所谓“more principal types”），但这些类型也更难读懂。#sf[MLF] 的类型推断方法可以看作把 #sf[ML] 基于约束的类型推断推广到多态类型。
 
 #pagebreak(weak: true)
 == 证明与习题解答
@@ -1179,5 +1179,5 @@ _情形 $a$ 为 $lambda x. a_1$_：设 $phi.alt Gamma tack a : phi.alt tau$。_�
 #solution(id: "minimal-deriv")[参见 Bjørner (1994)。]
 
 #solution(id: "closed-types")[
-  考虑模块 $sans("struct") f = kl f = lambda x. x ki f space f sans("end")$。在核心 ML 中，表达式具有主类型 $alpha -> alpha$——但 $alpha$ 不能被泛化。因此，$sans("sig") f : forall alpha. alpha -> alpha sans("end")$ 不是该模块的签名；$sans("sig") f : alpha -> alpha sans("end")$ 也不是，因为它不是良构的。对任意闭类型 $tau$，#footnote[译注　原文作“for any $tau$”，此处补出“闭”字：签名中的 $tau$ 须是不含类型变量的类型，签名才是良构的。]一个正确的签名是 $sans("sig") f : tau -> tau sans("end")$，但这些签名中没有最一般的。
+  考虑模块 $sans("struct") f = kl f = lambda x. x ki f space f sans("end")$。在核心 ML 中，该表达式具有主类型 $alpha -> alpha$，但 $alpha$ 不能泛化。因此，$sans("sig") f : forall alpha. alpha -> alpha sans("end")$ 不是该模块的签名；$sans("sig") f : alpha -> alpha sans("end")$ 也不是，因为它不是良构的。对任意闭类型 $tau$，#footnote[译注　原文作“for any $tau$”，此处补出“闭”字：签名中的 $tau$ 须是不含类型变量的类型，签名才是良构的。]一个正确的签名是 $sans("sig") f : tau -> tau sans("end")$，但这些签名中没有最一般的。
 ]

@@ -172,7 +172,7 @@ $ [a_j]^(l^j) subset.eq.sq F_v^(p -> l^j)([a_1]^p, dots, [a_n]^p) $
     [s_1] &= [s_1] union [0, 0] &&= [0, 0] \
     [i_2] &= [i_2] union [i_1] union [i_4] &&= [0, 100] \
     [s_2] &= [s_2] union [s_1] union [s_3] &&= [0, +infinity[ \
-    [i_3] &= [i_3] union ([i_2] inter ]-infinity, 99]) &&= [0, 99] \
+    [i_3] &= [i_3] union ([i_2] inter #math.class("opening", [\]])-infinity, 99\]) &&= [0, 99] \
     [i_4] &= [i_4] union ([i_3] + 1) &&= [1, 100] \
     [s_3] &= [s_3] union ([s_2] + [i_4]) &&= [1, +infinity[
   $),

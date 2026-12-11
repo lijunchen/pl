@@ -14,7 +14,7 @@
 
 重载可能只是命名上的便利，允许相似但不同的操作复用同一个标识符。这样就不必使用 name mangling，例如给相似的名字加上表示类型的后缀：打印函数 `print_int`、`print_string` 等；数值运算符 `(+)`、`.+` 等；数值常量 `0`、`0.` 等。在这方面，重载可能有助于模块化。没有重载时，命名规范（包括 name mangling 约定）必须_全局_统一，才能避免名字冲突，这就破坏了组合性。而不遵循特定命名约定的孤立标识符，在各自独立开发的程序之间仍可能发生名字冲突，除非使用完全限定名，否则无法一起使用。有了重载，这个问题并不会消失，但只要重载没有歧义，就可以降到最低。因此，在某种意义上，重载让人能更抽象地思考：着眼于操作，而不是具体实现。例如，调用 `to_string` 转换时，系统会根据参数的类型检查是否有可用的定义。
 
-重载的定义也可以用来提供依赖于类型的函数。也就是说，一个函数可以对所有类型 $tau[alpha]$ 都有定义，而实现随 $alpha$ 的类型而异，方法是为不同的类型 $tau[tau_i]$ 提供多个重载定义。例如，一个类型为 $forall alpha. alpha -> sans("string")$ 的编组（marshaling）函数可以对每个基类型 $alpha$ 执行不同的代码。
+重载的定义也可以用来提供依赖于类型的函数。也就是说，一个函数可以对所有类型 $tau[alpha]$ 都有定义，而实现随 $alpha$ 所取的类型而异，方法是为不同的类型 $tau[tau_i]$ 提供多个重载定义。例如，一个类型为 $forall alpha. alpha -> sans("string")$ 的编组（marshaling）函数可以对每个基类型 $alpha$ 执行不同的代码。
 
 各个重载定义可以是_特设的_，_即_不同类型上的定义毫无关联，也可以只是共享同一个类型方案。例如，`0` 可以表示整数零或空列表，$times$ 可以表示整数乘法或字符串连接。
 
@@ -26,7 +26,7 @@
 
 分类的第一个要素是对重载定义所加的限制。任意的定义都可以重载吗？例如，数值可以重载吗？同一个符号的所有重载定义都是一个共同类型方案的实例吗？这些类型方案是任意的吗？重载定义是原始的（预先存在的）、自动的（由其他定义机械生成的），还是用户定义的？重载定义可以重叠吗？重载定义可以有局部作用域吗？
 
-然而，分类的主要依据仍是消解策略——它也可能间接地约束引入重载的方式。我们区分_静态_和_动态_消解策略。
+然而，分类的主要依据仍是消解策略，而消解策略也可能间接地限制重载的引入方式。我们区分_静态_和_动态_消解策略。
 
 静态重载消解的语义非常简单：只要静态地为每个重载符号确定应使用哪个实际定义，就能确定程序的含义。也就是说，重载符号的每次出现都替换为相应类型上的实际实现。所以静态重载本身并不增加表达力，因为用户本可以一开始就选用适当的实现。不过，静态重载可以使程序简洁许多，并且如上所述，有助于模块化和抽象。
 
@@ -305,8 +305,8 @@ $V_1 space V_2$ 的求值顺序得以保持。然而，#sf[Haskell] 语言是按
 
 === 字典的 elaboration
 
-字典的 elaboration 基于 System #sf[F] 的定型规则——但限于语言的一个子集。相关的定型规则见#ref(<fig-dict>)。#footnote[译注　按#ref(<fig-mh-syntax>) 的语法，$Q_2$ 仅取遍单个字典类型 $KK space tau$，不能表示剩余的字典箭头类型 $arrow(Q) => Q$。因此原文的规则 #rule-name("D-App") 无法为接受多个（$n >= 2$）字典参数的字典构造函数（如#ref(<fig-dict-algo>) 规则 #rule-name("D-OVar-Inst") 所示）定型；与#ref(<fig-mh-elab>) 中的规则 #rule-name("OApp") 类似，此处应将 $Q_2$ 推广为 $sigma$（或 $arrow(Q) => Q$）。]然而，elaboration 与类型推断有显著不同，因为判断
-$Gamma tack q : Q$ 的输入是类型 $Q$，要推断的是字典表达式 $q$。这个判断可以读作：在类型环境 $Gamma$ 中，字典表达式 $q$ 可以构造出类型为 $Q$ 的字典。与类型推断一样，为定型规则找到合适的语法制导表述，就可以简化字典的 elaboration，只不过这里起制导作用的是所期望字典的类型的结构，而不是表达式的结构。
+字典的 elaboration 基于 System #sf[F] 的定型规则，但只涉及语言的一个子集。相关的定型规则见#ref(<fig-dict>)。#footnote[译注　按#ref(<fig-mh-syntax>) 的语法，$Q_2$ 仅取遍单个字典类型 $KK space tau$，不能表示剩余的字典箭头类型 $arrow(Q) => Q$。因此原文的规则 #rule-name("D-App") 无法为接受多个（$n >= 2$）字典参数的字典构造函数（如#ref(<fig-dict-algo>) 规则 #rule-name("D-OVar-Inst") 所示）定型；与#ref(<fig-mh-elab>) 中的规则 #rule-name("OApp") 类似，此处应将 $Q_2$ 推广为 $sigma$（或 $arrow(Q) => Q$）。]然而，elaboration 与类型推断有显著不同，因为判断
+$Gamma tack q : Q$ 的输入是类型 $Q$，要推断的是字典表达式 $q$。这个判断可以读作：在类型环境 $Gamma$ 中，字典表达式 $q$ 可以构造出类型为 $Q$ 的字典。与类型推断一样，为定型规则找到合适的语法制导表述，就可以简化字典的 elaboration，只不过这里由所期望的字典类型的结构来制导，而不是由表达式的结构来制导。
 
 #fig(caption: [字典的定型规则])[
   #rules(
@@ -335,7 +335,7 @@ elaboration 也受类型环境中可用绑定的驱动。这些绑定可以是�
   $z : forall arrow(beta). P_1 => dots P_n => KK space (GG space arrow(beta)) in Gamma_(arrow(h))$,
   $Gamma_(arrow(h)) tack q_i : [arrow(beta) |-> g] P_i$,
   $Gamma_(arrow(h)) tack z space g space arrow(q) : KK space (GG space g)$))
-其中前提 $Gamma tack q_i : [arrow(beta) |-> g] P_i$ 本身也以同样的方式递归地构建。这条规则可以读作一个递归定义，其中 $Gamma$ 是常量，$Q$ 是输入，即待构建字典的类型，$q$ 则是输出的字典。如果在 $Gamma$ 中查找 $z : forall arrow(beta). P_1 => dots P_n => KK space (GG space arrow(beta))$ 时没有选择余地，这一读法就是确定的。绑定 $z$ 只能是在类型 $GG space arrow(beta)$ 上作为某个类实例 $h$ 的 elaboration 而引入的绑定 $z^h$。#footnote[译注　原文作“at type $Gamma arrow(beta)$”，应为 $GG space arrow(beta)$。]因此，只要_实例定义从不重叠_，$z^h$ 就是唯一确定的；如果递归地每个 $q_i$ 都是唯一的，那么 $z space g space arrow(q)$ 也是唯一的。在这一假设下，elaboration 总是唯一的，因此是相干的。
+其中前提 $Gamma tack q_i : [arrow(beta) |-> g] P_i$ 本身也以同样的方式递归地构建。这条规则可以读作一个递归定义，其中 $Gamma$ 是常量，$Q$ 是输入，即待构建字典的类型，$q$ 则是输出的字典。如果在 $Gamma$ 中查找 $z : forall arrow(beta). P_1 => dots P_n => KK space (GG space arrow(beta))$ 时没有选择余地，这一读法就是确定的。绑定 $z$ 只能是 $z^h$，即某个类型 $GG space arrow(beta)$ 上的类实例 $h$ 经 elaboration 引入的绑定。#footnote[译注　原文作“at type $Gamma arrow(beta)$”，应为 $GG space arrow(beta)$。]因此，只要_实例定义从不重叠_，$z^h$ 就是唯一确定的；如果递归地每个 $q_i$ 都是唯一的，那么 $z space g space arrow(q)$ 也是唯一的。在这一假设下，elaboration 总是唯一的，因此是相干的。
 
 #definition(name: "重叠的实例")[
   _类 #text(style: "normal")[#sf[K]] 的两个实例_
@@ -859,9 +859,9 @@ let s = fold_ ?{Mexn} (fun x y -> if y > 0 then Val (x / y) else Exn) 126 [2;3]
 
 然而，这还不够。事实上，按照上面的构造，我们在扩展一个结构时包含了其父结构，同时又允许隐式访问这个子结构。
 
-例如，`Ord_Int` 模块包含其父模块 `Eq_Int`，而用 `EqOrd` 函子就可以隐式地取出这个父模块。因此，要为 `Eq with type t = int` 补全一个模块，就有两个解：`Eq_Int` 和 `EqOrd(Ord_Int)`。#footnote[译注　原文本段和下一段把这两个解写作 `Eq_int` 和 `EqInt(Ord_int)`，此处按上文的模块名和下面的错误信息订正为 `Eq_Int` 和 `EqOrd(Ord_Int)`。]这本来不成问题，因为两者返回的是同一个模块，即 `Eq_Int`。
+例如，`Ord_Int` 模块包含其父模块 `Eq_Int`，而用 `EqOrd` 函子就可以隐式地取出这个父模块。因此，要为 `Eq with type t = int` 补全一个模块，就有两个解：`Eq_Int` 和 `EqOrd(Ord_Int)`。#footnote[译注　原文本段和下一段把这两个解写作 `Eq_int` 和 `EqInt(Ord_int)`，此处按上文的模块名和下面的错误信息订正为 `Eq_Int` 和 `EqOrd(Ord_Int)`。]这本应无妨，因为两者返回的是同一个模块，即 `Eq_Int`。
 
-幸运的是，transparent ascription——对 applicative module 的别名机制的一种扩展 (Blaudeau et al., 2024)——将能更精确地跟踪模块身份，从而静态地推断出 `Eq_Int` 和 `EqOrd(Ord_Int)` 实际上具有相同的身份。
+幸运的是，transparent ascription 是对 applicative module 别名机制的一种扩展 (Blaudeau et al., 2024)，它将能更精确地跟踪模块身份，从而静态地推断出 `Eq_Int` 和 `EqOrd(Ord_Int)` 实际上具有相同的身份。
 
 原型中尚未实现这一点，因此下面的表达式会失败：
 ```ocaml

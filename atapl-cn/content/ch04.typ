@@ -64,10 +64,12 @@
 ```
 prod: r3 := 0;          // res := 0
       jump loop
+
 loop: if r1 jump done;  // if a = 0 goto done
       r3 := r2 + r3;    // res := res + b
       r1 := r1 + -1;    // a := a - 1
       jump loop
+
 done: jump r4           // return
 ```
 
@@ -168,10 +170,12 @@ $ (tack H : Psi quad Psi tack R : Gamma quad Psi tack I : code(Gamma)) / (tack (
 ```
 prod: r3 := 0;          // res := 0
       jump loop
+
 loop: if r1 jump done;  // if a = 0 goto done
       r3 := r2 + r3;    // res := res + b
       r1 := r1 + (-1);  // a := a - 1
       jump loop
+
 done: jump r4           // return
 ```
 
@@ -222,6 +226,7 @@ $ {r_1, r_2, r_3 : int, r_4 : forall alpha . "code"{r_1, r_2, r_3 : int, r_4 : a
 ```
 foo: r1 := bar;
      jump r1
+
 bar: ...
 ```
 
@@ -236,8 +241,12 @@ bar: ...
 例如，多态还可以用来为控制流图中的“汇合点”赋予类型。考虑这样一种情形，两处上下文不同的代码跳转到同一个标签：
 
 ```
-{r1:int,...}             {r1:code{...},...}
-jump baz                 jump baz
+{r1:int,...}
+jump baz
+
+...
+{r1:code{...},...}
+jump baz
 ```
 
 baz 应当要求寄存器 $r_1$ 具有什么类型？同样，如果没有某种形式的多态或子类型，两处的类型就不得不相同，这样一来这段代码就会被拒绝。这个问题可以绕过，例如跳到这个标签之前总是先向 $r_1$ 装入一个整数，但这些不必要的指令会拖慢程序。幸运的是，多态再次拯救了我们。具体地说，我们可以给 baz 指派一个形如 $forall alpha . "code"{r_1 : alpha, dots}$ 的类型。然后，在第一个跳转处把 $alpha$ 实例化为 int，在第二个跳转处则把 $alpha$ 实例化为适当的代码类型。当然，添加 Top 也能方便地为汇合点定型。
@@ -330,7 +339,7 @@ TAL-0 包含寄存器和在堆上分配的代码，但不支持在堆上分配�
 对于寄存器，我们已经支持它存放不同类型的值。例如，完全可以把一个代码值移入当前存放着 int 的寄存器中。然而，加入在堆上分配的数据对象之后，由于存在别名，这些变化就不容易追踪了。设 $ptr(tau)$ 表示指向类型为 $tau$ 的数据对象的指针，考虑下面的指令序列：
 
 ```
-{r1:ptr(code(...))}
+   {r1:ptr(code(...))}
 1. r3 := 0;
 2. Mem[r1] := r3;
 3. r4 := Mem[r1];
@@ -342,7 +351,7 @@ TAL-0 包含寄存器和在堆上分配的代码，但不支持在堆上分配�
 现在考虑下面的序列：
 
 ```
-{r1:ptr(code(...)),r2:ptr(code(...))}
+   {r1:ptr(code(...)),r2:ptr(code(...))}
 1. r3 := 0;
 2. Mem[r1] := r3;
 3. r4 := Mem[r2];
@@ -515,12 +524,14 @@ prod: ∀a,b,c,s.
       r3 := Mem[sp+1];    // r3:int, r3 := y
       r1 := 0             // r1:int, a := 0
       jump loop
+
 loop: ∀s.code{r1,r2,r3:int,sp:uptr(int,int,s),
               r4:∀d,e,f.code{r1:int,r2:d,r3:e,r4:f,sp:uptr(s)}}
       if r2 jump done;    // if x = 0 goto done
       r1 := r1 + r3;      // a := a + y
       r2 := r2 + (-1);    // x := x - 1
       jump loop
+
 done: ∀s.code{r1,r2,r3:int,sp:uptr(int,int,s),
               r4:∀d,e,f.code{r1:int,r2:d,r3:e,r4:f,sp:uptr(s)}}
       sfree 2;            // sp:uptr(s)
@@ -547,12 +558,14 @@ fact: ∀a,b,c,s.
       Mem[sp] := r2;      // sp:uptr(int,(∀d,e,f.code{...}),int,s)
       r4 := cont;
       jump fact           // r1 := fact(z-1)
+
 cont: ∀c,s',d,e,f.
         code{r1:int,r2:d,r3:e,r4:f,
              sp:uptr(∀d,e,f.code{...},int,s')}
       r4 := Mem[sp];      // 恢复原来的返回地址
       Mem[sp] := r1;      // sp:uptr(int,int,s')
       jump prod           // 尾调用 prod(fact(z-1),z)
+
 retn: ∀b,c,s.
         code{r1:int,r2:b,r3:c,sp:uptr(int,s),
              r4:∀d,e,f.code{r1:int,r2:d,r3:e,r4:f,sp:uptr(s)}}
@@ -610,6 +623,7 @@ class C1 implements Point {
   int getX() { return x; }
   int getY() { return y; }
 }
+
 class C2 implements Point {
   int x = 0, y = 0 , n = 0;
   int getX() { n++; return x; };
@@ -670,26 +684,26 @@ $ forall i_1, i_2 . "code"{r_1 : int(i_1), r_2 : "arr"(T, i_1), r_3 : int(i_2)} 
 要消除数组边界检查，光有相等关系还不够，还需要在执行测试时追踪值的精化。例如，在具有上述代码类型的上下文中，如果想用 $r_3$ 来索引数组 $r_2$，只需检查 $r_3$ 中的值大于或等于 0 并且小于 $r_1$ 就够了：#footnote[实践中，这可以用一次无符号比较来确定。]
 
 ```
-sub: ∀i1,i2.code{r1:int(i1),r2:arr(T,i1),r3:int(i2), ...}
+sub: ∀i₁,i₂.code{r1:int(i₁),r2:arr(T,i₁),r3:int(i₂), ...}
      if r3<0 jump L;
      rt := r3 - r1;
      if rt>=0 jump L;
      rd := ldarr(r2,r3)       // rd := Mem[r2+r3]
 ```
 
-换言之，上面的 ldarr 操作应当能通过类型检查，#footnote[原书代码中的 `rt := r3 - r1` 误作 `rt := r3 - 1`。——译者注]因为在它所处的上下文中，$r_2$ 是大小为 $i_1$ 的数组，$r_3$ 是等于 $i_2$ 的整数，并且谓词 $(i_2 >= 0) and (i_2 < i_1)$ 为真。为了支持这种验证，DTAL 在形如 $(Gamma; P)$ 的定型上下文下检查指令，其中 $P$ 是一个假定为真的谓词。测试（例如 `blt r3, ERROR` 指令）通常会向上下文的谓词中添加合取项。
+换言之，上面的 ldarr 操作应当能通过类型检查，#footnote[原书这段代码和下文类型检查过程中的第 3 行，都把 `rt := r3 - r1` 误作 `rt := r3 - 1`。——译者注]因为在它所处的上下文中，$r_2$ 是大小为 $i_1$ 的数组，$r_3$ 是等于 $i_2$ 的整数，并且谓词 $(i_2 >= 0) and (i_2 < i_1)$ 为真。为了支持这种验证，DTAL 在形如 $(Gamma; P)$ 的定型上下文下检查指令，其中 $P$ 是一个假定为真的谓词。测试（例如 `blt r3, ERROR` 指令）通常会向上下文的谓词中添加合取项。
 
 例如，上面片段的类型检查过程如下：
 
 ```
-1. sub: ∀i1,i2.(...; true)
-2.      if r3<0 jump L;    // ({...}; true ^ (i2 >= 0))
-3.      rt := r3 - r1;     // ({...,rt:int(i2-i1)};(i2 >= 0))
-4.      if rt>=0 jump L;   // ({...,rt:int(i2-i1)};(i2 >= 0)^(i2-i1 < 0))
+1. sub: ∀i₁,i₂.(...; true)
+2.      if r3<0 jump L;    // ({...}; true ^ (i₂ >= 0))
+3.      rt := r3 - r1;     // ({...,rt:int(i₂-i₁)};(i₂ >= 0))
+4.      if rt>=0 jump L;   // ({...,rt:int(i₂-i₁)};(i₂ >= 0)^(i₂-i₁ < 0))
 5.      rd := ldarr(r2,r3)
 ```
 
-检查完第 2 行之后，上下文的谓词（true）添加了合取项 `i2 >= 0`，从而得到精化，因为 $r_3$ 的类型是 `int(i2)`，而只有当 $r_3$ 大于或等于零时，测试才会直落下去。在第 3 行，`rt` 的类型是 `int(i2-i1)`，因为 $r_1$ 的类型是 `int(i1)`，$r_3$ 的类型是 `int(i2)`，而该操作把 `r3 - r1` 放入 `rt`。然后，在第 4 行，测试向直落 continuation 的上下文中添加合取项 `i2-i1 < 0`。#footnote[原书此处误作 `i1-i1 < 0`。——译者注]最后，在第 5 行，上下文已保证索引位于 0 与数组大小之间，因此 ldarr 构造的前置条件得到满足。
+检查完第 2 行之后，上下文的谓词（true）添加了合取项 `i₂ >= 0`，从而得到精化，因为 $r_3$ 的类型是 `int(i₂)`，而只有当 $r_3$ 大于或等于零时，测试才会直落下去。在第 3 行，`rt` 的类型是 `int(i₂-i₁)`，因为 $r_1$ 的类型是 `int(i₁)`，$r_3$ 的类型是 `int(i₂)`，而该操作把 `r3 - r1` 放入 `rt`。然后，在第 4 行，测试向直落 continuation 的上下文中添加合取项 `i₂-i₁ < 0`。#footnote[原书此处误作 `i₁-i₁ < 0`。——译者注]最后，在第 5 行，上下文已保证索引位于 0 与数组大小之间，因此 ldarr 构造的前置条件得到满足。
 
 DTAL 把用于精化的谓词限制为线性不等式，以保持类型检查的可判定性。但一般而言，我们可以支持任意谓词，只需要求代码生产者提供一个显式证明，说明当前（推断出的）谓词蕴涵必要的前置条件。换言之，我们可以转而采用非常一般的携带证明的代码框架，如下一章所述。
 
