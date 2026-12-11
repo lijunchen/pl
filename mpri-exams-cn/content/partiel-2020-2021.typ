@@ -27,7 +27,7 @@
 
   第 3 部分较难，建议在完成其他部分之后再做。])
 
-在这个问题中，我们研究一种称为_定界控制_（delimited control）的计算机制，它与异常机制有些相似，但比异常机制更一般。与异常类似，定界控制允许挂起当前的控制流，跳转到先前放置了处理器的某个执行点；但它还会在中止之前捕获由处理器界定的 continuation，这样，经过某些处理之后，计算可以在它中止的位置恢复。
+在这道大题中，我们研究一种称为_定界控制_（delimited control）的计算机制，它与异常机制有些相似，但比异常机制更一般。与异常类似，定界控制允许挂起当前的控制流，跳转到先前放置了 handler 的某个执行点；但它还会在中止之前捕获由 handler 界定的 continuation，这样，经过某些处理之后，计算可以在它中止的位置恢复。
 
 == 语法和语义
 
@@ -53,7 +53,7 @@ $
 $ F ::= hole | F[E] #h(4em) "以及" #h(4em) F_pi ::= hole | F_pi [E_pi] $
 
 #question[
-  回顾在这一设定下 System F 的标准构造的归约规则。
+  写出这一设定下 System F 标准构造的归约规则（即回顾它们）。
 ]
 
 新的归约规则是
@@ -71,7 +71,7 @@ $
   提出一个可以施加于格局的良构性质。解释为什么这个性质在归约过程中得以保持。
 ]
 
-当我们不关心提示符的分配时，把 $M red M'$ 写作对某个存储 $mu$ 有 $M st emptyset red M' st mu$ 的意思。
+不关心提示符的分配时，我们用 $M red M'$ 表示：对某个存储 $mu$，有 $M st emptyset red M' st mu$。
 
 我们用 $iFC$ 表示 $FC$ 的隐式类型版本。我们用 $M$、$N$ 表示显式类型的项，用 $a$、$b$ 表示隐式类型的项；用 $v$ 表示隐式类型的值。（我们重载上下文的记号，不区分隐式类型的上下文和显式类型的上下文。）
 
@@ -97,7 +97,7 @@ $
   ) space ]) $
   其中变量 $x$ 对 $F_2$ 是新鲜的。
 
-  a) 给出一个格局 $a' st mu$，使得 $a st emptyset reds a' st mu$，其中 $a'$ 已尽可能地归约——但由于我们不知道上下文和值的确切形式，它不一定被完全求值。（不必给出中间的求值步骤。）
+  a) 给出一个格局 $a' st mu$，使得 $a st emptyset reds a' st mu$，其中 $a'$ 应尽可能地归约；由于不知道上下文和值的确切形式，$a'$ 不一定能完全求值。（不必给出中间的求值步骤。）
 
   b) 给出一个表达式 $a_1$，它使用课上介绍的简单异常机制，而不是新的控制操作，并且行为与 $a$ 非常相似。
 ]
@@ -139,13 +139,13 @@ $
 ]
 
 #question(name: "主体归约")[
-  为了帮助证明主体归约，我们希望单独证明归约规则 #rule-name("Control") 保持类型。
+  为了帮助证明主体归约，我们希望单独证明归约规则 #rule-name("Control") 保持定型。
 
   精确地陈述这一性质，并给出包含全部细节的证明。
 
   你可以承认基本引理，但需要指出它们的名称。如有需要，你也可以使用组合性的加强版本：
 
-  _（组合性，加强版）_ _若 $macron(alpha), Sigma, Gamma tack F[M] : tau$，则存在 $sigma$，使得 $macron(alpha), Sigma, Gamma tack M : sigma$，并且对任意 $M'$ 以及 $Gamma$ 的任意以表达式变量绑定扩展的 $Gamma'$，只要 $macron(alpha), Sigma, Gamma' tack M' : sigma$，就有 $macron(alpha), Sigma, Gamma' tack F[M'] : tau$。_
+  _（组合性，加强版）_ _若 $macron(alpha), Sigma, Gamma tack F[M] : tau$，则存在 $sigma$，使得 $macron(alpha), Sigma, Gamma tack M : sigma$，并且对任意 $M'$，以及任意只用表达式变量绑定扩展 $Gamma$ 所得的 $Gamma'$，只要 $macron(alpha), Sigma, Gamma' tack M' : sigma$，就有 $macron(alpha), Sigma, Gamma' tack F[M'] : tau$。_
 ]
 
 #question(name: "进展性")[
@@ -158,11 +158,11 @@ $
 
 我们用 $rho$ 而不是 $mu$ 表示定义引用的存储，以免与定义提示符的存储混淆。思路是把格局 $F[a] st rho$ 表示为 $S_rho cdot F[a]$。也就是说，存储被编码为一个放在普通求值上下文 $F$ 前面的求值上下文 $S_rho$。这样，存储在 $F[a]$ 的整个计算过程中都是可访问的。我们让存储在左边增长，只是因为这样做更容易。
 
-为了帮助存储增长，我们因此需要访问顶层，这将通过在一个特别的顶层提示符 $t$ 之下运行程序来获得。于是，我们将归约形如 $hs_t cdot S_rho cdot F$ 的格局。上下文 $S_rho$（简记为 $S$）本身是一串形如以下小单元上下文的序列：
+因此，为了让存储增长，我们需要访问顶层；办法是在一个特别的顶层提示符 $t$ 之下运行程序。于是，我们将归约形如 $hs_t cdot S_rho cdot F$ 的格局。上下文 $S_rho$（简记为 $S$）本身是由一个个小的单元上下文组成的序列，形如：
 $ C_(hs_(ell_1)) cdot hs_(ell_1) cdot #nw($A_t$) cdot quad dots quad C_(hs_(ell_n)) cdot hs_(ell_n) cdot #nw($A_t$) $
 每个 $C_(hs_(ell_i)) cdot hs_(ell_i) cdot #nw($A_t$)$ 编码一小块存储 $ell_i |-> v_i$，而 $C_(hs_(ell_1)) cdot hs_(ell_1) cdot #nw($A_t$)$ 是最后分配的那一块。你现在可以忽略那一小段上下文 #nw($A_t$)——只需知道它不设置任何提示符。
 
-分配一个新单元（暂时以一个（顶层）提示符 $t$ 为参数）将执行如下归约：
+分配新单元的操作（暂时以一个（顶层）提示符 $t$ 为参数）将执行如下归约：
 $ #nw($hs_t$) cdot S cdot F[refat space t space v] reds hs_t cdot C_v cdot hs_ell cdot #nw($A_t$) cdot S cdot F[ell] #h(4em) italic("（其中 " ell " 是新鲜的提示符）") $
 实际上我们不需要区分 $S$ 和 $F$，可以把 $S cdot F$ 当作一个不设置 $t$ 的简单上下文 $F_t$。于是我们将有：
 $ #nw($hs_t$) cdot F_t [refat space t space v] reds #nw($hs_t$) cdot C_v cdot hs_ell cdot #nw($A_t$) cdot F_t [ell] #h(4em) (ell "新鲜") #h(4em) #text(fill: blue, rule-name("Refat")) $
@@ -272,7 +272,7 @@ $
 ]
 
 #sol(6)[
-  计算 $a$ 必须包在一个 thunk 里，因为 $sans("mytry") space a space b$ 不是原始构造，而是一个应用，所以实参 $a$ 和 $b$ 在归约之前就会被求值：特别地，$a$ 会在处理器 $b$ 被“安装”之前就被求值。
+  计算 $a$ 必须包在一个 thunk 里，因为 $sans("mytry") space a space b$ 不是原始构造，而是一个应用，所以实参 $a$ 和 $b$ 在归约之前就会被求值：特别地，$a$ 会在 handler $b$ 被“安装”之前就被求值。
   $
     sans("myraise") & eq.def lambda x. control pi space (lambda \_. x) \
     sans("mytry") & eq.def lambda x. lambda italic("handle"). \
@@ -304,7 +304,7 @@ $
 #sol(10)[
   *引理*　若 $macron(alpha) tack hs pi space (F_pi [control pi space v]) st mu : tau$ #h(0.3em) $bold((1))$，则 $macron(alpha) tack v space (lambda x. F_pi [x]) st mu : tau$ #h(0.3em) $bold((2))$。
 
-  *证明*　由格局类型的反演，(1) 蕴涵存在一个定义域为 $mu$ 的存储定型 $Sigma$ #h(0.3em) $bold((3))$，使得 $macron(alpha), Sigma tack hs pi space (F_pi [control pi space v]) : tau$。进而，由类型反演（规则 #rule-name("Set")），这蕴涵 $macron(alpha), Sigma tack pi : pr tau$ 以及 $macron(alpha), Sigma tack F_pi [control pi space v] : tau$ #h(0.3em) $bold((4))$。
+  *证明*　由格局定型的反演，(1) 蕴涵存在一个定义域为 $mu$ 的存储定型 $Sigma$ #h(0.3em) $bold((3))$，使得 $macron(alpha), Sigma tack hs pi space (F_pi [control pi space v]) : tau$。进而，由定型反演（规则 #rule-name("Set")），这蕴涵 $macron(alpha), Sigma tack pi : pr tau$ 以及 $macron(alpha), Sigma tack F_pi [control pi space v] : tau$ #h(0.3em) $bold((4))$。
 
   现在我们证明存在 $sigma$，使得 $macron(alpha), Sigma tack control pi space v : sigma$ #h(0.3em) $bold((5))$ 且 $macron(alpha), Sigma, x : sigma tack F_pi [x] : tau$ #h(0.3em) $bold((6))$。这些性质直接由组合性得出：对 (4) 应用组合性，取 $Gamma$ 为 $emptyset$，取 $Gamma'$ 为 $x : sigma$，因为此时 $macron(alpha), Sigma, x : sigma tack x : sigma$。
 
@@ -314,9 +314,9 @@ $
 #sol(11)[
   *进展性*　设 $macron(alpha) tack M st mu : tau$ 且 $M st mu$ 不能归约。那么 $M$ 要么是一个值，要么是一个形如 $F_pi [control pi space V]$ 的_未定界的控制效应_。
 
-  *证明*　对 $M$ 进行结构归纳。由假设，经格局类型的反演，我们有 $Gamma tack M : tau$ #h(0.3em) $bold((1))$，其中 $Gamma$ 是 $macron(alpha), Sigma$，$Sigma$ 满足 $dom Sigma = mu$。
+  *证明*　对 $M$ 进行结构归纳。由假设，经格局定型的反演，我们有 $Gamma tack M : tau$ #h(0.3em) $bold((1))$，其中 $Gamma$ 是 $macron(alpha), Sigma$，$Sigma$ 满足 $dom Sigma = mu$。
 
-  _情形_ $hs M_1 space M_2$。由类型反演，对某个类型 $tau$，我们有 $Gamma tack M_1 : pr tau$ #h(0.3em) $bold((2))$ 和 $Gamma tack M_2 : tau$。格局 $M_1 st mu$ 和 $M_2 st mu$ 在环境 $macron(alpha)$ 中是良类型的。若 $M_1$ 是一个未定界的控制，那么 $M$ 也是。否则，由归纳假设，$M_1$ 是一个值 $V$。对 (2) 应用分类引理，它必定是一个提示符 $pi$。若 $M_2$ 是值，那么 $M st mu$ 由规则 #rule-name("Set") 归约。#footnote[译注　原文如此；按第 1 节，这条归约规则名为 #rule-name("Return")。]否则，由归纳假设，$M_2$ 必定是一个未定界的控制 $F_pi [control pi' space V']$。若 $pi'$ 是 $pi$，那么 $M st mu$ 由规则 #rule-name("Control") 归约。否则，$M st mu$ 也是一个未定界的控制。
+  _情形_ $hs M_1 space M_2$。由定型反演，对某个类型 $tau$，我们有 $Gamma tack M_1 : pr tau$ #h(0.3em) $bold((2))$ 和 $Gamma tack M_2 : tau$。格局 $M_1 st mu$ 和 $M_2 st mu$ 在环境 $macron(alpha)$ 中是良类型的。若 $M_1$ 是一个未定界的控制，那么 $M$ 也是。否则，由归纳假设，$M_1$ 是一个值 $V$。对 (2) 应用分类引理，它必定是一个提示符 $pi$。若 $M_2$ 是值，那么 $M st mu$ 由规则 #rule-name("Set") 归约。#footnote[译注　原文如此；按第 1 节，这条归约规则名为 #rule-name("Return")。]否则，由归纳假设，$M_2$ 必定是一个未定界的控制 $F_pi [control pi' space V]$。若 $pi'$ 是 $pi$，那么 $M st mu$ 由规则 #rule-name("Control") 归约。否则，$M st mu$ 也是一个未定界的控制。
 
   _其他情形：从略。_
 ]

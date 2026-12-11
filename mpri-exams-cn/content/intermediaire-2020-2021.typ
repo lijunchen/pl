@@ -62,7 +62,7 @@ $
 )
 
 #question[
-  *a)* 给出一个类型错误的表达式的例子（不必论证）。
+  *a)* 举一个不是良类型的表达式的例子（不必论证）。
 
   *b)* 给出表达式 $a_0$ 和 $a_1$ 的类型和定型推导。（可以利用 $tack a : tau$ 蕴涵 $Gamma tack a : tau$ 这一事实。）
 ]
@@ -70,16 +70,16 @@ $
 我们承认代换引理，其陈述如下：_若 $Gamma, x : tau', Gamma' tack a : tau$ 且 $Gamma tack a' : tau'$，则 $Gamma, Gamma' tack a[x <- a'] : tau$。_
 
 #question[
-  我们想证明归约规则 #rule-name("R-Send") 保持类型。*a)* 陈述这一性质。*b)* 证明它。
+  我们想证明归约规则 #rule-name("R-Send") 保持定型。*a)* 陈述这一性质。*b)* 证明它。
 ]
 
-我们说从语言 $L_1$ 到语言 $L_2$ 的一个翻译是_互模拟_（bisimulation），如果可以给出一个保持语义的全翻译函数 $sem(dot)$，即：
+如果可以给出一个保持语义的全翻译函数 $sem(dot)$，就说从语言 $L_1$ 到语言 $L_2$ 的这个翻译是_互模拟_（bisimulation）。保持语义是指：
 - $L_1$ 的值被翻译为 $L_2$ 的值；
 - 若在 $L_1$ 中 $a rd a'$，则在 $L_2$ 中 $sem(a) rdp sem(a')$；
 - 若在 $L_2$ 中 $sem(a) rd e$，则在 $L_1$ 中 $a rd a'$，并且 $e rds sem(a')$。
 
 #question[
-  能否给出一个从简单类型 $vs$ 演算到只带一个类型为 #sf[unit] 的单位常量 $()$ 的简单类型 $lambda$ 演算的翻译，使之成为互模拟？（简要论证你的回答。）
+  考虑只带一个单位常量 $()$（类型为 #sf[unit]）的简单类型 $lambda$ 演算。能否给出从简单类型 $vs$ 演算到这个演算的翻译，使之成为互模拟？（简要论证你的回答。）
 ]
 
 反过来，我们定义如下从 $lambda$ 演算到 $vs$ 演算的翻译，其中 #sf[val] 和 #sf[arg] 是两个固定的、互不相同的任意标签。我们用 $e$ 表示隐式类型、简单类型的 $lambda$ 演算的表达式，这个演算只扩展了一个类型为 #sf[unit] 的单位常量 $()$。
@@ -111,14 +111,14 @@ $
   这个到 $vs$ 演算的翻译实现了 $lambda$ 演算的哪种求值策略？（简要论证你的回答。）
 ]
 
-现在我们想证明上面给出的翻译保持类型。我们用 $sigma$ 表示简单类型 $lambda$ 演算的类型，定义为：
+现在我们想证明上面给出的翻译保持定型。我们用 $sigma$ 表示简单类型 $lambda$ 演算的类型，定义为：
 $ sigma ::= unit | sigma -> sigma $
 
 #question[
   给出从 $lambda$ 演算的类型到 $vs$ 演算的类型的翻译。
 ]
 
-我们用 $Delta$ 表示 $lambda$ 演算的类型环境，并通过公理 #rule-name("Unit")：$Delta tack () : unit$ 把常量 $()$ 当作原始构造处理。其他定型规则是简单类型 $lambda$ 演算的规则。我们想证明类型的保持：若 $tack e : sigma$，则 $tack sem(e) : sem(sigma)$。为此，我们需要把这一性质加强到开项。然而，翻译 $sem(Delta)$ 不只是一个类型环境，而是一个类型环境的集合（原因留待发现）。于是可以证明：
+我们用 $Delta$ 表示 $lambda$ 演算的类型环境，并通过公理 #rule-name("Unit")：$Delta tack () : unit$ 把常量 $()$ 当作原始构造处理。其他定型规则是简单类型 $lambda$ 演算的规则。我们想证明定型的保持：若 $tack e : sigma$，则 $tack sem(e) : sem(sigma)$。为此，我们需要把这一性质加强到开项。然而，翻译 $sem(Delta)$ 不是单个类型环境，而是类型环境的集合（原因留给你去发现）。于是可以证明：
 
 _若 $Delta tack e : sigma$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Gamma tack sem(e) : sem(sigma)$。_
 
@@ -146,7 +146,7 @@ _若 $Delta tack e : sigma$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Ga
 ]
 
 #sol(2)[
-  *a)* ${}.ell$ 是类型错误的。
+  *a)* ${}.ell$ 不是良类型的。
 
   *b)* 对任意 $tau_0$，可以推出 $tack a_0 : tau_0$：
   #rules(rule(name: "Send", rule(name: "Object", rule(name: "Send", rule(name: "Var", $x : {ell : tau_0} tack x : {ell : tau_0}$), $x : {ell : tau_0} tack x.ell : tau_0$), $tack {ell = vs(x) space x.ell} : {ell : tau_0}$), $tack {ell = vs(x) space x.ell}.ell : tau_0$))
@@ -164,7 +164,7 @@ _若 $Delta tack e : sigma$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Ga
 #sol(3)[
   *a) 事实*　对任意形如 ${(ell_i = vs(x) space a_i)^(i in I)}$ #h(0.3em) $bold((1))$ 的 $v$ 和 $j in I$ #h(0.3em) $bold((2))$，若 $Gamma tack v.ell_j : tau$ #h(0.3em) $bold((3))$，则 $Gamma tack a_j [x <- v] : tau$ #h(0.3em) $bold((4))$。
 
-  *b) 证明*　由类型反演，(3) 的推导具有如下形式：
+  *b) 证明*　由定型反演，(3) 的推导具有如下形式：
   #rules(rule(name: "Send", rule(name: "Object", $(Gamma, x : sigma tack a_i : tau_i)^(i in I) space bold((5))$, $Gamma tack v : sigma space bold((6))$), $(2)$, $Gamma tack v.ell_j : tau_j$))
   其中 $sigma$ 等于 ${(ell_i : tau_i)^(i in I)}$，$tau_j$ 等于 $tau$。于是结论 (4) 直接由代换引理应用于 (6) 以及性质 (5) 中下标为 $j$ 的前提得出。
 ]
@@ -213,7 +213,7 @@ _若 $Delta tack e : sigma$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Ga
 ]
 
 #sol(8)[
-  这种编码对应按名调用的求值策略。事实上，应用的实参不是在应用时被求值的（计算被挂起在一个 $vs$ 之下），而是在它的每次使用时被求值。
+  这种编码对应按名调用的求值策略。事实上，应用的实参不在应用时求值（计算挂起在一个 $vs$ 之下），而是每次使用时才求值。
 ]
 
 #sol(9)[
@@ -226,15 +226,15 @@ _若 $Delta tack e : sigma$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Ga
 
   b) 我们对 (1) 的定型推导进行归纳，证明若 $Delta tack e : sigma$ #h(0.3em) $bold((1))$，则对 $sem(Delta)$ 中的任意 $Gamma$，有 $Gamma tack sem(e) : sem(sigma)$ #h(0.3em) $bold((2))$。
 
-  *情形 Var*　(1) 变为 $Delta tack x : sigma$。由类型反演，我们有 $x : sigma in Delta$。因此，对 $sem(Delta)$ 中的任意 $Gamma$，$Gamma$ 中有 $x : {marg : sem(sigma); mval : sigma'}$，#footnote[译注　原卷此处交换了 #sf[arg] 与 #sf[val]，这里按 a) 中的定义订正。]这由规则 #rule-name("Var") 蕴涵 $Gamma tack x : {marg : sem(sigma); mval : sigma'}$；结论 (2) 写作 $Gamma tack x.marg : sem(sigma)$，由规则 #rule-name("Send") 得到满足。
+  *情形 Var*　(1) 变为 $Delta tack x : sigma$。由定型反演，我们有 $x : sigma in Delta$。因此，对 $sem(Delta)$ 中的任意 $Gamma$，$Gamma$ 中有 $x : {marg : sem(sigma); mval : sigma'}$，#footnote[译注　原卷此处交换了 #sf[arg] 与 #sf[val]，这里按 a) 中的定义订正。]这由规则 #rule-name("Var") 蕴涵 $Gamma tack x : {marg : sem(sigma); mval : sigma'}$；结论 (2) 写作 $Gamma tack x.marg : sem(sigma)$，由规则 #rule-name("Send") 得到满足。
 
-  *情形 Lam*　(1) 变为 $Delta tack lambda x. e_1 : sigma$。由类型反演，我们知道 $Delta, x : sigma_0 tack e_1 : sigma_1$ #h(0.3em) $bold((3))$，其中 $sigma$ 等于 $sigma_0 -> sigma_1$。注意 $sem(sigma)$ 等于 ${marg : sem(sigma_0); mval : sem(sigma_1)}$。设 $Gamma$ 属于 $sem(Delta)$。我们有 $Gamma, x : sem(sigma)$ 属于 $sem(Delta, x : sigma_0)$。对 (3) 应用归纳假设，我们推出 $Gamma, x : sem(sigma) tack sem(e_1) : sem(sigma_1)$。另一方面，由于 $bot$ 具有所有类型，由规则 #rule-name("Object") 我们推出 $Gamma tack {marg = bot; mval = vs(x) space sem(e_1)} : sem(sigma)$，这正是结论 (2)。#footnote[译注　原卷此处漏写了 #sf[val] 方法的绑定符 $vs(x)$，并将结果类型写成了 $sem(tau)$。]
+  *情形 Lam*　(1) 变为 $Delta tack lambda x. e_1 : sigma$。由定型反演，我们知道 $Delta, x : sigma_0 tack e_1 : sigma_1$ #h(0.3em) $bold((3))$，其中 $sigma$ 等于 $sigma_0 -> sigma_1$。注意 $sem(sigma)$ 等于 ${marg : sem(sigma_0); mval : sem(sigma_1)}$。设 $Gamma$ 属于 $sem(Delta)$。我们有 $Gamma, x : sem(sigma)$ 属于 $sem(Delta, x : sigma_0)$。对 (3) 应用归纳假设，我们推出 $Gamma, x : sem(sigma) tack sem(e_1) : sem(sigma_1)$。另一方面，由于 $bot$ 具有所有类型，由规则 #rule-name("Object") 我们推出 $Gamma tack {marg = bot; mval = vs(x) space sem(e_1)} : sem(sigma)$，这正是结论 (2)。#footnote[译注　原卷此处漏写了 #sf[val] 方法的绑定符 $vs(x)$，并将结果类型写成了 $sem(tau)$。]
 
   *情形 Unit 和 App* 从略。
 ]
 
 #sol(11)[
-  这个翻译用一个循环（项 $bot$）来编码一个未定义的字段。由编码得到的表达式永远不会在这个字段被重定义之前访问它，否则程序就会无限循环。这一良好行为由翻译保证，但不由类型保证。特别地，如果把由翻译得到的表达式与直接写出的表达式组合起来，就可能触发一个循环，而它实际上掩盖了一个“越界访问”之类的错误。
+  这个翻译用一个循环（项 $bot$）来编码一个未定义的字段。由编码得到的表达式永远不会在这个字段被重定义之前访问它，否则程序就会无限循环。这一良好行为由翻译保证，但不由类型保证。特别地，如果把由翻译得到的表达式与直接写出的表达式组合起来，就可能触发一个循环，而这个循环实际上掩盖了一个“越界访问”之类的错误。
 
-  更可取的是让类型系统允许不定义一个抽象的 #sf[arg] 字段，同时保证在任何对 #sf[val] 方法的调用（它又可能引发对 #sf[arg] 方法的调用）之前，这个字段一定已经被定义。但为此需要给 $vs$ 演算配备一个更复杂的类型系统。
+  更可取的是让类型系统允许 $lambda$ 抽象（的编码）不定义 #sf[arg] 字段，同时保证在任何对 #sf[val] 方法的调用（它又可能引发对 #sf[arg] 方法的调用）之前，这个字段一定已经被定义。但为此需要给 $vs$ 演算配备一个更复杂的类型系统。
 ]

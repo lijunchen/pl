@@ -17,7 +17,7 @@
   duration: [2 小时 45 分],
   intro: [答案的评判依据是其正确性，以及清晰、简洁和精确的程度。除非明确要求，不必给出理由。虽然题目用英文写成，但允许用法文或英文作答——如果法文是你的母语，建议用法文作答。题目按逻辑顺序排列，许多题目并不依赖于前面的题目。#footnote[译注　原卷日期误作 2022/30/11。]])
 
-这次考试的目标是在 System #sf[F] 中形式化可扩展记录，为其定型并编译它们。我们在图 1 中回顾 System #sf[F] 的定义。它以类型常量集合 $cal(G)$ 和常量集合 $cal(C)$ 为参数，后者又分为构造子和析构子。我们用 $(cal(A))$ 指称对常量所作的假设（如课上所详述），它们保证 #sf[F] 的可靠性。我们用 $tau$ 表示类型，$M$ 表示显式类型的项，$Gamma$ 表示类型环境，$Delta$ 表示描述常量类型的初始类型环境。
+这次考试的目标是在 System #sf[F] 中形式化可扩展记录，并为其定型、编译。我们在图 1 中回顾 System #sf[F] 的定义。它以类型常量集合 $cal(G)$ 和常量集合 $cal(C)$ 为参数，后者又分为构造子和析构子。我们用 $(cal(A))$ 指称对常量所作的假设（详见课上所述），这些假设用来保证 #sf[F] 的可靠性。我们用 $tau$ 表示类型，$M$ 表示显式类型的项，$Gamma$ 表示类型环境，$Delta$ 表示描述常量类型的初始类型环境。
 
 设 $LL$ 是一个（可能很大的）有序标签集合。当 $L$ 是 $LL$ 的子集并且我们写出形如 $(P)^(ell in L)$ 的表达式时，总是假定 $L$ 中的标签 $ell$ 按顺序枚举。
 
@@ -55,9 +55,9 @@
 
 == 简单记录
 
-我们把 $LL$ 上的_简单记录_记作 $FS$，它是 #sf[F] 的一个实例，为如下 OCaml 风格的记录类型声明建模：
+$LL$ 上的_简单记录_记作 $FS$。它是 #sf[F] 的一个实例，用来模拟如下 OCaml 风格的记录类型声明：
 $ sans("type") space overline(alpha)_ell space rcd^L = {(ell : alpha_ell)^(ell in L)} $
-做法是为 $LL$ 的每个非空子集 $L$ 引入：
+做法是对 $LL$ 的每个非空子集 $L$ 引入：
 - 一个元数为 $|L|$ 的新类型常量 $rcd^L$，
 - 一个新构造子 $make^L$，
 - 一族新的析构子 $proj_m^L$，其中 $m in L$。
@@ -87,7 +87,7 @@ $ sans("type") space overline(alpha)_ell space rcd^L = {(ell : alpha_ell)^(ell i
 ]
 
 #question[
-  *陈述*为保证 $FS$ 的可靠性而必须验证的关于常量的假设 $(cal(A))$，并*证明它们*。只要明确指出名称，你可以假定标准的辅助引理成立。
+  *陈述*为保证 $FS$ 的可靠性、常量必须满足的假设 $(cal(A))$，并*证明它们*。你可以假定标准的辅助引理成立，但要明确指出所用引理的名称。
 ]
 
 #question[
@@ -102,6 +102,7 @@ $ tau ::= dots | {(ell : tau_ell)^(ell in L)} #h(4em) M ::= dots | {(ell = M_ell
   rule(name: "Record", $forall ell in L quad Gamma tack M_ell : tau_ell$, $Gamma tack {(ell = M_ell)^(ell in L)} : {(ell : tau_ell)^(ell in L)}$),
   rule(name: "Access", $Gamma tack M : {(ell : M_ell)^(ell in L)}$, $m in L$, $Gamma tack M dot2 ell : tau_m$),
 )
+#footnote[译注　原文如此。#rule-name("Access") 前提中的 $M_ell$ 应为 $tau_ell$，结论中的 $M dot2 ell$ 应为 $M dot2 m$。]
 原始记录的语义描述如下：
 $
   V & ::= dots | {(ell = V)^(ell in L)} && #h(4em) L subset.eq LL \
@@ -132,7 +133,7 @@ $
 ]
 
 #question[
-  证明 $FP$ 类型可靠性的另一种方法，是给出一个从 $FP$ 到 $FS$ 的翻译，表示为一个 elaboration 判断 $Gamma tack M : tau el N$，其中 $Gamma tack M : tau$ 在 $FP$ 中，$N$ 在 $FS$ 中；这个翻译是保持语义的，意即程序的语义可以与其翻译的语义紧密对应。
+  证明 $FP$ 类型可靠性的另一种方法，是给出一个从 $FP$ 到 $FS$ 的翻译，写成 elaboration 判断 $Gamma tack M : tau el N$（其中 $Gamma tack M : tau$ 是 $FP$ 中的判断，$N$ 是 $FS$ 中的项），并且这个翻译保持语义，意即程序的语义与其翻译的语义能够紧密对应。
 
   给出这样一个翻译，以及类型和定型上下文的翻译 $sem(dot)$，使得 $Gamma tack M : tau el N$ 还蕴涵 $sem(Gamma) tack N : sem(tau)$。（只需给出定义，不必证明关于它们的任何性质。）
 ]
@@ -171,22 +172,22 @@ $
 注释中写出的量词使我们可以把这个 OCaml 接口读回为带显式（且有序的）量词的 #sf[F] 类型。
 
 #question[
-  我们希望证明这是带多态访问的记录的一个安全接口。为此，我们把 `make_` 声明看作记录的构造子，把 `proj_` 声明看作记录的析构子。你应当把它们当作显式类型的来处理。给出在这一设定下 $sans("F")_sans("foobar")^sans("Poly")$ 应使用的 $delta$ 规则。
+  我们希望证明这是带多态访问的记录的一个安全接口。为此，我们把 `make_` 声明看作记录的构造子，把 `proj_` 声明看作记录的析构子，并把它们当作显式类型的常量来处理。给出在这一设定下 $sans("F")_sans("foobar")^sans("Poly")$ 应使用的 $delta$ 规则。
 ]
 
 #question[
-  证明这些 $delta$ 规则满足假设 $(cal(A))$ 中主体归约的部分。只要明确指出名称，你可以假定标准的辅助引理成立。
+  证明这些 $delta$ 规则满足假设 $(cal(A))$ 中主体归约的部分。你可以假定标准的辅助引理成立，但要明确指出所用引理的名称。
 ]
 
 #question[
-  证明记录常量满足假设 $(cal(A))$ 中进展性的部分。只要明确指出名称，你可以假定标准的辅助引理成立。
+  证明记录常量满足假设 $(cal(A))$ 中进展性的部分。你可以假定标准的辅助引理成立，但要明确指出所用引理的名称。
 ]
 
 == 一个朴素的实现
 
 这一节的目标是给出带多态访问的记录的一个安全但低效的实现，作为接口 POLY 的一个 OCaml 模块。它的语义应当对应于上一节所描述的语义。即：`make_foo`、`make_bar`、`make_foobar` 构造的结构分别表现为定义域为 ${sans("foo")}$、${sans("bar")}$ 和 ${sans("foobar")}$ 的记录，而 `proj_foo` 和 `proj_bar` 分别表现为对字段 `foo` 和 `bar` 的投影。
 
-我们从这个问题的一个更简单的实例开始，即实现一个可能有定义也可能没有定义的单字段记录，称为_盒子_（box）。我们提出如下不安全的 OCaml 实现：
+我们先看这个问题的一个更简单的实例：实现一个单字段记录，其字段可能有定义，也可能没有，称为_盒子_（box）。我们提出如下不安全的 OCaml 实现：
 ```
 module Box_unsafe = struct
   type α box = Empty : α box | Full : α -> α box
@@ -238,7 +239,7 @@ module Poly_ineff = Poly_boxed (Box)
 
 == 多态访问的更好实现
 
-现在的目标是构建多态访问的一个更好的实现。为此，我们要构建带多态访问的记录的一个 OCaml 实现，_即_一个签名为 `POLY` 的结构，它只使用高效的简单记录。
+现在的目标是为多态访问构建一个更好的实现。为此，我们要用 OCaml 实现带多态访问的记录，_即_给出一个签名为 `POLY` 的结构，并且只使用简单记录，因为简单记录是高效的。
 
 我们可以分两步进行：先定义多态记录的一个实现 `Poly_simple`，它使用带多态访问的记录，但只访问定义域已知的记录，形式是如下的函子：
 ```
@@ -246,7 +247,7 @@ module Poly_simple (R : POLY) : POLY = struct
   ...
 end
 ```
-设 `Poly_copy` 是这个签名的如下实现，它平凡但不令人满意，因为它只是复制了参数的实现：
+下面的 `Poly_copy` 是这个签名的一个平凡实现，但并不令人满意，因为它只是照搬了参数的实现：
 ```
 module Poly_copy (R : POLY) : POLY = struct
   type (α, β) rcd = (α, β) R.rcd
@@ -321,15 +322,15 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 ]
 
 #sol(3)[
-  $delta$ 规则应当_保持类型_，并_保证记录析构子的进展性_。我们把 $delta$ 规则的并称为 $delta$。
+  $delta$ 规则应当_保持定型_，并_保证记录析构子的进展性_。我们把 $delta$ 规则的并称为 $delta$。
 
   _情形：$delta$ 规则的主体归约。若 $Gamma tack M : tau$ 且 $M rds M'$，则 $Gamma tack M' : tau$。_
 
-  _证明。_设 $Gamma tack M : tau$ #h(0.3em) $bold((3))$ 且 $M attach(-->, br: delta_(L.m)) M'$ #h(0.3em) $bold((4))$。即 $M$ 必定形如 $proj_m^L space (tau_ell)^(ell in L) space (make^L space (sigma_ell)^(ell in L) space (V_ell)^(ell in L))$，其中 $m in L$。对 (3) 两次应用类型反演 (1)，对每个 $ell in L$ 我们有 $Gamma tack V_ell : tau_ell$，并且 $tau$ 等于 $tau_m$。特别地，我们有 $Gamma tack V_m : tau$，正如所期望的。
+  _证明。_设 $Gamma tack M : tau$ #h(0.3em) $bold((3))$ 且 $M attach(-->, br: delta_(L.m)) M'$ #h(0.3em) $bold((4))$。即 $M$ 必定形如 $proj_m^L space (tau_ell)^(ell in L) space (make^L space (sigma_ell)^(ell in L) space (V_ell)^(ell in L))$，其中 $m in L$。对 (3) 两次应用定型反演 (1)，对每个 $ell in L$ 我们有 $Gamma tack V_ell : tau_ell$，并且 $tau$ 等于 $tau_m$。特别地，我们有 $Gamma tack V_m : tau$，正如所期望的。
 
   _情形：常量的进展性。对任意形如 $proj_m^L space (tau_ell)^(ell in L) space V$ 的 $M$，若 $tack M : tau'$，则对某个 $M'$ 有 $M rds M'$。_
 
-  _证明。_设 $macron(alpha) tack proj_m^L space (tau_ell)^(ell in L) space V : tau$。按构造，$m in L$。由类型反演 (1)，$tau$ 必定等于 $tau_m$，并且 $macron(alpha) tack V : rcd^L space (tau_ell)^(ell in L)$。由分类引理 (2)，$V$ 必定是一个形如 $make^L space (tau_ell)^(ell in L) space (W_ell)^(ell in L)$ 的记录值。因此由 $delta_(L.m)$，$M --> W_m$。#footnote[译注　原卷此处漏写了下标 $m$。]
+  _证明。_设 $macron(alpha) tack proj_m^L space (tau_ell)^(ell in L) space V : tau$。按构造，$m in L$。由定型反演 (1)，$tau$ 必定等于 $tau_m$，并且 $macron(alpha) tack V : rcd^L space (tau_ell)^(ell in L)$。由分类引理 (2)，$V$ 必定是一个形如 $make^L space (tau_ell)^(ell in L) space (W_ell)^(ell in L)$ 的记录值。因此由 $delta_(L.m)$，$M --> W_m$。#footnote[译注　原卷此处漏写了下标 $m$。]
 
   (1) 和 (2) 是标准的辅助引理。
 ]
@@ -374,7 +375,7 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
     rule(name: "Var", $x : tau in Gamma$, $Gamma tack x : tau el x$),
     rule(name: "Const", $c : tau in Delta$, $Gamma tack c : tau el c$),
   )
-  #footnote[译注　原卷的 #rule-name("Elab-Record") 和 #rule-name("Elab-Access") 略去了目标项的显式类型实参，且分别误用了源字段项 $M_ell$ 和标签 $ell$。这里按目标演算的语法和各自的前提订正。]
+  #footnote[译注　原卷 #rule-name("Elab-Record") 的结论写作 $Gamma tack {ell = M_ell}^(ell in L) : {ell : tau_ell}^(ell in L) el make^L (M_ell)^(ell in L)$，#rule-name("Elab-Access") 的结论写作 $Gamma tack M dot2 ell : tau_m el proj_m^L space N$：两者都略去了目标项的显式类型实参，前者还误用了源字段项 $M_ell$（应为 $N_ell$），后者误用了标签 $ell$（应为 $m$）。这里按目标演算的语法和各自的前提订正。]
   #rules(
     rule(name: "Elab-Fun", $Gamma, x : tau tack M : sigma el N$, $Gamma tack lambda x : tau. M : tau -> sigma el lambda x : sem(tau). N$),
     rule(name: "Elab-App", $Gamma tack M_1 : sigma -> tau el N_1$, $Gamma tack M_2 : sigma el N_2$, $Gamma tack M_1 space M_2 : tau el N_1 space N_2$),
@@ -404,13 +405,13 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 ]
 
 #sol(14)[
-  我们只处理情形 $delta_(sans("foobar").sans("foo"))$，其他情形类似。设 $macron(alpha) tack sans("proj_foo") space tau_1 space sigma_1 space (sans("make_foobar") space tau_2 space sigma_2 space V space W) : tau$ #h(0.3em) $bold((2))$。我们必须证明 $macron(alpha) tack V : tau$ #h(0.3em) $bold((3))$。对 (2) 应用类型反演 (1)，我们相继得到 $macron(alpha) tack sans("make_foobar") space tau_2 space sigma_2 space V space W : (tau space sans("pre"), sigma) space sans("rcd")$，其中 $tau_1$ 等于 $tau$，然后 $macron(alpha) tack V : tau$，_即_ (3)，正如所期望的。
+  我们只处理情形 $delta_(sans("foobar").sans("foo"))$，其他情形类似。设 $macron(alpha) tack sans("proj_foo") space tau_1 space sigma_1 space (sans("make_foobar") space tau_2 space sigma_2 space V space W) : tau$ #h(0.3em) $bold((2))$。我们必须证明 $macron(alpha) tack V : tau$ #h(0.3em) $bold((3))$。对 (2) 应用定型反演 (1)，我们相继得到 $macron(alpha) tack sans("make_foobar") space tau_2 space sigma_2 space V space W : (tau space sans("pre"), sigma) space sans("rcd")$，其中 $tau_1$ 等于 $tau$，然后 $macron(alpha) tack V : tau$，_即_ (3)，正如所期望的。
 
   (1) 是一个标准引理。
 ]
 
 #sol(15)[
-  设 $M$ 是记录析构子的良类型完全应用。有两个析构子 `proj_foo` 和 `proj_bar`。我们只考虑 `proj_foo` 的完全应用，`proj_bar` 的证明类似。于是 $M$ 形如 $sans("proj_foo") space tau space sigma space V$，并且 $macron(alpha) tack M : tau_0$ #h(0.3em) $bold((3))$。我们必须证明 $M$ 可以归约 #h(0.3em) $bold((4))$。对 (3) 应用类型反演 (1)，我们有 $macron(alpha) tack V : (tau space sans("pre"), sigma) space sans("rcd")$。由分类引理 (2)，要么
+  设 $M$ 是记录析构子的良类型完全应用。有两个析构子 `proj_foo` 和 `proj_bar`。我们只考虑 `proj_foo` 的完全应用，`proj_bar` 的证明类似。于是 $M$ 形如 $sans("proj_foo") space tau space sigma space V$，并且 $macron(alpha) tack M : tau_0$ #h(0.3em) $bold((3))$。我们必须证明 $M$ 可以归约 #h(0.3em) $bold((4))$。对 (3) 应用定型反演 (1)，我们有 $macron(alpha) tack V : (tau space sans("pre"), sigma) space sans("rcd")$。由分类引理 (2)，要么
   - $V$ 形如 $sans("make_foo") space tau' space W$，并且 $M$ 由 $(delta_sans("foo")^sans("foo"))$ 归约，要么
   - $V$ 形如 $sans("make_foobar") space tau' space sigma' space W space W'$，并且 $M$ 由 $(delta_sans("foo")^sans("foobar"))$ 归约。
   在两种情况下 $M$ 都可以归约，这就证明了 (4)。

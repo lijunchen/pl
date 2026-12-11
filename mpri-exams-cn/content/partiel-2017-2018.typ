@@ -54,15 +54,15 @@ $
 请尽可能使用这些记号，而不要把它们展开成底层的项。
 
 #question[
-  指出在按值调用下由项 $force (delta t)$ 产生的归约序列。只需指出适用哪条（哪些）归约规则以及原因，以此论证你的答案。
+  项 $force (delta t)$ 在按值调用下产生怎样的归约序列？论证时只需指出适用哪条（哪些）归约规则，以及为什么适用。
 ]
 
 #question[
-  考虑项 $t = (lambda x. x) app (lambda x. x)$。*a)* $t$ 在按名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在按值调用下如何归约？指出适用哪些归约规则以及原因，以此论证。
+  考虑项 $t = (lambda x. x) app (lambda x. x)$。*a)* $t$ 在按名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在按值调用下如何归约？论证时指出适用哪些归约规则，以及为什么适用。
 ]
 
 #question[
-  考虑项 $t = (lambda x. lambda y. x) app (lambda x. x)$。*a)* $t$ 在按名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在按值调用下如何归约？指出适用哪些归约规则以及原因，以此论证。
+  考虑项 $t = (lambda x. lambda y. x) app (lambda x. x)$。*a)* $t$ 在按名调用下如何归约？*b)* 它在变换下的像 $sem(t)$ 是什么？*c)* $sem(t)$ 在按值调用下如何归约？论证时指出适用哪些归约规则，以及为什么适用。
 ]
 
 #question[
@@ -80,10 +80,10 @@ $
 $ #strong[模拟：] t redn u "蕴涵" sem(t) predstar sem(u). $
 
 #question[
-  证明模拟引理。要求给出精确的证明，每一步推理都要（简要地）说明理由。证明中需要某种代换性质：给出它的陈述，不必证明。
+  证明模拟引理。要求给出精确的证明，每一步推理都要（简要地）说明理由。证明中要用到某条代换性质：请写出它的陈述，不必证明。
 ]
 
-下文中，代换是从变量到项的全函数，它几乎处处是恒等映射。我们用 $t[sigma]$ 表示把代换 $sigma$ 作用于项 $t$。
+下文中，代换是从变量到项的全函数，并且几乎处处是恒等映射。我们用 $t[sigma]$ 表示把代换 $sigma$ 作用于项 $t$。
 
 元变量 $sigma$ 和 $theta$ 表示代换。按照约定，$sigma$ 表示把变量映射到“源”项的代换，而 $theta$ 表示把变量映射到“变换后的”项的代换。
 
@@ -102,7 +102,7 @@ $ #strong[代换：] theta Rel sigma "蕴涵" sem(t)[theta] pred sem(t[sigma]). 
 
 == 可扩展记录
 
-这个练习的目标是为 System F 加入_可扩展记录_（extensible record）。“可扩展”是指我们可以写一个函数，向任意已有的记录添加任意字段，而不论它还有哪些其他字段。
+这个练习的目标是为 System F 加入_可扩展记录_（extensible record）。“可扩展”是指可以写一个函数，向任意已有的记录添加任意字段，不论该记录还有哪些其他字段。
 
 === 带默认值的记录
 
@@ -112,17 +112,17 @@ $ #strong[代换：] theta Rel sigma "蕴涵" sem(t)[theta] pred sem(t[sigma]). 
 $ tau ::= row(rho) #h(6em) rho ::= phi | partial tau | ell : tau; rho $
 $phi$ 是行变量；$partial tau$ 描述每个标签的类型都是 $tau$ 的行；最后，$ell : tau; rho$ 描述标签 $ell$ 的类型为 $tau$、其余标签由 $rho$ 描述的行。
 
-事实上，行还受到种类的进一步约束，使得同一个标签不能在一行中重复出现，并且单个行变量 $phi$ 的所有出现都表示同一个标签集：除了普通类型的种类 $kT$ 之外，我们还引入种类 $kR space L$，其中 $L subset cal(L)$ 是该行_不应_定义的（有限）标签集。
+事实上，行还受到 kind 的约束：同一个标签不能在一行中重复出现，同一个行变量 $phi$ 的所有出现都表示同一个标签集。为此，除了普通类型的 kind $kT$ 之外，我们还引入 kind $kR space L$，其中 $L subset cal(L)$ 是该行_不应_定义的（有限）标签集。
 $
   (->) : kT -> kT -> kT quad quad row(\_) : kR space emptyset -> kT quad quad partial : kT -> kR space L \
   (ell : \_; \_) : kT -> kR space ({ell} union.plus L) -> kR space L quad quad phi_L : kR space L
 $
-注意，$(ell : \_; \_)_(ell in cal(L))$ 是一族可数多个常量，而符号 $partial$ 和 $(ell : \_; \_)_(ell in cal(L))$ 具有多个种类（$L$ 是标签的任意有限子集）。
+注意，$(ell : \_; \_)_(ell in cal(L))$ 是可数的一族常量，而符号 $partial$ 和 $(ell : \_; \_)_(ell in cal(L))$ 具有多个 kind（$L$ 可以是标签的任意有限子集）。
 
-*记号*　我们通常省略行中的括号，直接写作 $ell_1 : tau_1; ell_2 : tau_2; tau$。我们还省略行变量的种类下标，写作 $phi$ 而不是 $phi_L$，但仍然要求同一个变量的所有出现具有相同的种类。
+*记号*　我们通常省略行中的括号，直接写作 $ell_1 : tau_1; ell_2 : tau_2; tau$。我们还省略行变量的 kind 下标，写作 $phi$ 而不是 $phi_L$，但仍然要求同一个变量的所有出现具有相同的 kind。
 
 #question[
-  以下哪些类型是良种类的？
+  以下哪些类型是良 kind 的？
   $
     sigma_1 dfn tau -> partial tau quad quad
     sigma_2 dfn row(ell : tau; partial tau) quad quad
@@ -160,7 +160,7 @@ $
 #question[
   设 $ell_1$ 和 $ell_2$ 是不同的标签。#footnote[译注　原文此处写作 $h_1$ 和 $h_2$，据下文应为 $ell_1$ 和 $ell_2$。]考虑项 $M_0 dfn partial 0$ 和 $M_1 dfn row(ell_1 = italic("true"); M_0)$。
 
-  *a)* $M_1$ 是良类型的吗（若是，给出它的类型）？通过给出一个矛盾，或者给出一个完全显式类型的项（包括所有可省略的类型应用），来论证你的回答。
+  *a)* $M_1$ 是良类型的吗（若是，给出它的类型）？请论证：要么导出矛盾，要么给出类型完全显式标注的项（包括所有可省略的类型应用）。
 
   *b)* 对 $M_1 slash ell_1$ 回答同样的问题。
 
@@ -200,7 +200,7 @@ $
 
 === 标准记录
 
-现在我们转向标准记录，它们只在有限个字段上有定义；我们说明如何把它们作为带默认值的记录的特例得到。我们引入一个一元类型构造子 #sf[pre] 描述存在的字段，以及一个零元类型构造子 #sf[abs] 描述缺失的字段。我们还引入两个值构造子 #sf[Abs] 和 #sf[Pre] 以及一个析构子 #sf[get]，其类型如下：
+现在转向标准记录。标准记录只在有限个字段上有定义，下面说明如何把它们当作带默认值的记录的特例得到。我们引入一个一元类型构造子 #sf[pre] 描述存在的字段，以及一个零元类型构造子 #sf[abs] 描述缺失的字段。我们还引入两个值构造子 #sf[Abs] 和 #sf[Pre] 以及一个析构子 #sf[get]，其类型如下：
 $
   sans("Pre") : forall alpha. alpha -> sans("pre") alpha #h(4em)
   sans("Abs") : sans("abs") #h(4em)
@@ -215,7 +215,7 @@ $
 我们把 ${ell_1 = M_1; dots {ell_n = M_n; M}}$ 简写为 ${ell_1 = M_1; dots ell_n = M_n; M}$，当 $M$ 是空记录 ${}$ 时简写为 ${ell_1 = M_1; dots ell_n = M_n}$。
 
 #question[
-  假定字段 $ell$ 有定义，给出访问记录的 $ell$ 字段的 $M.ell$ 的定义。
+  $M.ell$ 访问记录的 $ell$ 字段。假定该字段有定义，给出 $M.ell$ 的定义。
 ]
 
 #question[
@@ -227,25 +227,25 @@ $
 ]
 
 #question[
-  复用课程的框架，简要解释为什么标准记录保持类型可靠性。
+  借助课程的框架，简要解释为什么加入标准记录后类型可靠性仍然成立。
 ]
 
 #question[
   我们希望限制类型的形成，使得 $sans("Pre") M$ 和 #sf[Abs] 只能作为记录字段出现，而记录字段也只能是它们。例如，$lambda x : tau. sans("Abs")$、$sans("Pre") sans("Abs")$ 或 $row(ell_1 = (lambda x : tau. M); N)$ 这样的表达式是我们不希望出现的。
 
-  *a)* 能否通过给每个类型符号另一个独立于原来的种类签名来做到这一点（_即_类型必须同时符合两个签名才是良构的）？
+  *a)* 能否给每个类型符号再指定一个与原签名相互独立的 kind 签名来做到这一点（_即_类型必须同时符合两个签名才是良构的）？
 
   *b)* 为什么这可能破坏主体归约引理？我们如何验证主体归约确实得以保持？（不必去做。）
 ]
 
 #question[
-  *a)* 假定标准操作（${}$、${ell : \_; \_}$ 和 $\_.ell$）是向用户提供的唯一常量，解释为什么缺失的字段从不被读取。
+  *a)* 假定标准操作（${}$、${ell : \_; \_}$ 和 $\_.ell$）是向用户提供的唯一常量，解释为什么缺失的字段永远不会被读取。
 
   *b)* 如何形式地陈述这一性质？（不必证明。）
 ]
 
 #question[
-  带默认值的记录保留了被重新定义的字段的旧值，尽管这些旧值再也无法访问。
+  字段被重新定义后，带默认值的记录仍然保留着它的旧值，尽管这些旧值再也无法访问。
 
   *a)* 如何解决这个问题？
 
@@ -364,24 +364,24 @@ $
 ]
 
 #sol(9)[
-  按照约定，$row(ell = M; N)$ 表示 $row(ell = \_; \_) space tau space sigma space rho space M N$，不妨记作 $M_0$。在显式类型的 System F 中，它只在某个上下文 $Gamma$ 中才有意义。设对某个 $tau_0$ 有 $Gamma tack M_0 : tau_0$。由类型反演，这蕴涵 $Gamma tack M : tau$ 和 $Gamma tack N : row(ell : sigma; rho)$。在显式类型的 System F 中，这唯一地确定了 $tau$ 和 $row(ell : sigma; rho)$，后者又在等价的意义下唯一地确定了 $sigma$ 和 $rho$。
+  按照约定，$row(ell = M; N)$ 表示 $row(ell = \_; \_) space tau space sigma space rho space M N$，不妨记作 $M_0$。在显式类型的 System F 中，它只在某个上下文 $Gamma$ 中才有意义。设对某个 $tau_0$ 有 $Gamma tack M_0 : tau_0$。由定型反演，这蕴涵 $Gamma tack M : tau$ 和 $Gamma tack N : row(ell : sigma; rho)$。在显式类型的 System F 中，这唯一地确定了 $tau$ 和 $row(ell : sigma; rho)$，后者又在等价的意义下唯一地确定了 $sigma$ 和 $rho$。
 ]
 
 #sol(10)[
-  *a)* $M_0$ 是 $row(\_) space sans("int") space 0$，类型为 $row(partial sans("int"))$，它等价于 $row(ell_1 : sans("int"); partial sans("int"))$。$M_1$ 是 $row(ell_1 = \_; \_) space sans("bool") space sans("int") space (partial sans("int")) space sans("true") space M_0$，类型为 $row(ell_1 : sans("bool"); partial sans("int"))$。
+  *a)* $M_0$ 是 $row(\_) space sans("int") space 0$#footnote[译注　原文如此，应为 $partial space sans("int") space 0$。]，类型为 $row(partial sans("int"))$，它等价于 $row(ell_1 : sans("int"); partial sans("int"))$。$M_1$ 是 $row(ell_1 = \_; \_) space sans("bool") space sans("int") space (partial sans("int")) space sans("true") space M_0$，类型为 $row(ell_1 : sans("bool"); partial sans("int"))$。
 
   *b)* $M_1 slash ell_1$ 是 $(\_ slash ell_1) space sans("bool") space (partial sans("int")) space M_1$，类型为 #sf[bool]。
 
-  *c)* 由幂等律，$M_0$ 也具有类型 $row(ell_2 : sans("int"); partial sans("int"))$。因此 $M_0 slash ell_2$ 是 $(\_ slash ell_2) space sans("int") space (partial sans("int")) space M_0$，类型为 #sf[int]。
+  *c)* 由幂等律，$M_0$ 也具有类型 $(ell_2 : sans("int"); partial sans("int"))$。因此 $M_0 slash ell_2$ 是 $(\_ slash ell) space sans("int") space (partial sans("int")) space M_0$，类型为 #sf[int]。#footnote[译注　原文如此。前一个类型应写作 $row(ell_2 : sans("int"); partial sans("int"))$，析构子应为 $\_ slash ell_2$。]
 
   *d)* 注意 $M_0$ 也具有类型 $row(ell_1 : sans("bool"); ell_2 : sans("int"); partial sans("int"))$，由左交换律也具有类型 $row(ell_2 : sans("int"); ell_1 : sans("bool"); partial sans("int"))$。#footnote[译注　原文如此。由 a)，具有此类型的应是 $M_1$。]$M_1 slash ell_2$ 是 $(\_ slash ell_2) space sans("int") space (ell_1 : sans("bool"); partial sans("int")) space M_1$，类型为 #sf[int]。
 
-  *e)* 这是类型错误的，因为它要求 $M_0$ 和 $M_1$ 具有相同的类型，_即_ $row(partial sans("int")) = row(ell_1 : sans("bool"); partial sans("int"))$。这蕴涵 $partial sans("int") = ell_1 : sans("bool"); partial sans("int")$，进而蕴涵 $sans("int") = sans("bool")$，而这确实是假的。
+  *e)* 它不是良类型的，因为它要求 $M_0$ 和 $M_1$ 具有相同的类型，_即_ $row(partial sans("int")) = row(ell_1 : sans("bool"); partial sans("int"))$。这蕴涵 $partial sans("int") = ell_1 : sans("bool"); partial sans("int")$，进而蕴涵 $sans("int") = sans("bool")$，而这确实是假的。
 ]
 
 #sol(11)[
   记录值 $R$ 由以下文法给出：
-  $ R ::= partial V | row(ell = V; R) $
+  $ R := partial V | row(ell = V; R) $
   _即_具有形式 $row(ell_1 = V_1; dots row(ell_n = V_n; partial V) dots)$，或者用语法糖写作 $row(ell_1 = V_1; dots ell_n = V_n; partial V)$。
 ]
 
@@ -403,21 +403,21 @@ $
   - 构造子的完全应用：
     - $partial W$；此时 $tau$ 是记录类型。
     - $row(ell : V; W)$；此时 $tau$ 是记录类型。
-  （每种情形都用到了类型反演。）注意记录类型、多态类型和箭头类型两两不相容。由于 $tau$ 是记录类型的情形只有最后一种，这只能在值是构造子的完全应用，_即_记录值时发生。
+  （每种情形都用到了定型反演。）注意记录类型、多态类型和箭头类型两两不相容。由于 $tau$ 是记录类型的情形只有最后一种，这只能在值是构造子的完全应用，_即_记录值时发生。
 ]
 
 #sol(15)[
   复用参数化的框架，我们只需证明常量满足关于常量的进展性和主体归约要求。
 
-  *常量的进展性*　唯一的析构子是 $(\_ slash ell)$。我们必须证明，良类型的、对值的完全应用确实可以归约。设 $macron(alpha) tack V slash ell : tau$ #h(0.3em) $bold((1))$。我们证明 $V slash ell$ 可以归约。对 (1) 应用类型反演，可知对某个行 $rho$ 有 $macron(alpha) tack V : row(ell : tau; rho)$。特别地，$V$ 是一个记录值，因而具有形式 $partial W$ 或 $row(ell' : W; R)$。前一种情形由 (Shar) 归约；后一种情形，若 $ell = ell'$ 则由 (Proj) 归约，否则由 (Skip) 归约。
+  *常量的进展性*　唯一的析构子是 $(\_ slash ell)$。我们必须证明，良类型的、对值的完全应用确实可以归约。设 $macron(alpha) tack V slash ell : tau$ #h(0.3em) $bold((1))$。我们证明 $V slash ell$ 可以归约。对 (1) 应用定型反演，可知对某个行 $rho$ 有 $macron(alpha) tack V : row(ell : tau; rho)$。特别地，$V$ 是一个记录值，因而具有形式 $partial W$ 或 $row(ell' : W; R)$。前一种情形由 (Shar) 归约；后一种情形，若 $ell = ell'$ 则由 (Proj) 归约，否则由 (Skip) 归约。
 
   *常量的主体归约*　我们必须证明 $delta$ 归约保持良类型性。
 
-  _子情形_ $partial V slash ell --> V$。设 $macron(alpha) tack partial V slash ell : tau$。由类型反演，我们有 $macron(alpha) tack partial V : row(ell : tau; rho)$，这又蕴涵 $macron(alpha) tack V : tau$，正如所期望的。
+  _子情形_ $partial V slash ell --> V$。设 $macron(alpha) tack partial V slash ell : tau$。由定型反演，我们有 $macron(alpha) tack partial V : row(ell : tau; rho)$，这又蕴涵 $macron(alpha) tack V : tau$，正如所期望的。
 
-  _子情形_ $row(ell = V; W) slash ell --> V$。设 $macron(alpha) tack row(ell = V; W) slash ell : tau$。由类型反演，我们有 $macron(alpha) tack row(ell = V; W) : row(ell : tau; rho)$，这又蕴涵 $macron(alpha) tack V : tau$，正如所期望的。
+  _子情形_ $row(ell = V; W) slash ell --> V$。设 $macron(alpha) tack row(ell = V; W) slash ell : tau$。由定型反演，我们有 $macron(alpha) tack row(ell = V; W) : row(ell : tau; rho)$，这又蕴涵 $macron(alpha) tack V : tau$，正如所期望的。
 
-  _子情形_ $row(ell' = V; W) slash ell --> W slash ell$。设 $macron(alpha) tack row(ell' = V; W) slash ell : tau$。由类型反演，我们有 $macron(alpha) tack row(ell' = V; W) : row(ell : tau; rho)$，这又蕴涵 $macron(alpha) tack V : sigma'$ 和 $macron(alpha) tack W : row(rho')$ #h(0.3em) $bold((2))$，其中 $row(ell' : sigma'; rho') = row(ell : tau; rho)$。因此存在 $rho_0$，使得 $rho' = ell : tau; rho_0$ #h(0.3em) $bold((3))$ 且 $rho = ell' : sigma'; rho_0$。由 (3) 和 (2)，我们有 $macron(alpha) tack W slash ell : tau$，正如所期望的。
+  _子情形_ $row(ell' = V; W) slash ell --> W slash ell$。设 $macron(alpha) tack row(ell' = V; W) slash ell : tau$。由定型反演，我们有 $macron(alpha) tack row(ell' = V; W) : row(ell : tau; rho)$，这又蕴涵 $macron(alpha) tack V : sigma'$ 和 $macron(alpha) tack W : rho'$ #h(0.3em) $bold((2))$#footnote[译注　原文如此，应为 $row(rho')$。]，其中 $row(ell' : sigma'; rho') = row(ell : tau; rho)$。因此存在 $rho_0$，使得 $rho' = ell : tau; rho_0$ #h(0.3em) $bold((3))$ 且 $rho = ell' : sigma'; rho_0$。由 (3) 和 (2)，我们有 $macron(alpha) tack W slash ell : tau$，正如所期望的。
 ]
 
 #sol(16)[
@@ -446,7 +446,7 @@ $
 ]
 
 #sol(20)[
-  *a)* 我们引入两个新的种类：用于“普通”类型的 $N$ 和用于字段的 $F$。
+  *a)* 我们引入两个新的 kind：用于“普通”类型的 $N$ 和用于字段的 $F$。
   $
     sans("pre") : sans("N") -> sans("F") quad quad
     sans("abs") : sans("F") quad quad
@@ -454,15 +454,15 @@ $
     (ell : \_; \_) : sans("F") -> sans("F") -> sans("F") quad quad
     row(\_) : sans("F") -> sans("N")
   $
-  （我们不必区分字段和行，因为前面的签名已经区分了它们。）
+  （不必区分字段和行，因为原先的签名已经区分了它们。）
 
-  *b)* 种类限制了类型。类型变少意味着良类型的程序变少，这可能无意中破坏主体归约。因此，我们必须检查类型的良种类性在归约过程中得以保持。
+  *b)* kind 限制了类型。类型变少意味着良类型的程序变少，这可能无意中破坏主体归约。因此，我们必须检查类型的良 kind 性在归约过程中得以保持。
 ]
 
 #sol(21)[
-  *a)* 记录访问 $\_.ell$ 调用记录投影 $\_ slash ell$，但由于记录访问的类型，这只在字段确实存在时发生。
+  *a)* 记录访问 $\_.ell$ 调用记录投影 $\_ slash ell$，但记录访问的类型保证了只在字段确实存在时才这样做。
 
-  *b)* 事实上，我们可以把 $\_ slash ell$ 的类型限制为 $forall alpha. forall phi. row(ell : sans("pre") alpha; phi) -> alpha$，同时仍然证明主体归约。这就保证了缺失的字段从不被投影，因而从不被读取。
+  *b)* 事实上，我们可以把 $\_ slash ell$ 的类型限制为 $forall alpha. forall phi. row(ell : sans("pre") alpha; phi) -> alpha$，同时仍然证明主体归约。这就保证了缺失的字段永远不会被投影，因而永远不会被读取。
 
   （我们甚至可以修改 $\_ slash ell$ 的语义，使它只在形如 $sans("Pre") V$ 的字段上成功，因而在 #sf[Abs] 字段上不归约，并在这一设定下证明类型可靠性。）
 ]

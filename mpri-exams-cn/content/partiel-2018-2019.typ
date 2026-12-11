@@ -31,7 +31,7 @@
 
   题目开头至少有一处错误。为了简化求值上下文 $E$ 的文法，我们限制了演算的文法，并要求许多构造的子表达式都是值：函数应用 $v space v$、方法调用 $v call ell$、加法 $v + v$ 等等。这个受限的语言在把变量代换为值时确实是封闭的。然而，我们错误地把变量 $x$ 放进了表达式的类别，而它们本应出现在值的类别中。（这个错误在下面的题目中已经修正。）这可能使一些同学无法正确回答第一个问题，因为那里需要变量出现在值的位置上。因此我们没有计入这个问题。
 
-  此外，当 $e_1$ 或 $e_2$ 不是值时，$e_1 space e_2$ 是语法糖，而当 $e_1$ 和 $e_2$ 都是值时它是一个原始构造——这一点在需要精确写出归约序列时可能造成困扰。我们在评分时从宽处理。
+  此外，$e_1 space e_2$ 在 $e_1$ 或 $e_2$ 不是值时是语法糖，在二者都是值时却是原始构造；需要精确写出归约序列时，这一点可能造成困扰。我们在评分时从宽处理。
 ]
 
 我们研究一个名为 $objlam$ 的演算，可以把它看作扩展了若干原始概念（整数、记录和对象）的 $lambda$ 演算。这个演算的语法如下：
@@ -51,7 +51,7 @@
   ([], [], $v chevron.l ell upd ms x. b chevron.r$, [方法覆盖]),
   ([求值上下文], $E$, $klet x = [thin] kin e$, []),
 )
-记录 ${ell_i = v_i}^(i in I)$ 由一组字段组成，每个字段带有一个标签 $ell_i$ 并包含一个值 $v_i$。构造 $v.ell$ 用于访问字段。构造 $v{ell upd v'}$ 用于更新字段。记录不是可变的：这个构造产生一个新记录，它不同于原记录。
+记录 ${ell_i = v_i}^(i in I)$ 由一组字段组成，每个字段带有一个标签 $ell_i$ 并包含一个值 $v_i$。构造 $v.ell$ 用于访问字段。构造 $v{ell upd v'}$ 用于更新字段。记录是不可变的：这个构造产生一个有别于原记录的新记录。
 
 类似地，对象 $chevron.l ell_i = ms x_i. b_i chevron.r^(i in I)$ 由一组方法 $ms x_i. b_i$ 组成。在方法体 $b_i$ 中，变量 $x_i$ 指对象本身：人们有时说这个变量表示 _self_ 或 _this_。构造 $v call ell$ 是方法调用。构造 $v chevron.l ell upd ms x. b chevron.r$ 是方法覆盖：它产生一个新对象，不同于原对象。
 
@@ -84,7 +84,7 @@
 
 上面提出的语法糖在下文中会多次用到。
 
-为简洁起见，也为下一题做准备，我们引入一个简写，它在题目中使用，你在回答中也应当使用。若 $k$ 是整数，我们把如下对象记作 $P[k]$：
+为简洁起见，也为下一题做准备，我们引入一个简写：题目中会用到它，你在回答中也应当使用它。若 $k$ 是整数，我们把如下对象记作 $P[k]$：
 $ lr(chevron.l space mat(delim: #none, align: #left, mget = ms self. kk(k); mset = ms self. lambda x. self chevron.l mget upd ms self. x chevron.r; minc = ms self. self call mset space (self call mget + hat(1))) space chevron.r) $
 直观地看，这个对象表示一维直线上的一个点。它的坐标由它的 #sf[get] 方法返回，是 $k$。值得注意的是，$P[k]$ 的定义中用到了问题 1 中引入的语法糖。
 
@@ -190,7 +190,7 @@ $sans("LAM")_1$ 的定型规则是为 $obj_1$ 定义的规则 #rule-name("Var") 
 #rules(
   rule(name: "Access", $Gamma tack v : {ell_i : tau_i}^(i in I)$, $j in I$, $Gamma tack v.ell_j : tau_j$),
   rule(name: "Update", [_（有意省略）_]),
-)
+)#footnote[译注　原卷规则 #rule-name("Access") 的前提多了一个左括号，结论写作 $Gamma tack : v.ell_j : tau_j$，这里一并改正。]
 
 #question[
   给出记录更新的定型规则 #rule-name("Update")。
@@ -272,7 +272,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 ]
 
 #sol(4)[
-  当 $e$ 是一个表达式时，我们把 $e call ell$ 看作 $klet x = e kin x call ell$ 的元层次记号。因此，这个记号可以随意展开或折回。（题目在这一点上说得不太清楚。）于是我们注意到，当 $e$ 归约到 $e'$ 时，$e call ell$ 在一步或两步内归约到 $e' call ell$。事实上，$e call ell$ 就是 $klet x = e kin x call ell$，它归约到 $klet x = e' kin x call ell$，后者（若 $e'$ 不是值）就是 $e' call ell$，或者（若 $e'$ 是值）归约到 $e' call ell$。因此，粗略地说，可以把 $[thin] call ell$ 看作一个求值上下文。
+  当 $e$ 是一个表达式时，我们把 $e call ell$ 看作 $klet x = e kin x call ell$ 的元层次记号。因此，这个记号可以随意展开或折回。（题目在这一点上说得不太清楚。）于是我们注意到，当 $e$ 归约到 $e'$ 时，$e call ell$ 在一步或两步内归约到 $e' call ell$。事实上，$e call ell$ 就是 $klet x = e kin x call ell$，它归约到 $klet x = e' kin x call ell$；若 $e'$ 不是值，后者就是 $e' call ell$，若 $e'$ 是值，后者再归约一步得到 $e' call ell$。因此，粗略地说，可以把 $[thin] call ell$ 看作一个求值上下文。
 
   应用的语法糖稍微复杂一些，因为它涉及两个子表达式，所以下面我们把它明确地展开。
 
@@ -326,7 +326,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 ]
 
 #sol(6)[
-  我们已经指出，若 $v$ 是值，则 $sem(v)$ 是值。结合问题 5 的结果，可知 $e reds v$ 蕴涵 $sem(e) reds sem(v)$：如果 $e$ 最终归约到一个值，那么 $sem(e)$ 最终也归约到一个值。此外，由问题 5，$e attach(red, tr: infinity)$ 蕴涵 $sem(e) attach(red, tr: infinity)$：如果 $e$ 发散，那么 $sem(e)$ 也发散。因此，收敛到值和发散都得以保持。人们也许还希望证明“出错”（即在零步或多步之内归约到一个卡住的项）这一性质也得以保持；这里我们不做，尽管这并不难。
+  我们已经指出，若 $v$ 是值，则 $sem(v)$ 是值。结合问题 5 的结果，可知 $e reds v$ 蕴涵 $sem(e) reds sem(v)$：如果 $e$ 最终归约到一个值，那么 $sem(e)$ 最终也归约到一个值。此外，由问题 5，$e attach(red, tr: infinity)$ 蕴涵 $sem(e) attach(red, tr: infinity)$：如果 $e$ 发散，那么 $sem(e)$ 也发散。因此，收敛到值和发散都得以保持。也许还想证明“出错”这一性质（即在零步或多步之内归约到卡住的项）同样得以保持；这里不做，尽管并不难。
 ]
 
 #sol(7)[
@@ -340,7 +340,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
     equiv & (osem(lambda x. e) chevron.l marg upd ms \_. osem(v) chevron.r) call mres \
     equiv & (chevron.l marg = space ?; mres = ms z. klet x = z call marg kin osem(e) chevron.r chevron.l marg upd ms \_. osem(v) chevron.r) call mres \
     equiv & klet x = (chevron.l marg = space ?; mres = ms z. klet x = z call marg kin osem(e) chevron.r chevron.l marg upd ms \_. osem(v) chevron.r) kin x call mres \
-    --> & klet x = chevron.l marg = ms \_. osem(v); mres = ms z. klet x = z call marg kin osem(e) chevron.r kin x call mres \
+    --> & klet x = (chevron.l marg = ms \_. osem(v); mres = ms z. klet x = z call marg kin osem(e) chevron.r) kin x call mres \
     --> & chevron.l marg = ms \_. osem(v); mres = ms z. klet x = z call marg kin osem(e) chevron.r call mres \
     --> & klet x = chevron.l marg = ms \_. osem(v); mres = ms z. klet x = z call marg kin osem(e) chevron.r call marg kin osem(e) \
     --> & klet x = osem(v) kin osem(e) \
@@ -371,7 +371,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 
   *证明*　对归约进行归纳。
 
-  *情形 #rule-name("Method-Call")：*$v call ell_j --> b_j [v slash x_j]$，其中 $v$ 是 $chevron.l ell_i = b_i chevron.r^(i in I)$ 且 $j in I$。设 $Gamma tack v call ell_j : tau_j$ #h(0.3em) $bold((1))$，要证 $Gamma tack b_j [v slash x_j] : tau_j$ #h(0.3em) $bold((2))$。对 (1) 应用类型反演，我们有 $Gamma tack v : tau$ #h(0.3em) $bold((3))$，因此对 $i in I$ 有 $Gamma, x_i : tau tack b_i : tau_i$，特别地有 $Gamma, x_j : tau tack b_j : tau_j$ #h(0.3em) $bold((4))$。结论 (2) 由代换引理应用于 (4) 和 (3) 得出。
+  *情形 #rule-name("Method-Call")：*$v call ell_j --> b_j [v slash x_j]$，其中 $v$ 是 $chevron.l ell_i = b_i chevron.r^(i in I)$ 且 $j in I$。设 $Gamma tack v call ell_j : tau_j$ #h(0.3em) $bold((1))$，要证 $Gamma tack b_j [v slash x_j] : tau_j$ #h(0.3em) $bold((2))$。对 (1) 应用定型反演，我们有 $Gamma tack v : tau$ #h(0.3em) $bold((3))$，因此对 $i in I$ 有 $Gamma, x_i : tau tack b_i : tau_i$，特别地有 $Gamma, x_j : tau tack b_j : tau_j$ #h(0.3em) $bold((4))$。结论 (2) 由代换引理应用于 (4) 和 (3) 得出。
 
   *情形 #rule-name("Method Override")* $v chevron.l ell <- ms x_j. b_j chevron.r --> chevron.l ell_j = ms x_j. b'_j; ell_i = ms x_i. b_i^(i in I without {j}) chevron.r$，其中 $v$ 是 $chevron.l ell_i = b_i chevron.r^(i in I)$ 且 $j in I$：从略。
 
@@ -385,15 +385,15 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 
   *证明*　设 $emptyset tack e : tau$，然后对 $e$ 进行结构归纳。
 
-  *情形 $e$ 是 $x$：*由类型反演，这种情形不可能。
+  *情形 $e$ 是 $x$：*由定型反演，这种情形不可能。
 
   *情形 $e$ 是 $chevron.l ell_i = b_i chevron.r^(i in I)$：*这是一个对象。
 
-  *情形 $e$ 是 $v call ell_j$：*由类型反演，我们有 $emptyset tack v : tau'$ #h(0.3em) $bold((1))$，其中 $tau'$ 是 $chevron.l ell_i : tau_i chevron.r^(i in I)$ 且 $j in I$。#footnote[译注　原卷在此对象类型中将 $tau_i$ 误写为方法体 $b_i$。]由于 $v$ 是值，它必定是一个对象。由类型反演，它必定具有形式 $chevron.l ell_i = b_i chevron.r^(i in I)$。于是 $v call ell_j$ 由规则 #rule-name("Method Call") 归约。
+  *情形 $e$ 是 $v call ell_j$：*由定型反演，我们有 $emptyset tack v : tau'$ #h(0.3em) $bold((1))$，其中 $tau'$ 是 $chevron.l ell_i : tau_i chevron.r^(i in I)$ 且 $j in I$。#footnote[译注　原卷在此对象类型中将 $tau_i$ 误写为方法体 $b_i$。]由于 $v$ 是值，它必定是一个对象。由定型反演，它必定具有形式 $chevron.l ell_i = b_i chevron.r^(i in I)$。于是 $v call ell_j$ 由规则 #rule-name("Method Call") 归约。
 
-  *情形 $e$ 是 $v chevron.l ell_j <- ms x_j. b_j chevron.r$：*由类型反演，我们有 $emptyset tack v : tau$。因此它是一个闭值，_即_形如 $chevron.l ell_i = b_i chevron.r^(i in I)$ 的对象。所以 $v chevron.l ell_j <- ms x_j. b_j chevron.r$ 由 #rule-name("Method Override") 归约。
+  *情形 $e$ 是 $v chevron.l ell <- ms x_j. b_j chevron.r$：*由定型反演，我们有 $emptyset tack v : tau$。因此它是一个闭值，_即_形如 $chevron.l ell_i = b_i chevron.r^(i in I)$ 的对象。所以 $v chevron.l ell <- ms x_j. b_j chevron.r$ 由 #rule-name("Method Override") 归约。
 
-  *情形：顺序执行 $emptyset tack klet x = e_1 kin e_2 : tau$：*若 $e_1$ 是值，$e$ 由规则 #rule-name("Sequencing") 归约。否则，由类型反演，我们有 $emptyset tack e_1 : tau_1$。由归纳假设，$e_1$ 可以归约，于是 $e$ 由规则 #rule-name("Context") 归约。
+  *情形：顺序执行 $emptyset tack klet x = e_1 kin e_2 : tau$：*若 $e_1$ 是值，$e$ 由规则 #rule-name("Sequencing") 归约。否则，由定型反演，我们有 $emptyset tack e_1 : tau_1$。由归纳假设，$e_1$ 可以归约，于是 $e$ 由规则 #rule-name("Context") 归约。
 ]
 
 #sol(11)[
@@ -404,7 +404,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 ]
 
 #sol(12)[
-  $mu alpha. alpha$ 会是定义不良的——它没有定义一棵无穷（正则）树。$mu alpha_1. mu alpha_2. tau$ 是无用的，因为 $alpha_1$ 和 $alpha_2$ 会绑定同一棵树。
+  $mu alpha. alpha$ 没有良好的定义：它并不定义一棵无穷（正则）树。$mu alpha_1. mu alpha_2. tau$ 是无用的，因为 $alpha_1$ 和 $alpha_2$ 会绑定同一棵树。
 ]
 
 #sol(13)[
@@ -423,13 +423,13 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 ]
 
 #sol(16)[
-  对 $e$ 的定型推导进行归纳，每种情形都从类型反演开始。
+  对 $e$ 的定型推导进行归纳，每种情形都从定型反演开始。
 
   *情形 $Gamma tack x : tau$：*我们有 $x : tau in Gamma$，因此由 $sem(Gamma)$ 的定义，我们有 $x : sem(tau) in sem(Gamma)$，这蕴涵 $sem(Gamma) tack sem(x) : sem(tau)$。
 
   *情形 $Gamma tack chevron.l ell_i = ms x_i. b_i chevron.r^(i in I) : tau$：*我们有 $(Gamma, x_i : tau tack b : tau_i)^(i in I)$ 且 $tau = chevron.l ell : tau_i chevron.r^(i in I)$。由归纳假设，我们有 $sem(Gamma), x_i : sem(tau) tack sem(b) : sem(tau_i)$，因此对所有 $i in I$ 有 $sem(Gamma) tack sem(lambda x_i. b) : sem(tau) -> sem(tau_i)$。所以 $sem(Gamma) tack sem(e) : {ell_i : sem(tau) -> sem(tau_i)}^(i in I)$。类型 ${ell_i : sem(tau) -> sem(tau_i)}^(i in I)$ 恰好是 $sem(tau)$ 的展开（因而等于 $sem(tau)$）。
 
-  *情形 $Gamma tack v call ell_j : tau_j$：*我们有 $Gamma tack v : tau'$，其中 $tau' eq.def chevron.l ell : tau_i chevron.r^(i in I)$ 且 $j in I$。由归纳假设，我们有 $sem(Gamma) tack sem(v) : sem(tau')$。由于 $sem(tau')$ 等于 $mu alpha. {ell_i : alpha -> sem(tau_i)}^(i in I)$，_即_也等于 ${ell_i : sem(tau') -> sem(tau_i)}^(i in I)$，我们有 $sem(Gamma), x : sem(tau') tack x.ell_j space x : sem(tau_j)$，于是对新鲜变量 $x$，由规则 #rule-name("Let") 有 $sem(Gamma) tack klet x = sem(v) kin x.ell_j space x : sem(tau_j)$，即 $sem(Gamma) tack sem(v call ell_j) : sem(tau_j)$，正如所期望的。#footnote[译注　原卷在目标演算中写成了方法调用 $x call ell_j$，并误写了 $klet$ 表达式。这里采用第 2 节定义的编码。]
+  *情形 $Gamma tack v call ell_j : tau_j$：*我们有 $Gamma tack v : tau'$，其中 $tau' eq.def chevron.l ell : tau_i chevron.r^(i in I)$ 且 $j in I$。由归纳假设，我们有 $sem(Gamma) tack sem(v) : sem(tau')$。由于 $sem(tau')$ 等于 $mu alpha. {ell_i : alpha -> sem(tau_i)}^(i in I)$，_即_也等于 ${ell_i : sem(tau') -> sem(tau_i)}^(i in I)$，我们有 $sem(Gamma), x : sem(tau') tack x.ell_j space x : sem(tau_j)$，于是对新鲜变量 $x$，由规则 #rule-name("Let") 有 $sem(Gamma) tack klet x = sem(v) kin x.ell_j space x : sem(tau_j)$，即 $sem(Gamma) tack sem(v call ell_j) : sem(tau_j)$，正如所期望的。#footnote[译注　原卷这两处分别写作 $x call ell_j space x$ 和 $klet x = v kin v.ell_j space x$，与第 2 节定义的编码不符，这里按该编码改正。]
 
   *情形 $Gamma tack v chevron.l ell_j <- ms x_j. b_j chevron.r : tau$：*从略。
 
@@ -437,11 +437,11 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 ]
 
 #sol(17)[
-  我们必须为 #sf[arg] 找到一个方法体 $ms x. b_?$，它与所编码的函数无关。这个表达式应当具有所有可能的类型，因而它会无限循环。最简单的解是 $ms x. x call marg$。其他解同样应当最终递归地调用同一个方法。
+  我们必须为 #sf[arg] 找到一个方法体 $ms x. b_?$，它与所编码的函数无关。这个表达式应当具有所有可能的类型，因而它必定无限循环。最简单的解是 $ms x. x call marg$。其他解同样应当最终递归地调用同一个方法。
 ]
 
 #sol(18)[
-  $sans("LAM")_1$ 有递归类型，因此能为表达式 $e eq.def lambda x. x space x$ 定型。$obj_1$ 有一个编码了自应用的原始构造，但没有递归类型。$e$ 的编码不能被定型：特别地，$x space x$ 的编码包含一个子项 $x chevron.l marg <- ms z. x chevron.r$，为它定型要求变量 $x$ 具有一个对象类型 $tau$，其中带有一个类型为 $tau$ 的方法 #sf[arg]——没有某种形式的递归类型，这是不可能的。
+  $sans("LAM")_1$ 有递归类型，因此能为表达式 $e eq.def lambda x. x space x$ 定型。$obj_1$ 有一个编码了自应用的原始构造，但没有递归类型。$e$ 的编码不能被定型：特别地，$x space x$ 的编码包含一个子项 $x chevron.l marg <- ms z. x chevron.r$，要为它定型，变量 $x$ 必须具有某个对象类型 $tau$，且该类型带有类型为 $tau$ 的方法 #sf[arg]；没有某种形式的递归类型，这是做不到的。
 ]
 
 #sol(19)[
@@ -460,7 +460,7 @@ $ mu alpha. chevron.l ell_i : tau_i chevron.r^(i in I) = chevron.l ell_i : tau_i
 #sol(22)[
   不能：深度子类型与覆盖不相容，因为它会允许如下不可靠的例子：
   $ chevron.l ell = chevron.l ell = space ? chevron.r, ell' = ms x. ell call ell call x chevron.r chevron.l ell <- chevron.l chevron.r chevron.r call ell' $
-  这会是良类型的，因为字段 $ell$ 的类型可以先被减弱为空对象的类型，然后再被一个返回空对象的方法覆盖。然而，当未被修改的方法 $ell'$（它期望 $ell$ 返回一个带有方法 $ell$ 的对象）被调用时，求值会卡住。
+  这会是良类型的，因为字段 $ell$ 的类型可以先被减弱为空对象的类型，然后再被一个返回空对象的方法覆盖。然而，调用未被修改的方法 $ell'$ 时求值会卡住，因为 $ell'$ 期望 $ell$ 返回一个带有方法 $ell$ 的对象。
 ]
 
 #sol(23)[

@@ -58,13 +58,13 @@
   #align(center)[(c) 上下文]
 ] <fig-f25-syntax>
 
-为了处理类型变量的实例化和 let 多态，我们采用定型上下文的一种结构化表述（图 1c）。除了用类型变量声明和项变量声明（分别写作 $Gamma, X$ 和 $Gamma, x : sigma$）对上下文 $Gamma$ 的通常扩展之外，上下文还可以扩展以登记一个类型变量实例化（写作 $Gamma, X := tau$）。此外，它还可以带有一个显式的秩分隔符（写作 $Gamma, rk$），它将在类型推断的算法处理中起关键作用（第 3 节）。在上下文的基础上，我们把类型方案 $sigma$ 定义为由一个单态类型和在其上量化的某个上下文后缀 $Delta$ 组成的一对。一旦被量化，这些类型变量就变成_刚性的_。例如，类型方案
+为了处理类型变量的实例化和 let 多态，我们采用定型上下文的一种结构化表述（图 1c）。除了用类型变量声明和项变量声明（分别写作 $Gamma, X$ 和 $Gamma, x : sigma$）对上下文 $Gamma$ 的通常扩展之外，上下文还可以扩展以登记一个类型变量实例化（写作 $Gamma, X := tau$）。此外，它还可以带有一个显式的秩分隔符（写作 $Gamma, rk$），它将在类型推断的算法处理中起关键作用（第 3 节）。在上下文的基础上，我们把类型方案 $sigma$ 定义为一个序对：一个单态类型，连同对它作量化的某个上下文后缀 $Delta$。一旦被量化，这些类型变量就变成_刚性的_。例如，类型方案
 $ forall X_0, X_1, X_2 := X_0 -> X_1, X_3. X_3 -> X_2 $
 表示 System F 类型
 $ forall alpha, beta, gamma. gamma -> (alpha -> beta) $
 与通常一样，单态类型是类型方案的特例：我们用 $tau$ 表示空类型方案“$forall dot. tau$”。
 
-我们通过一个声明式的类型指派（图 2，第 7 页）来规定一个带 let 多态的类型系统，它建立在有效的结构化上下文、良种类的类型和良种类的类型方案，以及一个上下文化的类型相等概念（图 4，第 8 页）之上。
+我们通过一个声明式的类型指派（图 2）来规定一个带 let 多态的类型系统。这一类型指派建立在有效的结构化上下文、良 kind 的类型、良 kind 的类型方案，以及上下文化的类型相等概念（图 4）之上。
 
 #question[
   给出一个类型 $tau$，使得类型指派
@@ -98,10 +98,10 @@ $
 $
 
 #question[
-  扩展这个定义，使它作用于类型方案：对任意良种类的类型方案 $sigma$，定义 $gamma(sigma)$。
+  扩展这个定义，使它作用于类型方案：对任意良 kind 的类型方案 $sigma$，定义 $gamma(sigma)$。
 ]
 
-当判断 $gamma : Gamma_0 ext Gamma_1$ 成立时（图 3，第 7 页），我们说类型代换 $gamma$ _见证了_从 $Gamma_0$ 到 $Gamma_1$ 的_上下文扩展_。直观地说，上下文 $Gamma_1$ 对应于 $Gamma_0$ 的一个“更具体的”实例，其中 $Gamma_0$ 的某些类型变量可能已被实例化。但要注意，秩分隔符和项变量声明都会对类型代换施加一个关键的限制。下面两个问题说明了这一设计选择的关键方面。
+当判断 $gamma : Gamma_0 ext Gamma_1$ 成立时（图 3），我们说类型代换 $gamma$ _见证了_从 $Gamma_0$ 到 $Gamma_1$ 的_上下文扩展_。直观地说，上下文 $Gamma_1$ 对应于 $Gamma_0$ 的一个“更具体的”实例，其中 $Gamma_0$ 的某些类型变量可能已被实例化。但要注意，秩分隔符和项变量声明都会对类型代换施加一个关键的限制。下面两个问题说明了这一设计选择的关键方面。
 
 #question[
   证明存在一个类型代换 $gamma_1$，它见证从 $epsilon.alt, W, rk, X, Y, Z$ 到 $epsilon.alt, X, Y, W := X -> Y, rk, Z$ 的上下文扩展。
@@ -119,7 +119,7 @@ $
 
 #question[
   设 $Gamma$ 是任意有效的上下文。定义一个类型代换 $iota_Gamma$，使得
-  - 它相当于恒等代换，_即_对任意在 $Gamma$ 中良种类的类型 $tau$，我们有 $Gamma tack iota_Gamma (tau) eqv tau$，并且
+  - 它相当于恒等代换，_即_对任意在 $Gamma$ 中良 kind 的类型 $tau$，我们有 $Gamma tack iota_Gamma (tau) eqv tau$，并且
   - 它见证从 $Gamma$ 到其自身的上下文扩展，_即_我们有 $iota_Gamma : Gamma ext Gamma$。
 
   除了 $iota_Gamma$ 本身的定义，你的回答还应当证明 $iota_Gamma$ 作为合适的见证是有效的。不必证明它是恒等代换。
@@ -129,14 +129,14 @@ $
   设 $gamma_1 : Gamma_0 ext Gamma_1$ 和 $gamma_2 : Gamma_1 ext Gamma_2$ 是两个类型代换。
 
   定义一个类型代换 $gamma_2 compose gamma_1$，使得
-  + 对任意在 $Gamma_0$ 中良种类的类型 $tau$，我们有
+  + 对任意在 $Gamma_0$ 中良 kind 的类型 $tau$，我们有
     $ Gamma_2 tack (gamma_2 compose gamma_1)(tau) eqv gamma_2 (gamma_1 (tau)) $
   + $gamma_2 compose gamma_1$ 见证从 $Gamma_0$ 到 $Gamma_2$ 的上下文扩展，_即_我们有 $gamma_2 compose gamma_1 : Gamma_0 ext Gamma_2$。
 
   回答这个问题不需要证明：给出复合运算的定义就足够了。
 ]
 
-正如前面所暗示的，秩分隔符（类似地，还有项变量声明）在构造上下文时起着关键的作用。这通过一个分解性质反映在类型代换中。实际上，我们有：若 $gamma : Gamma_0, rk, Gamma_2 ext Gamma$，则存在 $Gamma_1$ 和 $Gamma_3$，使得
+正如前面所暗示的，秩分隔符（类似地，还有项变量声明）在构造上下文时起着关键的作用。这一点通过一个分解性质反映在类型代换上。具体地说，若 $gamma : Gamma_0, rk, Gamma_2 ext Gamma$，则存在 $Gamma_1$ 和 $Gamma_3$，使得
 + 秩分隔符被类型代换保持，_即_ $Gamma = Gamma_1, rk, Gamma_3$；
 + 我们可以取出代换 $gamma$ 的一个限制，记作 $restr(gamma, Gamma_0)$，它见证从分隔的前缀 $Gamma_0$ 到分隔的前缀 $Gamma_1$ 的扩展，_即_我们有
   $ restr(gamma, Gamma_0) : Gamma_0 ext Gamma_1 $
@@ -154,18 +154,18 @@ $
 
 *(Stable-Type)*　若 $Gamma_1 tack t : tau$，则 $Gamma_2 tack t : gamma(tau)$
 
-类型代换使我们能把类型方案的实例化内化，正如以下性质所见证的。
+类型代换使我们能把类型方案的实例化内化，如下面的性质所示。
 
-*性质 1.*　_设 $Gamma$ 是一个有效的上下文，$nu$ 是在上下文 $Gamma$ 中良种类的类型，$forall Delta. tau$ 是同一上下文中良种类的类型方案。若 $Gamma tack forall Delta. tau inst nu$，则存在一个类型代换 $zeta : Gamma, Delta ext Gamma$，使得 $Gamma tack zeta(tau) eqv nu$。_
+*性质 1.*　_设 $Gamma$ 是一个有效的上下文，$nu$ 是在上下文 $Gamma$ 中良 kind 的类型，$forall Delta. tau$ 是同一上下文中良 kind 的类型方案。若 $Gamma tack forall Delta. tau inst nu$，则存在一个类型代换 $zeta : Gamma, Delta ext Gamma$，使得 $Gamma tack zeta(tau) eqv nu$。_
 
 两个类型代换 $gamma_0 : Gamma_0 ext Gamma_1$ 和 $gamma_1 : Gamma_0 ext Gamma_1$ 是_等价的_，写作 $gamma_0 eqv gamma_1$，如果它们在类型上的作用相同，_即_对任意满足 $Gamma_0 tack tau$ 的类型 $tau$，我们有 $Gamma_1 tack gamma_0 (tau) eqv gamma_1 (tau)$。
 
 如果存在一个_余因子_（co-factor）$zeta : Gamma_1 ext Gamma_2$，使得 $gamma_2 eqv zeta compose gamma_1$，就说类型代换 $gamma_2 : Gamma_0 ext Gamma_2$ _经由_另一个类型代换 $gamma_1 : Gamma_0 ext Gamma_1$ _分解_。
 
 #question[
-  通过问题 4 中定义的上下文扩展 $gamma_1$，给出从 $epsilon.alt, W, rk, X, Y, Z$ 到 $epsilon.alt, X, W := X -> X, Z, rk$ 的
+  考虑从 $epsilon.alt, W, rk, X, Y, Z$ 到 $epsilon.alt, X, W := X -> X, Z, rk$ 的类型代换
   $ gamma_2 dfn emptyset[W mapsto X -> X][X mapsto X][Y mapsto X][Z mapsto Z] $
-  的一个余因子 $zeta$。
+  给出 $gamma_2$ 经由问题 4 中定义的上下文扩展 $gamma_1$ 分解时的一个余因子 $zeta$。
 ]
 
 == 结构化的类型推断
@@ -225,7 +225,7 @@ _以下问题涉及更具挑战性的、*研究层次*的问题。在考试剩�
   证明 $gamma_2 compose gamma_1 : Gamma_0 ext Gamma_2$ 也是对 $t$ 和 $s$ _同时_进行类型推断的一个极小解，_即_任何其他满足 $Gamma'_2 tack t : tau'$ 和 $Gamma'_2 tack s : nu'$ 的解 $gamma' : Gamma_0 ext Gamma'_2$ 都经由 $gamma_2 compose gamma_1$ 分解。
 ]
 
-最后这个性质证明了类型推断的贪心实现的正确性：它表明类型推断的局部极小解（以及合一的解）可以复合，从而给出一个全局极小解。
+这最后一条性质说明，类型推断的贪心实现是合理的：它表明类型推断的局部极小解（以及合一的解）可以复合，从而给出一个全局极小解。
 
 #question[
   证明可靠性在 #rule-name("Infer-Var") 的情形下成立。
@@ -295,10 +295,10 @@ _以下问题涉及更具挑战性的、*研究层次*的问题。在考试剩�
     rule(name: "Valid-Locality", $Gamma tack ctx$, $Gamma, rk tack ctx$),
   )
   #boxed($Gamma tack sigma$)
-  #align(center, emph[类型方案 $sigma$ 在上下文 $Gamma$ 中是良种类的])
+  #align(center, emph[类型方案 $sigma$ 在上下文 $Gamma$ 中是良 kind 的])
   #rules(rule(name: "Valid-Forall", $Gamma, Delta tack nu$, $Gamma tack forall Delta. nu$))
   #boxed($Gamma tack tau$)
-  #align(center, emph[类型 $tau$ 在上下文 $Gamma$ 中是良种类的])
+  #align(center, emph[类型 $tau$ 在上下文 $Gamma$ 中是良 kind 的])
   #rules(
     rule(name: "Valid-FlexVar", $Gamma tack ctx$, $X in Gamma$, $Gamma tack X$),
     rule(name: "Valid-Arr", $Gamma tack tau$, $Gamma tack nu$, $Gamma tack tau -> nu$),

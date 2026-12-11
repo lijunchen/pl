@@ -22,7 +22,7 @@
 
 在课程中，我们见过证明类型系统相关结果的语法方法。我们也学习过逻辑关系，这是一种更“语义的”（数学的）方法，用于在存在多态时得到高级的结果，包括关系性质。
 
-在这道考题中，你将研究 Karl Crary#footnote[Karl Crary 是卡内基梅隆大学的程序设计语言（PL）研究者，该校是美国 PL 研究实力很强的团体之一。]在 1999 年发表的一篇研究论文，它为证明一部分类似逻辑关系的结果提供了一种简单的替代方法：
+在这道考题中，你将研究 Karl Crary#footnote[Karl Crary 是卡内基梅隆大学的程序设计语言（PL）研究者，该校是美国 PL 研究实力很强的团体之一。]在 1999 年发表的一篇研究论文。对于一部分类似逻辑关系的结果，这篇论文给出了一种可以替代逻辑关系的简单证明方法：
 
 #block(inset: (left: 2em))[A Simple Proof Technique for Certain Parametricity Results, Karl Crary, ICFP 1999]
 
@@ -32,13 +32,13 @@
 
 Karl Crary 当时在研究一种_有类型汇编语言_，这是一种表示机器指令的低级语言，但带有一个强大而精确的类型系统。在他的语言中，${tt("r1") : tau}$ 是这样一段代码的地址的类型：只要机器寄存器 `r1` 存放一个类型为 $tau$ 的值，这段代码就能正确执行。
 
-汇编程序用某种 continuation-passing style 写成：调用一个函数时，需要在一个特定的寄存器 `ra` 中给它提供一个_返回地址_，函数通过_跳转_到这个返回地址来“返回”。例如，一个期望整数并返回布尔值的函数可以表示为类型为 ${tt("r1") : tt("int"), tt("ra") : {tt("r1") : tt("bool")}}$ 的代码地址：调用者必须在寄存器 `r1` 中提供一个类型为 `int` 的值，并在寄存器 `ra` 中提供一个返回地址，后者本身是一个地址，执行时 `r1` 中有一个类型为 `bool` 的值。
+汇编程序用某种 continuation-passing style 写成：调用一个函数时，需要在一个特定的寄存器 `ra` 中给它提供一个_返回地址_，函数通过_跳转_到这个返回地址来“返回”。例如，一个期望整数并返回布尔值的函数可以表示为类型为 ${tt("r1") : tt("int"), tt("ra") : {tt("r1") : tt("bool")}}$ 的代码地址：调用者必须在寄存器 `r1` 中提供一个类型为 `int` 的值，并在寄存器 `ra` 中提供一个返回地址；这个返回地址本身也是代码地址，执行它时 `r1` 中会有一个类型为 `bool` 的值。
 
 现在考虑一个类型为
 $ forall rho, {tt("r1") : tau_1, tt("sp") : rho, tt("ra") : {tt("r1") : tau_2, tt("sp") : rho}} $
-的函数 `f`。这个函数期望 `r1` 中有一个类型为 $tau_1$ 的参数，并带着 `r1` 中一个类型为 $tau_2$ 的参数跳转到它的返回地址 `ra`。它还期望 `sp`（栈指针）寄存器中有一个类型为 $rho$ 的“输入值”，并向返回代码提供一个“输出值” $tt("sp") : rho$。Karl Crary 注意到：
+的函数 `f`。这个函数期望 `r1` 中有一个类型为 $tau_1$ 的参数，并带着 `r1` 中一个类型为 $tau_2$ 的参数跳转到它的返回地址 `ra`。它还期望 `sp`（栈指针）寄存器中有一个类型为 $rho$ 的“输入值”，并向 `ra` 处的返回代码提供一个“输出值” $tt("sp") : rho$。Karl Crary 注意到：
 + `f` 的类型表明，`sp` 的输出值与 `sp` 的输入值类型相同，都是 $rho$。但如果 `f` 真的对 $rho$ 是多态的，那么输出值实际上应当与输入值*相同*：没有其他方法构造类型为 $rho$ 的值。
-+ 要形式地证明这一点，标准的方法是为这个有类型汇编语言定义一个逻辑关系，并证明基本引理。但这个语言比 System F 大得多：可能有几十条汇编指令、不终止、可变状态等等。在 1998 年，还没有人为如此复杂的语言定义出一个（带步数索引的）逻辑关系。#footnote[为有类型汇编语言定义带步数索引的逻辑关系以证明参数性，是后来在“Semantic foundations for typed assembly languages”（Ahmed, Appel, Richards, Swadi, Tan and Wang, 2010）中完成的。]
++ 要形式地证明这一点，标准做法会是为这个有类型汇编语言定义一个逻辑关系，并证明基本引理。但这个语言比 System F 大得多：可能有几十条汇编指令、不终止、可变状态等等。在 1998 年，还没有人为如此复杂的语言定义出一个（带步数索引的）逻辑关系。#footnote[为有类型汇编语言定义带步数索引的逻辑关系以证明参数性，是后来在“Semantic foundations for typed assembly languages”（Ahmed, Appel, Richards, Swadi, Tan and Wang, 2010）中完成的。]
 
 Karl Crary 没有尝试为这个可怕的语言用逻辑关系证明参数性结果，而是提出了一个巧妙的技巧：在类型系统的语法中引入更多的类型，来表示某些有限的语义信息，然后只需把多态类型实例化为这些额外的类型，就能推出一些参数性结果。
 
@@ -50,7 +50,7 @@ Karl Crary 提议用*单例类型*（singleton type）扩展类型系统。单�
 
 #block(inset: (left: 2em))[
   $f space [tau] space v$ \
-  #h(3em) 在类型标注（它们不影响计算）的意义下，与以下项相同： \
+  #h(3em) 除类型标注（它们不影响计算）外，与以下项相同： \
   $f space [S(v : tau)] space v$ \
   #h(3em) 它具有类型 $S(v : tau)$，因此等价于 \
   $v$
@@ -60,7 +60,7 @@ Karl Crary 提议用*单例类型*（singleton type）扩展类型系统。单�
 
 == System F 与增广的 System F
 
-我们引入 System F 的通常规则，并扩展一个单例类型 $S(v : tau)$ 的引入形式。我们将_不带_类型标注地写 System F 的项——类型标注可以从定型推导中重建。
+我们引入 System F 的通常规则，并加上单例类型 $S(v : tau)$ 的引入形式。System F 的项将_不带_类型标注书写，类型标注可以从定型推导中重建。
 #grid(columns: 2, column-gutter: 2em,
   $
     "类型" quad & tau ::= alpha | tau_1 -> tau_2 | forall alpha. tau | S(v : tau) \
@@ -92,7 +92,7 @@ Karl Crary 提议用*单例类型*（singleton type）扩展类型系统。单�
 
 上面描述的类型系统是“带单例类型的 System F”：我们为单例类型 $S(v : tau)$ 加入了规则 #rule-name("Singleton")，它只能应用于值 $v$ 本身。注意 $v$ 可以是变量。
 
-我们将_承认_以下引理，它们的证明很繁琐。（一般地，本题中的引理和定理都是被承认的，你只需完成问题。）
+我们将_承认_以下引理，它们的证明很繁琐。（一般而言，本题中的引理和定理都直接承认，你只需完成各个问题。）
 
 *引理 2.1（归约中的值代换）*　若 $t rd u$，则 $t sub(x, v) rd u sub(x, v)$。
 
@@ -114,7 +114,7 @@ Karl Crary 提议用*单例类型*（singleton type）扩展类型系统。单�
 
 在这一（小）节中，我们证明一些关于形如 $emptyset tack v : tau$ 的推导，_即_针对闭值（没有自由变量）的定型推导的结果。
 
-Curry 风格表述的一个困难是，它们使得通过对定型推导做反演来推理变得更难。在 Church 风格的表述中，如果你看到一个形如 $emptyset tack v : tau_1 -> tau_2$ 的推导，那么你可以很容易地推出 $v$ 必定形如 $lambda x. u$——#rule-name("Lam") 是这个类型的闭值唯一适用的定型规则。但在 Curry 风格的系统中情况并非如此，推导的根_总是_可以是规则 #rule-name("Instance")。
+Curry 风格表述的一个难处是，对定型推导做反演来推理变得更难了。在 Church 风格的表述中，如果你看到一个形如 $emptyset tack v : tau_1 -> tau_2$ 的推导，那么你可以很容易地推出 $v$ 必定形如 $lambda x. u$——#rule-name("Lam") 是这个类型的闭值唯一适用的定型规则。但在 Curry 风格的系统中情况并非如此，推导的根_总是_可以是规则 #rule-name("Instance")。
 
 为了严格地推理形如 $emptyset tack v : tau$ 的推导，我们将引入一个_受限的_值判断 $Delta tr v : tau$，它不允许规则 #rule-name("Instance") 紧接在规则 #rule-name("Forall") 之下出现。
 #rules(
@@ -159,7 +159,7 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
   证明：若 $emptyset tack v : S(v' : tau)$，则 $v = v'$。
 
   #ppf[证明这个结果有两种稍有不同的方法。
-    + 我们可以使用引理问题 2（典范单例形式——受限版）。这需要一个（受限的）推导 $emptyset tr v : S(v' : tau)$，我们由假设通过问题 4（去除限制）得到它。
+    + 我们可以把问题 2（典范单例形式——受限版）当作引理使用。这需要一个（受限的）推导 $emptyset tr v : S(v' : tau)$，我们由假设通过问题 4（去除限制）得到它。
     + 我们可以借助推论 2.1.6（受限的反演）通过反演直接证明，这更接近于本文其余部分中这类结果的证明方式。形如 $emptyset tack v : S(v' : tau)$ 的判断的根上的规则不可能是 #rule-name("Var") 或 #rule-name("App")（它们不能用于闭值），不可能是 #rule-name("Lam") 或 #rule-name("Forall")（它们产生不相容的类型），由推论 2.1.6（受限的反演）也不可能是 #rule-name("Instance")，因此它必定是 #rule-name("Singleton")，结果是直接的。]
 ]
 
@@ -176,7 +176,7 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 
   证明：若 $emptyset tack f : forall alpha beta. alpha times beta -> beta times alpha$、$emptyset tack v_1 : tau_1$、$emptyset tack v_2 : tau_2$ 且 $f space (v_1, v_2) rds v'$，则 $v' = (v_2, v_1)$。
 
-  #ppf[我们首先指出积类型的一个典范性结果：若 $emptyset tack v : tau_1 times tau_2$，则 $v = v_1 times v_2$，其中 $v_1, v_2$ 满足 $emptyset tack v_1 : tau_1$ 和 $emptyset tack v_2 : tau_2$。
+  #ppf[我们首先指出积类型的一个典范性结果：若 $emptyset tack v : tau_1 times tau_2$，则 $v = v_1 times v_2$#footnote[译注　原文如此，应为 $v = (v_1, v_2)$。]，其中 $v_1, v_2$ 满足 $emptyset tack v_1 : tau_1$ 和 $emptyset tack v_2 : tau_2$。
 
     在类型 $alpha := S(v_1 : tau_1)$ 和 $beta := S(v_2 : tau_2)$ 上实例化 $f$，我们有 $emptyset tack f space (v_1, v_2) : S(v_2 : tau_2) times S(v_1 : tau_1)$。由积类型的典范性，$v'$ 必定形如 $(v'_2, v'_1)$，其中 $v'_2 : S(v_2 : tau_2)$ 且 $v'_1 : S(v_1 : tau_1)$。由问题 5（典范单例形式），我们有 $v'_1 = v_1$ 和 $v'_2 = v_2$，所以 $v' = (v_2, v_1)$。]
 ]
@@ -198,7 +198,7 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
     通过对值的定型推导做反演，证明是直接的：在空上下文中只能使用并类型的引入规则，所有其他的引入规则要么用于非值项、要么用于非闭项，要么产生不相容的类型。]
 ]
 
-为了检查你的命题是合理的，它必须使你能形式地证明以下结论。
+要检验你的命题是否合理：它必须能让你形式地证明下面的结论。
 
 #question(name: "布尔")[
   证明：若 $emptyset tack f : forall alpha. alpha -> alpha -> alpha$、$emptyset tack v_1 : tau$、$emptyset tack v_2 : tau$ 且 $f space v_1 space v_2 rds v'$，则 $v' = v_1$ 或 $v' = v_2$。
@@ -208,7 +208,7 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 
 === 结论
 
-就这些！在他的研究论文的其余部分，Karl Crary 接着应用同样的技术来证明关于他的有类型汇编语言的结果。我们不会让你在这里研究有类型汇编语言，而是把作业的其余部分用于这种方法在 System F 上的其他方面。
+就这些！在他的研究论文的其余部分，Karl Crary 接着应用同样的技术来证明关于他的有类型汇编语言的结果。我们不会让你在这里研究有类型汇编语言，而是用作业余下的部分，在 System F 上进一步探讨这种方法的其他方面。
 
 == 上下文中的自由定理
 
@@ -219,9 +219,9 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
   + 若 $v, v'$ 是闭值（没有自由的项变量或类型变量），则 $emptyset tack v eqv v'$ 等价于 $v = v'$。
   + 若我们有 $Gamma tack t : forall alpha. alpha -> alpha$、$Gamma tack v : tau$ 以及 $t space v rds v'$，则我们有 $Gamma tack t space v eqv v$。
 
-  #ppf[我们用 $gamma$ 表示从类型变量到闭类型、从值变量到闭值的代换。我们写 $gamma in sem(Gamma)$，如果 $gamma$ 是一个定义在 $Gamma$ 的类型和项变量上的代换，使得
+  #ppf[我们用 $gamma$ 表示从类型变量到闭类型、从值变量到闭值的代换。若 $gamma$ 是定义在 $Gamma$ 的类型变量和项变量上的代换，并且满足
     $ forall (x : tau) in Gamma, quad emptyset tack gamma(x) : tau[gamma] $
-    我们如下定义 $Gamma tack t eqv u$：
+    就记作 $gamma in sem(Gamma)$。我们如下定义 $Gamma tack t eqv u$：
     $ forall gamma in sem(Gamma), exists v_t v_u, quad t[gamma] rds v_t and u[gamma] rds v_u and v_t = v_u $
     我们检查预期的性质成立：
     + 若 $v, v'$ 是闭的，则对任意 $gamma in sem(emptyset)$，$v[gamma] = v$ 且 $v'[gamma] = v'$（$sem(emptyset)$ 中恰好有一个代换：空代换）。特别地，$v[gamma] = v'[gamma]$ 当且仅当 $v = v'$。
@@ -232,9 +232,9 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
 
 == 扩展正规化证明
 
-到目前为止，我们所有的参数性结果都带有一个形如 $t rds v'$ 的条件：我们只能证明关于那些我们_假定_会归约到值的项的事情。在 Karl Crary 的工作中，这个额外的条件是自然的，因为他想应用这项技术的现实系统（一种有类型汇编语言）*不*终止；在一个不终止的系统中，$f : forall alpha. alpha -> alpha$ 不一定是恒等函数，它也可能不终止，所以参数性定理更弱。
+到目前为止，我们所有的参数性结果都带有一个形如 $t rds v'$ 的条件：我们只能对_假定_会归约到值的项证明结论。在 Karl Crary 的工作中，这个额外的条件是自然的，因为他想应用这项技术的现实系统（一种有类型汇编语言）*不*终止；在一个不终止的系统中，$f : forall alpha. alpha -> alpha$ 不一定是恒等函数，它也可能不终止，所以参数性定理更弱。
 
-但我们知道 System F 是终止的，所以应当能够简单地陈述：若 $Gamma tack t : forall alpha. alpha -> alpha$ 且 $Gamma tack v : tau$，则 $Gamma tack t space v eqv v$。然而，我们已经不再_恰好_拥有 System F，我们加入了单例类型 $S(v : tau)$ 和并类型 $tau_1 or tau_2$。我们需要证明扩展后的系统仍然是正规化的。
+但我们知道 System F 是终止的，所以应当能够简单地陈述：若 $Gamma tack t : forall alpha. alpha -> alpha$ 且 $Gamma tack v : tau$，则 $Gamma tack t space v eqv v$。可惜我们手里的已经不_完全_是 System F 了：我们加入了单例类型 $S(v : tau)$ 和并类型 $tau_1 or tau_2$。我们需要证明扩展后的系统仍然是正规化的。
 
 === 通过擦除证明正规化
 
@@ -268,7 +268,8 @@ Curry 风格表述的一个困难是，它们使得通过对定型推导做反�
       er(rule($Gamma, alpha tack t : tau$, $Gamma tack t : forall alpha. tau$)), $:=$, rule($floor(Gamma), alpha tack t : floor(tau)$, $floor(Gamma) tack t : forall alpha. floor(tau)$),
       er(rule($Gamma tack t : forall alpha. tau$, $Gamma tack t : tau sub(alpha, tau')$)), $:=$, rule($floor(Gamma) tack t : forall alpha. floor(tau)$, $floor(Gamma) tack t : floor(tau) sub(alpha, floor(tau'))$),
       er(rule($Gamma tack v : tau$, $Gamma tack v : S(tau : v)$)), $:=$, $floor(Gamma) tack v : floor(tau)$,
-    ))]
+    ))
+    #footnote[译注　最后一行左侧的 $S(tau : v)$ 原文如此，应为 $S(v : tau)$。]]
 ]
 
 #question(name: "不带并类型的正规化")[
@@ -334,11 +335,11 @@ $
   ]
 ]
 
-#let tl(x) = $tilde(#x)$
+#let tl(x) = $overline(#x)$
 #let tg = math.sans("tt")
 #let ign = math.mono("ignore")
 #let tunit = math.mono("unit")
-#let dn = math.class("relation", sym.arrow.b)
+#let dn = math.class("relation", sym.arrow.b.dashed)
 
 #question(name: "带并类型的正规化")[
   _警告：_难题。
@@ -351,7 +352,7 @@ $
   #ppf[
     并类型的困难在于决定如何擦除 $tau_1 or tau_2$。例如，如果我们决定定义 $floor(tau_1 or tau_2) := floor(tau_1)$，那么擦除在由前提 $t : tau_1$ 引入 $t : tau_1 or tau_2$ 的定型推导中会工作良好，但当前提是 $t : tau_2$ 时，它会破坏良类型性。
 
-    我们转而把 $tau_1 or tau_2$ 擦除为一个单位类型，严格地说是 $forall alpha. alpha -> alpha$。有了这个翻译，当 $Gamma tack t : tau$ 成立时，并不再有 $floor(Gamma) tack t : floor(tau)$，因为 $t : tau_1 or tau_2$ 并不蕴涵 $t : forall alpha. alpha -> alpha$。我们必须把 $t$ 变换为一个稍有不同的项 $t'$，它满足 $floor(Gamma) tack t' : floor(tau)$。我们希望证明：若 $t$ 发散，则 $t'$ 发散——以便由 $t'$ 的正规化得到我们的正规化结果——所以我们定义 $t'$ 时必须小心。特别地，如果在 $t$ 中我们把子项 $u : tau_1 or tau_2$ 简单地替换为 $lambda x. x$（类型为 $floor(tau_1 or tau_2)$），那么这个翻译可能擦除不终止的子项 $u$，我们就无法证明发散性得以保持。
+    我们转而把 $tau_1 or tau_2$ 擦除为一个单位类型，严格地说是 $forall alpha. alpha -> alpha$。有了这个翻译，当 $Gamma tack t : tau$ 成立时，并不再有 $floor(Gamma) tack t : floor(tau)$，因为 $t : tau_1 or tau_2$ 并不蕴涵 $t : forall alpha. alpha -> alpha$。我们必须把 $t$ 变换为一个稍有不同的项 $t'$，它满足 $floor(Gamma) tack t' : floor(tau)$。我们希望证明：若 $t$ 发散，则 $t'$ 发散，从而由 $t'$ 的正规化得到我们的正规化结果。因此，定义 $t'$ 时必须小心。特别地，如果在 $t$ 中我们把子项 $u : tau_1 or tau_2$ 简单地替换为 $lambda x. x$（类型为 $floor(tau_1 or tau_2)$），那么这个翻译可能擦除不终止的子项 $u$，我们就无法证明发散性得以保持。
 
     *定义 $floor(tau_1 or tau_2)$*
 
@@ -383,12 +384,13 @@ $
     显然 $Gamma tack t dn tl(t) : tau$ 蕴涵 $Gamma tack t : tau$，并且很容易逐一检查它蕴涵 $floor(Gamma) tack tl(t) : floor(tau)$。后一蕴涵中最有意思的情形如下：
     #align(center, grid(columns: 3, column-gutter: 1em, row-gutter: 1em, align: horizon,
       rule($(x : tau) in Gamma$, $Gamma tack x dn x : tau$), $==>$, rule($(x : floor(tau)) in floor(Gamma)$, $floor(Gamma) tack x : floor(tau)$),
-      rule($Gamma tack v dn tl(u) : tau$, $Gamma tack v dn tl(u) : S(v : tau)$), $==>$, $Gamma tack tl(u) : tau$,
+      rule($Gamma tack v dn tl(u) : tau$, $Gamma tack v dn tl(u) : S(v : tau)$), $==>$, $floor(Gamma) tack tl(u) : floor(tau)$,
       rule($Gamma tack t dn tl(t) : tau_i$, $i in {1, 2}$, $Gamma tack t dn ign space tl(t) : tau_1 or tau_2$), $==>$, rule($floor(Gamma) tack tl(t) : floor(tau_i)$, $i in {1, 2}$, $floor(Gamma) tack ign space tl(t) : tunit = floor(tau_1 or tau_2)$),
     ))
+    #footnote[译注　原卷这三条蕴涵右侧的后两条写作 $Gamma tack dn tl(u) : tau$ 和 $floor(Gamma) tack dn tl(t) : floor(tau_i)$（旁注 $i in {1, 2}$ 的右括号误作方括号）、$floor(Gamma) tack dn ign space tl(t) : dots$，多了箭头，括号也不配对。这里删去多余的箭头、补齐括号，并按上下文把第二条写成 $floor(Gamma) tack tl(u) : floor(tau)$。]
     注意，在 #rule-name("Era-Singleton") 的情形中，值 $v$ 与一个项 $tl(u)$ 相关，而 $tl(u)$ _不一定_是值，因为翻译引入了 $ign$ 的应用。这不会破坏所需的性质，因为我们只需在类型 $floor(S(v : tau))$，即 $floor(tau)$ 上为 $tl(u)$ 定型，而不要求 $tl(u)$ 是值。不过，我们可以证明存在一个值 $tl(v)$，使得 $tl(u) rds tl(v)$。这通过对 $Gamma tack v dn tl(u)$ 的推导进行归纳来检查，唯一引入归约的情形是求和的情形：
     #rules(rule($Gamma tack v dn tl(u) : tau_i$, $i in {1, 2}$, $Gamma tack v dn ign space tl(u) : tau_1 or tau_2$))
-    由归纳假设，对某个值 $v$，我们有 $tl(u) rds tl(v)$，所以我们有 $ign space tl(u) rds ign space tl(v) rd tunit$。
+    由归纳假设，对某个值 $v$，我们有 $tl(u) rds tl(v)$，所以我们有 $ign space tl(u) rds ign space tl(v) rd tunit$。#footnote[译注　原文如此，最后一步的结果应为值 $tg$，而不是类型 $tunit$。]
 
     *证明正规化*
 
@@ -403,7 +405,8 @@ $
     推理与上面 #rule-name("Era-Forall") 的情形相同。
     #rules(rule($Gamma tack v dn tl(u) : tau$, $Gamma tack v dn tl(u) : S(v : tau)$))
     这种情形不可能出现在推导的开头，因为我们的假设 $t_0 rd t_1$ 要求一个可归约的项，而 $v$ 不可归约。
-    #rules(rule($Gamma tack t_0 dn tl(t)'_0 : tau_i$, $i in {1, 2}$, $Gamma tack t_0 dn ign space tl(t)'_0 : tau_1 or tau_2$))
+    #rules(rule($Gamma tack t_0 dn tl(t)'_0 : tau_i$, $i in {1, 2}$, $Gamma tack t_0 dn ign space tl(t)' : tau_1 or tau_2$))
+    #footnote[译注　原文如此。结论中的 $tl(t)'$ 应为 $tl(t)'_0$；下一句中的 $Gamma tack t_1 dn tl(t)_1 : tau_i$ 应为 $Gamma tack t_1 dn tl(t)'_1 : tau_i$。]
     由归纳假设，我们有满足 $tl(t)'_0 rd tl(t)'_1$ 的 $tl(t)'_1$，以及 $Gamma tack t_1 dn tl(t)_1 : tau_i$。我们有 $tl(t)_0 = ign space tl(t)'_0$，可以定义 $tl(t)_1 := ign space tl(t)'_1$，它满足 $tl(t)_0 rd tl(t)_1$，并且应用 #rule-name("Era-Union") 还有 $Gamma tack t_1 dn tl(t)_1 : tau_1 or tau_2$，即得结论。
 
     *首部归约*
