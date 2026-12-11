@@ -8,7 +8,7 @@
 #let _ch11p1_reg(s) = text(font: "DejaVu Sans Mono", size: 7.8pt)[r#sub(s)]
 #let _ch11p1_rarp = _ch11p1_reg([#emph[arp]])
 
-// 图 11.1(b)：a ← b - 2 × c 的底层 AST（PDF p.611 / 原书 p.585）。
+// 图 11.1(b)：a ← b - 2 × c 的低层 AST（PDF p.611 / 原书 p.585）。
 #let ch11-p1-fig-11-1-b = diagram(212, 182, width: 92%, {
   let leaf(x, y, tag, val) = {
     label(x, y, _ch11p1_sm(tag))
@@ -100,7 +100,7 @@
     }
   }
 
-  // 左上：四元式表格
+  // 左上：四元组表格
   at(14, 78, {
     set text(size: 8.0pt)
     table(
@@ -627,7 +627,7 @@
   label(134, 52, _ch11p2_zh[叶节点])
 })
 
-// 图 11.10(a)：a ← b - 2 × c 的底层 AST（带后序编号，PDF p.632 / 原书 p.606）。
+// 图 11.10(a)：a ← b - 2 × c 的低层 AST（带后序编号，PDF p.632 / 原书 p.606）。
 #let ch11-p2-fig-11-10-a = diagram(220, 186, width: 96%, {
   let leaf(x, y, tag, val) = {
     label(x, y, _ch11p2_sm(tag))

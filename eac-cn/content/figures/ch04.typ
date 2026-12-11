@@ -515,7 +515,7 @@
   arrow((76, 45), (91, 61), pen: 0.6pt, size: 3.6)
 })
 
-// 4.6.1 节边注图（PDF p. 219 / 原书 p. 193）：数组引用 a[i,j] 的源码级树
+// 4.6.1 节边注图（PDF p. 219 / 原书 p. 193）：数组引用 a[i,j] 的源级树
 #let ch04-p2-mfig-p219-tree = diagram(144, 58, width: 58%, {
   let tm(s) = text(font: "DejaVu Sans Mono", size: 8.4pt, s)
   label(72, 12, tm("subscript"))
