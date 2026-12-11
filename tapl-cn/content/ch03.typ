@@ -134,20 +134,20 @@ $ & italic("depth")("true") &&= 1 \
   & italic("depth")("succ" t_1) &&= italic("depth")(t_1) + 1 \
   & italic("depth")("pred" t_1) &&= italic("depth")(t_1) + 1 \
   & italic("depth")("iszero" t_1) &&= italic("depth")(t_1) + 1 \
-  & italic("depth")("if" t_1 "then" t_2 "else" t_3) &&= max("depth"(t_1), italic("depth")(t_2), italic("depth")(t_3)) + 1 $
+  & italic("depth")("if" t_1 "then" t_2 "else" t_3) &&= max(italic("depth")(t_1), italic("depth")(t_2), italic("depth")(t_3)) + 1 $
 等价地，按定义 3.2.3，$italic("depth")(t)$ 是使 $t in S_i$ 的最小 $i$。□
 
 关于项中常量个数与其大小之间的关系，有一个简单事实，下面给出它的归纳证明。（这一性质本身自然一目了然；值得留意的是归纳证明的形式，往后还会屡次见到。）
 
-*3.3.3　引理*　项 $t$ 中不同常量的个数不超过 $t$ 的大小，即 $abs("Consts"(t)) <= italic("size")(t)$。□
+*3.3.3　引理*　项 $t$ 中不同常量的个数不超过 $t$ 的大小，即 $abs(italic("Consts")(t)) <= italic("size")(t)$。□
 
 *证明*　对 $t$ 的深度作归纳。假定深度严格小于 $t$ 的所有项都满足欲证性质，须证 $t$ 本身也满足该性质。分三种情形讨论：
 
-- $t$ 是常量。直接可得 $abs("Consts"(t))=abs(\{t\})=1=italic("size")(t)$。
-- $t="succ" t_1$、$"pred" t_1$ 或 $"iszero" t_1$。由归纳假设，$abs("Consts"(t_1))<=italic("size")(t_1)$。于是 $abs("Consts"(t))=abs("Consts"(t_1))<=italic("size")(t_1)<italic("size")(t)$。
-- $t="if" t_1 "then" t_2 "else" t_3$。由归纳假设，对 $i=1,2,3$ 有 $abs("Consts"(t_i))<=italic("size")(t_i)$。于是
-  $ abs("Consts"(t)) &= abs("Consts"(t_1) union italic("Consts")(t_2) union italic("Consts")(t_3)) \
-  &<= abs("Consts"(t_1))+abs("Consts"(t_2))+abs("Consts"(t_3)) \
+- $t$ 是常量。直接可得 $abs(italic("Consts")(t))=abs(\{t\})=1=italic("size")(t)$。
+- $t="succ" t_1$、$"pred" t_1$ 或 $"iszero" t_1$。由归纳假设，$abs(italic("Consts")(t_1))<=italic("size")(t_1)$。于是 $abs(italic("Consts")(t))=abs(italic("Consts")(t_1))<=italic("size")(t_1)<italic("size")(t)$。
+- $t="if" t_1 "then" t_2 "else" t_3$。由归纳假设，对 $i=1,2,3$ 有 $abs(italic("Consts")(t_i))<=italic("size")(t_i)$。于是
+  $ abs(italic("Consts")(t)) &= abs(italic("Consts")(t_1) union italic("Consts")(t_2) union italic("Consts")(t_3)) \
+  &<= abs(italic("Consts")(t_1))+abs(italic("Consts")(t_2))+abs(italic("Consts")(t_3)) \
   &<= italic("size")(t_1)+italic("size")(t_2)+italic("size")(t_3) \
   &< italic("size")(t)。 $ □
 
@@ -246,7 +246,7 @@ if true then true else (if false then false else false) → true
 
 *3.5.3　定义*　*单步求值关系* $-->$ 是项上满足图 3-1 中三条规则的最小二元关系。当有序对 $(t,t')$ 属于求值关系时，我们说“求值陈述（或判断）$t --> t'$ 是可推导的”。□
 
-这里“最小”二字的效力在于：陈述 $t --> t'$ 可推导，当且仅当它得到规则的支持——它要么是公理 E-IfTrue 或 E-IfFalse 的实例，要么是规则 E-If 某个前提可推导的实例的结论。要证实给定陈述可推导，可以给出一棵*推导树*，其叶节点标以 E-IfTrue 或 E-IfFalse 的实例，内部节点标以 E-If 的实例。例如，为免超出页面宽度，缩写如下：
+这里“最小”二字的效力在于：陈述 $t --> t'$ 可推导，当且仅当它得到规则的支持——它要么是公理 E-IfTrue 或 E-IfFalse 的实例，要么是规则 E-If 某个实例的结论，而该实例的前提可推导。要证实给定陈述可推导，可以给出一棵*推导树*，其叶节点标以 E-IfTrue 或 E-IfFalse 的实例，内部节点标以 E-If 的实例。例如，为免超出页面宽度，缩写如下：
 ```
 s ≝ if true then false else false
 t ≝ if s then true else true
@@ -372,9 +372,9 @@ $ #added[$display(frac(t_1 --> t'_1, "iszero" t_1 --> "iszero" t'_1))$] quad ("E
 
 *3.5.14　习题〔★★〕*　证明定理 3.5.4 对算术表达式的求值关系也成立，即若 $t --> t'$ 且 $t --> t''$，则 $t'=t''$。□
 
-形式化语言的操作语义，迫使我们明确规定所有项的行为，包括眼下 `pred 0` 和 `succ false` 这样的项。按图 3-2 的规则，`0` 的前驱定义为 `0`；而 `false` 的后继则未定义能求值为任何项（即它是正规形）。我们称这样的项*卡住了*。
+形式化语言的操作语义，迫使我们明确规定所有项的行为，包括眼下 `pred 0` 和 `succ false` 这样的项。按图 3-2 的规则，`0` 的前驱定义为 `0`；而 `false` 的后继，规则没有规定它求值为任何项（即它是正规形）。我们称这样的项*卡住了*。
 
-*3.5.15　定义*　若一个项处于正规形却不是值，就称它*卡住了*（stuck）。□
+*3.5.15　定义*　若一个闭项处于正规形却不是值，就称它*卡住了*（stuck）。□
 
 “卡住”这一概念为我们的简单抽象机提供了一种简洁的运行时错误刻画。直观而言，它刻画了程序陷入某种“无意义状态”、致使操作语义不知所措的情形。在更具体的语言实现中，这些状态可能对应各式机器故障，如段错误、执行非法指令等；此处我们将所有这类不良行为统统归并为单一概念——“卡住状态”。
 

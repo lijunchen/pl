@@ -92,7 +92,7 @@ ResetCounter =
 
 == 32.3　有界量化 <tapl-32-3>
 
-当然，第 26 章引入有界量化的动机，恰恰正是 subsumption 导致的这类信息损失。不过，单靠有界量化本身还不够——要想用它来解决眼前的问题，还必须辅以额外的机制。
+当然，第 26 章引入有界量化的动机，恰恰是 subsumption 导致的这类信息损失。不过，单靠有界量化本身还不够——要想用它来解决眼前的问题，还必须辅以额外的机制。
 
 要看清缘由，注意到用有界量化细化 `sendinc` 类型的直观写法是 `∀C<:Counter. C→C`。只要手头有这一类型的 `sendinc`，就能把 `addthree` 改写为
 
@@ -284,7 +284,7 @@ ResetCounter = Object ResetCounterM;
 f = λX<:{a:Nat}. λr:X. r←a = succ(r.a);
 ```
 
-不过这里必须小心。更新算子的一条朴素定型规则如下：
+不过这里要稍加小心。更新算子的一条朴素定型规则如下：
 
 $ frac(Gamma tack r : R quad Gamma tack R "<:" {l_j : T_j} quad Gamma tack t : T_j, Gamma tack r <- l_j=t : R) $
 
@@ -491,7 +491,7 @@ instrCounterClass =
 
 == 32.10　注记 <tapl-32-10>
 
-有类型 λ 演算中首个“纯函数式”的对象解释基于递归定义的记录，由 Cardelli（1984）引入，并由 Kamin 和 Reddy（Reddy，1988；Kamin 和 Reddy，1994）、Cook 和 Palsberg（1989）以及 Mitchell（1990a）以多种变体深入研究。这一模型的无类型形式相当有效地用于刻画无类型面向对象语言的指称语义；其有类型形式虽能编码个别的面向对象示例，但在为有类型面向对象语言提供统一解释时却遭遇困难。这一方向上最成功的尝试来自 Cook 及其合作者（Cook、Hill 和 Canning，1990；Canning、Cook、Hill 和 Olthoff，1989a；Canning、Cook、Hill、Olthoff 和 Mitchell，1989b）。
+有类型 λ 演算中首个“纯函数式”的对象解释基于递归定义的记录，由 Cardelli（1984）引入，并由 Kamin 和 Reddy（Reddy，1988；Kamin 和 Reddy，1994）、Cook 和 Palsberg（1989）以及 Mitchell（1990a）以多种变体加以研究。这一模型的无类型形式相当有效地用于刻画无类型面向对象语言的指称语义；其有类型形式虽能编码个别的面向对象示例，但在为有类型面向对象语言提供统一解释时却遭遇困难。这一方向上最成功的尝试来自 Cook 及其合作者（Cook、Hill 和 Canning，1990；Canning、Cook、Hill 和 Olthoff，1989a；Canning、Cook、Hill、Olthoff 和 Mitchell，1989b）。
 
 Pierce 和 Turner（1994）引入了一种编码，所依赖的类型系统只用存在类型，无需递归类型。由此，Hofmann 和 Pierce（1995b）首次在函数式演算中为对象给出了统一的、类型驱动的解释。在同一次会议上，Bruce（1994）发表了关于一门函数式面向对象语言语义的论文。该语义最初以直接映射到 $F^omega_(<:)$ 指称模型的形式给出，近来又被重新表述为同时依赖存在类型与递归类型的对象编码。与此同时，鉴于在 λ 演算中编码对象困难重重，Abadi 和 Cardelli（1996）引入了以对象为原语的演算。然而后来 Abadi、Cardelli 和 Viswanathan（1996）却发现，用有界存在类型与递归类型可以忠实编码该对象演算。相关进展的综述见 Bruce 等（1999）以及 Abadi 和 Cardelli（1996）。
 

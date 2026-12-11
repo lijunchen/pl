@@ -54,7 +54,7 @@
 
 *minimal typing*（本书译作*最小定型*；又作最小类型指派）。只要声明式规则能为某项指派类型，算法就能为其算出一个类型 $S$，使得对声明式规则可赋予该项的每个类型 $T$ 均有 $S "<:" T$。见 #link(<tapl-16-2>)[§16.2]、#link(<tapl-28-2>)[§28.2]。
 
-*join / meet*（并、上确界／交、下确界）。在子类型预序中，$S$ 与 $T$ 的 join 是二者的最小公共超类型，meet 是最大公共子类型；*bounded meet*（有界交）则指只要两类型存在共同下界，便一定存在 meet。对两个记录类型求 join 时，只有双方共有的字段才可能出现在结果中。见 #link(<tapl-2-2>)[§2.2]、#link(<tapl-16-3>)[§16.3]、#link(<tapl-28-6>)[§28.6]。
+*join / meet*（并、上确界／交、下确界）。在子类型预序中，$S$ 与 $T$ 的 join 是二者的最小公共超类型，meet 是最大公共子类型；子类型关系具有 *bounded meet*（有界交），是指只要两个类型存在公共下界，就一定存在 meet。对两个记录类型求 join 时，只有双方共有的字段才可能出现在结果中。见 #link(<tapl-2-2>)[§2.2]、#link(<tapl-16-3>)[§16.3]、#link(<tapl-28-6>)[§28.6]。
 
 *equi-recursive / iso-recursive*（本书译作*等价递归／同构递归*；又作等递归、等同递归／同构式递归）。前者将递归类型与其一步展开视为定义上相等的类型；后者则将二者视为不同但同构的类型，以一对互逆操作在其间转换，在本书演算中写作 `fold` 与 `unfold`。见 #link(<tapl-20-2>)[§20.2]。
 
@@ -88,7 +88,7 @@
 
 *type exposure / promotion*（类型显露、类型暴露／提升）。为了找出给定类型的最小非变量超类型，type exposure 沿上下文中的上界逐步查找；将类型变量换作其上界的一步称为 promotion。例如，在上下文 $Y "<:" "Nat" arrow "Nat", X "<:" Y$ 下，对 $X$ 作 type exposure 得到 $"Nat" arrow "Nat"$。见 #link(<tapl-28-1>)[§28.1]、#link(<tapl-31-3>)[§31.3]。（另注：习题 23.6.3 中 System F 的 *exposed* 项本书译作*显露项*，指最外层既非类型抽象也非类型应用的项，与此处 $F_(<:)$ 的 type exposure 并非同一概念，见 #link(<tapl-23-6>)[§23.6]。）
 
-*kind / kinding*（种、种类／种判断、种类指派）。kind 对类型表达式进行分类。例如，`Nat` 具有 kind `*`，而把元素类型映为列表类型的算子具有 kind `*⇒*`；`*⇒*` 是一个 *arrow kind*（箭头种）。正文还提及 *higher-order kind*（高阶种，§29.1、§31.1 亦称更高阶 kind），§29.1 并列举了 *record kind*（记录种）、*row kind*（行种）、*power kind*（幂种，又作幂类型）、*singleton kind*（单例种）和 *dependent kind*（依赖种）。kinding 判断写作 $Gamma tack.r T "::" K$，意为在上下文 $Gamma$ 中，类型表达式 $T$ 具有 kind $K$。见 #link(<tapl-29-1>)[§29.1]、#link(<tapl-29-2>)[§29.2]、#link(<tapl-31-1>)[§31.1]。
+*kind / kinding*（种、种类／种判断、种类指派）。kind 对类型表达式进行分类。例如，`Nat` 具有 kind `*`，而把元素类型映为列表类型的算子具有 kind `*⇒*`；`*⇒*` 是一个 *arrow kind*（箭头种）。正文还提及 *higher kind*（高阶种；§29.1、§31.1 作“更高阶 kind”），§29.1 并列举了 *record kind*（记录种）、*row kind*（行种）、*power kind*（幂种，又作幂类型）、*singleton kind*（单例种）和 *dependent kind*（依赖种）。kinding 判断写作 $Gamma tack.r T "::" K$，意为在上下文 $Gamma$ 中，类型表达式 $T$ 具有 kind $K$。见 #link(<tapl-29-1>)[§29.1]、#link(<tapl-29-2>)[§29.2]、#link(<tapl-31-1>)[§31.1]。
 
 *proper type*（真类型、普通类型）。kind 为 `*`、直接用来对项分类的类型表达式。例如，`Nat→Nat` 对自然数上的函数分类，而将类型映到类型的算子则具有 arrow kind。见 #link(<tapl-29-1>)[§29.1]。
 

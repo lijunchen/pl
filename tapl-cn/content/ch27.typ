@@ -101,7 +101,7 @@ setCounterClass =
 ▶ setCounterClass : ∀R<:CounterRep. (Source (R→SetCounter)) → R → SetCounter
 ```
 
-这一改动使 `setCounterClass` 对传入的 `self` 参数不再那么挑剔。打个拟人的比方，旧版 `setCounterClass` 对环境说的是：“请给我一个接受 `CounterRep` 参数的 `self`，我将用它构造一张同样期望 `CounterRep` 参数的方法表。”而新版则说：“请告诉我正在构造的对象的表示类型 `R`；这个类型至少要有 `x` 字段，因为我要用到它。再给我一个指向 `self` 的引用，使它接受 `R` 参数并返回一张至少包含 `SetCounter` 接口各方法的方法表，我便会构造并返回另一张同样接受 `R` 参数的方法表。”
+这一改动使 `setCounterClass` 对传入的 `self` 参数要求稍宽松一些。打个拟人的比方，旧版 `setCounterClass` 对环境说的是：“请给我一个接受 `CounterRep` 参数的 `self`，我将用它构造一张同样期望 `CounterRep` 参数的方法表。”而新版则说：“请告诉我正在构造的对象的表示类型 `R`；这个类型至少要有 `x` 字段，因为我要用到它。再给我一个指向 `self` 的引用，使它接受 `R` 参数并返回一张至少包含 `SetCounter` 接口各方法的方法表，我便会构造并返回另一张同样接受 `R` 参数的方法表。”
 
 在定义子类 `instrCounterClass` 时，这一改动的效果最为明显。
 
