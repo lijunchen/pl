@@ -10,4 +10,4 @@ Oleg Kiselyov 多年来在个人网站 #link("https://okmij.org/ftp/")[okmij.org
 
 各篇译自 okmij.org 上的网页版本，篇首注明了原文出处和作者最后更新的日期。原文中的代码照录，只把注释译为中文；指向作者网站其他页面和附带代码的链接都保留原网址。参考文献条目保持原文，作者所加的说明译为中文。
 
-术语译名见书末的“翻译术语表”，与《类型与程序设计语言》（TAPL）、MPRI 讲义和《用 continuation 编译》的译稿共用一套译名；continuation、handler、tagless-final 等尚无通行译名的术语保留英文。
+术语译名见书末的“翻译术语表”，与《类型与程序设计语言》（TAPL）、《类型与程序设计语言高级专题》（ATAPL）、MPRI 讲义、《用 continuation 编译》、《编译器设计》和《基于 SSA 的编译器设计》的译稿共用一套译名；continuation、handler、tagless-final 等尚无通行译名的术语保留英文。
