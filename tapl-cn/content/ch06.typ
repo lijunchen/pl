@@ -81,7 +81,7 @@ $ & scripts(class("normal", ↑))_c^d (k) &&= cases(k & quad "若" space k < c, 
 + $scripts(class("normal", ↑))^2 (lambda . lambda . space 1 space (0 space 2))$ 等于什么？
 + $scripts(class("normal", ↑))^2 (lambda . space 0 space 1 space (lambda . space 0 space 1 space 2))$ 等于什么？□
 
-*6.2.3　习题〔★★，↛〕*　证明：设 $n >= 0$ 且 $d$ 为任意整数。若 $t$ 是 $n$ 项，且当 $d < 0$ 时 $t$ 中所有自由变量的索引都至少为 $|d|$，则 $scripts(class("normal", ↑))_c^d (t)$ 是 $max(n+d, 0)$ 项。□
+*6.2.3　习题〔★★，↛〕*　证明：设 $n >= 0$ 且 $d$ 为任意整数。若 $t$ 是 $n$ 项，且当 $d < 0$ 时 $t$ 中所有自由变量的索引都至少为 $|d|$，则 $scripts(class("normal", ↑))_c^d (t)$ 是 $max(n+d, 0)$ 项。#footnote[译注：题面按作者勘误改写。但 $c > 0$ 时这一陈述不成立：取 $t = 1$（是 2 项），$c = 2$，$d = -1$，$t$ 的自由变量索引 $1 >= |d|$，而 $scripts(class("normal", ↑))_2^(-1) (1) = 1$ 不是 1 项。$c = 0$ 时陈述成立。]□
 
 现在可以定义代换算子 $[j ↦ s]t$ 了。使用代换时，我们通常只关心代换上下文中的最后一个变量（即 $j = 0$），因为定义 β 归约需要的正是这种情形。然而，若要在恰好是 λ 抽象的项中代换变量 0，就必须能在其体中代换编号为 1 的变量。因此，代换的定义必须适用于任意变量。
 

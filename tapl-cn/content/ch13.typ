@@ -424,7 +424,7 @@ $ #added[$display(frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamm
 
 *证明*　由 $Gamma bar.v Sigma tack.r mu$ 的定义即得。□
 
-最后，还需要一条关于存储定型的弱化引理：若用新位置扩展存储定型，扩展后的存储定型仍能为原先所有可定型的项指派相同的类型。
+最后，还需要一条关于存储定型的弱化引理：若用新位置扩展存储定型，扩展后的存储定型仍能为原先所有可定型的项指派相同的类型。#footnote[译注：原书说的是“关于存储的弱化引理”和“用新位置扩展存储”；而下面的引理 13.5.6 讲的是存储定型 $Sigma$，故译文按引理改写。]
 
 *13.5.6　引理*　若 $Gamma bar.v Sigma tack.r t : T$ 且 $Sigma' supset.eq Sigma$，则 $Gamma bar.v Sigma' tack.r t : T$。□
 
