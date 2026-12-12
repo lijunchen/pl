@@ -1136,7 +1136,7 @@ FOLLOW 集让语法分析器能够做出这个判断。如果前瞻符号 $l in 
   [#it[Factor]], [], [], [], [], [], [9], [], [10], [11],
 )))
 
-#margin-term([语法分析器生成器（Parser generator）], [一种根据规约（通常是类似 BNF 的文法）来构建语法分析器的工具。])
+#margin-term([语法分析器生成器（Parser generator）], [一种根据规格说明（通常是类似 BNF 的文法）来构建语法分析器的工具。])
 
 有了 START 集，就可以为无回溯文法自动生成自顶向下语法分析器。为此，我们构建一种称为#it[语法分析器生成器];（parser generator）的工具，由它构造 FIRST、FOLLOW 和 START 集，再用 START 集构建自顶向下语法分析器。
 
