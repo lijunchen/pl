@@ -326,7 +326,7 @@ $ {{(ell = V_ell)^(ell in L)} sans("with") m = V} --> {(ell = V_ell)^(ell in L, 
 
   _情形：$delta$ 规则的主体归约。若 $Gamma tack M : tau$ 且 $M rds M'$，则 $Gamma tack M' : tau$。_
 
-  _证明。_设 $Gamma tack M : tau$ #h(0.3em) $bold((3))$ 且 $M attach(-->, br: delta_(L.m)) M'$ #h(0.3em) $bold((4))$。即 $M$ 必定形如 $proj_m^L space (tau_ell)^(ell in L) space (make^L space (sigma_ell)^(ell in L) space (V_ell)^(ell in L))$，其中 $m in L$。对 (3) 两次应用定型反演 (1)，对每个 $ell in L$ 我们有 $Gamma tack V_ell : tau_ell$，并且 $tau$ 等于 $tau_m$。特别地，我们有 $Gamma tack V_m : tau$，正如所期望的。
+  _证明。_设 $Gamma tack M : tau$ #h(0.3em) $bold((3))$ 且 $M attach(-->, br: delta_(L.m)) M'$ #h(0.3em) $bold((4))$。即 $M$ 必定形如 $proj_m^L space (tau_ell)^(ell in L) space (make^L space (sigma_ell)^(ell in L) space (V_ell)^(ell in L))$，其中 $m in L$。对 (3) 两次应用定型反演 (1)，对每个 $ell in L$ 我们有 $Gamma tack V_ell : tau_ell$，并且 $tau$ 等于 $tau_m$。特别地，我们有 $Gamma tack V_m : tau$#footnote[译注　原卷误作 $Gamma tack V_m :: tau$。]，正如所期望的。
 
   _情形：常量的进展性。对任意形如 $proj_m^L space (tau_ell)^(ell in L) space V$ 的 $M$，若 $tack M : tau'$，则对某个 $M'$ 有 $M rds M'$。_
 

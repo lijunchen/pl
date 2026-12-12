@@ -143,7 +143,7 @@ $
   ]
 ]
 
-回顾一下，配备了二元运算 $mo : M -> M -> M$ 和零元运算 $epsilon.alt : M$ 的类型 $M$，如果满足以下性质，就是一个*幺半群*（monoid）：
+回顾一下，配备了二元运算 $mo : M -> M -> M$ 和零元运算 $epsilon.alt : M$#footnote[译注　原卷误作“一元运算”（unary operation）。] 的类型 $M$，如果满足以下性质，就是一个*幺半群*（monoid）：
 
 #rule-name("Left-Identity")：对所有 $m : M$，我们有 $epsilon.alt mo m = m$。
 
