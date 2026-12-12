@@ -49,7 +49,7 @@
 ]
 
 #pagebreak()
-#text(size: 0.9em)[目录列出本中文版页码。正文中引用的页码和书末索引沿用英文原书的印刷页码。术语译名见附录 E“翻译术语表”，与 TAPL 和 MPRI 讲义译稿共用；continuation 等尚无通行译名的术语保留英文。]
+#text(size: 0.9em)[目录列出本中文版页码。原书正文中引用页码之处，本书一律改为相应的章节号；书末索引沿用英文原书的印刷页码。术语译名见附录 E“翻译术语表”，与 TAPL 和 MPRI 讲义译稿共用；continuation 等尚无通行译名的术语保留英文。]
 
 #outline(title: [目录], depth: 3, indent: auto)
 

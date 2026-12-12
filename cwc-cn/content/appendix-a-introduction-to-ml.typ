@@ -324,7 +324,7 @@ type 'b predicate = 'b -> bool
 
 == A.4　一些例子
 
-为说明 ML 的用法，下面讲解本书其他章节中的几个例子。先看第 83 页的 #tt("countzeros"); 程序：
+为说明 ML 的用法，下面讲解本书其他章节中的几个例子。先看第 7 章开头的 #tt("countzeros"); 程序：
 
 ```sml
 fun count p = let fun f (a::r) = if p a then 1+f(r) else f r
@@ -354,7 +354,7 @@ count:  ('a -> bool) -> 'a list -> int
 
 函数 #tt("countzeros"); 统计整数列表中零的个数，做法是把 #tt("count"); 应用于适当的谓词。当然，#tt("count"); 要真正执行，还得再有一个实参（列表）；所以 #tt("countzeros"); 在应用于整数列表之前，并不会做多少事。
 
-再看第 27 页的 #tt("eq"); 函数。为简洁起见，下面略去了若干分支：
+再看第 3 章的 #tt("eq"); 函数。为简洁起见，下面略去了若干分支：
 
 ```sml
 fun eq(RECORD(a,i),RECORD(b,j)) =
@@ -369,7 +369,7 @@ and eqlist(a::al, b::bl) = eq(a,b) andalso eqlist(al,bl)
   | eqlist(nil, nil) = true
 ```
 
-用 #tt("fun"); … #tt("and"); 的语法可以定义两个相互递归的函数 #tt("eq"); 和 #tt("eqlist");。函数 #tt("eq"); 给出一对 #tt("dvalue"); 实参（见第 24 页）之间指针相等性的语义，#tt("eqlist"); 则在一对 #tt("dvalue list"); 上模拟指针相等性。
+用 #tt("fun"); … #tt("and"); 的语法可以定义两个相互递归的函数 #tt("eq"); 和 #tt("eqlist");。函数 #tt("eq"); 给出一对 #tt("dvalue"); 实参（见第 3 章）之间指针相等性的语义，#tt("eqlist"); 则在一对 #tt("dvalue list"); 上模拟指针相等性。
 
 将 #tt("eq"); 的两个实参记为 #tt("x"); 和 #tt("y");。若二者都是 #tt("RECORD");，其字段列表分别绑定到 #tt("a"); 和 #tt("b");，偏移量分别绑定到 #tt("i"); 和 #tt("j");。接着调用函数 #tt("arbitrarily");，向它传入两个实参。第一个实参使用关键字 #tt("andalso"); 对布尔表达式作短路求值，等价于：
 
@@ -377,7 +377,7 @@ and eqlist(a::al, b::bl) = eq(a,b) andalso eqlist(al,bl)
 if i=j then eqlist(a,b) else false
 ```
 
-第二个实参就是 #tt("false");。#tt("arbitrarily"); 不过是从两个实参中任取一个返回（见第 24 页#footnote[译注　原书作“第 3 页”，应为第 3 章；#tt("arbitrarily"); 的说明在第 24 页。]）。
+第二个实参就是 #tt("false");。#tt("arbitrarily"); 不过是从两个实参中任取一个返回（见第 3 章#footnote[译注　原书作“第 3 页”，应为第 3 章。]）。
 
 因此，比较记录是否相等时，如果 #tt("i=j");，就会调用 #tt("eqlist");；它又可能递归调用 #tt("eq");。
 
