@@ -62,7 +62,7 @@ $f space (+.) space 1.0$，再将它填入展开后的程序上下文。elaborat
 
 在本章余下部分，我们介绍一个名为 #sf[Mini Haskell] 的小语言，它刻画了 #sf[Haskell] 类型类的本质；最后还讨论_隐式参数_：用它也可以在程序设计语言中引入动态重载，这种方式结构性较弱，但更简单。
 
-== Mini Haskell
+== #sf[Mini Haskell]
 
 #sf[Mini Haskell]（简称 #sf[MH]）是 #sf[Haskell] 的简化，避开了类型类的大部分困难，但保留了其本质：只有单参数类型类，并且没有重叠的实例定义。它在表达力和简单性上接近 Odersky et al. 的 _A second look at overloading_，但风格上更接近 #sf[Haskell]；而且只要取消这些限制，就可以轻松推广，无须改变框架。
 
@@ -373,7 +373,7 @@ $
   rule(name: "D-Var", $Gamma tack z : italic("Ord") space alpha$),
   $Gamma tack u_(E q)^(O r d) space alpha space z : italic("Eq") space alpha$))
 
-== Mini-Haskell 的类型推断
+== #sf[Mini Haskell] 的类型推断
 
 我们对 #sf[Mini Haskell] 的表述是显式类型的。我们的类型系统仍与 #sf[ML] 类似，类型方案不是一等公民，因此可以省略一部分类型信息。但能省略多少？类声明既定义了字典的结构（一个记录类型定义及其访问函数），又定义了重载符号的类型方案。推断类型方案超出了 ML 式类型推断的能力，所以类声明必须保持显式。实例定义会转换为递归的多态定义，在 #sf[ML] 中这需要类型方案标注，所以实例定义也必须保持显式。幸运的是，其余的核心语言表达式，即实例定义的体和程序最后的表达式，都可以是隐式类型的。
 
@@ -517,7 +517,7 @@ let twice = lam(x : Int) x Int.(+) x in twice (twice 1)
 
 事实上，除了前面的限制，只要再禁止按返回类型重载，就足以保证所有良类型程序都是相干的。此外，这时还可以直接为无类型程序给出语义（当然与通过 elaboration 得到的语义一致）。许多有趣的重载例子实际上都属于这个受限子集。然而，人们发现按返回类型重载在一些场合也很有用；#sf[Haskell] 就允许这样做，并用默认规则来消除歧义。这在 #sf[Haskell] 社区中仍是一个有争议的设计选择。
 
-== Mini-Haskell 的变体 <gloss-concretization>
+== #sf[Mini Haskell] 的变体 <gloss-concretization>
 
 #[*改变字典的表示*] 调用类 #sf[K] 的重载方法 $u$，会展开为应用 $u space q$，即把 $u$ 应用于类 #sf[K] 的字典表达式 $q$。函数 $u$ 和字典的表示都在类 #sf[K] 的 elaboration 中定义，调用处不需要知道。这为字典的表示留下了一定的灵活性。例如，我们用记录来表示字典，其实用元组也足够了。
 

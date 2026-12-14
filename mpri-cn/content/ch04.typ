@@ -820,7 +820,7 @@ $
 $
 因此，主体归约证明中的上下文情形不再成立。
 
-要为 $Lambda alpha. ell$ 定型，需要形如 $ell : tau$ 的存储定型 $Sigma$，以及如下形式的推导（按第 4.5.2 节给出的规则 #rule-name("Loc")）：
+要为 $Lambda alpha. ell$ 定型，需要形如 $ell : tau$ 的存储定型 $Sigma$，以及如下形式的推导（按下文 §4.5.2 给出的规则 #rule-name("Loc")）：
 #rules(rule(name: "Tabs", $Sigma, alpha tack ell : sans("ref") tau$,
   $Sigma tack Lambda alpha. ell : forall alpha. sans("ref") tau$))
 然而，定型上下文 $Sigma, alpha$ 不是良构的，因为 $alpha$ 在 $Sigma$ 中自由出现。良构的前提应当更早绑定 $alpha$，写成 $alpha, Sigma tack ell : sans("ref") tau$，但这样就无法应用规则 #rule-name("Tabs") 了。
@@ -851,7 +851,7 @@ $
 $
 要使这一变换保持良类型性，求值上下文 $E$ 显然不能绑定 $tau$ 中出现的任何类型变量，否则就违反了作用域规则。
 
-格局的定型规则如下。与第 3.7.1 节一样，存储及其类型须满足 $dom(mu) = dom(Sigma)$。#footnote[译注　原文此处仅作“我们来明确格局的定型规则”，关于 $dom(mu) = dom(Sigma)$ 的一句为译者所加；此外，原书下列 #rule-name("Config") 规则的第一个前提漏写了 $Sigma$，项中的位置须在与存储相同的 $Sigma$ 中定型，此处已补出。]
+格局的定型规则如下。与 §3.7.1 一样，存储及其类型须满足 $dom(mu) = dom(Sigma)$。#footnote[译注　原文此处仅作“我们来明确格局的定型规则”，关于 $dom(mu) = dom(Sigma)$ 的一句为译者所加；此外，原书下列 #rule-name("Config") 规则的第一个前提漏写了 $Sigma$，项中的位置须在与存储相同的 $Sigma$ 中定型，此处已补出。]
 #rules(
   rule(name: "Config", $#text(fill: blue, $arrow(alpha)$), Sigma, emptyset tack M : tau$,
     $#text(fill: blue, $arrow(alpha)$) tack mu : Sigma$,
@@ -955,7 +955,7 @@ _let_ 构造不再是 $beta$-可约式的语法糖，而是原始形式，有专
 
 类型语言介于简单类型 $lambda$-演算与 System #sf[F] 之间，分为_类型_和_类型方案_两层。_类型_的语法就是简单类型 $lambda$-演算的语法，另外单独引入_类型方案_这一类：
 $ tau ::= alpha | tau -> tau | dots #h(5em) sigma ::= tau | forall alpha. sigma $
-所有量词都必须出现在_前束位置_，因此类型方案的表达力不如 System-#sf[F] 的类型。我们常用 $forall arrow(alpha). tau$ 简写 $forall alpha_1. space dots forall alpha_n. tau$。把 ML 看作 System #sf[F] 的子集时，必须把_类型方案_看作基本的类型概念，_类型_只是其子集。
+所有量词都必须出现在_前束位置_，因此类型方案的表达力不如 System #sf[F] 的类型。我们常用 $forall arrow(alpha). tau$ 简写 $forall alpha_1. space dots forall alpha_n. tau$。把 ML 看作 System #sf[F] 的子集时，必须把_类型方案_看作基本的类型概念，_类型_只是其子集。
 
 ML 的定型上下文 $Gamma$ 把程序变量绑定到_类型方案_。在隐式类型的表述中，类型变量通常隐式引入，不属于 $Gamma$。不过，下面仍采用与之等价的、在 $Gamma$ 中声明类型变量的表述。现在判断具有形式 $Gamma tack a : sigma$。类型是类型方案的子集，因此类型环境和判断中也可以出现类型。
 
@@ -1006,9 +1006,9 @@ ML 的定型上下文 $Gamma$ 把程序变量绑定到_类型方案_。在隐式
 $
   M in italic(e)sans("ML") ::= x | c | lambda x : #text(fill: blue, $tau$). M | M space M | Lambda #text(fill: blue, $alpha$). M | M space #text(fill: blue, $tau$) | sans("let") x : #text(fill: blue, $sigma$) = M sans("in") M dots
 $
-其中 $tau$ 和 $sigma$ 是 #sf[ML] 的类型和类型方案，而不是任意的 System-#sf[F] 类型。显式类型项的定型规则见#ref(<fig-eml>)。
+其中 $tau$ 和 $sigma$ 是 #sf[ML] 的类型和类型方案，而不是任意的 System #sf[F] 类型。显式类型项的定型规则见#ref(<fig-eml>)。
 
-这些规则是 System-#sf[F] 的定型规则在 #sf[ML] 的项和类型上的限制。因此，若 $Gamma scripts(tack)_(italic(e)sans("ML")) M : sigma$，则 $Gamma scripts(tack)_sans("F") M : sigma$。特别是，与 System-#sf[F] 一样，#sf[ML] 的显式类型项具有唯一的定型推导，实际上也具有唯一的类型。
+这些规则是 System #sf[F] 的定型规则在 #sf[ML] 的项和类型上的限制。因此，若 $Gamma scripts(tack)_(italic(e)sans("ML")) M : sigma$，则 $Gamma scripts(tack)_sans("F") M : sigma$。特别是，与 System #sf[F] 一样，#sf[ML] 的显式类型项具有唯一的定型推导，实际上也具有唯一的类型。
 
 遗憾的是，反过来并不成立，即使 $M$ 在语法上属于 #sf[ML]，$Gamma$ 和 $sigma$ 也在 $italic(e)sans("ML")$ 中良构（这自不待言）。因此，关系 $scripts(tack)_(italic(e)sans("ML"))$ 不能定义为 $scripts(tack)_sans("F")$ 在 #sf[ML] 的环境、项和类型方案上的限制。
 
@@ -1052,7 +1052,7 @@ $
 
 === 语法制导的表述
 
-与 System-#sf[F] 一样，#sf[ML] 的显式类型项具有唯一的定型推导，实际上也具有唯一的类型。隐式类型的项则不同：由于函数的参数没有标注，它们具有多个类型；又由于类型抽象和类型应用的位置也没有指定，它们还具有多个定型推导，这与 System #sf[F] 中的情形十分相似。
+与 System #sf[F] 一样，#sf[ML] 的显式类型项具有唯一的定型推导，实际上也具有唯一的类型。隐式类型的项则不同：由于函数的参数没有标注，它们具有多个类型；又由于类型抽象和类型应用的位置也没有指定，它们还具有多个定型推导，这与 System #sf[F] 中的情形十分相似。
 
 有意思的是，隐式类型的 #sf[ML] 项有一种语法制导的表述，其中定型推导的形状完全由项决定，因而是唯一的。从显式类型的角度看，这相当于限制源项，使类型抽象和类型应用放在哪里没有选择的余地。
 

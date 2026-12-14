@@ -285,7 +285,7 @@ $emptyset tack E[M] : tau$ *(3)*，其中 $E$ 是一个_求值上下文_。目�
   - 若 $V$ 是 $lambda$-抽象，则 $tau$ 必定是箭头类型；
   - $dots$
 
-  不同种类的值，其类型的头部构造子也不同，所以这一分类是单射的，可以求逆，而求逆所得恰好就是引理的结论。
+  不同种类的值，其类型的头部构造子也不同，因此从值的种类到类型头部构造子的这一分类是单射的，可以反过来用：由类型的形状推出值的形状，这恰好就是引理的结论。
 ]
 
 在纯 $lambda$-演算中，分类是平凡的，因为_每个值都是 $lambda$-抽象_。即使去掉良类型的假设，_即_在无类型 $lambda$-演算中，进展性也成立，因为_闭项绝不会卡住！_#footnote[译注　原文作“no term is ever stuck!”（没有项会卡住！），未限定为闭项；此处加上“闭”字，因为含自由变量的项（如 $x space M$）是不可归约的非值。]
@@ -446,7 +446,7 @@ let 绑定构造“$sans("let") x : tau = M_1 sans("in") M_2$”可以看作 $be
     $Gamma tack lambda x : tau_1. M_2 : tau_1 -> tau_2$),
   $Gamma tack M_1 : tau_1$,
   $Gamma tack (lambda x : tau_1. M_2) space M_1 : tau_2$))
-因此，下面的_导出规则_对 let 绑定是可靠且_完备的_（导出规则是推导树某个前缀的缩写）：
+因此，下面的_派生规则_对 let 绑定是可靠且_完备的_（派生规则是推导树某个前缀的缩写）：
 #rules(rule(name: "LetMono", $Gamma tack M_1 : tau_1$, $Gamma, x : tau_1 tack M_2 : tau_2$,
   $Gamma tack sans("let") x : tau_1 = M_1 sans("in") M_2 : tau_2$))
 在派生形式 $sans("let") x : tau_1 = M_1 sans("in") M_2$ 中，$M_1$ 的类型必须显式给出；但根据类型的唯一性，这个类型完全由表达式 $M_1$ 决定，因而是冗余的。如果用原始形式 $sans("let") x = M_1 sans("in") M_2$
@@ -469,7 +469,7 @@ $sans("let") x : sans("unit") = M_1 sans("in") M_2$，其中 $x fresh M_2$。
     $Gamma tack mu f : tau -> tau_1. lambda x. M_1 : tau -> tau_1$),
   $Gamma, f : tau -> tau_1 tack M_2 : tau_2$,
   $Gamma tack sans("let") f = mu f : tau -> tau_1. lambda x. M_1 sans("in") M_2 : tau_2$))
-因此，下面的_导出规则_是可靠_且_完备的：
+因此，下面的_派生规则_是可靠_且_完备的：
 #rules(rule(name: "LetRecMono", $Gamma, f : tau -> tau_1; x : tau tack M_1 : tau_1$,
   $Gamma, f : tau -> tau_1 tack M_2 : tau_2$,
   $Gamma tack sans("let rec") (f : tau -> tau_1) space x = M_1 sans("in") M_2 : tau_2$))

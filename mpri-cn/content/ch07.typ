@@ -190,7 +190,7 @@ $
   sans("monad") & eq.delta lambda phi. {sans("ret") : forall alpha. alpha -> phi space alpha; space sans("bind") : forall alpha. forall beta. phi space alpha -> (alpha -> phi space beta) -> phi space beta} \
   & : (* => *) => *
 $
-注意 #sf[monad] 具有高阶 kind——而不仅仅是 $* -> *$。#footnote[译注　原文此处写作 $* -> *$，沿用了类型层面的箭头，按本章记号应为 kind 箭头 $* => *$（前文及第 #ref(<sec-fw-pair-map>, supplement: none) 节开头所写的 $star.op -> star.op$ 亦同）。]
+注意 #sf[monad] 具有高阶 kind——而不仅仅是 $* -> *$。#footnote[译注　原文此处写作 $* -> *$，沿用了类型层面的箭头，按本章记号应为 kind 箭头 $* => *$（前文及 §#ref(<sec-fw-pair-map>, supplement: none) 开头所写的 $star.op -> star.op$ 亦同）。]
 
 例如，以单子 $m$ 为参数，可以定义下面的泛型映射函数。#footnote[译注　原式把 $m. sans("ret")$ 实例化在 $alpha$。由于 $f space x$ 的类型为 $beta$，此处的类型实参应为 $beta$。]
 $
@@ -253,7 +253,7 @@ $
 $)
 为方便起见，仍可提供右栏所列的记号，不过它们只是语法糖而已！#footnote[译注　原文将 $+$ 的结果 kind 写作 $kappa$，并在右栏积类型与和类型的等式左侧漏掉了下标。此处已与等式右侧统一。]
 
-#[*对 kind 的抽象。*] 尽管这本身不属于 System $sans("F")^omega$，我们也可以允许对 small kind 的直谓抽象（见第 #ref(<sec-fw-kinds>, supplement: none) 节），_即_允许形如 $lambda chi. tau$、kind 为 $forall chi. kappa$ 的类型，其中 $chi$ 对 small kind 进行抽象。于是我们可以写：
+#[*对 kind 的抽象。*] 尽管这本身不属于 System $sans("F")^omega$，我们也可以允许对 small kind 的直谓抽象（见 §#ref(<sec-fw-kinds>, supplement: none)），_即_允许形如 $lambda chi. tau$、kind 为 $forall chi. kappa$ 的类型，其中 $chi$ 对 small kind 进行抽象。于是我们可以写：
 #grid(columns: 3, column-gutter: 2em, align: horizon,
 $
   hat(forall) & kk forall chi. (chi => *) => * \
@@ -414,7 +414,7 @@ $max(1 + sans("rank") kappa_1, sans("rank") kappa_2)$。因此，以基本 kind 
 
 === kind <sec-fw-kinds>
 
-#[*kind 抽象。*] 在第 #ref(<sec-fw-existentials>, supplement: none) 节中，我们使用了对 kind 的抽象。严格地说，这已超出 System $sans("F")^omega$。这里必须小心，因为 kind 抽象必须是直谓的：首先引入 small kind $k$，然后引入允许对 small kind 进行抽象的 large kind $forall chi. kappa$，_即_其中 $chi$ 只取遍 small kind。
+#[*kind 抽象。*] 在 §#ref(<sec-fw-existentials>, supplement: none) 中，我们使用了对 kind 的抽象。严格地说，这已超出 System $sans("F")^omega$。这里必须小心，因为 kind 抽象必须是直谓的：首先引入 small kind $k$，然后引入允许对 small kind 进行抽象的 large kind $forall chi. kappa$，_即_其中 $chi$ 只取遍 small kind。
 $
   k & ::= chi | * | k => k \
   kappa & ::= k | forall chi. kappa | kappa => kappa \
@@ -425,7 +425,7 @@ Girard 悖论，类型系统将不再可靠（逻辑上不一致）。#footnote[
 
 Hurkens (1995) 提出了这一悖论的一个简化形式，Coquand (1996) 又重新审视了它。这个悖论可以在允许非直谓 kind 抽象的 $sans("F")^omega$ 扩展中实现。#footnote[参见 #link("https://pauillac.inria.fr/~remy/mpri/hurkens.fw")[`https://pauillac.inria.fr/~remy/mpri/hurkens.fw`]。译注　原文此句写作“impredicative type abstraction”（非直谓类型抽象），按本节上下文指对 kind 的抽象，故译作“非直谓 kind 抽象”。]
 
-有了 kind 多态，第 #ref(<sec-fw-existentials>, supplement: none) 节所示的量词编码就可以用单个常量代替以 kind 为索引的常量族。它还带来了更多的主类型——例如可参见第 #ref(<sec-fw-pair-map>, supplement: none) 节关于 #sf[pair_map] 的讨论。
+有了 kind 多态，§#ref(<sec-fw-existentials>, supplement: none) 所示的量词编码就可以用单个常量代替以 kind 为索引的常量族。它还带来了更多的主类型——例如可参见 §#ref(<sec-fw-pair-map>, supplement: none) 关于 #sf[pair_map] 的讨论。
 
 #[*多个基本 kind*] 我们只使用了单个基本 kind $*$。允许多个基本 kind 不会带来问题。例如，我们可以引入一个额外的 kind #sf[field]，并声明类型构造子：
 $
