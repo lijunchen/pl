@@ -330,7 +330,7 @@ $ cC ::= [] | C | cC and cC | exists ov(X) . cC | cdef(x, sigma, cC) | cdef(x, f
 
 非结构子类型的典型用途是为记录设计类型系统。例如，可以引入一个 kind 为 $st$ 的协变方向 content、一个 kind $circle.stroked.small$、一个签名为 $circle.stroked.small$ 的类型构造子 $"abs"$、一个签名为 ${"content" |-> st} => circle.stroked.small$ 的类型构造子 $"pre"$，并令 $"pre" cle "abs"$。这就得到一个模型，其中对每个 $gr in cM_st$，$"pre" gr <= "abs"$ 都成立。这里同样，可比较的 ground type 可能形状不同，例如 $"pre" top$ 和 $"abs"$。记录运算的类型检查，§10.8 有更多论述。
 
-对非结构子类型的研究，可参见 Kozen、Palsberg 和 Schwartzbach（1995）、Palsberg、Wand 和 O'Keefe（1997）、Jim 和 Palsberg（1999）、Pottier（2001b）、Su et al.（2002）以及 Niehren 和 Priesnitz（2003）等。
+对非结构子类型的研究，可参见 Kozen、Palsberg 和 Schwartzbach（1995）、Palsberg、Wand 和 O'Keefe（1997）、Jim 和 Palsberg（1999）、Pottier（2001b）、Su 等（2002）以及 Niehren 和 Priesnitz（2003）等。
 
 有一种重要的特殊情况：任何两个有 $cle$ 关系的类型构造子都具有相同的元数（因而也具有相同的签名）。这时不难证明，任何两个有子类型关系的 ground type 必定形状相同，即若 $gr_1 <= gr_2$ 成立，则 $dom(gr_1)$ 与 $dom(gr_2)$ 必定相同。因此，这样的子类型解释通常称为*原子*子类型或*结构*子类型。对有限情形（Mitchell，1984，1991b；Tiuryn，1992；Pratt 和 Tiuryn，1996；Frey，1997；Rehof，1997；Kuncak 和 Rinard，2003；Simonet，2003）和正则情形（Tiuryn 和 Wand，1993）都已有研究。有些自动程序分析为标准类型附加原子标注，而不改变类型的形状，其中常常用到结构子类型。□
 

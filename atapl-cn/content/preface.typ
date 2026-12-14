@@ -20,7 +20,7 @@
 
 *大规模程序设计的类型*　过去十多年间，语言设计领域最重要的课题之一，是以类型论为框架设计精巧的模块系统，也就是用模块化组件组装大型软件系统的语言。其中发展得非常成熟的一条路线，体现在现代 ML 方言的模块系统中。Robert Harper 和 Benjamin C. Pierce 撰写的《ML 式模块系统的设计考量》以非形式化的方式，引导读者游览这类模块系统的主要特性；相关论文数量众多、技术性很强，该章则为它们提供一个“全景式”的导引。Christopher A. Stone 撰写的《类型定义》讨论 singleton kind。在 ML 式模块系统所依托的类型系统中，这是最关键、技术上也最具挑战性的特性：借助它，类型定义可以内化到系统之中，而不只是当作元层次的缩写。
 
-*类型推断*　ML 家族的语言——包括 Standard ML、Objective Caml 和 Moscow ML，以及 Haskell 等较远的亲属——数十年来一直是展示的窗口：有类型语言的设计与编译器实现方面的进展，以及用类型丰富的语言构造软件的优势，都在这里得到展现。这些语言成功的一个主要原因，是它们的类型推断（或称类型重建）算法既强大又方便。基本的 ML 类型推断已有许多文献介绍；但面向完整语言的实用编译器采用了更高级的技术，相关介绍即便有，迄今也散见于各处文献。在《ML 类型推断的本质》一章中，François Pottier 和 Didier Rémy 对这一领域作了全面而统一的综述。
+*类型推断*　数十年来，ML 家族的语言——包括 Standard ML、Objective Caml 和 Moscow ML，以及 Haskell 等较远的亲属——一直是一个橱窗，展示着有类型语言设计与编译器实现方面的进展，以及用类型丰富的语言构造软件的优势。这些语言成功的一个主要原因，是它们的类型推断（或称类型重建）算法既强大又方便。基本的 ML 类型推断已有许多文献介绍；但面向完整语言的实用编译器采用了更高级的技术，相关介绍即便有，迄今也散见于各处文献。在《ML 类型推断的本质》一章中，François Pottier 和 Didier Rémy 对这一领域作了全面而统一的综述。
 
 == 习题
 
@@ -47,6 +47,6 @@
 
 == 致谢
 
-各章在写作过程中得到了许多朋友和同事的帮助。感谢 Amal Ahmed、Lauri Alanko、Jonathan Aldrich、Derek Dreyer、Matthias Felleisen、Robby Findler、Kathleen Fisher、Nadji Gauthier、Michael Hicks、Steffen Jost、Xavier Leroy、William Lovas、Kenneth MacKenzie、Yitzhak Mandelbaum、Martin Müller、Simon Peyton Jones、Norman Ramsey、Yann Régis-Gianas、Fermin Reig、Don Sannella、Alan Schmitt、Peter Sewell、Vincent Simonet、Eijiro Sumii、David Swasey、Joe Vanderwaart、Yanling Wang、Keith Wansbrough、Geoffrey Washburn、Stephanie Weirich、Dinghao Wu 和 Karen Zee，他们的帮助使本书远胜于我们独力所能完成的样子。尤其要热烈感谢 Stephanie Weirich，她对全部书稿提出了大量深刻的意见。Nate Foster 在文字编辑、排版和编制索引方面的协助，对本书的最终成形贡献巨大。
+各章在写作过程中得到了许多朋友和同事的帮助。感谢 Amal Ahmed、Lauri Alanko、Jonathan Aldrich、Derek Dreyer、Matthias Felleisen、Robby Findler、Kathleen Fisher、Nadji Gauthier、Michael Hicks、Steffen Jost、Xavier Leroy、William Lovas、Kenneth MacKenzie、Yitzhak Mandelbaum、Martin Müller、Simon Peyton Jones、Norman Ramsey、Yann Régis-Gianas、Fermin Reig、Don Sannella、Alan Schmitt、Peter Sewell、Vincent Simonet、Eijiro Sumii、David Swasey、Joe Vanderwaart、Yanling Wang、Keith Wansbrough、Geoffrey Washburn、Stephanie Weirich、Dinghao Wu 和 Karen Zee。有了他们的帮助，本书比我们独力完成的要好得多。尤其要热烈感谢 Stephanie Weirich，她对全部书稿提出了大量深刻的意见。Nate Foster 在文字编辑、排版和编制索引方面的协助，对本书的最终成形贡献巨大。
 
 许多章节所述的工作部分得到了美国国家科学基金会（NSF）的资助。这些章节中表达的观点、发现、结论或建议均属作者本人，不一定反映 NSF 的观点。

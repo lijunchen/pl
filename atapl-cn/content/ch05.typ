@@ -640,7 +640,7 @@ grid(columns: 2, column-gutter: 4em, align: top,
 
 LF 表示函数 $rep(dot)$ 按表达式、类型和公式的结构归纳地定义。例如：
 
-$ rep(P => (P and P)) &= "imp" rep(P) ("and" rep(P) rep(P)) \
+$ rep(P => (P and P)) &= "impl" rep(P) ("and" rep(P) rep(P)) \
   rep(forall x . addr x) &= "all" (lambda x : iota . addr x) $
 
 *5.5.1　习题〔★〕*　写出谓词 $forall a . a : ptr {int} => addr a$ 的 LF 表示。□
@@ -709,7 +709,7 @@ $ (Gamma tLF M : Pi x : A . B quad Gamma tLF N : A) / (Gamma tLF M N : [N\/x] B)
 $ (lambda x : A . M) N scripts(equiv)_(beta eta) [N\/x] M $
 ]
 
-下面举例说明如何用 LF 类型检查来检查证明。考虑图 5-12 所示的 LF 项 $M$，它表示谓词 $F => (F and F)$ 的一个证明，该证明先用蕴涵引入、再用合取引入。给定 LF 定型规则和所涉及常量的声明，很容易验证这个证明具有 LF 类型“$pf ("imp" rep(F) ("and" rep(F) rep(F)))$”。
+下面举例说明如何用 LF 类型检查来检查证明。考虑图 5-12 所示的 LF 项 $M$，它表示谓词 $F => (F and F)$ 的一个证明，该证明先用蕴涵引入、再用合取引入。给定 LF 定型规则和所涉及常量的声明，很容易验证这个证明具有 LF 类型“$pf ("impl" rep(F) ("and" rep(F) rep(F)))$”。#footnote[此处和上文 $rep(dot)$ 的例子中，原书把蕴涵构造子写作 imp，与图 5-10 中声明的 impl 不一致，译文统一为 impl。——译者注]
 
 对于所考虑的逻辑，LF 类型检查足以完成证明检查，这一充分性由下面的定理 5.5.3 和 5.5.4 形式地陈述。这些定理可以直接由 Harper、Honsell 和 Plotkin（1993）中证明的引理得出。如果用新的表达式构造子和谓词构造子扩展该逻辑，它们仍然成立。
 
