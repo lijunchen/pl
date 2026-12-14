@@ -463,7 +463,7 @@ x = case t(5) of
 Weekday = <monday:Unit, tuesday:Unit, wednesday:Unit,
            thursday:Unit, friday:Unit>;
 ```
-这种类型的元素是 `<monday=unit> as Weekday` 这样的项。事实上，由于 `Unit` 只有 `unit` 这一个成员，`Weekday` 恰好由五个值居留，与各个工作日一一对应。可以用 `case` 构造定义枚举上的计算：
+这种类型的元素是 `<monday=unit> as Weekday` 这样的项。事实上，由于 `Unit` 只有 `unit` 这一个成员，`Weekday` 恰好有五个值，与各个工作日一一对应。可以用 `case` 构造定义枚举上的计算：
 ```
 nextBusinessDay = λw:Weekday.
   case w of <monday=x>    ⇒ <tuesday=unit> as Weekday

@@ -1289,7 +1289,7 @@ let rec recon ctx nextuvar t = match t with
 
 $ frac(Gamma tack.r t_1 : T_1 bar.v_(cal(X)_1) C_1 quad X " 未在 " cal(X)_1 comma Gamma comma t_1 " 中出现", Gamma tack.r "fix" thin t_1 : X bar.v_(cal(X)_1 union {X}) C_1 union {T_1 = X -> X}) quad "(CT-Fix)" $
 
-这条规则先重构出 $t_1$ 的类型（记作 $T_1$），确保它对某个新鲜变量 $X$ 具有 $X -> X$ 的形式，并将 $X$ 作为 $"fix" thin t_1$ 的类型返回。结合 `letrec` 作为派生形式的定义，又可从这条规则进一步导出 `letrec` 表达式的约束生成规则。
+这条规则先重建出 $t_1$ 的类型（记作 $T_1$），确保它对某个新鲜变量 $X$ 具有 $X -> X$ 的形式，并将 $X$ 作为 $"fix" thin t_1$ 的类型返回。结合 `letrec` 作为派生形式的定义，又可从这条规则进一步导出 `letrec` 表达式的约束生成规则。
 
 *22.4.3　解*<tapl-sol-22-4-3>
 
@@ -1384,7 +1384,7 @@ $ frac(Gamma tack.r t : T bar.v_cal(X) C,
 Gamma tack.r t.l_i : X bar.v_(cal(X) union {X, sigma, rho}) C union {T = {rho}, rho = l_i : X ⊕ sigma}) quad "(CT-Proj)" $
 其中 $sigma, rho$ 为行变量，算子 $⊕$ 将两行合并（假定二者的字段不相交）。也就是说，若 $t$ 具有字段为 $rho$ 的记录类型，而 $rho$ 包含字段 $l_i : X$ 以及其他若干字段 $sigma$，则项 $t.l_i$ 具有类型 $X$。
 
-改进后的算法所生成的约束，比原重构算法中仅含合一变量的简单类型方程组更为复杂，因为新约束集还涉及满足结合律与交换律的算子 $⊕$。求解这类约束集需要借助一种简单形式的*等式合一*。
+改进后的算法所生成的约束，比原重建算法中仅含合一变量的简单类型方程组更为复杂，因为新约束集还涉及满足结合律与交换律的算子 $⊕$。求解这类约束集需要借助一种简单形式的*等式合一*。
 
 *23.4.3　解*<tapl-sol-23-4-3>　标准解法使用辅助函数 `append`。
 

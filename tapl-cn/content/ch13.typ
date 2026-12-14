@@ -410,7 +410,7 @@ $ #added[$display(frac(Gamma bar.v Sigma tack.r t_1 : "Ref" space T_11 quad Gamm
 
 *13.5.3　定理〔保持性〕*　若 $Gamma bar.v Sigma tack.r t : T$、$Gamma bar.v Sigma tack.r mu$ 且 $t bar.v mu arrow.long t' bar.v mu'$，则存在 $Sigma' supset.eq Sigma$ 使得 $Gamma bar.v Sigma' tack.r t' : T$ 且 $Gamma bar.v Sigma' tack.r mu'$。□
 
-注意，保持性定理仅断言存在*某个*存储定型 $Sigma' supset.eq Sigma$（即它在所有旧位置上的类型都与 $Sigma$ 一致），使新项 $t'$ 相对于 $Sigma'$ 良类型，并没有准确指明 $Sigma'$ 究竟是什么。当然，直观上很清楚，$Sigma'$ 要么就是 $Sigma$，要么恰好是 $(Sigma, l arrow.bar T_1)$，其中 $l$ 是新分配的位置（$mu'$ 定义域中的新元素），$T_1$ 是扩展存储 $(mu, l arrow.bar v_1)$ 中绑定到 $l$ 的初值的类型。但把这一点明写出来只会让定理的表述更复杂，却并不增加它的实用价值：上面这个较弱的版本已经具备恰当的形式（因为它的结论蕴含其自身的前提），足以反复运用，从而推出任意求值步骤*序列*都保持良类型性。再结合进展性，就得到通常的保证——“良类型程序不会出错”。
+注意，保持性定理仅断言存在*某个*存储定型 $Sigma' supset.eq Sigma$（即它在所有旧位置上的类型都与 $Sigma$ 一致），使新项 $t'$ 相对于 $Sigma'$ 良类型，并没有准确指明 $Sigma'$ 究竟是什么。当然，直观上很清楚，$Sigma'$ 要么就是 $Sigma$，要么恰好是 $(Sigma, l arrow.bar T_1)$，其中 $l$ 是新分配的位置（$mu'$ 定义域中的新元素），$T_1$ 是扩展存储 $[l arrow.bar v_1]mu$ 中绑定到 $l$ 的初值的类型。但把这一点明写出来只会让定理的表述更复杂，却并不增加它的实用价值：上面这个较弱的版本形式已经合适（它的结论蕴含它的前提），可以一步接一步地反复运用，从而推出任意求值步骤*序列*都保持良类型性。再结合进展性，就得到通常的保证——“良类型程序不会出错”。
 
 要证明保持性，还需几条技术性引理。第一条是对标准代换引理（9.3.8）的直接扩展。
 
