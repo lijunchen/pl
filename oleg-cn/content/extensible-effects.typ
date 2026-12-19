@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/extensible/index.html")[Extensible Effects: an alternative to Monad Transformers]，作者最后更新于 2021 年 12 月 30 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/Haskell/extensible/tutorial.html")[Extensible Effects: understanding them, implementing them, using them]——教程；#link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]；#link("https://okmij.org/ftp/Haskell/extensible/extensible-a-la-carte.html")[Effects à la Carte]；#link("https://okmij.org/ftp/Computation/free-monad.html")[Free and Freer Monads]；本文集所收的《产生效应》。]
+#note[相关文章：#link("https://okmij.org/ftp/Haskell/extensible/tutorial.html")[Extensible Effects: understanding them, implementing them, using them]——教程；#link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]；#link("https://okmij.org/ftp/Haskell/extensible/extensible-a-la-carte.html")[Effects à la Carte]；#link("https://okmij.org/ftp/Computation/free-monad.html")[Free and Freer Monads]（已收入本文集）；本文集所收的《产生效应》。]
 
 我们描述 Cartwright 和 Felleisen 处理效应的模块化、可组合的方法，讨论其扩展，并给出它在 Haskell 中的实现。用 Cartwright 和 Felleisen 自己的话说，其主要思想是：
 

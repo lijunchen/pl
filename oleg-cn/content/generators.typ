@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/continuations/generators.html")[Generators: the API for traversal, iteration and non-determinism]，作者最后更新于 2026 年 6 月 8 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/continuations/parallel-loops.html")[Generators and Parallel Loops]；#link("https://okmij.org/ftp/continuations/PPYield/")[Simple Generators v. Lazy Evaluation]；#link("https://okmij.org/ftp/Streams.html")[Streams and Incremental Processing]。]
+#note[相关文章：#link("https://okmij.org/ftp/continuations/parallel-loops.html")[Generators and Parallel Loops]；#link("https://okmij.org/ftp/continuations/PPYield/")[Simple Generators v. Lazy Evaluation]（已收入本文集）；#link("https://okmij.org/ftp/Streams.html")[Streams and Incremental Processing]。]
 
 生成器（generator），有时也称迭代器（iterator），它对控制的抽象，就如同函数对操作的抽象。生成器的传播花了不少时间：它最早出现于 20 世纪 60 年代初，到 70 年代末已完全成熟，而成为主流只是相对晚近的事。其实，简单版本的生成器真的非常简单：本质上就是一次普通的函数调用。它们甚至可以用 C 来实现——事实上，20 世纪 80 年代确实有一个 C 编译器这样实现过。
 
