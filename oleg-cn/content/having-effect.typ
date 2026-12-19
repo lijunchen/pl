@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/having-effect.html")[Having an Effect]，当前版本为 2017 年 9 月，作者最后更新于 2025 年 9 月 5 日。]
 
-#note[相关文章（“把自由变量看作效应”系列）：#link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects]——代数效应与 handler 的入门介绍；#link("https://okmij.org/ftp/Computation/var-effect/index.html")[Free Variable as Effect, in Practice]——在编写解释器或编译器时把变量引用当作效应的实际好处；#link("https://okmij.org/ftp/tagless-final/Compiler/")[Compilers, Incrementally and Extensibly]——在真实的编译器中把自由变量当作效应。另见 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]：模 handler 的等价。]
+#note[相关文章（“把自由变量看作效应”系列）：#link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects]——代数效应与 handler 的入门介绍（已收入本文集）；#link("https://okmij.org/ftp/Computation/var-effect/index.html")[Free Variable as Effect, in Practice]——在编写解释器或编译器时把变量引用当作效应的实际好处；#link("https://okmij.org/ftp/tagless-final/Compiler/")[Compilers, Incrementally and Extensibly]——在真实的编译器中把自由变量当作效应。另见 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]：模 handler 的等价。]
 
 == 引言
 
