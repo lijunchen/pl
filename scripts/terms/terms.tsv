@@ -26,6 +26,7 @@ allocation rate	分配率
 alpha-conversion	α 转换	
 alternating temporaries	交替使用临时寄存器	
 ambivalent types		保留英文
+answer type	回答类型	
 anticipability	可预期性	
 antidependence	反依赖	
 antisymmetric relation	反对称关系	
@@ -102,6 +103,7 @@ closed term	闭项
 closure	闭包	
 closure conversion	闭包转换	
 closure-passing (style)		保留英文
+co-value	余值	
 coalescing	合并	
 code generation	代码生成	
 code motion	代码移动	
@@ -113,6 +115,7 @@ coherent	相干的
 coinduction	余归纳	
 combinator	组合子	
 combinatory logic	组合子逻辑	
+committed choice	承诺选择	
 common subexpression elimination	公共子表达式消除	
 compensation code	补偿代码	
 compilation unit	编译单元	
@@ -161,6 +164,7 @@ coproduct	余积
 copy coalescing	复制合并	
 copy folding	复制折叠	
 copy propagation	复制传播	
+copy-on-write	写时复制	
 copying garbage collection	复制式垃圾回收	
 coroutine	协程	
 correctness by construction	依构造保证正确	
@@ -196,6 +200,7 @@ definition	定值	指变量的赋值点
 definitional interpreter	定义性解释器	
 defunctionalization	去函数化	
 delegation	委托	
+delimited continuation	定界 continuation	
 denotable value	可指称值	
 denotational semantics	指称语义	
 deoptimization	去优化	
@@ -307,6 +312,7 @@ generating set	生成集
 generation lemma	生成引理	
 generational garbage collection	分代垃圾回收	
 generative functor		保留英文
+generator (iteration)	生成器	遍历集合的生成器，又称 iterator
 generic function	泛型函数	
 generics	泛型	
 global optimization	全局优化	
@@ -528,6 +534,7 @@ on-stack code replacement	栈上代码替换
 open addressing	开放寻址	
 open hashing	开散列	
 open recursion	开放递归	
+open union	开放并	
 open world	开放世界	
 operational semantics	操作语义	
 operator strength reduction	算子强度削减	
@@ -576,6 +583,7 @@ polymorphic recursion	多态递归
 polymorphic variant	多态变体	
 polymorphism	多态	
 polytypic function		保留英文
+polyvariadic	多变元的	
 position-independent code	位置无关代码	
 positive subtyping	正子类型	
 postdominance	后支配	
@@ -612,8 +620,10 @@ proper type		保留英文
 propositions as types	命题即类型	
 pruned SSA	剪枝 SSA	
 pseudo-operation	伪操作	
+pull (generator, stream)	拉取式	拉取生成器、拉取流
 pure lambda-calculus	纯 λ 演算	
 pure type system	纯类型系统	
+push (generator, stream)	推送式	推送生成器、推送流
 quadruple	四元组	
 qualified type	限定类型	
 qualifier (type qualifier)	类型限定符	
@@ -685,6 +695,7 @@ semi-unification	半合一
 semilattice	半格	
 sentential form	句型	
 sequencing	顺序执行	
+session types	会话类型	
 sharing	共享	
 side effect	副作用	
 signature	签名	
@@ -823,6 +834,7 @@ type-directed partial evaluation	类型导向的部分求值
 type-erasure semantics	类型擦除语义	
 type-passing semantics	类型传递语义	
 type-preserving compilation	保类型编译	
+type-state	类型状态	
 typecase		保留英文
 typed arithmetic expression	有类型算术表达式	
 typed assembly language	有类型汇编语言	
@@ -838,6 +850,7 @@ typing rule	定型规则
 unboxed value	非装箱值	
 uncurrying	去柯里化	
 undecidability	不可判定性	
+undelimited continuation	不定界 continuation	
 unification	合一	
 unifier	合一子	
 union type	并类型	
@@ -887,6 +900,7 @@ worklist	工作表
 Y combinator	Y 组合子	
 Z combinator	Z 组合子	
 zero version	零版本	
+zipper		保留英文
 φ-function	φ 函数	
 φ-web	φ 网	
 ψ-function	ψ 函数	
