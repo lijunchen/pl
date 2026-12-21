@@ -6,18 +6,18 @@
 
 原页面的目录列出了以下各项：
 
-- #link("https://okmij.org/ftp/continuations/implementations.html#delimcc-paper")[OCaml 中的定界控制，抽象地讲和具体地讲]
+- OCaml 中的定界控制，抽象地讲和具体地讲
 - OCaml
-  - #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[字节码和本机码 OCaml 中定界 continuation 的直接实现]
-  - #link("https://okmij.org/ftp/continuations/implementations.html#denot")[多提示符定界控制的可执行的直接指称语义]
+  - 字节码和本机码 OCaml 中定界 continuation 的直接实现
+  - 多提示符定界控制的可执行的直接指称语义
 - Haskell
-  - #link("https://okmij.org/ftp/continuations/implementations.html#CC-monads")[多提示符定界控制的三个新单子变换器]
-  - #link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[兼有效应定型、完全可靠性、回答类型修改和多态的定界 continuation]
+  - 多提示符定界控制的三个新单子变换器
+  - 兼有效应定型、完全可靠性、回答类型修改和多态的定界 continuation
 - Scheme
-  - #link("https://okmij.org/ftp/continuations/implementations.html#delimcc-scheme")[R5RS Scheme 中的多提示符定界控制]
-  - #link("https://okmij.org/ftp/continuations/implementations.html#generic-control")[四个 `*F*` 操作符的通用实现：从 control0 到 shift]
-  - #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 确实能做 dynamic-wind]
-  - #link("https://okmij.org/ftp/continuations/against-callcc.html")[反对 call/cc 的理由]
+  - R5RS Scheme 中的多提示符定界控制
+  - 四个 `*F*` 操作符的通用实现：从 control0 到 shift
+  - 定界 continuation 也能做 dynamic-wind
+  - #link("https://okmij.org/ftp/continuations/against-callcc.html")[反对 call/cc 的理由]（已收入本文集）
 
 == OCaml 中的定界控制，抽象地讲和具体地讲
 
@@ -38,10 +38,10 @@
 #link("https://okmij.org/ftp/continuations/caml-shift-talk.pdf")[`caml-shift-talk.pdf`]（182K） \
 2010 年 4 月 21 日在 FLOPS10 上所作报告的幻灯片
 
-#link("https://okmij.org/ftp/continuations/green-fork.html")[shift as a green fork(2)] \
+#link("https://okmij.org/ftp/continuations/green-fork.html")[`shift` as a green `fork(2)`] \
 报告中用来引出 delimcc 库的例子
 
-#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库的发行包]
+后文“字节码和本机码 OCaml 中定界 continuation 的直接实现”一节
 
 == 字节码和本机码 OCaml 中定界 continuation 的直接实现
 
@@ -69,12 +69,12 @@ delimcc 库的字节码版支持把捕获的 continuation 序列化。库中还�
 
 #link("https://okmij.org/ftp/continuations/caml-shift.tar.gz")[`caml-shift.tar.gz`]（85K） \
 delimcc 的发行包：库的代码、示例和基准测试代码，以及验证测试。回归测试集 `testd0.ml` 中有许多使用定界控制的简单例子。 \
-感谢 Andrej Bauer、Jim Pryor、Paul Snively、Anthony Tavener 和 Gabriel Scherer 帮忙测试。Jeremy Yallop 建议为 OCaml 4.04 做了一处调整。我要感谢 Christophe Deleuze 提出的许多意见和建议，以及他提供的并发基准测试的最初版本。
+感谢 Andrej Bauer、Jim Pryor、Paul Snively、Anthony Tavener 和 Gabriel Scherer 帮忙测试。Jeremy Yallop 提出了一处针对 OCaml 4.04 的调整。我要感谢 Christophe Deleuze 提出的许多意见和建议，以及他提供的并发基准测试的最初版本。
 
 R. Kent Dybvig, Simon Peyton Jones, and Amr Sabry: A Monadic Framework for Delimited Continuations \
 J. Functional Programming, v17, N6, pp. 687--730, 2007
 
-#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-paper")[Delimited Control in OCaml, Abstractly and Concretely] \
+前面“OCaml 中的定界控制，抽象地讲和具体地讲”一节 \
 实现技术的说明
 
 #link("https://okmij.org/ftp/ML/ML.html#persistent-delim2cc")[Persistent twice-delimited continuations] \
@@ -110,15 +110,13 @@ module ExDF(D:Delimcc) = struct
  let ($$>) v e = let_ e (fun x -> v $$ x)
 
  (* 把一个表达式加到一个整数值上 *)
- let (++%) v e =
-   let_ (add $$ v) (fun fv -> let_ e (fun ev -> fv $$ ev))
+ let (++%) v e = let_ (add $$ v) (fun fv -> let_ e (fun ev -> fv $$ ev))
 
  (* 例子本身 *)
  let ans =
   let_ (newpr ()) @@ fun p0 ->
   int 10 ++%
-    pushpr p0 (int 2 ++% sh0 p0 (fun sk ->
-      int 100 ++% (sk $$> (sk $$ int 3))))
+    pushpr p0 (int 2 ++% sh0 p0 (fun sk -> int 100 ++% (sk $$> (sk $$ int 3))))
 end
 ```
 
@@ -160,7 +158,7 @@ test5 = runIdentity . runCC $
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Denotational.html#eff")[Eff Directly in OCaml]
+#link("https://okmij.org/ftp/Denotational.html#eff")[Eff Directly in OCaml]（已收入本文集的《为语义一辩》）
 
 #link("https://okmij.org/ftp/continuations/Eff/delimcc_semantics.ml")[`delimcc_semantics.ml`]（7K） \
 可执行的指称语义，外加两个测试（使用它的示例代码）
@@ -227,7 +225,7 @@ Kido Takahiro（shelarcy）好意调整了代码，并为 Hackage 打好了包�
 #link("https://okmij.org/ftp/continuations/CCmonad/CCRef.hs")[`CCRef.hs`]（20K） \
 三个库的实现
 
-#link("https://okmij.org/ftp/continuations/CCmonad/Mutation.hs")[`Mutation.hs`]（小于 1K） \
+#link("https://okmij.org/ftp/continuations/CCmonad/Mutation.hs")[`Mutation.hs`]（\<1K） \
 引用单元的基本接口，供 `CCRef` 使用
 
 #link("https://okmij.org/ftp/continuations/CCmonad/CC_Test.hs")[`CC_Test.hs`]（7K） \
@@ -243,10 +241,10 @@ Kido Takahiro（shelarcy）好意调整了代码，并为 Hackage 打好了包�
 #link("https://okmij.org/ftp/gengo/CAG-talk.pdf")[`CAG-talk.pdf`]（168K） \
 PDF 的第 57 页定义了多提示符定界控制的冒泡（自底向上）归约语义，`CCExc` 就照着这个定义原样实现。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#denot")[Executable direct denotational semantics of multiprompt delimited control] \
+前面“多提示符定界控制的可执行的直接指称语义”一节 \
 `CCExc` 库看上去正像是以 Haskell 为元语言的可执行指称语义的一个实现。
 
-#link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT - backtracking monad transformer with fair operations and pruning] \
+#link("https://okmij.org/ftp/Computation/monads.html#LogicT")[`LogicT` - backtracking monad transformer with fair operations and pruning]（已收入本文集的《Haskell 等语言中的单子》） \
 `LogicT` 库已经移植到定界控制的新实现 `CCExc` 和 `CCCxe` 上。示例应用之一让计算机自己跟自己在 5×5 的棋盘上下井字棋，我们把它用作新库的宏基准测试。文件 TicTacToe.hs 末尾汇总了结果。新库更快。
 
 == 兼有效应定型、完全可靠性、回答类型修改和多态的定界 continuation
@@ -274,10 +272,10 @@ Genuine shift/reset in Haskell98 \
 #link("https://okmij.org/ftp/Haskell/SRTest.hs")[`SRTest.hs`]（2K） \
 完整的源代码和测试，包括类型安全的 sprintf
 
-#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe Formatted IO] \
+#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe Formatted IO]（已收入本文集的《类型安全的函数式格式化 IO》） \
 类型安全的 sprintf 和 sscanf 的许多别的实现
 
-#link("https://okmij.org/ftp/Computation/monads.html#param-monad")[Variable (type)state ‘monad’] \
+#link("https://okmij.org/ftp/Computation/monads.html#param-monad")[Variable (type)state ‘monad’]（已收入本文集的《Haskell 等语言中的单子》） \
 对参数化（广义）单子的描述
 
 Matthieu Sozeau: The Proved Program of The Month - Type-safe printf via delimited continuations \
@@ -334,12 +332,12 @@ Gasbichler 和 Sperber 的一个微基准测试
 #link("https://okmij.org/ftp/Scheme/delim-control-n.scm")[`delim-control-n.scm`]（7K） \
 完整的 R5RS Scheme 实现，附四个定界控制操作符的回归测试
 
-#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-scheme")[Multi-prompt delimited control in R5RS Scheme]
+前面“R5RS Scheme 中的多提示符定界控制”一节
 
 R. Kent Dybvig, Simon Peyton Jones, and Amr Sabry: A Monadic Framework for Delimited Continuations \
 JFP, v17, N6, pp. 687--730, 2007
 
-== 定界 continuation 确实能做 dynamic-wind
+== 定界 continuation 也能做 dynamic-wind
 
 为了保证发生非局部控制效应时能够释放（以及重新分配）资源，定界控制也需要像 `dynamic-wind` 这样的东西。幸好，有了定界控制操作符，写应用程序的人就能自己写 `dynamic-wind` 了。这个函数不再是原语，不再难以解释，也不再非由语言实现来提供不可。下面给出一段示例代码，推广一下大家熟悉的把异常重新抛出的做法。
 
@@ -369,8 +367,7 @@ Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文�
 
 (define (task title)
   (display title)
-  (display "Current line width: ")
-  (display current-line-width) (newline))
+  (display "Current line width: ") (display current-line-width) (newline))
 
 (define (ex2 flag)
   (task "Begin. ")
@@ -414,8 +411,7 @@ Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文�
  (syntax-rules ()
    ((try-yield exp (r on-r) (v k on-y))
      (let ((exp-r exp))
-       (if (and (pair? exp-r)
-                (eq? (car exp-r) yield-record-tag))
+       (if (and (pair? exp-r) (eq? (car exp-r) yield-record-tag))
          (let ((v (cadr exp-r)) (k (caddr exp-r))) on-y)
          (let ((r exp-r)) on-r))))))
 (define (yield v) (shift k (make-yield-record v k)))
@@ -471,4 +467,4 @@ Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文�
 #link("https://okmij.org/ftp/continuations/dyn-wind.scm")[`dyn-wind.scm`]（9K） \
 完整的 Scheme 代码，包含实现和许多例子
 
-#link("https://okmij.org/ftp/continuations/against-callcc.html#dynamic_wind")[The dynamic-wind problem]
+#link("https://okmij.org/ftp/continuations/against-callcc.html#dynamic_wind")[The dynamic-wind problem]（已收入本文集的《反对 call/cc 的理由》）

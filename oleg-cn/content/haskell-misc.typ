@@ -4,31 +4,31 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/index.html")[Haskell Programming]，作者最后更新于 2018 年 4 月 1 日。]
 
-- #link("https://okmij.org/ftp/Haskell/types.html")[引人入胜的类型]：依赖类型、高秩类型、存在类型等，以及类型层面的逻辑程序设计
-- #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]
-- #link("https://okmij.org/ftp/Computation/monads.html")[回溯、continuation、随机、区域等单子]
-- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应：单子变换器的替代方案]
+- #link("https://okmij.org/ftp/Haskell/types.html")[引人入胜的类型]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）：依赖类型、高秩类型、存在类型等，以及类型层面的逻辑程序设计
+- #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]（已收入本文集的《Haskell 等语言中的单子》）
+- #link("https://okmij.org/ftp/Computation/monads.html")[回溯、continuation、随机、区域等单子]（已收入本文集的《Haskell 等语言中的单子》）
+- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应：单子变换器的替代方案]（已收入本文集）
 - #link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee IO]：处理输入时，除了 Handle 和惰性 IO，还有这种实用又安全的选择
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[算法与数据结构]和#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[第二部分]
-- #link("https://okmij.org/ftp/Computation/lambda-calc.html#lambda-calculator-haskell")[嵌入 Haskell 的实用 lambda 演算器]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值]：Hindley–Milner 类型推断教程
-- #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html#Poly-variadic")[多变元不动点组合子]
-- #link("https://okmij.org/ftp/Computation/free-monad.html")[自由单子与 freer 单子：把单子收回柜子里]
-- #link("https://okmij.org/ftp/continuations/zipper.html#traversable")[由任意 Traversable 得到 zipper]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#perfect-shuffle")[可证明完美的随机洗牌及其纯函数式实现]
-- #link("https://okmij.org/ftp/Haskell/#AIS")[位级的、不用单子和 applicative 的 AIS 船舶报告解析]
-- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#implicit-parameter-neq-dynvar")[隐式参数不具有动态作用域]
-- #link("https://okmij.org/ftp/Haskell/#making-function-strict")[如何不改函数体而使函数严格]
-- #link("https://okmij.org/ftp/Haskell/generics.html")[数据泛型与数据可扩展程序设计]
-- #link("https://okmij.org/ftp/Haskell/#memo-off")[在（AI）搜索问题中阻止记忆化]
-- #link("https://okmij.org/ftp/Haskell/#lazyIO-not-True")[惰性 IO 破坏等式推理]
-- #link("https://okmij.org/ftp/Haskell/#unsafeInterleaveST")[用 `unsafeInterleaveST` 打破引用透明性]
-- #link("https://okmij.org/ftp/Haskell/#observe-strictness")[观察严格性]
-- #link("https://okmij.org/ftp/Haskell/#NewerCGI")[更新的 FastCGI 与节省内存的 IO 接口]
-- #link("https://okmij.org/ftp/Haskell/#catch-MonadIO")[在一般的 `MonadIO` 中捕获异常]
-- #link("https://okmij.org/ftp/Haskell/#sys_open")[简单可靠的单向与双向管道]
-- #link("https://okmij.org/ftp/Haskell/#both-true")[如何不用模式匹配实现 `AND`]
-- #link("https://okmij.org/ftp/Haskell/#takusen")[Takusen：围绕左 fold 枚举器构建的数据库访问库]
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[算法与数据结构]和#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[第二部分]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Computation/lambda-calc.html#lambda-calculator-haskell")[嵌入 Haskell 的实用 lambda 演算器]（已收入本文集的《Lambda 演算与 lambda 演算器》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值]（已收入本文集的《把类型解释为抽象值：Hindley–Milner 类型推断教程》）：Hindley–Milner 类型推断教程
+- #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html#Poly-variadic")[多变元不动点组合子]（已收入本文集的《不动点组合子的多副面孔》）
+- #link("https://okmij.org/ftp/Computation/free-monad.html")[自由单子与 freer 单子：把单子收回柜子里]（已收入本文集）
+- #link("https://okmij.org/ftp/continuations/zipper.html#traversable")[由任意 Traversable 得到 zipper]（已收入本文集的《通用 zipper：遍历的上下文》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#perfect-shuffle")[可证明完美的随机洗牌及其纯函数式实现]（已收入本文集）
+- 位级的、不用单子和 applicative 的 AIS 船舶报告解析
+- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#implicit-parameter-neq-dynvar")[隐式参数不具有动态作用域]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
+- 如何不改函数体而使函数严格
+- #link("https://okmij.org/ftp/Haskell/generics.html")[数据泛型与数据可扩展程序设计]（已收入本文集的《Haskell 中的数据泛型与数据可扩展程序设计》）
+- 在（AI）搜索问题中阻止记忆化
+- 惰性 IO 破坏等式推理
+- 用 `unsafeInterleaveST` 打破引用透明性
+- 观察严格性
+- 更新的 FastCGI 与节省内存的 IO 接口
+- 在一般的 `MonadIO` 中捕获异常
+- 简单可靠的单向与双向管道
+- 如何不用模式匹配实现 `AND`
+- Takusen：围绕左 fold 枚举器构建的数据库访问库
 
 == 在（AI）搜索问题中阻止记忆化
 
@@ -145,7 +145,7 @@ J. Functional Programming, 1997, v7(5), pp. 541--547
 #link("https://okmij.org/ftp/Haskell/STrees.hs")[`STrees.hs`]（11K） \
 我们的例子和基准测试的完整代码。
 
-#link("https://okmij.org/ftp/continuations/index.html")[Delimited control and breadth-first, depth-first, and iterative deepening search] \
+#link("https://okmij.org/ftp/continuations/index.html")[Delimited control and breadth-first, depth-first, and iterative deepening search]（已收入本文集的《Continuation 与定界控制》） \
 关于 BFS 和迭代加深的更多细节
 
 == 用 `unsafeInterleaveST` 打破引用透明性
@@ -413,7 +413,7 @@ Logic in Computer Science (LICS), 2012 \
 
 下面的解析器解析 AIS 消息 1 到 5：位置报告以及船舶数据/航次报告。位流解析引擎是通用的，可以很容易地扩展到其他消息。解析器产生一个 CSV 文件，可以直接上传到数据库。
 
-这个解析器是作为“纯”解析的一个实验而写的，不用 applicative 或单子。因此我们可以充分利用（扩展的）模式守卫、子句式定义以及 Haskell 的其他精妙之处。相比之下，单子子语言表达力较弱，也很丑陋。纯解析的问题在于错误报告。错误是预料之中的（而且实际上相当频繁）：毕竟 AIS 消息是通过无线电传输的。为了指示解析错误并中止对当前消息的处理，我们依靠 Haskell 的 `error`，它可以在纯代码中使用。这样的错误虽然优雅，却无法在纯代码中处理。更有意思的是，这样的错误甚至不保证会被抛出！如果在解析一个结果表明对最终结果并不需要的数据时遇到错误，实际上就不会抛出任何错误。因此传需真的很成问题：我们的解析器并不是返回有效的解析数据或一个错误指示，而只是返回数据——它可能是无效的。也就是说，在试图使用这些数据时，可能会碰上解析错误。
+这个解析器是作为“纯”解析的一个实验而写的，不用 applicative 或单子。因此我们可以充分利用（扩展的）模式守卫、子句式定义以及 Haskell 的其他精妙之处。相比之下，单子子语言表达力较弱，也很丑陋。纯解析的问题在于错误报告。错误是预料之中的（而且实际上相当频繁）：毕竟 AIS 消息是通过无线电传输的。为了指示解析错误并中止对当前消息的处理，我们依靠 Haskell 的 `error`，它可以在纯代码中使用。这样的错误虽然优雅，却无法在纯代码中处理。更有意思的是，这样的错误甚至不保证会被抛出！如果在解析一个结果表明对最终结果并不需要的数据时遇到错误，实际上就不会抛出任何错误。因此按需调用真的很成问题：我们的解析器并不是返回有效的解析数据或一个错误指示，而只是返回数据——它可能是无效的。也就是说，在试图使用这些数据时，可能会碰上解析错误。
 
 幸运的是，这种很晚才报告错误的情况对我们的解析器不是问题。回想一下，它把一行或几行输入转换为一行输出（要载入数据库的 CSV 文件）。在写输出行的时候，求值被强制进行，处理输入消息时遇到的任何问题都会显现出来。为了保证这种“定界的惰性”，我们只需在写一行之前记下输出流中的位置，这样如果写输出行以错误告终，我们就可以回到那里（见代码中的函数 `write_parsed`）。对于这个特定的应用，结果表明大部分代码都可以写在单子之外。
 

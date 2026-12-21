@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import tempfile
 
+import oleg_targets
+
 SOURCE = Path("tapl-cn")
 TEMPLATE = Path(__file__).resolve().parent
 CHAPTER = re.compile(r'^#include "([^"]+)"$', re.MULTILINE)
@@ -366,6 +368,7 @@ def build_oleg(project, output):
     main = (source / "oleg-cn.typ").read_text()
     shutil.copytree(source / "content", project / "content")
     shutil.copy(source / "common.typ", project)
+    shutil.copy(oleg_targets.write(source), project)
     shutil.copy(TEMPLATE / "style.typ", project)
     shutil.copy(SOURCE / "heiti.typ", project)
     (project / "figures").mkdir()
@@ -378,7 +381,8 @@ def build_oleg(project, output):
     for path in CHAPTER.findall(main):
         name = Path(path).stem
         entry = project / f"{name}.typ"
-        entry.write_text(f'{CODE_ENTRY}#include "{path}"\n')
+        # Links to translated okmij.org pages go to the translation's page.
+        entry.write_text(f'{CODE_ENTRY}#import "common.typ": okmij-links\n#show link: okmij-links\n#include "{path}"\n')
         head, body = compile_chapter(entry)
         chapters[name] = body.replace('<section role="doc-endnotes">',
                                       '<section role="doc-endnotes"><h2>注释</h2>')

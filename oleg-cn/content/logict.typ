@@ -4,33 +4,33 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/monads.html")[Monads in Haskell and other languages]，作者最后更新于 2022 年 2 月 1 日。各节注明了各自的版本。本文集其他文章里提到的《LogicT 与公平回溯：带非确定性的单子变换器》即本篇的前三节。]
 
-- #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT：带公平操作和剪枝的回溯单子变换器]
-- #link("https://okmij.org/ftp/Computation/monads.html#fair-bt-stream")[简单的公平且终止的回溯单子变换器]
-- #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]
-- #link("https://okmij.org/ftp/Computation/generators.html")[生成器：遍历、迭代与非确定性的 API]
-- #link("https://okmij.org/ftp/Computation/monads.html#param-monad")[参数化的“单子”]
-- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应：单子变换器的替代方案]
-- #link("https://okmij.org/ftp/Denotational.html#exteff")[用可扩展效应推理]，证明非确定性的许多定律
-- #link("https://okmij.org/ftp/Computation/monads.html#monadplus")[MonadPlus 的定律]
-- #link("https://okmij.org/ftp/Computation/monadic-shell.html")[作为 IO 单子的 UNIX 管道。单子式输入输出与 UNIX shell 程序设计]
-- #link("https://okmij.org/ftp/Haskell/regions.html")[单子式区域]
-- #link("https://okmij.org/ftp/Haskell/set-monad.html")[高效的 Set 单子]
-- #link("https://okmij.org/ftp/Computation/free-monad.html")[自由单子与 freer 单子：把单子收回柜子里]
-- #link("https://okmij.org/ftp/Computation/IO-monad-history.html")[1965 年就已实现的 IO 单子]
+- LogicT：带公平操作和剪枝的回溯单子变换器
+- 简单的公平且终止的回溯单子变换器
+- 纯函数式的惰性非确定性程序设计
+- #link("https://okmij.org/ftp/Computation/generators.html")[生成器：遍历、迭代与非确定性的 API]（已收入本文集）
+- 参数化的“单子”
+- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应：单子变换器的替代方案]（已收入本文集）
+- #link("https://okmij.org/ftp/Denotational.html#exteff")[用可扩展效应推理]（已收入本文集的《为语义一辩》），证明非确定性的许多定律
+- MonadPlus 的定律
+- #link("https://okmij.org/ftp/Computation/monadic-shell.html")[作为 IO 单子的 UNIX 管道。单子式输入输出与 UNIX shell 程序设计]（已收入本文集的《UNIX shell 中的单子式输入输出》）
+- #link("https://okmij.org/ftp/Haskell/regions.html")[单子式区域]（已收入本文集的《基于区域的资源管理》）
+- #link("https://okmij.org/ftp/Haskell/set-monad.html")[高效的 Set 单子]（已收入本文集的《如何限制一个单子而不破坏它》）
+- #link("https://okmij.org/ftp/Computation/free-monad.html")[自由单子与 freer 单子：把单子收回柜子里]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/IO-monad-history.html")[1965 年就已实现的 IO 单子]（已收入本文集）
 - #link("https://okmij.org/ftp/Scheme/monad-in-Scheme.html")[Scheme 中的单子]
-- #link("https://okmij.org/ftp/Haskell/types.html#restricted-datatypes")[受限单子]
-- #link("https://okmij.org/ftp/Haskell/types.html#state-algebra")[作为项代数的 State 单子]
-- #link("https://okmij.org/ftp/Computation/having-effect.html")[产生效应]
-- #link("https://okmij.org/ftp/continuations/undelimited.html#proper-contM")[不定界 continuation 的单子]
-- #link("https://okmij.org/ftp/formalizations/index.html#monadic-SystemF")[把扩充了单子的 System F 形式化]，并机械地证明其类型可靠性
-- #link("https://okmij.org/ftp/Computation/monads.html#random-var-monad")[Monte Carlo 单子：“概率数”的算术]
+- #link("https://okmij.org/ftp/Haskell/types.html#restricted-datatypes")[受限单子]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）
+- #link("https://okmij.org/ftp/Haskell/types.html#state-algebra")[作为项代数的 State 单子]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）
+- #link("https://okmij.org/ftp/Computation/having-effect.html")[产生效应]（已收入本文集）
+- #link("https://okmij.org/ftp/continuations/undelimited.html#proper-contM")[不定界 continuation 的单子]（已收入本文集的《不定界 continuation 是余值而不是函数》）
+- #link("https://okmij.org/ftp/formalizations/index.html#monadic-SystemF")[把扩充了单子的 System F 形式化]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》），并机械地证明其类型可靠性
+- Monte Carlo 单子：“概率数”的算术
 - #link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[把 Scheme 的多值看作效应]。单子的反射与具体化
-- #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：把非确定性看作一种 DSL]
+- #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：把非确定性看作一种 DSL]（已收入本文集的《不用单子的效应：非确定性——回到元语言》）
 - #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#iteratee")[Iteratee IO]：作为单子的 iteratee
-- #link("https://okmij.org/ftp/Computation/monads.html#serially-numbering-monad")[依次编号的单子]
-- #link("https://okmij.org/ftp/continuations/implementations.html#CC-monads")[多提示符定界控制的三种单子变换器]
+- 依次编号的单子
+- #link("https://okmij.org/ftp/continuations/implementations.html#CC-monads")[多提示符定界控制的三种单子变换器]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 - #link("http://www.cas.mcmaster.ca/~carette/pa_monad/")[OCaml 中类似 Haskell 的单子式 `do` 记法]（与 Jacques Carette 和 Lydia E. van Dijk 合作）
-- #link("https://okmij.org/ftp/Haskell/misc.html#catch-MonadIO")[在一般的 `MonadIO` 中捕获异常]
+- #link("https://okmij.org/ftp/Haskell/misc.html#catch-MonadIO")[在一般的 `MonadIO` 中捕获异常]（已收入本文集的《Haskell 程序设计杂篇》）
 
 == LogicT：带公平操作和剪枝的回溯单子变换器
 
@@ -146,7 +146,7 @@ Journal of Functional Programming 21(4-5):413--465, 2011 \
 
 数据类型 `MP a` 表示该语言的语法。函数 `step` 的各个子句以声明的形式定义了归约关系。这个语义是可执行的；有一些函数可以对项求值，需要的话还能观察中间结果。代码包含详尽的测试集。
 
-#link("https://okmij.org/ftp/kakuritu/index.html")[HANSEI: Embedded Probabilistic Programming] \
+#link("https://okmij.org/ftp/kakuritu/index.html")[HANSEI: Embedded Probabilistic Programming]（已收入本文集的《用于概率程序设计的嵌入式领域专用语言》） \
 HANSEI 中非确定性函数的记忆化是按照论文中解释的原理、用线程局部存储实现的。
 
 #link("https://okmij.org/ftp/Haskell/set-monad.html")[Efficient Set monads]（已收入本文集的《如何限制一个单子而不破坏它》） \
@@ -180,24 +180,24 @@ Robert Atkey 在 MSFP 2006 上对这种状态可变的参数化“单子”作�
 
 Robert Atkey: Parameterised Notions of Computation. MSFP2006
 
-#link("https://okmij.org/ftp/Haskell/number-parameterized-types.html#ls-resources")[Lightweight static resources, for safe embedded and systems programming] \
+#link("https://okmij.org/ftp/Haskell/number-parameterized-types.html#ls-resources")[Lightweight static resources, for safe embedded and systems programming]（已收入本文集的《以数为参数的类型》） \
 #link("https://okmij.org/ftp/Computation/resource-aware-prog/RealTime.hs")[`RealTime.hs`]（8K） \
 写设备驱动程序及其生成器时，用 Monadish 静态地跟踪时钟滴答数，来强制满足时序和协议的限制。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[Delimited continuations with effect typing, full soundness, answer-type modification and polymorphism] \
+#link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[Delimited continuations with effect typing, full soundness, answer-type modification and polymorphism]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
 用参数化的单子实现真正的 shift/reset 控制操作符。
 
 Matthieu Sozeau: Type-safe printf using delimited continuations, in Coq（2008 年 1 月） \
 #link("http://lambda-the-ultimate.org/node/2626") \
 参数化的“单子”（在这里叫 GMonad）在 Coq 中的实现。Coq 代码不光定义了 `gret` 和 `gbind` 两个操作，还写出了它们的定律。对每个 GMonad 实例，Coq 都会验证这些定律。
 
-#link("https://okmij.org/ftp/Haskell/regions.html#light-weight")[Lightweight monadic regions] \
+#link("https://okmij.org/ftp/Haskell/regions.html#light-weight")[Lightweight monadic regions]（已收入本文集的《基于区域的资源管理》） \
 论文第 6 节描述了一个手工管理资源的 Haskell 库。资源的释放是显式的，安全性由一种线性类型来保证。我们在 Haskell 中借助幻影类型和参数化的单子，静态地跟踪资源的类型状态，从而实现线性类型。
 
 #link("https://okmij.org/ftp/tagless-final/cookbook.html#linear")[Linear and affine lambda-calculi] \
 tagless-final 编码用状态可变的“单子”跟踪与绑定变量相关联的资源，强制对变量的引用满足线性要求。
 
-#link("https://okmij.org/ftp/Haskell/regions.html#dynlock")[Tracking dynamic values in types]
+#link("https://okmij.org/ftp/Haskell/regions.html#dynlock")[Tracking dynamic values in types]（已收入本文集的《基于区域的资源管理》）
 
 == MonadPlus 的定律
 
@@ -223,7 +223,7 @@ tagless-final 编码用状态可变的“单子”跟踪与绑定变量相关联
 
 我们#emph[想要] `MonadPlus` 满足幺半群定律吗？答案复杂得出人意料。简短地说（也就说得叫人糊涂），要思考非确定性、粗略地估计程序的结果，采用交换幺半群的定律也许是合理的。要是不赞成 `mplus` 满足交换律，也就不该要求它满足结合律。本文举几个简单的例子，说明这个复杂的问题。顺便也谈谈，当初我们为什么会想要等式定律。
 
-等式定律断言两样东西相等。例如，`MonadPlus` 的幺半群左单位律说，#raw("mzero `mplus` m") 和 `m` 必须“一样”。这可以理解为，给定 `mzero` 和 `mplus` 的具体定义，对任意的 `m`，表达式 #raw("mzero `mplus` m") 都会归约到 `m`。这样细看相等，从内涵上看相等，在写实现和证明时最有帮助。我们来取下面这个简单的非确定性计算模型：
+等式定律断言两样东西相等。例如，`MonadPlus` 的幺半群左单位律说，#raw("mzero `mplus` m") 和 `m` 必须“一样”。这可以理解为，给定 `mzero` 和 `mplus` 的具体定义，对任意的 `m`，表达式 #raw("mzero `mplus` m") 都会归约到 `m`。这样细致地、从内涵上看待相等，在写实现和证明时最有帮助。我们来取下面这个简单的非确定性计算模型：
 
 ```haskell
     data NDet a = Fail | One a | Choice (NDet a) (NDet a)
@@ -282,7 +282,7 @@ tagless-final 编码用状态可变的“单子”跟踪与绑定变量相关联
     run (Choice (Choice m1 m2) m) = run (Choice m1 (Choice m2 m))
 ```
 
-回顾一下，在这个实现里，#raw("mzero `mplus` m") 并不归约到 `m`。同样，#raw("m1 `mplus` (m2 `mplus` m3)")，也就是 `Choice m1 (Choice m2 m3)`，与 #raw("(m1 `mplus` m2) `mplus` m3")#footnote[译注　原文在这里把等式两边都写成了右结合，依下文改正。] 是结构不同的两个 `NDet` 值。不过，作为程序，#raw("mzero `mplus` m") 和 `m` 产生同样的结果。而且，不管这两个表达式是多大的表达式的一部分，把前者换成后者，整个程序的结果也不变。（对我们的实现来说，这个断言直观上是对的，要形式地证明却很难。证明和对模观察等价的严格讨论见 JFP 2021。）#raw("m1 `mplus` (m2 `mplus` m3)") 和 #raw("(m1 `mplus` m2) `mplus` m3") 也是一样。正因为结果不变，因为有观察等价，编译器、程序员或工具才可以把 #raw("mzero `mplus` m") 优化成 `m`。推导优化并说明优化何以成立，是等式定律的另一个很有说服力的用处。
+回顾一下，在这个实现里，#raw("mzero `mplus` m") 并不归约到 `m`。同样，#raw("m1 `mplus` (m2 `mplus` m3)")，也就是 `Choice m1 (Choice m2 m3)`，与 #raw("(m1 `mplus` m2) `mplus` m3")#footnote[译注　原文在这里把两个表达式都写成了右结合的形式，依下文改正。] 是结构不同的两个 `NDet` 值。不过，作为程序，#raw("mzero `mplus` m") 和 `m` 产生同样的结果。而且，不管这两个表达式是多大的表达式的一部分，把前者换成后者，整个程序的结果也不变。（对我们的实现来说，这个断言直观上是对的，要形式地证明却很难。证明和对模观察等价的严格讨论见 JFP 2021。）#raw("m1 `mplus` (m2 `mplus` m3)") 和 #raw("(m1 `mplus` m2) `mplus` m3") 也是一样。结果不变，也就是有观察等价，编译器、程序员或工具才可以把 #raw("mzero `mplus` m") 优化成 `m`。推导优化并说明优化何以成立，是等式定律的另一个很有说服力的用处。
 
 最后，不管具体实现如何，我们都可以用等式定律来预言和理解程序的行为。看下面两个程序 `ones` 和 `main`：
 
@@ -333,7 +333,7 @@ tagless-final 编码用状态可变的“单子”跟踪与绑定变量相关联
 
 没有别的定律可用，就得认为 `maintoo` 和 `main` 一样发散。这回结论和直觉相悖了。我们愿意把 #raw("m `mplus` return 2") 理解为一个非确定性选择，其中一个选项是 `2`。因而 `maintoo` 也就有机会给出这个结果。要是 `MonadPlus` 的用意在于表示非确定性、实现非确定性搜索，那搜索过程就该是完备的：只要 `maintoo` 有可能给出 `2`，就迟早应当找到这个 `2`。一个 `mplus` 满足结合律的 `MonadPlus` 实例，不可能实现完备的搜索过程，除非我们假定某种形式的交换律。
 
-要从 `maintoo` 这个例子推出结果 `2`，就得为 `mplus` 添些定律，起码得有 #raw("m `mplus` return v === return v `mplus` m")。甚至可以干脆认为，对任意两个参数 `mplus` 都满足交换律。既交换又结合的 `mplus` 很合乎我们对非确定性选择的直觉。可是它和我们一直沿用的观察概念却有尖锐的冲突：我们说，#raw("return v `mplus` something") 应当被观察为给出结果 `v`。如果 `mplus` 交换，#raw("return 1 `mplus` return 2") 和 #raw("return 2 `mplus` return 1") 就应当相等，观察到的却分别是 `1` 和 `2`。把 `1` 和 `2` 当作同一个观察，怎么也说不过去。我们只好重新定义观察，把 #raw("return v `mplus` m") 看作这样一个程序：在某一次运行中，它#emph[可能]给出结果 `v`。程序也可能以别的结果告终。这样的观察概念虽说很直观，却太弱了，听起来活像惯常的免责条款：我们卖给您的程序兴许什么也不干。嗯，颇有点儿非确定性的味道。
+要从 `maintoo` 这个例子推出结果 `2`，就得为 `mplus` 添些定律，起码得有 #raw("m `mplus` return v === return v `mplus` m")。甚至可以干脆认为，对任意两个参数 `mplus` 都满足交换律。既交换又结合的 `mplus` 很合乎我们对非确定性选择的直觉。可是它和我们一直沿用的观察概念却有尖锐的冲突：我们说，#raw("return v `mplus` something") 应当被观察为给出结果 `v`。如果 `mplus` 交换，#raw("return 1 `mplus` return 2") 和 #raw("return 2 `mplus` return 1") 就应当相等，观察到的却分别是 `1` 和 `2`。把 `1` 和 `2` 当作同一个观察，怎么也说不过去。我们只好重新定义观察，把 #raw("return v `mplus` m") 看作这样一个程序：在某一次运行中，它#emph[可能]给出结果 `v`。程序也可能以别的结果告终。这样的观察概念虽说很直观，却很弱，听起来活像惯常的免责条款：我们卖给您的程序兴许什么也不干。嗯，颇有点儿非确定性的味道。
 
 把交换幺半群的定律当作一份宽泛得过了头的#emph[规约]，还是有道理的。规约预言了许许多多可能的答案，一个 `MonadPlus` 实现只要给出其中一个，就应当算是正确的。不过，得明说我们是这样理解的。为了不和通常所说的观察——程序实际上返回了什么——混淆，我们不该说 `MonadPlus` #emph[必须]满足结合律和交换律。程序 #raw("m1 `mplus` (m2 `mplus` m3)") 打印的结果仍可能同 #raw("(m1 `mplus` m2) `mplus` m3") 打印的不同。
 
@@ -349,17 +349,17 @@ JFP 2021 的论文 Not by Equations Alone 极其详尽地讨论了非确定性�
 
 Ralf Hinze: Deriving Backtracking Monad Transformers. ICFP 2000
 
-#link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT - backtracking monad transformer with fair operations and pruning]
+前面“LogicT：带公平操作和剪枝的回溯单子变换器”一节
 
-#link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[Purely Functional Lazy Non-deterministic Programming]
+前面“纯函数式的惰性非确定性程序设计”一节
 
-#link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]，JFP 2021
+#link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]，JFP 2021（已收入本文集的《为语义一辩》）
 
 == Monte Carlo 单子：“概率数”的算术
 
 下面这篇文章讨论“模糊”的、带概率的数的一门（子）语言。用这门语言写出的算术表达式看起来和寻常的一样，只不过表达式中的变量指的是随机量。用户可以为每个随机量精确地指定概率分布曲线的形状。模糊数的算术表达式在物理学和统计学中时常出现。物理量往往没法用一个数来描述。由于测量误差，或是由于相应的物理过程本身的性质，它们是随机量。用模糊数的语言，我们可以让误差分析自动进行，并估计所得的分布。
 
-问题比看起来要复杂。一个显而易见的解法是用分布函数表示模糊数。把操作符 `+` 推广一下，让它取两个分布函数作参数，给出和的分布函数。其余算术操作符和函数也相应地提升。正如 Jerzy Karczmarczuk 指出的，这个朴素的办法麻烦重重。例如，模糊数不能成为 Num 类的实例，因为当时 Num 类要求其成员也属于 Eq 类，而函数的比较一般是不可判定的。更直接的问题是，分布的算术远为复杂。分布不是线性的：和的分布是各加数分布的#emph[卷积]。除法尤其麻烦，特别是分母取零的概率不为零的时候。
+问题比看起来要复杂。一个显而易见的解法是用分布函数表示模糊数。把操作符 `+` 推广一下，让它取两个分布函数作参数，给出和的分布函数。其余算术操作符和函数也相应地提升。正如 Jerzy Karczmarczuk 指出的，这个朴素的办法麻烦重重。例如，模糊数不能成为 Num 类的实例，因为 Num 类要求其成员也属于 Eq 类，而函数的比较一般是不可判定的。更直接的问题是，分布的算术远为复杂。分布不是线性的：和的分布是各加数分布的#emph[卷积]。要是分母取零的概率不为零，除法就尤其麻烦。
 
 下面这篇文章另辟蹊径。关键在于看出，我们无须“符号地”摆弄分布。我们用一个#emph[计算]表示一个随机变量。把这个计算执行一遍，就产生一个数。反复执行许多遍，就产生许多数——它的分布的一个样本。我们可以把标准的算术操作符和函数（包括比较）提升到这样的计算上来，写出以这些随机计算为运算对象、看起来和平常一样的算术表达式。然后把所得的表达式执行许多遍，就得到结果量的一个样本分布。凭这个样本，我们可以估计结果量的数学期望、方差以及其他各阶矩。因而我们的方法是用 Monte Carlo 法估计一个复杂的分布。
 
@@ -377,7 +377,7 @@ Ralf Hinze: Deriving Backtracking Monad Transformers. ICFP 2000
 Re: Non-local arithmetic. \
 带源代码和例子的文章，2001 年 10 月 31 日星期三 17:48:33 -0800 贴在新闻组 comp.lang.functional 上。
 
-#link("https://okmij.org/ftp/kakuritu/index.html")[HANSEI]：用于概率模型与（嵌套）推断的嵌入式领域专用语言
+#link("https://okmij.org/ftp/kakuritu/index.html")[HANSEI]：用于概率模型与（嵌套）推断的嵌入式领域专用语言（已收入本文集的《用于概率程序设计的嵌入式领域专用语言》）
 
 == 怎样证明单子定律
 

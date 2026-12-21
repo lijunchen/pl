@@ -348,7 +348,7 @@ POPL 2017 论文，第 3 节。讲解推送式与拉取式流处理
 Mary Shaw, William A. Wulf and Ralph L. London. Abstraction and verification in Alphard: defining and specifying iteration and generators. \
 Communications of the ACM, v20, N8, pp. 553-564. August 1977
 
-#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers]
+#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers]（已收入本文集的《流与增量处理》）
 
 #link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee]：增量式的多层输入处理与集合枚举
 

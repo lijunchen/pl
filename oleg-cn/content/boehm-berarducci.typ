@@ -442,7 +442,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 #link("https://okmij.org/ftp/tagless-final/Algebra.html")[Introduction to Algebras for Computer Scientists]（已收入本文集的《代数》）
 
-见下文“怎样取函数式流的尾部”一节：Böhm–Berarducci 编码在余归纳数据类型上的应用。
+见后文“怎样取函数式流的尾部”一节：Böhm–Berarducci 编码在余归纳数据类型上的应用。
 
 == Tagless-final 表示与 Böhm–Berarducci 表示，以及对 tagless-final 项的模式匹配
 
@@ -615,6 +615,6 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
 #link("https://okmij.org/ftp/Haskell/car-fstream.lhs")[`car-fstream.lhs`]（6K） \
 文学式 Haskell 代码，附有例子和解释。
 
-#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)]
+#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)]（已收入本文集的《流与增量处理》）
 
 #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[Fair and expressive backtracking monad transformer]（已收入本文集的《LogicT 与公平回溯：带非确定性的单子变换器》）

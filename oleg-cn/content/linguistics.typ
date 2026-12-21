@@ -4,21 +4,21 @@
 
 #note[原文：#link("https://okmij.org/ftp/gengo/")[Semantics of Natural Languages]（页面标题 Natural Language Semantics），作者最后更新于 2025 年 12 月 8 日。]
 
-- #link("https://okmij.org/ftp/gengo/#same")[“相同”“不同”“总共”的组合语义]
-- #link("https://okmij.org/ftp/gengo/#LGCFG")[就一切实际用途而言，Lambek 文法与上下文无关文法强等价]
-- #link("https://okmij.org/ftp/gengo/#new-PLA")[静态的正统一阶逻辑中的回指]
-- #link("https://okmij.org/ftp/gengo/#hier")[Continuation 层级与量词辖域]
+- “相同”“不同”“总共”的组合语义
+- 就一切实际用途而言，Lambek 文法与上下文无关文法强等价
+- 静态的正统一阶逻辑中的回指
+- Continuation 层级与量词辖域
 - #link("https://okmij.org/ftp/gengo/NASSLLI10/")[Lambda：句法与语义的终极接口]
-- #link("https://okmij.org/ftp/gengo/poly-event/")[多项式事件语义：一种无变量的事件语义]
-- #link("https://okmij.org/ftp/gengo/#semantics-styles")[两种风格的语义分析：证明搜索与计算]
+- #link("https://okmij.org/ftp/gengo/poly-event/")[多项式事件语义：一种无变量的事件语义]（已收入本文集）
+- 两种风格的语义分析：证明搜索与计算
 - #link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义（TS）]
 - #link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]
-- #link("https://okmij.org/ftp/gengo/#Scala-trace")[Montague 语义与 Scala 程序设计]
-- #link("https://okmij.org/ftp/gengo/#LGCS")[讲给计算机科学家听的 Lambek 文法]
-- #link("https://okmij.org/ftp/gengo/#coord")[典型的成分与非典型的并列：范畴语法的一个简单解释]
-- #link("https://okmij.org/ftp/gengo/#applicative")[Applicative 抽象范畴语法]
-- #link("https://okmij.org/ftp/gengo/#nl-cbe")[以“通过求值来编译”作为句法与语义的接口]
-- #link("https://okmij.org/ftp/gengo/#tohoku-talk")[报告：计算机科学和语言学中的定界 continuation]
+- Montague 语义与 Scala 程序设计
+- 讲给计算机科学家听的 Lambek 文法
+- 典型的成分与非典型的并列：范畴语法的一个简单解释
+- Applicative 抽象范畴语法
+- 以“通过求值来编译”作为句法与语义的接口
+- 报告：计算机科学和语言学中的定界 continuation
 
 == Montague 语义与 Scala 程序设计
 
@@ -119,7 +119,7 @@ fun x -> see x john
 
 因此，可以把语迹的意义取为 `(shift (fun k -> k))`。#footnote[译注　原文此处在 `k -> k` 之前多了一个左括号。]要给这个表达式定型，我们需要能修改回答类型的 shift。
 
-关于自然语言中的定界控制，单中杰（Chung-chieh Shan）在一章题为“语言的副作用”（Linguistic Side Effects）的文章中有极详细的讨论。他分析了更复杂的句子，譬如：
+关于自然语言中的定界控制，单中杰（Chung-chieh Shan）在书中题为“语言的副作用”（Linguistic Side Effects）的一章里有极详细的讨论。他分析了更复杂的句子，譬如：
 
 ```
 (10) Who _ saw his mother?
@@ -167,14 +167,14 @@ New Frontiers in Artificial Intelligence. JSAI-isAI 2019. Lecture Notes in Compu
 #link("https://okmij.org/ftp/gengo/LambekACG-talk.pdf")[`LambekACG-talk.pdf`]（257K） \
 2019 年 11 月 12 日在日本横滨举行的 LENLS 2019 上所作的报告。
 
-#link("https://okmij.org/ftp/gengo/LG-algebra.html")[Lambek Grammars as an embedded DSL: a tool for semanticists]
+#link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]
 
-#link("https://okmij.org/ftp/gengo/#LGCS")[Lambek Grammars for Computer Scientists] \
+后文“讲给计算机科学家听的 Lambek 文法”一节 \
 这份报告从直观上说明了，为什么把 Lambek 文法和上下文无关文法联系起来这么难。
 
 == “相同”“不同”“总共”的组合语义
 
-对于 #emph[same]（相同）、#emph[different]（不同）之类的对称谓词的内部解读，以及 #emph[a total of]（总共）之类的求和短语，我们提出一种严格组合的统一处理办法。我们的分析容许对称谓词和求和谓词在同一句中出现多次，还可伴有多个量化成分。我们把对称谓词和求和短语当作对选择函数作量化的、宽辖域的广义存在量词。和 Barker 的寄生辖域一样，我们把对称表达式和求和表达式看成广义量词，并把它们和全称量化联系起来。不过，我们的量词取宽辖域，无须寄生，也就避开了 Barker 对全称量化的非标准解释。
+对于 #emph[same]（相同）、#emph[different]（不同）之类的对称谓词的内部解读，以及 #emph[a total of]（总共）之类的求和短语，我们提出一种严格组合的统一处理办法。我们的分析容许对称谓词和求和谓词在同一句中出现多次，还可伴有多个量化成分。我们把对称谓词和求和短语当作对选择函数作量化的、宽辖域的广义存在量词。和 Barker 的寄生辖域一样，我们把对称表达式和求和表达式看成广义量词，并把它们和全称量化联系起来。不过，我们的量词取宽辖域，而不是寄生辖域，并且避开了 Barker 对全称量化的非标准解释。
 
 我们借助熟悉的量词提升框架来介绍这些分析。我们把这个框架说得更精确些，把它当作类型逻辑语法的一个不那么形式化的版本。
 
@@ -205,11 +205,11 @@ New Frontiers in Artificial Intelligence. JSAI-isAI 2019. Lecture Notes in Compu
 
 == 两种风格的语义分析：证明搜索与计算
 
-语义分析的目的之一是理解，即弄清一句话的意义。分析的对象通常是这句话的某种或多或少抽象了的形式，其中撇开了读音和书写上的种种特性，往往还撇开了变格、变位等等。把这叫作 “spellout” 也未尝不可，不过我们这里还是叫它“抽象形式”。找到恰当的抽象层次是难题之一。
+语义分析的目的之一是理解，即弄清一句话的意义。分析的对象通常不是原原本本的话语，而是它的某种或多或少抽象了的形式，撇开了读音和书写上的种种特性，往往还撇开了变格、变位等等。把这叫作 “spellout” 也未尝不可，不过我们这里还是叫它“抽象形式”。找到恰当的抽象层次是难题之一。
 
 大体上看，可以辨出两种分析的观点。一种是证明搜索：在一个逻辑系统里构造一个推导，使其结论和话语的抽象形式有直接关系。成功地找到了推导，就当作是这句话合乎语法的证据。再从推导中读出意义来。证明搜索的观点在类型逻辑语法中表露无遗，也是一般的范畴语法的基础。把句法分析看作演绎的确很有吸引力，能让人洞悉其中的逻辑。然而，要刻画所有可能的推导所成的空间，往往很难。很难看出，凡是能推导的，说这门母语的人就会认为合乎语法，而凡是他们认为合乎语法的，也都推导得出。要作出否定的预测尤其困难：要证明对某个特定的句子，无论我们怎么费心去构造，确实都不可能有推导。
 
-另一种观点，单中杰在他那几篇论语言副作用的论文里阐述得最为清楚。（话语表示理论（DRT）也属这一脉。）这种观点的出发点是计算而非证明：把原句看成一个程序，它把意义计算出来，结果是一个逻辑公式。像任何程序一样，它也可能失败：引发“异常”，或是还没算出任何结果就停了下来。这样，从计算的观点看，意义是一个过程的结果，这个过程大致是确定性的，本来就有偏性，通常有精确的规约，往往还能机械地执行。正因为是一个算法过程，说它和“现实生活”有关、有生理上的依据，也就颇有几分可信。缺点是，计算过程很死板。况且人又太容易陷进细节里去（控制操作符、单子的实现等等）。本工作从计算的观点出发，力图提高它的抽象层次，略去实现细节，添上“恰到好处”的灵活性。
+另一种观点，单中杰在他那几篇论语言副作用的论文里阐述得最为清楚。（话语表示理论（DRT）也属这一脉。）这种观点的出发点是计算而非证明：把原句看成一个程序，它把意义计算出来，结果是一个逻辑公式。像任何程序一样，它也可能失败：引发“异常”，或是还没算出任何结果就停了下来。这样，从计算的观点看，意义是一个过程的结果，这个过程大致是确定性的，本质上是偏的，通常有精确的规约，往往还能机械地执行。正因为是一个算法过程，说它和“现实生活”有关、有生理上的依据，也就颇有几分可信。缺点是，计算过程很死板。况且人又太容易陷进细节里去（控制操作符、单子的实现等等）。本工作从计算的观点出发，力图提高它的抽象层次，略去实现细节，添上“恰到好处”的灵活性。
 
 === 版本
 
@@ -228,7 +228,7 @@ Applicative Abstract Categorial Grammars in Full Swing \
 
 为了把 continuation 层级和量化安全地结合起来，我们赋予一些常用的非形式化手段以精确的逻辑含义，譬如选取一个变量再把它约束起来。变量名由类型推断来确定，“未受约束的语迹”就此绝迹。
 
-在我们的分析里，量词歧义的根源只有一个，就是量词一词多义，或者说有几种不同的强度。借助 continuation 层级，可以给量词指派强度，由此决定它们的辖域。不定词和全称量词在辖域上的表现之所以不同，是因为相应的词项被赋予了不同的强度。介词短语（PP）和嵌入的小句与主句一样，都给其中的量词划定了辖域。不过，与主句不同，它们所划的界只管到层级中的某一级，级别更高的量词就能越出去，取得更宽的辖域。强度和岛这样相互作用，便解释了复杂的量词辖域现象。
+在我们的分析里，量词歧义的根源只有一个，就是量词一词多义，或者说有几种不同的强度。借助 continuation 层级，可以给量词指派强度，由此决定它们的辖域。不定名词短语和全称量词在辖域上的表现之所以不同，是因为相应的词项被赋予了不同的强度。介词短语（PP）和嵌入的小句与主句一样，都给其中的量词划定了辖域。不过，与主句不同，它们所划的界只管到层级中的某一级，级别更高的量词就能越出去，取得更宽的辖域。强度和岛这样相互作用，便解释了复杂的量词辖域现象。
 
 我们给出一种节省的“直接风格”，也就是按需使用 continuation 层级。这样，不带量词的词项和短语就能保留原来简单的、未经提升的类型。
 
@@ -291,7 +291,7 @@ AACG 经过简化、打磨和进一步的发展，成了#link("https://okmij.org
 
 #link("https://okmij.org/ftp/gengo/applicative-symantics/Abstract.hs")[`Abstract.hs`]（11K） \
 Abstract 语言的定义和它到表层“句法”的映射 \
-我们先为一个小片段定义 Abstract，后来又加入了句子合取、回指、量词、代词、虚词等。
+我们先为一个小片段定义 Abstract，后来又加入了句子合取、回指、量词、代词、虚位词（expletive）等。
 
 #link("https://okmij.org/ftp/gengo/applicative-symantics/Logic.hs")[`Logic.hs`]（6K） \
 表示意义的语言：一阶谓词逻辑
@@ -356,7 +356,7 @@ ESSLLI 2008 Workshop on Symmetric calculi and Ludics for the semantic interpreta
 #link("https://okmij.org/ftp/gengo/gengo-side-effects-cbn.elf")[`gengo-side-effects-cbn.elf`]（19K） \
 完整代码，包含论文里所作的全部分析
 
-#link("https://okmij.org/ftp/continuations/index.html#cbn-shift")[按名调用的有类型 shift/reset 演算] \
+#link("https://okmij.org/ftp/continuations/index.html#cbn-shift")[按名调用的有类型 shift/reset 演算]（已收入本文集的《Continuation 与定界控制》） \
 我们的中间语言
 
 == 报告：计算机科学和语言学中的定界 continuation

@@ -176,7 +176,7 @@ OCaml 版本：Cartwright–Felleisen 框架的现代重构。示例效应有状
 
 ==== 参考文献
 
-#link("https://okmij.org/ftp/tagless-final/")[Tagless-final style]
+#link("https://okmij.org/ftp/tagless-final/")[Tagless-final style]（已收入本文集的《tagless-final 风格》）
 
 === 定义状态
 
@@ -547,7 +547,7 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
 
 ==== 参考文献
 
-#link("https://okmij.org/ftp/Haskell/extensible/index.html#introduction")[Extensible Effects: an alternative to Monad Transformers] \
+#link("https://okmij.org/ftp/Haskell/extensible/index.html#introduction")[Extensible Effects: an alternative to Monad Transformers]（已收入本文集的《可扩展效应：单子变换器的替代方案》） \
 特别参见论文《Freer Monads, More Extensible Effects》的第 2.5 节。
 
 == 四、高阶程序设计是一种效应

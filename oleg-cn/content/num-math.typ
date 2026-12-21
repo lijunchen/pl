@@ -4,26 +4,26 @@
 
 #note[原文：#link("https://okmij.org/ftp/NumMath.html")[Numerical Math and Scientific Computing]，作者最后更新于 2026 年 4 月 7 日。]
 
-- 下文“生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系”
-- 下文“快速且可向量化的 atan”
+- 生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系
+- 快速且可向量化的 atan
 - #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[几经周折优化 AXPY]
 - #link("https://okmij.org/ftp/Algorithms/matmul.html")[从几个不大常见的角度看矩阵与矩阵相乘]
-- #link("https://okmij.org/ftp/meta-programming/HPC.html#GE-generation")[生成高效而又高度特化的高斯消去代码]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Smolyak")[稀疏网格]：多维插值、逼近与积分
+- #link("https://okmij.org/ftp/meta-programming/HPC.html#GE-generation")[生成高效而又高度特化的高斯消去代码]（已收入本文集的《高性能计算中的程序生成》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Smolyak")[稀疏网格]：多维插值、逼近与积分（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/ML/powser.html")[认真对待幂级数]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Bernoulli")[快速计算伯努利数]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#basewidth")[任意底数下大数的高效整数对数]
-- 下文“程序设计语言对新兴存储器技术的支持”：第 181 届湘南研讨会
-- #link("https://okmij.org/ftp/Streams.html#sdr-bench")[高性能信号处理]：用软件实时接收调频广播
-- 下文“LinAlg：基本线性代数与优化类库”
-- #link("https://okmij.org/ftp/Graphics.html#cpp.improc")[灰度图像处理]
-- 下文“傅里叶积分与离散／快速傅里叶变换”
-- 下文“3 的幂”
-- 下文“一个学会玩二十一点的神经元”
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Bernoulli")[快速计算伯努利数]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#basewidth")[任意底数下大数的高效整数对数]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- 程序设计语言对新兴存储器技术的支持：第 181 届湘南研讨会
+- #link("https://okmij.org/ftp/Streams.html#sdr-bench")[高性能信号处理]：用软件实时接收调频广播（已收入本文集的《流与增量处理》）
+- LinAlg：基本线性代数与优化类库
+- #link("https://okmij.org/ftp/Graphics.html#cpp.improc")[灰度图像处理]（已收入本文集）
+- 傅里叶积分与离散／快速傅里叶变换
+- 3 的幂
+- 一个学会玩二十一点的神经元
 
 == 生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系
 
-最近的工作表明，可以用分阶段和抽象解释推导出一系列正确的组合电路族，并以对规模为 $2^n$ 的快速傅里叶变换（FFT）的深入分析说明了这种技术。生成的代码质量颇有希望，不过，它用的浮点运算比著名的 FFTW 小段代码（codelet）和分裂基算法都多。
+最近的工作表明，可以用分阶段和抽象解释推导出正确的组合电路族，并以对规模为 $2^n$ 的快速傅里叶变换（FFT）的深入分析说明了这种技术。生成的代码质量颇有希望，不过，它用的浮点运算比著名的 FFTW 小段代码（codelet）和分裂基算法都多。
 
 本文表明，用分阶段和抽象解释，事实上可以生成浮点运算次数分别与分裂基算法和 FFTW 一样的电路。不仅如此，在复数乘法的两种标准实现之间作一选择，得到的结果就分别与这两种算法相符。这样，我们就给出了推导这两种不同算法的一个构造性方法。
 
@@ -33,7 +33,7 @@
 
 === 版本
 
-当前版本为 2004 年 12 月
+当前版本为 2004 年 12 月。
 
 === 参考文献
 
@@ -48,16 +48,16 @@ Proc. of ICESS'04, the First International Conference on Embedded Software and S
 #link("http://www.fftw.org") \
 FFTW: Fastest Fourier Transform in the West
 
-#link("https://okmij.org/ftp/meta-programming/HPC.html#framework")[Generating optimal code with confidence] \
+#link("https://okmij.org/ftp/meta-programming/HPC.html#framework")[Generating optimal code with confidence]（已收入本文集的《高性能计算中的程序生成》） \
 分阶段与抽象解释的一般框架的说明
 
 == 快速且可向量化的 atan
 
-数值计算中随处可见速度与精度之间的权衡。这里举一个例子：计算反正切（atan），精度要达到所用领域可以接受的程度，快则要快得#emph[可移植]。我们的代码在 x86-64 体系结构上（atan 的计算会自动向量化）和一种 AArch32 体系结构上（树莓派 Zero）都跑得很好。
+数值计算中随处可见速度与精度之间的权衡。这里举一个例子：计算反正切（atan），精度只需达到目标领域可以接受的程度，速度则要#emph[可移植地]快。我们的代码在 x86-64 体系结构上（atan 的计算会自动向量化）和一种 AArch32 体系结构上（树莓派 Zero）都跑得很好。
 
-软件定义无线电（SDR），具体说，接收调频广播，就是速度远比精度重要的一个例子。要在一台普通的笔记本电脑上，用软件来做调频收音机几乎所有的工作，颇有挑战性：常用来采集无线电信号并把它数字化的 HackRF One 板，每秒钟要送出 200 万到 2000 万个样本。每个样本是一对 32 位浮点数。那么，一个典型的 3 GHz CPU 花在每个样本上的时间就不能超过 1500 个 CPU 周期。作个比较，在高档的 Intel Sandy Bridge E 级 CPU 上，访问 L3 缓存可能要花上 38 个周期，访问主存要 100 多个周期。可用的周期很紧张。
+软件定义无线电（SDR），具体说，接收调频广播，就是速度远比精度重要的一个例子。要在一台普通的笔记本电脑上，用软件来做调频收音机几乎所有的工作，颇有挑战性：常用来采集无线电信号并把它数字化的 HackRF One 板，每秒钟要送出 200 万到 2000 万个样本。每个样本是一对 32 位浮点数。那么，一个典型的 3 GHz CPU 花在每个样本上的时间就不能超过 1500 个 CPU 周期。作个比较，在高档的 Intel Sandy Bridge E 级 CPU 上，访问 L3 缓存可能要花多达 38 个周期，访问主存要 100 多个周期。可用的周期很紧张。
 
-接收调频广播时最费事的运算之一是解调，具体说就是计算反正切，也就是所谓的 `atan2`。x86 指令集虽有一条专门干这件事的指令 `FPATAN`，用它却不是个好主意。它很慢（要花上 160 个周期），又不能向量化。调用 `libc` 的 `atan2f` 也不是个好主意，因为函数调用、保存和恢复寄存器都有开销。它还妨碍自动向量化。`FPATAN` 和 `atan2f` 计算反正切都达到了 IEEE 浮点算术要求的精度。然而，接收到的无线电信号本来就带噪声，用不着这么高的精度。所以，反正切算得稍微不那么精确也就够用了，我们可以转而追求速度。（调频收音机的代码还能保证输入样本是正常的浮点数——没有 NaN、无穷大、`-0.0`——并在计算反正切时利用这一点。）
+接收调频广播时最费事的运算之一是解调，具体说就是计算反正切，也就是所谓的 `atan2`。x86 指令集虽有一条专门干这件事的指令 `FPATAN`，用它却不是个好主意。它很慢（可能要花多达 160 个周期），又不能向量化。调用 `libc` 的 `atan2f` 也不是个好主意，因为函数调用、保存和恢复寄存器都有开销。它还妨碍自动向量化。`FPATAN` 和 `atan2f` 计算反正切都达到了 IEEE 浮点算术要求的精度。然而，接收到的无线电信号本来就带噪声，用不着这么高的精度。所以，反正切算得稍微不那么精确也就够用了，我们可以转而追求速度。（调频收音机的代码还能保证输入样本是正常的浮点数——没有 NaN、无穷大、`-0.0`——并在计算反正切时利用这一点。）
 
 出于以上种种原因，代表 SDR 最高水平的 GNU Radio 用了所谓的 `fast_atan2f.cc`。它的要点是把 atan 的计算换成查一张预先算好数值的表，再做线性插值。想法极好，实现却配不上它。代码做了太多比较，因而有太多分支。
 
@@ -92,7 +92,7 @@ FFTW: Fastest Fourier Transform in the West
 
 === 版本
 
-当前版本为 2024 年 9 月
+当前版本为 2024 年 9 月。
 
 === 参考文献
 
@@ -138,7 +138,7 @@ README 文件对这些功能及其用法讲得详细得多。文件里有许多�
 
 === 版本
 
-当前版本为 4.4，2002 年 11 月 29 日
+当前版本为 4.4，2002 年 11 月 29 日。
 
 === 参考文献
 
@@ -158,7 +158,7 @@ LAStreams 的接口定义
 
 #link("https://okmij.org/ftp/cpp-digest/more_promises.txt")[`more_promises.txt`]（9K） \
 扩充的 LinAlg.shar 中，许诺给出一个矩阵的（惰性）SVD \
-一篇老文章，今天仍有意义。1996 年 2 月 27 日星期二 11:31:08 CST 发表于新闻组 comp.c++.moderated、comp.sys.mac.programmer.tools、comp.sys.mac.scitech、sci.math.num-analysis。
+一篇老文章，今天仍有意义。1996 年 2 月 27 日（星期二）11:31:08 CST 发表于新闻组 comp.c++.moderated、comp.sys.mac.programmer.tools、comp.sys.mac.scitech、sci.math.num-analysis。
 
 LinAlg 也提交给了 Netlib。
 
@@ -184,7 +184,7 @@ LinAlg 也提交给了 Netlib。
 
 === 版本
 
-当前版本为 1.2，1998 年 12 月 25 日
+当前版本为 1.2，1998 年 12 月 25 日。
 
 === 参考文献
 
@@ -197,7 +197,7 @@ LinAlg 也提交给了 Netlib。
 
 === 版本
 
-当前版本为 1.1，1997 年 12 月 18 日
+当前版本为 1.1，1997 年 12 月 18 日。
 
 === 参考文献
 
@@ -214,7 +214,7 @@ ANSI C 源代码，虽说是用 C++ 风格写的。代码和示例输出都有�
 
 === 版本
 
-当前版本为 1.1，1995 年 3 月
+当前版本为 1.1，1995 年 3 月。
 
 === 参考文献
 

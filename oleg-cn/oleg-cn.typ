@@ -1,4 +1,4 @@
-#import "common.typ": upright-han, heiti-font, natural-delims
+#import "common.typ": upright-han, heiti-font, natural-delims, okmij-links
 // Oleg 文集 — Oleg Kiselyov 发表在 okmij.org 上的若干文章的简体中文译稿。
 
 #set document(title: "Oleg 文集", author: "Oleg Kiselyov")
@@ -33,6 +33,8 @@
 #show regex("[A-Za-z]’|’[A-Za-z0-9]|[A-Za-z]—[A-Za-z]"): set text(font: "New Computer Modern")
 #show emph: upright-han
 #show strong: upright-han.with(weight: 400)
+// 指向已译文章的原文链接改指译文。
+#show link: okmij-links
 #show heading: set text(font: ((name: "New Computer Modern", covers: "latin-in-cjk"), heiti-font))
 // 每篇文章另起一页，标题放大，脚注编号按章重新计数；目录标题不另起页。
 #show heading.where(level: 1, outlined: true): it => {
@@ -123,6 +125,11 @@
 #include "content/zipper.typ"
 #include "content/tagless-final.typ"
 #include "content/tf-datatypes.typ"
+#include "content/tf-semantics.typ"
+#include "content/tf-pe-db.typ"
+#include "content/tf-sharing.typ"
+#include "content/typed-compilation.typ"
+#include "content/typed-formatting.typ"
 #include "content/tf-compiler.typ"
 #include "content/meta-programming.typ"
 #include "content/metaocaml.typ"

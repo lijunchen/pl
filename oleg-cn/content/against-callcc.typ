@@ -14,7 +14,7 @@
 
 / 即便在理论上，`call/cc` 的表达力也不强: 单凭 `call/cc` 这一个控制操作符，可以证明连异常都实现不了，更不用说其他控制特性了，见 #link("https://okmij.org/ftp/continuations/undelimited.html#delim-vs-undelim")[Vast difference between delimited and undelimited continuations]（亦见本文集所收的《不定界 continuation 是余值而不是函数》）。
 
-/ 缺乏可组合性: 不定界 continuation 不能组合——#link("https://okmij.org/ftp/continuations/undelimited.html#introduction")[不定界 continuation 不是函数]。捕获的不定界 continuation 本质上是一个向后的标签，可以不顾任何词法作用域地 `goto` 过去，即使当前过程已经结束也照样可以。用 `call/cc` 编程，比 Dijkstra 那封著名的信所抨击的 Fortran 和 Algol 中的 `goto` 还要缺乏结构。
+/ 缺乏可组合性: 不定界 continuation 不能组合——#link("https://okmij.org/ftp/continuations/undelimited.html#introduction")[不定界 continuation 不是函数]（已收入本文集的《不定界 continuation 是余值而不是函数》）。捕获的不定界 continuation 本质上是一个向后的标签，可以不顾任何词法作用域地 `goto` 过去，即使当前过程已经结束也照样可以。用 `call/cc` 编程，比 Dijkstra 那封著名的信所抨击的 Fortran 和 Algol 中的 `goto` 还要缺乏结构。
 
 / 内存泄漏: 使用 `call/cc`——无论是直接使用，还是包含在库函数中——很容易泄漏大量内存。如何以可移植的方式堵住这些漏洞，尚不清楚。
 
@@ -91,7 +91,7 @@ R7RS 邮件列表上的讨论，2012 年 2 月至 3 月。 \
 #link("https://okmij.org/ftp/continuations/gen-leak.scm")[`gen-leak.scm`]（2K） \
 可移植的 Scheme 代码，演示捕获完整的（比需要的更长的）continuation 所造成的内存泄漏。
 
-#link("https://okmij.org/ftp/continuations/shift-reset.scm")[`shift-reset.scm`]（不到 1K） \
+#link("https://okmij.org/ftp/continuations/shift-reset.scm")[`shift-reset.scm`]（\<1K） \
 POPL 1994 中用 `call/cc` 实现 `shift` 的代码。
 
 == `call/cc` 能实现 `shift`？问得好
@@ -189,7 +189,7 @@ Andrzej Filinski: Representing Monads. POPL 1994
 
 Andrzej Filinski: Representing Layered Monads. POPL 1999
 
-#link("https://okmij.org/ftp/continuations/shift-reset.scm")[`shift-reset.scm`]（不到 1K） \
+#link("https://okmij.org/ftp/continuations/shift-reset.scm")[`shift-reset.scm`]（\<1K） \
 POPL 1994 中用 `call/cc` 实现 `shift` 的代码。
 
 #link("https://okmij.org/ftp/continuations/traps.scm")[`traps.scm`]（3K） \
@@ -239,7 +239,7 @@ comp.lang.scheme 上的讨论串，1998 年 5 月 15 日至 24 日。
 dynamic-wind \
 comp.lang.scheme 上的讨论串，2001 年 10 月 31 日至 11 月 13 日，共 143 条消息。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[Delimited continuations do dynamic-wind]
+#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[Delimited continuations do dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 
 == 不定界 continuation 在实践中并不存在
 

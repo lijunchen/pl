@@ -139,7 +139,7 @@ Proc. CONTEXT2007: 6th International and Interdisciplinary Conference on Modelin
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/xml.html#SXML-diff")[Joint processing of two immutable SXML documents with update cursors]
+#link("https://okmij.org/ftp/Scheme/xml.html#SXML-diff")[Joint processing of two immutable SXML documents with update cursors]（已收入本文集的《XML 与 Scheme》）
 
 == 带多个洞的 zipper
 

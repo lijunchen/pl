@@ -263,10 +263,10 @@ APPSEM 2000: International Summer School on Applied Semantics, Advanced Lectures
 Andreas Abel: Normalization by Evaluation -- Dependent Types and Impredicativity. 2013. Habilitationsschrift. Institut fuer Informatik Ludwig-Maximilians-Universitaet Muenchen \
 一份高深得多的阐述与综述，附有详尽的参考文献
 
-#link("https://okmij.org/ftp/tagless-final/semantics.html")[Evaluators, Normalizers, Reducers: from denotational to operational semantics] \
+#link("https://okmij.org/ftp/tagless-final/semantics.html")[Evaluators, Normalizers, Reducers: from denotational to operational semantics]（已收入本文集的《求值器、正规化器、归约器：从指称语义到操作语义》） \
 连归约语义也可以表述为一种 NBE
 
-#link("https://okmij.org/ftp/meta-programming/index.html#SQUR")[Sound and Efficient Language-Integrated Query -- Maintaining the ORDER] \
+#link("https://okmij.org/ftp/meta-programming/index.html#SQUR")[Sound and Efficient Language-Integrated Query -- Maintaining the ORDER]（已收入本文集的《分阶段、程序生成与元程序设计》） \
 用 NBE 优化数据库查询
 
 #link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[Embedded probabilistic programming] \

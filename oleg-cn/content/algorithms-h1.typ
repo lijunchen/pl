@@ -175,9 +175,9 @@ Proc. 16th IEEE Symposium on Computer Arithmetic, Santiago de Compostela, Spain 
         foldl_via_foldr f z l = foldr (\e a z -> a (f z e)) id l z
 ```
 
-因此，在同一个库中同时提供两种 fold 似乎是多余的。然而，我们再看一眼 `foldl_via_foldr`：那个表达式中的 `foldr` 是所谓的“二阶 fold”，它构建一个闭包，然后把闭包应用于 `z`。为了体会其代价，我们考虑一个简单例子 `foldl_via_foldr f z [e1,e2,e3]` 的求值，其中 `f`、`z` 和三个表元素是任意的，分别在传名/传需和传值下求值。
+因此，在同一个库中同时提供两种 fold 似乎是多余的。然而，我们再看一眼 `foldl_via_foldr`：那个表达式中的 `foldr` 是所谓的“二阶 fold”，它构建一个闭包，然后把闭包应用于 `z`。为了体会其代价，我们考虑一个简单例子 `foldl_via_foldr f z [e1,e2,e3]` 的求值，其中 `f`、`z` 和三个表元素是任意的，分别在按名/按需和按值调用下求值。
 
-在传名（传需也一样）下，我们的例子如下求值：
+在按名调用（按需调用也一样）下，我们的例子如下求值：
 
 ```haskell
         foldl_via_foldr f z [e1,e2,e3]
@@ -206,7 +206,7 @@ Proc. 16th IEEE Symposium on Computer Arithmetic, Santiago de Compostela, Spain 
         foldl' f !z (x:xs) = foldl' f (f z x) xs
 ```
 
-归约过程，同样在传名下，如下所示：
+归约过程，同样在按名调用下，如下所示：
 
 ```haskell
         foldl' f z [e1,e2,e3]
@@ -224,7 +224,7 @@ Proc. 16th IEEE Symposium on Computer Arithmetic, Santiago de Compostela, Spain 
 
 没有构造任何闭包或 thunk；我们先计算 `f z e1` 得 `v1`，然后计算 `f v1 e2`，等等——以常数空间逐个元素地归约表。相比之下，`foldl_via_foldr` 构建了两组 thunk（其大小与表的长度成正比），实际上遍历了表两次。通过给 `foldl_via_foldr` 加一个严格性标注，可以用 `foldr` 表达 `foldl'`。这样，像 `f z e1` 这样的应用会被立即归约；但 thunk `foldr (\e a z -> a (f z e)) id [e2,e3]` 等仍然要构建。配套代码中的基准测试证实了这些结论。严格的左 fold `foldl'` 是用严格函数归约表最快、最节省空间的方式：无论是解释执行 Haskell 代码，还是开启所有优化编译。在后一种情况下，`foldl'` 归约比 `foldr` 和 `foldl_via_foldr` 归约快一个数量级以上，比 `foldl'_via_foldr` 快三倍。而且，用 `foldl'` 对整数表求和真正以常数空间运行，没有任何分配。相比之下，通过 `foldr` 模拟 `foldl` 或 `foldl'`，从分配的内存量来看，就像复制了原表。（不过 `Prelude.foldr` 的情况见下文。）在数据遍历库中把 `foldl'` 作为原语提供，理由是令人信服的。
 
-在严格语言中，支持左 fold 的理由就更加令人信服了。我们归约三元素表的例子在传值下这样运行：
+在严格语言中，支持左 fold 的理由就更加令人信服了。我们归约三元素表的例子在按值调用下这样运行：
 
 ```haskell
         foldl_via_foldr f z [e1,e2,e3]
@@ -334,7 +334,7 @@ Proc. 16th IEEE Symposium on Computer Arithmetic, Santiago de Compostela, Spain 
            go (x:xs) = (\e a z -> a (f z e)) x (go xs)
 ```
 
-下一步是两次 beta 归约，其中第二次代入了 `go xs`。一般来说，只有在传名/传需下，或者当我们能证明表达式无效应且终止时，代入一个表达式才是可靠的。在这个特定的情形中，代入显然总是有效的。（不清楚一个传值编译器要多聪明才能看出这一点。）结果：
+下一步是两次 beta 归约，其中第二次代入了 `go xs`。一般来说，只有在按名/按需下，或者当我们能证明表达式无效应且终止时，代入一个表达式才是可靠的。在这个特定的情形中，代入显然总是有效的。（不清楚一个按值调用的编译器要多聪明才能看出这一点。）结果：
 
 ```haskell
         foldl_via_foldr f z l = go l z
@@ -354,7 +354,7 @@ Proc. 16th IEEE Symposium on Computer Arithmetic, Santiago de Compostela, Spain 
 
 这字面上就是左 fold。查看 GHC 产生的 Core 代码可以看到，`foldl_via_foldr` 和 `foldl` 编译成了相同的代码。经过内联和代码代入，GHC 推导出了左 fold。类似地，GHC 从 `index_foldr` 推导出了最优的、手写的 `index`。
 
-把理论应用于实践确实是件麻烦事。人们必须了解理论的假设，运用自己的判断力。左 fold 可以用右 fold 表达这一理论上的表达能力，通常并不适用于实践，因为在实践中我们关心内存耗尽和 k 倍的减速。因此，左 fold 虽然在理论上是多余的，仍应当在数据结构库中与右 fold 一起提供，特别是在传值语言中。在后一种情况下，带提前终止的左 fold 是更好的原语。
+把理论应用于实践确实是件麻烦事。人们必须了解理论的假设，运用自己的判断力。左 fold 可以用右 fold 表达这一理论上的表达能力，通常并不适用于实践，因为在实践中我们关心内存耗尽和 k 倍的减速。因此，左 fold 虽然在理论上是多余的，仍应当在数据结构库中与右 fold 一起提供，特别是在按值调用的语言中。在后一种情况下，带提前终止的左 fold 是更好的原语。
 
 我们还看到，把内存消耗和常数因子抽象掉的理论在实践中也绝非无用。这种抽象揭示了 `foldr` 的本质，并帮助推导出非常强大的优化，这些优化确实使得左 fold 在某些情况下终究成为多余，即使在实践中也是如此。以康德的两段话作结似乎很合适：“一般规则必须辅以判断的行为，借此实践者区分规则适用的情形与不适用的情形。……没有人能够一面假装精通某门知识的实践，一面又蔑视理论，而不暴露出他在这门学科上是个无知之人。”
 
@@ -367,7 +367,7 @@ Proc. 16th IEEE Symposium on Computer Arithmetic, Santiago de Compostela, Spain 
 #link("https://okmij.org/ftp/Haskell/Folds.hs")[`Folds.hs`]（9K） \
 本文的完整代码，带有详细的推导和几个基准测试
 
-#link("https://okmij.org/ftp/tagless-final/datatypes.html#data-type")[Algebraic data types and measuring strictness] \
+#link("https://okmij.org/ftp/tagless-final/datatypes.html#data-type")[Algebraic data types and measuring strictness]（已收入本文集的《代数数据类型与模式匹配》） \
 这篇文章针对不同的求值策略和表的严格性，统计了不同 fold（包括通过右 fold 实现的左 fold）的闭包和 cons 分配次数
 
 Tim Sheard and Leonidas Fegaras: A Fold for All Seasons. FPCA 1993
@@ -382,7 +382,7 @@ Olivier Danvy and Ulrik P. Schultz. Lambda-Dropping: Transforming Recursive Equa
 BRICS Report Series 1999, RS-99-27 \
 #link("http://www.brics.dk/RS/99/27/BRICS-RS-99-27.pdf")
 
-#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)] 完全用右 fold 实现的表处理库
+#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)]（已收入本文集的《流与增量处理》） 完全用右 fold 实现的表处理库
 
 #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#fold-stream")[From enumerators to cursors: turning the left fold inside out] \
 较早的一篇论证，主张把带提前终止的左 fold 作为遍历原语

@@ -4,28 +4,28 @@
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/macros.html")[Low- and high-level macro programming in Scheme]（页面标题 Scheme Macro Programming），作者最后更新于 2013 年 7 月 4 日。]
 
-- #link("https://okmij.org/ftp/Scheme/macros.html#ck-macros")[应用式的 syntax-rules：更容易组合的宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#match-case-simple")[一个简单的线性模式匹配器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[系统地编写宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[写成 R5RS 宏的 lambda 演算器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-rules-compiler")[一个从 Scheme 到 syntax-rules 的编译器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-symbol-p")[怎样用 syntax-rules 写 `symbol?`]
-- #link("https://okmij.org/ftp/Scheme/macros.html#R5RS-macro-pitfalls")[编写嵌套的 R5RS 宏时的两个陷阱]
-- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-rule-dark-corner")[R5RS 宏的一个阴暗角落，规范没有说清楚的地方]
-- #link("https://okmij.org/ftp/Scheme/macros.html#keyword-args")[带关键字参数（带标号的参数）的宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-expand-time-env")[宏展开时的环境和用作标识符的 S 表达式]
-- #link("https://okmij.org/ftp/Scheme/macros.html#dirty-macros")[怎样用 syntax-rules 写出看似不卫生、引用不透明的宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#map-set")[怎样对 `set!` 做 `map`]
-- #link("https://okmij.org/ftp/Scheme/macros.html#proof-assistant")[用 syntax-rules 做 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具]
-- #link("https://okmij.org/ftp/Scheme/macros.html#quote")[把 `quote` 写成宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#first-class-macros")[把运行时宏当作模式匹配库]
-- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-param")[参数化的语法：运行时没有解释开销的解释器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#setf")[把 `setf`——一个多态的、通用的赋值器——写成一个简单的 Scheme 宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#Macro-lambda")[syntax-rule 层面的 `??!lambda` 和 `??!apply`]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-trace")[可移植的 R5RS syntax-rule 跟踪器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#turing-completeness-hygiene")[syntax-rules 的图灵完备性与卫生性]
-- #link("https://okmij.org/ftp/Scheme/macros.html#lambda-derived")[把 `lambda` 当作库语法]
-- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-rule-stress-test")[对 syntax-rule 宏展开器的压力测试]
+- 应用式的 syntax-rules：更容易组合的宏
+- 一个简单的线性模式匹配器
+- 系统地编写宏
+- 写成 R5RS 宏的 lambda 演算器
+- 一个从 Scheme 到 syntax-rules 的编译器
+- 怎样用 syntax-rules 写 `symbol?`
+- 编写嵌套的 R5RS 宏时的两个陷阱
+- R5RS 宏的一个阴暗角落，规范没有说清楚的地方
+- 带关键字参数（带标号的参数）的宏
+- 宏展开时的环境和用作标识符的 S 表达式
+- 怎样用 syntax-rules 写出看似不卫生、引用不透明的宏
+- 怎样对 `set!` 做 `map`
+- 用 syntax-rules 做 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具
+- 把 `quote` 写成宏
+- 把运行时宏当作模式匹配库
+- 参数化的语法：运行时没有解释开销的解释器
+- 把 `setf`——一个多态的、通用的赋值器——写成一个简单的 Scheme 宏
+- syntax-rule 层面的 `??!lambda` 和 `??!apply`
+- 可移植的 R5RS syntax-rule 跟踪器
+- syntax-rules 的图灵完备性与卫生性
+- 把 `lambda` 当作库语法
+- 对 syntax-rule 宏展开器的压力测试
 
 以下各项另有文档：
 
@@ -68,7 +68,7 @@ ins x [] = [[x]]
 ins x (h:t) = (x:h:t) : map (h:) (ins x t)
 ```
 
-我们就会看到，我们的代码看上去和上面的差不多，只是括号多了些。
+后面会看到，我们的代码看上去和上面的差不多，只是括号多了些。
 
 我们的宏按 #emph[CK 风格]编写。我们区分#emph[值]和一般的应用式表达式。值总是像 `'(1 2 3)` 这样加了引号。一般的应用式表达式则可能含有嵌套的应用，例如 `(c-append '(1) (c-cons '2 '(3 4)))`。值被看作 CK 求值的结果。这里是第一个例子，CK 风格的宏 `cons`：
 
@@ -122,7 +122,7 @@ CK 风格的核心是 CK 抽象机。它在应用式表达式上聚焦，再重�
 ))
 ```
 
-为了开动机器，我们展开 `(ck () exp)`，在初始的空栈上对 CK 表达式 `exp` 求值。不出所料的话，Scheme 表达式 `(ck () (c-append '(1 2 3) '(4 5)))` 经宏展开会得到 `(1 2 3 4 5)`。Scheme 表达式求值器会试着对它求值，结果报错，因为 1 不是过程。只想看宏展开的结果，不再做任何求值，就得给结果加上引号：
+为了开动机器，我们展开 `(ck () exp)`，在初始的空栈上对 CK 表达式 `exp` 求值。顺利的话，Scheme 表达式 `(ck () (c-append '(1 2 3) '(4 5)))` 经宏展开会得到 `(1 2 3 4 5)`。Scheme 表达式求值器会试着对它求值，结果报错，因为 1 不是过程。只想看宏展开的结果，不再做任何求值，就得给结果加上引号：
 
 ```scheme
 (define-syntax c-quote
@@ -214,7 +214,7 @@ Matthias Felleisen 和 Daniel P. Friedman: Control operators, the SECD machine, 
 载 Martin Wirsing 编，Formal Description of Programming Concepts III，第 193–217 页。Elsevier，Amsterdam，1986。 \
 那篇论文引入了 CK 机。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[Composable macros in the Continuation-passing style]
+后文“系统地编写宏”一节
 
 == 一个简单的线性模式匹配器
 
@@ -336,7 +336,7 @@ R5RS 的宏 lambda 是一种记法，把一个参数化的、将来要做的宏�
 #link("https://okmij.org/ftp/Scheme/macro-lambda.scm")[`macro-lambda.scm`]（6K） \
 满足上述规格的 R5RS 宏 `??!apply` 的一个实现。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[Systematic Macro programming]
+后文“系统地编写宏”一节
 
 Erik Hilsdale 和 Daniel P. Friedman. #link("http://www.ccs.neu.edu/home/matthias/Scheme2000/hilsdale.ps")[Writing macros in continuation-passing style] \
 Scheme and Functional Programming 2000，2000 年 9 月。
@@ -349,7 +349,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。
 
 具体到 R5RS 宏，我们给出一个更强的结果：从相应的 Scheme 过程翻译过来，就能系统地开发 R5RS 宏。这个结果出人意料，因为通常 R5RS 宏和普通的 Scheme 过程看起来一点也不像。
 
-下面的几个例子说明怎样构造总能组合的宏。有时，我们甚至能同没按这套方法写的“遗留”宏组合。附带的好处是，这种技术使 R5RS 宏成了函数式的，恢复了模块化原则，甚至使高阶组合子也成为可能。
+下面的几个例子说明怎样构造总能组合的宏。在某些情况下，还能同没按这套方法写的“遗留”宏组合。附带的好处是，这种技术使 R5RS 宏成为函数式的，恢复了模块化原则，甚至让高阶组合子成为可能。
 
 另外几个例子详述了借道 CPS 变换把 Scheme 过程翻译成 R5RS 宏的办法。一个从 Scheme 到 syntax-rules 的编译器可以机械地做这种翻译。
 
@@ -376,17 +376,17 @@ Macros that Compose: Systematic Macro Programming \
 #link("https://okmij.org/ftp/Scheme/quotify.scm")[`quotify.scm`]（10K） \
 上文的代码。在 Bigloo 2.4b 和 Scheme48 下测试过。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#syntax-rules-compiler")[A Scheme -to- syntax-rules compiler]
+后文“一个从 Scheme 到 syntax-rules 的编译器”一节
 
-#link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[Lambda-calculator as a R5RS macro] \
+后文“写成 R5RS 宏的 lambda 演算器”一节 \
 一个更有挑战性的 R5RS 宏：无类型 lambda 演算的正规序求值器。难处在于避免捕获的代换和反复找出最左可约式。求值器是真正模块化的：它用到一个单独设计和测试过的单步 β 代换器，以及一个高阶宏组合子 `map`。用 CPS 和宏层面的抽象，保证了各个部件都能组合。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#Macro-lambda")[Syntax-rule-level `??!lambda` and `??!apply`]
+前面“syntax-rule 层面的 `??!lambda` 和 `??!apply`”一节
 
 Erik Hilsdale 和 Daniel P. Friedman. #link("http://www.ccs.neu.edu/home/matthias/Scheme2000/hilsdale.ps")[Writing macros in continuation-passing style] \
 Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个改进：给出了匿名宏抽象的一种设计。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#ck-macros")[Applicative syntax-rules: macros that compose better]
+前面“应用式的 syntax-rules：更容易组合的宏”一节
 
 == 写成 R5RS 宏的 lambda 演算器
 
@@ -425,7 +425,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 发表于 comp.lang.functional 和 comp.lang.scheme 新闻组，2001 年 12 月 16 日（星期日）13:14:02 -0800。 \
 文章除了有详尽的讨论之外，还给出了元语言的 lambda 求值器的源代码，附有回归测试。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[Systematic Macro programming]
+前面“系统地编写宏”一节
 
 #link("https://okmij.org/ftp/Computation/lambda-calc.html")[Lambda Calculus and Lambda Calculators]（已收入本文集的《Lambda 演算与 lambda 演算器》）
 
@@ -446,7 +446,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 #link("https://okmij.org/ftp/Scheme/cps-macro-conv.scm")[`cps-macro-conv.scm`]（25K） \
 编译器的源代码和几个示例程序。代码大量使用了 Bigloo 系统提供的一个 `match-case` 形式。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[Systematic Macro programming]
+前面“系统地编写宏”一节
 
 == 对 syntax-rule 宏展开器的压力测试
 
@@ -454,7 +454,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 
 不妨把下面的文件装入你最喜欢的 Scheme 系统试试。在能力相当的硬件上，结果可能相差几个数量级：从 0.9 秒（最新版的 Chez Scheme）到 15 分钟不等。
 
-承蒙 R. Kent Dybvig 寄来在 Linux 上用 1.2MHz 的 Athlon CPU、512MB 内存运行 Chez Scheme 的结果。最新版的 Chez Scheme（6.9a 版）用内置的宏展开器，0.920 秒（用户时间）就做完了压力测试。商业版 Chez Scheme 和免费的 Petite Chez Scheme 的 6.9 版都用了 5.6 秒用户时间做完测试，引起 400–500 次缺页。两次测试都用内置的宏展开器，以 3 级优化编译。换成可移植的宏展开器，Chez Scheme 6.9 版用 9.7 秒用户时间做完测试，Petite Chez Scheme 则需要 62.6 秒用户时间。最后一种情形慢下来，是因为展开器本身是解释执行的，其他几种情形则是编译过的。局部宏，也就是用 `let-syntax` 和 `letrec-syntax` 引入的宏，总是解释执行的。顶层宏在 Chez Scheme 里编译，在 Petite Chez Scheme 里解释执行。即使是旧版的 Petite Chez Scheme，6.0 版，用内置展开器也在 30 秒内做完了测试（尽管用了约 70 MB 内存）。作为比较，在能力强一倍的平台上（2GHz Pentium 4，1GB 内存，FreeBSD），SCM 5d6 用 5.2 秒用户时间做完测试，常驻内存 2MB。Bigloo 2.4b 用了 36.3 秒，常驻内存 34 MB。给 Scheme 48 v0.57 一亿字的堆空间，它花了 652.9 秒。
+承蒙 R. Kent Dybvig 寄来在 Linux 上用 1.2MHz#footnote[译注　原文如此，应为 1.2GHz。]的 Athlon CPU、512MB 内存运行 Chez Scheme 的结果。最新版的 Chez Scheme（6.9a 版）用内置的宏展开器，0.920 秒（用户时间）就做完了压力测试。商业版 Chez Scheme 和免费的 Petite Chez Scheme 的 6.9 版都用了 5.6 秒用户时间做完测试，引起 400–500 次缺页。两次测试都用内置的宏展开器，以 3 级优化编译。换成可移植的宏展开器，Chez Scheme 6.9 版用 9.7 秒用户时间做完测试，Petite Chez Scheme 则需要 62.6 秒用户时间。最后一种情形慢下来，是因为展开器本身是解释执行的，其他几种情形则是编译过的。局部宏，也就是用 `let-syntax` 和 `letrec-syntax` 引入的宏，总是解释执行的。顶层宏在 Chez Scheme 里编译，在 Petite Chez Scheme 里解释执行。即使是旧版的 Petite Chez Scheme，6.0 版，用内置展开器也在 30 秒内做完了测试（尽管用了约 70 MB 内存）。作为比较，在能力强一倍的平台上（2GHz Pentium 4，1GB 内存，FreeBSD），SCM 5d6 用 5.2 秒用户时间做完测试，常驻内存 2MB。Bigloo 2.4b 用了 36.3 秒，常驻内存 34 MB。给 Scheme 48 v0.57 一亿字的堆空间，它花了 652.9 秒。
 
 须提醒读者，最新版 Chez Scheme 的这些加速，当然是就这项压力测试而言的。用宏用得不那么厉害时，性能的差别就没那么显著了。不过有一点倒可以断定：从相应的 Scheme 函数机械地导出 syntax-rule 宏，是可行的。得到的宏在有些平台上展开起来也许很慢，但它们并非天生就慢。精心设计、优化过的宏展开器，应付这些编译成 syntax-rule 的宏并不费什么劲。
 
@@ -471,7 +471,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 发表于 comp.lang.scheme 新闻组，2002 年 7 月 15 日（星期一）20:25:53 -0700。 \
 文章解释了埃拉托斯特尼筛法在 Scheme 中的非纯函数式和纯函数式的实现，用从 Scheme 到 syntax-rules 的编译器把纯函数式的实现转换成 syntax-rules。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#syntax-rules-compiler")[A Scheme -to- syntax-rules compiler]
+前面“一个从 Scheme 到 syntax-rules 的编译器”一节
 
 #link("http://www.scheme.com/")[www.scheme.com] \
 Cadence Research Systems 和 Chez Scheme 的主页。从这里可以得到 Chez Scheme 的免费版（Petite Chez Scheme）。
@@ -482,7 +482,7 @@ Cadence Research Systems 和 Chez Scheme 的主页。从这里可以得到 Chez 
 
 这篇论文还说明怎样遮蔽 `lambda` 形式。被遮蔽的 `lambda` 表现得像是染上了病毒。病毒在 `lambda` 体内传播，依次感染别的 `lambda`。每有一次绑定，病毒就重新定义那个正在伪装的宏。这种重定义是使引用在整体上不透明的关键所在。尽管我们到头来把所有绑定形式都颠覆了，却仍然保持了 R5RS 所给出的 Scheme 语义。
 
-本文的新结果在于表明，R5RS 宏的表达力虽说受到了有意的限制，威力仍然大得惊人。我们揭示了人们普遍接受的关于 syntax-rule 宏的非形式化断言中的错误和不确切之处，指出有必要认真地做一番形式化。对实际写程序的人，这篇论文倒是一种鼓励：看来，越来越强有力的 R5RS 宏都是可以写出来的。
+本文的新结果在于表明，R5RS 宏的表达力虽说受到了有意的限制，威力仍然大得惊人。我们揭示了人们普遍接受的关于 syntax-rule 宏的非形式化断言中的错误和不确切之处，指出有必要认真地做一番形式化。对实际写程序的人，这篇论文是一种鼓励：原来，越来越强大的 R5RS 宏都是写得出来的。
 
 === 版本
 
@@ -529,7 +529,7 @@ x
 #link("https://okmij.org/ftp/Scheme/setf.txt")[给出更多例子和实现的 USENET 文章]（纯文本文件） \
 题为 setf -- a polymorphic, generic setter -- as a simple Scheme macro，发表于 comp.lang.scheme 新闻组，1998 年 7 月 7 日（星期二）16:18:18 GMT。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#map-set")[How to map `set!`]
+后文“怎样对 `set!` 做 `map`”一节
 
 == R5RS 宏的一个阴暗角落，规范没有说清楚的地方
 
@@ -684,7 +684,7 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 全部代码都符合 R5RS，在 Petite Chez Scheme 6.0a、scheme48 和 SCM 上测试过。 \
 题为 Macros and procedures with labeled arguments，发表于 comp.lang.scheme 新闻组，2004 年 5 月 2 日（星期日）16:14:04 -0700。
 
-#link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[Functional XML parsing framework] \
+#link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[Functional XML parsing framework]（已收入本文集的《XML 与 Scheme》） \
 处理关键字的元宏 `ssax:define-labeled-arg-macro` 出现在 SSAX XML 解析器的主模块 `SSAX.scm`（5.0 版）中。那个文件给出了一个带标号参数的宏的“工业级”例子，即 `ssax:make-parser`。这个解析器符合 R5RS，能在许多 Scheme 平台上运行。有兴趣的读者在 `SSAX.scm` 里还可以找到另外几个奇特的 R5RS 宏。
 
 #link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[Implementing keyword and default arguments, function's resource database]
@@ -734,7 +734,7 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
         (test abracadabra kt kf)))))
 ```
 
-这个宏基于如下观察：设形式 `F` 是一个标识符，syntax-rule 模式 `P` 可以是字面标识符以外的任何东西。那么 `P` 能匹配 `F`，#emph[当且仅当] `P` 是标识符（符号）。这个宏的最终形式采纳了 Al Petrofsky 在 USENET 的一次讨论中提出的一项改进。
+这个宏基于如下观察：设形式 `F` 是标识符，syntax-rule 模式 `P` 不是字面标识符，那么 `P` 能匹配 `F`，#emph[当且仅当] `P` 是标识符（符号）。这个宏的最终形式采纳了 Al Petrofsky 在 USENET 的一次讨论中提出的一项改进。
 
 === 版本
 
@@ -961,6 +961,6 @@ How to Write Seemingly Unhygienic and Referentially Opaque Macros with Syntax-ru
 #link("https://okmij.org/ftp/Scheme/call-by-any.scm")[`call-by-any.scm`]（8K） \
 R5RS 源代码和测试。
 
-#link("https://okmij.org/ftp/tagless-final/")[Tagless-Final Style]
+#link("https://okmij.org/ftp/tagless-final/")[Tagless-Final Style]（已收入本文集的《tagless-final 风格》）
 
 #link("https://okmij.org/ftp/tagless-final/cookbook.html#call-by-any")[Parameterizing expressions by the evaluation order]

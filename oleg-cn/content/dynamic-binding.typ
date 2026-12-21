@@ -41,7 +41,7 @@ Higher-Order and Symbolic Computation, 11, 233-279 (1998)
 #link("https://okmij.org/ftp/Computation/DBplusDC/DDBinding.pdf")[`DDBinding.pdf`]（269K） \
 Delimited Dynamic Binding. Proceedings of the ICFP 2006, pp. 26-37.
 
-见下文“动态变量加定界控制：定义不良，出人意料”一节。
+见后文“动态变量加定界控制：定义不良，出人意料”一节。
 
 == 实现
 
@@ -52,7 +52,7 @@ Delimited Dynamic Binding. Proceedings of the ICFP 2006, pp. 26-37.
 #link("https://okmij.org/ftp/Computation/DBplusDC/caml-dynvar.ml")[`caml-dynvar.ml`]（8K） \
 OCaml 5.0 之前的动态变量，借助定界 continuation（delimcc 库）实现
 
-#link("https://okmij.org/ftp/ML/index.html#dynvar")[(Delimited) Dynamically scoped variables in OCaml post 5.0] \
+#link("https://okmij.org/ftp/ML/index.html#dynvar")[(Delimited) Dynamically scoped variables in OCaml post 5.0]（已收入本文集的《ML 程序设计》） \
 用代数效应实现
 
 === Scheme
@@ -124,7 +124,7 @@ Scheme48 专用的代码。它实现的 shift/reset，就 Scheme48 原生的动�
 #link("https://okmij.org/ftp/ML/pruned-tree-outline.ml")[`pruned-tree-outline.ml`]（5K） \
 带注释的 OCaml 代码，末尾附有例子和测试运行的输出。
 
-见上文“定界动态绑定”一节：其中有我们扩展后的动态绑定库的描述及其源代码。`dupp` 扩展在论文 6.2 节中描述，并在“nub”例子中加以演示。
+见前面“定界动态绑定”一节：其中有我们扩展后的动态绑定库的描述及其源代码。`dupp` 扩展在论文 6.2 节中描述，并在“nub”例子中加以演示。
 
 == 求值上下文中的可变绑定：动态绑定的形式化
 
@@ -249,4 +249,4 @@ Moreau 曾在另一种设定下证明，动态绑定给语言带来了新的表�
 
 === 参考文献
 
-见上文“定界动态绑定”一节：引入 `DB` 演算（带动态绑定的简单类型 lambda 演算）的论文。
+见前面“定界动态绑定”一节：引入 `DB` 演算（带动态绑定的简单类型 lambda 演算）的论文。

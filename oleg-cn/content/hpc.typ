@@ -4,31 +4,31 @@
 
 #note[原文：#link("https://okmij.org/ftp/meta-programming/HPC.html")[Program Generation for High-Performance Computing]，作者最后更新于 2026 年 1 月 1 日。]
 
-- #link("https://okmij.org/ftp/Streams.html#sdr-bench")[从声明式的流水线到可移植的高性能]：足以实时接收调频广播
+- #link("https://okmij.org/ftp/Streams.html#sdr-bench")[从声明式的流水线到可移植的高性能]（已收入本文集的《流与增量处理》）：足以实时接收调频广播
 - #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：用 MetaOCaml 的办法]
 - #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[几经周折优化 AXPY]
-- #link("https://okmij.org/ftp/NumMath.html#FFT-generation")[生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系]
+- #link("https://okmij.org/ftp/NumMath.html#FFT-generation")[生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系]（已收入本文集的《数值数学与科学计算》）
 - #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html#nga.gen")[为嵌套的分组与聚合生成并行的 map-reduce]
-- 下文“沟通分阶段程序设计语言的理论与高性能计算的实践”
-- 下文“分阶段与高性能计算：理论与实践”
-- 下文“给生成式程序设计的湘南挑战”
-- 下文“有把握地生成最优代码”
-- 下文“用函子和单子做多阶段程序设计：消除泛型代码的抽象开销”
-- 下文“寻找一个程序生成器，实现高性能计算中的通用变换”
-- 下文“生成最优的模板计算代码”
-- 下文“自己动手做领域专用的优化编译器”
+- 沟通分阶段程序设计语言的理论与高性能计算的实践
+- 分阶段与高性能计算：理论与实践
+- 给生成式程序设计的湘南挑战
+- 有把握地生成最优代码
+- 用函子和单子做多阶段程序设计：消除泛型代码的抽象开销
+- 寻找一个程序生成器，实现高性能计算中的通用变换
+- 生成最优的模板计算代码
+- 自己动手做领域专用的优化编译器
 
 == 寻找一个程序生成器，实现高性能计算中的通用变换
 
 对于高性能应用，编译器优化出来的代码，质量远不及优化专家和领域专家手工所能达到的。乍看起来也许有些出人意料，这个性能差距随时间推移一直在扩大。这是由于微处理器和存储器体系结构的复杂性大大增加，而流行的程序设计语言和程序设计风格的抽象层次也越来越高。本文探讨介乎两者之间的解决办法，既不全自动，也不全靠手工，使计算密集的应用适应目标体系结构。我们模仿优化实际代码时有用的种种复杂的变换序列，借以说明，要为高性能应用实现考虑到体系结构的优化，生成式程序设计是个切实可行的办法。
 
-这项工作探讨生成式程序设计语言和技术能给高性能计算专家带来什么。我们表明，在一个类型安全、纯生成式的框架中，可以实现针对特定体系结构的复杂优化。把高级的、多阶段求值的语言 MetaOCaml 和低层代码生成技术细心地结合起来，可以达到峰值性能。不过，我们的结果也表明，用生成式方法来做高性能计算，在提高生产率和重用方面，也有技术上要留心的地方和实现上的障碍。我们叙述这些困难，并指出隐藏或克服它们的种种办法，从抽象语法，直到生成代码生成器的异构生成器，后者把高级的、类型安全的多阶段程序设计与生成命令式代码的后端结合起来。
+这项工作探讨生成式程序设计语言和技术能给高性能计算专家带来什么。我们表明，在一个类型安全、纯生成式的框架中，可以实现针对特定体系结构的复杂优化。把高级的、多阶段求值的语言 MetaOCaml 和低层代码生成技术细心地结合起来，可以达到峰值性能。不过，我们的结果也表明，用生成式方法来做高性能计算，在提高生产率和重用方面，也有技术上要留心的地方和实现上的障碍。我们叙述这些困难，并指出隐藏或克服它们的种种办法，从抽象语法，直到生成代码生成器的异质生成器，后者把高级的、类型安全的多阶段程序设计与生成命令式代码的后端结合起来。
 
 与 Albert Cohen、Sébastien Donadio、María Jesús Garzarán、Christoph Armin Herrmann 和 David A. Padua 的合作成果。
 
 === 版本
 
-当前版本为 2006 年 9 月
+当前版本为 2006 年 9 月。
 
 === 参考文献
 
@@ -44,7 +44,7 @@ Science of Computer Programming, Volume 62, Issue 1, September 2006, pp. 25--46 
 
 === 版本
 
-当前版本为 2008 年 10 月
+当前版本为 2008 年 10 月。
 
 === 参考文献
 
@@ -72,7 +72,7 @@ A Methodology for Generating Verified Combinatorial Circuits \
 与 Kedar N. Swadi 和 Walid Taha 的合作成果。 \
 Proc. of EMSOFT'04, the Fourth ACM International Conference on Embedded Software，2004 年 9 月 27--29 日，意大利比萨。ACM Press, pp. 249--258. #link("http://doi.org/10.1145/1017753.1017794")[doi:10.1145/1017753.1017794]
 
-#link("https://okmij.org/ftp/NumMath.html#FFT-generation")[生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系] \
+#link("https://okmij.org/ftp/NumMath.html#FFT-generation")[生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系]（已收入本文集的《数值数学与科学计算》） \
 在运算次数上与 FFTW 打个平手
 
 == 沟通分阶段程序设计语言的理论与高性能计算的实践
@@ -97,7 +97,7 @@ PL 和 HPC 研究者眼下都特别感兴趣的一个问题，是怎样用#emph[
 最终报告 \
 报告中最有意思的部分之一是“Tangible Outcomes”（实实在在的成果）一节。头一项成果是#emph[湘南挑战]，一组有代表性的 HPC 例子。在这些例子里，分阶段有望帮助我们生成更易维护的代码，让领域专家在更高的抽象层次上作修改。
 
-下文“给生成式程序设计的湘南挑战”
+后文“给生成式程序设计的湘南挑战”一节
 
 == 分阶段与高性能计算：理论与实践
 
@@ -123,7 +123,7 @@ PL 和 HPC 研究者眼下都特别感兴趣的一个问题，是怎样用#emph[
 #link("https://okmij.org/ftp/meta-programming/shonan2-report.pdf")[`shonan2-report.pdf`]（126K） \
 最终报告
 
-上文“沟通分阶段程序设计语言的理论与高性能计算的实践” \
+前面“沟通分阶段程序设计语言的理论与高性能计算的实践”一节 \
 第一次湘南会议
 
 == 给生成式程序设计的湘南挑战
@@ -149,9 +149,9 @@ PL 和 HPC 研究者眼下都特别感兴趣的一个问题，是怎样用#emph[
 
 == 自己动手做领域专用的优化编译器
 
-本文记录了我在 2006 年 10 月 IFIP 程序生成工作组（WG 2.11）会议上作的一次简短报告。报告讲的是一次优化编译 DSL 的小实验，看来还算成功。目标是对用 OCaml 写的一个教科书上的算法作领域专用的优化（如循环展开、状态传递变换、记忆化）。策略用 MetaOCaml 写。所以，代码和策略都是有类型的。类型系统挡住了显然不成话的东西，静态地保证优化结果是良类型的。输出可以是优化过的 OCaml，也可以（用外包的办法）是 C 或 Fortran。主意的要点是把 MetaOCaml 和 camlp4 结合起来。代码生成和编写策略交给 MetaOCaml。camlp4 的语法扩展把一块 OCaml 代码变成一棵有类型的 AST，普通用户接下来就能用策略#emph[很容易地]（重新）解释它。
+本文记录了我在 2006 年 10 月 IFIP 程序生成工作组（WG 2.11）会议上作的一次简短报告。报告讲的是一次优化编译 DSL 的小实验，看来还算成功。目标是对用 OCaml 写的一个教科书上的算法作领域专用的优化（如循环展开、状态传递变换、记忆化）。策略用 MetaOCaml 写。所以，代码和策略都是有类型的。类型系统挡住了显然不成话的东西，静态地保证优化结果是良类型的。输出可以是优化过的 OCaml，也可以（用外包的办法）是 C 或 Fortran。关键的想法是把 MetaOCaml 和 camlp4 结合起来。代码生成和编写策略交给 MetaOCaml。camlp4 的语法扩展把一块 OCaml 代码变成一棵有类型的 AST，普通用户接下来就能用策略#emph[很容易地]（重新）解释它。
 
-到 2006 年作报告时，这个题目已经死了一年了。在这里叙述一下，纯粹是为了留个记录。从那些旧代码中能认出 tagless-final 方法的萌芽。事实上，第一个 tagless-final 解释器写在一封题为“Tagless staged interpreter in 5 definitions”的电子邮件里，是我从 WG 2.11 会议回来以后，2006 年 11 月 3 日发的。说来也怪，当时我没有看出二者的联系。从 WG 2.11 的报告里，还可以看出 Scala-Virtualized 和 Lightweight Modular Staging（LMS）的先声。
+到 2006 年作报告时，这个课题已经搁下一年了。在这里叙述一下，纯粹是为了留个记录。从那些旧代码中能认出 tagless-final 方法的萌芽。事实上，第一个 tagless-final 解释器写在一封题为“Tagless staged interpreter in 5 definitions”的电子邮件里，是我从 WG 2.11 会议回来以后，2006 年 11 月 3 日发的。说来也怪，当时我没有看出二者的联系。从 WG 2.11 的报告里，还可以看出 Scala-Virtualized 和 Lightweight Modular Staging（LMS）的先声。
 
 WG 2.11 报告里贯穿始终的例子是两个序列的卷积。下面是教科书上的算法，用一种看上去像 OCaml 的东西写的。
 
@@ -370,7 +370,7 @@ WG 2.11 报告里贯穿始终的例子是两个序列的卷积。下面是教科
 
 === 版本
 
-当前版本为 2006 年 10 月
+当前版本为 2006 年 10 月。
 
 === 参考文献
 
@@ -441,7 +441,7 @@ WG 2.11 报告里贯穿始终的例子是两个序列的卷积。下面是教科
         b <-@ wm -@ w2 +@ ashift (-1) w2)
 ```
 
-这里的 `*@`、`+@` 等等是数组上的逐元素运算，`ashift n` 就是数组移位 `S[n]`，`forlooph 2` 是把开头两次和末尾两次迭代展开的循环组合子。如果外缘（halo）的宽度小于 2，生成器就会抱怨，因为它看不出数组下标都在界内（看不出来是对的）。这段 EDSL 代码看上去很像数学记法。
+这里的 `*@`、`+@` 等等是数组上的逐元素运算，`ashift n` 就是数组移位 `S[n]`，`forlooph 2` 是把开头两次和末尾两次迭代展开的循环组合子。如果外缘（halo）的宽度小于 2，生成器就会报错，因为它无法确认数组下标都在界内——它这样判断是对的。这段 EDSL 代码看上去很像数学记法。
 
 要生成最优代码，只消添上 `stencil_memo` 组合子：
 
@@ -465,7 +465,7 @@ WG 2.11 报告里贯穿始终的例子是两个序列的卷积。下面是教科
 
 === 版本
 
-当前版本为 2012 年 10 月
+当前版本为 2012 年 10 月。
 
 === 参考文献
 
@@ -481,7 +481,7 @@ Takayuki Muranushi: PDE challenge \
 #link("https://okmij.org/ftp/meta-programming/shift/stencil.ml")[`stencil.ml`]（28K） \
 挑战题解答的 MetaOCaml 代码 \
 文件逐步开发了模板计算的 EDSL，有大量生成的示例代码和数值测试。 \
-代码需要 MetaOCaml 和 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]。
+代码需要 MetaOCaml 和 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）。
 
 #link("https://okmij.org/ftp/meta-programming/shift/bounded.mli")[`bounded.mli`]（3K） \
 #link("https://okmij.org/ftp/meta-programming/shift/bounded.ml")[`bounded.ml`]（5K） \

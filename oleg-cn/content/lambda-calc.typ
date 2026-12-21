@@ -73,15 +73,15 @@ Lambda 演算的运作平淡无奇——却是令人愉悦的谜题的不竭源�
 #link("https://okmij.org/ftp/Computation/pred-talk.pdf")[`pred-talk.pdf`]（659K） \
 2021 年 5 月 28 日在（爱丁堡大学）LFCS 研讨会上所作报告的幻灯片。报告录像可在 YouTube 上观看。
 
-下文“嵌入 OCaml 的 lambda 演算及其正规化”一节 \
+后文“嵌入 OCaml 的 lambda 演算及其正规化”一节 \
 用来测试这些前驱、计算它们的大小、估计性能（以及表示为 Scheme 代码）的正规化器
 
-下文“前驱和列表在简单类型 lambda 演算中不可表示”一节
+后文“前驱和列表在简单类型 lambda 演算中不可表示”一节
 
-下文“lambda 演算中的数与列表：P 数”一节 \
+后文“lambda 演算中的数与列表：P 数”一节 \
 数的另一种表示法，其前驱与后继一样简单。
 
-下文“Bluff 组合子”一节
+后文“Bluff 组合子”一节
 
 == α 转换是不可避免的
 
@@ -269,7 +269,7 @@ Peter G. Hancock: The AMEN combinators and their reduction. \
 
 === 参考文献
 
-上文“lambda 演算中的数与列表：P 数”一节
+前面“lambda 演算中的数与列表：P 数”一节
 
 == Bluff 组合子
 
@@ -490,7 +490,7 @@ Church 编码的数的前驱，或者更一般地，带 `car` 和 `cdr` 操作�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)]
+#link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)]（已收入本文集的《流与增量处理》）
 
 #link("https://okmij.org/ftp/Computation/list-representations.txt")[`list-representations.txt`]（9K） \
 详细讨论 Haskell 中列表的各种表示及其类型问题 \
@@ -594,7 +594,7 @@ lambda 演算与 Haskell 配合得如此之好，真令人惊叹。
 代码中还包括一些便利函数，用来列出项的自由变量，以及在模 α 改名的意义下比较两个项。后一个函数在内置的回归测试中被大量使用。要运行这些测试，对 `all_tests` 求值即可。 \
 这段代码最初发布在 2002 年 4 月 28 日（星期日）14:11:59 -0700 Haskell 邮件列表上的帖子“ANN: Normal-order evaluation as bottom-up parsing”中。
 
-上文“基本的 lambda 演算项”一节
+前面“基本的 lambda 演算项”一节
 
 Reynald Affeldt. Abstract machines for functional languages. A Survey \
 这份综述描述了 SECD、Krivine、CAM 和 ZAM 机器及其若干变体。顺便说一句，`Lambda_calc.lhs` 与 Krivine、SECD 或其他机器似乎没有多少共同之处。`Lambda_calc.lhs`#footnote[译注　原网页此处和下一句中的文件名都被排版成了斜体标记（`Lambda<em>calc.lhs`），现按本意恢复。] 的机器有栈，却没有环境的概念。这反映了一个更大的区别：在 `Lambda_calc.lhs` 中，变量“没有意义”。对这台机器来说，lambda 项的正规化是一种纯语法的变换，类似于普通的语法分析器把 `(((a+b)))` 变换为 `a+b`。
@@ -611,9 +611,9 @@ Reynald Affeldt. Abstract machines for functional languages. A Survey \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/index.html#lambda-calc")[A practical lambda-calculator in Scheme]
+#link("https://okmij.org/ftp/Scheme/index.html#lambda-calc")[A practical lambda-calculator in Scheme]（已收入本文集的《Scheme 杂集》）
 
-上文“基本的 lambda 演算项”一节
+前面“基本的 lambda 演算项”一节
 
 == 写成 CPS 风格 R5RS 宏的 lambda 演算器
 
@@ -636,7 +636,7 @@ Reynald Affeldt. Abstract machines for functional languages. A Survey \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[Lambda-calculator as a R5RS macro]
+#link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[Lambda-calculator as a R5RS macro]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 
 == 写成简短的直接风格 R5RS 宏的 lambda 演算器
 
@@ -660,7 +660,7 @@ Reynald Affeldt. Abstract machines for functional languages. A Survey \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[Lambda-calculator as a R5RS macro]
+#link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[Lambda-calculator as a R5RS macro]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 
 == 三行的类型层按值调用 lambda 演算器
 

@@ -6,39 +6,39 @@
 
 #strong[工具：SSAX、SXML、SXPath、SXSLT]
 
-- #link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[解析 XML 文档的函数式框架]
-- #link("https://okmij.org/ftp/Scheme/xml.html#SXML-spec")[SXML 规范]
-- #link("https://okmij.org/ftp/Scheme/xml.html#SXPath")[SXPath]——SXML 查询语言，XPath 的实现
-- #link("https://okmij.org/ftp/Scheme/xml.html#SXSLT")[SXML 的遍历与变换]
-- #link("https://okmij.org/ftp/Scheme/xml.html#typed-SXML")[HSXML：有类型的 SXML]
+- 解析 XML 文档的函数式框架
+- SXML 规范
+- SXPath——SXML 查询语言，XPath 的实现
+- SXML 的遍历与变换
+- HSXML：有类型的 SXML
 
 #strong[应用、例子与示例代码]
 
 - 撰写网页、XML 文档和（PDF）论文
-  - #link("https://okmij.org/ftp/Scheme/xml.html#XML-authoring")[用 SXML 作一门表达力更强的高阶标记语言]
-  - #link("https://okmij.org/ftp/Scheme/xml.html#Math-authoring")[用 SXML 撰写 LaTeX/PDF 数学论文]
-  - #link("https://okmij.org/ftp/Scheme/xml.html#SXML-diff")[用更新游标联合处理两个不可变的 SXML 文档]
-  - #link("https://okmij.org/ftp/Scheme/xml.html#SXML-as-database")[用 SXML 作规范化的数据库]
-- #link("https://okmij.org/ftp/Scheme/xml.html#literate-DTD")[文学式 XML/DTD 编程]
+  - 用 SXML 作一门表达力更强的高阶标记语言
+  - 用 SXML 撰写 LaTeX/PDF 数学论文
+  - 用更新游标联合处理两个不可变的 SXML 文档
+  - 用 SXML 作规范化的数据库
+- 文学式 XML/DTD 编程
 - SSAX 解析工具包的应用
-  - #link("https://okmij.org/ftp/Scheme/xml.html#SSAX-parsing-examples")[流式（SAX）解析与 DOM 解析的完整示例]
+  - 流式（SAX）解析与 DOM 解析的完整示例
   - 解析与反解析一个用到许多命名空间的 XML 文档：DAML/RDF
-  - #link("https://okmij.org/ftp/Scheme/xml.html#SSAX-pull")[XML 的#emph[拉取式解析]与 `SSAX`]
-  - #link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[论 SXML 树中的父指针]
-  - #link("https://okmij.org/ftp/Scheme/xml.html#validation")[在 SSAX 解析时做有限的 XML 文档类型验证与数据类型转换]
-  - #link("https://okmij.org/ftp/Scheme/xml.html#HTML-parser")[宽松地解析或许不合法的 HTML]
-- #link("https://okmij.org/ftp/Scheme/xml.html#SXSLT-examples")[实用的（上下文有关的）SXML 变换的完整示例]
+  - XML 的#emph[拉取式解析]与 `SSAX`
+  - 论 SXML 树中的父指针
+  - 在 SSAX 解析时做有限的 XML 文档类型验证与数据类型转换
+  - 宽松地解析或许不合法的 HTML
+- 实用的（上下文有关的）SXML 变换的完整示例
 
-#link("https://okmij.org/ftp/Scheme/xml.html#Papers")[论文与报告]
+后文“论文与报告”一节
 
 #link("http://lists.sourceforge.net/lists/listinfo/ssax-sxml")[SSAX-SXML 邮件列表]　#link("http://ssax.sourceforge.net/")[SSAX-SXML 在 SourceForge 上的项目]
 
 #strong[杂篇]
 
-- #link("https://okmij.org/ftp/Scheme/xml.html#PCDATA-ANY")[`CDATA`、`#PCDATA` 与 `ANY`]
-- #link("https://okmij.org/ftp/Scheme/xml.html#SOAP-SXML")[SOAP 1.2 与 SXML]
-- #link("https://okmij.org/ftp/Scheme/xml.html#eval-SXML")[对 SXML #emph[求值]]
-- #link("https://okmij.org/ftp/Scheme/xml.html#executable-XML")[XEXPR、SXML 与“可执行的”XML 代码]
+- `CDATA`、`#PCDATA` 与 `ANY`
+- SOAP 1.2 与 SXML
+- 对 SXML #emph[求值]
+- XEXPR、SXML 与“可执行的”XML 代码
 
 == 论文与报告
 
@@ -51,7 +51,7 @@ A better XML parser through functional programming \
 #link("https://okmij.org/ftp/papers/XML-parsing-talk.ps.gz")[`XML-parsing-talk.ps.gz`]（93K） \
 论文发表于 LNCS 第 2257 卷，版权归 Springer-Verlag 所有。文件 `XML-parsing.ps.gz` 是这篇有版权的论文的本地副本。文件 `XML-parsing-talk.ps.gz` 是在 PADL 2002（第四届声明式语言实用方面国际研讨会）上所作报告的讲稿。报告的主题是 SSAX API 的推导，以及 SSAX 与其他函数式 XML 解析器、与 Expat 的比较。
 
-#link("https://okmij.org/ftp/Scheme/xml.html#SXML-spec")[SXML Specification，有 SXML、HTML、LaTeX 和 PDF 四种格式] \
+后文“SXML 规范”一节 \
 ACM SIGPLAN Notices, v.37(6), pp. 52-58, June 2002.
 
 XML, XPath, XSLT implementations as SXML, SXPath, and SXSLT \
@@ -101,7 +101,7 @@ CVS 树中有 SSAX/SXML 的完整代码及其所依赖的全部代码、一些�
 #link("http://metapaper.net/xml/ssax/") \
 SSAX 到各种 Scheme 系统（包括 Bigloo、Guile、Chicken 和 PLT Scheme）的移植的当前版本。承蒙 Kirill Lisovsky 维护这些版本，十分感谢他为此付出的劳动。
 
-#link("https://okmij.org/ftp/Scheme/xml.html#Papers")[论文与报告]
+前面“论文与报告”一节
 
 #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#xml")[XML 解析框架的 Haskell Iteratee 版本]
 
@@ -121,7 +121,7 @@ SSAX 第 1 版的发布公告。1999 年 11 月 28 日（星期日）23:12:50 GM
 
 == SXML 规范
 
-SXML 是 XML 文档的抽象语法树。SXML 也是 XML 信息集（Infoset）的一种具体表示，形式是 S 表达式。SXML 的树结构很一般，正适合用一个小巧的组合子库来查询和变换 SXML。
+SXML 是 XML 文档的抽象语法树。SXML 也是 XML 信息集（Infoset）的一种具体表示，形式是 S 表达式。SXML 采用通用的树结构，正适合用一个小巧的组合子库来查询和变换。
 
 SXML 规范的主文件就是用 SXML 自己写的。用适当的样式表，便把这个主文件转换成了一个网页和一个 LaTeX 文件。后者又经处理得到一份 PDF 文档。
 
@@ -166,7 +166,7 @@ SXPath 是 SXML 的查询语言。SXML 是 XML 信息集（Infoset）的一个�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/xml.html#Papers")[论文与报告]
+前面“论文与报告”一节
 
 #link("https://okmij.org/ftp/Scheme/lib/SXPath.scm")[`SXPath.scm`]（41K） \
 完整的源代码，注释相当详尽，内有大量的验证测试。
@@ -236,7 +236,7 @@ SXML 表达式树变换器
 #link("https://okmij.org/ftp/Scheme/tests/vSXML-tree-trans.scm")[`vSXML-tree-trans.scm`]（3K） \
 验证代码
 
-#link("https://okmij.org/ftp/Scheme/xml.html#SXML-spec")[SXML 规范] \
+前面“SXML 规范”一节 \
 SXML 规范主文件中的 HTML 转换样式表很好地例示了 `*preorder*`、局部样式表和 `*macro*` 三种绑定。
 
 #link("https://okmij.org/ftp/Scheme/apply-templates.scm")[`apply-templates.scm`]（11K） \
@@ -271,13 +271,13 @@ Takahiro Kido (shelarcy): Typed S-expression-based XML \
 用 HSXML 撰写网页的例子 \
 #link("https://okmij.org/ftp/continuations/undelimited.hs")[`undelimited.hs`]（35K） \
 HSXML 主文件 \
-#link("https://okmij.org/ftp/continuations/undelimited.html")[排出的网页]
+#link("https://okmij.org/ftp/continuations/undelimited.html")[排出的网页]（已收入本文集的《不定界 continuation 是余值而不是函数》）
 
 == 应用、例子与示例代码
 
 == 在 Scheme 中撰写 HTML/XML
 
-与 XML 解析相反的过程是 SXML 的#emph[美化打印]：从抽象的 XML 语法翻译到具体的语法，得到 XML 或 HTML 文档。有了美化打印，就可以用 SXML 的形式撰写和组装 XML 文档了。论简洁和表达力，SXML 都胜过原样的标记语言。表示普通 Scheme 代码的 SXML，可以在任何懂 Scheme 的编辑器里输入。作为数据结构——一张表——的 SXML 也同样可以用字面表达式或准字面表达式构造出来。再者，普通的 Scheme 函数也能产生 SXML，这样写起来或许更简练，手段更高明，也不那么烦琐了，下面的代码就说明了这一点。
+与 XML 解析相反的过程是 SXML 的#emph[美化打印]：从抽象的 XML 语法翻译到具体的语法，得到 XML 或 HTML 文档。有了美化打印，就可以用 SXML 的形式撰写和组装 XML 文档了。论简洁和表达力，SXML 都胜过原样的标记语言。SXML 就是普通的 Scheme 代码，可以在任何懂 Scheme 的编辑器里输入；它作为数据结构是一张表，同样可以写成字面表达式或准字面表达式。再者，普通的 Scheme 函数也能产生 SXML，这样写起来或许更简练，手段更高明，也不那么烦琐了，下面的代码就说明了这一点。
 
 美化打印分两趟。第一趟按#emph[后]序遍历一棵 S 表达式树，把它变换成一棵 HTML 片段树。把片段树摊平了，连在一起，就得到了最终的 HTML 文档。当然，犯不着真去摊平树、拼接字符串。我们只消深度优先地遍历片段树，逐一写出片段就行了。这样一来，所有字符和其他数据一经创建，就一直待在最初分配给它们的地方。#emph[从头到尾都不复制数据。]像 `string->number` 这样的函数也隐含在这个过程中。
 
@@ -326,10 +326,8 @@ SXML 容许高阶“标签”，让组装 XML 或 HTML 文档更加方便，正�
 <tr valign=top><td align=right><a name="prod-1">[1]</a>&nbsp;</td>
 <td align=right><code>&lt;TOP&gt;</code></td>
 <td align=center><code> ::= </code></td>
-<td align=left><code><strong>(</strong>
-<em>*TOP*</em> &lt;aux-list&gt;?
-&lt;PI&gt;* &lt;comment&gt;* &lt;Element&gt;
-<strong>)</strong></code> </td>
+<td align=left><code><strong>(</strong> <em>*TOP*</em> &lt;aux-list&gt;? 
+&lt;PI&gt;* &lt;comment&gt;* &lt;Element&gt; <strong>)</strong></code> </td>
 </tr></table>
 ```
 
@@ -337,9 +335,7 @@ SXML 容许高阶“标签”，让组装 XML 或 HTML 文档更加方便，正�
 
 ```latex
 \begin{tabular}{rrcp{2.8in}}
-{[}1{]} & \texttt{<TOP>} &  $::=$ &
-    \texttt{\textbf{(} {\itshape *TOP*} <aux-list>?
-            <PI>* <comment>* <Element> \textbf{)} } \\
+{[}1{]} & \texttt{<TOP>} &  $::=$ & \texttt{\textbf{(} {\itshape *TOP*} <aux-list>? <PI>* <comment>* <Element> \textbf{)} } \\
 \end{tabular}
 \\
 ```
@@ -364,7 +360,7 @@ SXML 容许高阶“标签”，让组装 XML 或 HTML 文档更加方便，正�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/xml.html#SXML-spec")[SXML 规范] \
+前面“SXML 规范”一节 \
 用 SXML 撰写 HTML 的一个大例子，用了许多高层标签，还自动生成目录。对 `SXML.scm` 文件求值，就生成了网页 `SXML.html`。
 
 #link("https://okmij.org/ftp/Scheme/xml.scm")[`xml.scm`]（60K） \
@@ -391,11 +387,11 @@ SXML 容许高阶“标签”，让组装 XML 或 HTML 文档更加方便，正�
 #link("http://www.cs.auc.dk/~normark/laml/")[LAML] \
 Kurt Normark, "Programming World Wide Web Pages in Scheme," ACM SIGPLAN Notices, vol. 34, No. 12 - December 1999, pp. 37-46.
 
-#link("https://okmij.org/ftp/Scheme/xml.html#typed-SXML")[用有类型的 HSXML 撰写 HTML]
+前面“HSXML：有类型的 SXML”一节
 
 === 所需的软件
 
-#link("https://okmij.org/ftp/Scheme/xml.html#SXSLT")[SXML 的遍历与变换]
+前面“SXML 的遍历与变换”一节
 
 == 用 SXML 撰写 LaTeX/PDF 数学论文
 
@@ -468,7 +464,7 @@ zipper、段落求差函数和各个例子的实现。
 #link("http://www.metnet.navy.mil/Metcast/XML/JMGRIB.scm")[`JMGRIB.scm`] \
 JMGRIB：用于格点数据的联合气象海洋（METOC）XML 格式。依次是用户手册、DTD 和主文件，即文学式 DTD。
 
-#link("https://okmij.org/ftp/Scheme/xml.html#XML-authoring")[在 Scheme 中撰写 HTML/XML]
+前面“在 Scheme 中撰写 HTML/XML”一节
 
 == 用 SXML 作规范化的数据库
 
@@ -483,7 +479,7 @@ JMGRIB：用于格点数据的联合气象海洋（METOC）XML 格式。依次�
 #link("https://okmij.org/ftp/Scheme/SXML-as-database.txt")[Re: s-expressions as a file format?]（纯文本文件） \
 2001 年 8 月 29 日（星期三）19:13:29 -0700 贴在 comp.lang.scheme 新闻组上的一篇文章。
 
-#link("https://okmij.org/ftp/Scheme/xml.html#Papers")[论文 `SXs.pdf`] \
+前面“论文与报告”一节中的论文 `SXs.pdf` \
 这篇论文的第 5 节极其详尽地描述了这个例子。
 
 #link("http://www.metnet.navy.mil/Metcast/XML/Manifest.scm")[`Manifest.scm`]（取自 www.metnet.navy.mil） \
@@ -496,7 +492,7 @@ JMGRIB：用于格点数据的联合气象海洋（METOC）XML 格式。依次�
 
 #link("http://www.metnet.navy.mil/Metcast/XML/OMF.html")[OMF：气象观测标记格式]
 
-#link("https://okmij.org/ftp/Scheme/xml.html#XML-authoring")[在 Scheme 中撰写 HTML/XML]
+前面“在 Scheme 中撰写 HTML/XML”一节
 
 == 实用的（上下文有关的）SXML 变换的完整示例
 
@@ -545,7 +541,7 @@ JMGRIB：用于格点数据的联合气象海洋（METOC）XML 格式。依次�
 #link("https://okmij.org/ftp/Scheme/outline.scm")[`outline.scm`]（2K） \
 略去字符数据，美化打印 XML 文档的结构。这又是一个在解析 XML 文档的同时就对它做变换的例子。这个例子对应于 Expat 发行包中的 `outline.c`。
 
-#link("https://okmij.org/ftp/Scheme/run-sxml.scm")[`run-sxml.scm`]（不到 1K） \
+#link("https://okmij.org/ftp/Scheme/run-sxml.scm")[`run-sxml.scm`]（\<1K） \
 把 XML 解析成 SXML 的完整示例：用 SSAX 做 DOM 解析。
 
 #link("https://okmij.org/ftp/Scheme/daml-parse-unparse.scm")[`daml-parse-unparse.scm`]（17K） \
@@ -557,7 +553,7 @@ JMGRIB：用于格点数据的联合气象海洋（METOC）XML 格式。依次�
 #link("http://ssax.cvs.sourceforge.net/ssax/SSAX/examples/")[SSAX/SXML 示例] \
 各个例子所在的目录，其中还包括运行它们的 Makefile。
 
-#link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[论 SXML 树中的父指针]
+后文“论 SXML 树中的父指针”一节
 
 == 宽松地解析或许不合法的 HTML
 
@@ -569,8 +565,7 @@ SSAX 不光是个 XML 解析器，还是个库，内有各式各样的词法和�
 <html><head><title> </title> <title> whatever </title></head>
   <body> <a href="url">link</a> <p align=center> <ul compact
   style='aa'>
-  <p> BLah <!-- comment
-<comment> --> <i> italic <b> bold <tt> end </i> still  &lt; bold </b>
+  <p> BLah <!-- comment <comment> --> <i> italic <b> bold <tt> end </i> still  &lt; bold </b>
   </body>
   <P> But not done yet...
 ```
@@ -622,13 +617,13 @@ SSAX 解析器可以看作一个类似于 `for-each` 的枚举器。这里的汇
 #link("http://www.xmlpull.org/") \
 XML Pull: Common API for XML Pull Parsing
 
-#link("https://okmij.org/ftp/Scheme/xml.html#HTML-parser")[宽松地解析或许不合法的 HTML]
+前面“宽松地解析或许不合法的 HTML”一节
 
 #link("https://okmij.org/ftp/continuations/differentiating-parsers.html")[Differentiating Parsers]（已收入本文集的《对语法分析器求导》）
 
 == 论 SXML 树中的父指针
 
-本文讨论和比较了确定一个 SXML 结点的父结点的五种不同方法。要构造性地证明 SXML 是 XML 信息集的一个完整模型、SXPath 是 XPath 推荐标准的一个完整实现，证明存在这样的方法是至关重要的一步。确定父子关系的五种技术中，有四种不需要变更，可以在纯的、严格的函数式语言中实现。五种技术中有三种借助附在 SXML 结点上的标注。标注的性质，以及加上标注和使用标注的时间复杂度，因所用的技术而异。
+本文讨论和比较了确定一个 SXML 结点的父结点的五种不同方法。要构造性地证明 SXML 是 XML 信息集的一个完整模型、SXPath 是 XPath 推荐标准的一个完整实现，证明存在这样的方法是至关重要的一步。确定父子关系的五种技术中，有四种无须修改数据，可以在纯的、严格的函数式语言中实现。五种技术中有三种借助附在 SXML 结点上的标注。标注的性质，以及加上标注和使用标注的时间复杂度，因所用的技术而异。
 
 源代码还给出了几个按 SAX 风格解析 XML 的高级例子：定制的解析器#emph[一边]读文档，#emph[一边]维护结点字典和指向父结点的链接。
 
@@ -704,15 +699,13 @@ SOAP 1.2 于 2003 年 6 月 24 日成为 W3C 推荐标准。SOAP 1.2 从前叫�
 试写一个过程 `xml`，使表达式
 
 ```scheme
-(xml '((url "mypage.html" (name "FirstName LastName's page"))
-       (p "my paragraph")))
+(xml '((url "mypage.html" (name "FirstName LastName's page")) (p "my paragraph")))
 ```
 
 求值得到串
 
 ```html
-<a href="mypage.html"><name>FirstName LastName's page</name></a>
-<p>my paragraph</p>
+<a href="mypage.html"><name>FirstName LastName's page</name></a><p>my paragraph</p>
 ```
 
 而
@@ -737,7 +730,7 @@ SOAP 1.2 于 2003 年 6 月 24 日成为 W3C 推荐标准。SOAP 1.2 从前叫�
 #link("https://okmij.org/ftp/Scheme/eval-Scheme-to-XML.txt")[Evaluating Scheme to XML/HTML \[Was: eval to invoke a local function?\]]（纯文本文件） \
 2000 年 7 月 27 日（星期四）01:41:52 GMT 贴在 comp.lang.scheme 新闻组上的一篇文章，内有上述 `xml` 函数的源代码，还讨论了几种推广。
 
-#link("https://okmij.org/ftp/Scheme/xml.html#SXSLT")[SXML 的遍历与变换]
+前面“SXML 的遍历与变换”一节
 
 == XEXPR、SXML 与“可执行的”XML 代码
 
@@ -812,6 +805,6 @@ Invited Talk, Second Conference on Domain Specific Languages (DSL'99), Austin, T
 
 === 所需的软件
 
-#link("https://okmij.org/ftp/Scheme/xml.html#XML-authoring")[SXML 表达式树变换器]
+前面“在 Scheme 中撰写 HTML/XML”一节中的 SXML 表达式树变换器
 
 #note[原网页由 `SXML->HTML` 从 SXML 转换而来。]

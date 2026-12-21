@@ -4,43 +4,43 @@
 
 #note[原文：#link("https://okmij.org/ftp/ML/")[ML Programming]，作者最后更新于 2026 年 7 月 3 日。]
 
-- #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html")[MetaOCaml——用于多阶段程序设计的 OCaml 方言]
+- #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处]（已收入本文集）
+- #link("https://okmij.org/ftp/ML/MetaOCaml.html")[MetaOCaml：用于多阶段程序设计的 OCaml 方言]（已收入本文集）
 - #link("https://okmij.org/ftp/ML/myawk/index.html")[在 OCaml 中写类似 shell、AWK、Perl 的脚本]
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#staged-poly-gen")[生成带多态 let 的代码：值限制、复制与共享之歌]
 
-- #link("https://okmij.org/ftp/ML/index.html#DSLs")[#strong[嵌入 OCaml 的领域专用语言（DSL）]]
+- #strong[嵌入 OCaml 的领域专用语言（DSL）]
 
-- #link("https://okmij.org/ftp/Computation/typeclass.html")[ML 中的类型类重载和有界多态]
-- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[较简单类型语言中的高级多态]
-- #link("https://okmij.org/ftp/ML/higher-kind-poly.html")[有界的高阶 kind 多态]
-- #link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]：可编程的重载解析
-- #link("https://okmij.org/ftp/ML/higher-kind-poly.html#mod-exp")[Modular Explicits]，更简单，也更一般
+- #link("https://okmij.org/ftp/Computation/typeclass.html")[ML 中的类型类重载和有界多态]（已收入本文集的《类型类的实现与理解》）
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[较简单类型语言中的高级多态]（已收入本文集）
+- #link("https://okmij.org/ftp/ML/higher-kind-poly.html")[有界的高阶 kind 多态]（已收入本文集）
+- #link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]：可编程的重载解析（已收入本文集的《Canonical structures：可编程的类型类与 implicits》）
+- #link("https://okmij.org/ftp/ML/higher-kind-poly.html#mod-exp")[Modular Explicits]，更简单，也更一般（已收入本文集的《有界的高阶 kind 多态》）
 
-- #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html#Self-")[在 OCaml 中表达多态不动点运算符的种种方法]
-- #link("https://okmij.org/ftp/ML/index.html#hlist")[有类型的异质汇集：轻量级 HList]
-- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html#irregular")[借助范畴论和假装绕开多态的限制]
+- #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html#Self-")[在 OCaml 中表达多态不动点运算符的种种方法]（已收入本文集的《不动点组合子的多副面孔》）
+- 有类型的异质汇集：轻量级 HList
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html#irregular")[借助范畴论和假装绕开多态的限制]（已收入本文集的《较简单类型语言中的高级多态》）
 
-- #link("https://okmij.org/ftp/ML/index.html#do-while")[OCaml 里一直就有 do-while 循环]
-- #link("https://okmij.org/ftp/tagless-final/Compiler/index.html#build")[又一个构建系统]：不光是用 OCaml 写的，它本身就是 OCaml
+- OCaml 里一直就有 do-while 循环
+- #link("https://okmij.org/ftp/tagless-final/Compiler/index.html#build")[又一个构建系统]：不光是用 OCaml 写的，它本身就是 OCaml（已收入本文集的《逐步构造可扩展的编译器》）
 - #link("https://okmij.org/ftp/ML/module-extensibility.html")[模块的可扩展性与分离编译]
 
-- #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[为字节码和本机码两种 OCaml 直接实现定界 continuation]
-- #link("https://okmij.org/ftp/Denotational.html#eff")[在 OCaml 中直接实现 Eff]
-- #link("https://okmij.org/ftp/ML/index.html#amb")[非确定性选择 amb]
-- #link("https://okmij.org/ftp/ML/index.html#resumable-exn")[可恢复异常]
-- #link("https://okmij.org/ftp/continuations/PPYield/index.html#gen-OCaml")[简单生成器]
+- #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[为字节码和本机码两种 OCaml 直接实现定界 continuation]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- #link("https://okmij.org/ftp/Denotational.html#eff")[在 OCaml 中直接实现 Eff]（已收入本文集的《为语义一辩》）
+- 非确定性选择 amb
+- 可恢复异常
+- #link("https://okmij.org/ftp/continuations/PPYield/index.html#gen-OCaml")[简单生成器]（已收入本文集的《简单生成器：惰性求值的替代方案》）
 
-- #link("https://okmij.org/ftp/ML/index.html#persistent-delim2cc")[可持久化的双重定界 continuation]
+- 可持久化的双重定界 continuation
 - #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]：把半隐式的、成批的远程代码执行看作分阶段
-- #link("https://okmij.org/ftp/ML/index.html#dynvar")[OCaml 中（定界的）动态作用域变量]
+- OCaml 中（定界的）动态作用域变量
 
-- #link("https://okmij.org/ftp/ML/index.html#memo")[类型导向的记忆化]
-- #link("https://okmij.org/ftp/ML/canonical.html#trep")[类型表示]
+- 类型导向的记忆化
+- #link("https://okmij.org/ftp/ML/canonical.html#trep")[类型表示]（已收入本文集的《Canonical structures：可编程的类型类与 implicits》）
 - #link("https://okmij.org/ftp/ML/first-class-modules/index.html")[一等模块、泛型程序设计与 GADT]
 
 - #link("https://okmij.org/ftp/Computation/Computation.html#SML-Turing")[Standard ML 中的图灵机]
-- #link("https://okmij.org/ftp/ML/index.html#poly-exn")[全局量化的局部异常]
+- 全局量化的局部异常
 
 - #link("http://eptcs.web.cse.unsw.edu.au/content.cgi?ML2014")[前言：EPTCS 198]，2014 年 ML 家族研讨会和 OCaml 用户与开发者研讨会论文集
 
@@ -50,44 +50,44 @@
 
 / tagless-final 嵌入入门: #link("https://okmij.org/ftp/tagless-final/course/optimizations.html#primer")[tagless-final 初阶]
 / 门与电路：硬件描述 DSL 及其优化: #link("https://okmij.org/ftp/tagless-final/course2/")[讲义]
-/ 代数数据类型: #link("https://okmij.org/ftp/tagless-final/datatypes.html")[代数数据类型与模式匹配]
+/ 代数数据类型: #link("https://okmij.org/ftp/tagless-final/datatypes.html")[代数数据类型与模式匹配]（已收入本文集）
 / 有效应的 DSL 的嵌入、分析和编译:
-  - #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：非确定性]
+  - #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：非确定性]（已收入本文集的《不用单子的效应：非确定性——回到元语言》）
   - #link("https://okmij.org/ftp/tagless-final/cookbook.html#algeff")[代数效应与 handler 的 DSL]
   - #link("https://okmij.org/ftp/meta-programming/mutable-var.html#formalities")[带有引用类型、指针、可变变量的 DSL]：把 OCaml 式的引用类型变量翻译成 C 式的可变变量
 / 语言集成查询：数据库专用语言:
-  - #link("https://okmij.org/ftp/meta-programming/index.html#QUEL")[QUEL]：语言集成查询及其到 SQL 的编译。无论语言本身还是到 SQL 的变换规则，用户都可以安全地扩展
-  - #link("https://okmij.org/ftp/meta-programming/index.html#SQUR")[SQUR]：带排序操作 `ORDER BY` 和 `LIMIT` 的语言集成查询。现在编译到 SQL 用的是 normalization by evaluation，不再靠改写
+  - #link("https://okmij.org/ftp/meta-programming/index.html#QUEL")[QUEL]：语言集成查询及其到 SQL 的编译。无论语言本身还是到 SQL 的变换规则，用户都可以安全地扩展（已收入本文集的《分阶段、程序生成与元程序设计》）
+  - #link("https://okmij.org/ftp/meta-programming/index.html#SQUR")[SQUR]：带排序操作 `ORDER BY` 和 `LIMIT` 的语言集成查询。现在编译到 SQL 用的是 normalization by evaluation，不再靠改写（已收入本文集的《分阶段、程序生成与元程序设计》）
 / lambda 演算:
-  - #link("https://okmij.org/ftp/tagless-final/semantics.html")[求值器、正规化器与归约器：从指称语义到操作语义]
+  - #link("https://okmij.org/ftp/tagless-final/semantics.html")[求值器、正规化器与归约器：从指称语义到操作语义]（已收入本文集的《求值器、正规化器、归约器：从指称语义到操作语义》）
   - #link("https://okmij.org/ftp/tagless-final/cookbook.html#ski")[从 lambda 到 SKI]：lambda 演算（有类型的和无类型的）的 DSL，组合子演算的 DSL，以及从前者到后者的翻译
   - #link("https://okmij.org/ftp/tagless-final/cookbook.html#dblevels")[用 De Bruijn #emph[层级]嵌入 lambda 演算]
-  - #link("https://okmij.org/ftp/Computation/lambda-calc.html#lambda-normalizer-ocaml")[用起来很方便的 lambda 演算嵌入及其（正规序）正规化]
+  - #link("https://okmij.org/ftp/Computation/lambda-calc.html#lambda-normalizer-ocaml")[用起来很方便的 lambda 演算嵌入及其（正规序）正规化]（已收入本文集的《Lambda 演算与 lambda 演算器》）
 / 两阶段语言：基于组合子的代码生成:
   - #link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[简单得出人意料的分阶段实现]
-  - #link("https://okmij.org/ftp/meta-programming/calculi.html#refined-classif")[`<NJ>`]：用可变状态生成代码的 DSL，首次做到了既有类型安全性和卫生性，又不必施加特设的限制
+  - #link("https://okmij.org/ftp/meta-programming/calculi.html#refined-classif")[`<NJ>`]：用可变状态生成代码的 DSL，首次做到了既有类型安全性和卫生性，又不必施加特设的限制（已收入本文集的《细化的环境分类器：用可变单元生成类型安全、作用域安全的代码》）
   - #link("https://okmij.org/ftp/meta-programming/genletrec/index.html#impl")[带有 let 插入、letrec 插入和相互递归的 letrec 插入的两阶段嵌入式 DSL]，只用普普通通的 OCaml
-  - #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html#tf")[带数组、循环和可变变量的类 C 的 DSL]，以及它到 C 的编译
+  - #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html#tf")[带数组、循环和可变变量的类 C 的 DSL]，以及它到 C 的编译（已收入本文集的《从较高级的语言生成低级代码》）
 / 流:
-  - #link("https://okmij.org/ftp/Streams.html#strymonas")[流处理流水线的 DSL]，编译成仿佛手工优化过的命令式代码
+  - #link("https://okmij.org/ftp/Streams.html#strymonas")[流处理流水线的 DSL]，编译成仿佛手工优化过的命令式代码（已收入本文集的《流与增量处理》）
   - #link("https://okmij.org/ftp/ML/powser.html#design")[无穷流的 DSL]，把惰性、延迟和强制求值都抽象出来
   - #link("https://okmij.org/ftp/ML/myawk/index.html")[在 OCaml 中写类似 shell、AWK、Perl 的脚本]
-/ 会话类型: #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]
+/ 会话类型: #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]（已收入本文集的《类型杂谈》）
 / 多提示符定界控制:
-  - #link("https://okmij.org/ftp/continuations/implementations.html")[多提示符定界控制的可执行的直接指称语义]，或者说，完全用 OCaml 写成的、作为 DSL 的 delimcc 库
-  - #link("https://okmij.org/ftp/continuations/index.html#multi-atm")[轻轻松松修改回答类型]：带回答类型修改的定界控制的 DSL，以及到 delimcc 接口的编译
+  - #link("https://okmij.org/ftp/continuations/implementations.html")[多提示符定界控制的可执行的直接指称语义]，或者说，完全用 OCaml 写成的、作为 DSL 的 delimcc 库（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+  - #link("https://okmij.org/ftp/continuations/index.html#multi-atm")[轻轻松松修改回答类型]：带回答类型修改的定界控制的 DSL，以及到 delimcc 接口的编译（已收入本文集的《Continuation 与定界控制》）
 / 自然语言语义:
   - #link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法当作嵌入式 DSL：给语义学家的工具]
-  - #link("https://okmij.org/ftp/gengo/poly-event/index.html")[多项式事件语义]
+  - #link("https://okmij.org/ftp/gengo/poly-event/index.html")[多项式事件语义]（已收入本文集的《多项式事件语义：一种无变量的事件语义》）
 / 基本线性代数的 DSL 与模块化的优化: #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]，第 4、5 章
 / 图像处理：从解释器到编译器: #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]，第 6 章
 / 概率程序设计: #link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[嵌入式概率程序设计]。DSL 2009 的论文在第 2 节中给出随机程序的两种嵌入：tagless-final 的和直接的（或者说，“很浅的”）。后者依赖于定界控制库 delimcc。
 
 == 类型导向的记忆化
 
-把函数记忆化，就是把已经算出来的、函数的实参与结果之间的对应关系记下来，留待重用。这些对应关系记在一张记忆表里。表可以用泛型的方法构造，类型则由函数的实参类型自动确定。论文 “Fun with type functions”（第 3.1、3.2 节）描述了在 Haskell 中用类型函数作这样一种泛型构造的办法，还提到了其他构造。用基本相同的办法就能得到泛型的有限映射，见论文第 3.3 节。
+把函数记忆化，就是把已经算出来的、函数的实参与结果之间的对应关系记下来，留待重用。这些对应关系记在一张记忆表里。记忆表可以用泛型的方法构造，它的类型由函数的实参类型自动确定。论文 “Fun with type functions”（第 3.1、3.2 节）描述了在 Haskell 中用类型函数作这样一种泛型构造的办法，还提到了其他构造。用基本相同的办法就能得到泛型的有限映射，见论文第 3.3 节。
 
-我们在 OCaml 中实现了论文中类型导向的记忆化。不得不作的调整还真不少。首先，OCaml 没有类型族，连类型类都没有。我们用的是 Zhe Yang 首创的以类型为索引的值的做法。其次，Haskell 靠的是惰性，我们则显式地用引用单元记录算出来的结果。最后，递归类型还需要借助引用单元多绕一层。这个窍门颇像把普通的不动点组合子变成应用序的不动点组合子所用的 η 展开：对函数取不动点，得等到收到所得函数的实参时，才动手计算这个不动点。不过，算出来的不动点仍应当由记忆化后的函数的所有应用共享。
+我们在 OCaml 中实现了论文中类型导向的记忆化。不得不作的调整还真不少。首先，OCaml 没有类型族，连类型类都没有。我们用的是 Zhe Yang 首创的以类型为索引的值的做法。其次，Haskell 靠的是惰性，我们则显式地用引用单元记录算出来的结果。最后，递归类型还需要借助引用单元多绕一层。这个窍门颇像把普通的不动点组合子变成应用序的不动点组合子所用的 η 展开：不动点的计算得推迟到取不动点所得的函数收到实参之时。尽管如此，算出来的不动点仍应由记忆化后的函数的所有应用共享。
 
 举个简单的例子：把作用于布尔值表的函数记忆化。布尔值表有一个递归类型（积的递归和），可以写成
 
@@ -199,7 +199,7 @@ let test_list =
 
 #link("https://okmij.org/ftp/tagless-final/cookbook.html#dblevels")[Embedding of lambda calculus with De Bruijn levels]
 
-最初的 #link("https://okmij.org/ftp/Haskell/dependent-types.html#HList")[Strongly typed heterogeneous collections]，用 Haskell 写成
+最初的 #link("https://okmij.org/ftp/Haskell/dependent-types.html#HList")[Strongly typed heterogeneous collections]，用 Haskell 写成（已收入本文集的《近似的依赖类型程序设计》）
 
 == OCaml 里一直就有 do-while 循环
 
@@ -305,7 +305,7 @@ while stm; test do () done
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Streams.html#strymonasv2")[strymonas]：最高性能的流处理
+#link("https://okmij.org/ftp/Streams.html#strymonasv2")[strymonas]：最高性能的流处理（已收入本文集的《流与增量处理》）
 
 == 可持久化的双重定界 continuation
 
@@ -323,11 +323,11 @@ delimcc 是字节码 OCaml 的一等定界 continuation 库，新版现在支持
 
 === 参考文献
 
-#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[Delimited continuations in OCaml] \
+#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[Delimited continuations in OCaml]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
 delimcc 库的说明 \
 可持久化的双重定界 continuation 曾在 Continuation Fest 2008（4 月 13 日，日本东京）上演示过，2008 年 4 月 27 日（星期日）17:53:36 -0700（PDT）发到 caml-list 的一封邮件中也作了介绍。
 
-#link("https://okmij.org/ftp/continuations/index.html#shift-cgi")[Persistent delimited continuations for CGI programming with nested transactions] \
+#link("https://okmij.org/ftp/continuations/index.html#shift-cgi")[Persistent delimited continuations for CGI programming with nested transactions]（已收入本文集的《Continuation 与定界控制》） \
 可持久化的定界 continuation 的突出应用，是一个让人写 CGI 脚本就像用 `read` 和 `printf` 写交互式控制台应用程序一样的库。上面这个库实现了一个最小的 CGI 程序设计框架，带表单验证，还支持嵌套事务。捕获的 continuation 相当小巧：一个实质上是空的 continuation 捕获并序列化后占 491 字节。未经优化的博客应用程序中，序列化的 continuation 的典型大小是 10K（视帖子大小而定）；用 bzip 可以压缩到原来的三分之一。
 
 == OCaml 中（定界的）动态作用域变量
@@ -356,15 +356,15 @@ delimcc 库的说明 \
 测试代码 \
 文件末尾的例子演示了父线程和两个协作运行的线程之间怎样部分地继承动态环境。
 
-#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[Delimited Dynamic Binding] \
+#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[Delimited Dynamic Binding]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》） \
 为这个实现给出理论依据的 ICFP 2006 论文
 
 Luc Moreau: A Syntactic Theory of Dynamic Binding \
 Higher-Order and Symbolic Computation, 11, 233-279 (1998)
 
-#link("https://okmij.org/ftp/Computation/dynamic-binding.html#tree-outline")[Printing the outline of a pruned tree]，用到了可以访问被遮蔽的动态绑定这一扩展
+#link("https://okmij.org/ftp/Computation/dynamic-binding.html#tree-outline")[Printing the outline of a pruned tree]，用到了可以访问被遮蔽的动态绑定这一扩展（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 
-#link("https://okmij.org/ftp/ML/dynvar_ext.mli")[`dynvar_ext.mli`]（不到 1K） \
+#link("https://okmij.org/ftp/ML/dynvar_ext.mli")[`dynvar_ext.mli`]（\<1K） \
 #link("https://okmij.org/ftp/ML/dynvar_ext.ml")[`dynvar_ext.ml`]（2K） \
 #link("https://okmij.org/ftp/ML/vdynvar_ext.ml")[`vdynvar_ext.ml`]（4K） \
 捕获并恢复动态环境。测试代码演示了一个应用实例：借助动态绑定实现词法绑定。
@@ -452,7 +452,7 @@ Dorai Sitaram: Teach Yourself Scheme in Fixnum Days. 1998-2004. Chapter 14. Nond
 带注释的 OCaml 实现 \
 于 2007 年 2 月 10 日（星期六）03:15:56 -0800（PST）发在上面的讨论串里。
 
-#link("https://okmij.org/ftp/continuations/zipper.html")[Zipper File system and transactional storage]
+#link("https://okmij.org/ftp/continuations/zipper.html")[Zipper File system and transactional storage]（已收入本文集的《通用 zipper：遍历的上下文》）
 
 == 全局量化的局部异常
 

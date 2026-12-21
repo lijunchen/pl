@@ -6,52 +6,52 @@
 
 原页面的目录列出了以下各项：
 
-- #link("https://okmij.org/ftp/continuations/#tutorial")[用 shift 和 reset 编程入门]
-- #link("https://okmij.org/ftp/continuations/implementations.html")[#strong[OCaml、Haskell 和 Scheme 中定界控制的实现]]
-- #link("https://okmij.org/ftp/continuations/#delimcc-type")[定界 continuation 的一个子结构类型系统]
-- #link("https://okmij.org/ftp/Streams.html")[流与 Iteratee]
-- #link("https://okmij.org/ftp/continuations/#impromptu-shift")[怎样去掉动态提示符：静态与动态定界 continuation 操作符的表达力相同]
-- #link("https://okmij.org/ftp/continuations/against-callcc.html")[反对 call/cc 的理由]
-- #link("https://okmij.org/ftp/continuations/zipper.html")[通用 zipper：遍历的上下文]
-- #link("https://okmij.org/ftp/continuations/zipper.html#context-OS")[操作系统中的定界 continuation]
-- #link("https://okmij.org/ftp/continuations/#reify-search")[定界控制与广度优先、深度优先和迭代加深搜索]
-- #link("https://okmij.org/ftp/Denotational.html#eff")[在 OCaml 中直接实现 Eff]
-- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[动态绑定与定界控制效应]
-- #link("https://okmij.org/ftp/continuations/#multi-atm")[轻轻松松修改回答类型：有类型的定界控制操作符的提示符传递风格翻译]
-- #link("https://okmij.org/ftp/continuations/undelimited.html#iter-recur")[由迭代得到递归]：一道程序推导练习
-- #link("https://okmij.org/ftp/continuations/map-story.html")[一个时间旅行的故事]
-- #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT：公平而表达力强的回溯单子变换器]
-- #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]
+- 用 shift 和 reset 编程入门
+- #link("https://okmij.org/ftp/continuations/implementations.html")[#strong[OCaml、Haskell 和 Scheme 中定界控制的实现]]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- 定界 continuation 的一个子结构类型系统
+- #link("https://okmij.org/ftp/Streams.html")[流与 Iteratee]（已收入本文集的《流与增量处理》）
+- 怎样去掉动态提示符：静态与动态定界 continuation 操作符的表达力相同
+- #link("https://okmij.org/ftp/continuations/against-callcc.html")[反对 call/cc 的理由]（已收入本文集）
+- #link("https://okmij.org/ftp/continuations/zipper.html")[通用 zipper：遍历的上下文]（已收入本文集）
+- #link("https://okmij.org/ftp/continuations/zipper.html#context-OS")[操作系统中的定界 continuation]（已收入本文集的《通用 zipper：遍历的上下文》）
+- 定界控制与广度优先、深度优先和迭代加深搜索
+- #link("https://okmij.org/ftp/Denotational.html#eff")[在 OCaml 中直接实现 Eff]（已收入本文集的《为语义一辩》）
+- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[动态绑定与定界控制效应]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
+- 轻轻松松修改回答类型：有类型的定界控制操作符的提示符传递风格翻译
+- #link("https://okmij.org/ftp/continuations/undelimited.html#iter-recur")[由迭代得到递归]（已收入本文集的《不定界 continuation 是余值而不是函数》）：一道程序推导练习
+- #link("https://okmij.org/ftp/continuations/map-story.html")[一个时间旅行的故事]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT：公平而表达力强的回溯单子变换器]（已收入本文集的《Haskell 等语言中的单子》）
+- #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]（已收入本文集的《Haskell 等语言中的单子》）
 - #link("https://okmij.org/ftp/ML/myawk/index.html")[shell 管道的本质]，或者说，CPS 也可以用起来很方便
-- #link("https://okmij.org/ftp/continuations/undelimited.html")[不定界 continuation 不是函数]
-- #link("https://okmij.org/ftp/formalizations/index.html#shift")[定界控制的类型可靠性的机械化证明]
-- #link("https://okmij.org/ftp/continuations/#shift-cgi")[带嵌套事务的 CGI 程序设计所用的持久定界 continuation]
-- #link("https://okmij.org/ftp/Streams.html#zip-folds")[如何 zip 两个 fold]：一个完整的表库，表表示为两个 continuation
-- #link("https://okmij.org/ftp/continuations/#cupto-nontermination")[带定界控制（提示符有类型）的简单类型 lambda 演算不是强正规化的]
-- #link("https://okmij.org/ftp/continuations/implementations.html#denot")[多提示符定界控制的可执行的直接指称语义]
-- #link("https://okmij.org/ftp/continuations/#delimcc-rectype")[借助定界 continuation 得到一般递归类型]
+- #link("https://okmij.org/ftp/continuations/undelimited.html")[不定界 continuation 不是函数]（已收入本文集的《不定界 continuation 是余值而不是函数》）
+- #link("https://okmij.org/ftp/formalizations/index.html#shift")[定界控制的类型可靠性的机械化证明]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》）
+- 带嵌套事务的 CGI 程序设计所用的可持久化的定界 continuation
+- #link("https://okmij.org/ftp/Streams.html#zip-folds")[如何 zip 两个 fold]（已收入本文集的《流与增量处理》）：一个完整的表库，表表示为两个 continuation
+- 带定界控制（提示符有类型）的简单类型 lambda 演算不是强正规化的
+- #link("https://okmij.org/ftp/continuations/implementations.html#denot")[多提示符定界控制的可执行的直接指称语义]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- 借助定界 continuation 得到一般递归类型
 - #link("https://okmij.org/ftp/ML/ML.html#amb")[OCaml 中的非确定性选择（amb）]
-- #link("https://okmij.org/ftp/continuations/#typed-control-fix")[从有类型的 prompt/control 得到不动点组合子]
+- 从有类型的 prompt/control 得到不动点组合子
 - #link("https://okmij.org/ftp/kakuritu/Hansei.html")[OCaml 中的嵌入式概率程序设计]
 - #link("https://okmij.org/ftp/lift-reduce/lift-reduce.html")[通过求值对循环体做正规化]：多提示符定界 continuation 的一个应用
-- #link("https://okmij.org/ftp/continuations/#slide-effect")[Slide-Effect：幻灯片的叠层与定界控制]
-- #link("https://okmij.org/ftp/meta-programming/index.html#let-insert")[插入 let，无须痛苦、害怕或内疚]
+- Slide-Effect：幻灯片的叠层与定界控制
+- #link("https://okmij.org/ftp/meta-programming/index.html#let-insert")[插入 let，无须痛苦、害怕或内疚]（已收入本文集的《分阶段、程序生成与元程序设计》）
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[带定界控制的分阶段]
 - #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]：把半隐式的成批远程代码执行看作分阶段
-- #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 确实能做 dynamic-wind]
-- #link("https://okmij.org/ftp/Haskell/polyvariadic.html")[多变元函数与关键字参数：对上下文的类型做模式匹配]
+- #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- #link("https://okmij.org/ftp/Haskell/polyvariadic.html")[多变元函数与关键字参数：对上下文的类型做模式匹配]（已收入本文集）
 - #link("https://okmij.org/ftp/ML/ML.html#poly-exn")[把提示符看作局部异常]
 - ML 中的#link("https://okmij.org/ftp/ML/ML.html#resumable-exn")[可恢复异常]
-- #link("https://okmij.org/ftp/continuations/green-fork.html")[把 shift 看作绿色的 fork]
+- #link("https://okmij.org/ftp/continuations/green-fork.html")[把 shift 看作 green fork]
 - #link("https://okmij.org/ftp/continuations/shift-v-fork.html")[POSIX C 与 OCaml 中的概率程序设计]：`shift` 与 `fork(2)` 的比较
-- #link("https://okmij.org/ftp/continuations/differentiating-parsers.html")[对语法分析器求导]
-- #link("https://okmij.org/ftp/continuations/#cbn-shift")[按名调用的有类型 shift/reset 演算]
-- #link("https://okmij.org/ftp/gengo/index.html#hier")[Continuation 层级与量词辖域]：灵活的 continuation 层级
-- #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 call/cc 的不动点]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]
+- #link("https://okmij.org/ftp/continuations/differentiating-parsers.html")[对语法分析器求导]（已收入本文集）
+- 按名调用的有类型 shift/reset 演算
+- #link("https://okmij.org/ftp/gengo/index.html#hier")[Continuation 层级与量词辖域]（已收入本文集的《自然语言语义学》）：灵活的 continuation 层级
+- #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 call/cc 的不动点]（已收入本文集的《不定界 continuation 是余值而不是函数》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/meta-programming/Generative.html#bti")[为什么用 CPS 写的程序特化得更好]
-- #link("https://okmij.org/ftp/continuations/stack-env.html")[以栈作变量绑定环境]
-- #link("https://okmij.org/ftp/gengo/")[自然语言语义中的定界 continuation]
+- #link("https://okmij.org/ftp/continuations/stack-env.html")[以栈作变量绑定环境]（已收入本文集的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》）
+- #link("https://okmij.org/ftp/gengo/")[自然语言语义中的定界 continuation]（已收入本文集的《自然语言语义学》）
 
 == 用 shift 和 reset 编程入门
 
@@ -237,7 +237,7 @@ PDF 本身就有叠层，或者说转场，不过除 Acrobat 之外，似乎很�
 === 参考文献
 
 #link("https://okmij.org/ftp/continuations/slide_effect.ml")[`slide_effect.ml`]（13K） \
-本文的 OCaml 代码，附测试和求值跟踪。其中一部分需要 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]。
+本文的 OCaml 代码，附测试和求值跟踪。其中一部分需要 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）。
 
 #link("https://okmij.org/ftp/kakuritu/Hansei.html")[Hansei]：OCaml 中的嵌入式概率程序设计 \
 这门嵌入式概率程序设计语言的关键就在于用了（可多次调用的）定界控制。
@@ -245,7 +245,7 @@ PDF 本身就有叠层，或者说转场，不过除 Acrobat 之外，似乎很�
 David Wingate, Andreas Stuhlmüller and Noah D. Goodman: Lightweight Implementations of Probabilistic Programming Languages Via Transformational Compilation. AISTATS 2011, Revision 3. February 8, 2014 \
 这篇论文提出了一种基于反复重新求值的概率程序设计语言实现技术。这项技术无须定界控制或别的高级特性，在许多已有的系统上都能用，论文本身就演示了一个随机版的 Matlab。还有许多概率语言也用了这项技术。
 
-#link("https://okmij.org/ftp/kakuritu/Hakaru10/index.html")[嵌入式概率领域专用语言 Hakaru10] \
+#link("https://okmij.org/ftp/kakuritu/Hakaru10/index.html")[嵌入式概率领域专用语言 Hakaru10]（已收入本文集的《嵌入式概率领域专用语言 Hakaru10：离散分布与连续分布、MCMC（MH）采样》） \
 它也用反复求值，不过加上了记忆化和依赖关系的跟踪，所以只对必要的部分重新求值。
 
 == 定界控制与广度优先、深度优先和迭代加深搜索
@@ -290,8 +290,7 @@ data Exp =
 ```haskell
 induct io = reify $ do
   exp <- an_exp
-  if all (\ (i,o) -> eval exp i == o) io
-    then return exp else failure
+  if all (\ (i,o) -> eval exp i == o) io then return exp else failure
 ```
 
 这里，`an_exp` 生成一个候选函数的表示，if 表达式检验在给定输入上对它求值是否给出所要的输出。生成 `Exp` 表达式的程序如下：
@@ -319,7 +318,7 @@ an_exp =
 #link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[Embedded probabilistic programming] \
 论文解释了如何把非确定性程序具体化为惰性搜索树。这里用的是同样的技术，只是改用 Haskell 而不用 OCaml，也不涉及概率。
 
-#link("https://okmij.org/ftp/Haskell/index.html#memo-off")[Preventing memoization in (AI) search problems] \
+#link("https://okmij.org/ftp/Haskell/index.html#memo-off")[Preventing memoization in (AI) search problems]（已收入本文集的《Haskell 程序设计杂篇》） \
 讲解避免不合心意的隐式记忆化的诀窍。
 
 Joachim Breitner: dup -- Explicit un-sharing in Haskell \
@@ -349,7 +348,7 @@ Technical Report TR611, Department of Computer Science, Indiana University, 2005
 #link("https://okmij.org/ftp/Scheme/impromptu-shift-tr.scm")[`impromptu-shift-tr.scm`]（61K） \
 报告的 SXML 主文件
 
-#link("https://okmij.org/ftp/Scheme/xml.html#Math-authoring")[Writing LaTeX/PDF mathematical papers with SXML]
+#link("https://okmij.org/ftp/Scheme/xml.html#Math-authoring")[Writing LaTeX/PDF mathematical papers with SXML]（已收入本文集的《XML 与 Scheme》）
 
 == 轻轻松松修改回答类型：有类型的定界控制操作符的提示符传递风格翻译
 
@@ -365,11 +364,11 @@ Technical Report TR611, Department of Computer Science, Indiana University, 2005
 
 Electronic Proceedings in Theoretical Computer Science EPTCS 212 (Post-Proceedings of the Workshop on Continuations 2015) June 20, 2016, pp. 36-52 #link("http://doi.org/10.4204/EPTCS.212.3")[doi:10.4204/EPTCS.212.3]
 
-== 带嵌套事务的 CGI 程序设计所用的持久定界 continuation
+== 带嵌套事务的 CGI 程序设计所用的可持久化的定界 continuation
 
 我们介绍一个简单的 CGI 框架，用来编写带嵌套事务的 Web 程序。框架用的是原封不动的 OCaml 系统，配上任意一个也原封不动的 Web 服务器（如 Apache）。有了这个库，写 Web 应用（CGI 脚本）就跟用 read 和 printf 写交互式控制台程序一样直截了当。脚本写起来，像讲故事似的，自自然然地一问一答，尽可以用词法作用域、异常、可变数据和别的命令式特性（要是用得着的话）。脚本甚至能当作交互式控制台应用来编译、运行。给基本的读写原语换个实现，控制台程序就成了 CGI 脚本。
 
-我们的库依赖于提供持久定界 continuation 的 delimcc 库。捕获的定界 continuation 可以存到磁盘上，留待日后在另一个进程中加载和恢复。也可以把捕获的 continuation 序列化，编码成字符串，嵌到响应所返回的网页表单的隐藏字段中。用了 continuation，我们就可以免去迭代，靠“后退”按钮来办。定界 continuation 自然地支持“线程局部”的作用域，序列化出来也很紧凑。这个库在现成的 OCaml 系统上就能用，系统不必做任何改动。
+我们的库依赖于提供可持久化的定界 continuation 的 delimcc 库。捕获的定界 continuation 可以存到磁盘上，留待日后在另一个进程中加载和恢复。也可以把捕获的 continuation 序列化，编码成字符串，嵌到响应所返回的网页表单的隐藏字段中。用了 continuation，我们就可以免去迭代，靠“后退”按钮来办。定界 continuation 自然地支持“线程局部”的作用域，序列化出来也很紧凑。这个库在现成的 OCaml 系统上就能用，系统不必做任何改动。
 
 定界 continuation 还帮我们实现了嵌套事务。一个简单的博客应用演示了用户怎样在编辑和预览博文之间任意往返，甚至可以开好几个窗口。写好的文章却只能提交一次。
 
@@ -411,19 +410,19 @@ Carl A. Gunter, Didier Rémy and Jon G. Riecke: A Generalization of Exceptions a
 Proc. Functional Programming Languages and Computer Architecture Conf., June 26-28, 1995, pp. 12-23. \
 这篇论文引入了 `cupto`，第一个带有显式定型的提示符的定界控制操作符。
 
-#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[Delimited Dynamic Binding] \
+#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[Delimited Dynamic Binding]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》） \
 用 shift 和简单类型 lambda 演算重新表述。
 
-#link("https://okmij.org/ftp/Computation/dynamic-binding.html#non-termination")[Simply typed lambda-calculus with dynamic binding is not strongly normalizing]
+#link("https://okmij.org/ftp/Computation/dynamic-binding.html#non-termination")[Simply typed lambda-calculus with dynamic binding is not strongly normalizing]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 
-#link("https://okmij.org/ftp/continuations/#delimcc-rectype")[General recursive types via delimited continuations] \
+后文“借助定界 continuation 得到一般递归类型”一节 \
 换一种说法来证明：表示一般递归类型。
 
 == 定界 continuation 的一个子结构类型系统
 
 我们提出一些类型系统，对小步而非大步操作语义作#emph[抽象]解释。我们把表达式或求值上下文当作一种结构，放在带假设推理的线性逻辑里看待。求值顺序不仅由操作语义里熟悉的聚焦规则来规定，也由类型系统里的结构规则表达出来，于是类型便能更紧密地跟踪控制流。绑定上下文与求值上下文是有联系的，不过后者是线性的。
 
-我们用这些想法为定界 continuation 构造了一个类型系统。它容许控制操作符改变回答类型，也容许它越过动态地包围着它的最近的那个定界符起作用，却无须在判断和箭头类型中另添字段来记录回答类型。直接风格程序的定型推导，恰好也就把它的语法糖去掉了，化成了 continuation-passing style。
+我们用这些想法为定界 continuation 构造了一个类型系统。它容许控制操作符改变回答类型，也容许它越过动态地包围着它的最近的那个定界符起作用，却无须在判断和箭头类型中另添字段来记录回答类型。对直接风格程序作定型推导，同时也就把它脱糖成了 continuation-passing style。
 
 这是与单中杰（Chung-chieh Shan）的合作研究。
 
@@ -433,7 +432,7 @@ Proc. Functional Programming Languages and Computer Architecture Conf., June 26-
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/types.html#small-step-typechecking")[Type checking as small-step abstract evaluation] \
+#link("https://okmij.org/ftp/Computation/types.html#small-step-typechecking")[Type checking as small-step abstract evaluation]（已收入本文集的《类型杂谈》） \
 详细讨论论文的两句主要口号：
 
 - 类型是抽象的表达式（Cousot）
@@ -461,15 +460,15 @@ Proc. Functional Programming Languages and Computer Architecture Conf., June 26-
 Call-by-name linguistic side effects \
 ESSLLI 2008 Workshop on Symmetric calculi and Ludics for the semantic interpretation. 4-7 August, 2008. Hamburg, Germany.
 
-#link("https://okmij.org/ftp/gengo/index.html#nl-cbe")[Compilation by evaluation as syntax-semantics interface] \
+#link("https://okmij.org/ftp/gengo/index.html#nl-cbe")[Compilation by evaluation as syntax-semantics interface]（已收入本文集的《自然语言语义学》） \
 有类型的按名调用的 shift/reset 的第一个有意思的应用，原来出自语言学。这篇论文分几步发展出这个演算，图 3 给出了最后所得演算的语法和动态语义，图 4、5 给出了类型系统。文中详述了几个归约和类型重构的例子，并讨论了相关工作。
 
-#link("https://okmij.org/ftp/continuations/#delimcc-type")[A substructural type system for delimited continuations] \
+前面“定界 continuation 的一个子结构类型系统”一节 \
 那篇 TLCA 2007 的论文引入了一种抽象解释技术，用来重构定界控制演算里一个项的效应类型。这种技术把项逐步归约到它的抽象形式，也就是类型。TLCA 论文用的是按值调用的演算，带有所谓动态控制操作符 `shift0`。这里，我们把这种技术用在带静态控制操作符 `shift` 的按名调用演算上。
 
 == 从有类型的 prompt/control 得到不动点组合子
 
-在近作 “Typed Dynamic Control Operators for Delimited Continuations” 中，Kameyama 和 Yonezawa 在他们的多态定型的 prompt/control 演算里展示了一个发散项。因此，与 Asai 和 Kameyama 的多态定型的 shift/reset 演算不同，前一个演算不是强正规化的。与无类型的情形不同，有类型的 control 不能用 shift 宏表达。Kameyama 和 Yonezawa 猜想，在他们的演算里也能表达（有类型的）不动点操作符。猜想不错。下面沿用他们论文中的记法，来推导这个不动点组合子。不过，这个组合子的类型并不完全多态，结果类型必须有居留项。
+在近作 “Typed Dynamic Control Operators for Delimited Continuations” 中，Kameyama 和 Yonezawa 在他们的多态定型的 prompt/control 演算里展示了一个发散项。因此，与 Asai 和 Kameyama 的多态定型的 shift/reset 演算不同，前一个演算不是强正规化的。与无类型的情形不同，有类型的 control 不能用 shift 宏表达。Kameyama 和 Yonezawa 猜想，在他们的演算里也能表达（有类型的）不动点操作符。这个猜想是对的。下面沿用他们论文中的记法，来推导这个不动点组合子。不过，这个组合子的类型并不完全多态，结果类型必须有居留项。
 
 设 `f` 是个类型为 `a -> a` 的纯函数，`d` 是类型为 `a` 的一个值（论文里把 `d` 写成一个黑点）。像论文里一样，我们用 `#` 表示 prompt。表达式
 
@@ -490,15 +489,13 @@ ESSLLI 2008 Workshop on Symmetric calculi and Ludics for the semantic interpreta
 我们用的是按值调用的语言，所以上面的结果用处还不太大，好歹是个不错的开端。我们只需做个 η 展开：设 `f` 的类型是 `(a->b) -> (a->b)`。令 `d` 为任意一个类型为 `a->b` 的值，它见证了返回类型有居留项。我们构造项
 
 ```
-FX = #( control k.(f (\x . #(k d; k d) x)) ;
-        control k.(f (\x . #(k d; k d) x)) )
+FX = #( control k.(f (\x . #(k d; k d) x)) ; control k.(f (\x . #(k d; k d) x)) )
 ```
 
 它是良类型的，展开如下：
 
 ```
-#(f (\x . #(k d; k d) x) )
-  where k u = u; control k.(f (\x . #(k d; k d) x))
+#(f (\x . #(k d; k d) x) ) where k u = u; control k.(f (\x . #(k d; k d) x))
   然后
 f (\x . #(k d; k d) x)
 ```

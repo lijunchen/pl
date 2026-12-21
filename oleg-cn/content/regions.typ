@@ -218,6 +218,6 @@ In “Reflections on the work of C. A. R. Hoare.” ed. A. W. Roscoe, Cliff B. J
 #link("http://research.microsoft.com/en-us/um/people/simonpj/papers/assoc-types/#fun") \
 论文讲解了锁安全性问题的一个简单版本。
 
-#link("https://okmij.org/ftp/Computation/monads.html#param-monad")[Variable (type)state ‘monad’]
+#link("https://okmij.org/ftp/Computation/monads.html#param-monad")[Variable (type)state ‘monad’]（已收入本文集的《Haskell 等语言中的单子》）
 
 #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html#ls-resources")[Lightweight static resources]（已收入本文集的《以数为参数的类型》），用于安全的嵌入式与系统程序设计

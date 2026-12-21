@@ -105,7 +105,7 @@ Conference Record of the Fifth Annual ACM Symposium on Principles of Programming
 #link("https://okmij.org/ftp/tagless-final/nondet/nondet-paper.pdf")[`nondet-paper.pdf`]（309K） \
 完整的论文，发表于 Electronic Proceedings in Theoretical Computer Science，#link("https://arxiv.org/abs/1905.06544")[EPTCS 294, 2019, pp. 15-40]（ML 2017 会后论文集），#link("http://doi.org/10.4204/EPTCS.294.2")[DOI: 10.4204/EPTCS.294.2]
 
-#link("https://okmij.org/ftp/tagless-final/nondet/0README.dr")[`0README.dr`]（不到 1K） \
+#link("https://okmij.org/ftp/tagless-final/nondet/0README.dr")[`0README.dr`]（\<1K） \
 论文中描述的全部代码的完整源代码
 
 == 结论

@@ -4,38 +4,38 @@
 
 #note[原文：#link("https://okmij.org/ftp/ML/MetaOCaml.html")[MetaOCaml -- an OCaml dialect for multi-stage programming]，作者最后更新于 2026 年 1 月 1 日。]
 
-#emph[（BER）MetaOCaml] 是 OCaml 的一个保守扩展，用来“编写能生成程序的程序”。MetaOCaml 给 OCaml 加入了#emph[代码值]的类型（代码值表示“程序代码”，也就是将来阶段的计算），以及构造代码值的两个基本构造：引用与拼接。生成的代码可以打印出来，可以存进文件，也可以编译好再链接回正在运行的程序，从而实现运行时的代码优化。通过“外包”（offshoring），还可以把生成的代码中的一个命令式子集转换成 C。良类型的 MetaOCaml 程序所生成的程序，必定也是良类型的，作用域也正确：生成的代码编译时不会有类型错误。现在的 MetaOCaml 是对 Walid Taha、Cristiano Calcagno 和合作者最初的 MetaOCaml 的一次彻底重写。
+#emph[（BER）MetaOCaml] 是 OCaml 的一个保守扩展，用来“编写能生成程序的程序”。MetaOCaml 给 OCaml 加入了#emph[代码值]的类型（代码值表示“程序代码”，也就是将来阶段的计算），以及构造代码值的两个基本构造：引用与拼接。生成的代码可以打印出来，可以存进文件，也可以编译好再链接回正在运行的程序，从而实现运行时的代码优化。通过“外包”（offshoring），还可以把生成的代码中的一个命令式子集转换成 C。良类型的 MetaOCaml 程序只会生成作用域正确、类型正确的程序：生成的代码编译时不会有类型错误。现在的 MetaOCaml 是对 Walid Taha、Cristiano Calcagno 和合作者最初的 MetaOCaml 的一次彻底重写。
 
 #quote(block: true)[
-不妨在结尾再说一遍分阶段的用意，MetaOCaml 正是它的一个代表。编译器优化和部分求值都是不透明的，在程序员看来犹如黑魔法。念对了咒语，或许能变出令人叹服的结果，可是程序稍改一点，或编译器出了下一版，结果就烟消云散了。分阶段却非常显式，显式得叫人受不了。#emph[分阶段是白魔法。] 它仍是一门技艺，得下功夫才能掌握。不过，出了岔子，你也只能怪自己。或者往好处说，事情不如预期，#emph[你]就能动手把它修好。
+不妨在结尾再说一遍分阶段的用意，MetaOCaml 正是它的一个代表。编译器优化和部分求值都是不透明的，在程序员看来犹如黑魔法。念对了咒语，或许能变出令人叹服的结果，可是程序稍改一点，或编译器出了下一版，结果就烟消云散了。分阶段却非常显式，显式得叫人难受。#emph[分阶段是白魔法。]它终究还是一门技艺，得下功夫才能掌握。不过，出了岔子，你也只能怪自己。或者往好处说，事情不如预期，#emph[你]就能动手把它修好。
 ]
-（摘自 #link("https://okmij.org/ftp/ML/MetaOCaml.html#design-10")[MetaOCaml: Ten Years Later] 的结语）
+（摘自 MetaOCaml: Ten Years Later 一文的结语，见后文“十年后的 MetaOCaml”一节）
 
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#overview")[概要]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#install")[安装与获取]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#using")[分阶段与 MetaOCaml 入门]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#ctors")[数据构造子的限制]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#got-away")[搬动自由变量，却不让它们逃逸]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#run")[运行代码的种种方法]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#native")[原生的（编译成本机代码的）MetaOCaml]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#more-brackets")[更多的括号]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#make-match")[一等模式匹配]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#genlet")[把 let 插入作为原语]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#letrec")[生成相互递归的定义]
-- #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html")[外包]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#CSP")[跨阶段持久性]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#plans")[下一步的打算]
+- 概要
+- 安装与获取
+- 分阶段与 MetaOCaml 入门
+- 数据构造子的限制
+- 搬动自由变量，却不让它们逃逸
+- 运行代码的种种方法
+- 原生的（编译成本机代码的）MetaOCaml
+- 更多的括号
+- 一等模式匹配
+- 把 let 插入作为原语
+- 生成相互递归的定义
+- #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html")[外包]（已收入本文集的《从较高级的语言生成低级代码》）
+- 跨阶段持久性
+- 下一步的打算
 
 论文
 
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#ber-design")[（BER）MetaOCaml 的设计与实现]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#design-10")[十年后的 MetaOCaml]
+- （BER）MetaOCaml 的设计与实现
+- 十年后的 MetaOCaml
 
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#implementing-staging")[实现分阶段]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#history")[（BER）MetaOCaml 简史]
-- #link("https://okmij.org/ftp/ML/MetaOCaml.html#credits")[致谢]
+- 实现分阶段
+- （BER）MetaOCaml 简史
+- 致谢
 
-- #link("https://okmij.org/ftp/meta-programming/")[分阶段、程序生成与元程序设计]
+- #link("https://okmij.org/ftp/meta-programming/")[分阶段、程序生成与元程序设计]（已收入本文集的《分阶段、程序生成与元程序设计》）
 - #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]
 - #link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或曰无类型的 MetaOCaml]
 
@@ -45,9 +45,9 @@ MetaOCaml 是 OCaml 的一个保守扩展，加入了用来构造有类型的代
 
 MetaOCaml 已经成功地用于实现最优的流融合，生成快速的语法分析器和正则表达式匹配器，特化数值算法和动态规划算法，构建 FFT 内核、图像处理和数据库查询 DSL 的编译器、OCaml 服务器页面，成批生成特化的基础线性代数和高斯消去例程，以及做高性能的模板计算（stencil computation）。
 
-MetaOCaml 与 Camlp4 等宏处理器的区别在于：卫生性（保持词法作用域）；保证生成的代码是良类型的；与 ML 的高阶函数、模块以及其他抽象设施融为一体，从而有利于代码生成器的模块化与重用。良类型的 MetaOCaml 程序只会生成良类型的程序：生成的代码编译时不会有类型错误。再也不必费心去琢磨生成的代码里的编译错误了（这样的代码通常又长又晦涩，变量名也帮不上忙）。报错指的是生成器里的代码，而非生成出来的代码。
+MetaOCaml 与 Camlp4 等宏处理器的区别在于：卫生性（保持词法作用域）；保证生成的代码是良类型的；与 ML 的高阶函数、模块以及其他抽象设施融为一体，从而有利于代码生成器的模块化与重用。良类型的 MetaOCaml 程序只会生成良类型的程序：生成的代码编译时不会有类型错误。再也不必费心去琢磨生成的代码里的编译错误了（这样的代码通常又长又晦涩，变量名也帮不上忙）。报告错误时，指向的是生成器，而不是生成出来的代码。
 
-MetaOCaml 是#emph[纯生成式的]：生成的代码被当作黑盒，不能查看其内部。可以把代码拼起来，却不能把它拆开。纯生成性大大简化了类型系统，加强了静态保证。看起来，纯生成性似乎排除了代码优化的可能。所幸事实并非如此。文献中有许多用 MetaOCaml 生成最优代码的例子。
+MetaOCaml 是#emph[纯生成式的]：生成的代码被当作黑盒，不能查看其内部。可以把代码拼起来，却不能把它拆开。纯生成性大大简化了类型系统，加强了静态保证。纯生成性似乎会排除代码优化的可能。所幸并非如此。文献中有许多用 MetaOCaml 生成最优代码的例子。
 
 如今的（BER）MetaOCaml 与 Taha、Calcagno 和各位贡献者最初的 MetaOCaml 精神相通，却用不同的算法和技术彻底重写过了。旧的 MetaOCaml 代码几乎不用改甚至完全不用改，仍能运行。总的说来，MetaOCaml 力求以最融洽的方式把分阶段集成进 OCaml，尽量缩小两者的差别。这样一来，要让 MetaOCaml 跟上 OCaml 的发展、保证它能长久生存，也就容易了些。
 
@@ -61,13 +61,12 @@ BER MetaOCaml 与最初的 MetaOCaml 几乎完全向后兼容。就用户而言�
 - 一等模式：生成子句在静态时未知的模式匹配表达式；
 - 显式提升：把当前阶段的值提升到代码中。还支持提升表、option 值，尤其是数组；
 - 构造子的限制：括号内所用的一切数据构造子和记录标签，都必须来自单独编译的模块中声明的类型；
-- 最后说一点没有差别的地方：和很久以前的 MetaOCaml 一样，BER MetaOCaml 既支持编译成字节码，又支持编译成本机代码。
-
+- 最后说一点没有差别的地方：和很久以前的 MetaOCaml 一样，BER MetaOCaml 既支持编译成字节码，又支持编译成本机代码；
 - 再说一点没有差别的地方：BER MetaOCaml 如今也支持旧 MetaOCaml 的外包功能，不过采用的办法不同，通用得多，还允许用户扩展。
 
-一些较小的、看得见的差别有：对表示函数字面量或值的代码设了专门的“子类型”；报错信息更有用；跨阶段持久值打印得更好；全面支持带标签的参数。带多态字段的记录有个由来已久的问题，自己就解决了。BER MetaOCaml 的代码如今有大量注释，还有一套回归测试。MetaOCaml 从来就不支持生成含局部模块、一等模块或对象的代码。不过，在代码生成器中倒可以用模块和对象。
+看得见的较小差别有：对表示函数字面量或值的代码设了专门的“子类型”；报错信息更有用；跨阶段持久值打印得更好；全面支持带标签的参数。带多态字段的记录有个由来已久的问题，自己就解决了。BER MetaOCaml 的代码如今有大量注释，还有一套回归测试。MetaOCaml 从来就不支持生成含局部模块、一等模块或对象的代码。不过，在代码生成器中倒可以用模块和对象。
 
-借助属性这一 OCaml 4.02 的特性，BER N102 与 OCaml 的结合已紧密得多了（BER N153 更进一步）。比较一下 BER MetaOCaml 对 OCaml 发行版的改动量颇有启发。早先的一个版本（BER N101）改动了 32 个 OCaml 文件。BER N153 只改动了 5 个（这个数目还可以进一步减到一个；唯一有实质性改动的文件是 `typing/typecore.ml`）。如今已经很有希望，靠着将来版本的 OCaml 或许会提供的几处小挂钩，MetaOCaml 能成为一个普通的库或插件，无须再维护一个分支。
+借助属性这一 OCaml 4.02 的特性，BER N102 与 OCaml 的结合已紧密得多了（BER N153 更进一步）。比较一下 BER MetaOCaml 对 OCaml 发行版的改动量颇有启发。早先的一个版本（BER N101）改动了 32 个 OCaml 文件。BER N153 只改动了 5 个（这个数目还可以进一步减到一个；唯一有实质性改动的文件是 `typing/typecore.ml`）。如今已经很有希望，靠着将来版本的 OCaml 或许会提供的几处小挂钩，MetaOCaml 能成为一个普通的库或插件，而不再是一个分支。
 
 MetaOCaml 发行版中的文件 `NOTES.txt` 更详细地描述了 MetaOCaml 的特性，勾勒了进一步发展的方向。研发计划很广，从分阶段理论到开发把生成的代码翻译到 LLVM、Wasm 等目标的翻译器。人人都能从中找到乐趣，找到可做的事。希望 MetaOCaml 的发布能鼓励大家使用和研究有类型的元程序设计。
 
@@ -79,9 +78,9 @@ MetaOCaml 发行版中的文件 `NOTES.txt` 更详细地描述了 MetaOCaml 的�
 
 #link("https://okmij.org/ftp/ML/ber-metaocaml-ChangeLog")[`ber-metaocaml-ChangeLog`]（11K）
 
-#link("https://okmij.org/ftp/ML/MetaOCaml.html#design-10")[MetaOCaml: Ten Years Later]
+MetaOCaml: Ten Years Later（见后文“十年后的 MetaOCaml”一节）
 
-#link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness] \
+#link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness]（已收入本文集的《流与增量处理》） \
 最近一项最引人注目的应用
 
 #link("https://okmij.org/ftp/meta-programming/tutorial/")[Reconciling Abstraction with High Performance: A MetaOCaml approach] \
@@ -151,7 +150,7 @@ let rec spower n x =
 (* val spower : int -> int code -> int code = <fun> *)
 ```
 
-这两种标注，或者说分阶段构造，就是括号 `.< e >.` 和转义 `.~e`。括号 `.< e >.` 给表达式 `e` 加上“准引用”，标明它留待以后再算。转义 `.~e` 必须用在括号内，意思是现在就算 `e`，产生的结果却留待以后用。这个结果，也就是代码，会被拼接到包围它的括号里。为 `spower` 推断出来的类型变了。结果不再是 `int`，而是 `int code`——计算出一个 `int` 的表达式的代码。`spower` 的类型明明白白地说出了哪个参数现在接收，哪个以后接收：将来阶段的那个参数有代码类型。括号和转义还有另一种写法，用的是扩展节点。例如，上面的 `spower` 也可以写成
+这两种标注，或者说分阶段构造，就是括号 `.< e >.` 和转义 `.~e`。括号 `.< e >.` 给表达式 `e` 加上“准引用”，标明它留待以后再算。转义 `.~e` 必须用在括号内，意思是现在就算 `e`，产生的结果却留待以后用。这个结果，也就是代码，会被拼接到包围它的括号里。推断出的 `spower` 的类型也不一样了。结果不再是 `int`，而是 `int code`——计算出一个 `int` 的表达式的代码。`spower` 的类型明明白白地说出了哪个参数现在接收，哪个以后接收：将来阶段的那个参数有代码类型。括号和转义还有另一种写法，用的是扩展节点。例如，上面的 `spower` 也可以写成
 
 ```ocaml
 let rec spower n x =
@@ -245,7 +244,7 @@ MetaOCaml 是 OCaml 的超集，增加了表示程序代码的数据类型，以
 
 现在的 BER MetaOCaml 是对 Taha、Calcagno 和合作者最初的 MetaOCaml 的一次彻底重写。除了新的组织方式、新算法、新代码，BER MetaOCaml 还加入了作用域挤出检查，取代了环境分类器。试图构造含有未绑定或绑错了的变量的代码值（用到变更或其他效应时很容易发生），如今会及早被发现，抛出异常，并给出有用的诊断信息。“生成的代码总能编译通过”这一保证成了无条件的，不论生成代码时用了什么效应。
 
-我们介绍 BER MetaOCaml，着重讲述那些使新代码模块化、容易维护的设计决策。我们解释作用域挤出检查的实现。
+本文介绍 BER MetaOCaml，着重讲述让新代码模块化、易于维护的那些设计决策，并解释作用域挤出检查是怎么实现的。
 
 === 参考文献
 
@@ -256,18 +255,18 @@ MetaOCaml 是 OCaml 的超集，增加了表示程序代码的数据类型，以
 #link("https://okmij.org/ftp/meta-programming/talk-FLOPS.pdf")[`talk-FLOPS.pdf`]（196K） \
 2014 年 6 月 4 日在日本金泽举行的 FLOPS 2014 上所作报告的带注解幻灯片。
 
-#link("https://okmij.org/ftp/meta-programming/index.html#let-insert")[Let-insertion without pain or fear or guilt]
+#link("https://okmij.org/ftp/meta-programming/index.html#let-insert")[Let-insertion without pain or fear or guilt]（已收入本文集的《分阶段、程序生成与元程序设计》）
 
 #link("https://okmij.org/ftp/meta-programming/shift/loop_motion_gen.ml")[`loop_motion_gen.ml`]（7K） \
 用方便的 let 插入来做循环不变代码外提（FLOPS 2014 报告的主要例子）
 
 == 十年后的 MetaOCaml
 
-MetaOCaml 是 OCaml 的超集，让我们能方便地生成代码，又有静态保证：生成的代码依其构造就是良构的、良类型的，作用域也是正确的。不仅生成的代码总能编译通过，哪个代码片段里的变量逃出了作用域，在生成代码的过程中就会被发现。MetaOCaml 已用于编译领域专用语言、泛型程序设计、自动完成高性能计算中的繁琐特化、生成高效的计算内核，以及嵌入式程序设计。它用在教学中，还给别的几个元程序设计系统提供了灵感。
+MetaOCaml 是 OCaml 的超集，让我们能方便地生成代码，又有静态保证：生成的代码依其构造就是良构的、良类型的，作用域也是正确的。不仅生成的代码总能编译通过，哪个代码片段里的变量逃出了作用域，在生成代码的过程中就会被发现。MetaOCaml 已用于编译领域专用语言、泛型程序设计、自动完成高性能计算中的繁琐特化、生成高效的计算内核，以及嵌入式程序设计。它被用于教学，还启发了另外几个元程序设计系统。
 
 MetaOCaml 中最为人熟知的，一是表示生成代码的值的类型，二是基于模板产生这种值的机制，亦即括号与转义。MetaOCaml 还提供了跨阶段持久性、普通定义和相互递归定义的生成、一等模式匹配，以及异质元程序设计。
 
-MetaOCaml 现有的实现首次发表于 FLOPS 2014，此后一直在演进。我们介绍今天的设计和实现，着重讲述几项格外值得一提的增补。其中之一，是从有类型的代码模板到代码组合子的一种新的高效翻译。作用域挤出检测意外地带来了 let 插入，还彻底解决了跨阶段持久性这个困扰了我们二十年的老问题。
+MetaOCaml 现有的实现首次发表于 FLOPS 2014，此后一直在演进。本文介绍当前的设计和实现，着重讲述几项格外值得一提的增补。其中之一，是从有类型的代码模板到代码组合子的一种新的高效翻译。作用域挤出检测意外地带来了 let 插入，还彻底解决了跨阶段持久性这个恼人的、存在了二十年的老问题。
 
 === 参考文献
 
@@ -338,7 +337,7 @@ fun x -> build_fun_simple "y" (fun y ->
 
 == 数据构造子的限制
 
-代数数据类型是 OCaml 的突出特性之一，可惜分阶段演算一直没有考虑它们。因此，要给含有用户定义的代数数据类型的构造子的代码做分阶段，理论就帮不上忙了。例如下面这段代码：
+代数数据类型是 OCaml 的突出特性之一，可惜分阶段演算一直没有考虑它们。因此，如果代码里含有用户定义的代数数据类型的构造子，该怎样给它分阶段，理论就给不出指导了。例如下面这段代码：
 
 ```ocaml
 type foo = Foo | Bar of int
@@ -509,7 +508,7 @@ Failure
 
 从 BER N101 开始，作用域挤出检查是动态的——在运行生成器时起作用，而不在编译生成器时。用一个动态错误替换一个类型错误，令人遗憾。好的一面是，生成器在产出坏代码之前就停了下来，抛出的异常带着相当详细而有用的报错信息，指出逃走的是哪个变量。既然以异常来报错，我们就可以取得抛出异常时的栈回溯，查清究竟是生成器的哪一部分让那个变量漏了出去。在 BER N100 之前，即便在最好的情况下，也得等到编译生成的代码、被突如其来的编译错误吓了一跳，才发现作用域挤出的问题。要弄清该怪生成器的哪一部分，可能相当不容易。作用域挤出检查无须扩展类型系统，实现和维护起来也就更容易。
 
-所以，BER MetaOCaml N101 去掉了环境分类器，因为它们能提供的良好保护（报类型错误）只对付得了罕见的错误，麻烦却是时时刻刻的。作用域挤出检查虽是动态的，却既全面，又能提供丰富的信息，哪怕有效应在场也能保证良构性。再说一遍，从 N100 开始，BER MetaOCaml 无条件地保证，如果代码成功生成，能够显示、存进文件等，那么代码就是良类型的，作用域也是正确的。编译它不会有类型错误。
+所以，BER MetaOCaml N101 去掉了环境分类器，因为它们能提供的良好保护（报类型错误）只对付得了罕见的错误，麻烦却是时时刻刻的。作用域挤出检查虽是动态的，却既全面，又能提供丰富的信息，即便用了效应，也能保证良构。再说一遍，从 N100 开始，BER MetaOCaml 无条件地保证，如果代码成功生成，能够显示、存进文件等，那么代码就是良类型的，作用域也是正确的。编译它不会有类型错误。
 
 == 运行代码的种种方法
 
@@ -525,7 +524,7 @@ val close_code : 'a code -> 'a closed_code
 val open_code  : 'a closed_code -> 'a code
 ```
 
-后一个函数是全的，前一个要作作用域挤出检查。既然闭代码实质上就是 OCaml 的 AST，用户把生成的代码闭合起来以后，就可以用种种方法查看它、“运行”它。运行代码的一种办法是打印它。用户层的 `Codelib` 库提供了如下接口：
+后一个是全函数，前一个则要做作用域挤出检查。既然闭代码实质上就是 OCaml 的 AST，用户把生成的代码闭合起来以后，就可以用种种方法查看它、“运行”它。运行代码的一种办法是打印它。用户层的 `Codelib` 库提供了如下接口：
 
 ```ocaml
 val print_code         : Format.formatter -> 'a code -> unit
@@ -552,11 +551,11 @@ val print_code_as_ast : 'a closed_code -> unit
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness]
+#link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness]（已收入本文集的《流与增量处理》）
 
-#link("https://okmij.org/ftp/NumMath.html#FFT-generation")[Generating optimal FFT code and relating FFTW and Split-Radix]
+#link("https://okmij.org/ftp/NumMath.html#FFT-generation")[Generating optimal FFT code and relating FFTW and Split-Radix]（已收入本文集的《数值数学与科学计算》）
 
-#link("https://okmij.org/ftp/meta-programming/HPC.html#GE-generation")[Multi-stage programming with functors and monads: eliminating abstraction overhead from generic code]
+#link("https://okmij.org/ftp/meta-programming/HPC.html#GE-generation")[Multi-stage programming with functors and monads: eliminating abstraction overhead from generic code]（已收入本文集的《高性能计算中的程序生成》）
 
 == 更多的括号
 
@@ -564,7 +563,7 @@ MetaOCaml 的括号 `.<e>.` 和转义 `.~e` 在内部表示为扩展节点，分
 
 还有两个与括号有关的属性，专门用来附在括号表达式上。可以把属性连同它所附着的括号表达式一起看成一种特殊的括号。目前我们没有为这些“特殊”括号提供语法糖（为的是尽量少扰动原有的 OCaml 语法）。下面两个修饰括号的属性，在一对括号上至多只能附一个。
 
-头一个修饰括号的属性是 `metaocaml.functionliteral`。它是个断言，说括号里的表达式确实是个函数字面量，比如 `.<function p1 -> e1  ... pn -> en>.` 或 `.<fun p -> e>.`。这样的函数字面量充当一等模式。类型检查器检查括号里的表达式是否真是函数字面量，如果是，就给它一个更精细的类型 `pat_code`。例如：
+头一个修饰括号的属性是 `metaocaml.functionliteral`。它是个断言，说括号里的表达式确实是个函数字面量，比如 `.<function p1 -> e1 ... pn -> en>.` 或 `.<fun p -> e>.`。这样的函数字面量充当一等模式。类型检查器检查括号里的表达式是否真是函数字面量，如果是，就给它一个更精细的类型 `pat_code`。例如：
 
 ```ocaml
  let t1 = .<fun x -> x>. [@metaocaml.functionliteral]
@@ -580,9 +579,9 @@ MetaOCaml 的括号 `.<e>.` 和转义 `.~e` 在内部表示为扩展节点，分
 Error: The expression does not appear to be a functional literal as requested
 ```
 
-注释里给出的是推断出来的类型。给一个看上去不像函数字面量的代码表达式附上这个属性，就会报类型错误，正如最后一个例子里对 `t3` 所报的错。详情见一等模式匹配一节。
+注释里给出的是推断出来的类型。给一个看上去不像函数字面量的代码表达式附上这个属性，就会报类型错误，正如最后一个例子里对 `t3` 所报的错。详见后文“一等模式匹配”一节。
 
-另一个修饰括号的属性是 `metaocaml.value`。它也是个断言，说括号里的表达式确实表示一个值：常量、标识符引用、常量元组，等等。果真如此，类型检查器就给这个括号表达式一个更精细的类型 `val_code`。否则就报错。详情和例子见下文讲 let 插入的一节。
+另一个修饰括号的属性是 `metaocaml.value`。它也是个断言，说括号里的表达式确实表示一个值：常量、变量引用、常量元组，等等。果真如此，类型检查器就给这个括号表达式一个更精细的类型 `val_code`。否则就报错。详情和例子见后文“把 let 插入作为原语”一节。
 
 == 一等模式匹配
 
@@ -861,8 +860,8 @@ let y = .<succ>. in ...
 
 首先，代码值里的“全局”变量（在当前编译单元之外绑定的变量）解释成对那些“库”标识符的#emph[引用]。它们的类型不受任何限制。以下说的是“局部”CSP，也就是代码值里在当前编译单元中绑定的标识符：
 
-- 如果局部标识符的类型已知，又容易序列化，MetaOCaml 在编译时就把对相应提升函数的调用编进去。也就是说，如果 `.< ... x ... >.` 中的 `x` 有某个特定的类型 `t`（整数、浮点数、字符串、布尔、字符，以及另外几种），这次 CSP 出现就解释成好像写的是 `.< ... .~(lift_t x) ... >.` 一样。
-- 对其余一切类型（包括多态类型），MetaOCaml 都把这次 CSP 出现解释成好像写的是 `.< ... .~(dyn_quote x) ... >.` 一样。其中，`dyn_quote` 是 MetaOCaml 的一个内部函数，试着把一个值转换成这个值的代码。这个函数在不知道类型的情况下，查看#emph[运行时]的值。
+- 如果局部标识符的类型已知，又容易序列化，MetaOCaml 在编译时就把对相应提升函数的调用编进去。也就是说，如果 `.< ... x ... >.` 中的 `x` 有某个特定的类型 `t`（整数、浮点数、字符串、布尔、字符，以及另外几种），这处 CSP 出现就解释成好像写的是 `.< ... .~(lift_t x) ... >.` 一样。
+- 对其余一切类型（包括多态类型），MetaOCaml 都把这处 CSP 出现解释成好像写的是 `.< ... .~(dyn_quote x) ... >.` 一样。其中，`dyn_quote` 是 MetaOCaml 的一个内部函数，试着把一个值转换成这个值的代码。这个函数在不知道类型的情况下，查看#emph[运行时]的值。
   - 如果值容易序列化（即看上去像个整数、浮点数或字符串），就把它转换成相应的字面量。例如，一个看上去像整数 0 的值会被转换成代码值 `.<Obj.magic 0>.`。别忘了，`0`、`None`、`[]`、`false` 等在运行时统统表示成整数 0；所以才需要这么一点魔法。
   - 如果值看上去不容易序列化，`dyn_quote` 就生成一个实质上是“闭包”的东西：把这个值与代码 `.<csp_x>.` 配成一对，其中 `csp_x` 是个新鲜标识符，假定运行代码时会把它绑定到这个值上。字节码的 `run` 确实会作这样的绑定。因此，它支持一切类型的 CSP。本机代码的 `run` 目前不支持这样的“代码闭包”（不过将来要是有需求，也许会支持）。打印代码值时，#emph[不会]显示 `csp_x` 这些标识符本该绑定到的值（因为没法序列化，因而也没法打印）。
 
@@ -902,17 +901,17 @@ MetaOCaml 开发期间，OCaml 主线也在发布新版本，有时有大量的�
 
 2006 年，MetaOCaml 成了 Concoqtion 的基础。OCaml 与 MetaOCaml 的分歧越来越大，合并改动也越来越困难。项目经费告罄，眼看着又得合并 OCaml 3.10 和 3.11 里的许许多多改动，令人望而却步，MetaOCaml 的开发就此停了下来。最后发布的版本是 3.09.1 alpha 030。
 
-最初的开发团队虽已无力继续支持 MetaOCaml，这门语言的用户，尤其是 Jacques Carette，却不忍看着它半途而废。在 Jacques Carette 的敦促下，2010 年 2 月着手合并 OCaml 3.11 的改动。没有经费，资源又有限，非得紧跟 OCaml 主线、想尽一切办法避免分道扬镳不可。凡是跟分阶段没有直接关系的东西，一概删掉，包括标记消去和 Concoqtion。这样，OCaml 发行版里受 MetaOCaml 影响的文件少了 23 个。Walid Taha 建议把这条新的、只留下最低限度功能的 MetaOCaml 分支取名为 BER MetaOCaml。它的第一个版本 N002 于 2010 年 3 月 1 日发布。
+最初的开发团队虽已无力继续支持 MetaOCaml，这门语言的用户，尤其是 Jacques Carette，却不忍心看着它就这样被丢在一边。在 Jacques Carette 的敦促下，2010 年 2 月着手合并 OCaml 3.11 的改动。没有经费，资源又有限，非得紧跟 OCaml 主线、想尽一切办法避免分道扬镳不可。凡是跟分阶段没有直接关系的东西，一概删掉，包括标记消去和 Concoqtion。这样，OCaml 发行版里受 MetaOCaml 影响的文件少了 23 个。Walid Taha 建议把这条新的、只留下最低限度功能的 MetaOCaml 分支取名为 BER MetaOCaml。它的第一个版本 N002 于 2010 年 3 月 1 日发布。
 
 BER MetaOCaml 确立了内核与用户层的分离。跟操作系统内核一样，改动 MetaOCaml 的内核就得“重启”（重新编译 MetaOCaml），还可能弄得系统没法用。用户层的改动只影响特定的程序，开发起来也容易些。MetaOCaml 内核负责产生代码值并检查其类型。用户层负责处理或者说“运行”代码值：美化打印，执行，编译成字节码、本机代码、C，等等。程序员可以写出处理代码值的新办法——比如把它们编译到 LLVM 或 JavaScript——而不用改动 OCaml 或 BER MetaOCaml。在 BER N002 发行版中，内核包括给 OCaml 发行版打的 59KB 补丁和 54KB 长的 `typing/trx.ml`；用户层包括一个美化打印器（59KB 源代码），以及对以字节码方式执行生成的代码和定制顶层环境的支持（两项合计 3KB）。此外还有 20KB 的测试代码。
 
-给 OCaml 打的 59KB 补丁，看上去挺大。其中有一部分是非打不可的。BER MetaOCaml 给 AST 数据类型 `Parsetree` 加了表示分阶段构造的变体 `Pexp_bracket`、`Pexp_escape`、`Pexp_run`、`Pexp_cspval`，所以 OCaml 里凡是处理 AST 的地方都得改。编译器里跟 AST 打交道的地方可真不少。在一门多阶段语言里，每个表达式都对应一个阶段层级，或是当前阶段，或是一个比一个更往后的某个将来阶段。最初的 MetaOCaml 用 `value_description` 记录里额外加的一个字段 `val_level` 存放层级；这个记录为每个标识符保存类型和其他信息。从标识符到 `value_description` 的映射就是定型环境，整个类型检查器到处都在用它。所以，添一个新字段就得改动许许多多的地方。OCaml 每出个新版本，类型检查器都改动不小。要把这些改动统统集成到 MetaOCaml 里，还得照顾到新字段 `val_level`，是件苦差事。其实是可以免掉的：不妨换个办法把标识符与层级联系起来，在环境里加一个新映射，告诉我们每个#emph[将来阶段]的标识符的层级。凡是不在这个映射的定义域里的标识符，一概当作当前阶段的。这样，`value_description` 记录就能原封不动。BER MetaOCaml N100（见下文）走的就是这条路。最初的 MetaOCaml 还进一步改动了 AST，存放生成的代码所用的数据构造子的信息（实际上，对应于生成的代码的 AST，把类型检查器的整个当前阶段的环境都装进去了）。给 OCaml 打的许多补丁就是这么来的。BER N100 对构造子加了本页别处讲过的限制，省掉了对 AST 的额外改动，也就用不着再给 OCaml 打那些补丁了。可见，要是以拉近 MetaOCaml 与 OCaml 的距离为目标，确实可以把对 OCaml 的改动量减到最小，BER N100 已经说明了这一点。
+给 OCaml 打的 59KB 补丁，看上去挺大。其中有一部分是非打不可的。BER MetaOCaml 给 AST 数据类型 `Parsetree` 加了表示分阶段构造的变体 `Pexp_bracket`、`Pexp_escape`、`Pexp_run`、`Pexp_cspval`，所以 OCaml 里凡是处理 AST 的地方都得改。编译器里跟 AST 打交道的地方可真不少。在一门多阶段语言里，每个表达式都对应一个阶段层级，或是当前阶段，或是依次往后的某个将来阶段。最初的 MetaOCaml 用 `value_description` 记录里额外加的一个字段 `val_level` 存放层级；这个记录为每个标识符保存类型和其他信息。从标识符到 `value_description` 的映射就是定型环境，整个类型检查器到处都在用它。所以，添一个新字段就得改动许许多多的地方。OCaml 每出个新版本，类型检查器都改动不小。要把这些改动统统集成到 MetaOCaml 里，还得照顾到新字段 `val_level`，是件苦差事。其实是可以免掉的：不妨换个办法把标识符与层级联系起来，在环境里加一个新映射，告诉我们每个#emph[将来阶段]的标识符的层级。凡是不在这个映射的定义域里的标识符，一概当作当前阶段的。这样，`value_description` 记录就能原封不动。BER MetaOCaml N100（见下文）走的就是这条路。最初的 MetaOCaml 还进一步改动了 AST，存放生成的代码所用的数据构造子的信息（实际上，对应于生成的代码的 AST，把类型检查器的整个当前阶段的环境都装进去了）。给 OCaml 打的许多补丁就是这么来的。BER N100 对构造子加了本页别处讲过的限制，省掉了对 AST 的额外改动，也就用不着再给 OCaml 打那些补丁了。可见，要是以拉近 MetaOCaml 与 OCaml 的距离为目标，确实可以把对 OCaml 的改动量减到最小，BER N100 已经说明了这一点。
 
 OCaml 3.12 版给这门语言带来的新特性之多出人意料，比如一等模块。OCaml 4.0 又加入了 GADT 和动态链接。要把那么多改动集成进 BER MetaOCaml N002，想想就叫人泄气。2013 年 1 月开发、1 月 31 日发布的 BER MetaOCaml N100 是从头重新实现的 MetaOCaml。BER N100 没有把 OCaml 4.0 合并到 MetaOCaml 分支里，而是另起炉灶。拿来 OCaml 发行版，给它的 AST 加上分阶段构造，然后不断添加代码，直到这些构造都得到了充分的处理——直到整个 OCaml 代码里再也找不出一个没穷尽所有情形的模式匹配。穷尽性检查帮了大忙。我们格外小心，尽量少改 OCaml 的数据结构。细看 BER N100 发行版的组成：内核包括给 OCaml 文件打的 49KB 补丁（改动了 28 个 OCaml 文件，其中 6 个的改动微不足道），以及 77KB 长、彻底重写、有大量注释的 `typing/trx.ml`。用户层包括 58KB 的美化打印器（Jacques Carette 作了大幅修改），以及几个支持顶层环境和 `run` 的小文件，后者总共 3KB。测试有 54KB，其中首次有了一套回归测试。BER N100 对 OCaml 动的手脚小多了：不妨比较一下给 OCaml 类型检查器主体 `typing/typecore.ml` 打的补丁有多大，为检查分阶段构造的类型所作的改动大都在这里。上一个版本 BER N004 的补丁把增、删的行连同上下文算在一起有 564 行；如今只有 328 行。
 
 2013 年 11 月发布的 BER MetaOCaml N101 对 MetaOCaml 作了进一步的清理。作用域挤出检查用下来效果很好，让我们得以去掉环境分类器，从而大大简化了分阶段构造的类型检查。运行代码的操作不再需要专门的类型检查规则了。在 BER N101 中，它成了一个普通函数，搬出了 MetaOCaml 内核。内部方面，BER N101 改进了作用域挤出检查，优化了分阶段构造的翻译，尤其是绑定形式的翻译。代码的美化打印已成为 OCaml 的一部分，所以也就无须单独维护了。
 
-2015 年 1 月 1 日发布的 N102 版又是一次大规模重写，用户却几乎看不出什么变化。BER N102 的代码大量使用了属性这一 OCaml 4.02 的新特性。分阶段标注——括号、转义和 CSP——如今真的就是标注了：`Parsetree` 和 `Typedtree` 上的属性。有一个 `Typedtree` 特有的属性标出 non-expansive 节点（检查节点是否 non-expansive 是在翻译括号之前，检查的结果却在翻译之后才用得着）。`value_description` 上的一个属性指明值所在的阶段层级。类型检查过后，不必再单独遍历一趟 `Typedtree` 来翻译括号和转义了。这就是说，代码里要是没有分阶段标注，MetaOCaml 就没有什么实质性的开销。BER N102 开始改造跨阶段持久性；相当多的 CSP 已经能打印了，更要紧的是，能序列化了。无法序列化的 CSP 曾是实现原生 MetaOCaml 唯一的障碍。OCaml 发行版里要由 MetaOCaml 打补丁的文件，从 32 个减到了区区 7 个。补丁也缩小到 34KB。如今已经很有希望，MetaOCaml 能成为一个普通的库或插件，无须再维护一个分支。
+2015 年 1 月 1 日发布的 N102 版又是一次大规模重写，用户却几乎看不出什么变化。BER N102 的代码大量使用了属性这一 OCaml 4.02 的新特性。分阶段标注——括号、转义和 CSP——如今真的就是标注了：`Parsetree` 和 `Typedtree` 上的属性。有一个 `Typedtree` 特有的属性标出 non-expansive 节点（检查节点是否 non-expansive 是在翻译括号之前，检查的结果却在翻译之后才用得着）。`value_description` 上的一个属性指明值所在的阶段层级。类型检查过后，不必再单独遍历一趟 `Typedtree` 来翻译括号和转义了。这就是说，代码里要是没有分阶段标注，MetaOCaml 就没有什么实质性的开销。BER N102 开始改造跨阶段持久性；相当多的 CSP 已经能打印了，更要紧的是，能序列化了。无法序列化的 CSP 曾是实现原生 MetaOCaml 唯一的障碍。OCaml 发行版里要由 MetaOCaml 打补丁的文件，从 32 个减到了区区 7 个。补丁也缩小到 34KB。如今已经很有希望，MetaOCaml 能成为一个普通的库或插件，而不再是一个分支。
 
 N104 版（2017 年 1 月 1 日）恢复了原生 MetaOCaml，并实现了两个在 MetaOCaml 或 MetaML 里从未见过的新特性：一等模式匹配和作为原语的 let 插入。
 
@@ -935,7 +934,7 @@ N153 版（2025 年 5 月 6 日）让 MetaOCaml 跟上了 OCaml 5.3.0。OCaml 5.
 MetaOCaml lives on: Lessons from implementing a staged dialect of a functional language \
 2013 年 9 月 22 日在美国马萨诸塞州波士顿举行的 ACM SIGPLAN Workshop on ML 上所作报告的带注解幻灯片
 
-#link("https://okmij.org/ftp/ML/MetaOCaml.html#ber-design")[The Design and Implementation of (BER) MetaOCaml]
+The Design and Implementation of (BER) MetaOCaml（见前面“（BER）MetaOCaml 的设计与实现”一节）
 
 == 致谢
 

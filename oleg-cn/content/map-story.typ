@@ -208,7 +208,7 @@ OCaml Batteries 是一个优化得很好的库。它的 `List.map` 是尾递归�
 
 对应于两种可能的选择，产生 `[true;false]`。
 
-回溯必须捕获程序的状态，即上下文，以便以后恢复它。时间旅行总是涉及 continuation。`choose` 和 `top` 正可以这样实现：用 delimcc 库的定界控制运算符，几行代码就够了：
+回溯必须捕获程序的状态，即上下文，以便以后恢复它。时间旅行总是涉及 continuation。`choose` 和 `top` 正可以这样实现：用 delimcc 库的定界控制操作符，几行代码就够了：
 
 ```ocaml
          open Delimcc

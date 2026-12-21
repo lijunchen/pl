@@ -6,24 +6,24 @@
 
 #emph[流处理]定义一条由算子构成的流水线，这些算子对大量数据进行变换、组合或归约（甚至归约到单个标量）。它的特点是，数据严格线性地访问，而不是随机地、反复地访问——并且得到统一的处理。表达能力有限的好处是，有机会以常数的、很小的空间高效地处理大量数据。
 
-- 下文“引言”
-- 下文“最高性能的流处理”
+- 引言
+- 最高性能的流处理
 - #link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee]：增量的多层输入处理与汇集枚举
-- #link("https://okmij.org/ftp/continuations/PPYield/")[简单生成器]：在增量的流处理中替代惰性求值
-- 下文“万物皆流：展开流的历史”
-- 下文“流融合，直至完全”
-- 下文“更好的流融合”
-- 下文“软件定义无线电的完全流融合”
+- #link("https://okmij.org/ftp/continuations/PPYield/")[简单生成器]（已收入本文集的《简单生成器：惰性求值的替代方案》）：在增量的流处理中替代惰性求值
+- 万物皆流：展开流的历史
+- 流融合，直至完全
+- 更好的流融合
+- 软件定义无线电的完全流融合
 - #link("https://okmij.org/ftp/ML/myawk/index.html")[OCaml 中类似 shell 的管道：更安全、更快、更丰富]
-- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html#epilogue")[“拧上一段段花园水管”式程序开发的一个例子]
-- #link("https://okmij.org/ftp/Algorithms/nested-aggregation.html")[嵌套的分组与聚合]：另一个例子，这回的问题复杂了一倍
+- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html#epilogue")[“拧上一段段花园水管”式程序开发的一个例子]（已收入本文集的《一把抓起“所有苹果”》）
+- #link("https://okmij.org/ftp/Algorithms/nested-aggregation.html")[嵌套的分组与聚合]（已收入本文集）：另一个例子，这回的问题复杂了一倍
 - #link("https://okmij.org/ftp/ML/powser.html")[严格乐器上的流之乐]
-- 下文“函数式流库与融合：下一步是什么？”
-- 下文“线性代数中的流”
-- 下文“如何 zip 两个 fold：fold 变换器（流）库”
-- #link("https://okmij.org/ftp/continuations/differentiating-parsers.html")[对语法分析器求导]
+- 函数式流库与融合：下一步是什么？
+- 线性代数中的流
+- 如何 zip 两个 fold：fold 变换器（流）库
+- #link("https://okmij.org/ftp/continuations/differentiating-parsers.html")[对语法分析器求导]（已收入本文集）
 - #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#for-layering")[为输入处理中的分层流辩护]
-- #link("https://okmij.org/ftp/Computation/generators.html")[生成器：遍历、迭代与非确定性的 API]
+- #link("https://okmij.org/ftp/Computation/generators.html")[生成器：遍历、迭代与非确定性的 API]（已收入本文集）
 
 == 引言
 
@@ -227,7 +227,7 @@ LinAlg 的流可以跨越矩阵的任意矩形块，包括整个矩阵、单个�
 
 ==== 参考文献
 
-#link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[LinAlg: Basic Linear Algebra and Optimization classlib]
+#link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[LinAlg: Basic Linear Algebra and Optimization classlib]（已收入本文集的《数值数学与科学计算》）
 
 == 如何 zip 两个 fold：fold 变换器（流）库
 

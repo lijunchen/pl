@@ -4,13 +4,13 @@
 
 #note[原文：#link("https://okmij.org/ftp/image/ArrayL/")[Image Processing and Array Language Playground]，作者最后更新于 2024 年 3 月 7 日。]
 
-- 下文“站在数组语言的高处重新看等离子分形”
-- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]：一个说明抽象要得当的例子
-- #link("https://okmij.org/ftp/Computation/ARPL.html")[用词语刻画数据流的模式]
+- 后文“站在数组语言的高处重新看等离子分形”一节
+- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]：一个说明抽象要得当的例子（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/ARPL.html")[用词语刻画数据流的模式]（已收入本文集）
 
 == 站在数组语言的高处重新看等离子分形
 
-等离子分形是一种生成随机而逼真的云、纹理和地形的技术，传统上用的是递归细分。我们演示一种基于迭代扩展的新办法。它给出了一族算法，其中包括标准的正方形—菱形算法，还提供了各种有趣的办法来扩充这个算法，从而生成更好看的图片。我们是从数组语言的角度来探究等离子分形，才想出这个办法的（我们把这门语言实现为嵌入 OCaml 的 DSL）——也就是说，着眼于声明整幅图像的变换，不去摆弄一个个像素。
+等离子分形是一种生成随机而逼真的云、纹理和地形的技术，传统上用的是递归细分。我们演示一种基于迭代扩展的新办法。它给出了一族算法，其中包括标准的正方形—菱形算法，还提供了各种有趣的办法来扩充这个算法，从而生成更好看的图片。这个办法源于我们从数组语言（我们把它实现为嵌入 OCaml 的 DSL）的角度来探究等离子分形，也就是着眼于声明整幅图像的变换，而不去摆弄一个个像素。
 
 与 Toshihiro Nakayama 的合作成果。
 

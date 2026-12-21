@@ -261,7 +261,7 @@ Advent of Code 2022 的原题用的是另一种输入格式，与 gnuplot 的格
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Streams.html#strymonasv2")[strymonas: Highest-performance Stream Processing]
+#link("https://okmij.org/ftp/Streams.html#strymonasv2")[strymonas: Highest-performance Stream Processing]（已收入本文集的《流与增量处理》）
 
 #link("https://okmij.org/ftp/Algorithms/adv22.c")[`adv22.c`]（\<1K） \
 生成的完整 C 代码

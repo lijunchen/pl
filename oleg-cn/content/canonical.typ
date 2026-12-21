@@ -27,7 +27,7 @@ Canonical structures 是一种取得给定类型的值的设施——例如，�
 Thomas Wasow, Amy Perfors an David Beaver: The Puzzle of Ambiguity \
 #link("http://www.stanford.edu/~wasow/Lapointe.pdf")
 
-#link("https://okmij.org/ftp/Computation/index.html#collaborative-PL")[Programming as collaborative reference]
+#link("https://okmij.org/ftp/Computation/index.html#collaborative-PL")[Programming as collaborative reference]（已收入本文集的《程序设计与计算》）
 
 “Implicits for the masses” \
 本文的最初版本，2019 年 9 月 5 日发布在 caml-list 上。
@@ -202,7 +202,7 @@ Coq 中的 canonical structures 也不做回溯。不过，并没有什么能阻
 
 《类型表示》（本文最后一节）
 
-#link("https://okmij.org/ftp/Computation/typeclass.html#intensional")[Type-class resolution via intensional type analysis]：与 canonical structures 有许多相通之处
+#link("https://okmij.org/ftp/Computation/typeclass.html#intensional")[Type-class resolution via intensional type analysis]（已收入本文集的《类型类的实现与理解》）：与 canonical structures 有许多相通之处
 
 == 一个 canonical structures 库
 

@@ -618,6 +618,6 @@ Stefan Wehr and Manuel M. T. Chakravarty. ML Modules and Haskell Type Classes: C
 P. J. Stuckey and M. Sulzmann. A theory of overloading. _ACM Transactions on Programming Languages and Systems (TOPLAS)_, 27(6):1-54, 2005.
 
 Assia Mahboubi, Enrico Tassi. Canonical Structures for the working Coq user. #link("http://doi.org/10.1007/978-3-642-39634-2_5")[doi:10.1007/978-3-642-39634-2_5] \
-另见：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures for a working ML programmer]，或者说：人人可用的 implicits。
+另见：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures for a working ML programmer]（已收入本文集的《Canonical structures：可编程的类型类与 implicits》），或者说：人人可用的 implicits。
 
 #link("https://okmij.org/ftp/Haskell/types.html#translucent-functor")[Translucent applicative functors in Haskell]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）：把 OCaml 的模块系统与 Haskell 的类型类相对照。

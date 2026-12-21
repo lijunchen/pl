@@ -4,31 +4,31 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/types.html")[Types]，作者最后更新于 2021 年 1 月 1 日。]
 
-- #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处]
-- #link("https://okmij.org/ftp/Computation/typeclass.html")[类型类的实现与理解]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值]：Hindley–Milner 类型推断教程
-- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html#injectivity")[Leibniz 相等终究可以做成单射的]
-- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[较简单类型语言中的高级多态]
+- #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/typeclass.html")[类型类的实现与理解]（已收入本文集）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值]（已收入本文集的《把类型解释为抽象值：Hindley–Milner 类型推断教程》）：Hindley–Milner 类型推断教程
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html#injectivity")[Leibniz 相等终究可以做成单射的]（已收入本文集的《较简单类型语言中的高级多态》）
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[较简单类型语言中的高级多态]（已收入本文集）
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#staged-poly-gen")[let 多态、值限制及其放宽的动机与发展]
-- #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]
-- #link("https://okmij.org/ftp/Computation/types.html#zombie")[类型推断与不死的代码]
-- #link("https://okmij.org/ftp/Computation/types.html#small-step-typechecking")[作为小步抽象求值的类型检查]
-- #link("https://okmij.org/ftp/Computation/types.html#first-class-memory")[一等内存的挑战]
-- #link("https://okmij.org/ftp/Computation/lightweight-static-guarantees.html")[轻量级静态保证]
-- #link("https://okmij.org/ftp/Haskell/types.html")[Haskell 中引人入胜的类型]：依赖类型、高秩类型、存在类型等，以及 Haskell 中类型层面的逻辑程序设计
-- #link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]：可编程的重载解析
-- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应与可扩展的类型状态]
-- #link("https://okmij.org/ftp/Haskell/types.html#stanamic-AVL")[多态的、静动结合地平衡的 AVL 树]
+- 不玩花招的会话类型
+- 类型推断与不死的代码
+- 作为小步抽象求值的类型检查
+- 一等内存的挑战
+- #link("https://okmij.org/ftp/Computation/lightweight-static-guarantees.html")[轻量级静态保证]（已收入本文集的《安全而高效，现在就能做到》）
+- #link("https://okmij.org/ftp/Haskell/types.html")[Haskell 中引人入胜的类型]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）：依赖类型、高秩类型、存在类型等，以及 Haskell 中类型层面的逻辑程序设计
+- #link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]（已收入本文集的《Canonical structures：可编程的类型类与 implicits》）：可编程的重载解析
+- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应与可扩展的类型状态]（已收入本文集的《可扩展效应：单子变换器的替代方案》）
+- #link("https://okmij.org/ftp/Haskell/types.html#stanamic-AVL")[多态的、静动结合地平衡的 AVL 树]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）
 - #link("https://okmij.org/ftp/typed-formatting/index.html#dep-type")[以类型安全的 printf 为例，谈真正的依赖类型与仿造依赖类型]
-- #link("https://okmij.org/ftp/Computation/lambda-calc.html#haskell-type-level")[抽象与多态]：三行 Haskell 写成的类型层面的 lambda 演算器
-- #link("https://okmij.org/ftp/Computation/types.html#typechecker-CH")[直觉主义逻辑与经典逻辑中的逆向类型检查与定理证明]
-- #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[以数为参数的类型与十进制类型算术]
-- #link("https://okmij.org/ftp/formalizations/index.html#type-soundness-small-step")[用句法方法处理类型可靠性，在 Twelf 中作证明]
+- #link("https://okmij.org/ftp/Computation/lambda-calc.html#haskell-type-level")[抽象与多态]（已收入本文集的《Lambda 演算与 lambda 演算器》）：三行 Haskell 写成的类型层面的 lambda 演算器
+- 直觉主义逻辑与经典逻辑中的逆向类型检查与定理证明
+- #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[以数为参数的类型与十进制类型算术]（已收入本文集的《以数为参数的类型》）
+- #link("https://okmij.org/ftp/formalizations/index.html#type-soundness-small-step")[类型可靠性的语法方法：Twelf 中的证明]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》）
 - #link("https://okmij.org/ftp/ML/first-class-modules/")[一等模块：Leibniz 相等、GADT 与泛型程序设计]
-- #link("https://okmij.org/ftp/Computation/Existentials.html")[用同构的简单类型表示存在数据类型]
-- #link("https://okmij.org/ftp/Computation/types.html#type-gensym")[如何具体化新鲜的类型变量？]
+- #link("https://okmij.org/ftp/Computation/Existentials.html")[用同构的简单类型表示存在数据类型]（已收入本文集）
+- 如何具体化新鲜的类型变量？
 - #link("https://okmij.org/ftp/cpp-digest/poly-list.html")[不用强制类型转换，在 ANSI C 中实现全称多态的表与多态的 FOLD]
-- #link("https://okmij.org/ftp/tagless-final/")[有类型的 tagless 解释与有类型的编译]：类型检查、分阶段与依赖类型
+- #link("https://okmij.org/ftp/tagless-final/")[有类型的 tagless 解释与有类型的编译]（已收入本文集的《tagless-final 风格》）：类型检查、分阶段与依赖类型
 
 == 作为小步抽象求值的类型检查
 
@@ -48,7 +48,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/continuations/index.html#delimcc-type")[A Substructural Type System for Delimited Continuations] \
+#link("https://okmij.org/ftp/continuations/index.html#delimcc-type")[A Substructural Type System for Delimited Continuations]（已收入本文集的《Continuation 与定界控制》） \
 这篇论文在为动态定界 continuation 设计第一个可靠的类型系统时，引入了小步类型检查。
 
 #link("https://okmij.org/ftp/Computation/small-step-typechecking.tar.gz")[`small-step-typechecking.tar.gz`]（10K） \
@@ -61,7 +61,7 @@ Patrick Cousot: Types as abstract interpretations. POPL 1997, 316-331.
 Manuel Hermenegildo, Germán Puebla, and Francisco Bueno: Using global analysis, partial specifications, and an extensible assertion language for program validation and debugging. \
 In: The logic programming paradigm: A 25-year perspective, ed. Krzysztof R. Apt, Victor W. Marek, Mirek Truszczynski, and David S. Warren, 161-192, 1999. Berlin: Springer-Verlag.
 
-#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[Interpreting types as abstract values:] A tutorial on Hindley-Milner type inference
+#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[Interpreting types as abstract values:]（已收入本文集的《把类型解释为抽象值：Hindley–Milner 类型推断教程》） A tutorial on Hindley-Milner type inference
 
 == 不玩花招的会话类型
 
@@ -254,7 +254,7 @@ ACM SIGPLAN Workshop on State in Programming Languages, 1993
 关于 MonomorphismRestriction 的 Haskell Wiki 页面收集了这个 Haskell 特性引起的更多意外 \
 #link("https://wiki.haskell.org/Monomorphism_restriction")
 
-#link("https://okmij.org/ftp/meta-programming/calculi.html#refined-classif")[Refined Environment Classifiers: Type- and Scope-Safe Code Generation with Mutable Cells] \
+#link("https://okmij.org/ftp/meta-programming/calculi.html#refined-classif")[Refined Environment Classifiers: Type- and Scope-Safe Code Generation with Mutable Cells]（已收入本文集的《细化的环境分类器：用可变单元生成类型安全、作用域安全的代码》） \
 类型变量全局的、不受限制的作用域，与生成代码中的变量名有许多共同之处。所引论文中开发的演算 `<NJ>` 用一个特殊的“名字堆”来跟踪这种未来阶段的名字。
 
 == 直觉主义逻辑与经典逻辑中的逆向类型检查与定理证明

@@ -14,37 +14,37 @@ tagless-final 方法的特色是可扩展性：DSL 表达式一经写好，就�
 
 #strong[论文与教程]
 
-- 下文“有类型的 tagless-final 解释器：第一门课——入门课（附已出版的讲义）”
+- 有类型的 tagless-final 解释器：第一门课——入门课（附已出版的讲义）
 - #link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[模块化的、可组合的、有类型的优化]
 - #link("https://okmij.org/ftp/tagless-final/course2/index.html")[从代数与语义两方面看 tagless-final 优化]
-- 下文“终于无标签了，部分求值了：为较简单的有类型语言写无标签的分阶段解释器”〔第一篇论文〕
+- 终于无标签了，部分求值了：为较简单的有类型语言写无标签的分阶段解释器〔第一篇论文〕
 
 #link("https://okmij.org/ftp/tagless-final/cookbook.html")[#strong[应用与例子：一本食谱]]
 
 #strong[数据类型与模式匹配]
 
-- #link("https://okmij.org/ftp/tagless-final/datatypes.html")[代数数据类型与模式匹配]
-- #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html")[超越 Church 编码]：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构
-- #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#tagless-final")[对 tagless-final 项做模式匹配]
+- #link("https://okmij.org/ftp/tagless-final/datatypes.html")[代数数据类型与模式匹配]（已收入本文集）
+- #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html")[超越 Church 编码]（已收入本文集的《超越 Church 编码：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构》）：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构
+- #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#tagless-final")[对 tagless-final 项做模式匹配]（已收入本文集的《超越 Church 编码：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构》）
 
 #strong[相关内容]
 
-- #link("https://okmij.org/ftp/tagless-final/Algebra.html")[代数]
-- #link("https://okmij.org/ftp/Denotational.html")[指称语义]
-- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[用 De Bruijn 索引做 tagless-final 部分求值]
-- #link("https://okmij.org/ftp/tagless-final/typed-compilation.html")[有类型的类型检查]
-- 下文“有类型的无标签表示：final 与 initial 的联系”
-- 下文“抽象范畴文法：自然语言的 tagless-final 风格”
-- #link("https://okmij.org/ftp/formalizations/index.html#intrinsic")[内在编码]
+- #link("https://okmij.org/ftp/tagless-final/Algebra.html")[代数]（已收入本文集）
+- #link("https://okmij.org/ftp/Denotational.html")[指称语义]（已收入本文集的《为语义一辩》）
+- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[用 De Bruijn 索引做 tagless-final 部分求值]（已收入本文集的《tagless-final 风格中显然保持类型的有效部分求值》）
+- #link("https://okmij.org/ftp/tagless-final/typed-compilation.html")[有类型的类型检查]（已收入本文集的《有类型的类型检查与有类型的编译》）
+- 有类型的无标签表示：final 与 initial 的联系
+- 抽象范畴文法：自然语言的 tagless-final 风格
+- #link("https://okmij.org/ftp/formalizations/index.html#intrinsic")[内在编码]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》）
 
 #strong[历史]
 
-- #link("https://okmij.org/ftp/meta-programming/HPC.html#diy-opt")[自己动手做领域专用优化编译器]：tagless-final 方法的开端
-- 下文“有类型语言的无标签（分阶段）解释器类型类”
+- #link("https://okmij.org/ftp/meta-programming/HPC.html#diy-opt")[自己动手做领域专用优化编译器]（已收入本文集的《高性能计算中的程序生成》）：tagless-final 方法的开端
+- 有类型语言的无标签（分阶段）解释器类型类
 
 == 有类型的 tagless-final 解释器：第一门课——入门课（附已出版的讲义）
 
-Carette 等人所谓的“typed tagless final”方法，搜集、磨练了一批在有类型的元语言中表示有类型的高阶语言的技巧，连同保持类型的解释、编译和部分求值的技巧。传统的做法是把对象语言编码为一个（广义）代数数据类型，这里给出的是另一种办法。两种办法都容许对一个表达式做多种解释，给它求值，把它美化打印出来，等等。final 编码能表示所有有类型的对象项，而且只表示这样的项，无须诉诸广义代数数据类型、依赖类型或别的花哨类型。final 编码让我们能添加新的语言形式和解释，而不破坏已有的项和解释器。
+Carette 等人所谓的“typed tagless final”方法，汇集并打磨了一批技巧，用来在有类型的元语言中表示有类型的高阶语言，并对它做保持类型的解释、编译和部分求值。传统的做法是把对象语言编码为一个（广义）代数数据类型，这里给出的是另一种办法。两种办法都容许对一个表达式做多种解释，给它求值，把它美化打印出来，等等。final 编码能表示所有有类型的对象项，而且只表示这样的项，无须诉诸广义代数数据类型、依赖类型或别的花哨类型。final 编码让我们能添加新的语言形式和解释，而不破坏已有的项和解释器。
 
 这份讲义从容而详尽地介绍了 final 方法，着重讲解它的可扩展性、表达式问题的解法，以及看似不可能的模式匹配。我们进一步发展了这一方法，讲到类型安全的强制转换、运行时类型表示、Dynamics 和类型重建。最后，我们用几个很有说服力的例子说明类型制导的部分求值，以及类型与效应系统和线性 lambda 演算的编码。
 
@@ -65,7 +65,7 @@ Springer-Verlag Berlin Heidelberg, Lecture Notes in Computer Science 7470, 2012,
 
 我们第一次在有类型的元语言（Haskell 或 ML）中，为一门有类型的高阶对象语言构造了一个无标签的解释#emph[族]，既无须依赖类型或广义代数数据类型，也无须做消去标签的后处理。这些静态地保持类型的解释包括一个求值器、一个编译器（或曰分阶段的求值器）、一个部分求值器，以及按名调用和按值调用的 CPS 变换器。
 
-我们的主要技巧是用组合子函数而不用数据构造子来编码 De Bruijn 语法或高阶抽象语法。换句话说，我们表示对象项所用的不是初始代数，而是 lambda 演算的余代数结构。我们的表示还模拟了从类型到类型的归纳映射，这是有类型的部分求值和 CPS 变换所必需的。我们对对象项的编码，把解释它的种种方式作为一族统一地抽象出来，却又静态地保证了解释器决不会卡住。这个解释器族因而再一次表明，对高阶 kind 的类型做抽象是有用的。
+我们的主要技巧是用组合子函数而不用数据构造子来编码 De Bruijn 语法或高阶抽象语法。换句话说，我们表示对象项所用的不是初始代数，而是 lambda 演算的余代数结构。我们的表示还模拟了从类型到类型的归纳映射，这是有类型的部分求值和 CPS 变换所必需的。我们编码对象项时，对解释它的一族方式做统一的抽象，同时又静态地保证解释器决不会卡住。这个解释器族因而再一次表明，对高阶 kind 的类型做抽象是有用的。
 
 本文是与 Jacques Carette 和单中杰（Chung-chieh Shan）的合作成果。
 
@@ -89,11 +89,11 @@ JFP 论文所附的带注释代码，完整实现了所有解释器。代码文�
 
 == 有类型的无标签表示：final 与 initial 的联系
 
-对于嵌入式 DSL 的有类型的无标签表示，我们可以区分出两种做法——出于历史的缘故，姑且叫它们“initial”和“final”。解释这两种表示中的任何一种，都不会因类型标签不匹配或引用了未绑定的变量而出错。这两类错误都由静态保证排除在外，元语言编译器一看便知。
+嵌入式 DSL 的有类型无标签表示，可以分出两种做法；出于历史的缘故，姑且把它们叫作“initial”和“final”。解释这两种表示中的任何一种，都不会因类型标签不匹配或引用了未绑定的变量而出错。这两类错误都由静态保证排除在外，元语言编译器一看便知。
 
 在所谓 initial 做法里，有类型的项用 GADT 表示。不会发生类型标签不匹配的错误，是 GADT 的核心性质。至于保证不会引用未绑定的变量，可以用高阶抽象语法（Xi 等人，POPL 2003），也可以用 De Bruijn 索引和依赖类型（Pasalic 等人，ICFP 2002）。本页介绍了 final 的无标签做法。显而易见，这里不会发生类型标签不匹配的错误，因为压根儿就没有类型标签，因而解释时也就不可能有类型错误。要排除第二类错误，同样可以用高阶抽象语法（我们这里用的）或 De Bruijn 索引。
 
-我们来说明，有类型的无标签表示 final 与 initial 之间有一个双射。我们用的是 Tagless Final 论文（APLAS 2007）里的高阶语言，它包含了 Xi 等人（POPL 2003）引入的语言。在后一篇论文里，给那门语言做无标签解释，正是引入 GADT 的动机。略去一些细节，我们这个 DSL 在 Haskell 中的 final 表示和 initial 表示定义如下：
+我们来说明，final 和 initial 这两种有类型的无标签表示之间存在双射。我们用的是 Tagless Final 论文（APLAS 2007）里的高阶语言，它包含了 Xi 等人（POPL 2003）引入的语言。在后一篇论文里，给那门语言做无标签解释，正是引入 GADT 的动机。略去一些细节，我们这个 DSL 在 Haskell 中的 final 表示和 initial 表示定义如下：
 
 ```haskell
 class Symantics repr where
@@ -141,14 +141,14 @@ itf (Add e1 e2) = add (itf e1) (itf e2)
 
 === 参考文献
 
-#link("https://okmij.org/ftp/tagless-final/Algebra.html")[代数] \
+#link("https://okmij.org/ftp/tagless-final/Algebra.html")[代数]（已收入本文集的《代数》） \
 对于能用代数签名描述的一阶 DSL，final 表示和 initial 表示都是初始代数，因而同构。
 
 #link("https://okmij.org/ftp/tagless-final/InFin.hs")[`InFin.hs`]（8K） \
 Haskell 代码，给出了两种表示的完整定义、几个解释器的例子、完整的双射及其复合。代码里还有几个具体的例子。
 
-#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[作为嵌入式 DSL 的格式化 IO：初始的观点] \
-#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-FIn")[作为嵌入式 DSL 的格式化 IO：final 的观点] \
+#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[作为嵌入式 DSL 的格式化 IO：initial 的观点]（已收入本文集的《类型安全的函数式格式化 IO》） \
+#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-FIn")[作为嵌入式 DSL 的格式化 IO：final 的观点]（已收入本文集的《类型安全的函数式格式化 IO》） \
 一个对格式化模式的 DSL 做 initial 嵌入和 final 嵌入的例子
 
 == 抽象范畴文法：自然语言的 tagless-final 风格
@@ -167,7 +167,7 @@ Chung-chieh Shan: Translations. Blog post, August 17, 2007 \
 
 == 有类型语言的无标签（分阶段）解释器类型类
 
-我们演示一个用有类型的元语言——带多参数类型类和函数依赖的 Haskell——实现的、有类型语言的#emph[无标签]（定义性）解释器。解释器不用通用类型，不用类型标签，不用模式匹配。事实上，它甚至在#emph[语法上]就是全的。解释器支持异质的绑定环境，容许结果类型（函数式地）依赖于源项的结构。这个解释器其实是一个类型类：
+我们演示一个有类型语言的#emph[无标签]（定义性）解释器，它用有类型的元语言实现，即带多参数类型类和函数依赖的 Haskell。解释器不用通用类型，不用类型标签，不用模式匹配。事实上，它甚至在#emph[语法上]就是全的。解释器支持异质的绑定环境，容许结果类型（函数式地）依赖于源项的结构。这个解释器其实是一个类型类：
 
 ```haskell
 class Eval gamma exp result | gamma exp -> result where
@@ -210,6 +210,6 @@ Emir Pasalic, Walid Taha, Tim Sheard: Tagless Staged Interpreters for Typed Lang
 #link("https://okmij.org/ftp/tagless-final/Staged.hs")[`Staged.hs`]（3K） \
 分阶段的无标签的有类型解释器
 
-#link("https://okmij.org/ftp/Haskell/types.html#Prepose")[隐式配置——或者说，类型类反映类型的值] \
+#link("https://okmij.org/ftp/Haskell/types.html#Prepose")[隐式配置——或者说，类型类反映类型的值]（已收入本文集的《近似的依赖类型程序设计》） \
 （Haskell Workshop 2004。与单中杰的合作成果。） \
 论文说明了在 2003 年的 Haskell，即用带函数依赖的多参数类型类扩充的 Haskell98 里，引入以 singleton 类型为索引的类型族是多么容易。

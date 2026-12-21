@@ -6,24 +6,24 @@
 
 原页面的目录列出了以下各节：
 
-- #link("https://okmij.org/ftp/Babel/#editorBK")[给 Electronics BK-0010 写的、只占 1754 字节的类 WordStar 文本编辑器]
-- #link("https://okmij.org/ftp/Babel/#tutor")[写文字冒险游戏，呃，写在线课程的语言：20 世纪七八十年代的计算机辅助教学一瞥]
-- #link("https://okmij.org/ftp/Babel/#RTRAN")[R 技术]
-- #link("https://okmij.org/ftp/Babel/#rtran-a68")[用 Algol-68 做 RTRAN 语法分析和求直积]
-- #link("https://okmij.org/ftp/Babel/#setaram")[让绝热量热计自动工作]
-- #link("https://okmij.org/ftp/Babel/#neuron")[用一台原装的 IBM PC AT 记录神经元的尖峰脉冲]
-- #link("https://okmij.org/ftp/Babel/#nc")[VAX 的 EVE 编辑器的 Dired 模式]
-- #link("https://okmij.org/ftp/Babel/#vax-scripting")[VAX/VMS 时代的书目“Web 服务”，或曰 shell 脚本本该这么写]
-- #link("https://okmij.org/ftp/Babel/#tripwire")[在 IBM S/360 和 PDP-11 上检查文件的完整性]
-- #link("https://okmij.org/ftp/Babel/#postscript")[直接用 PostScript 做海报和幻灯片]
-- #link("https://okmij.org/ftp/Babel/#editor-pli")[用 PL/I 写的简单文本编辑器]
-- #link("https://okmij.org/ftp/Babel/#modula2")[用 Modula-2 写的简单 PC 文本模式窗口系统]
+- 给 Electronics BK-0010 写的、只占 1754 字节的类 WordStar 文本编辑器
+- 写文字冒险游戏，呃，写在线课程的语言：20 世纪七八十年代的计算机辅助教学一瞥
+- R 技术
+- 用 Algol-68 做 RTRAN 语法分析和求直积
+- 让绝热量热计自动工作
+- 用一台原装的 IBM PC AT 记录神经元的尖峰脉冲
+- VAX 的 EVE 编辑器的 Dired 模式
+- VAX/VMS 时代的书目“Web 服务”，或曰 shell 脚本本该这么写
+- 在 IBM S/360 和 PDP-11 上检查文件的完整性
+- 直接用 PostScript 做海报和幻灯片
+- 用 PL/I 写的简单文本编辑器
+- 用 Modula-2 写的简单 PC 文本模式窗口系统
 
 == 给 Electronics BK-0010 写的、只占 1754 字节的类 WordStar 文本编辑器
 
 Electronics BK-0010 是苏联从 1985 年到 1993 年生产的一种“家用”计算机。这是一台 16 位微型机（仿制的 LSI-11），用 PDP-11 的指令集，时钟频率为 3 MHz，有 32 KB 的 RAM，其中一半专作显存。程序只有 16 KB（也就是 16384 字节）的内存可用来存放代码和数据。主机和键盘做成一体，得外接一台录音机和一台电视机。电视机上能显示 25 行文本，每行 64 个字符。
 
-下面这篇文章介绍的是一个为 Electronics BK-0010 写的文本编辑器，大约写于 1986 年。今天读来，这篇介绍也许幼稚得无可救药。可是我们这个编辑器的功能，跟当时最先进的编辑器 K52 和 WordStar 颇为相似。别忘了，这些功能只用了 1754 #emph[字节]的代码就实现了。扣掉开头固件和数据占用的 512 字节，再扣掉自制的 nanoOS 占用的 966 字节，还剩 13 KB 放文档正文。放一篇论文绰绰有余。
+下面这篇文章介绍的是一个为 Electronics BK-0010 写的文本编辑器，大约写于 1986 年。这篇介绍读来也许幼稚得无可救药。可是我们这个编辑器的功能，跟当时最先进的编辑器 K52 和 WordStar 颇为相似。别忘了，这些功能只用了 1754 #emph[字节]的代码就实现了。扣掉开头固件和数据占用的 512 字节，再扣掉自制的 nanoOS 占用的 966 字节，还剩 13 KB 放文档正文。足够放下一篇论文。
 
 文章原以俄文发表于《Микропроцессорные Средства и Системы》（《微处理器工具与系统》）1989 年第 3 期，第 56 页。下面是尽量贴近原文的翻译。
 
@@ -91,7 +91,7 @@ BK 编辑器（有时也叫 TRED）在实际工作中用了好几年，流传甚
 
 人们也很早就认识到，给一门好课写脚本，跟给一个好游戏写脚本一样，是一门跟程序设计不同的手艺。要写教材的人用 Fortran 或汇编语言来写（那时候计算机程序就是这么写的），未免强人所难。他们需要好工具——写课程脚本的高级语言。（游戏业也认识到了这一点。）早期的这类课程脚本语言中，有一个叫 TUTOR，是伊利诺伊大学在 20 世纪 60 年代末开发的。
 
-苏联有一个在大型机上重新实现的 TUTOR 方言。我在喀山国立大学念书、后来又留校工作时接触到了它。在大型机上用计算机上课，说得客气些，也是不方便的：大型机不容易用得上——而且在苏联，大型机还老是坏。
+苏联有一个在大型机上重新实现的 TUTOR 方言。我在喀山国立大学念书、后来又留校工作时接触到了它。在大型机上用计算机上课，往轻里说也很不方便：大型机不容易用得上——而且在苏联，大型机还老是坏。
 
 有了个人计算机，计算机辅助教学就有了更好的，至少是便宜得多的平台。这就是在个人计算机 BK-0010 上写一个 TUTOR 方言解释器的缘由。硬件比大型机差得远。不过，我的实现比起大型机上的那个来，倒也有几处长处。
 
@@ -120,7 +120,7 @@ R.A. Avner, Paul Tenczar: The TUTOR Manual. University of Illinois. CERL Report 
 Interpreter for training courses on the "Electronics BK-0010" personal computer（俄文） \
 这篇介绍该系统的论文发表于第十三届苏法联合研讨会“Designing the computer assisted systems for the higher school on the base of personal computers”论文集，喀山，1988 年 10 月 10–14 日，第 122–125 页
 
-上文“给 Electronics BK-0010 写的、只占 1754 字节的类 WordStar 文本编辑器”一节 \
+前面“给 Electronics BK-0010 写的、只占 1754 字节的类 WordStar 文本编辑器”一节 \
 BK-0010 计算机和编辑课程脚本用的编辑器
 
 解释器源代码（PDP-11 宏汇编），原样照录：
@@ -146,7 +146,7 @@ R 技术以描绘程序的控制流图的图表为基础。结点是程序的状
 
 上面对 R 机的描述，应当会让人想起状态机。如此相像并非偶然：Glushkov 是著名的自动机理论研究者，他最早给出了把正则表达式变换成非确定有限自动机的算法，还写了《数字自动机的综合》一书（这本书为他赢得了列宁奖，也使他当选为苏联科学院院士）。与有限状态自动机不同，R 机的状态转移条件不只是检查当前输入符号，可以任意复杂。R 机的动作也可以任意复杂。后面我们会看到一个例子：一台名义上只有两个状态的 R 机。它还有可变状态，由它的动作更新。所以，实际的状态数是无界的。在我看来，R 机一直很像图灵机，不过有一套实用的“控制”机构，其动作远不止读、写和移动纸带。
 
-R 技术的图表常常画成图，因而人们把这种技术叫作可视程序设计。可是，没什么东西妨碍我们用（有一定格式的）纯文本来表示这些图表。我记得在哪本书里看见过填写 R 程序的表格。它有点像从前为了穿孔而誊写 Fortran 或 Cobol 程序用的表格。表格有四栏，填状态标号、条件、动作和下一个标号。R 程序要这样填：
+R 技术的图表常常画成图形，因而这种技术被称为可视程序设计。可是，没什么东西妨碍我们用（有一定格式的）纯文本来表示这些图表。我记得在哪本书里看见过填写 R 程序的表格。它有点像从前为了穿孔而誊写 Fortran 或 Cobol 程序用的表格。表格有四栏，填状态标号、条件、动作和下一个标号。R 程序要这样填：
 
 ```
 statelabelA   condition1   action1     statelabelA
@@ -234,14 +234,14 @@ V.M. Glushkov. The abstract theory of automata. Russian Mathematical Surveys, 19
 #link("https://okmij.org/ftp/Babel/rtran-traverse.c")[`rtran-traverse.c`]（4K） \
 `dumptree.a68` 的 C 版本，略去了与此无关的列车调度细节。C 代码还包括另一个 R 程序：用常数工作空间（不算分配出来的结点）迭代地构造一棵满二叉树。
 
-下文“用 Algol-68 做 RTRAN 语法分析和求直积”一节 \
+后文“用 Algol-68 做 RTRAN 语法分析和求直积”一节 \
 R 机的另一个 Algol-68 实现
 
 #link("https://okmij.org/ftp/Babel/tpvoc.asm")[`tpvoc.asm`]（12K） \
 写成汇编宏（IBM System/360 汇编）的 R 机，以及用它实现的一个语法分析器
 
-#link("https://okmij.org/ftp/cpp-digest/index.html#worder-fsm")[Programming in a Finite Automaton style] \
-#link("https://okmij.org/ftp/cpp-digest/index.html#lynx_fsm")[Advanced Finite Automaton as a simple HTML formatter] \
+#link("https://okmij.org/ftp/cpp-digest/index.html#worder-fsm")[以有限自动机的风格写程序]（已收入本文集的《C++ 帖子选集》） \
+#link("https://okmij.org/ftp/cpp-digest/index.html#lynx_fsm")[用高级有限自动机做一个简单的 HTML 格式化器]（已收入本文集的《C++ 帖子选集》） \
 用 R-tran 风格写 C 程序的另外几个例子
 
 == 让绝热量热计自动工作
@@ -252,7 +252,7 @@ R 机的另一个 Algol-68 实现
 
 温度传感器接在一台走纸式电位差记录仪上，记录仪在一条不断向前走的长纸带（记录纸）上画出温度随时间变化的曲线。系统处于平衡时，画出的是一条水平直线，即所谓基线。反应进行时，线就弯了。曲线下的面积就是温度的总变化量。用手去量这块面积——手工积分——再算出必要的各项校正值，是整个实验中最乏味，也最费时、最容易出错的部分。于是人家找我来帮忙。
 
-写出来的控制程序把做实验时这些烦琐的事情自动化了。只有压碎玻璃珠和标定还得手工做。具体地说，控制程序连续采集温度传感器的读数，并对它们滤波。在基线模式下，它把采得的点拟合成直线，求出噪声水平和基线的参数。在做实验或标定的过程中，控制程序不断对温度曲线积分，判断过程何时结束，算出总效应和各项校正值。控制程序在一台配有彩色电视监视器的 #link("https://okmij.org/ftp/Babel/#editorBK")[Electronics BK-0010] 计算机上运行，监视器随时显示当前状态和基线参数。正在做什么，达到平衡没有，一看便知。监视器还显示一张屏幕表单，表单的各个字段列出能做的操作（比如开始监测一次实验，切换到另一张屏幕表单看累积的结果）和各种参数，有些参数可以改。按一下键就能执行一项操作，屏幕上也有相应的反馈。在 BK-0010 可供使用的 16 KB 内存里，控制程序占了 4 KB。
+写出来的控制程序把做实验时这些烦琐的事情自动化了。只有压碎玻璃珠和标定还得手工做。具体地说，控制程序连续采集温度传感器的读数，并对它们滤波。在基线模式下，它把采得的点拟合成直线，求出噪声水平和基线的参数。在做实验或标定的过程中，控制程序不断对温度曲线积分，判断过程何时结束，算出总效应和各项校正值。控制程序在一台配有彩色电视监视器的 Electronics BK-0010 计算机（见前面“给 Electronics BK-0010 写的、只占 1754 字节的类 WordStar 文本编辑器”一节）上运行，监视器随时显示当前状态和基线参数。正在做什么，达到平衡没有，一看便知。监视器还显示一张屏幕表单，表单的各个字段列出能做的操作（比如开始监测一次实验，切换到另一张屏幕表单看累积的结果）和各种参数，有些参数可以改。按一下键就能执行一项操作，屏幕上也有相应的反馈。在 BK-0010 可供使用的 16 KB 内存里，控制程序占了 4 KB。
 
 这套自动化装置做得很省钱，当年非如此不可。额外的硬件能少就少。我只需要一个模数转换器（ADC），再加一位朋友帮我做的一个小小的振荡电路。这个电路每隔 3 秒就给控制程序送一次定时中断。ADC 连着温度传感器和计算机，问它就能得到当前的温度读数，格式是一种很特别的二进制编码的十进制数。
 
@@ -334,9 +334,9 @@ BK-0010 不仅不支持浮点数，连整数乘除法都没有。我只好从头
 
 通过 RS232 串行通信口（COM 设备）采集信号，大致的想法如下。窍门在于用 RS232 的辅助控制线，比如 CTS（clear-to-send，允许发送）。它们都是高阻抗、TTL 电平的，也就是 0 和 +5 V（阈值约为 +4.5 V）。用得上的线有：
 
-- CTS，25 针接头的第 5 脚
-- RI，25 针接头的第 22 脚
-- DCD，25 针接头的第 8 脚
+- CTS，25 针接头的第 5 针
+- RI，25 针接头的第 22 针
+- DCD，25 针接头的第 8 针
 
 可以用程序查询这些线的状态，也就是把电位（低电平还是高电平）作为一位的值读出来。控制线常常是反相的。也就是说，线上是 0 V（线接地）时读到的是逻辑 1，线上是 +5 V 时读到的是逻辑 0（位值为 0）。在 IBM PC 上用 C 读控制线的状态，写法如下：
 
@@ -371,7 +371,7 @@ CTS 处于低电平时，上面的变量 `bit` 取得值 1。#footnote[译注　
 #link("https://okmij.org/ftp/Babel/Acquisition/impulses.c")[`impulses.c`]（3K） \
 主模块：初始化和主循环
 
-#link("https://okmij.org/ftp/Babel/Acquisition/telling.h")[`telling.h`]（不足 1K） \
+#link("https://okmij.org/ftp/Babel/Acquisition/telling.h")[`telling.h`]（\<1K） \
 #link("https://okmij.org/ftp/Babel/Acquisition/telling.c")[`telling.c`]（4K） \
 用户界面：开头的对话和定期显示状态
 
@@ -394,7 +394,7 @@ CTS 处于低电平时，上面的变量 `bit` 取得值 1。#footnote[译注　
 
 这段 Modula-2 代码属于一个更大的项目，那个项目是给一种非传统的、类似 FPGA 的向量 CPU 体系结构写仿真器。跟大家熟悉的 FPGA 不同，处理单元（结点）连成一棵满二叉树，而非常见的规整的矩形网格。这个体系结构是喀山国立大学的 Makarov 博士在 1987–1988 年设计的。除了仿真器，这个项目还实现了一些高一层的运算，比如整数和浮点数的乘除法。
 
-下面列出的是通用的实用例程和与用户界面有关的代码。至于仿真器本身，我觉得不便再多谈它或它所仿真的 CPU 体系结构。后来有何进展，我也不清楚。
+下面列出的是通用的实用例程和与用户界面有关的代码。至于仿真器本身，我觉得自己无权再多谈它或它所仿真的 CPU 体系结构。后来有何进展，我也不清楚。
 
 我用的是 Interface Technologies Corporation 开发的 Modula-2 系统。系统带一个很聪明的、懂得语法的编辑器。编辑器确保程序#emph[在任何时候]都合乎语法——这有时反倒碍事。
 
@@ -437,7 +437,7 @@ CTS 处于低电平时，上面的变量 `bit` 取得值 1。#footnote[译注　
 自成一体的带注释的 Algol-68 源代码 \
 文件开头有一大段用纯文本写的代码说明。那不是代码的一部分，编译前要删掉。
 
-上文“R 技术”一节 \
+前面“R 技术”一节 \
 对 R 技术更详细的说明，还有几个实现和应用
 
 == 在 IBM S/360 和 PDP-11 上检查文件的完整性
@@ -558,7 +558,7 @@ The NeWS Book: An Introduction to the Network/Extensible Window System \
 
 == VAX 的 EVE 编辑器的 Dired 模式
 
-可视文件管理器这种东西，人们迟早会（重新）发明出来。要选个文件来编辑或删掉，照着显示出来的文件表，在文件上“点一下”，毕竟比敲入文件名容易得多，也，嗯，直观得多。计算机终端一能全屏幕显示、用光标四处走动，可视文件管理器就纷纷涌现。最有代表性的，虽然远不是最早的，是 IBM PC 上的 Norton Commander（nc）。
+可视文件管理器这种东西，人们迟早会（重新）发现。要选个文件来编辑或删掉，照着显示出来的文件表，在文件上“点一下”，毕竟比敲入文件名容易得多，也，嗯，直观得多。计算机终端一能全屏幕显示、用光标四处走动，可视文件管理器就纷纷涌现。最有代表性的，虽然远不是最早的，是 IBM PC 上的 Norton Commander（nc）。
 
 我让 nc 养刁了胃口，1990 年在 VAX/VMS 上工作时，也想要个类似的东西。其实我们的 VAX 上已经有一个了，是从 DECUS 的一盘磁带上装来的。DECUS 是 DEC 用户协会，搜集用户自己开发的软件，连同源代码一起免费分发。（自由开放的软件可比 FSF 和 FOSS 早得多。）不过那个文件管理器我不满意。
 
@@ -582,7 +582,7 @@ VAX/VMS 上现成就有个优化得很好的文本用户界面，能在几个互
 
 == VAX/VMS 时代的书目“Web 服务”，或曰 shell 脚本本该这么写
 
-DBLP.org 这样的书目数据库对做学问很有用。1990 年秋到 1991 年春，我给当时供职的研究所也做了个类似的东西。它算不上今天意义上的 Web 服务：我们今天所知道的互联网当时还不存在，在苏联尤其如此。我的服务也只能在所里用。不过，它是按客户机／服务器系统构建的，还是分布式的：跑在一个 VAX 集群上。数据库用的是 VAX/VMS 自己的数据库，可以用 SQL 访问。服务的用户界面很像网页，是给 VT100 终端用的文本用户界面。计算资源有限，大部分处理得做成批处理作业——用今天的话说，就是后端。用户界面充当客户机，也就是前端。有个突出的特点，我记得特别清楚：整个用户界面，与操作系统的全部交互，都是用 VAX 的“脚本”兼 shell 语言写的。想想看，VAX 要是再普及些，也就用不着 Perl 了。
+DBLP.org 这样的书目数据库对做学问很有用。1990 年秋到 1991 年春，我给当时供职的研究所也做了个类似的东西。它算不上今天意义上的 Web 服务：我们今天所知道的互联网当时还不存在，在苏联尤其如此。我的服务也只能在所里用。不过，它是按客户机／服务器系统构建的，还是分布式的：跑在一个 VAX 集群上。数据库用的是 VAX/VMS 自己的数据库，可以用 SQL 访问。服务的用户界面很像网页，是给 VT100 终端用的文本用户界面。计算资源有限，大部分处理得做成批处理作业——用今天的话说，就是后端。用户界面充当客户机，也就是前端。它最主要的特点，也是我记得特别清楚的一点，是用 VAX 的“脚本”兼 shell 语言来编写全部用户界面以及与操作系统的全部交互。想想看，VAX 要是再普及些，也就用不着 Perl 了。
 
 1990–1991 年我在莫斯科州普希诺的苏联科学院生物物理研究所工作。所图书馆跟一家中央技术图书馆商定，由后者送来磁带，带上录有新近发表的文章和专利的书目数据。目的是让所里的研究人员能按题目、作者、摘要来检索这些数据。所里请我来实现这项服务。
 
@@ -615,12 +615,12 @@ $ if (reply .nes. "") .and. reply then goto JOB_EXECUTING
   - #link("https://okmij.org/ftp/Babel/bib-database/load_db.com")[`load_db.com`]（5K）　从磁带上装入数据
 - 查询数据库
   - #link("https://okmij.org/ftp/Babel/bib-database/request_db.com")[`request_db.com`]（3K）　翻译和执行请求
-  - #link("https://okmij.org/ftp/Babel/bib-database/req.dat")[`req.dat`]（不足 1K）　请求示例
+  - #link("https://okmij.org/ftp/Babel/bib-database/req.dat")[`req.dat`]（\<1K）　请求示例
 - 辅助程序
   - #link("https://okmij.org/ftp/Babel/bib-database/bj_submit.com")[`bj_submit.com`]（2K）　提交批处理作业
   - #link("https://okmij.org/ftp/Babel/bib-database/bj_status.com")[`bj_status.com`]（4K）　检查批处理作业的状态
-  - #link("https://okmij.org/ftp/Babel/bib-database/lognames.com")[`lognames.com`]（不足 1K）　为本次会话指定各种逻辑名
-  - #link("https://okmij.org/ftp/Babel/bib-database/update_log_name.com")[`update_log_name.com`]（不足 1K）　更新会话参数（所谓的“逻辑名”）
+  - #link("https://okmij.org/ftp/Babel/bib-database/lognames.com")[`lognames.com`]（\<1K）　为本次会话指定各种逻辑名
+  - #link("https://okmij.org/ftp/Babel/bib-database/update_log_name.com")[`update_log_name.com`]（\<1K）　更新会话参数（所谓的“逻辑名”）
   - #link("https://okmij.org/ftp/Babel/bib-database/init_display.com")[`init_display.com`]（2K）　显示和修改初始设置
 
 一句话，DCL 很不像 Unix shell，倒很像 Perl——可比 Perl 早了 10 年。它用作命令行语言也还是很方便的。让人不禁想问，要是 VAX/VMS 再多撑些年，会是个什么光景？
@@ -651,7 +651,7 @@ Perl 的本意是把 C-shell、AWK 和 SED 合在一起，做出一个更快、�
 
 数据库模式的详细说明。这是书目数据库的典型模式（想想 DBLP 或 BibTeX）。
 
-#link("https://okmij.org/ftp/Babel/bib-database/inc_def_schema.sql")[`inc_def_schema.sql`]（不足 1K） \
+#link("https://okmij.org/ftp/Babel/bib-database/inc_def_schema.sql")[`inc_def_schema.sql`]（\<1K） \
 #link("https://okmij.org/ftp/Babel/bib-database/inc_def_domains.sql")[`inc_def_domains.sql`]（2K） \
 #link("https://okmij.org/ftp/Babel/bib-database/inc_def_tables.sql")[`inc_def_tables.sql`]（3K） \
 #link("https://okmij.org/ftp/Babel/bib-database/store_doc_types.sql")[`store_doc_types.sql`]（3K） \
@@ -682,6 +682,6 @@ Nikolai Bezroukov. Introduction to Perl 5.10 for Unix System Administrators (Per
 Chapter 1: History of Perl and Perl Programming Environment Overview \
 #link("https://softpanorama.org/Scripting/Perlbook/Ch01/perl_history.shtml")
 
-#link("https://okmij.org/ftp/ML/myawk/index.html#intro")[Critique of shell scripting] \
-#link("https://okmij.org/ftp/ML/myawk/index.html#shell")[shell pipes aren't that great] \
+#link("https://okmij.org/ftp/ML/myawk/index.html#intro")[对 shell 脚本的批评] \
+#link("https://okmij.org/ftp/ML/myawk/index.html#shell")[shell 管道并没有那么好] \
 “Unix 哲学”所提倡的组合性，或者说模块性，是很好的。可是，模块的接口要是无结构的字符流，那就不怎么样了。

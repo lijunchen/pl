@@ -4,9 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/")[Scheme Hash]（页面标题 Scheme Programming），作者最后更新于 2013 年 7 月 4 日。]
 
-== 目录
-
-#strong[#link("https://okmij.org/ftp/Scheme/xml.html")[XML 与 Scheme]]
+#strong[#link("https://okmij.org/ftp/Scheme/xml.html")[XML 与 Scheme]]（已收入本文集）
 
 下列 W3C 推荐标准都有了与之相容或符合其规定的 Scheme 实现：XML 信息集、XPath 查询语言和 XSL 变换的一个小子集。XML 文档#emph[以及]对文档的操作都可以在 Scheme 中表达——#emph[既]可以看作数据结构，也可以看作代码。
 
@@ -45,11 +43,11 @@
 - `get-url` 与 Web 代理
 - #link("https://okmij.org/ftp/Scheme/web.html#parsing.query-string")[`CGI:url-unquote`]：供 #emph[CGI 脚本]解析 `QUERY_STRING` 和 `POST` 消息的实用工具
 
-#strong[#link("https://okmij.org/ftp/Scheme/#treaps")[树堆（treap）]]
+#strong[树堆（treap）]
 
 一种基于随机化搜索树的有序字典数据结构。用它来实现优先队列，易如反掌。
 
-#strong[#link("https://okmij.org/ftp/Scheme/#databases")[数据库接口]]
+#strong[数据库接口]
 
 - 一件地道的 Scheme 式 SQL 工具
 - 最原始而又近乎通用的数据库接口：用脚本驱动 SQL 前端，把 Scheme 与数据库接起来
@@ -58,7 +56,7 @@
 
 若干实用函数，用来理清由字符、符号和词法单元构成的流。这些过程或者跳过词法单元，或者按包含或定界的语义构造并返回词法单元。该页还讲解了几段实用的示例代码。 \
 #link("https://okmij.org/ftp/Scheme/web.html#parsing.query-string")[`CGI:url-unquote`]：供 #emph[CGI 脚本]解析 `QUERY_STRING` 的实用工具 \
-#link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[解析 XML 文档的函数式框架]
+#link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[解析 XML 文档的函数式框架]（已收入本文集的《XML 与 Scheme》）
 
 #strong[#link("https://okmij.org/ftp/Scheme/binary-io.html")[二进制解析]]
 
@@ -69,62 +67,62 @@
 #strong[KANREN：一个声明式逻辑程序设计系统] \
 #link("http://kanren.sourceforge.net")
 
-#emph[KANREN] 是个带一等关系的声明式逻辑程序设计系统，嵌入在 Scheme 的一个纯函数式子集中。这个系统有集合论语义、真正的并、公平调度、一等关系、词法作用域的逻辑变量，以及深度优先和迭代加深两种策略。系统不用剪枝就达到了高性能和强表达力。
+#emph[KANREN] 是个带一等关系的声明式逻辑程序设计系统，嵌入在 Scheme 的一个纯函数式子集中。这个系统有集合论语义、真正的并、公平调度、一等关系、词法作用域的逻辑变量，以及深度优先和迭代加深两种策略。系统不用截断（cut）就达到了高性能和强表达力。
 
 #link("https://okmij.org/ftp/Scheme/misc.html#sokuza-kanren")[sokuza-kanren]：一个极简的、类似 Kanren 的系统，让人尝尝逻辑程序设计的滋味。
 
 #link("https://okmij.org/ftp/Prolog/Prolog.html#Soutei")[Soutei，一个基于逻辑的信任管理系统]。第一版是用 Scheme 实现的，办法是把 Soutei 的断言编译到 Kanren。
 
-#strong[#link("https://okmij.org/ftp/Scheme/macros.html")[低层和高层宏程序设计]]
+#strong[#link("https://okmij.org/ftp/Scheme/macros.html")[低层和高层宏程序设计]]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 
-- #link("https://okmij.org/ftp/Scheme/macros.html#ck-macros")[应用式的 syntax-rules：更容易组合的宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#match-case-simple")[一个简单的线性模式匹配器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[系统地编写宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#R5RS-macro-pitfalls")[编写嵌套的 R5RS 宏时的两个陷阱]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-symbol-p")[怎样用 syntax-rules 写 `symbol?`]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[写成 R5RS 宏的 lambda 演算器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-rules-compiler")[一个从 Scheme 到 syntax-rules 的编译器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-rule-stress-test")[对 syntax-rule 宏展开器的压力测试]
-- #link("https://okmij.org/ftp/Scheme/macros.html#dirty-macros")[怎样用 syntax-rules 写出看似不卫生、引用不透明的宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#lambda-derived")[把 `lambda` 当作库语法]
-- #link("https://okmij.org/ftp/Scheme/macros.html#keyword-args")[带关键字参数（带标号的参数）的宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#map-set")[怎样对 `set!` 做 `map`]
-- #link("https://okmij.org/ftp/Scheme/macros.html#proof-assistant")[用 syntax-rules 做 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具]
-- #link("https://okmij.org/ftp/Scheme/macros.html#quote")[把 `quote` 写成宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#first-class-macros")[把运行时宏当作模式匹配库]
-- #link("https://okmij.org/ftp/Scheme/macros.html#setf")[把 `setf`——一个多态的、通用的赋值器——写成一个简单的 Scheme 宏]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-trace")[可移植的 R5RS syntax-rule 跟踪器]
-- #link("https://okmij.org/ftp/Scheme/macros.html#turing-completeness-hygiene")[syntax-rules 的图灵完备性与卫生性]
+- #link("https://okmij.org/ftp/Scheme/macros.html#ck-macros")[应用式的 syntax-rules：更容易组合的宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#match-case-simple")[一个简单的线性模式匹配器]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[系统地编写宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#R5RS-macro-pitfalls")[编写嵌套的 R5RS 宏时的两个陷阱]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#macro-symbol-p")[怎样用 syntax-rules 写 `symbol?`]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#macro-lambda-calc")[写成 R5RS 宏的 lambda 演算器]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-rules-compiler")[一个从 Scheme 到 syntax-rules 的编译器]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-rule-stress-test")[对 syntax-rule 宏展开器的压力测试]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#dirty-macros")[怎样用 syntax-rules 写出看似不卫生、引用不透明的宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#lambda-derived")[把 `lambda` 当作库语法]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#keyword-args")[带关键字参数（带标号的参数）的宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#map-set")[怎样对 `set!` 做 `map`]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#proof-assistant")[用 syntax-rules 做 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#quote")[把 `quote` 写成宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#first-class-macros")[把运行时宏当作模式匹配库]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#setf")[把 `setf`——一个多态的、通用的赋值器——写成一个简单的 Scheme 宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#macro-trace")[可移植的 R5RS syntax-rule 跟踪器]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#turing-completeness-hygiene")[syntax-rules 的图灵完备性与卫生性]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 - #link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[可移植的、区分大小写的符号，以及标识符的意义]
 - #link("https://okmij.org/ftp/Scheme/define-struct.html")[怎样用 syntax-rules 构造“标识符”]
-- #link("https://okmij.org/ftp/Scheme/macros.html#macro-expand-time-env")[宏展开时的环境和用作标识符的 S 表达式]
-- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-param")[参数化的语法：运行时没有解释开销的解释器]
+- #link("https://okmij.org/ftp/Scheme/macros.html#macro-expand-time-env")[宏展开时的环境和用作标识符的 S 表达式]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#syntax-param")[参数化的语法：运行时没有解释开销的解释器]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 
-#link("https://okmij.org/ftp/continuations/against-callcc.html")[反对 `call/cc` 的理由]
+#link("https://okmij.org/ftp/continuations/against-callcc.html")[反对 `call/cc` 的理由]（已收入本文集）
 
-#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[定界动态绑定] \
+#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[定界动态绑定]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》） \
 这篇 ICFP 2006 论文（与单中杰和 Amr Sabry 合作）说明，照各种 Scheme 系统里惯常的实现办法，动态绑定与定界控制之间的相互作用，定义不清，在实践中也不合人意。论文解决了这个问题。附带的源代码中就有解决办法：用定界 continuation 来实现动态绑定（也叫流体变量，或参数）。我们还给出了另一种做法，让 `shift`/`reset` 的实现（专用于 Scheme48）顾及动态环境。
 
-#link("https://okmij.org/ftp/continuations/index.html#impromptu-shift")[定界 continuation 操作符 `control`、`shift0`、`control0` 等] \
+#link("https://okmij.org/ftp/continuations/index.html#impromptu-shift")[定界 continuation 操作符 `control`、`shift0`、`control0` 等]（已收入本文集的《Continuation 与定界控制》） \
 用 `shift`/`reset` 所作的最简单的实现。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#generic-control")[从 `control0` 经 `control` 到 `shift`] \
+#link("https://okmij.org/ftp/continuations/implementations.html#generic-control")[从 `control0` 经 `control` 到 `shift`]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
 Friedman–Felleisen 的四个 `F` 操作符的一个通用的 R5RS 实现。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-scheme")[R5RS Scheme 中的多提示符定界控制] \
+#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-scheme")[R5RS Scheme 中的多提示符定界控制]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
 把多提示符的 shift 特化，就得到了在 R5RS Scheme 中实现普通 shift/reset 的一个新办法。即便底层的 call/cc 复制整个栈，这个办法的内存效率也很高。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也会 `dynamic-wind`]
+#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 
 #link("https://okmij.org/ftp/Scheme/enumerators-callcc.html")[遍历汇集的一般方法] \
-最难的一种情形：只枚举汇集的一个子集，所做的动作还取决于先前遍历过的结点。我们还讨论 Python、Icon、Scheme 中的生成器，比较游标和惰性表。
+最复杂的一种情形：只枚举汇集的一个子集，所做的动作还取决于先前遍历过的结点。我们还讨论 Python、Icon、Scheme 中的生成器，比较游标和惰性表。
 
 #link("https://okmij.org/ftp/Scheme/monad-in-Scheme.html")[Scheme 中的单子式程序设计] \
 在 Scheme 中做单子式程序设计的一个例子。把某个状态单子的 Haskell 代码和相应的 Scheme 代码并排列出来看。
 
 - #link("https://okmij.org/ftp/Scheme/misc.html#monadic-io")[单子、Scheme 与 IO]
 - #link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[把多值看作一种效应。单子式反射与具体化]
-- #link("https://okmij.org/ftp/Computation/monads.html#fair-bt-stream")[简单的、公平且终止的回溯单子]的 #link("http://cvs.sourceforge.net/viewcvs.py/kanren/kanren/mini/book-si.scm")[Scheme 实现]，用作 mini-#link("http://kanren.sf.net")[Kanren] 的另一个求值器。
+- #link("https://okmij.org/ftp/Computation/monads.html#fair-bt-stream")[简单的、公平且终止的回溯单子]（已收入本文集的《Haskell 等语言中的单子》）的 #link("http://cvs.sourceforge.net/viewcvs.py/kanren/kanren/mini/book-si.scm")[Scheme 实现]，用作 mini-#link("http://kanren.sf.net")[Kanren] 的另一个求值器。
 
 #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[Scheme 作自己的元语言] \
 可以用 Scheme 对它自己的代码作形式推理。例子有：形式证明优先队列的某个实现的复杂度，形式证明 `call/cc` 与 `Y` 之间的一种关系。
@@ -132,7 +130,7 @@ Friedman–Felleisen 的四个 `F` 操作符的一个通用的 R5RS 实现。
 #link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或者说无类型的 MetaOCaml] \
 Scheme 中的元程序设计，阶段数任意，支持跨阶段持久性。也可以说，为什么括号并非准引用。
 
-Scheme 中的#link("https://okmij.org/ftp/Scheme/#pure-oo")[纯函数式面向对象系统]
+后文“纯函数式面向对象系统”一节
 
 #strong[#link("https://okmij.org/ftp/Scheme/util.html")[实用函数]]
 
@@ -154,21 +152,21 @@ Scheme 中的#link("https://okmij.org/ftp/Scheme/#pure-oo")[纯函数式面向�
 
 一门小小的领域专用语言，由一个 Scheme 解释器解释。
 
-#link("https://okmij.org/ftp/Scheme/#lambda-calc")[一个实用的 lambda 演算器] \
+后文“一个实用的 lambda 演算器”一节 \
 无类型 lambda 演算的正规序求值器，添上了一些方便的命令和快捷方式，让人用它编起程序来更有效率。
 
-#link("https://okmij.org/ftp/Scheme/#Unification")[有序树（项）上的非线性匹配与高效的（循环）合一]
+后文“有序树（项）上的非线性匹配与高效的（循环）合一”一节
 
 #link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html")[C++ 与 Scheme 中的 lambda 抽象之比较] \
 C++ 中的 lambda 表达式、闭包和柯里化的例子。
 
 #link("https://okmij.org/ftp/Perl/Perl.html#Scheme-Perl")[Perl 中的 Scheme，或者说把 Perl 当作 Scheme]
 
-#strong[#link("https://okmij.org/ftp/Computation/index.html")[（函数式）程序设计与计算]]
+#strong[#link("https://okmij.org/ftp/Computation/index.html")[（函数式）程序设计与计算]]（已收入本文集的《程序设计与计算》）
 
 这是另外一组网页，讲程序设计、逻辑、lambda 演算和可计算性。有许多例子和示范是用 Scheme 写的。
 
-#link("https://okmij.org/ftp/Computation/lambda-calc.html")[Lambda 演算与 lambda 演算器]
+#link("https://okmij.org/ftp/Computation/lambda-calc.html")[Lambda 演算与 lambda 演算器]（已收入本文集）
 
 #strong[用 Scheme 实现 Metcast]
 
@@ -178,7 +176,7 @@ C++ 中的 lambda 表达式、闭包和柯里化的例子。
 #link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用于代码生成的应用序项改写系统及其终止性分析] \
 生成高效的中值滤波器。
 
-#link("https://okmij.org/ftp/Scheme/#read-apply")[读入时应用：值与代码的构造子] \
+后文“读入时应用：值与代码的构造子”一节 \
 读入时应用是 Scheme 值的一种可扩展的外部表示，尤其适用于不便写出来的值，比如端口、记录、`pi`、`log2` 和依赖于编译器选项的数据。此外，仿照 SRFI-0 和 Common Lisp 的特性表达式，还可以拿 `#,` 形式来做条件编译。
 
 #strong[#link("https://okmij.org/ftp/Scheme/misc.html")[杂篇]]
@@ -186,7 +184,7 @@ C++ 中的 lambda 表达式、闭包和柯里化的例子。
 - #link("https://okmij.org/ftp/Scheme/misc.html#lazy-flattener")[用惰性病毒把一张（循环的）表摊平]
 - #link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[实现关键字参数和默认参数，函数的资源数据库]
 - #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[用计算机语言表达形式证明：Y Scheme]
-- #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 `call/cc` 的不动点]
+- #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 `call/cc` 的不动点]（已收入本文集的《不定界 continuation 是余值而不是函数》）
 - #link("https://okmij.org/ftp/Scheme/misc.html#zipper")[Scheme 中的 zipper]
 - #link("https://okmij.org/ftp/Scheme/misc.html#lazy-stream")[Scheme 中的惰性 Fibonacci #emph[流]：值还是#emph[宏]]
 - #link("https://okmij.org/ftp/Scheme/misc.html#curry-fold")[柯里化、去柯里化与 `fold` 组合子]
@@ -201,7 +199,7 @@ C++ 中的 lambda 表达式、闭包和柯里化的例子。
 - #link("https://okmij.org/ftp/Scheme/closure-eqv.html")[“可变”闭包的等价性]，以及避免捕获的自由变量改名
 - #link("https://okmij.org/ftp/Scheme/misc.html#dotted-pairs")[计算 Scheme 对象树中的点对和其他叶子有多少]
 - #link("https://okmij.org/ftp/c++-digest/computable-include.txt")[用 C 预处理器玩 #emph[Scheme]：#strong[可计算的] `#include`]。文章讲的是 `C`，却透着 `Scheme` 味儿
-- #link("http://conway.rutgers.edu/~ccshan/wiki/blog/posts/Quines/")[自引用的不动点]：用 Scheme 和 MetaOCaml 写的自复制程序（quine）
+- #link("http://conway.rutgers.edu/~ccshan/wiki/blog/posts/Quines/")[自我引述的不动点]：用 Scheme 和 MetaOCaml 写的自复制程序（quine）
 
 == 树堆
 
@@ -334,7 +332,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 #link("https://okmij.org/ftp/Scheme/tests/vdbaccess.scm")[`vdbaccess.scm`]（4K） \
 低层的检验和验证代码。它检查#emph[所有]的 `DB:` 方法，看看它们是否都能工作，结果是否都合乎情理。
 
-#link("https://okmij.org/ftp/Scheme/#db.scripting")[与平台无关的高阶分布式 SQL 数据库接口]：最原始而又近乎通用的数据库接口 \
+与平台无关的高阶分布式 SQL 数据库接口：最原始而又近乎通用的数据库接口 \
 首次发布这件工具时的公告，并说明怎样跨网络用脚本驱动 SQL。
 
 #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[走向最好的汇集遍历接口] \
@@ -446,7 +444,7 @@ REPL 执行上面这两条#emph[命令]，打印出的答案分别是 `#f` 和 `
 #link("https://okmij.org/ftp/Scheme/lambda-arithm-basic.scm")[`lambda-arithm-basic.scm`]（3K） \
 最常用的一些快捷方式的定义，如 `%true`、`%false`、`%Y`、`%c0`、`%c1` 和另外几个 Church 数，以及加法、乘法、乘方和判零的抽象。文件里还有一些测试，借以说明演算器的本领。
 
-#link("https://okmij.org/ftp/Computation/lambda-calc.html")[Lambda 演算与 lambda 演算器] \
+#link("https://okmij.org/ftp/Computation/lambda-calc.html")[Lambda 演算与 lambda 演算器]（已收入本文集） \
 介绍其他演算器，并举例说明怎样用这些演算器解决 lambda 演算中的问题。
 
 == 读入时应用：值与代码的构造子

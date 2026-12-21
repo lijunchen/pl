@@ -4,28 +4,28 @@
 
 #note[原文：#link("https://okmij.org/ftp/meta-programming/")[Staging, Program Generation, Meta-Programming]（页面标题 Generative Programming），作者最后更新于 2026 年 1 月 1 日。]
 
-- #link("https://okmij.org/ftp/meta-programming/HPC.html")[#strong[高性能计算中的程序生成]]
+- #link("https://okmij.org/ftp/meta-programming/HPC.html")[#strong[高性能计算中的程序生成]]（已收入本文集）
 - #link("https://okmij.org/ftp/meta-programming/calculi.html")[#strong[可靠的代码生成：定义、模型、挑战]]
 - #link("https://okmij.org/ftp/meta-programming/implementations.html")[#strong[分阶段的实现]]：带静态保证的代码生成语言与系统
 - #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]
-- 下文“可靠而高效的语言集成查询——维持 ORDER”
-- 下文“终于有了可安全扩展而又高效的语言集成查询”
-- #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html")[生成 C 代码]与#link("https://okmij.org/ftp/meta-programming/mutable-var.html")[可变变量的问题]
-- #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]
+- 可靠而高效的语言集成查询——维持 ORDER
+- 终于有了可安全扩展而又高效的语言集成查询
+- #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html")[生成 C 代码]（已收入本文集的《从较高级的语言生成低级代码》）与#link("https://okmij.org/ftp/meta-programming/mutable-var.html")[可变变量的问题]
+- #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]（已收入本文集的《类型杂谈》）
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#tricks")[连同标注一起生成代码]
 - #link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[生成相互递归的定义]
-- 下文“插入 let，不费劲，不害怕，也不心虚”
-- 下文“给记忆化函数分阶段时避免代码重复的一种单子式方法”
-- 下文“为什么写成 CPS 的程序特化得更好”
-- #link("https://okmij.org/ftp/Computation/lambda-calc.html#predecessors")[更多的前驱：一次表示法的练习]
-- 下文“分阶段的下一阶段”
-- #link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[系统的宏程序设计]
+- 插入 let，不费劲，不害怕，也不心虚
+- 给记忆化函数分阶段时避免代码重复的一种单子式方法
+- 为什么写成 CPS 的程序特化得更好
+- #link("https://okmij.org/ftp/Computation/lambda-calc.html#predecessors")[更多的前驱：一次表示法的练习]（已收入本文集的《Lambda 演算与 lambda 演算器》）
+- 分阶段的下一阶段
+- #link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[系统的宏程序设计]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 - #link("https://okmij.org/ftp/meta-programming/Quines.html")[引用自身的不动点]：用 Scheme 和 MetaOCaml 写自复制程序
-- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]：把半隐式的远程成批代码执行看作分阶段
-- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[tagless-final 风格中显然保持类型的有效部分求值]
-- 下文“编者的话：《Higher-Order and Symbolic Computation》的 PEPM 2012 专刊”
-- 下文“类型（类）导向的符号微分”
-- 下文“已编译数值函数的符号微分与优化”
+- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]：把半隐式的、成批的远程代码执行看作分阶段
+- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[tagless-final 风格中显然保持类型的有效部分求值]（已收入本文集）
+- 编者的话：《Higher-Order and Symbolic Computation》的 PEPM 2012 专刊
+- 类型（类）导向的符号微分
+- 已编译数值函数的符号微分与优化
 - #link("https://okmij.org/ftp/tagless-final/tagless-typed.html")[有类型的无标签（分阶段）解释]。类型检查、分阶段与依赖类型
 
 == 可靠而高效的语言集成查询——维持 ORDER
@@ -76,7 +76,7 @@ SQL 原是供业务人员做临时查询用的一门近似英语的语言，后�
 
 == 插入 let，不费劲，不害怕，也不心虚
 
-我们介绍所谓的 let 插入，以及用 BER MetaOCaml 库给它做的一个安全而又方便得出奇的实现。在 MetaOCaml 中嵌入领域专用语言（DSL），实现者不必再一丝不苟地指明 `let` 绑定该放在何处了。他们可以写个程序，自动在“合适的”而且保证安全的地方插入绑定。DSL 的最终用户无须操心 let 绑定，甚至无须知道有这回事。在 MetaOCaml 中，这还是头一次能安全而模块化地插入 let。
+我们介绍所谓的 let 插入，以及把它实现成 BER MetaOCaml 库的一种安全而又方便得出奇的做法。在 MetaOCaml 中嵌入领域专用语言（DSL），实现者不必再一丝不苟地指明 `let` 绑定该放在何处了。他们可以写个程序，自动在“合适的”而且保证安全的地方插入绑定。DSL 的最终用户无须操心 let 绑定，甚至无须知道有这回事。在 MetaOCaml 中，这还是头一次能安全而模块化地插入 let。
 
 和一般程序一样，程序生成器也从组合性大为获益：一个复杂表达式的意义，由它的结构和各组成部分的意义决定。用 MetaOCaml 的括号和转义构造代码片段就具有组合性。举例说，在
 
@@ -223,7 +223,7 @@ let test2 = make_incr_fun (fun x -> sqr .<.~x + 3>.)
 #link("https://okmij.org/ftp/meta-programming/shift/loop_motion_gen.ml")[`loop_motion_gen.ml`]（7K） \
 用方便的 let 插入来做循环不变代码外提（FLOPS 2014 报告里的主要例子）
 
-#link("https://okmij.org/ftp/ML/MetaOCaml.html#genlet")[把 let 插入做成原语]，从 MetaOCaml N104 开始
+#link("https://okmij.org/ftp/ML/MetaOCaml.html#genlet")[把 let 插入做成原语]，从 MetaOCaml N104 开始（已收入本文集的《MetaOCaml：用于多阶段程序设计的 OCaml 方言》）
 
 #link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[生成相互递归的定义]：既不用 continuation 效应，也不用状态效应，就能做 let 插入和 letrec 插入
 
@@ -356,7 +356,7 @@ test1'' = test1f'' (10.0::Float) -- 2.0
 
 原函数 `test1f` 可以做数值求值（见 `test1`），也可以做符号微分，得到 `test1f'`。结果又是一个普通的数值函数（即 `2x`），可以应用到数值参数上，见 `test1'`。或者，还可以给 `test1f'` 再求一次导。
 
-特别要强调的是，原函数可没有表示成一个代数数据类型——它是个和 `sin` 或 `tan` 一样的数值函数。我们竟然还是能对它做#emph[符号]微分（有别于数值微分和自动微分）。关键的洞见是，Haskell98 支持某种形式的反射——说得确切些，支持类型导向的部分求值，因而也就支持项的重建。
+特别要强调的是，原函数可没有表示成一个代数数据类型——它是个和 `sin` 或 `tan` 一样的数值函数。尽管如此，我们仍能对它做#emph[符号]微分（有别于数值微分和自动微分）。关键的洞见是，Haskell98 支持某种形式的反射——说得确切些，支持类型导向的部分求值，因而也就支持项的重建。
 
 我们的方法还展示了怎样用类型类来规约微分规则（使规则可扩展），以及怎样用类型类模拟 GADT。2006 年我们又改进了这个办法，开发了一个代数化简器，并且避开了一切解释开销。
 
@@ -369,7 +369,7 @@ test1'' = test1f'' (10.0::Float) -- 2.0
 #link("https://okmij.org/ftp/Haskell/differentiation/differentiation.lhs")[`differentiation.lhs`]（11K） \
 完整的文学式 Haskell 代码，附有更多例子，包括求偏导数的例子。最初以 #emph[Typeful symbolic differentiation of compiled functions] 为题，于 2004 年 11 月 24 日（星期三）04:05:12 EST 发表在 Haskell 邮件列表上。
 
-下文“已编译数值函数的符号微分与优化”一节
+后文“已编译数值函数的符号微分与优化”一节
 
 == 已编译数值函数的符号微分与优化
 
@@ -377,7 +377,7 @@ test1'' = test1f'' (10.0::Float) -- 2.0
 
 我们的做法是把代码具体化成它的“字典视图”，对有类型的代码表达式做内涵分析，再借分阶段在 lambda 之下求值。比起先前 2004 年的做法，我们的改进在于对符号微分的结果做代数化简，并借助 Template Haskell（TH）消除解释开销。算出来的导函数可以一直编译到机器码，因而能全速运行，就像一开始就是手写的一样。
 
-在这个过程中，我们为 TH 代码表达式的一个子集开发了一个简单的类型系统（很遗憾，TH 完全没有类型），好让无意中犯的错误能及早被发现。我们引入几个组合子，对这种有类型的代码表达式做内涵分析。我们还说明怎样把 `(+)` 这样的标识符具体化为 `TH.Name`——只消把 TH 应用到它自身！实际上，我们就有了不止一个计算阶段。
+在这个过程中，我们为 TH 代码表达式的一个子集开发了一个简单的类型系统（很遗憾，TH 完全没有类型），好让无意中犯的错误能及早被发现。我们引入几个组合子，对这种有类型的代码表达式做内涵分析。我们还说明怎样把 `(+)` 这样的标识符具体化为 `TH.Name`——办法是把 TH 应用到它自身。实际上，我们就有了不止一个计算阶段。
 
 我们的技巧可以看作 TH 的拼接操作的逆操作：给定宿主程序中的一个（已编译的）数值表达式，我们得到它在源代码里的样子，用 TH 来表示。这个表示又可以拼接回宿主程序里，拿去编译——也许先做做化简、部分求值或符号微分。举个例子，给定一个普通的 `Floating a => a->a` 类型的数值函数的定义 `test1f x = let y = x * x in y + 1`（它可以在另一个单独编译的文件中），我们把它具体化成 TH 代码表达式，打印出来，做符号微分，再对结果做代数化简：
 
@@ -405,7 +405,7 @@ test1'' = test1f'' (10.0::Float) -- 2.0
 #link("https://okmij.org/ftp/Haskell/differentiation/Diff.hs")[`Diff.hs`]（9K） \
 主要的实现文件。把代码具体化为 TH 表示、微分规则、代数化简规则，都定义在这里，全都通过对有类型代码做内涵分析来实现。文件里还有许多例子，包括求偏导数的例子。
 
-#link("https://okmij.org/ftp/Haskell/differentiation/DiffTest.hs")[`DiffTest.hs`]（不到 1K） \
+#link("https://okmij.org/ftp/Haskell/differentiation/DiffTest.hs")[`DiffTest.hs`]（\<1K） \
 运行 `Diff.hs` 中的拼接测试。按 TH 的要求，这段代码得放在另一个模块里。
 
 #link("https://okmij.org/ftp/Haskell/differentiation/TypedCode.hs")[`TypedCode.hs`]（5K） \

@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/continuations/differentiating-parsers.html")[Differentiating Parsers]，作者最后更新于 2009 年 12 月 5 日。]
 
-#note[原页面的目录还链接了以下几篇别处的文章：#link("https://okmij.org/ftp/Streams.html")[Incremental multi-level input processing and collection enumeration]；#link("https://okmij.org/ftp/Scheme/xml.html#SSAX-pull")[XML pull parser as a derivative of the DOM parser SSAX]；#link("https://okmij.org/ftp/Scheme/misc.html#zipper")[Zipper in Scheme]。]
+#note[原页面的目录还链接了以下几篇别处的文章：#link("https://okmij.org/ftp/Streams.html")[Incremental multi-level input processing and collection enumeration]（已收入本文集的《流与增量处理》）；#link("https://okmij.org/ftp/Scheme/xml.html#SSAX-pull")[XML pull parser as a derivative of the DOM parser SSAX]（已收入本文集的《XML 与 Scheme》）；#link("https://okmij.org/ftp/Scheme/misc.html#zipper")[Zipper in Scheme]。]
 
 我们描述如何对语法分析器关于输入流求导。由此得到增量式的分析器，它们在有更多输入可用#emph[之时]，就产出（片段的）分析结果。求导所得的分析器是可撤销的：在任何时候，例如遇到分析错误时，我们都可以丢弃输入中直到先前记下的某个检查点为止的部分，提供另一份输入，继续分析。
 
@@ -16,7 +16,7 @@
 
 本节以 OCaml 标准库中的 `Genlex.make_lexer` 为例演示这一转换。我们还使用了 `Stream.iter`、`Stream.from` 以及其他 OCaml 库函数——同样是原样使用，即标准库中编译后的形式。我们对 OCaml 系统的任何部分都#emph[没有]做修改。下面给出完整的代码和一次增量式分析的示例会话。
 
-我们以交互的方式发展这个例子：把定义和表达式提交给 OCaml 解释器（顶层），观察它的响应。在下面的记录中，响应是缩进的。响应总是包括为表达式或定义推断出的类型。我们假定 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]已经安装好了。
+我们以交互的方式发展这个例子：把定义和表达式提交给 OCaml 解释器（顶层），观察它的响应。在下面的记录中，响应是缩进的。响应总是包括为表达式或定义推断出的类型。我们假定 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）已经安装好了。
 
 === 预备：一个非增量式的示例分析器
 
@@ -73,7 +73,7 @@
 
 === 求导
 
-现在我们用下面两行把分析器反转过来。我们定义一个新的 getChar“回调”，它使用定界控制运算符 `shift`：
+现在我们用下面两行把分析器反转过来。我们定义一个新的 getChar“回调”，它使用定界控制操作符 `shift`：
 
 ```ocaml
          type stream_req = ReqDone | ReqChar of int * (char option -> stream_req);;
@@ -248,4 +248,4 @@ Dan Doel. ANNOUNCE: CC-delcont-0.1; Delimited continuations for Haskell \
 #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[Purely Functional Lazy Non-deterministic Programming]（已收入本文集的《LogicT 与公平回溯：带非确定性的单子变换器》）
 
 ［delimcc］ \
-#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[The delimcc library: delimited continuations in OCaml]
+#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[The delimcc library: delimited continuations in OCaml]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）

@@ -721,7 +721,7 @@ John C. Mitchell and Gordon D. Plotkin. Abstract Types Have Existential Type. \
 ACM Transactions on Programming Languages and Systems, 1988, v10, N3, pp. 470--502 \
 这篇著名的论文引入了如今占主导地位的观点，即把抽象类型看作存在类型。不过，它在第 3.8 节中也提到了用全称类型（以多态记录的形式）编码抽象类型的另一种方式，并将其归功于 Reynolds。依赖于模块的函数就是这种 Reynolds 编码。
 
-#link("https://okmij.org/ftp/meta-programming/index.html#stagingNG")[The Next Stage of Staging] \
+#link("https://okmij.org/ftp/meta-programming/index.html#stagingNG")[The Next Stage of Staging]（已收入本文集的《分阶段、程序生成与元程序设计》） \
 用抽象类型的 Reynolds 编码，把函子表示为普通函数的一个例子。
 
 #link("https://okmij.org/ftp/ML/tf_higher.ml")[`tf_higher.ml`]（2K） \

@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/polyvariadic.html")[Polyvariadic functions and keyword arguments: pattern-matching on the type of the context]，作者最后更新于 2015 年 6 月 9 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe functional formatted IO]；#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#print-show")[Generic polyvariadic printf in Haskell98]。]
+#note[相关文章：#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe functional formatted IO]（已收入本文集的《类型安全的函数式格式化 IO》）；#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#print-show")[Generic polyvariadic printf in Haskell98]（已收入本文集的《类型安全的函数式格式化 IO》）。]
 
 == 引言
 
@@ -130,7 +130,7 @@ HList 论文《Strongly typed heterogeneous collections》附带的源代码演�
 
 参数个数可变（类型各异）的函数（见上一节）
 
-#link("https://okmij.org/ftp/Scheme/macros.html#keyword-args")[Macros with keyword (labeled) arguments] \
+#link("https://okmij.org/ftp/Scheme/macros.html#keyword-args")[Macros with keyword (labeled) arguments]（已收入本文集的《Scheme 中的低层和高层宏程序设计》） \
 借助“编译时”反射实现关键字参数的又一个例子。关键字的解析和参数的重新排序在宏展开时完成。
 
 == 非正则类型 `(Int->)`#super[`n`] `([]`#super[`n`] `e)->...` 的多变元函数

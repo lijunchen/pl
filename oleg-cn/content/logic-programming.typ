@@ -23,7 +23,7 @@
 
 经典 Prolog 是个迷人的误解。冲着它的思想和教训，也该好好研究它。其中一个教训是，猜——也就是非确定性——固然是根本的，却不该是默认的执行方式。该猜，不过得惰性地猜。
 
-Prolog 的长处可以带进一门普通的函数式程序设计语言里。我们拿 OCaml 作代表，把惰性猜测实现成一个库，用它重现 Prolog 的经典例子。进而，我们演示一组语法分析器组合子，用到了承诺选择（最长匹配），却仍能正着、倒着运行。这些组合子用经典 Prolog 写不出来。逻辑变量、合一以及把合一编译到 WAM 的策略都自然而然地出现了，“无非是对枚举 Herbrand 域的一种优化”。
+Prolog 的长处可以带进一门普通的函数式程序设计语言里。我们拿 OCaml 作代表，把惰性猜测实现成一个库，用它重现 Prolog 的经典例子。进而，我们演示一组语法分析器组合子，用到了承诺选择（最长匹配），却仍能正着、倒着运行。这些组合子用经典 Prolog 写不出来。逻辑变量、合一以及把合一编译到 WAM 的策略，都会作为 Herbrand 域枚举的“一种优化而已”自然而然地浮现出来。
 
 === 参考文献
 
@@ -51,7 +51,7 @@ Hansei 是一门嵌入 OCaml 的概率程序设计语言，是一个 OCaml 库�
 
 不用逻辑变量的逻辑程序设计，我们在下面另写了一篇短文讨论。这里要说的是，解一个典型的逻辑程序设计问题时，为什么不妨考虑一下 Hansei。
 
-Hansei 坚持声明式程序设计，把构造概率模型和做推断分开。模型描述一个可能世界的性质，定义计算以及对这些计算的约束。推断找出满足这些性质和约束的可能世界。构造模型和编写推断（搜索）过程是两件事，各有各的抽象。很少需要自己写推断过程，因为 Hansei 现成的往往就够用了。
+Hansei 坚持声明式程序设计，把构造概率模型和做推断分开。模型描述一个可能世界的性质，并定义基于这些性质的计算和约束。推断找出满足这些性质和约束的可能世界。构造模型和编写推断（搜索）过程是两件事，各有各的抽象。很少需要自己写推断过程，因为 Hansei 现成的往往就够用了。
 
 Prolog 里用到截断、否定和承诺选择的许多地方，都是为了说明某个谓词是（半）确定的，换句话说，它所表示的关系是个函数。在 Hansei 中，默认的恰恰是确定性。确定性的计算以 OCaml 的“全速”运行，不添一点开销。因此，若逻辑程序中有很大一部分是确定性的计算，尤其是数值计算，Hansei 就格外合适。和底下的 OCaml 一样，Hansei 是有类型的。类型在逻辑程序设计中尤其有用，它能避开 Prolog 中一个典型的麻烦：常量或变量拼错了，得到的是错答案，却没有报错信息。没有类型，这样的错误难找得叫人泄气。
 
@@ -71,7 +71,7 @@ Michael Hanus: Multi-paradigm Declarative Languages \
 
 #link("https://okmij.org/ftp/kakuritu/Hansei.html")[HANSEI: Embedded Probabilistic Programming]
 
-#link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[Purely Functional Lazy Non-deterministic Programming] \
+#link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[Purely Functional Lazy Non-deterministic Programming]（已收入本文集的《Haskell 等语言中的单子》） \
 论文描述了惰性共享的重要性、等式理论和实现。Hansei 中 `letlazy` 的实现基于论文中讲解的技术。
 
 == 惰性地猜！让程序猜，而且要猜得好
@@ -79,16 +79,16 @@ Michael Hanus: Multi-paradigm Declarative Languages \
 〔报告摘要〕
 
 #quote(block: true)[
-  猜是生活的一部分，也是科学的一部分。我们做个假设，推演出后果，与观察到的情形相比较。许多问题的提法都是先假定解存在，再描述它应当具有的性质。规划、调度、诊断、学习问题和数独莫不如此。猜不但有助于描述这些问题，也有助于解决它们。比如，要排出一份日程表，我们先猜一下——往往要接连猜上许多次——再检查它是否满足资源、时限等约束。多半还得重新猜。
+  猜是生活的一部分，也是科学的一部分。我们做个假设，推演出后果，与观察到的情形相比较。许多问题的提法都是先假定解存在，再描述它应当具有的性质。规划、调度、诊断、学习问题和数独莫不如此。猜不但有助于描述这些问题，也有助于解决它们。比如，要排出一份日程表，我们先猜一下——往往要接连猜上许多次——再检查它是否满足资源、时限等约束。往往还得重新猜。
 
   “猜猜这个变量的值”，在代码里怎么写？“重新猜”呢？有先验知识告诉我们，某些猜法更有希望，该怎样把它用进去？报告先来回答这些问题。
 
-  然而，照最朴素的办法猜，连玩具问题都没指望解出来。往往得猜上许多次，才能凑出一个候选解，拿来逐一核对约束。能猜中、使候选解过关的，只占极小、甚至无穷小的一部分。怎样才能猜得好？这可很难知道。物理学、生物学、社会学等学科的模型，大多是为由因求果而设的，倒过来就不灵了。换个问法倒有帮助：怎样才能少猜错一些？报告将讲解并举例说明一条一般原理，任何像样的逻辑程序设计、非确定性程序设计或概率程序设计系统里都能找到它。
+  然而，照最朴素的办法猜，连玩具问题都没指望解出来。往往得猜上许多次，才能凑出一个候选解，拿去对照约束检查。能猜中、使候选解过关的，只占极小、甚至无穷小的一部分。怎样才能猜得好？这可很难知道。物理学、生物学、社会学等学科的模型，大多是为由因求果而设的，而不是反过来由果溯因。换个问法倒有帮助：怎样才能少猜错一些？报告将讲解并举例说明一条一般原理，任何像样的逻辑程序设计、非确定性程序设计或概率程序设计系统里都能找到它。
 
   报告所讲的技术不拘于哪一门语言，甚至用 C 也行。不过，函数式语言，尤其是有类型的函数式语言，有很大的优势，下面就能看到。听众不必预先懂得逻辑程序设计或非确定性程序设计。读得懂入门的 OCaml 或 Haskell 代码会有帮助。听众将学会怎样用自己喜欢的语言猜，以及要猜得中还需要些什么。他们会从同一个角度看待惰性、合一和约束传播。
 ]
 
-有几门程序设计语言是围绕非确定性建立起来的。有独立成家的，如 Icon、Prolog、Curry，也有深嵌入的，如 Kanren。报告讲的不是它们，讲的是#emph[你用的]那门语言。为了说得具体，我们用的是 OCaml，不过要点并非 OCaml 所独有，在别的语言里也早已实现了。我们#emph[不]打算谈怎样用你的语言#emph[实现]一种 Prolog 方言。我们主张在你的语言里直接用非确定性。没有新语言要学，也没有严格的规矩要遵守。照常写代码，照常调用任意库里的任意函数，不必包一层，也不必费心琢磨怎样把第三方函数变成一个关系，或是怎样让它可逆。同样，你也可以把非确定性的回调交给毫不知情的第三方函数。
+有几门程序设计语言是围绕非确定性建立起来的。有独立成家的，如 Icon、Prolog、Curry，也有深嵌入的，如 Kanren。报告讲的不是它们，讲的是#emph[你用的]那门语言。为了说得具体，我们用的是 OCaml，不过要点并非 OCaml 所独有，也已在别的语言里实现过。我们#emph[不]打算谈怎样用你的语言#emph[实现]一种 Prolog 方言。我们主张在你的语言里直接用非确定性。没有新语言要学，也没有严格的规矩要遵守。照常写代码，照常调用任意库里的任意函数，不必包一层，也不必费心琢磨怎样把第三方函数变成一个关系，或是怎样让它可逆。同样，你也可以把非确定性的回调交给毫不知情的第三方函数。
 
 这种“直接猜”的办法，比得上货真价实的逻辑程序设计吗？毕竟，你的语言可能和 OCaml 一样，没有逻辑变量、合一或约束求解器。报告里——本页也一样——讲了几个逻辑程序设计的经典例子，全都用 OCaml 加上 Hansei 库实现。你可以用你的语言做逻辑程序设计。你需要的不过是 `fork(2)`，也就是某种可以克隆的线程，带有可回溯的（各个世界局部的）状态。
 
@@ -110,7 +110,7 @@ IEEE Computer, January 2007, pp. 54-60. \
 #link("https://okmij.org/ftp/kakuritu/puzzle.ml")[`puzzle.ml`]（6K） \
 报告开头那道谜题的代码
 
-下文“‘可逆的’语法分析器组合子” \
+后文“‘可逆的’语法分析器组合子”一节 \
 报告中的第二个例子
 
 #link("https://okmij.org/ftp/kakuritu/type_inference.ml")[`type_inference.ml`]（10K） \
@@ -186,7 +186,7 @@ append([H|T],L,[H|R]) :- append(T,L,R).
      R = [_G328, _G334, _G340, f, f] .
 ```
 
-这下有无穷多个答案，要一直枚举下去。也许不那么容易看出，我们的 Prolog 代码并没有忠实地表达原来的问题：我们要联系起来的是#emph[布尔值]的表。上两次问答所得的表里，可不见得只有布尔值。我们得加上这个限制，先定义类型谓词：
+这下有无穷多个答案，要一直枚举下去。也许不那么容易看出，我们的 Prolog 代码并没有忠实地表达原来的问题：我们要联系起来的是#emph[布尔值]的表。最后两个答案描述的表，元素就不只是布尔值了。我们得加上这个限制，先定义类型谓词：
 
 ```prolog
 bool(t).
@@ -255,16 +255,14 @@ append t3 f2;;
 结果却看不出什么名堂。记得我们用 Hansei 库构造的是个概率模型，构造好以后还得#emph[运行]它。运行模型就能确定与这个概率模型相容的可能世界的集合：模型的模型。模型在这些世界里的输出所成的集合就是答案集。要运行模型，得到答案以及它们的权重，Hansei 提供了好几种办法。我们用迭代加深：
 
 ```ocaml
-val reify_part :
-  int option -> (unit -> 'a) -> (Ptypes.prob * 'a) list
+val reify_part : int option -> (unit -> 'a) -> (Ptypes.prob * 'a) list
 ```
 
 第一个参数是搜索深度的上界（`None` 表示无穷大）。
 
 ```ocaml
 reify_part None (fun () -> list_of_blist (append t3 f2));;
-    - : (Ptypes.prob * bool list) list =
-      [(1., [true; true; true; false; false])]
+    - : (Ptypes.prob * bool list) list = [(1., [true; true; true; false; false])]
 ```
 
 运行第一个 append 模型，得到的结果和权重都与预期相符。照前面 Prolog 代码的次序，接下来要把一个表和一个未定的表拼起来。
@@ -274,9 +272,7 @@ reify_part None (fun () -> list_of_blist (append t3 f2));;
 ```ocaml
 let a_boolean () = letlazy (fun () -> flip 0.5);;
     val a_boolean : unit -> unit -> bool = <fun>
-let rec a_blist () =
-  letlazy (fun () ->
-    dist [(0.5, Nil); (0.5, Cons(flip 0.5, a_blist ()))]);;
+let rec a_blist () = letlazy (fun () -> dist [(0.5, Nil); (0.5, Cons(flip 0.5, a_blist ()))]);;
     val a_blist : unit -> blist = <fun>
 ```
 
@@ -352,8 +348,7 @@ reify_part None (fun() ->
  if not (bl_compare r t3f2) then fail ();
  list_of_blist x);;
 
-    - : (Ptypes.prob * bool list) list =
-      [(0.0078125, [true; false; false])]
+    - : (Ptypes.prob * bool list) list = [(0.0078125, [true; false; false])]
 ```
 
 搜索上界是 `None`，所以返回的这唯一一个结果是穷举整个搜索空间得来的。搜索空间确实是无穷的，但仍能高效地探索它，因为大多数可能世界都与断言不相容，可以整批排除，根本用不着生成它们。譬如，拿一个未定的表和空表比较，`bl_compare` 只须做一次选择就能返回结果。要知道一个表是不是空的，看一看有没有第一个 `Cons` 单元就行了。不必知道表里还可能有多少个元素。一般说来，若两个表不相等，查看它们有限长的前缀就能断定这一点。再者，只要 `bl_compare` 的一个参数长度固定（我们的例子就是这样，`t3f2` 是有 5 个元素的表），做有限次选择，比较就结束了。`bl_compare` 能处理只确定了一部分的表，这就把它和合一联系了起来：把 `[X|Y]` 和空表合一，不必实例化 `X` 或 `Y` 就会失败，实际上是一下子拿无穷多个具体的表做了比较。
@@ -407,8 +402,7 @@ E = f ;
 let last bl =
  let x = a_blist () in
  let e = a_boolean () in
- if not (bl_compare (append x (cons (e ()) nil)) bl)
- then fail ();
+ if not (bl_compare (append x (cons (e ()) nil)) bl) then fail ();
  e;;
     val last : blist -> unit -> bool = <fun>
 
@@ -425,8 +419,7 @@ reify_part None (fun () ->
  if not (bl_compare x t3f2) then fail ();
  if not (bl_compare x y) then fail ();
  list_of_blist y);;
-    - : (Ptypes.prob * bool list) list =
-      [(2.384185791015625e-07, [true; true; true; false; false])]
+    - : (Ptypes.prob * bool list) list = [(2.384185791015625e-07, [true; true; true; false; false])]
 ```
 
 把代码稍微改动一下，先做 `(bl_compare x y)`，虽说结果一样，却得限制搜索深度才行。搜索空间再也没法高效地枚举了。能不能自动调整各个比较语句的次序，改进搜索呢？另一个开放问题是“出现检查”（occurs check）。Hansei 没有出现检查，因此又得限制搜索空间。这两个问题都不致命。按深度或按剩余的概率质量（实际上也就是有解却漏掉解的概率）限制搜索，总是办得到的，甚至是很自然的做法。不过，在没有变量的情形下，出现检查以及两个未绑定变量的合一，有没有明确的对应物呢？这个问题仍值得探究。
@@ -467,9 +460,7 @@ reify_part None (fun () ->
 
 ```ocaml
 open ProbM;;
-let powerset lst =
-  List.fold_left
-    (fun acc e -> if flip 0.5 then e::acc else acc) [] lst;;
+let powerset lst = List.fold_left (fun acc e -> if flip 0.5 then e::acc else acc) [] lst;;
     val powerset : 'a list -> 'a list = <fun>
 ```
 
@@ -513,8 +504,7 @@ let schedule_model () =
 我们来确定第 `d` 天要做的事的集合。这个集合是从所有可能的活动中随机选出来的。不过，再问一次第 `d` 天选了哪些活动，应该得到同样的答案。这样，`actions d` 就起了逻辑变量的作用：它的值起初未定，一经确定就不再变。我们用 Hansei 的 `memo` 设施来定义这样的记忆化随机函数。
 
 ```ocaml
-let actions =
-  memo (fun d -> powerset  [Shop; Walk; Barber; Supermarket]) in
+let actions = memo (fun d -> powerset  [Shop; Walk; Barber; Supermarket]) in
 ```
 
 命题 `action_on a d` 说的是第 `d` 天我做 `a` 这件事。命题 `only_on a d` 断言我#emph[只]在第 `d` 天做 `a` 这件事（别的日子都不做）：
@@ -537,7 +527,8 @@ let d = uniform ndays in
 let _ = mustbe (only_on  Supermarket d) in
 
 (* 去超市的那天要买东西。
-   也就是说，有一天我既做 Shop 又做 Supermarket 这两件事。 *)
+   也就是说，有一天我既做 Shop 又做 Supermarket 这两件事
+*)
 let d = uniform ndays in
 let _ = mustbe (action_on Supermarket d && action_on Shop d) in
 
@@ -546,8 +537,7 @@ let _ = mustbe (action_on Walk d && action_on Barber d) in
 
 (* 散步的前一天要去超市。 *)
 let d = uniform ndays in
-let _ = mustbe (action_on Walk d && d > 0 &&
-                action_on Supermarket (d-1)) in
+let _ = mustbe (action_on Walk d && d > 0 && action_on Supermarket (d-1)) in
 
 (* 星期二要散步。 *)
 let _ = mustbe (action_on Walk 1) in
@@ -565,8 +555,7 @@ Array.init ndays actions;;
 ```ocaml
 exact_reify schedule_model;;
     - : action list array Ptypes.pV =
-    [(1.11632658893461385e-07,
-      Ptypes.V [|[Supermarket; Shop]; [Barber; Walk]; []| ])]
+    [(1.11632658893461385e-07,  Ptypes.V [|[Supermarket; Shop]; [Barber; Walk]; []| ])]
 ```
 
 满足约束的日程只有一个：星期一去超市、买东西，星期二散步、理发。Hansei 还算出了解的“概率”，由此可估计搜索空间的大小。模型里的每一套选择对应一个可能世界。许多可能世界与所列的约束和事实不相容，因而被排除了。所报告的 `1.11632658893461385e-07` 就是余下的可能世界的权重，这些世界满足全部约束。由于我们做的选择全都是均匀的，这个权重意味着，在 `1/1.11632658893461385e-07` = 8957952 个世界中才有这么一个世界。世界可以整批排除，所以 Hansei 用不着把它们全都生成出来。只要一个世界里有一个事实与证据相抵触，其余的事实就不必知道了，也就是说，不必再为它们做选择了。
@@ -582,7 +571,7 @@ exact_reify schedule_model;;
 
 == 斑马谜题
 
-解逻辑谜题是逻辑程序设计最好的（照批评者的说法是唯一的）应用。“斑马”是一道典型的、古老而著名的逻辑谜题，有人说出自 Einstein 之手，也有人说出自 Lewis Carroll 之手。斑马又是一个调度问题，要找出一个满足给定约束的安排，其中尤其有个“各不相同”的约束。在普通的逻辑程序设计中，`all_different` 说起来麻烦，求值起来又费事。约束逻辑程序设计系统（或子系统，如 SICStus）通常依赖外部的约束求解器，在那里，“各不相同”是内建的。就算没有“各不相同”这一条，这道谜题也很难解。照朴素的办法生成再检验，实在太慢，得动点脑筋才行。
+解逻辑谜题是逻辑程序设计最好的（照批评者的说法是唯一的）应用。“斑马”是一道典型的、古老而著名的逻辑谜题，有人说出自 Einstein 之手，也有人说出自 Lewis Carroll 之手。斑马谜题也是一个日程安排问题，要找出一个满足给定约束的安排，其中尤其有个“各不相同”的约束。在普通的逻辑程序设计中，`all_different` 说起来麻烦，求值起来又费事。约束逻辑程序设计系统（或子系统，如 SICStus）通常依赖外部的约束求解器，在那里，“各不相同”是内建的。就算没有“各不相同”这一条，这道谜题也很难解。照朴素的办法生成再检验，实在太慢，得动点脑筋才行。
 
 用 Hansei 表述这个问题，写法直截了当，也是声明式的：就用朴素的生成再检验。这正是我们的用意，看看既不在问题的提法上动脑筋，又不精心调校，Hansei 应付得怎样。Hansei 应付得相当好。谜题中确定性的部分，用一门有数据结构和模式匹配的函数式语言（Hansei 的宿主语言 OCaml）表达起来比用 Prolog 自然，这帮了忙。我们只在用得着非确定性的时候才用它。还有一点也帮了大忙：“各不相同”这一约束，或者说，从所有排列中采样，原来可以在 Hansei 里高效地、惰性地实现。
 
@@ -602,7 +591,7 @@ Hansei 已经确定这道谜题只有一个解，权重为 `5e-12`。搜索空�
 
 == “可逆的”语法分析器组合子
 
-语法分析是逻辑程序设计的一项老应用，也是当初发明 Prolog 的动机。用 Prolog 写的文法，把字符串和它们的分析结果联系起来。它既能生成又能识别。给定一个字符串，可以求出它的各种分析；倒过来，也可以找出文法生成的所有字符串，或是具有某一特定分析结果的字符串。这些在 Hansei 里全都办得到。再者，Hansei 还让我们用普通的函数应用和复合，把原始分析器组合成文法，充分享受现代函数式语言的高阶函数、类型等好处。
+语法分析是逻辑程序设计的一项老应用，也是当初发明 Prolog 的动机。用 Prolog 写的文法，把字符串和它们的分析结果联系起来。它既能生成又能识别。给定一个字符串，可以求出它的各种分析；倒过来，也可以找出文法生成的所有字符串，或是具有某一特定分析结果的字符串。这些在 Hansei 里全都办得到。再者，Hansei 还让我们用普通的函数应用和复合，把基本分析器组合成文法，充分享受现代函数式语言的高阶函数、类型等好处。
 
 Hansei 的语法分析器组合子库看起来很像著名的 Parsec，它的灵感正是来自 Parsec。诚然，Parsec 所需要的那种非确定性，在许多语言里都很容易模拟，Parsec 流传这么广，道理就在这里。然而 Hansei 还带来了一点新东西：Parsec 分析器不但能正着运行，分析给定的流，实际上还能倒着运行，生成流。
 
@@ -615,7 +604,7 @@ and stream = unit -> stream_v
 type 'a parser = stream -> 'a * stream
 ```
 
-有两个原始分析器。一个是 `pure`，
+有两个基本分析器。一个是 `pure`，
 
 ```ocaml
 let pure : 'a -> 'a parser = fun x st -> (x,st)
@@ -633,8 +622,7 @@ let p_sat : (char -> bool) -> char parser = fun pred st ->
 它检查流的当前元素是否满足给定的谓词，不满足就用 Hansei 的 `fail` 报告失败。其余分析器都用上面这两个写成，譬如分析单个字符的分析器：
 
 ```ocaml
-let p_char : char -> char parser =
-  fun c -> p_sat (fun x -> x = c)
+let p_char : char -> char parser = fun c -> p_sat (fun x -> x = c)
 ```
 
 组合子把分析器及其语义动作组合起来，表达文法的规则：
@@ -652,8 +640,7 @@ val many    : 'a parser -> 'a list parser
 譬如，`(<*>)` 把两个分析器按先后次序组合起来。`(<$>)`、`( *> )`、`( <* )` 是语义动作有所不同的变种，看看类型就知道它们做什么。文法里可供选择的几条规则用选择组合子来表达：
 
 ```ocaml
-let (<|>) : 'a parser -> 'a parser -> 'a parser =
- fun p1 p2 st ->
+let (<|>) : 'a parser -> 'a parser -> 'a parser = fun p1 p2 st ->
   uniformly [|p1;p2| ] st
 let alt : 'a parser array -> 'a parser = fun pa st ->
   uniformly pa st
@@ -687,8 +674,7 @@ let run_fwd : 'a parser -> string -> 'a Ptypes.pV = fun p s ->
 更有意思的是，这同一个分析器实际上可以倒着运行，告诉我们它能分析哪些字符串，一个不漏。
 
 ```ocaml
-let run_bwd : int option -> 'a parser -> (unit -> stream) ->
-              ('a * string) Ptypes.pV
+let run_bwd : int option -> 'a parser -> (unit -> stream) -> ('a * string) Ptypes.pV
     = fun n p stm -> Inference.explore n (reify0 (fun () ->
         let st = stm () in
         let (v,st') = p st in
@@ -745,22 +731,16 @@ let stream_over : char array -> stream = fun ca ->
 源代码里还给了另一个可逆语法分析的例子：分析一个算术表达式并计算它的值。这文法看起来和几乎每本编译器构造的书上给出的一样：
 
 ```ocaml
-let digit =
-  (fun c -> Char.code c - Char.code '0')
-  <$> p_sat (fun x -> x >= '0' && x <= '9')
+let digit = (fun c -> Char.code c - Char.code '0') <$> p_sat (fun x -> x >= '0' && x <= '9')
 
-let num =
-  (List.fold_left (fun acc d -> d + acc * 10) 0)
-  <$> many1 digit
+let num = (List.fold_left (fun acc d -> d + acc * 10) 0) <$> many1 digit
 
 let rec expression st =
-  ( ((fun t1 op t2 -> op t1 t2)
-     <$> term <*> plus_minus <*> expression)
+  ( ((fun t1 op t2 -> op t1 t2) <$> term <*> plus_minus <*> expression)
     <|> term
   ) st
 and term st =
-  ( ((fun t1 op t2 -> op t1 t2)
-     <$> factor <*> prod_div <*> term)
+  ( ((fun t1 op t2 -> op t1 t2) <$> factor <*> prod_div <*> term)
     <|> factor
   ) st
 and factor st =
@@ -782,14 +762,14 @@ and factor st =
 #link("https://okmij.org/ftp/kakuritu/parsec.ml")[`parsec.ml`]（16K） \
 用 Hansei 写成的组合子库，以及按两个样例文法（回文和整数表达式）做解析和反解析的代码
 
-上文“惰性地猜！让程序猜，而且要猜得好” \
+前面“惰性地猜！让程序猜，而且要猜得好”一节 \
 这个语法分析器组合子库是报告的主要例子，报告里有详细的讨论。
 
-下文“最长匹配、承诺选择与嵌套推断”
+后文“最长匹配、承诺选择与嵌套推断”一节
 
 == 最长匹配、承诺选择与嵌套推断
 
-Kleene 星号是正则表达式固有的操作符，在 EBNF 和其他文法形式系统中也很常用。同样常见的还有加在 Kleene 星号上的所谓“最长匹配”（maximal munch）限制，强求在所有可能的匹配中取最长的那一个。我们先回想一下最长匹配为什么这样流行，再来说明它给既要正着运行又要倒着运行的分析器出了多大的难题。正着运行是按文法分析给定的流，倒着运行则是生成文法的语言，即它所识别的一切流。最长匹配截去了那些匹配较短的选择，减少了非确定性，因而使正着运行快了起来。坏处在于，倒着运行分析器时，截去了选择就意味着漏掉了解，生成的语言就（很）不完全。Hansei 消除了这个坏处。用 Hansei 语法分析器组合子库构造的分析器支持最长匹配，#emph[又]能实际倒着运行，一个不漏地生成整个语言。说来奇怪，所需要的特性，特别是嵌套推断，Hansei 原来就已经有了。
+Kleene 星号是正则表达式固有的操作符，在 EBNF 和其他文法形式系统中也很常用。同样常见的还有加在 Kleene 星号上的所谓“最长匹配”（maximal munch）限制，强求在所有可能的匹配中取最长的那一个。我们先回想一下最长匹配为什么这样流行，再来说明它给既要正着运行又要倒着运行的分析器出了多大的难题。正着运行是按文法分析给定的流，倒着运行则是生成文法的语言，即它所识别的一切流。最长匹配截去了那些匹配较短的选择，减少了非确定性，因而使正着运行快了起来。坏处在于，倒着运行分析器时，截去了选择就意味着漏掉了解，生成的语言就（很）不完全。Hansei 消除了这个坏处。用 Hansei 语法分析器组合子库构造的分析器支持最长匹配，#emph[又]能实际倒着运行，一个不漏地生成整个语言。出人意料的是，所需要的特性，特别是嵌套推断，Hansei 原来就已经有了。
 
 什么是最长匹配？它怎么会寻常到连提都很少有人提的地步？程序设计语言的规格说明里，老一套的写法是把标识符的语法定义为一个字母后跟一串字母和数字。写成扩展 BNF，就是
 
@@ -800,8 +780,7 @@ identifier ::= letter letter_or_digit*
 其中 `*`，也就是 Kleene 星号，表示 `letter_or_digit` 重复零次或多次。因此，在程序片段 `var1 + var2` 里，`var1` 和 `var2` 是标识符。为什么不是 `v`、`va` 和 `var` 呢？按上面的文法，标识符的每个非空前缀也都是标识符。为了既避免这样的结论，又不必把文法弄复杂，我们默认采用最长匹配规则：`letter_or_digit*` 表示由字母和数字组成的#emph[最长的序列]。没有最长匹配，我们就得写成
 
 ```text
-identifier ::= letter letter_or_digit*
-               [look-ahead: not letter_or_digit]
+identifier ::= letter letter_or_digit* [look-ahead: not letter_or_digit]
 ```
 
 这样写不但别扭，得有向前看的记法，而且效率低得多。若 `*` 仅仅表示出现零次或多次，那么输入为 `"var1 "` 时，`letter_or_digit*` 将匹配空串、`"a"`、`"ar"` 和 `"ar1"`。只有最后一个匹配才能把标识符分析成功，认出 `var1`。最长匹配把无关的选择截掉了。它实在太好用了，描述文法时很少有人把它明说出来。
@@ -842,8 +821,7 @@ S = [a, a, a, a] ; ...
 要实现最长匹配，`many` 就应该一直调用传进来的分析器，直到它不再成功为止。我们得有个办法知道分析器是成是败。为了按目标的成败分支，Prolog 提供了软截断（soft-cut）。回想一下，若 `P` 至少成功一次，软截断 `P *-> Q; R` 就等价于合取 `P, Q`。这时软截断便#emph[认定]这个选择，彻底丢弃 `R`。只有 `P` 一上来就失败了，才会对 `R` 求值。有了软截断，我们可以写出采用最长匹配的 `many`：
 
 ```prolog
-many(P,S,Rest) :-
-  call(P,S,Srem) *-> many(P,Srem,Rest) ; S = Rest.
+many(P,S,Rest) :- call(P,S,Srem) *-> many(P,Srem,Rest) ; S = Rest.
 ```
 
 这回#emph[只有]在分析器 `P` 失败时才会识别空串（即 `S = Rest`）。在样例输入中识别 `a*`，
@@ -873,7 +851,7 @@ Hansei 的语法分析器组合子库也提供 `many`。和 Prolog 里的那个�
   [1], [`many (p_char 'a')`], [`aaaa`], [唯一],
   [2], [`many (p_char 'a') <*> p_char 'b'`], [`b`], [唯一],
   [3], [`many (p_char 'a') <* p_char 'a'`], [`aaa`], [分析失败],
-  [4], [`many (p_char 'a') <*> many (p_char 'a')`], [`aaa`], [唯一],
+  [4], [`many (p_char 'a') <*> many (p_char 'a')`#footnote[译注　原文此处多了一个右括号，已删去。]], [`aaa`], [唯一],
   [5], [`many ((p_char 'a') <|> (p_char 'b'))`], [`ababb`], [唯一],
   [6], [`many ((many1 (p_char 'a')) <|> (many1 (p_char 'b')))`], [`aaabab`], [唯一],
   [7], [`many ((p_char 'a' <* p_char 'a') <|> p_char 'a') <* p_char 'a'`], [`aaa`], [分析失败],
@@ -912,8 +890,7 @@ val reflect : 'a pV -> 'a
 ```ocaml
 val first_success : 'a pV -> 'a pV
 
-let soft_cut :
-  (unit -> 'a) -> ('a -> 'w) -> (unit -> 'w) -> 'w =
+let soft_cut : (unit -> 'a) -> ('a -> 'w) -> (unit -> 'w) -> 'w =
   fun p q r ->
     match first_success (reify0 p) with
     | [] -> r ()
@@ -961,7 +938,7 @@ let x = letlazy s2 in reify0(fun () -> model x)
 #link("https://okmij.org/ftp/kakuritu/parsec.ml")[`parsec.ml`]（16K） \
 组合子库的 Hansei 代码。代码中有几个 `many` 的单元测试。此外，算术表达式文法也靠 `many` 来分析整数字面量。
 
-上文“‘可逆的’语法分析器组合子”
+前面“‘可逆的’语法分析器组合子”一节
 
-#link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT - backtracking monad transformer with fair operations and pruning] \
+#link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT - backtracking monad transformer with fair operations and pruning]（已收入本文集的《Haskell 等语言中的单子》） \
 对承诺选择有详尽的讨论。

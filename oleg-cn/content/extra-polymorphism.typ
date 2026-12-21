@@ -124,7 +124,7 @@ Daniel Fridlender and Mia Indrika: Do We Need Dependent Types? J. Functional Pro
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[Interpreting types as abstract values] \
+#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[Interpreting types as abstract values]（已收入本文集的《把类型解释为抽象值：Hindley–Milner 类型推断教程》） \
 这份讲义的第二部分阐述了参数多态与“内联”之间的深刻关系。
 
 #link("https://okmij.org/ftp/meta-programming/calculi.html#staged-poly-gen")[Generating Code with Polymorphic let: A Ballad of Value Restriction, Copying and Sharing] \

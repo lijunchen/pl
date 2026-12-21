@@ -51,7 +51,7 @@ let addv = fun n vout v1 v2 ->
        vout.(i) <- v1.(i) + v2.(i) done
 ```
 
-不难想象它所对应的 C 代码。假如我们能实现这种对应关系，那么，生成 OCaml 也就等于能生成 C 了。Offshoring 正是实现这种对应关系的库。于是，
+不难想象它所对应的 C 代码。假如我们能实现这种对应关系，那么，生成 OCaml 也就等于能生成 C 了。外包正是实现这种对应关系的库。于是，
 
 + 如果我们能生成宿主语言的代码，而且有一些正确性保证，
 + 如果我们能把生成的宿主语言代码翻译成 C，又保留这些保证，
@@ -65,22 +65,18 @@ let addv = fun n vout v1 v2 ->
 贯穿全文的例子就是前面向量相加的代码 `addv`。外包的输入是 MetaOCaml 生成的代码：所谓闭代码值。在我们的例子中，得到这种值最简单的办法是把 `addv` 的代码放在 MetaOCaml 的括号里：
 
 ```ocaml
-let addv_staged =
-  .<fun n vout v1 v2 ->
-      for i=0 to n-1 do vout.(i) <- v1.(i) + v2.(i) done>.
+let addv_staged = 
+  .<fun n vout v1 v2 -> for i=0 to n-1 do vout.(i) <- v1.(i) + v2.(i) done>.
 ```
 
 代码值可以打印出来：
 
 ```ocaml
-val addv_staged :
-    (int -> int array -> int array -> int array -> unit) code =
-.<
+val addv_staged : (int -> int array -> int array -> int array -> unit) code = .<
   fun n_1 vout_2 v1_3 v2_4 ->
           for i_5 = 0 to n_1 - 1 do
             Stdlib.Array.set vout_2 i_5
-              ((Stdlib.Array.get v1_3 i_5)
-               + (Stdlib.Array.get v2_4 i_5))
+              ((Stdlib.Array.get v1_3 i_5) + (Stdlib.Array.get v2_4 i_5))
           done>.
 ```
 
@@ -96,8 +92,7 @@ let _ = Offshoring.(offshore (module DefaultConv) addv_staged)
 
 ```ocaml
 - : proc_t =
-([("n_1", TInt); ("vout_2", TArray1 TInt);
-  ("v1_3", TArray1 TInt); ("v2_4", TArray1 TInt)],
+([("n_1", TInt); ("vout_2", TArray1 TInt); ("v1_3", TArray1 TInt); ("v2_4", TArray1 TInt)],
  TUnit,
  Block (<abstr>,
   For
@@ -158,33 +153,25 @@ let addvg_staged_full =
 
 ```ocaml
 let addvg_staged n =
-  .<fun vout v1 v2 ->
-    .~(iota n
-       |> List.map (fun i -> .<vout.(i) <- v1.(i) + v2.(i)>.)
-       |> seq)>.
+  .<fun vout v1 v2 -> 
+    .~(iota n |> List.map (fun i -> .<vout.(i) <- v1.(i) + v2.(i)>.) |> seq)>.
 
-(* val addvg_staged :
-    int -> (int array -> int array -> int array -> unit) code *)
+(* val addvg_staged : int -> (int array -> int array -> int array -> unit) code *)
 ```
 
 其中 `seq : unit code list -> unit code` 把一列代码连成一段。正如推断出的类型所表明的，`addvg_staged` 取一个整数，产生一个接受三个数组参数的函数的代码。例如，`let addvg_staged4 = addvg_staged 4` 生成
 
 ```ocaml
-val addvg_staged4 :
-    (int array -> int array -> int array -> unit) code = .<
+val addvg_staged4 : (int array -> int array -> int array -> unit) code = .<
   fun vout_11 v1_12 v2_13 ->
         Stdlib.Array.set vout_11 0
-          ((Stdlib.Array.get v1_12 0)
-           + (Stdlib.Array.get v2_13 0));
+          ((Stdlib.Array.get v1_12 0) + (Stdlib.Array.get v2_13 0));
         Stdlib.Array.set vout_11 1
-          ((Stdlib.Array.get v1_12 1)
-           + (Stdlib.Array.get v2_13 1));
+          ((Stdlib.Array.get v1_12 1) + (Stdlib.Array.get v2_13 1));
         Stdlib.Array.set vout_11 2
-          ((Stdlib.Array.get v1_12 2)
-           + (Stdlib.Array.get v2_13 2));
+          ((Stdlib.Array.get v1_12 2) + (Stdlib.Array.get v2_13 2));
         Stdlib.Array.set vout_11 3
-          ((Stdlib.Array.get v1_12 3)
-           + (Stdlib.Array.get v2_13 3))>.
+          ((Stdlib.Array.get v1_12 3) + (Stdlib.Array.get v2_13 3))>.
 ```
 
 我们又可以做试验，看看生成的代码是否具有 `addv 4` 的行为。最后，我们把它映射到 C：
@@ -207,8 +194,7 @@ void addv4(int * vout_11,int * v1_12,int * v2_13){
 可见，不展开循环时，容易给 `addv` 分阶段；要完全展开时，容易给 `addvg` 分阶段。能不能把向量相加写成这样，想不展开就不展开，想完全展开、部分展开、做标量提升等等都成，不必老是重写？例子 `addv.ml` 演示如何按教科书上清清楚楚的写法把向量相加写一遍，然后模块化地施行种种优化，重用或扩展先前做过的优化。最后，经过循环分条（strip mining）和标量提升，我们得到了颇具 OpenBLAS 风貌的 C 代码：
 
 ```c
-void addv(int n_16,double * ar_17,double * ar_18,double * ar_19)
-{
+void addv(int n_16,double * ar_17,double * ar_18,double * ar_19){
   const int t_21 = n_16 & -4;
   const int t_22 = (0 + 3) & -4;
   for (int i_33 = 0; i_33 < t_22; i_33 += 1)
@@ -238,7 +224,7 @@ void addv(int n_16,double * ar_17,double * ar_18,double * ar_19)
 这个例子的代码 \
 #link("https://okmij.org/ftp/meta-programming/tutorial/file_stub.ml")[`file_stub.ml`]（2K） \
 C 的 FILE 输入输出的一个简单子集的桩代码 \
-#link("https://okmij.org/ftp/meta-programming/tutorial/offshore_ext_gen.c")[`offshore_ext_gen.c`]（不到 1K） \
+#link("https://okmij.org/ftp/meta-programming/tutorial/offshore_ext_gen.c")[`offshore_ext_gen.c`]（\<1K） \
 测试生成的 C 代码
 
 #link("https://okmij.org/ftp/meta-programming/tutorial/addv.ml")[`addv.ml`]（15K） \
@@ -274,16 +260,15 @@ module type cde = sig
   val ( - ) : int exp -> int exp -> int exp
 
   type 'a stm                           (* 语句 *)
-  val for_ : int exp -> int exp
-    -> (int exp -> unit stm) -> unit stm
+  val for_ : int exp -> int exp -> (int exp -> unit stm) -> unit stm
 
   type 'a arr                           (* 数组（变量） *)
   val array_get : 'a arr -> int exp -> 'a exp
   val array_set : 'a arr -> int exp -> 'a exp -> unit stm
 
   type 'a proc_t                        (* 完整的函数 *)
-  val mk3arr :
-    (int exp -> int arr -> int arr -> int arr -> unit stm) ->
+  val mk3arr : 
+    (int exp -> int arr -> int arr -> int arr -> unit stm) -> 
     (int -> int array -> int array -> int array -> unit) proc_t
 end
 ```
@@ -323,23 +308,20 @@ module MOCde : (cde with type 'a proc_t = 'a code) = struct
   let array_get a i   = .< (.~a).(.~i) >.
   let array_set a i v = .< (.~a).(.~i) <- .~v >.
 
-  type 'a proc_t = 'a code                 (* 完整的函数 *)
-  let mk3arr body =
-      .<fun n vout v1 v2 ->
-          .~(body .<n>. .<vout>. .<v1>. .<v2>.)>.
+  type 'a proc_t = 'a code                       (* 完整的函数 *)
+  let mk3arr body = 
+      .<fun n vout v1 v2 -> .~(body .<n>. .<vout>. .<v1>. .<v2>.)>.
 end
 ```
 
 这实际上是一个从 DSL 到 OCaml 的编译器。例如，`let module M = ADDV(MOCde) in M.addv_dsl` 产生
 
 ```ocaml
-- : (int -> int array -> int array -> int array -> unit) code =
-.<
+- : (int -> int array -> int array -> int array -> unit) code = .<
   fun n_1 vout_2 v1_3 v2_4 ->
           for i_5 = 0 to n_1 - 1 do
             Stdlib.Array.set vout_2 i_5
-              ((Stdlib.Array.get v1_3 i_5)
-               + (Stdlib.Array.get v2_4 i_5))
+              ((Stdlib.Array.get v1_3 i_5) + (Stdlib.Array.get v2_4 i_5))
           done>.
 ```
 
@@ -357,9 +339,7 @@ module CCde  = struct
   type 'a stm = string
   let for_ lwb upb body =
     let i = gensym "i" in
-    "for(int " ^ i ^ "=" ^ lwb
-    ^ "; " ^ i ^ "<=" ^ upb
-    ^ "; " ^ i ^ "++){\n" ^
+    "for(int " ^ i ^ "=" ^ lwb ^ "; " ^ i ^ "<=" ^ upb ^ "; " ^ i ^ "++){\n" ^
     "  " ^ body i ^ "}"
 
   type 'a arr = string
@@ -402,7 +382,7 @@ for(int i_5=0; i_5<=(n_1 - 1); i_5++){
 module type cdemut = sig
   include cde
 
-  val float  : float -> float exp           (* 也以浮点数为例 *)
+  val float  : float -> float exp           (* 顺便也加上浮点数，作例子 *)
   val ( +. ) : float exp -> float exp -> float exp
 
   type 'a mut                               (* 可变变量 *)
@@ -456,12 +436,12 @@ module VSUM(C:cdemut) = struct
 end
 ```
 
-由于在 C 里定义新变量得写出类型，我们的编译器不得不做类型推断，这很直接。（为清楚起见，又略去了若干定义。）
+由于在 C 里定义新变量得写出类型，我们的编译器得做类型推断，好在这并不难。（为清楚起见，又略去了若干定义。）
 
 ```ocaml
 module CMutCde : (cdemut with type 'a proc_t = string) = struct
 
-  type 'a typ =
+  type 'a typ = 
     | TInt   : int typ
     | TFloat : float typ
     | TUnit  : unit typ
@@ -482,15 +462,13 @@ module CMutCde : (cdemut with type 'a proc_t = string) = struct
       fun (_,x) (_,y) -> (tyr, f x y)
 
   let ( + ) = trule2 TInt TInt TInt CCde.( + )
-  let ( +.) =
-    trule2 TFloat TFloat TFloat (Printf.sprintf "(%s + %s)")
+  let ( +.) = trule2 TFloat TFloat TFloat (Printf.sprintf "(%s + %s)")
 
   type 'a stm = 'a typ * 'a CCde.stm
 
   let for_ (TInt,lwb) (TInt,upb) body =
     (TUnit,
-     CCde.for_ lwb upb
-       (fun i -> let (TUnit,b) = body (TInt,i) in b))
+     CCde.for_ lwb upb (fun i -> let (TUnit,b) = body (TInt,i) in b))
 
   type 'a arr = 'a typ * 'a CCde.arr
   let array_get (ty, a) (TInt, i) = (ty, CCde.array_get a i)
@@ -499,12 +477,10 @@ module CMutCde : (cdemut with type 'a proc_t = string) = struct
   let (@.) (TUnit,s1) (t,s2) = (t,Printf.sprintf "%s\n%s" s1 s2)
 
   type 'a mut = 'a typ * string
-  let (let*) : 'a exp -> ('a mut -> 'w stm) -> 'w stm =
-   fun (t,x) body ->
+  let (let*) : 'a exp -> ('a mut -> 'w stm) -> 'w stm = fun (t,x) body ->
     let v = gensym "x" in
     let (tb,b) = body (t,v) in
-    (tb,Printf.sprintf "%s %s = %s;\n%s"
-          (string_of_typ t) v x b)
+    (tb,Printf.sprintf "%s %s = %s;\n%s" (string_of_typ t) v x b)
 
   let dref (t,v) = (t,v)
   let (:=) (_,v) (_,x) = (TUnit, Printf.sprintf "%s = %s;" v x)
@@ -528,7 +504,7 @@ return x_13;
 }
 ```
 
-还可以用 Offshoring 的 IR 来实现签名 `cdemut`（见论文），从而充分利用它的各种美化打印器，打印成 C 或别的低级语言。
+还可以用外包的 IR 来实现签名 `cdemut`（见论文），从而充分利用它的各种美化打印器，打印成 C 或别的低级语言。
 
 === 参考文献
 

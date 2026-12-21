@@ -4,45 +4,45 @@
 
 #note[原文：#link("https://okmij.org/ftp/Algorithms.html")[Algorithms and Data Structures]，作者最后更新于 2024 年 9 月 5 日。]
 
-- #link("https://okmij.org/ftp/continuations/zipper.html")[通用 zipper 及其应用]
-- #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT]——带公平操作和剪枝的回溯单子变换器。LogicT 的代码中有传教士与食人族问题的解法，还有用极小极大搜索和启发式方法下井字棋的程序。
+- #link("https://okmij.org/ftp/continuations/zipper.html")[通用 zipper 及其应用]（已收入本文集的《通用 zipper：遍历的上下文》）
+- #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT]（已收入本文集的《Haskell 等语言中的单子》）——带公平操作和剪枝的回溯单子变换器。LogicT 的代码中有传教士与食人族问题的解法，还有用极小极大搜索和启发式方法下井字棋的程序。
 - #link("https://okmij.org/ftp/tagless-final/cookbook.html#ski")[从 lambda 到 SKI：第一个组合式的翻译]
-- #link("https://okmij.org/ftp/Haskell/polyvariadic.html#fast-forth")[终于有了真正能用的后缀语言嵌入]
-- #link("https://okmij.org/ftp/continuations/PPYield/index.html#pp")[增量的、线性的美化打印]
-- #link("https://okmij.org/ftp/Algorithms/secure-count.html")[安全计数]：数出一个子集有多少个成员，而不泄露他们的身份
-- #link("https://okmij.org/ftp/Computation/lambda-calc.html")[把 lambda 项的正规序求值看作自底向上的语法分析]
-- #link("https://okmij.org/ftp/Haskell/misc.html#perfect-shuffle")[可证明完美的随机洗牌]及其纯函数式实现
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#iterated-zipping")[反复做 zip 的谜题]
+- #link("https://okmij.org/ftp/Haskell/polyvariadic.html#fast-forth")[终于有了真正能用的后缀语言嵌入]（已收入本文集的《多变元函数与关键字参数：对上下文的类型做模式匹配》）
+- #link("https://okmij.org/ftp/continuations/PPYield/index.html#pp")[增量的、线性的美化打印]（已收入本文集的《简单生成器：惰性求值的替代方案》）
+- #link("https://okmij.org/ftp/Algorithms/secure-count.html")[安全计数]（已收入本文集的《安全计数与投票》）：数出一个子集有多少个成员，而不泄露他们的身份
+- #link("https://okmij.org/ftp/Computation/lambda-calc.html")[把 lambda 项的正规序求值看作自底向上的语法分析]（已收入本文集的《Lambda 演算与 lambda 演算器》）
+- #link("https://okmij.org/ftp/Haskell/misc.html#perfect-shuffle")[可证明完美的随机洗牌]（已收入本文集的《可证明完美的随机洗牌及其纯函数式实现》）及其纯函数式实现
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#iterated-zipping")[反复做 zip 的谜题]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#tree-annot")[事后给树加注]
-- #link("https://okmij.org/ftp/Algorithms/BFN.html")[广度优先标号]
-- #link("https://okmij.org/ftp/Algorithms.html#Eratosthenes-sieve")[埃拉托色尼筛法及其他数筛]
-- #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#cdr-fstream")[怎样取函数式流的 `tail`]
-- #link("https://okmij.org/ftp/Algorithms.html#dyn-epistemology")[动态认知逻辑谜题]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]
+- #link("https://okmij.org/ftp/Algorithms/BFN.html")[广度优先标号]（已收入本文集）
+- 埃拉托色尼筛法及其他数筛
+- #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#cdr-fstream")[怎样取函数式流的 `tail`]（已收入本文集的《超越 Church 编码：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构》）
+- 动态认知逻辑谜题
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html")[并行地做 fold]
-- #link("https://okmij.org/ftp/Algorithms.html#page-layout-dp")[用动态规划使文本两端对齐得最好]
-- #link("https://okmij.org/ftp/Algorithms.html#subsets-n")[推导计算所有大小为 N 的子集的快速函数]
-- #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样把两个 fold 做 zip]：以 fold 表示表的一套完整的库
-- #link("https://okmij.org/ftp/Algorithms.html#mr-s-p")[表示关于知识的知识：“S 先生与 P 先生”谜题]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[左 fold 与右 fold：理论与实践]
+- 用动态规划使文本两端对齐得最好
+- 推导计算所有大小为 N 的子集的快速函数
+- #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样把两个 fold 做 zip]（已收入本文集的《流与增量处理》）：以 fold 表示表的一套完整的库
+- 表示关于知识的知识：“S 先生与 P 先生”谜题
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[左 fold 与右 fold：理论与实践]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用应用序的项重写系统生成高效的中值滤波器]
-- #link("https://okmij.org/ftp/Scheme/xml.html#Papers")[累积式的树遍历，一种更好的树 fold]，及其在 XML 解析中的应用
-- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]
+- #link("https://okmij.org/ftp/Scheme/xml.html#Papers")[累积式的树遍历，一种更好的树 fold]（已收入本文集的《XML 与 Scheme》），及其在 XML 解析中的应用
+- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]（已收入本文集）
 - #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[递归枚举二进制算术关系]——从加法到对数——把它们表为合取与析取
 - #link("https://okmij.org/ftp/Algorithms/circle-segments-intersect-p.html")[判定两个弓形是否相交]，或判定地球表面上两个经纬度矩形是否相交，附正确性证明
 - #link("https://okmij.org/ftp/Communications.html#cpp.advio")[算术压缩]
 - #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[探求最好的汇集遍历接口]：从枚举器到游标
-- #link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[谈树中的父指针]
-- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#tree-outline")[打印剪枝后的树的大纲]
-- #link("https://okmij.org/ftp/Algorithms.html#cross-product")[序列的笛卡儿积]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#FTCQueue")[出奇简单的快速类型对齐队列]
+- #link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[谈树中的父指针]（已收入本文集的《XML 与 Scheme》）
+- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#tree-outline")[打印剪枝后的树的大纲]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
+- 序列的笛卡儿积
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#FTCQueue")[出奇简单的快速类型对齐队列]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[证明优先队列的一种实现的复杂度]
-- #link("https://okmij.org/ftp/Scheme/index.html#treaps")[树堆]：一种基于随机化搜索树的有序字典数据结构
-- #link("https://okmij.org/ftp/Algorithms.html#random-tree-node")[一趟选出树中一个随机节点：从证明到代码]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#pure-cyclic-list")[纯函数式、无变更、高效的双向链表]
-- 带环图的纯函数式变换：#link("https://okmij.org/ftp/Scheme/misc.html#lazy-flattener")[病毒式展平]与#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#ccard-transform")[信用卡变换]
-- #link("https://okmij.org/ftp/cpp-digest/index.html#sched")[国际象棋比赛的赛程安排]
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#random-term")[生成有趣的 lambda 项]
+- #link("https://okmij.org/ftp/Scheme/index.html#treaps")[树堆]（已收入本文集的《Scheme 杂集》）：一种基于随机化搜索树的有序字典数据结构
+- 一趟选出树中一个随机节点：从证明到代码
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#pure-cyclic-list")[纯函数式、无变更、高效的双向链表]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- 带环图的纯函数式变换：#link("https://okmij.org/ftp/Scheme/misc.html#lazy-flattener")[病毒式展平]与#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#ccard-transform")[信用卡变换]（已收入本文集的《带环图的纯函数式变换与信用卡变换》）
+- #link("https://okmij.org/ftp/cpp-digest/index.html#sched")[国际象棋比赛的赛程安排]（已收入本文集的《C++ 帖子选集》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#random-term")[生成有趣的 lambda 项]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 
 == 表示关于知识的知识：“S 先生与 P 先生”谜题
 
@@ -78,7 +78,7 @@ Hans P. van Ditmarsch, Ji Ruan and Rineke Verbrugge: Sum and Product in Dynamic 
 Journal of Logic and Computation, 2008, v18, N4, pp. 563--588. \
 论文详尽地讨论了这道谜题的来历、怎样在模态的“公开宣告逻辑”中给它建模，以及怎样用认知逻辑模型检查器求解。
 
-#link("https://okmij.org/ftp/Algorithms.html#dyn-epistemology")[Dynamic epistemic logic puzzles]
+后文“动态认知逻辑谜题”一节
 
 == 动态认知逻辑谜题
 
@@ -111,13 +111,13 @@ Journal of Logic and Computation, 2008, v18, N4, pp. 563--588. \
 H.P. van Ditmarsch, W. van der Hoek, and B.P. Kooi: Dynamic Epistemic Logic and Knowledge Puzzles \
 Proc. 15th International Conference on Conceptual Structures (ICCS). LNCS 4604, pp. 45--58, Springer, 2007.
 
-#link("https://okmij.org/ftp/Algorithms.html#mr-s-p")[Representing knowledge about knowledge: “Mr.S and Mr.P” puzzle]
+前面“表示关于知识的知识：‘S 先生与 P 先生’谜题”一节
 
 == 一趟选出树中一个随机节点：从证明到代码
 
 我们给出一个过程，从一棵树中随机选出一个节点，每个节点被选中的概率都一样。我们只遍历一遍树，事先也不知道树中有多少个节点。这个可证明正确的算法是蓄水池抽样的一个实例。
 
-过程用 R5RS Scheme 的纯函数式子集写成，附有正确性证明。得强调一下，证明是和实现一起做出来的。按我们的经验，琢磨该怎样证明，再把证明写下来，对设计算法和写代码着实大有帮助。证明一写完，代码立刻就有了。头一试就行。
+过程用 R5RS Scheme 的纯函数式子集写成，附有正确性证明。得强调一下，证明不是写完代码以后补上的，而是和实现一起做出来的。按我们的经验，琢磨该怎样证明，再把证明写下来，对设计算法和写代码着实大有帮助。证明一写完，代码立刻就有了，而且一次就跑通了。
 
 === 版本
 
@@ -178,7 +178,7 @@ David Eppstein（livejournal.com 用户 11011110）指出，本题是凹的一�
       sieve (p:x) = p : sieve [ n | n <- x, n `mod` p > 0 ]
 ```
 
-就不是埃拉托色尼筛法。首先，它用到了除法（或者说，`mod`）。埃拉托色尼筛法特意避开了除法和乘法，这两种运算在古时候都颇不容易做。更要紧的是，正如 Melissa O'Neill 在下文解释的，上面这段代码要把#emph[每一个]数都拿来试试，看此前找出的各个素数能不能整除它。真正的埃拉托色尼筛法只碰合数。素数是“剩下来”的，既没拿来作除法，也没拿来作数值比较。
+就不是埃拉托色尼筛法。首先，它用到了除法（或者说，`mod`）。埃拉托色尼筛法特意避开了除法和乘法，这两种运算在古时候都颇不容易做。更要紧的是，正如 Melissa O'Neill 在下文解释的，上面这段代码要把#emph[每一个]数都拿来试试，看此前找出的各个素数能不能整除它。真正的埃拉托色尼筛法只碰合数。素数是“剩下来”的，从来不用除法或数值比较去检验它们。
 
 下面给出真正的埃拉托色尼筛法的几个实现，用的是 Scheme、Scheme 宏和 Haskell。通常讲这个算法，是说怎样做记号，怎样划掉记号，自然叫人想到用可变数组作命令式的实现。Scheme 代码就这么做，还用上了 George Kangas 好心告诉我们的两项重要优化。
 
@@ -202,14 +202,14 @@ Eratosthenes sieve and its optimal implementation \
 纯函数式的、极简的埃拉托色尼筛法和幸运数筛法的文学程序设计风格的 Haskell98 源代码。 \
 代码最初见于 2007 年 2 月 12 日星期一 18:37:46 -0800（PST）贴在 Haskell-Cafe 邮件列表上的文章 Even better Eratosthenes sieve and lucky numbers。
 
-#link("https://okmij.org/ftp/Scheme/macros.html#syntax-rule-stress-test")[A stress test of the syntax-rule macro-expander] \
+#link("https://okmij.org/ftp/Scheme/macros.html#syntax-rule-stress-test")[A stress test of the syntax-rule macro-expander]（已收入本文集的《Scheme 中的低层和高层宏程序设计》） \
 把埃拉托色尼筛法写成一个 syntax-rule 宏，在宏展开时判定 Church–Peano 数是不是素数。
 
 Lucky numbers: another number sieve \
 #link("http://mathworld.wolfram.com/LuckyNumber.html") \
 #link("http://www.research.att.com/~njas/sequences/A000959")
 
-#link("https://okmij.org/ftp/Computation/relatively-prime-prob.html")[Random Relative Primes]
+#link("https://okmij.org/ftp/Computation/relatively-prime-prob.html")[Random Relative Primes]（已收入本文集的《随机选取的整数互素的概率》）
 
 == 序列的笛卡儿积
 

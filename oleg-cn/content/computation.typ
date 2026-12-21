@@ -4,57 +4,57 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/")[Programming and Computation]，作者最后更新于 2023 年 10 月 5 日。]
 
-- #link("https://okmij.org/ftp/Computation/types.html")[#strong[类型]]
-- #link("https://okmij.org/ftp/meta-programming/")[#strong[元程序设计]]
-- #link("https://okmij.org/ftp/Computation/lambda-calc.html")[#strong[lambda 演算]]
-- #link("https://okmij.org/ftp/Computation/monads.html")[#strong[Haskell 和其他语言中的单子]]
-- #link("https://okmij.org/ftp/continuations/")[#strong[continuation 与定界控制]]
+- #link("https://okmij.org/ftp/Computation/types.html")[#strong[类型]]（已收入本文集的《类型杂谈》）
+- #link("https://okmij.org/ftp/meta-programming/")[#strong[元程序设计]]（已收入本文集的《分阶段、程序生成与元程序设计》）
+- #link("https://okmij.org/ftp/Computation/lambda-calc.html")[#strong[lambda 演算]]（已收入本文集的《Lambda 演算与 lambda 演算器》）
+- #link("https://okmij.org/ftp/Computation/monads.html")[#strong[Haskell 和其他语言中的单子]]（已收入本文集的《Haskell 等语言中的单子》）
+- #link("https://okmij.org/ftp/continuations/")[#strong[continuation 与定界控制]]（已收入本文集的《Continuation 与定界控制》）
 
-- #link("https://okmij.org/ftp/Streams.html")[流]
-- #link("https://okmij.org/ftp/continuations/zipper.html")[通用 zipper 与基于 zipper 的文件系统]
-- #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html")[不动点组合子的多副面孔]
-- #link("https://okmij.org/ftp/Computation/having-effect.html")[产生效应]
+- #link("https://okmij.org/ftp/Streams.html")[流]（已收入本文集的《流与增量处理》）
+- #link("https://okmij.org/ftp/continuations/zipper.html")[通用 zipper 与基于 zipper 的文件系统]（已收入本文集的《通用 zipper：遍历的上下文》）
+- #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html")[不动点组合子的多副面孔]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/having-effect.html")[产生效应]（已收入本文集）
 
 - #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[加法和乘法的做法居然还有新发现]
-- #link("https://okmij.org/ftp/Computation/limits-of-information.html")[对信息这一概念的疑问]，兼谈 Shannon 熵公式的一个初等推导
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#tdd")[测试驱动开发的奇特案例]
-- #link("https://okmij.org/ftp/Computation/index.html#collaborative-PL")[把程序设计看作协作指称]
+- #link("https://okmij.org/ftp/Computation/limits-of-information.html")[对信息这一概念的疑问]（已收入本文集的《信息有多基本？》），兼谈 Shannon 熵公式的一个初等推导
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#tdd")[测试驱动开发的奇特案例]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- 把程序设计看作协作指称
 
-- #link("https://okmij.org/ftp/Computation/index.html#sendmail-Turing")[把 Sendmail 当作图灵机]
-- #link("https://okmij.org/ftp/Computation/index.html#SML-Turing")[Standard ML 中的图灵机]
-- #link("https://okmij.org/ftp/Scheme/macros.html#turing-completeness-hygiene")[保持卫生性的宏中的图灵机]
-- #link("https://okmij.org/ftp/Scheme/macros.html#ck-macros")[CK 机：更便于组合的宏]
-- #link("https://okmij.org/ftp/Computation/index.html#MarkovAlg")[马尔可夫算法]
+- 把 Sendmail 当作图灵机
+- Standard ML 中的图灵机
+- #link("https://okmij.org/ftp/Scheme/macros.html#turing-completeness-hygiene")[保持卫生性的宏中的图灵机]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- #link("https://okmij.org/ftp/Scheme/macros.html#ck-macros")[CK 机：更便于组合的宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
+- 马尔可夫算法
 
-- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]
-- #link("https://okmij.org/ftp/Computation/ARPL.html")[用词语刻画数据流的模式]：撇开 APL 的语法来学 APL 的思想
+- #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/ARPL.html")[用词语刻画数据流的模式]（已收入本文集）：撇开 APL 的语法来学 APL 的思想
 
-- #link("https://okmij.org/ftp/tagless-final/Compiler/index.html")[编译器：循序渐进，自始至终用 tagless-final 风格]
-- #link("https://okmij.org/ftp/Babel/index.html#RTRAN")[R 技术]：一种来自 20 世纪 60 年代的程序设计方法，叫你眼下多动脑筋，日后少调试
-- #link("https://okmij.org/ftp/Computation/simple-encodings.html")[把 System T/PCF 看作一种表达力出人意料的程序设计语言]
+- #link("https://okmij.org/ftp/tagless-final/Compiler/index.html")[编译器：循序渐进，自始至终用 tagless-final 风格]（已收入本文集的《逐步构造可扩展的编译器》）
+- #link("https://okmij.org/ftp/Babel/index.html#RTRAN")[R 技术]（已收入本文集的《程序设计语言忆旧》）：一种来自 20 世纪 60 年代的程序设计方法，叫你眼下多动脑筋，日后少调试
+- #link("https://okmij.org/ftp/Computation/simple-encodings.html")[把 System T/PCF 看作一种表达力出人意料的程序设计语言]（已收入本文集的《简单类型编码：把 PCF 看作一种表达力出人意料的程序设计语言》）
 
-- #link("https://okmij.org/ftp/gengo/index.html#LGCS")[写给计算机科学家的 Lambek 文法]
+- #link("https://okmij.org/ftp/gengo/index.html#LGCS")[写给计算机科学家的 Lambek 文法]（已收入本文集的《自然语言语义学》）
 - #link("https://okmij.org/ftp/meta-programming/mutable-var.html")[可变变量与引用类型]：揭开左值的面纱，劝大家别再用它
 
-- #link("https://okmij.org/ftp/Computation/relatively-prime-prob.html")[随机互素]：随机选取的整数互素的概率
-- #link("https://okmij.org/ftp/Computation/dynamic-binding.html")[定界动态绑定]
+- #link("https://okmij.org/ftp/Computation/relatively-prime-prob.html")[随机互素]（已收入本文集的《随机选取的整数互素的概率》）：随机选取的整数互素的概率
+- #link("https://okmij.org/ftp/Computation/dynamic-binding.html")[定界动态绑定]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 - #link("https://okmij.org/ftp/gengo/NASSLLI10/index.html")[Lambda：句法与语义的终极接口]
-- #link("https://okmij.org/ftp/Computation/index.html#selfref-functional")[严格和惰性的纯函数式语言中的自引用值与反向指针]
+- 严格和惰性的纯函数式语言中的自引用值与反向指针
 
-- #link("https://okmij.org/ftp/Computation/index.html#Makefile-functional")[把 Makefile 看作函数式语言程序]
+- 把 Makefile 看作函数式语言程序
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#fp-arrays-assembly")[指令调度与命令式的函数式程序设计的相似之处]
-- #link("https://okmij.org/ftp/Computation/decidable-halt.html")[`halt` 可判定的一种非平凡语言]
+- #link("https://okmij.org/ftp/Computation/decidable-halt.html")[`halt` 可判定的一种非平凡语言]（已收入本文集的《停机可判定的一类非平凡函数》）
 
-- #link("https://okmij.org/ftp/Computation/index.html#Zuse-predicated")[谓词执行的发明人 Konrad Zuse]
-- #link("https://okmij.org/ftp/Computation/Subtyping/")[子类型、子类化与 OOP 的麻烦]
-- #link("https://okmij.org/ftp/Computation/uncountable-sets.html")[非循环的表、不可数的树与超实数]
-- #link("https://okmij.org/ftp/Computation/serialization.html")[并发的与可串行化的计算]
-- #link("https://okmij.org/ftp/Computation/index.html#Axiom-of-Choice")[把选择公理看作集合的黑箱式游标 API]
+- 谓词执行的发明人 Konrad Zuse
+- #link("https://okmij.org/ftp/Computation/Subtyping/")[子类型、子类化与 OOP 的麻烦]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/uncountable-sets.html")[非循环的表、不可数的树与超实数]（已收入本文集的《非循环的表与不可数的树》）
+- #link("https://okmij.org/ftp/Computation/serialization.html")[并发的与可串行化的计算]（已收入本文集）
+- 把选择公理看作集合的黑箱式游标 API
 - #link("https://okmij.org/ftp/Scheme/misc.html#closure-misconceptions")[关于闭包的两个误解]
 
-- 会议、报告与论文的#link("https://okmij.org/ftp/Computation/Impressions/")[评论、印象和摘要]
-- #link("https://okmij.org/ftp/Computation/index.html#FLOPS2016")[函数式与逻辑程序设计研讨会 FLOPS 2016 论文选辑]
-- #link("https://okmij.org/ftp/Computation/index.html#Shonan-handlers")[用代数效应和效应 handler 编程与推理]
+- 会议、报告与论文的#link("https://okmij.org/ftp/Computation/Impressions/")[评论、印象和摘要]（已收入本文集的《我对会议、报告和论文的评论、印象与综述》）
+- 函数式与逻辑程序设计研讨会 FLOPS 2016 论文选辑
+- 用代数效应和效应 handler 编程与推理
 
 == 把程序设计看作协作指称
 
@@ -250,7 +250,7 @@ Konrad Zuse Internet Archive \
 
 == 严格和惰性的纯函数式语言中的自引用值与反向指针
 
-Henry Baker 说过，“不用副作用，就不可能建立无穷树——也就是有向环。”本文指出这句话的局限。用纯函数式的风格，不诉诸变更，#emph[是能]构造循环表和其他自引用值的。使这成为可能的是惰性求值——可以是语言本身支持的，也可以是模拟出来的。惰性求值甚至允许在调用函数时，传给它一个引用这次调用结果的实参。
+Henry Baker 说过，“不用副作用，就不可能建立无穷树——也就是有向环。”本文指出这句话的局限。用纯函数式的风格，不诉诸变更，#emph[是能]构造循环表和其他自引用值的。靠的是惰性求值，可以是语言本身支持的，也可以是模拟出来的。惰性求值甚至允许在调用函数时，传给它一个引用这次调用结果的实参。
 
 后续的一篇文章给出了在 ML（OCaml）中模拟自引用值和惰性计算的种种方法。
 
@@ -268,11 +268,11 @@ USENET 文章 #emph[Self-referential values and expressiveness of strict vs. non
 
 #link("https://okmij.org/ftp/Scheme/misc.html#unitary-type")[Unitary type as a self-referential set]
 
-#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#ccard-transform")[Pure-functional transformations of cyclic graphs and the Credit Card Transform]
+#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#ccard-transform")[Pure-functional transformations of cyclic graphs and the Credit Card Transform]（已收入本文集的《带环图的纯函数式变换与信用卡变换》）
 
 Henry G. Baker: #emph[Equal Rights for Functional Objects or, The More Things Change, The More They Are the Same]
 
-#link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[On parent pointers in SXML trees] \
+#link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[On parent pointers in SXML trees]（已收入本文集的《XML 与 Scheme》） \
 这篇文章还解释了不用副作用建立和操纵循环结构有什么实际好处。
 
 == 把 Makefile 看作函数式语言程序
@@ -299,8 +299,7 @@ $(call make-scmi,util.scm catch-error.scm,vmyenv)
 (define make-scmi
    (lambda (arg1 arg2)
         `(scm -b -l ,(mks LIBDIR '/ 'myenv-scm.scm)
-           ,@(map (lambda (file) `(-l ,(mks LIBDIR '/ file)))
-                  arg1)
+           ,@(map (lambda (file) `(-l ,(mks LIBDIR '/ file))) arg1)
           -l ,(mks arg2 '.scm))))
 ```
 
@@ -357,8 +356,7 @@ Neelakantan Krishnaswami: #emph[Re: FP-style map over set] \
 下面的压缩包里有一个用 Standard ML（SML/NJ）写的简单的图灵机实现。为了说明用法，代码里有三个图灵机程序作例子：后继函数、字符替换函数和判定函数。例如，
 
 ```sml
-- turing_machine((0,["#","a","a","a","a","a","a"],"#",[]),
-                 prog_decision);
+- turing_machine((0,["#","a","a","a","a","a","a"],"#",[]),prog_decision);
 val it = (~1,["#","Yes"],"#",["#","#","#","#","#"])
          : int * string list * string * string list
 ```

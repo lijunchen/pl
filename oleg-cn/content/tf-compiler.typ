@@ -6,12 +6,12 @@
 
 原页面的目录列出了以下各项：
 
-- #link("https://okmij.org/ftp/tagless-final/Compiler/#intro")[引言]
-- #link("https://okmij.org/ftp/tagless-final/Compiler/#sample")[示例程序]
-- #link("https://okmij.org/ftp/tagless-final/Compiler/#content")[课程内容]
-- #link("https://okmij.org/ftp/tagless-final/Compiler/#build")[构建工具]
-- #link("https://okmij.org/ftp/tagless-final/Compiler/#util")[实用工具]
-- #link("https://okmij.org/ftp/Computation/var-effect/")[作为效应的自由变量：实践篇] \
+- 引言
+- 示例程序
+- 课程内容
+- 构建工具
+- 实用工具
+- #link("https://okmij.org/ftp/Computation/var-effect/")[作为效应的自由变量：实践篇]（已收入本文集） \
   大大简化、缩短了的版本，演示怎样用 tagless-final 风格，以增量的方式，一项特性一项特性地、一步一步地开发解释器和编译器。文章还讲解了怎样用可扩展效应来解释或编译带有变量的代码。这门课用的就是这个办法。
 
 == 引言
@@ -22,7 +22,7 @@
 
 这门课的特点是迭代式、增量式的开发：从最简单不过的源语言开始，给它写出完整的编译器，然后一小步一小步地扩充源语言和编译器，尽量重用先前的工作。每迭代一次，我们都为源语言的一个（越来越大的）子集造出一个从头到尾#emph[完整]的编译器，产生能运行、能测试的可执行文件。
 
-另一个特点是大量使用 tagless-final 风格，把它所提供的可扩展性用足。这里说的可扩展性，指的是#emph[重用]上一步已经通过类型检查、已经编译好的成果，而不是复制粘贴。编译器因而组织为一层层叠起来的领域专用语言，最底层是语法分析，最上层是汇编。这些语言的扩充靠在这里那里添进新的操作（只有偶尔才用到重定向）。
+另一个特点是大量使用 tagless-final 风格，把它所提供的可扩展性用足。这里说的可扩展性，指的是#emph[重用]上一步已经通过类型检查、已经编译好的成果，而不是复制粘贴。编译器因而组织为一层层叠起来的领域专用语言，最底层是语法分析，最上层是汇编。扩充这些语言，靠的是在各处添加新的操作（只偶尔用到重定向）。
 
 还有一个特点，是把注意力放在名字，或者说“变量”上，考察怎样把属性关联到名字上。我们的办法很容易做到随意添加属性，分析变量的使用情况。它也许会让一些人想起代数效应。
 
@@ -32,7 +32,7 @@
 
 === 版本
 
-当前版本为 2026 年 10 月
+当前版本为 2026 年 10 月。
 
 === 参考文献
 
@@ -61,9 +61,7 @@ function bubble_sort(xs: intarray) = begin
     while
       var swapped := false in
       for i in 1 .. xs'last do
-        if xs[i - 1] > xs[i] then
-          swap(i - 1, i); swapped := true
-        fi
+        if xs[i - 1] > xs[i] then swap(i - 1, i); swapped := true fi
       done;
       swapped
       do () done
@@ -157,7 +155,7 @@ nqueens(8)
 
 == 构建工具
 
-这门课用一套专门的构建系统，从某种意义上说，是把 `make` 精简、专门化、调校过的一个版本。它是为了支持增量式、分步的开发而设计的，只保留了用得着的东西。它简单、快速，在 macOS、Linux 和 WSL 之间可以移植。
+这门课用一套专门的构建系统，从某种意义上说，是把 `make` 精简、专门化、调校过的一个版本。它是为了支持增量式、分步的开发而设计的，只保留了用得着的东西。它简单、快速，可以在 macOS、Linux 和 WSL 上通用。
 
 这个构建工具其实是个名叫 `build.ml` 的 OCaml 脚本。跟 `make` 一样，脚本接收一张要构建的目标的表，按给定顺序逐一构建，出错就停。脚本是个普通的 OCaml 文件，也就可以当作普通的 OCaml 文件来编辑，例子见下。特别值得注意的是 `compiler_manifest`，它列出了构建编译器所需要的全部源文件，以及如何构建它们。
 
@@ -184,18 +182,18 @@ nqueens(8)
 
 === 参考文献
 
-#link("https://okmij.org/ftp/tagless-final/Compiler/util/common.ml")[`common.ml`]（小于 1K） \
+#link("https://okmij.org/ftp/tagless-final/Compiler/util/common.ml")[`common.ml`]（\<1K） \
 #link("https://okmij.org/ftp/tagless-final/Compiler/util/util.ml")[`util.ml`]（2K）
 
-#link("https://okmij.org/ftp/tagless-final/Compiler/util/sq.mli")[`sq.mli`]（小于 1K） \
+#link("https://okmij.org/ftp/tagless-final/Compiler/util/sq.mli")[`sq.mli`]（\<1K） \
 #link("https://okmij.org/ftp/tagless-final/Compiler/util/sq.ml")[`sq.ml`]（2K） \
 简单的序列，拼接只用常量时间
 
 #link("https://okmij.org/ftp/tagless-final/Compiler/util/build.ml")[`build.ml`]（9K） \
-#link("https://okmij.org/ftp/tagless-final/Compiler/#build")[构建工具]
+前面“构建工具”一节
 
 #link("https://okmij.org/ftp/tagless-final/Compiler/util/expect.ml")[`expect.ml`]（5K） \
 测试框架：核对语法分析的结果、生成的代码以及编译所得代码的运行结果
 
-#link("https://okmij.org/ftp/tagless-final/Compiler/util/Makefile")[`Makefile`]（小于 1K） \
-#link("https://okmij.org/ftp/tagless-final/Compiler/Makefile.common")[`Makefile.common`]（小于 1K）
+#link("https://okmij.org/ftp/tagless-final/Compiler/util/Makefile")[`Makefile`]（\<1K） \
+#link("https://okmij.org/ftp/tagless-final/Compiler/Makefile.common")[`Makefile.common`]（\<1K）

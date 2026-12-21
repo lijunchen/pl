@@ -19,7 +19,7 @@
 - 展示了一个自定义的（私有的）事件队列，以及它带来的灵活性。
 - #strong[不用] QuickDraw3D，所有的渲染和绘图都由代码自己做。
 
-要是我的#underline[PowerMac 8500/132] 没骗我的话，新版 Venus 在 240 × 200 像素的窗口里能以每秒#emph[27 帧]的速度飞行，在 #emph[1024 × 768] 像素的窗口里则是每秒 4 帧（色深 8 位）。
+要是我的 #emph[PowerMac 8500/132] 没骗我的话，新版 Venus 在 240 × 200 像素的窗口里能以每秒#emph[27 帧]的速度飞行，在 #emph[1024 × 768] 像素的窗口里则是每秒 4 帧（色深 8 位）。
 
 === 平台
 
@@ -42,17 +42,17 @@ Mac/PowerMac（CodeWarrior 7--12）
 
 === 需要
 
-#link("https://okmij.org/ftp/Graphics.html#cpp.improc")[灰度图像处理类库]
+#link("https://okmij.org/ftp/Graphics.html#cpp.improc")[灰度图像处理类库]（已收入本文集的《灰度图像处理》）
 
 == Be Venus
 
-#link("https://okmij.org/ftp/packages/BeVenus.tar.gz")[Be Venus] 是把#link("https://okmij.org/ftp/Venus.html#venus-circle")[云中盘旋]移植到 BeBox 上的版本。BeBox 是一台酷极了的计算机。我在 #link("http://www.machack.com/")[MacHack'96] 期间花了几个小时做了这件事。1996 年 12 月在 BeDev Kitchen 上，又为 #emph[BeOS DR8] 重新编译了一遍（结果一行代码也不用改）。
+#link("https://okmij.org/ftp/packages/BeVenus.tar.gz")[Be Venus] 是把后文“云中盘旋”一节的程序移植到 BeBox 上的版本。BeBox 是一台酷极了的计算机。我在 #link("http://www.machack.com/")[MacHack'96] 期间花了几个小时做了这件事。1996 年 12 月在 BeDev Kitchen 上，又为 #emph[BeOS DR8] 重新编译了一遍（结果一行代码也不用改）。
 
-代码充分利用了 BeBox 的多处理器体系结构：应用程序分 3 个线程运行，一个线程管#emph[俯视图]窗口，一个线程管#emph[从驾驶舱看出去的景象]的窗口，还有一个线程管飞机。飞机#emph[飞行]，并给两个窗口线程发消息，让它们更新各自的投影／视图。
+代码充分利用了 BeBox 的多处理器体系结构：应用程序分 3 个线程运行，一个线程管俯视窗口，一个线程管驾驶舱视角的窗口，还有一个线程管飞机。飞机#emph[飞行]，并给两个窗口线程发消息，让它们更新各自的投影／视图。
 
 归档文件里有#emph[完整的]源代码和应用程序。可执行文件只有 #strong[19K]！
 
-注意：单是有这个移植版这件事，就证明了建模器和渲染器在很大程度上是#emph[与平台无关]的。所以，你可以把#link("https://okmij.org/ftp/packages/BeVenus.tar.gz")[这个归档文件]当作#link("https://okmij.org/ftp/Venus.html#venus-circle")[云中盘旋]应用程序的 #emph[POSIX] 移植版来用。归档文件是通常的 `.tar.gz` 格式。已经提交给 BeWare。
+注意：单是有这个移植版这件事，就证明了建模器和渲染器在很大程度上是#emph[与平台无关]的。所以，你可以把#link("https://okmij.org/ftp/packages/BeVenus.tar.gz")[这个归档文件]当作后文“云中盘旋”一节那个应用程序的 POSIX 移植版来用。归档文件是通常的 `.tar.gz` 格式，已经提交给 BeWare。
 
 == 云中盘旋
 

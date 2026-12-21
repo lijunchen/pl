@@ -4,15 +4,15 @@
 
 #note[原文：#link("https://okmij.org/ftp/formalizations/")[Formalizing languages, mechanizing type-soundess and other meta-theoretic proofs]（页面标题 Meta-Theory and Logical Frameworks），作者最后更新于 2010 年 12 月 7 日。]
 
-- #link("https://okmij.org/ftp/formalizations/index.html#intrinsic")[再谈内在编码]
-- #link("https://okmij.org/ftp/formalizations/index.html#meta-shift")[带控制效应的多层元理论的机械化]
-- #link("https://okmij.org/ftp/formalizations/index.html#type-soundness-small-step")[在 Twelf 中形式化证明类型可靠性的语法方法]
-- #link("https://okmij.org/ftp/formalizations/index.html#monadic-SystemF")[单子式的（元）System F]
-- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#DB-formalization")[求值上下文中的可变绑定：动态绑定的形式化]
+- 再谈内在编码
+- 带控制效应的多层元理论的机械化
+- 在 Twelf 中形式化证明类型可靠性的语法方法
+- 单子式的（元）System F
+- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#DB-formalization")[求值上下文中的可变绑定：动态绑定的形式化]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 
-- #link("https://okmij.org/ftp/formalizations/index.html#shift")[定界控制的类型可靠性的机械化证明]
-- #link("https://okmij.org/ftp/formalizations/index.html#strengthening")[逻辑框架中的加强]
-- #link("https://okmij.org/ftp/formalizations/index.html#proving-termination")[证明一些有趣的函数终止]
+- 定界控制的类型可靠性的机械化证明
+- 逻辑框架中的加强
+- 证明一些有趣的函数终止
 - #link("https://okmij.org/ftp/formalizations/inductive-definitions.html")[逻辑框架与逻辑程序设计中的归纳证明]
 
 == 在 Twelf 中形式化证明类型可靠性的语法方法
@@ -55,7 +55,7 @@ fprog : focus E PPV C -> of E T -> eval E E' -> type.
 Andrew K. Wright and Matthias Felleisen. #emph[A Syntactic Approach to Type Soundness] \
 Information and Computation, v115, N1, pp. 38-94, 1994
 
-#link("https://okmij.org/ftp/Computation/lightweight-static-guarantees.html#formalization")[Lightweight static capabilities: formalization and proofs]
+#link("https://okmij.org/ftp/Computation/lightweight-static-guarantees.html#formalization")[Lightweight static capabilities: formalization and proofs]（已收入本文集的《安全而高效，现在就能做到》）
 
 == 单子式的（元）System F
 
@@ -89,12 +89,12 @@ E. Moggi and S. Fagorzi. A Monadic Multi-stage Metalanguage. FoSSaCS 2003
 Hao Chen and Jonathan S. Shapiro. Using Build-Integrated Static Checking to Preserve Correctness Invariants. CCS'04: Proc. 11th ACM conf. on Computer and Communications Security, pp 288-297, 2004. \
 论文描述了怎样用有限状态模型检查器 MOPS 来保证操作系统内核 EROS 的安全性质。其中一个是“yield”性质：屏蔽了中断时，内核绝不能调用 `yield()`。EROS 允许把中断屏蔽多级，也就是说，接连屏蔽多次；每屏蔽一次，必须恰好有一次相应的解除。这对应于所谓的递归锁。同一把锁可以获取多次，不过，获取了多少次就必须释放多少次：锁的获取和释放必须正确地嵌套。有递归锁时，安全的控制流无法用有限状态机建模。为了用得上 MOPS，作者们不得不作近似，把递归深度限制在 5 以内。
 
-#link("https://okmij.org/ftp/Computation/lightweight-static-guarantees.html#formalization")[Lightweight static capabilities] \
+#link("https://okmij.org/ftp/Computation/lightweight-static-guarantees.html#formalization")[Lightweight static capabilities]（已收入本文集的《安全而高效，现在就能做到》） \
 解释用信任内核静态地保证安全的办法，以及证明它可靠的方法。
 
 == 再谈内在编码
 
-用 Haskell、ML、Twelf、Agda、Coq 等宿主语言实现一门领域专用语言（演算）时，我们把领域专用语言（DSL）的项表示成宿主语言里的表达式或值。我们感兴趣的往往只是满足某种不变式的 DSL 项，比如，良类型的项。#emph[外在]编码也容许类型不对的 DSL 项。于是，事后还需要另作判断，甄别出哪些 DSL 项满足我们想要的不变式。相比之下，用#emph[内在]编码，违反不变式的项连表示都表示不出来。不变式是编码本身的一部分。内在编码往往需要依赖类型，至少也得有以类型作索引的数据类型（GADT）。tagless-final 风格的内在编码却常常不用依赖类型就够了。
+用 Haskell、ML、Twelf、Agda、Coq 等宿主语言实现一门领域专用语言（演算）时，我们把领域专用语言（DSL）的项表示成宿主语言里的表达式或值。我们感兴趣的往往只是满足某种不变式的 DSL 项，比如，良类型的项。#emph[外在]编码容许类型不对的 DSL 项。于是，事后还需要另作判断，甄别出哪些 DSL 项满足我们想要的不变式。相比之下，用#emph[内在]编码，违反不变式的项连表示都表示不出来。不变式是编码本身的一部分。内在编码往往需要依赖类型，至少也得有以类型作索引的数据类型（GADT）。tagless-final 风格的内在编码却常常不用依赖类型就够了。
 
 在宿主语言里实现 DSL，不光要给 DSL 的项编码，还得给它们的语义编码。后者常常就是用宿主语言给 DSL 写的定义性解释器。操作语义是从项到项的映射，可以编码成元语言的函数 `eval`。内在编码又一次使我们能够强制不变式：违反不变式的归约规则连定义都定义不出来。值得编码的一条不变式是主体归约：`eval` 保持被求值的表达式的 DSL 类型。进展性——每个良类型的非值都能归约——也可以体现在编码里，只是没有那么直接。因此，内在编码大大简化了类型可靠性之类的元理论证明。
 
@@ -126,11 +126,11 @@ Frank Pfenning: ‘Church and Curry: Combining Intrinsic and Extrinsic Typing’
 #link("http://www.cs.cmu.edu/~fp/papers/andrews08.pdf") \
 对内在定型及其应用的颇有见地的阐述
 
-#link("https://okmij.org/ftp/tagless-final/index.html")[Final-tagless embedding of DSL]
+#link("https://okmij.org/ftp/tagless-final/index.html")[Final-tagless embedding of DSL]（已收入本文集的《tagless-final 风格》）
 
 == 定界控制的类型可靠性的机械化证明
 
-我们给出两个很不一样的机械化证明，证明定界控制运算符 shift/reset 的一个类型与效应系统的可靠性。我们的演算是按值调用的简单类型 lambda 演算，带常量和能修改回答类型的定界控制。动态语义是小步的。这就是 Danvy 和 Filinski 最先提出、后来 Asai 和 Kameyama（APLAS07）又给它加上了 let 绑定的多态的那个演算。演算的常量可以包括自然数、算术和不动点。一般表达式的类型既指明了算出来的值的类型，也指明了表达式的#emph[效应]。最简单的情形，效应可以是抛出异常；复杂些的效应有调用协程或回溯等。函数值的类型不光是 `a->b`，而是 `a/t1->b/t2`，好把应用函数时可能发生的效应也描述出来。表达式类型和箭头类型虽说复杂了，所有类型却都推断得出来，无需任何类型标注。这是与 Kenichi Asai、Noriko Hirota、Yukiyoshi Kameyama 和单中杰合作的工作。
+我们给出两个很不一样的机械化证明，证明定界控制操作符 shift/reset 的一个类型与效应系统的可靠性。我们的演算是按值调用的简单类型 lambda 演算，带常量和能修改回答类型的定界控制。动态语义是小步的。这就是 Danvy 和 Filinski 最先提出、后来 Asai 和 Kameyama（APLAS07）又给它加上了 let 绑定的多态的那个演算。演算的常量可以包括自然数、算术和不动点。一般表达式的类型既指明了算出来的值的类型，也指明了表达式的#emph[效应]。最简单的情形，效应可以是抛出异常；复杂些的效应有调用协程或回溯等。函数值的类型不光是 `a->b`，而是 `a/t1->b/t2`，好把应用函数时可能发生的效应也描述出来。表达式类型和箭头类型虽说复杂了，所有类型却都推断得出来，无需任何类型标注。这是与 Kenichi Asai、Noriko Hirota、Yukiyoshi Kameyama 和单中杰合作的工作。
 
 其中一个机械化的可靠性证明是在 Coq 中用局部无名的方法做的。演算包括 let 绑定的多态，不过为简单起见，省去了不动点和常量。这套形式化只涉及元理论：证明了主体归约和进展性，既不推断类型，也不给表达式求值。
 
@@ -154,7 +154,7 @@ Twelf 形式化
 
 == 带控制效应的多层元理论的机械化
 
-对于第一个带控制效应的可靠的多层演算，我们已将其类型可靠性的证明机械化。这个演算（Kameyama 等人 PEPM09 工作的一个扩展）让我们可以用直接风格写出对开放代码做记忆化的生成器。我们的机械化克服了两道难关：第一，给一个定型判断中涉及非平凡的类型函数的对象演算做内在编码；第二，表示开放代码，尤其是表示含有变量绑定子的求值上下文。单凭这两道难关，再加上非得用小步操作语义不可，就值得拿有效应的多层演算作为机械化元理论的基准题。
+我们把一个多层演算的类型可靠性证明机械化了，这是第一个带控制效应而又可靠的多层演算。这个演算（Kameyama 等人 PEPM09 工作的一个扩展）让我们可以用直接风格写出对开放代码做记忆化的生成器。我们的机械化克服了两道难关：第一，对象演算的定型判断涉及非平凡的类型函数，却要给它做内在编码；第二，表示开放代码，尤其是表示含有变量绑定子的求值上下文。有这两道难关，再加上非得用小步操作语义不可，有效应的多层演算很适合拿来作机械化元理论的基准题。
 
 与 Yukiyoshi Kameyama 和单中杰合作的工作。
 
@@ -209,7 +209,7 @@ Twelf 代码，演示加强问题的一个简单例子，以及两种简单得�
 
 == 证明一些有趣的函数终止
 
-对于按结构归纳的函数和关系，Twelf、Agda 和 Coq 的终止性检查器比较容易证明它们终止。靠着字典序，Twelf 的终止性检查器甚至能对付 Ackermann 一类的函数。可惜，许多函数的终止性要难看出来得多；常常到头来我们证明的远不止终止性，还有关于函数行为的详尽性质。
+Twelf、Agda 和 Coq 的终止性检查器不难证明按结构归纳的函数和关系终止。靠着字典序，Twelf 的终止性检查器甚至能对付 Ackermann 一类的函数。可惜，许多函数的终止性要难看出来得多；常常到头来我们证明的远不止终止性，还有关于函数行为的详尽性质。
 
 一个好例子是 McCarthy 的 91 函数：
 

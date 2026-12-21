@@ -7,35 +7,35 @@
 #strong[目录]
 
 + #link("https://okmij.org/ftp/Computation/Subtyping/")[C++ 中子类化的问题与解决办法、谓词类和不用赋值的程序设计]（另有一组文档，已收入本文集的《子类型、子类化与 OOP 的麻烦》）
-+ #link("https://okmij.org/ftp/cpp-digest/#lambda-abstr")[C++ 中真正的 lambda 抽象]
++ C++ 中真正的 lambda 抽象
 + #link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象]（另文）
-+ #link("https://okmij.org/ftp/cpp-digest/#term-rewriting")[把 C++ 编译器当作类型项重写引擎]
++ 把 C++ 编译器当作类型项重写引擎
 + #link("https://okmij.org/ftp/cpp-digest/poly-list.html")[ANSI C 中不用强制类型转换的全称多态表]（另文）
-+ #link("https://okmij.org/ftp/cpp-digest/#devstyle")[软件开发能不能超越微软的风格？]
-+ #link("https://okmij.org/ftp/cpp-digest/#FBCSolution")[脆弱基类问题的一种解法]
-+ #link("https://okmij.org/ftp/cpp-digest/#worder-fsm")[以有限自动机的风格写程序]
-+ #link("https://okmij.org/ftp/cpp-digest/#iostream")[`<iostream>` 的一个简单实现]
-+ #link("https://okmij.org/ftp/cpp-digest/#cpp-not-fit")[为什么 C++ 不太适合 GUI 程序设计]
-+ #link("https://okmij.org/ftp/cpp-digest/#keyword-args")[C++ 函数的关键字参数]
-+ #link("https://okmij.org/ftp/cpp-digest/#pointer-closure")[把指针看作闭包]
-+ #link("https://okmij.org/ftp/cpp-digest/#computable-include")[拿 C 预处理器玩点 Scheme 的花样：#strong[可计算的] `#include`]
-+ #link("https://okmij.org/ftp/cpp-digest/#sched")[安排国际象棋锦标赛的赛程：虽难，却办得到]
++ 软件开发能不能超越微软的风格？
++ 脆弱基类问题的一种解法
++ 以有限自动机的风格写程序
++ `<iostream>` 的一个简单实现
++ 为什么 C++ 不太适合 GUI 程序设计
++ C++ 函数的关键字参数
++ 把指针看作闭包
++ 拿 C 预处理器玩点 Scheme 的花样：#strong[可计算的] `#include`
++ 安排国际象棋锦标赛的赛程：虽难，却办得到
 + Speaking in Iostreams-ese，C/C++ Users Journal，第 15 卷第 5 期，1997 年 5 月，第 47–55 页
-+ #link("https://okmij.org/ftp/cpp-digest/#type_conv_magic")[把 MacOS 的数据结构透明地纳入 C++]
-+ #link("https://okmij.org/ftp/cpp-digest/#opaque-variables")[类中的不透明基类与变量：权宜之计、建议和梦想]
-+ #link("https://okmij.org/ftp/cpp-digest/#class-method-ptrs")[指向类方法的指针：怎样取得、保存和使用（一个小花招）]
-+ #link("https://okmij.org/ftp/cpp-digest/#nested-func")[在局部上下文中迭代的妙法，C++ 中的嵌套函数]
++ 把 MacOS 的数据结构透明地纳入 C++
++ 类中的不透明基类与变量：权宜之计、建议和梦想
++ 指向类方法的指针：怎样取得、保存和使用（一个小花招）
++ 在局部上下文中迭代的妙法，C++ 中的嵌套函数
   - C++ 中的局部过程与自然迭代器（一个荒唐的例子）
-+ #link("https://okmij.org/ftp/cpp-digest/#circle-in-clouds")[在云中#emph[虚拟地]盘旋（附 C++ 源代码）]
-+ #link("https://okmij.org/ftp/cpp-digest/#toy-OS")[C++ #strong[的确]适合写操作系统内核。这里有个例子。]
-+ #link("https://okmij.org/ftp/cpp-digest/#lynx_fsm")[用高级有限自动机做一个简单的 HTML 格式化器]
++ 在云中#emph[虚拟地]盘旋（附 C++ 源代码）
++ C++ #strong[的确]适合写操作系统内核。这里有个例子。
++ 用高级有限自动机做一个简单的 HTML 格式化器
 
 以下是若干软件包的发布消息和介绍，详见各软件包相应的文档。
 
 + #link("https://okmij.org/ftp/Communications.html#cpp.advio")[`c++advio`——可移植的二进制数据处理与压缩]
-+ #link("https://okmij.org/ftp/Graphics.html#cpp.improc")[`grayimage_classlib`]
++ #link("https://okmij.org/ftp/Graphics.html#cpp.improc")[`grayimage_classlib`]（已收入本文集的《灰度图像处理》）
 + #link("https://okmij.org/ftp/Communications.html#tcp-relay")[用有限自动机异步转发 TCP 分组（一个小例子）]
-+ #link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[扩充了的 `LinAlg.shar` 中（惰性的）#strong[SVD] 许诺给你一个矩阵]
++ #link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[扩充了的 `LinAlg.shar` 中（惰性的）#strong[SVD] 许诺给你一个矩阵]（已收入本文集的《数值数学与科学计算》）
 
 == 软件开发能不能超越#emph[微软]的风格？
 
@@ -110,7 +110,7 @@
 #link("https://okmij.org/ftp/packages/vzeroin.cc")[原来的源代码]（`.cc`，2K） \
 揭示了 `Lambda` 究竟是什么。
 
-#link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[Basic Linear Algebra and Optimization classlib] \
+#link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[Basic Linear Algebra and Optimization classlib]（已收入本文集的《数值数学与科学计算》） \
 上面那段代码就出自这个类库。要编译并运行这个例子，需要这个软件包（其实只要其中几个文件）。
 
 #link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions] \
@@ -205,7 +205,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == 把 C++ 编译器当作表达力强的类型推断引擎
 
-本文将说明，任何标准的 C++ 编译器都能处理代数数据类型、进行项概括和做类型算术。C++ #emph[编译器]充当了一个项重写引擎——一个以类型标识符为对象的无类型 lambda 演算解释器。发现有地方试图除以零并中止编译的，正是编译器——这时还没有构建出可执行文件，更不用说运行了。我们大量依赖模板的部分特化。这是 C++ 的一个标准特性，提供项概括以及多态类型的消解。本文中的代码用 egcs-2.91.66 和 g++ 2.95.2 编译器在 FreeBSD 和 Linux 上编译通过。
+本文将说明，任何标准的 C++ 编译器都能处理代数数据类型、进行项分析和做类型算术。C++ #emph[编译器]充当了一个项重写引擎——一个以类型标识符为对象的无类型 lambda 演算解释器。发现有地方试图除以零并中止编译的，正是编译器——这时还没有构建出可执行文件，更不用说运行了。我们大量依赖模板的部分特化。这是 C++ 的一个标准特性，提供项分析以及多态类型的消解。本文中的代码用 egcs-2.91.66 和 g++ 2.95.2 编译器在 FreeBSD 和 Linux 上编译通过。
 
 这个项重写引擎有点像表达式模板。不过，两者有重要的差别。表达式模板处理的是表示 C++ 表达式的项，例如 `a=b+2*c`，其中 `a`、`b` 和 `c` 是矩阵。表达式模板会把它重写为另一个表达式（或一串表达式），显式地遍历矩阵 `a`、`b` 和 `c` 的所有元素。因此，表达式模板操纵的变量，其类型——在上例中是 `Matrix`——已经知道了。本文的项重写引擎处理的是#emph[类型]和类型标识符。引擎重写的是类型构造子，而不是程序变量。引擎给出的结果是推断出的表达式的类型。
 
@@ -316,12 +316,12 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == #link("https://okmij.org/ftp/cpp-digest/nested_func.txt")[在局部上下文中迭代的妙法，C++ 中的嵌套函数]
 
-摘要：在动作函数的局部上下文中使用它的 `foreach()` 迭代器 \
+摘要：在动作函数自己的局部上下文中调用它的 `foreach()` 迭代器 \
 关键词：嵌套函数、局部环境、局部类、迭代器 \
 日期：1994 年 12 月 6 日（星期二）08:49:28 CST \
 新闻组：comp.lang.c++
 
-简而言之，这篇帖子谈的是写出十分一般的 `foreach()` 式迭代器的一种办法。迭代器在被迭代函数自己的（局部）环境里调用它，#emph[用不着]强制转换成 `(void *)` 再转回来，#emph[不会]引起名字冲突，也#emph[用不着]暴露私有部分。
+简而言之，这篇帖子谈的是写出十分一般的 `foreach()` 式迭代器的一种办法。迭代器在 iteratee 函数（每一步执行的动作函数）自己的（局部）环境里调用它，#emph[用不着]强制转换成 `(void *)` 再转回来，#emph[不会]引起名字冲突，也#emph[用不着]暴露私有部分。
 
 === #link("https://okmij.org/ftp/cpp-digest/more_nested_func.txt")[C++ 中的局部过程与自然迭代器（一个荒唐的例子）]
 

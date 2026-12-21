@@ -10,11 +10,11 @@
 
 本页收集把语义的、指称的方法应用于各种问题的例子——为语义一辩。原页面的目录列出了以下各项：
 
-- #link("https://okmij.org/ftp/tagless-final/")[Tagless-final style] \
+- #link("https://okmij.org/ftp/tagless-final/")[Tagless-final style]（已收入本文集的《tagless-final 风格》） \
   做 tagless-final 嵌入，照字面说就是为 DSL 写指称语义——用宿主程序设计语言写，而不是写在纸上
-- 下文“不只靠等式：用可扩展效应推理” \
+- 不只靠等式：用可扩展效应推理 \
   如何用指称语义来推理和优化带有非确定性和状态的有趣程序。首次精确地规定了#emph[模处理器等价]（“模观察”）究竟是什么意思，并证明它是同余关系
-- #link("https://okmij.org/ftp/meta-programming/index.html#SQUR")[Sound and Efficient Language-Integrated Query -- Maintaining the ORDER] \
+- #link("https://okmij.org/ftp/meta-programming/index.html#SQUR")[Sound and Efficient Language-Integrated Query -- Maintaining the ORDER]（已收入本文集的《分阶段、程序生成与元程序设计》） \
   用于查询优化的简单实用的指称语义
 - #link("https://okmij.org/ftp/tagless-final/cookbook.html#ski")[lambda to SKI: the first compositional translation] \
   通过计算把 lambda 项转换为组合子公式
@@ -28,10 +28,10 @@
 - #link("https://okmij.org/ftp/meta-programming/mutable-var.html#formalities")[Reference-type variables vs. mutable variables]
 - #link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects:]（已收入本文集） \
   为含自由变量的项指派指称的两种不同方式
-- #link("https://okmij.org/ftp/tagless-final/semantics.html")[Evaluators, Normalizers, Reducers: from denotational to operational semantics]
-- #link("https://okmij.org/ftp/gengo/poly-event/")[Polynomial Event Semantics: Non-Montagovian Proper Treatment of Quantifiers] \
+- #link("https://okmij.org/ftp/tagless-final/semantics.html")[Evaluators, Normalizers, Reducers: from denotational to operational semantics]（已收入本文集的《求值器、正规化器、归约器：从指称语义到操作语义》）
+- #link("https://okmij.org/ftp/gengo/poly-event/")[Polynomial Event Semantics: Non-Montagovian Proper Treatment of Quantifiers]（已收入本文集的《多项式事件语义：一种无变量的事件语义》） \
   为带量词的句子构造模型
-- #link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness] \
+- #link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness]（已收入本文集的《流与增量处理》） \
   作为 normalization by evaluation 的流融合
 
 == 指称究竟是什么？
@@ -54,7 +54,7 @@
 
 === 参考文献
 
-下文“在 OCaml 中直接实现 Eff” \
+后文“在 OCaml 中直接实现 Eff”一节 \
 上面对指称语义的介绍是那篇论文的第 3.1.4 节。
 
 Peter J. Landin: The Next 700 Programming Languages \
@@ -149,4 +149,4 @@ Eff 在 OCaml 中的形式化：从 Core Eff 到 Core Delimcc 的翻译，作为
 The Eff language \
 #link("http://www.eff-lang.org/")
 
-#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[`delimcc`:] A direct implementation of delimited continuations for byte- and native-code OCaml
+#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[`delimcc`:]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） A direct implementation of delimited continuations for byte- and native-code OCaml

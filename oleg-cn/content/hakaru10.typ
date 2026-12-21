@@ -41,7 +41,7 @@ Metropolis–Hastings（MH）算法，Hakaru10 的主体
 语法糖，让库用起来更方便
 
 #link("https://okmij.org/ftp/kakuritu/Hakaru10/Distribution.hs")[`Distribution.hs`]（16K） \
-原始分布
+基本分布
 
 #link("https://okmij.org/ftp/kakuritu/Hakaru10/Util.hs")[`Util.hs`]（2K） \
 实用工具：计算直方图、矩、KL 散度等
@@ -84,10 +84,10 @@ nnot p False = 1
 
 == 例子：彩球
 
-当对象的数目不定，“真实”身份又无从观察时，这是一个很漂亮的模型例子。这个例子是种群大小估计的简化版。它在 HANSEI 中的实现说明了为什么要把随机函数记忆化。最早介绍这个例子的是 Milch 等人写的关于 BLOG 的一章，见其中的例 1.1：
+这是一个很漂亮的例子：模型中对象的数目不定，各个对象的“真实”身份又观察不到。这个例子是种群大小估计的简化版。它在 HANSEI 中的实现说明了为什么要把随机函数记忆化。最早介绍这个例子的是 Milch 等人写的关于 BLOG 的一章，见其中的例 1.1：
 
 #quote(block: true)[
-  一只瓮里装有数目不详的球——不妨说，这个数目是按 Poisson 分布或均匀分布选定的。每只球是蓝色和绿色的可能性相同。我们从瓮里抽若干次球，每次看一看球的颜色，就把球放回去。两个颜色相同的球我们分辨不出。何况，观察到的颜色还有 0.2 的概率是错的。瓮里有多少只球？有没有哪只球被抽到过两次？
+  一只瓮里装有数目不详的球——不妨说，这个数目是按 Poisson 分布或均匀分布选定的。每只球是蓝色和绿色的可能性相同。我们从瓮里抽若干次球，每次看一看球的颜色，就把球放回去。两个颜色相同的球我们分辨不出；而且，观察到的颜色还有 0.2 的概率是错的。瓮里有多少只球？有没有哪只球被抽到过两次？
 ]
 
 === 参考文献
@@ -115,8 +115,7 @@ model features obs = do
   let bs = collect [b1,b2,b3,b4]
   forM_ [1..nYears] $ \year -> do -- 逐年
     foldM_ (\n day -> do -- 每天（1 到 nDays-1）鸟在格子 n 中
-      let trans n bs =
-            [ (j,theta year day n j features bs) | j<-neighbors n]
+      let trans n bs = [ (j,theta year day n j features bs) | j<-neighbors n]
       -- n' 是鸟在 day+1 那天所在的格子
       let day' = day + 1
       n' <- dist categorical $ liftA2 trans n bs

@@ -391,5 +391,5 @@ Andrzej Filinski: Representing Monads \
 POPL 1994 \
 这篇论文引入了单子反射与具体化，并用它们以“直接风格”表示单子。
 
-#link("https://okmij.org/ftp/kakuritu/")[Embedded probabilistic programming] \
+#link("https://okmij.org/ftp/kakuritu/")[Embedded probabilistic programming]（已收入本文集的《用于概率程序设计的嵌入式领域专用语言》） \
 论文第 3 节讲述具体化与反射如何加速概率推断

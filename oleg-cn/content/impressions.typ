@@ -6,20 +6,20 @@
 
 原页面的目录列出了以下各项：
 
-- #link("https://okmij.org/ftp/Computation/Impressions/PrincipiaMathematica.html")[《数学原理》既现代又深刻]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/Impressions/PrincipiaMathematica.html")[《数学原理》既现代又深刻]（已收入本文集的《〈数学原理〉既现代又深刻》）
 - #link("https://okmij.org/ftp/Computation/Impressions/Clastic.html")[生成纹理的函数式方法]
-- #link("https://okmij.org/ftp/Computation/Impressions/ACL2.html")[J. Strother Moore：NQTHM 与 ACL2 定理证明器的历史与教训]（已收入本文集）
-- 下文“Pixar 的软件开发，学术界对工业界有多大用处，以及 USENIX 2006 的其他报告摘要”
-- 下文“Neal Stephenson 的主题报告，逻辑文件系统，以及 USENIX 2003 的其他报告摘要”
-- 下文“线程的局限，以及 USENIX 2002 的其他报告摘要”
-- 下文“协议设计，操作系统程序设计中的闭包，以及 USENIX 2001 的其他报告摘要”
-- #link("https://okmij.org/ftp/Computation/Impressions/ILC02.html")[国际 Lisp 会议 ILC 2002 的一天]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/Impressions/ACL2.html")[J. Strother Moore：NQTHM 与 ACL2 定理证明器的历史与教训]（已收入本文集的《J. Strother Moore：NQTHM 与 ACL2 定理证明器的历史与教训》）
+- Pixar 的软件开发，学术界对工业界有多大用处，以及 USENIX 2006 的其他报告摘要
+- Neal Stephenson 的主题报告，逻辑文件系统，以及 USENIX 2003 的其他报告摘要
+- 线程的局限，以及 USENIX 2002 的其他报告摘要
+- 协议设计，操作系统程序设计中的闭包，以及 USENIX 2001 的其他报告摘要
+- #link("https://okmij.org/ftp/Computation/Impressions/ILC02.html")[国际 Lisp 会议 ILC 2002 的一天]（已收入本文集的《国际 Lisp 会议 ILC 2002 的一天》）
 
 == 协议设计，操作系统程序设计中的闭包，以及 USENIX 2001 的其他报告摘要
 
 下面的文档汇集了我对 USENIX 2001 年度技术会议（2001 年 6 月 28–30 日，马萨诸塞州波士顿）的报告摘要和主观印象。Radia Perlman 讲协议设计中的迷思、失误与口耳相传的说法，是这次会议上最好的、让人长见识最多的报告，更不用说也是最有趣的了。我头一回意识到，现有的 TCP/IP 框架从技术上说并非最好的解决办法，而且问题重重（比如与多播有关的问题）。早就有好得多的办法，比如 CLNP。可惜，它们纯粹出于政治原因被否决了。
 
-另一个值得一提的报告是 David Mazieres 讲用户层文件系统工具包。这个叫作 SFS 的工具包让我们能写异步的 RPC 服务器，比如用户层的 NFS 守护进程。异步 RPC 程序设计大体上遵循 continuation-passing style。因此，这个工具包用上了 C++ 模板的种种巧技，来创建（部分求值后的函数的）闭包，捕获 continuation，以及做基于引用计数的自动内存管理。讨论时，有人问，像 SFS 这样既有用又人人需要的工具包，为什么以前没人实现过？David Mazieres 回答说，他起初试着用纯 C 来写 SFS。给闭包和 continuation 做内存管理，复杂得令人咋舌。他只好放弃。David Mazieres 说，直到现在，C++ 有了诸如模板的部分实例化之类的特性，才有可能写出那些管理内存、处理 continuation 的巧妙代码。听了这个回答，人自然要问，何不用一种好一点的语言，把垃圾回收、闭包和 continuation 都内建进去？
+另一个值得一提的报告是 David Mazieres 讲用户层文件系统工具包。这个叫作 SFS 的工具包让我们能写异步的 RPC 服务器，比如用户层的 NFS 守护进程。异步 RPC 程序设计大体上遵循 continuation-passing style。因此，这个工具包用上了 C++ 模板的种种巧技，来创建（部分求值后的函数的）闭包，捕获 continuation，以及做基于引用计数的自动内存管理。讨论时，有人问，像 SFS 这样既有用又人人需要的工具包，为什么以前没人实现过？David Mazieres 回答说，他起初试着用纯 C 来写 SFS。给闭包和 continuation 做内存管理，复杂得令人咋舌。他只好放弃。David Mazieres 说，直到现在，C++ 有了诸如模板的部分实例化之类的特性，才有可能写出那些管理内存、处理 continuation 的巧妙代码。听了这个回答，人自然要问：何不改用一种更好的语言，一种内建了垃圾回收、闭包和 continuation 的语言？
 
 文档中有以下各篇报告的摘要：
 
@@ -51,7 +51,7 @@
 
 === 版本
 
-当前版本为 1.0，2001 年 7 月 6 日
+当前版本为 1.0，2001 年 7 月 6 日。
 
 === 参考文献
 
@@ -60,7 +60,7 @@
 
 == 线程的局限，以及 USENIX 2002 的其他报告摘要
 
-下面列出的文档汇集了我对 USENIX 2002 年度技术会议（2002 年 6 月 14–16 日，加州蒙特雷）的报告摘要和主观印象。有好几篇报告都谈到了线程。这些报告也许无意间证实了 John Ousterhout 到底还是对的：就大多数用途而言，线程实在是个馊主意。好几篇报告说明了为什么系统开发者和内核高手应当懂得 continuation。一位 C 程序员，同时也是一位资深的 X Window 开发者，提了个颇有意思的看法：单单把形式规约写下来，就真的会冒出好主意来。软件工程师和开源软件开发者应当用数学和逻辑。
+下面列出的文档汇集了我对 USENIX 2002 年度技术会议（2002 年 6 月 14–16 日，加州蒙特雷）的报告摘要和主观印象。有好几篇报告都谈到了线程。这些报告也许无意间证实了 John Ousterhout 到底还是对的：就大多数用途而言，线程实在是个馊主意。好几篇报告说明了为什么系统开发者和内核高手应当懂得 continuation。一位 C 程序员，同时也是一位资深的 X Window 开发者，提出了另一个值得注意的看法：单单把形式规约写下来，就真的会冒出好主意来。软件工程师和开源软件开发者应当用数学和逻辑。
 
 文档中有以下各篇报告的摘要：
 
@@ -87,7 +87,7 @@
 
 === 版本
 
-当前版本为 1.0，2002 年 8 月 23 日
+当前版本为 1.0，2002 年 8 月 23 日。
 
 === 参考文献
 
@@ -130,7 +130,7 @@
 
 === 版本
 
-当前版本为 1.0，2003 年 7 月 14 日
+当前版本为 1.0，2003 年 7 月 14 日。
 
 === 参考文献
 
@@ -143,7 +143,7 @@
 
 === 版本
 
-当前版本为 1.0，2006 年 6 月 17 日
+当前版本为 1.0，2006 年 6 月 17 日。
 
 === 参考文献
 

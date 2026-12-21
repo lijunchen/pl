@@ -4,24 +4,24 @@
 
 #note[原文：#link("https://okmij.org/ftp/Prolog/")[Prolog and Logic Programming]，作者最后更新于 2026 年 2 月 2 日。]
 
-- #link("https://okmij.org/ftp/Prolog/#pure-arithm")[纯的、声明式的、构造性的全模式算术关系]
-- #link("https://okmij.org/ftp/Prolog/#FSM-minimization")[有限自动机的最小化]
-- #link("https://okmij.org/ftp/Prolog/#Soutei")[Soutei，一个基于逻辑的信任管理系统]
-- #link("https://okmij.org/ftp/Prolog/#impure")[超出纯 Prolog：威力与危险]
-- #link("https://okmij.org/ftp/Prolog/#exceptions")[逻辑程序设计中的异常]
-- #link("https://okmij.org/ftp/kakuritu/logic-programming.html#vs-prolog")[重新思考 Prolog]
+- 纯的、声明式的、构造性的全模式算术关系
+- 有限自动机的最小化
+- Soutei，一个基于逻辑的信任管理系统
+- 超出纯 Prolog：威力与危险
+- 逻辑程序设计中的异常
+- #link("https://okmij.org/ftp/kakuritu/logic-programming.html#vs-prolog")[重新思考 Prolog]（已收入本文集的《把 HANSEI 用作声明式逻辑程序设计语言》）
 - #link("https://okmij.org/ftp/Scheme/misc.html#sokuza-kanren")[尝尝逻辑程序设计的滋味]：把 Kanren 提炼到最简单的地步
-- #link("https://okmij.org/ftp/kakuritu/logic-programming.html")[Hansei 中的逻辑程序设计]
-- #link("https://okmij.org/ftp/Prolog/#pure-leanTAP")[用纯 Prolog 写的 leanTAP 定理证明器]
-- #link("https://okmij.org/ftp/Prolog/#leanTAP")[用 Kanren 写的 leanTAP 定理证明器]
+- #link("https://okmij.org/ftp/kakuritu/logic-programming.html")[Hansei 中的逻辑程序设计]（已收入本文集的《把 HANSEI 用作声明式逻辑程序设计语言》）
+- 用纯 Prolog 写的 leanTAP 定理证明器
+- 用 Kanren 写的 leanTAP 定理证明器
 - #link("https://okmij.org/ftp/formalizations/inductive-definitions.html#enkitei-prolog")[ENKITEI：带归纳定义的自然演绎的交互式证明系统]
-- #link("https://okmij.org/ftp/Prolog/#lambda-calc")[纯 Prolog 中的 lambda 演算器与 α 转换]
-- #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[带剪枝和 `bagofN` 的公平回溯单子] \
+- 纯 Prolog 中的 lambda 演算器与 α 转换
+- #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[带剪枝和 `bagofN` 的公平回溯单子]（已收入本文集的《Haskell 等语言中的单子》） \
   解“传教士与食人族”问题，用极小极大搜索和启发式方法下井字棋
-- #link("https://okmij.org/ftp/Algorithms.html#mr-s-p")[表示关于知识的知识]：“S 先生和 P 先生”谜题
+- #link("https://okmij.org/ftp/Algorithms.html#mr-s-p")[表示关于知识的知识]（已收入本文集的《算法与数据结构》）：“S 先生和 P 先生”谜题
 - #link("https://okmij.org/ftp/Prolog/Lines-of-Fire.html")[解 Ecco 博士的谜题“火力线”]
-- #link("https://okmij.org/ftp/Prolog/#knights")[骑士巡游]
-- #link("https://okmij.org/ftp/Prolog/#queens")[N 皇后问题]
+- 骑士巡游
+- N 皇后问题
 
 == 纯的、声明式的、构造性的全模式算术关系
 
@@ -216,7 +216,7 @@ eval(Mul * Two * Three * s * z,R).
 
 也成功了，得到 `R = s* (s* (s* (s* (s* (s*z)))))`。
 
-可是 `copy_term/2` 是非纯的，很容易导致不可靠。我们能证明在 lambda 演算器里这样用 `copy_term/2` 是可靠的吗？更好的是，能不能在纯 Prolog 里，在 Horn 子句逻辑里，实现这个求值关系呢？
+可是 `copy_term/2` 是非纯的，很容易导致不可靠。我们能证明在 lambda 演算器里这样用 `copy_term/2` 是可靠的吗？更进一步，能不能在纯 Prolog 里，在 Horn 子句逻辑里，实现这个求值关系呢？
 
 在 α 转换所需的限度内，我们的确能模拟 `copy_term/2`。想法是遍历一个项，用形如 `v(unique_counter)` 的基项实例化自由变量，始终保持这样一个不变式：不同的变量换成不同的项。遇到 `X->Body`，我们就试着用基项 `v(unique_counter)` 实例化 `X`。`X` 很可能已不是自由变量了，遍历走到这里之前它就已经被绑定了。尽管如此，我们所要的不变式仍然成立。我们在遍历环境里把 `v(counter)` 和一个新鲜逻辑变量 `Xnew` 关联起来，再遍历 `Body`，把 `v(counter)` 换成与之关联的 `Xnew`。遍历结束时得到 `BodyNew`，于是重建抽象 `Xnew->BodyNew`。现在可以确信 `Xnew` 既自由又唯一了。下面的纯 Prolog 代码实现了这个想法。目标 `alpha_convert(E,R)` 对输入的 lambda 项 `E` 做 α 转换，把结果和 `R` 合一。真正干活的是 `alpha_convert(Cin,Cout,Env,E,ER)`，其中 `Cin` 和 `Cout` 是构造形如 `v(unique_counter)` 的项所用的计数器，`Env` 则是把 `v(counter)` 和 `Xnew` 关联起来的遍历环境。如果我们的 lambda 演算含有常量，就要求它们形如 `c(constant_term)`。此外，我们假定原来的项 `E` 是闭的，这样就能从空环境开始遍历。这个限制很容易去掉。唯一编号用的计数器采用一进制数码 `[]`、`[u]`、`[u,u]` 等。
 
@@ -253,7 +253,7 @@ eval(E,E).
 
 逻辑程序天生就有一种异常：`fail`。合取中一个目标的失败，会终止对这个合取的进一步求值。析取则扮演了异常处理的角色，捕获失败，调用第二个析取支来“处理”它。
 
-光有失败这一种异常是不够的。成功还伴着当前的代换，里面有逻辑变量的绑定。失败既不带任何信息，也不分种类。成功有种种不同的样子，失败只有一种。我们往往希望失败能告诉我们点什么，处理失败时也能有所区别。语法分析就是一例。它是逻辑程序设计最早的应用，至今仍是最有说服力的应用之一。语法分析的结果若只有干巴巴一个 `NO`，一点忙都帮不上，实在让人恼火，输入很长时尤其如此。应当说清楚错在哪里，准确指出出错的位置。再者，有些语法分析的失败是暂时的，意味着该换一种分析办法试试。另一些分析错误（譬如词法分析错误）就该当作确定无疑的错误，立即报告给用户。再举一例，碰到未定义的谓词，应当同其他失败区别对待。处理的办法是设法找到缺失的谓词（譬如找找拼法相近的谓词，试着装入一个外部库，等等），而非启动回溯。出于这些原因，Prolog 系统很早就各有各的异常处理办法。ISO Prolog 把这些做法编成了规范，给出 `catch/3` 和 `throw/1` 两个谓词。以下是它们的规约（引自 SWI Prolog 文档）：
+光有失败这一种异常是不够的。成功还伴着当前的代换，里面有逻辑变量的绑定。失败既不带任何信息，也不分种类。成功有种种不同的样子，失败只有一种。我们往往希望失败能告诉我们点什么，处理失败时也能有所区别。语法分析就是一例。它是逻辑程序设计最早的应用，至今仍极有说服力。语法分析的结果若只有干巴巴一个 `NO`，一点忙都帮不上，实在让人恼火，输入很长时尤其如此。应当说清楚错在哪里，准确指出出错的位置。再者，有些语法分析的失败是暂时的，意味着该换一种分析办法试试。另一些分析错误（譬如词法分析错误）就该当作确定无疑的错误，立即报告给用户。再举一例，碰到未定义的谓词，应当同其他失败区别对待。处理的办法是设法找到缺失的谓词（譬如找找拼法相近的谓词，试着装入一个外部库，等等），而非启动回溯。出于这些原因，Prolog 系统很早就各有各的异常处理办法。ISO Prolog 把这些做法编成了规范，给出 `catch/3` 和 `throw/1` 两个谓词。以下是它们的规约（引自 SWI Prolog 文档）：
 
 `catch(:Goal, +Catcher, :Recover)`
 
@@ -349,7 +349,7 @@ let t3 = reify_part (Some 10) (fun () -> try model () with E x -> x)
 #link("https://okmij.org/ftp/Prolog/exceptions.scm")[`exceptions.scm`]（7K） \
 Kanren 中异常的实现和测试用例
 
-#link("https://okmij.org/ftp/kakuritu/logic-programming.html")[Logic programming in Hansei]
+#link("https://okmij.org/ftp/kakuritu/logic-programming.html")[Hansei 中的逻辑程序设计]（已收入本文集的《把 HANSEI 用作声明式逻辑程序设计语言》）
 
 == 用纯 Prolog 写的 leanTAP 定理证明器
 
@@ -399,7 +399,7 @@ mini-Kanren 代码
 
 Bernhard Beckert and Joachim Posegga. leanTAP: Lean Tableau-based Deduction. Journal of Automated Reasoning, 15(3), 339-358 (1995).
 
-#link("https://okmij.org/ftp/Prolog/#pure-leanTAP")[用纯 Prolog 写的 leanTAP 定理证明器]
+前面“用纯 Prolog 写的 leanTAP 定理证明器”一节
 
 == 有限自动机的最小化
 

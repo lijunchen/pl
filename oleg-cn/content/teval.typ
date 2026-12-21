@@ -52,9 +52,9 @@
 常听人这样抱怨类型：有些项明明可以求值，却通不过类型检查。这段代码表明，有些项我们连求值都做不到，倒能给它们做类型检查。一个开项，我们根本没法对它求值，却可以检查它的类型，既推断出它的类型，也推断出它对使用它的环境有什么#emph[要求]。
 
 #link("https://okmij.org/ftp/Computation/FLOLAC/EvalTaglessI.hs")[`EvalTaglessI.hs`]（9K） \
-用高阶抽象语法表示的、带整数和条件式的有类型 lambda 演算，采用初始的 tagless 表示。 \
+用高阶抽象语法表示的、带整数和条件式的有类型 lambda 演算，采用 initial tagless 表示。 \
 Haskell 自己就能保证对象项是良类型的。代码用到了 GADT。
 
 #link("https://okmij.org/ftp/Computation/FLOLAC/EvalTaglessF.hs")[`EvalTaglessF.hs`]（8K） \
-用高阶抽象语法表示的、带整数和条件式的有类型 lambda 演算，采用最终的 tagless 表示。 \
+用高阶抽象语法表示的、带整数和条件式的有类型 lambda 演算，采用 final tagless 表示。 \
 Haskell 自己就能保证对象项是良类型的。没有用 GADT。除了图个方便关掉了单态限制，写的全是 Haskell98。
