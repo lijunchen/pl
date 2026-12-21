@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oleg 文集</title>
+  <title>索引 · Oleg 文集</title>
+  <link rel="alternate" type="application/rss+xml" href="https://okmij.org/ftp/rss.xml">
+  <link rel="alternate" type="application/atom+xml" href="https://okmij.org/ftp/atom.xml">
   <style>
     body {
       max-width: 95ch;
@@ -14,13 +16,15 @@
     }
     header { text-align: center; text-wrap: balance; line-height: 1.15; margin-bottom: 2em; }
     header nav { display: flex; justify-content: center; flex-wrap: wrap; row-gap: .6em; font-weight: bold; }
-    header nav a + a { margin-left: .75em; padding-left: .75em; border-left: 1px solid; }
+    header nav > a { margin-left: .75em; padding-left: .75em; border-left: 1px solid; }
+    main a[hreflang="en"] { text-decoration-style: dotted; }
+    footer { margin: 2em 0 1em; text-align: center; font-size: 90%; line-height: 1.8; }
+    footer a { white-space: nowrap; margin: 0 .5em; }
     main { display: grid; grid-template-columns: 7.5em 1.45fr 1fr; gap: 1.5em; padding-right: 1.5em; }
     main nav { padding: 10px; border-right: 1px solid gray; }
-    main nav a { display: block; margin: 1em 0; }
+    main nav a { display: block; margin: 1em 0; text-wrap: balance; }
     dl { margin: 2.5em 0 1.5em; }
-    dt { font-weight: bold; scroll-margin-top: 1em; }
-    dt:target { outline: 1px dotted; outline-offset: 2px; }
+    dt { font-weight: bold; }
     dd { margin: 2px 0 1em; font-size: 90%; line-height: 1.45; text-wrap: pretty; }
     @media (max-width: 40em) {
       main { display: block; padding: 0 .5em; }
@@ -34,164 +38,196 @@
     }
     @media (max-width: 26em) {
       header nav { font-size: 90%; }
-      header nav a + a { margin-left: .3em; padding-left: .3em; }
+      header nav > a { margin-left: .3em; padding-left: .3em; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Oleg 文集</h1>
-    <p>Oleg Kiselyov 发表于 <a href="https://okmij.org/ftp/">okmij.org</a> 的程序设计语言文章选译</p>
-    <nav aria-label="文集导航">
-      <a href="../index.html">程序设计语言书目</a>
-      <a href="cover.html">扉页</a>
-      <a href="preface.html">译者说明</a>
-      <a href="terms.html">翻译术语表</a>
+    <h1>索引</h1>
+    <p>除非另有说明，原站的所有代码和文档均属公有领域。</p>
+    <nav aria-label="原站更新">
+      <span><a href="https://okmij.org/ftp/ChangeLog.html">最近更新</a>　<time datetime="2026-12-12">2026 年 12 月 12 日</time></span>
+      <a href="https://okmij.org/ftp/rss.xml">RSS</a>
+      <a href="https://okmij.org/ftp/atom.xml">Atom</a>
     </nav>
   </header>
   <main>
     <nav aria-label="快捷链接">
       <p><em>快捷链接</em></p>
-      <a href="#tagless-final">tagless-final</a>
-      <a href="generalization.html">多态类型推断</a>
-      <a href="extensible-effects.html">可扩展效应</a>
-      <a href="typeclass.html">类型类</a>
-      <a href="algebra.html">代数</a>
-      <a href="lambda-calc.html">lambda 演算</a>
-      <a href="free-monad.html">Freer</a>
-      <a href="nbe.html">NbE</a>
-      <a href="simple-generators.html">简单生成器</a>
-      <a href="logict.html">LogicT</a>
-      <a href="against-callcc.html">call/cc</a>
-      <a href="nondet-effect.html">非确定性</a>
-      <a href="zipper.html">zipper</a>
-      <a href="perfect-shuffle.html">完美随机洗牌</a>
-      <a href="boehm-berarducci.html">Böhm–Berarducci</a>
-      <a href="fixed-point-combinators.html">不动点组合子</a>
-      <a href="canonical.html">canonical structures</a>
-      <a href="dependent-types.html">依赖类型</a>
-      <a href="regions.html">区域资源管理</a>
-      <a href="dynamic-binding.html">动态绑定</a>
-      <a href="differentiating-parsers.html">分析器求导</a>
-      <a href="nested-aggregation.html">嵌套聚合</a>
-      <a href="principia.html">数学原理</a>
-      <a href="acl2.html">ACL2</a>
+      <a href="https://okmij.org/ftp/tagless-final/">tagless-final</a>
+      <a href="https://okmij.org/ftp/ML/MetaOCaml.html">MetaOCaml</a>
+      <a href="https://okmij.org/ftp/Streams.html">流</a>
+      <a href="https://okmij.org/ftp/meta-programming/">分阶段</a>
+      <a href="https://okmij.org/ftp/ML/generalization.html">多态类型推断</a>
+      <a href="https://okmij.org/ftp/Haskell/extensible/">可扩展效应</a>
+      <a href="https://okmij.org/ftp/Computation/typeclass.html">类型类</a>
+      <a href="https://okmij.org/ftp/tagless-final/Algebra.html">代数</a>
+      <a href="https://okmij.org/ftp/Computation/lambda-calc.html">lambda 演算</a>
+      <a href="https://okmij.org/ftp/Streams.html">Iteratee</a>
+      <a href="https://okmij.org/ftp/Computation/free-monad.html">Freer</a>
+      <a href="https://okmij.org/ftp/tagless-final/NBE.html">NbE</a>
+      <a href="https://okmij.org/ftp/gengo/poly-event/">多项式事件语义</a>
+      <a href="https://okmij.org/ftp/Streams.html">strymonas</a>
+      <a href="https://okmij.org/ftp/continuations/PPYield/">简单生成器</a>
+      <a href="https://okmij.org/ftp/Computation/monads.html#LogicT">LogicT</a>
+      <a href="https://okmij.org/ftp/continuations/index.html#tutorial">shift 教程</a>
+      <a href="https://okmij.org/ftp/continuations/implementations.html">delimcc</a>
+      <a href="https://okmij.org/ftp/continuations/against-callcc.html">call/cc</a>
+      <a href="https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet">惰性非确定性</a>
+      <a href="https://okmij.org/ftp/kakuritu/Hakaru10/">Hakaru10</a>
+      <a href="https://okmij.org/ftp/kakuritu/">Hansei</a>
+      <a href="https://okmij.org/ftp/continuations/zipper.html">zipper</a>
+      <a href="https://okmij.org/ftp/Scheme/xml.html">SXML</a>
+      <a href="https://okmij.org/ftp/Scheme/xml.html#XML-parser">SSAX</a>
+      <a href="https://okmij.org/ftp/Haskell/types.html#HList">HList</a>
+      <a href="https://okmij.org/ftp/Scheme/macros.html">宏</a>
+      <a href="https://okmij.org/ftp/Haskell/misc.html#perfect-shuffle">完美随机洗牌</a>
     </nav>
     <dl>
-      <dt>计算</dt>
-      <dd><a href="having-effect.html">产生效应</a>，从定义性解释器到效应即交互；
-        <a href="io-monad-history.html">1965 年就已实现的 IO 单子</a>；
-        <a href="monadic-shell.html">UNIX shell 中的单子式输入输出</a>；
-        <a href="serialization.html">并发与可串行化</a>；
-        <a href="decidable-halt.html">停机可判定的一类非平凡函数</a></dd>
+      <dt><a href="https://okmij.org/ftp/Computation/">计算</a></dt>
+      <dd><a href="https://okmij.org/ftp/Computation/having-effect.html">产生效应</a>；
+        <a href="https://okmij.org/ftp/Computation/monads.html">单子</a>；
+        <a href="https://okmij.org/ftp/Computation/index.html#collaborative-PL">把程序设计看作协作指称</a>；
+        不用单子的效应；马尔可夫算法；R 技术；CK 宏；
+        <a href="https://okmij.org/ftp/continuations/PPYield/index.html#randoms">生成器与惰性求值</a>；
+        <a href="https://okmij.org/ftp/Computation/IO-monad-history.html">1965 年就已实现的 IO 单子</a>；
+        <a href="https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html">把握模式</a>；
+        赋值之谜在于语法；……</dd>
 
-      <dt><a href="types-misc.html">类型</a></dt>
-      <dd><a href="lightweight-static-guarantees.html">安全而高效，现在就能做到</a>；
-        <a href="typeclass.html">类型类的实现与理解</a>；
-        <a href="generalization.html">多态类型推断</a>；
-        <a href="extra-polymorphism.html">高级多态</a>；
-        会话类型与逆向类型检查；
-        <a href="existentials.html">消去存在类型</a>；
-        <a href="subtyping.html">子类型、子类化与 OOP 的麻烦</a>；
-        <a href="type-arithmetics.html">类型算术</a></dd>
+      <dt><a href="https://okmij.org/ftp/Computation/types.html">类型</a></dt>
+      <dd><a href="https://okmij.org/ftp/Computation/lightweight-static-guarantees.html">安全而高效，现在就能做到</a>；
+        <a href="https://okmij.org/ftp/Computation/typeclass.html">类型类</a>；
+        <a href="https://okmij.org/ftp/ML/generalization.html">多态类型推断</a>；
+        <a href="https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval">Hindley–Milner 类型推断教程</a>；
+        <a href="https://okmij.org/ftp/Computation/extra-polymorphism.html">不同寻常的多态</a>；
+        不玩花招的会话类型；
+        <a href="https://okmij.org/ftp/Computation/Existentials.html">消去存在类型</a>；
+        <a href="https://okmij.org/ftp/Haskell/extensible/">可扩展效应</a>；
+        <a href="https://okmij.org/ftp/meta-programming/calculi.html#refined-classif">自由变量的区域内存管理</a>；
+        类型算术；……</dd>
 
-      <dt><a href="extensible-effects.html">可扩展效应</a></dt>
-      <dd>单子变换器的替代方案；
-        <a href="extensible-tutorial.html">理解、实现与使用</a>；
-        <a href="extensible-a-la-carte.html">Data types à la carte</a>；
-        <a href="variables-effects.html">自由变量与自由效应</a>；
-        <a href="var-effect.html">作为效应的自由变量</a>，从解释器到 Wasm 编译器</dd>
+      <dt><a href="https://okmij.org/ftp/meta-programming/">元程序设计</a></dt>
+      <dd>分阶段；实现；兼顾抽象与高性能；
+        <a href="https://okmij.org/ftp/ML/MetaOCaml.html">MetaOCaml</a>；
+        <a href="https://okmij.org/ftp/Streams.html#sdr-bench">软件定义无线电（SDR）</a>；
+        genlet(rec)；语言集成查询；
+        <a href="https://okmij.org/ftp/meta-programming/tutorial/genc.html#gen-c">生成 C 代码</a>；
+        非纯但卫生的代码生成；FFT；自复制程序；用多态 let 生成代码；……</dd>
 
-      <dt><a href="undelimited.html">Continuation</a></dt>
-      <dd>定界与不定界，由迭代得到递归；
-        <a href="against-callcc.html">反对 call/cc 的理由</a>；
-        <a href="generators.html">生成器</a>；
-        <a href="zipper.html">通用 zipper</a>；
-        <a href="dynamic-binding.html">动态绑定与控制效应</a>；
-        <a href="stack-env.html">以栈作变量绑定环境</a>；
-        <a href="differentiating-parsers.html">对语法分析器求导</a></dd>
+      <dt><a href="https://okmij.org/ftp/continuations/">Continuation</a></dt>
+      <dd>实现；教程；定界与不定界；在 OCaml 中直接实现 Eff；
+        <a href="https://okmij.org/ftp/continuations/against-callcc.html">反对 call/cc 的理由</a>；
+        <a href="https://okmij.org/ftp/continuations/generators.html">生成器</a>；
+        <a href="https://okmij.org/ftp/continuations/zipper.html">zipper</a>；
+        <a href="https://okmij.org/ftp/continuations/undelimited.html#iter-recur">由迭代得到递归</a>；
+        <a href="https://okmij.org/ftp/Computation/dynamic-binding.html">定界动态绑定</a>；
+        函数式反解析与解析；……</dd>
 
-      <dt><a href="algorithms-h1.html">算法与数据结构</a></dt>
-      <dd>左 fold 与右 fold，纯函数式双向链表，快速类型对齐队列；
-        <a href="nested-aggregation.html">嵌套的分组与聚合</a>；
-        <a href="bfn.html">广度优先标号</a>；
-        <a href="perfect-shuffle.html">可证明完美的随机洗牌</a>；
-        <a href="reflection.html">把概念上的序列变成实在而高效的数据结构</a>；
-        <a href="for-loop.html">再为 for 循环说几句好话</a></dd>
+      <dt><a href="https://okmij.org/ftp/Algorithms.html">算法与数据结构</a></dt>
+      <dd>快速美化打印；
+        <a href="https://okmij.org/ftp/Algorithms/map-monoid-reduce.html#BM">易于并行的 Boyer–Moore 多数投票算法</a>；
+        <a href="https://okmij.org/ftp/Algorithms/nested-aggregation.html">嵌套的分组与聚合</a>；
+        广度优先标号；快速类型对齐队列；算术压缩；调度；循环结构的变换；洗牌；
+        <a href="https://okmij.org/ftp/Haskell/AlgorithmsH.html#ccard-transform">信用卡变换</a>；
+        <a href="https://okmij.org/ftp/Algorithms/secure-count.html">安全计数</a>；
+        <a href="https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html">超越 Church 编码的 Böhm–Berarducci 同构</a>；
+        <a href="https://okmij.org/ftp/Haskell/polyvariadic.html#fast-forth">高效嵌入后缀语言</a>；
+        ……</dd>
 
-      <dt><a href="denotational.html">指称语义</a></dt>
-      <dd>指称究竟是什么？用可扩展效应推理，在 OCaml 中直接实现 Eff；
-        <a href="nbe.html">Normalization by evaluation 浅易教程</a>，从袋子和贝壳的游戏讲起</dd>
+      <dt><a href="https://okmij.org/ftp/Denotational.html">指称语义</a></dt>
+      <dd>查询优化；不只靠等式；normalization by evaluation（通过求值正规化）；编译到组合子；多提示符定界控制；用代数方法优化 tagless-final 程序；
+        从指称语义到操作语义的求值器、正规化器与归约器；引用类型与可变变量；……</dd>
 
-      <dt>逻辑与数学</dt>
-      <dd><a href="impredicativity-bites.html">非直谓性与 Russell 悖论</a>，用 GADT、数据族或类型族构造发散项；
-        <a href="uncountable-sets.html">非循环的表与不可数的树</a>，惰性求值与对角线论证；
-        <a href="relatively-prime-prob.html">随机选取的整数互素的概率</a></dd>
+      <dt><a href="https://okmij.org/ftp/formalizations/">逻辑</a></dt>
+      <dd><a href="https://okmij.org/ftp/Prolog/index.html#pure-arithm">递归枚举二进制算术关系</a>；
+        逻辑框架；Twelf；
+        <a href="https://okmij.org/ftp/Haskell/impredicativity-bites.html">非直谓性</a>；
+        逻辑框架中的加强；本征变量是变量还是常量？带定界控制的演算的类型可靠性证明；……</dd>
 
-      <dt><a href="nondet-effect.html">非确定性</a></dt>
-      <dd><a href="logict.html">LogicT 与公平回溯</a>，纯函数式的惰性非确定性程序设计；
-        <a href="set-monad.html">如何限制一个单子而不破坏它</a>；
-        <a href="map-story.html">一个时间旅行的故事</a></dd>
+      <dt><a href="https://okmij.org/ftp/kakuritu/">概率程序设计</a></dt>
+      <dd>Hansei；Hakaru10；贝叶斯网络；隐马尔可夫模型；种群大小估计；用于混合条件分布的 Metropolis–Hastings 算法；
+        轻量级实现的问题；多目标跟踪；重要性采样；可逆的语法分析器组合子；……</dd>
 
-      <dt>随笔与评述</dt>
-      <dd><a href="limits-of-information.html">信息有多基本？</a>从 Shannon 熵谈起；
-        <a href="principia.html">《数学原理》既现代又深刻</a>；
-        <a href="acl2.html">NQTHM 与 ACL2 定理证明器的历史与教训</a>；
-        <a href="ilc02.html">国际 Lisp 会议 ILC 2002 的一天</a></dd>
-      <!-- more -->
+      <dt><a href="https://okmij.org/ftp/Computation/monads.html">非确定性</a></dt>
+      <dd>LogicT；纯函数式的惰性非确定性程序设计；公平回溯；
+        <a href="https://okmij.org/ftp/kakuritu/logic-programming.html#vs-prolog">重新思考 Prolog</a>；
+        <a href="https://okmij.org/ftp/Denotational.html#exteff">对非确定性与状态的推理</a>；
+        <a href="https://okmij.org/ftp/kakuritu/logic-programming.html">在普通语言中进行声明式逻辑程序设计</a>；
+        ……</dd>
+
+      <dt><a href="https://okmij.org/ftp/Computation/">随笔</a></dt>
+      <dd><a href="https://okmij.org/ftp/Computation/having-effect.html">为效应一辩</a>；
+        信息与熵；计算机与无穷；
+        <a href="https://okmij.org/ftp/Computation/Impressions/">会议综述</a>；
+        <a href="https://okmij.org/ftp/Computation/Impressions/PrincipiaMathematica.html">《数学原理》札记</a>；
+        <a href="https://okmij.org/ftp/Babel/">早年的计算机往事</a>；
+        ……</dd>
     </dl>
     <dl>
       <dt>程序设计语言</dt>
-      <dd><a href="#ml">ML</a>；
-        <a href="#haskell">Haskell</a>；
-        <a href="serialization.html">Scheme</a>；
-        <a href="#tagless-final">有类型的 DSL</a>；
-        <a href="type-arithmetics.html">C++</a>；
-        <a href="arpl.html">APL</a></dd>
+      <dd><a href="https://okmij.org/ftp/ML/">ML</a>；
+        <a href="https://okmij.org/ftp/Haskell/">Haskell</a>；
+        <a href="https://okmij.org/ftp/Scheme/">Scheme</a>；
+        <a href="https://okmij.org/ftp/Prolog/">Prolog</a>；
+        <a href="https://okmij.org/ftp/tagless-final/">有类型的 DSL</a>；
+        <a href="https://okmij.org/ftp/cpp-digest/">C++</a>；
+        <a href="https://okmij.org/ftp/Perl/">Perl</a>；
+        <a href="https://okmij.org/ftp/Babel/">其他</a></dd>
 
-      <dt><a href="lambda-calc.html">lambda 演算</a></dt>
-      <dd>Church 数的前驱，α 转换，归约环与各种 lambda 演算器；
-        <a href="fixed-point-combinators.html">不动点组合子的多副面孔</a>；
-        <a href="simple-encodings.html">简单类型编码</a></dd>
+      <dt><a href="https://okmij.org/ftp/Computation/lambda-calc.html">lambda 演算</a></dt>
+      <dd>多种演算器与嵌入；多种前驱；终于有了组合式的 SKI 翻译；最简单的多变元不动点组合子；α 转换不可避免；
+        简单类型演算中的对、和与表等；……</dd>
 
-      <dt id="tagless-final"><a href="algebra.html">tagless-final</a></dt>
-      <dd>代数、签名、同态与解释器；
-        <a href="boehm-berarducci.html">超越 Church 编码</a>，代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构</dd>
+      <dt><a href="https://okmij.org/ftp/tagless-final/">tagless-final</a></dt>
+      <dd><a href="https://okmij.org/ftp/tagless-final/datatypes.html">模式匹配</a>；
+        <a href="https://okmij.org/ftp/tagless-final/Compiler/">以增量、可扩展的方式构造编译器</a>；
+        <a href="https://okmij.org/ftp/meta-programming/tutorial/genc.html#tf">嵌入与生成 C 代码</a>；
+        ……</dd>
 
-      <dt id="ml"><a href="generalization.html">ML（OCaml）</a></dt>
-      <dd>OCaml 类型检查器如何工作；
-        <a href="higher-kind-poly.html">有界的高阶 kind 多态</a>；
-        <a href="canonical.html">Canonical structures</a>，可编程的类型类与 implicits；
-        <a href="extra-polymorphism.html">较简单类型语言中的高级多态</a></dd>
+      <dt><a href="https://okmij.org/ftp/ML/">ML（OCaml）</a></dt>
+      <dd>高级多态；类型类；canonical structures；MetaOCaml；HList；有界的高阶 kind 多态；
+        类型表示；类似 shell、AWK、Perl 的脚本编程；多种嵌入式 DSL；定界 continuation；
+        ……</dd>
 
-      <dt><a href="stretching-typeclasses.html">拓展类型类</a></dt>
-      <dd>局部实例，函数依赖；
-        <a href="typecast.html">类型改进约束与 typecase</a>；
-        <a href="type-eq.html">类型相等谓词</a>，如何避免重叠实例</dd>
+      <dt><a href="https://okmij.org/ftp/gengo/">语言学</a></dt>
+      <dd>Lambek 文法与 ACG；回指；量词辖域；
+        <a href="https://okmij.org/ftp/gengo/poly-event/">多项式事件语义</a>；
+        “相同”的语义；continuation 语义；applicative 与单子；作为句法与语义终极接口的 lambda；
+        ……</dd>
 
-      <dt id="haskell"><a href="haskell-misc.html">Haskell</a></dt>
-      <dd><a href="haskell-types.html">引人入胜的类型</a>；
-        <a href="dependent-types.html">近似的依赖类型程序设计</a>；
-        <a href="polyvariadic.html">多变元函数与关键字参数</a>；
-        <a href="generics.html">数据泛型与数据可扩展程序设计</a>；
-        <a href="regions.html">基于区域的资源管理</a>；
-        <a href="number-parameterized-types.html">以数为参数的类型</a></dd>
+      <dt><a href="https://okmij.org/ftp/Haskell/">Haskell</a></dt>
+      <dd>类型层面的逻辑程序设计；反对惰性求值；轻量级依赖类型；关键字参数；HList；区域；集合单子、受限单子等；
+        类型层面的相等、不等与内省；……</dd>
 
-      <dt><a href="free-monad.html">自由单子与 freer 单子</a></dt>
-      <dd>单子实例，样板代码，定义性解释器，单子绑定的性能与反射</dd>
+      <dt><a href="https://okmij.org/ftp/Scheme/">Scheme</a></dt>
+      <dd>XML；宏；文本与二进制解析；实用工具；……</dd>
 
-      <dt><a href="simple-generators.html">简单生成器</a></dt>
-      <dd>惰性求值的替代方案，生产者与消费者，增量的线性美化打印，随机数据流</dd>
+      <dt><a href="https://okmij.org/ftp/Scheme/xml.html">XML</a></dt>
+      <dd>SXML；Iteratee 解析器；SSAX；解析；SXSLT；SXPath；有类型的 SXML；……</dd>
 
-      <dt><a href="arpl.html">数据流的模式</a></dt>
-      <dd>APL 与数组语言，函数应用的模式；
-        <a href="apples.html">一把抓起“所有苹果”</a>，用 OCaml 写流水线</dd>
+      <dt><a href="https://okmij.org/ftp/NumMath.html">数值数学</a></dt>
+      <dd>LinAlg；SVD；FFT；惰性矩阵；矩阵流；
+        <a href="https://okmij.org/ftp/NumMath.html#fast-atan">快速且可向量化的 atan</a>；
+        <a href="https://okmij.org/ftp/meta-programming/HPC.html">代码生成</a>；
+        ……</dd>
 
-      <dt><a href="https://okmij.org/ftp/">英文原站</a></dt>
-      <dd><a href="https://okmij.org/ftp/ChangeLog.html">最近更新</a>；
-        <a href="https://okmij.org/ftp/rss.xml">RSS</a>；
-        <a href="https://okmij.org/ftp/atom.xml">Atom</a></dd>
+      <dt><a href="https://okmij.org/ftp/OS.html">操作系统</a></dt>
+      <dd>ZipperFS/OS；HTTP 虚拟文件系统；分层 I/O；sh 代理；比 shell 管道更好的办法；
+        DreamOS；用 HTTP 通信；打开扩展文件名；……</dd>
+
+      <dt>图像处理</dt>
+      <dd><a href="https://okmij.org/ftp/image/compression/">图像压缩</a>；
+        <a href="https://okmij.org/ftp/image/ArrayL/">数组语言实验场与等离子分形</a>；
+        <a href="https://okmij.org/ftp/Graphics.html#cpp.improc">灰度图像处理</a>；
+        <a href="https://okmij.org/ftp/Venus.html">云中飞行</a></dd>
     </dl>
   </main>
+  <footer>
+    <a href="contents.html">Oleg 文集完整目录</a>
+    <a href="translations.html">翻译进度</a>
+    <a href="https://okmij.org/ftp/">原版索引</a>
+    <a href="../index.html">程序设计语言书目</a>
+  </footer>
 </body>
 </html>

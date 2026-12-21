@@ -382,27 +382,92 @@ def build_oleg(project, output):
         head, body = compile_chapter(entry)
         chapters[name] = body.replace('<section role="doc-endnotes">',
                                       '<section role="doc-endnotes"><h2>注释</h2>')
-    render_reader(head, chapters, "Oleg 文集", "Oleg Kiselyov 著 · 中文译稿", output, index=oleg_index)
+    titles = render_reader(head, chapters, "Oleg 文集", "Oleg Kiselyov 著 · 中文译稿", output,
+                           premise="Selected essays from okmij.org", tag="Oleg", contents_name="contents")
+    render_oleg_index(source, titles, output)
 
 
-def oleg_index(labels):
-    # Like okmij.org, the index uses short topic names. Keep full titles on the
-    # links and list new translations even before they have a topic.
+# Some shortcuts go through an intermediate index or point inside an essay.
+# Match the reader heading rather than hard-coding a section number.
+OLEG_SECTIONS = {
+    "Computation/monads.html#LogicT": ("logict", "LogicT：带公平操作和剪枝的回溯单子变换器"),
+    "Computation/monads.html#lazy-sharing-nondet": ("logict", "纯函数式的惰性非确定性程序设计"),
+    "Haskell/types.html#HList": ("dependent-types", "强类型的异质汇集"),
+    "Haskell/misc.html#perfect-shuffle": ("perfect-shuffle", ""),
+    "continuations/PPYield/index.html#randoms": ("simple-generators", "随机数据流：惰性求值的一个陷阱"),
+    "Streams.html#sdr-bench": ("streams", "软件定义无线电的完全流融合"),
+    "continuations/undelimited.html#iter-recur": ("undelimited", "由迭代得到递归"),
+    "Haskell/polyvariadic.html#fast-forth": ("polyvariadic", "终于有了真正能用的后缀语言嵌入"),
+    "Denotational.html#exteff": ("denotational", "不只靠等式：用可扩展效应推理"),
+    "continuations/index.html#tutorial": ("continuations", "用 shift 和 reset 编程入门"),
+    "Scheme/xml.html#XML-parser": ("xml", "函数式 XML 解析框架"),
+    "Computation/index.html#collaborative-PL": ("computation", "把程序设计看作协作指称"),
+    "meta-programming/tutorial/genc.html#gen-c": ("generating-c", "生成 C 代码"),
+    "meta-programming/tutorial/genc.html#tf": ("generating-c", "以 tagless-final 风格在 OCaml 中嵌入 C 的一个子集"),
+    "Prolog/index.html#pure-arithm": ("prolog", "纯的、声明式的、构造性的全模式算术关系"),
+    "kakuritu/logic-programming.html#vs-prolog": ("logic-programming", "重新思考 Prolog"),
+    "NumMath.html#fast-atan": ("num-math", "快速且可向量化的 atan"),
+}
+
+
+def render_oleg_index(source, titles, output):
+    # Only the source note identifies a translation. References elsewhere in
+    # the article do not imply that their targets have been translated.
+    targets = {}
+    for path in sorted((source / "content").glob("*.typ")):
+        note = re.search(r'^#note\[原文：#link\("https://okmij.org/ftp/([^"]+)"', path.read_text(), re.M)
+        if note:
+            key = note[1].removesuffix("index.html")
+            if key not in targets or path.stem in titles:
+                targets[key] = (path.stem, "")
+    targets.update(OLEG_SECTIONS)
+
+    # The template preserves every original URL, including repeated links with
+    # different names. Count each URL once, keeping section fragments distinct.
     template = (TEMPLATE / "oleg.html").read_text()
-    listed = set()
+    header, body = template.split("<main>")
+    body, footer = body.split("</main>")
+    link = re.compile(r'<a href="(https://okmij.org/ftp/[^"]+)">([^<]+)</a>')
+    labels = {}
+    for url, label in link.findall(body):
+        labels.setdefault(url, []).append(label)
 
-    def article(match):
-        name = match[1]
-        if name not in labels:
-            raise ValueError(f"Unknown chapter {name}.html linked from oleg.html")
-        listed.add(name)
-        title = re.sub(r"<[^>]+>", "", labels[name]).strip()
-        return f'{match[0]} title="{html.escape(html.unescape(title))}"'
+    anchors = {}
+    groups = {"待译": [], "已有译稿，尚未收录": [], "已有对应译文": []}
+    for url, names in labels.items():
+        key = url.removeprefix("https://okmij.org/ftp/")
+        name, heading = targets.get(key, (None, None))
+        label = " / ".join(dict.fromkeys(names))
+        entry = f'<a href="{url}" hreflang="en">{label}</a>'
+        if name in titles:
+            local = f"{name}.html"
+            if heading:
+                page = (output / local).read_text()
+                section = re.search(r'<h3 id="([^"]+)">' + re.escape(heading) + '</h3>', page)
+                if not section:
+                    raise ValueError(f"Missing section in {local}: {heading}")
+                local += "#" + section[1]
+            status = "已有对应译文"
+            title = heading or titles[name]
+            title = html.escape(html.unescape(re.sub("<[^>]+>", "", title)))
+            anchors[url] = f'<a href="{local}" data-original="{url}" title="{title}">'
+            entry += f' · <a href="{local}">译文</a>'
+        else:
+            draft = name and (source / "content" / f"{name}.typ").is_file()
+            status = "已有译稿，尚未收录" if draft else "待译"
+            anchors[url] = f'<a href="{url}" hreflang="en" title="{status}，查看英文原文">'
+        groups[status].append(f"<li>{entry}</li>")
 
-    template = re.sub(r'href="([\w-]+)\.html"', article, template)
-    extra = "；".join(f'<a href="{name}.html">{label}</a>'
-                     for name, label in labels.items() if name not in listed)
-    return template.replace("<!-- more -->", f"<dt>其他文章</dt><dd>{extra}</dd>" if extra else "")
+    body = link.sub(lambda m: anchors[m[1]] + m[2] + "</a>", body)
+    (output / "index.html").write_text(header + "<main>" + body + "</main>" + footer)
+
+    sections = []
+    for status, entries in groups.items():
+        if entries:
+            sections.extend([f"<h2>{status}（{len(entries)}）</h2>", "<ol>", *entries, "</ol>"])
+    report = (TEMPLATE / "oleg-translations.html").read_text()
+    report = report.replace("<!-- count -->", str(len(labels)))
+    (output / "translations.html").write_text(report.replace("<!-- sections -->", "\n".join(sections)))
 
 
 def build_ssa(project, output):
@@ -547,7 +612,7 @@ def decorate(content, book):
                   r'<h\1\2><span class="section-number">\3</span>', content)
 
 
-def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag="", index=None):
+def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag="", contents_name="index"):
     output.mkdir(parents=True, exist_ok=True)
     # Pages caches assets for ten minutes; a content hash makes each deploy load its own CSS and JS.
     version = {asset: hashlib.sha256((TEMPLATE / asset).read_bytes()).hexdigest()[:10]
@@ -589,7 +654,9 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         (output / f"{name}.html").write_text(highlight_classes(deduplicate_glyphs(markup)))
 
     catalog = '<a href="../index.html">程序设计语言书目</a>'
-    contents = '<a href="index.html">全书目录</a>'
+    if contents_name != "index":
+        catalog += '<a href="index.html">首页索引</a>'
+    contents = f'<a href="{contents_name}.html">全书目录</a>'
     names = list(chapters)
     for i, (name, content) in enumerate(chapters.items()):
         sections = []
@@ -623,14 +690,12 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         if i + 1 < len(names):
             nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
         page(name, plain + " · " + title, "".join(nav), content, "".join(sections))
-    if index is not None:
-        (output / "index.html").write_text(index(labels))
-        return
     # The title page reads as an inference rule: the original title over the bar, the translation below.
-    page("index", title, catalog,
+    page(contents_name, title, catalog,
          f'<header class="book-title"><div class="inference-head"><p class="premise" lang="en">{premise}</p>'
          f'<h1>{title}</h1></div><span class="rule-name">{tag}</span><p class="credit">{credit}</p></header>'
          f'<div class="book-contents">{chapter_items()}</div>')
+    return labels
 
 
 def main():

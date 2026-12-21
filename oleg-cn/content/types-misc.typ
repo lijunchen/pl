@@ -2,7 +2,33 @@
 
 = 类型杂谈 <oleg-types-misc>
 
-#note[原文：#link("https://okmij.org/ftp/Computation/types.html")[Types]，作者最后更新于 2021 年 1 月 1 日。原页面开头是作者网站上与类型有关的文章的目录，其中已收入本文集的有《OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处》《类型类的实现与理解》《较简单类型语言中的高级多态》《安全而高效，现在就能做到》《Canonical structures：可编程的类型类与 implicits》《可扩展效应：单子变换器的替代方案》《Lambda 演算与 lambda 演算器》《以数为参数的类型》《用同构的简单类型表示存在数据类型》《基于区域的资源管理》。下面只译本页自己的各节。]
+#note[原文：#link("https://okmij.org/ftp/Computation/types.html")[Types]，作者最后更新于 2021 年 1 月 1 日。]
+
+- #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处]
+- #link("https://okmij.org/ftp/Computation/typeclass.html")[类型类的实现与理解]
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值]：Hindley–Milner 类型推断教程
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html#injectivity")[Leibniz 相等终究可以做成单射的]
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[较简单类型语言中的高级多态]
+- #link("https://okmij.org/ftp/meta-programming/calculi.html#staged-poly-gen")[let 多态、值限制及其放宽的动机与发展]
+- #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]
+- #link("https://okmij.org/ftp/Computation/types.html#zombie")[类型推断与不死的代码]
+- #link("https://okmij.org/ftp/Computation/types.html#small-step-typechecking")[作为小步抽象求值的类型检查]
+- #link("https://okmij.org/ftp/Computation/types.html#first-class-memory")[一等内存的挑战]
+- #link("https://okmij.org/ftp/Computation/lightweight-static-guarantees.html")[轻量级静态保证]
+- #link("https://okmij.org/ftp/Haskell/types.html")[Haskell 中引人入胜的类型]：依赖类型、高秩类型、存在类型等，以及 Haskell 中类型层面的逻辑程序设计
+- #link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]：可编程的重载解析
+- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应与可扩展的类型状态]
+- #link("https://okmij.org/ftp/Haskell/types.html#stanamic-AVL")[多态的、静动结合地平衡的 AVL 树]
+- #link("https://okmij.org/ftp/typed-formatting/index.html#dep-type")[以类型安全的 printf 为例，谈真正的依赖类型与仿造依赖类型]
+- #link("https://okmij.org/ftp/Computation/lambda-calc.html#haskell-type-level")[抽象与多态]：三行 Haskell 写成的类型层面的 lambda 演算器
+- #link("https://okmij.org/ftp/Computation/types.html#typechecker-CH")[直觉主义逻辑与经典逻辑中的逆向类型检查与定理证明]
+- #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[以数为参数的类型与十进制类型算术]
+- #link("https://okmij.org/ftp/formalizations/index.html#type-soundness-small-step")[用句法方法处理类型可靠性，在 Twelf 中作证明]
+- #link("https://okmij.org/ftp/ML/first-class-modules/")[一等模块：Leibniz 相等、GADT 与泛型程序设计]
+- #link("https://okmij.org/ftp/Computation/Existentials.html")[用同构的简单类型表示存在数据类型]
+- #link("https://okmij.org/ftp/Computation/types.html#type-gensym")[如何具体化新鲜的类型变量？]
+- #link("https://okmij.org/ftp/cpp-digest/poly-list.html")[不用强制类型转换，在 ANSI C 中实现全称多态的表与多态的 FOLD]
+- #link("https://okmij.org/ftp/tagless-final/")[有类型的 tagless 解释与有类型的编译]：类型检查、分阶段与依赖类型
 
 == 作为小步抽象求值的类型检查
 

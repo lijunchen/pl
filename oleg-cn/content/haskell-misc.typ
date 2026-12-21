@@ -2,7 +2,33 @@
 
 = Haskell 程序设计杂篇 <oleg-haskell-misc>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/index.html")[Haskell Programming]，作者最后更新于 2018 年 4 月 1 日。原页面开头是作者网站上 Haskell 文章的目录，其中已收入本文集的有《Haskell 程序设计：引人入胜的类型》《可扩展效应：单子变换器的替代方案》《用 Haskell 讲更多的算法与数据结构》《Lambda 演算与 lambda 演算器》《不动点组合子的多副面孔》《自由单子与 freer 单子：把单子收回柜子里》《通用 zipper：遍历的上下文》《动态绑定、绑定求值上下文与（定界）控制效应》《Haskell 中的数据泛型与数据可扩展程序设计》等。下面只译本页自己的各节。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/index.html")[Haskell Programming]，作者最后更新于 2018 年 4 月 1 日。]
+
+- #link("https://okmij.org/ftp/Haskell/types.html")[引人入胜的类型]：依赖类型、高秩类型、存在类型等，以及类型层面的逻辑程序设计
+- #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]
+- #link("https://okmij.org/ftp/Computation/monads.html")[回溯、continuation、随机、区域等单子]
+- #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应：单子变换器的替代方案]
+- #link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee IO]：处理输入时，除了 Handle 和惰性 IO，还有这种实用又安全的选择
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[算法与数据结构]和#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[第二部分]
+- #link("https://okmij.org/ftp/Computation/lambda-calc.html#lambda-calculator-haskell")[嵌入 Haskell 的实用 lambda 演算器]
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值]：Hindley–Milner 类型推断教程
+- #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html#Poly-variadic")[多变元不动点组合子]
+- #link("https://okmij.org/ftp/Computation/free-monad.html")[自由单子与 freer 单子：把单子收回柜子里]
+- #link("https://okmij.org/ftp/continuations/zipper.html#traversable")[由任意 Traversable 得到 zipper]
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#perfect-shuffle")[可证明完美的随机洗牌及其纯函数式实现]
+- #link("https://okmij.org/ftp/Haskell/#AIS")[位级的、不用单子和 applicative 的 AIS 船舶报告解析]
+- #link("https://okmij.org/ftp/Computation/dynamic-binding.html#implicit-parameter-neq-dynvar")[隐式参数不具有动态作用域]
+- #link("https://okmij.org/ftp/Haskell/#making-function-strict")[如何不改函数体而使函数严格]
+- #link("https://okmij.org/ftp/Haskell/generics.html")[数据泛型与数据可扩展程序设计]
+- #link("https://okmij.org/ftp/Haskell/#memo-off")[在（AI）搜索问题中阻止记忆化]
+- #link("https://okmij.org/ftp/Haskell/#lazyIO-not-True")[惰性 IO 破坏等式推理]
+- #link("https://okmij.org/ftp/Haskell/#unsafeInterleaveST")[用 `unsafeInterleaveST` 打破引用透明性]
+- #link("https://okmij.org/ftp/Haskell/#observe-strictness")[观察严格性]
+- #link("https://okmij.org/ftp/Haskell/#NewerCGI")[更新的 FastCGI 与节省内存的 IO 接口]
+- #link("https://okmij.org/ftp/Haskell/#catch-MonadIO")[在一般的 `MonadIO` 中捕获异常]
+- #link("https://okmij.org/ftp/Haskell/#sys_open")[简单可靠的单向与双向管道]
+- #link("https://okmij.org/ftp/Haskell/#both-true")[如何不用模式匹配实现 `AND`]
+- #link("https://okmij.org/ftp/Haskell/#takusen")[Takusen：围绕左 fold 枚举器构建的数据库访问库]
 
 == 在（AI）搜索问题中阻止记忆化
 

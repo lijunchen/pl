@@ -115,6 +115,14 @@ a:hover { color: var(--rule); }
 .page-nav a:not([rel]) + a[rel] { margin-inline-start: auto; }
 .page-nav a[rel="prev"]::before { content: "← "; font-family: var(--mono); color: var(--rule); }
 .page-nav a[rel="next"]::after { content: " →"; font-family: var(--mono); color: var(--rule); }
+/* Oleg has separate topic and contents pages. Keep both page turns together on phones. */
+@media (max-width: 32rem) {
+  .page-nav:has(a[href="contents.html"]) {
+    display: grid; grid-template-columns: auto auto auto; justify-content: space-between; column-gap: 1em;
+  }
+  .page-nav:has(a[href="contents.html"]) a[rel="prev"] { grid-column: 1; margin-inline-start: 0; }
+  .page-nav:has(a[href="contents.html"]) a[rel="next"] { grid-column: 3; text-align: right; }
+}
 
 /* ── Reading text ─────────────────────────────────────────────── */
 
