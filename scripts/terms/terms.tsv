@@ -6,6 +6,7 @@ abstract syntax	抽象语法
 abstract syntax tree	抽象语法树	
 abstraction	抽象	
 abstraction principle	抽象原则	
+abstraction without guilt	用抽象而无愧于心	
 access link	访问链	
 access path	访问路径	
 accumulating map	累积映射	
@@ -13,6 +14,7 @@ accumulator-passing style	累加器传递风格
 activation record	活动记录	
 ad-hoc polymorphism	特设多态	
 adequacy	充分性	
+administrative redex	管理性的可约式	
 administrative rules		保留英文
 admissible	可容许的	
 affine type	仿射类型	
@@ -140,6 +142,7 @@ common subexpression elimination	公共子表达式消除
 compensation code	补偿代码	
 compilation unit	编译单元	
 compiler	编译器	
+complete fusion	完全融合	
 complete induction	完全归纳法	
 completeness	完备性	
 compositionality	组合性	
@@ -204,6 +207,7 @@ Curry-Howard correspondence	Curry–Howard 对应
 Curry-style presentation	Curry 风格的表述	
 currying	柯里化	
 curse of dimensionality	维数灾难	
+cut (Prolog)	截断	
 cut elimination	切消	
 cutoff	截断值	
 cyclic	循环的	
@@ -255,6 +259,7 @@ dictionary	字典
 dictionary passing	字典传递	
 difference list	差异表	
 differentiation (of a function)	求导	
+direct style	直接风格	
 discriminated union	加以区分的并	
 disequality constraint	不相等约束	
 disjoint union	不交并	
@@ -316,6 +321,7 @@ explicitly typed	显式类型的
 explicitly typed language	显式类型语言	
 exposed		保留英文
 expression problem	表达式问题	
+expressive (linguistics)	表情达意成分	
 extended basic block	扩展基本块	
 extended calculus of constructions	扩充的构造演算	
 extensible effects	可扩展效应	
@@ -341,7 +347,9 @@ first-order unification	一阶合一
 fix-pack		保留英文
 fixed point	不动点	
 flat closure	扁平闭包	
+flexible instances	灵活实例	
 floor-planning	布图规划	
+floundering	搁浅	
 fluid variable	流体变量	
 forward branch	前向分支	
 forward simulation	正向模拟	
@@ -359,6 +367,7 @@ functional unparsing	函数式反解析
 fusion	融合	
 Galois connection		保留英文；“Galois 连接”
 game semantics	博弈语义	
+gapping	空缺	
 garbage collection	垃圾回收	
 gated SSA	门控 SSA	
 gating function	门控函数	
@@ -384,9 +393,11 @@ ground assignment		保留英文
 ground instance		保留英文
 ground type		保留英文
 ground typing		保留英文
+groundness	基性	
 grouping and aggregation	分组与聚合	
 guarded abstract data types		保留英文
 guarded recursive kinds		保留英文
+halo (stencil computation)	外缘	
 handler (effect handler)		保留英文
 hash consing		保留英文
 hashed SSA	散列 SSA	HSSA
@@ -467,6 +478,7 @@ interval graph	区间图
 introduction rule	引入规则	
 invariant	不变式	
 inverse eta-reduction	逆 η 归约	
+inverse linking	逆向联结	
 inversion	反演	
 inversion lemma	反演引理	
 inversion of control	控制反转	
@@ -476,6 +488,7 @@ isolated (type constructor)	孤立的
 isomorphism	同构	
 isorecursive type	同构递归类型	
 iterated dominance frontier	迭代支配边界	
+iteratee		保留英文
 iterative deepening	迭代加深	
 join		保留英文
 join node	汇合节点	
@@ -574,6 +587,7 @@ merged closure	合并闭包
 meta-mathematics	元数学	
 metalanguage	元语言	
 metatheory	元理论	
+metatypechecking	元类型检查	
 metavariable	元变量	
 method bundle	方法包	
 method overriding	方法覆盖	
@@ -625,6 +639,7 @@ natural deduction	自然演绎
 natural semantics	自然语义	
 natural-number induction	自然数归纳法	
 negation as failure	否定即失败	
+Neo-Davidsonian	新 Davidson 式的	
 nested algebraic data type	嵌套代数数据类型	
 nested data type	嵌套数据类型	
 nested induction	嵌套归纳	
@@ -640,14 +655,17 @@ normal order	正规序
 normalization	正规化	
 normalization by evaluation		保留英文
 normalization theorem	正规化定理	
+normalizer	正规化器	
 numbering	编号	
 object calculus	对象演算	
 object language	对象语言	
 object record	对象记录	
 object-as-record-of-functions		保留英文
 object-as-record-of-methods		保留英文
+observable sharing	可观察共享	
 observational equivalence	观察等价	
 occurs check	出现检查	
+offshoring	外包	
 omnidirectional type inference		保留英文
 on-stack code replacement	栈上代码替换	
 open addressing	开放寻址	
@@ -683,6 +701,7 @@ partial redundancy	部分冗余
 partial redundancy elimination	部分冗余消除	
 partial template specialization	部分特化	
 partial type inference	部分类型推断	
+partial-trace semantics	部分轨迹语义	
 partiality	偏性	
 partially abstract type	部分抽象类型	
 path compression	路径压缩	
@@ -695,6 +714,7 @@ Penn translation		保留英文
 permutation	置换	
 permutation lemma	置换引理	
 persistent constraint		保留英文
+persistent delimited continuation	可持久化的定界 continuation	
 phantom type	幻影类型	
 phase distinction	阶段区分	
 phase splitting	阶段分离	
@@ -765,6 +785,7 @@ quadruple	四元组
 qualified type	限定类型	
 qualifier (type qualifier)	类型限定符	
 quantification	量化	
+quantifier raising	量词提升	
 race condition	竞争条件	
 ramified theory of types	分支类型论	
 range analysis	范围分析	
@@ -833,10 +854,12 @@ safety	安全性
 safety policy	安全策略	
 saturated set	饱和集	
 scalar optimization	标量优化	
+scalar promotion	标量提升	
 scanner	词法分析器	
 schematic variable	模式变量	
 scope	作用域	
 scope extrusion	作用域挤出	
+scope island	辖域岛	
 sealing	密封	
 second-class function	二等函数	
 second-order lambda-calculus	二阶 λ 演算	
@@ -870,6 +893,7 @@ Skolem function	Skolem 函数
 small kind		保留英文
 small-step semantics	小步语义	
 smart constructor	智能构造子	
+software-defined radio	软件定义无线电	
 solved form		保留英文
 sort (of an algebra)	类别	
 soundness	可靠性	
@@ -891,6 +915,7 @@ static single assignment	静态单赋值
 static single information	静态单信息	SSI
 static single use	静态单使用	SSU
 static single-assignment form (SSA)	静态单赋值形式	
+stencil computation	模板计算	
 step-indexed logical relations		保留英文
 step-indexing		保留英文
 store	存储	
@@ -903,6 +928,7 @@ strict dominance	严格支配
 strict language	严格语言	
 strict SSA	严格 SSA	
 strictly positive	严格正的	
+strip mining	循环分条	
 strong binary operation	强二元操作	
 strong normalization	强正规化	
 strong update	强更新	
@@ -929,6 +955,7 @@ subtype polymorphism	子类型多态
 subtyping	子类型	
 sum type	和类型	
 superclass	超类	
+superiority effect	优越性效应	
 superlocal value numbering	超局部值编号	
 superscalar	超标量	
 supertype	超类型	
@@ -947,8 +974,11 @@ syntax-directed	语法制导的
 syntax-directedness	语法制导性	
 syntax-driven translation	语法驱动翻译	
 System F		保留英文；F<:、Fω、Fω<: 等同
+tabling	制表	
+tactic (code generation)	策略	
 tag-free garbage collection	无标签垃圾回收	
 tagging	加标签	
+tagless	无标签	
 tagless-final		保留英文
 tail call	尾调用	
 tail duplication	尾复制	
@@ -956,6 +986,7 @@ tail recursion	尾递归
 tail-call optimization	尾调用优化	
 tensor product	张量积	
 term	项	
+term comprehension	项分析	
 term rewriting	项重写	
 term rewriting engine	项重写引擎	
 terminal symbol	终结符	
@@ -968,6 +999,7 @@ token	词法单元
 total function	全函数	
 total order	全序	
 trace	踪迹	
+trace (linguistics)	语迹	
 trace scheduling	踪迹调度	
 transformed SSA	变换后的 SSA	TSSA
 transitive closure	传递闭包	
@@ -978,6 +1010,7 @@ translucent type	半透明类型
 transparent ascription		保留英文
 tree-height balancing	树高平衡	
 tree-pattern matching	树模式匹配	
+trilean	三值逻辑值	
 true dependence	真依赖	
 trusted kernel	可信内核	
 tuple	元组	
@@ -1033,6 +1066,7 @@ type-state	类型状态
 typecase		保留英文
 typed arithmetic expression	有类型算术表达式	
 typed assembly language	有类型汇编语言	
+typed compilation	有类型的编译	
 typed intermediate language	有类型中间语言	
 typed lambda-calculus	有类型 λ 演算	
 typed operational reasoning	有类型操作推理	
