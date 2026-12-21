@@ -126,7 +126,7 @@ Lennart Augustsson: More points for lazy evaluation, May 2011 \
 
 APLAS 的论文简要谈到了“打结”（tying the knot）——一方面它是一项迷人的应用，另一方面也让我们可能用自己的绳子把自己捆住。
 
-#link("https://okmij.org/ftp/Haskell/index.html#memo-off")[Preventing memoization in (AI) search problems] \
+#link("https://okmij.org/ftp/Haskell/index.html#memo-off")[Preventing memoization in (AI) search problems]（已收入本文集的《Haskell 程序设计杂篇》） \
 对于非确定性程序设计、概率程序设计以及一般的 AI 搜索问题来说，惰性求值是一个恼人的障碍，在这些问题中，记忆化恰恰是错误的取舍。
 
 #link("https://okmij.org/ftp/Haskell/Iteratee/describe.pdf")[`describe.pdf`]（334K） \

@@ -4,11 +4,11 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects: an elementary introduction to algebraic effects and handlers]，作者最后更新于 2024 年 1 月 1 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/Computation/var-effect/index.html")[Free Variable as Effect, in Practice]——在编写解释器或编译器时把变量引用当作效应的实际好处；本文集所收的《产生效应》；#link("https://okmij.org/ftp/continuations/stack-env.html")[Stack as the variable binding environment]——把栈当作变量的绑定环境。]
+#note[相关文章：本文集所收的《作为效应的自由变量：实践篇》——在编写解释器或编译器时把变量引用当作效应的实际好处；本文集所收的《产生效应》；本文集所收的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》——把栈当作变量的绑定环境。]
 
 无论是编写解释器或编译器，还是研究逻辑、模型论、程序设计语言理论，很快就得面对变量。众所周知的处理办法是引入#emph[环境]，在逻辑中称为变量指派。不过还有另一种更一般的办法，它与代数效应有关。这并不出人意料：代数效应本就源于对含变量的项及项上的等式的研究，也就是自由代数。
 
-本文用一个简单得令人发指的例子讲解这两种办法。这个例子可以扩展成严格、实际而又有意思的东西，见 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]。
+本文用一个简单得令人发指的例子讲解这两种办法。这个例子可以扩展成严格、实际而又有意思的东西，见 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]（已收入本文集的《为语义一辩》）。
 
 == 指称语义简要回顾
 
@@ -166,7 +166,7 @@ $ ⟦e⟧^e = #tt("hnd") ⟦e⟧^d $
 
 它在 $DD$ 语义中无法验证，因为没有什么能保证：不论关于（比如说）`x` 的意义的提问相对于其他提问在何时提出，它得到的回答都是同一个整数。handler `hnd` 作出了这样的保证，但别的 handler 未必如此。另一方面，(1) 和 (2) 对任何回答提问的策略都成立。
 
-这就是论文 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects] 中内容的预演。在那里会遇到两类语义。一类是像 $DD$ 这样的初始代数语义、问答树语义，它不预设任何回答提问的策略。我们常把这样的语义称为“自由的”，用它验证的恒等式（等式定律）也该称为“自由的”。另一类语义如 $EE$，依赖于某种特定的回答提问的策略，因此能验证更多的恒等式。
+这就是论文 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]（已收入本文集的《为语义一辩》） 中内容的预演。在那里会遇到两类语义。一类是像 $DD$ 这样的初始代数语义、问答树语义，它不预设任何回答提问的策略。我们常把这样的语义称为“自由的”，用它验证的恒等式（等式定律）也该称为“自由的”。另一类语义如 $EE$，依赖于某种特定的回答提问的策略，因此能验证更多的恒等式。
 
 == 简单的状态
 

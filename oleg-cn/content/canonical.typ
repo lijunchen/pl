@@ -323,7 +323,7 @@ Coq 中的 canonical structures 也不做回溯。不过，并没有什么能阻
 
 《类型表示》（本文最后一节）
 
-#link("https://okmij.org/ftp/Computation/types.html#sessions")[Session types without sophistry] \
+#link("https://okmij.org/ftp/Computation/types.html#sessions")[Session types without sophistry]（已收入本文集的《类型杂谈》） \
 在一个大型实用库中的应用。Canonical structures 用来查找序列化器和反序列化器的代码、打印类型，以及实现 `infer`，推断带有任意多个自由端点变量的进程片段的会话类型。
 
 == 元程序设计中的 canonical structures

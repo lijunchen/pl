@@ -536,7 +536,7 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
 
 ==== 参考文献
 
-#link("https://okmij.org/ftp/continuations/stack-env.html")[Stack as the variable binding environment]：借助动态绑定实现词法绑定，包括严格的和惰性的 \
+#link("https://okmij.org/ftp/continuations/stack-env.html")[Stack as the variable binding environment]（已收入本文集）：借助动态绑定实现词法绑定，包括严格的和惰性的 \
 对动态绑定和词法绑定的概述与比较。
 
 === 可扩展效应

@@ -34,14 +34,14 @@
 Backtracking, Interleaving, and Terminating Monad Transformers \
 在 ICFP 2005 上报告的 Functional Pearl 论文。
 
-#link("https://okmij.org/ftp/Haskell/extensible/index.html#introduction")[LogicT as an extensible effect]（已收入本文集的《可扩展效应》） \
+#link("https://okmij.org/ftp/Haskell/extensible/index.html#introduction")[LogicT as an extensible effect]（已收入本文集的《可扩展效应：单子变换器的替代方案》） \
 Haskell Symposium 2015 的论文在第 5 节中描述了 LogicT 的可扩展效应实现。
 
 #link("https://okmij.org/ftp/Haskell/LogicT.tar.gz")[`LogicT.tar.gz`]（12K） \
 论文配套的 Haskell 代码 \
 代码包含 `LogicT` 的两种实现：一种基于流的双 continuation 模型，另一种是使用一等定界 continuation 的直接风格实现，用到 `CCCxe` 或 `CCExc` 库。代码有两个较大的例子：传教士与食人者问题，以及用极小化极大搜索和两种启发式下井字棋。后者在相当程度上基于 Andrew Bromage 的代码。
 
-#link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#cdr-fstream")[How to take a `tail` of a functional stream] \
+#link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#cdr-fstream")[How to take a `tail` of a functional stream]（已收入本文集的《超越 Church 编码：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构》） \
 对拆分函数式流的简短的、去掉语法糖的解释
 
 下一节“简单的公平且终止的回溯单子变换器” \
@@ -111,7 +111,7 @@ Journal of Functional Programming 21(4-5):413--465, 2011 \
 #link("http://doi.org/10.1017/S0956796811000189")[doi:10.1017/S0956796811000189] \
 这是大幅扩充的期刊版本，论文最初发表于 Proc. of ICFP 2009, pp. 11-22
 
-带非确定性的共享定律是在“模观察”的意义下陈述的，但这个概念并没有明确定义。这些定律是同余关系的证明，也留待以后的工作。这项工作已经完成：论文 #link("https://okmij.org/ftp/Denotational.html#exteff")[Reasoning with Extensible Effects] 形式地定义了模 handler（“观察者”）的上下文等价，并引入了证明等式定律是同余关系的框架。
+带非确定性的共享定律是在“模观察”的意义下陈述的，但这个概念并没有明确定义。这些定律是同余关系的证明，也留待以后的工作。这项工作已经完成：论文 #link("https://okmij.org/ftp/Denotational.html#exteff")[Reasoning with Extensible Effects]（已收入本文集的《为语义一辩》）形式地定义了模 handler（“观察者”）的上下文等价，并引入了证明等式定律是同余关系的框架。
 
 #link("https://okmij.org/ftp/Haskell/FLP/Deriving1.hs")[`Deriving1.hs`]（17K） \
 基于另一组定律的可执行小步语义
@@ -123,5 +123,5 @@ Journal of Functional Programming 21(4-5):413--465, 2011 \
 #link("https://okmij.org/ftp/kakuritu/index.html")[HANSEI: Embedded Probabilistic Programming] \
 HANSEI 中非确定性函数的记忆化是按照论文中解释的原理、用线程局部存储实现的。
 
-#link("https://okmij.org/ftp/Haskell/set-monad.html")[Efficient Set monads] \
+#link("https://okmij.org/ftp/Haskell/set-monad.html")[Efficient Set monads]（已收入本文集的《如何限制一个单子而不破坏它》） \
 共享非确定性计算的可能中间结果的另一种方式

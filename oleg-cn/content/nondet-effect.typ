@@ -62,7 +62,7 @@ Conference Record of the Fifth Annual ACM Symposium on Principles of Programming
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/set-monad.html#introduction")[The origins of non-determinism]
+#link("https://okmij.org/ftp/Haskell/set-monad.html#introduction")[The origins of non-determinism]（已收入本文集的《如何限制一个单子而不破坏它》）
 
 本文集所收的《产生效应》
 

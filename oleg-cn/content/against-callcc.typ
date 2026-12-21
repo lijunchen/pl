@@ -199,7 +199,7 @@ POPL 1994 中用 `call/cc` 实现 `shift` 的代码。
 #link("https://okmij.org/ftp/continuations/traps-s48.scm")[`traps-s48.scm`]（3K） \
 另外两个例子的完整代码，用到了动态绑定：或是原生的（fluid），或是作为可移植的库实现的（SRFI-39）。前一个文件应当能在任何 R5RS Scheme 系统上运行。后一个文件使用 Scheme48 的 fluid 变量，以及修正了内存泄漏的 POPL 94 代码（它是 Scheme48 发行版的一部分）。两种情形都会出现同样的问题。
 
-#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[Delimited Dynamic Binding] \
+#link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[Delimited Dynamic Binding]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》） \
 论文第 4.1 节表明，蹦床在语义上并不透明。论文附有为多种语言系统编写的大量代码，演示把动态绑定与用 `call/cc` 实现的定界控制混用时出现的问题。
 
 == 无法避免的性能损失

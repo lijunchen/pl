@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/typeclass.html")[Implementing, and Understanding Type Classes]，初版于 2007 年 3 月 8 日发表在 Caml 邮件列表上，作者最后更新于 2021 年 5 月 3 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]——把（类型类）重载解析看作逻辑程序设计（已收入本文集）；#link("https://okmij.org/ftp/Haskell/TypeClass.html")[Stretching Type Classes]——Haskell 类型类的非常规应用以及关于类型类的讨论。]
+#note[相关文章：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]——把（类型类）重载解析看作逻辑程序设计（已收入本文集）；#link("https://okmij.org/ftp/Haskell/TypeClass.html")[Stretching Type Classes]（已收入本文集的《拓展类型类》）——Haskell 类型类的非常规应用以及关于类型类的讨论。]
 
 == 引言
 
@@ -620,4 +620,4 @@ P. J. Stuckey and M. Sulzmann. A theory of overloading. _ACM Transactions on Pro
 Assia Mahboubi, Enrico Tassi. Canonical Structures for the working Coq user. #link("http://doi.org/10.1007/978-3-642-39634-2_5")[doi:10.1007/978-3-642-39634-2_5] \
 另见：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures for a working ML programmer]，或者说：人人可用的 implicits。
 
-#link("https://okmij.org/ftp/Haskell/types.html#translucent-functor")[Translucent applicative functors in Haskell]：把 OCaml 的模块系统与 Haskell 的类型类相对照。
+#link("https://okmij.org/ftp/Haskell/types.html#translucent-functor")[Translucent applicative functors in Haskell]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）：把 OCaml 的模块系统与 Haskell 的类型类相对照。

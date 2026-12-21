@@ -85,7 +85,7 @@ HList 论文《Strongly typed heterogeneous collections》附带的源代码演�
 文学式（literate）Haskell 代码。对这一技术的完整描述、对参数个数可变的函数的类型推断的解释，以及许多例子。 \
 这些代码和解释以“Re: how to write a list builder? fixpoint?”为题，于 2004 年 6 月 1 日至 8 日在 Haskell 和 Haskell-Cafe 邮件列表上分多条消息发布。
 
-#link("https://okmij.org/ftp/Haskell/types.html#HList")[Strongly typed heterogeneous collections]
+#link("https://okmij.org/ftp/Haskell/types.html#HList")[Strongly typed heterogeneous collections]（已收入本文集的《近似的依赖类型程序设计》）
 
 多变元复合（见本文最后一节）
 
@@ -125,7 +125,7 @@ HList 论文《Strongly typed heterogeneous collections》附带的源代码演�
 文学式 Haskell 代码，含对这一技术的完整描述和例子 \
 这些代码和解释以“Keyword arguments”为题，于 2004 年 8 月 13 日（星期五）14:58:34 -0700 发布在 Haskell 邮件列表上。
 
-#link("https://okmij.org/ftp/Haskell/types.html#HList")[Strongly typed heterogeneous collections] \
+#link("https://okmij.org/ftp/Haskell/types.html#HList")[Strongly typed heterogeneous collections]（已收入本文集的《近似的依赖类型程序设计》） \
 关键字参数的代码依赖于 HList 库，后者实现了强类型的多态开放记录。事实上，关键字参数的代码就是 HList 库所带的例子之一。
 
 参数个数可变（类型各异）的函数（见上一节）
@@ -494,7 +494,7 @@ Andrew U. Frank 在 2009 年 9 月 10 日发布在 Haskell-Cafe 上的一条消�
 带注释的 Haskell 代码，含完整的实现 \
 它以“Re: retrieving arguments for functions from a heterogenous list”为题，于 2009 年 9 月 15 日（星期二）23:58:39 -0700 (PDT) 发布在 Haskell-Cafe 邮件列表上。
 
-#link("https://okmij.org/ftp/Haskell/types.html#HList")[Strongly typed heterogeneous collections] \
+#link("https://okmij.org/ftp/Haskell/types.html#HList")[Strongly typed heterogeneous collections]（已收入本文集的《近似的依赖类型程序设计》） \
 HList 论文第 7 节描述了以类型为索引的积（TIP）。TIPTransform 的代码作为一个例子收入了 HList 发行版。
 
 == Haskell 中的范畴积
