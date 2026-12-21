@@ -382,8 +382,27 @@ def build_oleg(project, output):
         head, body = compile_chapter(entry)
         chapters[name] = body.replace('<section role="doc-endnotes">',
                                       '<section role="doc-endnotes"><h2>注释</h2>')
-    render_reader(head, chapters, "Oleg 文集", "Oleg Kiselyov 著 · 中文译稿", output,
-                  premise="Selected essays from okmij.org", tag="Oleg")
+    render_reader(head, chapters, "Oleg 文集", "Oleg Kiselyov 著 · 中文译稿", output, index=oleg_index)
+
+
+def oleg_index(labels):
+    # Like okmij.org, the index uses short topic names. Keep full titles on the
+    # links and list new translations even before they have a topic.
+    template = (TEMPLATE / "oleg.html").read_text()
+    listed = set()
+
+    def article(match):
+        name = match[1]
+        if name not in labels:
+            raise ValueError(f"Unknown chapter {name}.html linked from oleg.html")
+        listed.add(name)
+        title = re.sub(r"<[^>]+>", "", labels[name]).strip()
+        return f'{match[0]} title="{html.escape(html.unescape(title))}"'
+
+    template = re.sub(r'href="([\w-]+)\.html"', article, template)
+    extra = "；".join(f'<a href="{name}.html">{label}</a>'
+                     for name, label in labels.items() if name not in listed)
+    return template.replace("<!-- more -->", f"<dt>其他文章</dt><dd>{extra}</dd>" if extra else "")
 
 
 def build_ssa(project, output):
@@ -528,7 +547,7 @@ def decorate(content, book):
                   r'<h\1\2><span class="section-number">\3</span>', content)
 
 
-def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag=""):
+def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag="", index=None):
     output.mkdir(parents=True, exist_ok=True)
     # Pages caches assets for ten minutes; a content hash makes each deploy load its own CSS and JS.
     version = {asset: hashlib.sha256((TEMPLATE / asset).read_bytes()).hexdigest()[:10]
@@ -604,6 +623,9 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         if i + 1 < len(names):
             nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
         page(name, plain + " · " + title, "".join(nav), content, "".join(sections))
+    if index is not None:
+        (output / "index.html").write_text(index(labels))
+        return
     # The title page reads as an inference rule: the original title over the bar, the translation below.
     page("index", title, catalog,
          f'<header class="book-title"><div class="inference-head"><p class="premise" lang="en">{premise}</p>'
