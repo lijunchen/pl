@@ -13,7 +13,7 @@
 - 定界控制的类型可靠性的机械化证明
 - 逻辑框架中的加强
 - 证明一些有趣的函数终止
-- #link("https://okmij.org/ftp/formalizations/inductive-definitions.html")[逻辑框架与逻辑程序设计中的归纳证明]
+- #link("https://okmij.org/ftp/formalizations/inductive-definitions.html")[逻辑框架与逻辑程序设计中的归纳证明]（已收入本文集）
 
 == 在 Twelf 中形式化证明类型可靠性的语法方法
 
@@ -41,11 +41,11 @@ fprog : focus E PPV C -> of E T -> eval E E' -> type.
 %total {} (fprog _ _ _).
 ```
 
-用的是同一个引理 `tpsfocus`——它断言，如果表达式是良类型的，那么聚焦的结果也是良类型的。求值上下文用元层面的函数建模。
+共用同一个引理 `tpsfocus`——它断言，如果表达式是良类型的，那么聚焦的结果也是良类型的。求值上下文用元层面的函数建模。
 
 === 版本
 
-当前版本为 1.0，2006 年 8 月 30 日
+当前版本为 1.0，2006 年 8 月 30 日。
 
 === 参考文献
 
@@ -59,7 +59,7 @@ Information and Computation, v115, N1, pp. 38-94, 1994
 
 == 单子式的（元）System F
 
-我们举例说明，怎样把加上单子的 System F 形式化，并机械地证明它的类型可靠性。我们照搬 Moggi 和 Fagorzi 的做法，把单子式语言当作元语言，用两个相互递归的求值器。由于我们选用的单子有其特殊之处，类型可靠性的证明就成了受递归锁保护的临界区的安全性证明（所谓的“yield 性质”）。
+我们举例说明，怎样把加上单子的 System F 形式化，并机械地证明它的类型可靠性。我们照搬 Moggi 和 Fagorzi 的做法，把单子式语言当作元语言，用两个相互递归的求值器。我们选用了特定的单子，于是类型可靠性的证明就成了受递归锁保护的临界区的安全性证明（所谓的“yield 性质”）。
 
 我们的总体目标是设计一个信任内核，静态地保证（递归的、多层的）临界区的安全：程序可以再次进入临界区，但在完全退出临界区以前，绝不能执行任何阻塞操作。为了证明信任内核确实强制了 yield 性质，我们推广了先前用于空表和数组边界检查的语法证明。我们定义一门语言 Strict，给它一个可靠的类型系统，然后证明，在 Lax（Haskell 的一个理想化版本）中，凡是只用到信任内核导出的名字的良类型程序，都是某个良类型的 Strict 程序翻译出来的。
 
@@ -69,7 +69,7 @@ Strict 的动态语义用两个相互递归的归约函数表述。#emph[化简]
 
 执行 `disable` 和 `yield` 时，分别要改变和检查中断级别。相应地，只有这两个构造需要 System F 和单子的标准定型规则以外的规则。恰恰是这几条定型规则保证了 yield 性质，这并非巧合。我们对类型保持和进展性的机械化证明，实质上验证了 `disable` 和 `yield` 的定型规则与它们的动态语义相符。
 
-我们用 Twelf 给出 Strict 的详尽的形式语义，以及类型保持和进展性的完整的形式证明。有了两种求值关系——化简和执行，分别对应于语言的两个层次——我们就得为两者都证明进展性和保持性。
+我们用 Twelf 给出 Strict 的详尽的形式语义，以及类型保持和进展性的完整的形式证明。由于有两种求值关系——化简和执行，分别对应于语言的两个层次——我们得为两者都证明进展性和保持性。
 
 我们的语义基本上是小步的，不过上下文是隐式的：我们不断聚焦，直到碰上一个可约式。下面几个特点使我们形式化的语义有别于 Twelf 中的许多其他形式化。第一，我们的归约关系的规则互不重叠（因而语义是确定的）。第二，小步语义（虽然比 Twelf 发行包中拿 mini-ML 等例子演示的大步语义复杂些）给出了#emph[有意义的]进展性定理。Twelf 中许多形式化并不区分良类型的发散项和类型不对的项：两者都导致归约不终止。反之，在我们的动态语义里，无意义的项的确会卡住，而不会发散；我们证明了良类型项不会卡住。
 
@@ -77,7 +77,7 @@ Strict 的动态语义用两个相互递归的归约函数表述。#emph[化简]
 
 === 版本
 
-当前版本为 1.2，2007 年 11 月
+当前版本为 1.2，2007 年 11 月。
 
 === 参考文献
 
@@ -110,14 +110,14 @@ eval : {E:exp T} non-value E  -> exp T -> type.
 
 === 版本
 
-当前版本为 1.0，2009 年 1 月
+当前版本为 1.0，2009 年 1 月。
 
 === 参考文献
 
 #link("http://twelf.plparty.org/wiki/Intrinsic_encoding")
 
 #link("https://okmij.org/ftp/formalizations/tagless-l.elf")[`tagless-l.elf`]（8K） \
-带整数、算术和不动点的、简单类型的按值调用 lambda 演算的内在编码，采用高阶抽象语法。动态语义是小步的，没有显式的上下文：对象层面没有，元层面也没有（所有 world 声明都是空的）。这份 Twelf 代码定义了求值器，给出了类型可靠性（主体归约和进展性）的机械化证明。我们用这个文件里的证明风格来证明带 shift/reset 和效应定型的演算的类型可靠性。
+简单类型的按值调用 lambda 演算（带整数、算术和不动点）的内在编码，采用高阶抽象语法。动态语义是小步的，没有显式的上下文：对象层面没有，元层面也没有（所有 world 声明都是空的）。这份 Twelf 代码定义了求值器，给出了类型可靠性（主体归约和进展性）的机械化证明。我们用这个文件里的证明风格来证明带 shift/reset 和效应定型的演算的类型可靠性。
 
 #link("http://twelf.plparty.org/wiki/Summer_school_2008") \
 具体说来，是第 3 讲：Type safety for MinML (intrinsic encoding)
@@ -138,7 +138,7 @@ Frank Pfenning: ‘Church and Curry: Combining Intrinsic and Extrinsic Typing’
 
 === 版本
 
-当前版本为 1.0，2009 年 1 月
+当前版本为 1.0，2009 年 1 月。
 
 === 参考文献
 
@@ -160,7 +160,7 @@ Twelf 形式化
 
 === 版本
 
-当前版本为 2010 年 9 月
+当前版本为 2010 年 9 月。
 
 === 参考文献
 
@@ -186,7 +186,7 @@ Twelf Wiki 上的文章举了个需要加强的例子。文中给出了一种解
 
 === 版本
 
-当前版本为 1.0，2008 年 3 月 1 日
+当前版本为 1.0，2008 年 3 月 1 日。
 
 === 参考文献
 
@@ -203,13 +203,13 @@ Twelf 代码，演示加强问题的一个简单例子，以及两种简单得�
 #link("https://okmij.org/ftp/formalizations/translation-problem.elf")[`translation-problem.elf`]（7K） \
 一个更切合实际的加强的例子：把一个高阶抽象语法表达式翻译成另一个时，证明翻译的全性或其他元理论性质。
 
-#link("https://okmij.org/ftp/meta-programming/calculi.html#lambda-am1")[Two-level staged calculus with environment classifiers, `run` and cross-stage persistence] \
+#link("https://okmij.org/ftp/meta-programming/calculi.html#lambda-am1")[Two-level staged calculus with environment classifiers, `run` and cross-stage persistence]（已收入本文集的《可靠的代码生成：定义、模型、挑战》） \
 两层按值调用演算的 Twelf 形式化，以 Taha 和 Nielsen 的 “Environment Classifiers”（POPL03）中的 lambda-a 为基础。 \
 我们机械地证明，任何不是值的项都可以分解成一个可能开放的预值和一个可能引入绑定的上下文。我们证明了基本归约保持类型。
 
 == 证明一些有趣的函数终止
 
-Twelf、Agda 和 Coq 的终止性检查器不难证明按结构归纳的函数和关系终止。靠着字典序，Twelf 的终止性检查器甚至能对付 Ackermann 一类的函数。可惜，许多函数的终止性要难看出来得多；常常到头来我们证明的远不止终止性，还有关于函数行为的详尽性质。
+Twelf、Agda 和 Coq 的终止性检查器能比较轻松地证明按结构归纳的函数和关系终止。靠着字典序，Twelf 的终止性检查器甚至能对付 Ackermann 一类的函数。可惜，许多函数的终止性要难看出来得多；常常到头来我们证明的远不止终止性，还有关于函数行为的详尽性质。
 
 一个好例子是 McCarthy 的 91 函数：
 
@@ -223,7 +223,7 @@ f91(n,k) = if k <= n then n else f91(f91(n+1,k),k)
 
 === 版本
 
-当前版本为 1.0，2008 年 9 月
+当前版本为 1.0，2008 年 9 月。
 
 === 参考文献
 

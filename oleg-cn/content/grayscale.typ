@@ -33,7 +33,7 @@ Mac 和 PowerMac，Win95/WinNT
 
 == 版本
 
-当前版本为 2.4，2000 年 12 月
+当前版本为 2.4，2000 年 12 月。
 
 == 参考文献
 
@@ -42,6 +42,6 @@ Mac 和 PowerMac，Win95/WinNT
 #link("https://okmij.org/ftp/image/grayimage-2.4.tar.gz")[`grayimage.tar.gz`]（258K） \
 完整的源代码以及验证／示例代码
 
-#link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[在 Scheme 中处理 TIFF 文件]
+#link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[在 Scheme 中处理 TIFF 文件]（已收入本文集的《二进制 I/O 及其应用》）
 
-需要 #link("https://okmij.org/ftp/Communications.html#cpp.advio")[高级 I/O 与算术压缩类库]。
+需要 #link("https://okmij.org/ftp/Communications.html#cpp.advio")[高级 I/O 与算术压缩类库]（已收入本文集的《通信》）。

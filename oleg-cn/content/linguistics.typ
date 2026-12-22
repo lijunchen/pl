@@ -8,11 +8,11 @@
 - 就一切实际用途而言，Lambek 文法与上下文无关文法强等价
 - 静态的正统一阶逻辑中的回指
 - Continuation 层级与量词辖域
-- #link("https://okmij.org/ftp/gengo/NASSLLI10/")[Lambda：句法与语义的终极接口]
+- #link("https://okmij.org/ftp/gengo/NASSLLI10/")[Lambda：句法与语义的终极接口]（已收入本文集）
 - #link("https://okmij.org/ftp/gengo/poly-event/")[多项式事件语义：一种无变量的事件语义]（已收入本文集）
 - 两种风格的语义分析：证明搜索与计算
-- #link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义（TS）]
-- #link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]
+- #link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义（TS）]（已收入本文集的《变换语义（TS）：把句法逐步变换为语义》）
+- #link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]（已收入本文集）
 - Montague 语义与 Scala 程序设计
 - 讲给计算机科学家听的 Lambek 文法
 - 典型的成分与非典型的并列：范畴语法的一个简单解释
@@ -22,7 +22,7 @@
 
 == Montague 语义与 Scala 程序设计
 
-Scala 程序设计语言有个特性，在自然语言里很显眼。把这个特性引入 Scala，或许就是为了让我们的语言直觉指引我们写程序。
+Scala 程序设计语言有个特性，在自然语言里十分突出。把这个特性引入 Scala，或许就是为了让我们的语言直觉指引我们写程序。
 
 我说的这个特性是匿名函数的记法：下划线。看来，在 Scala 里，
 
@@ -167,14 +167,14 @@ New Frontiers in Artificial Intelligence. JSAI-isAI 2019. Lecture Notes in Compu
 #link("https://okmij.org/ftp/gengo/LambekACG-talk.pdf")[`LambekACG-talk.pdf`]（257K） \
 2019 年 11 月 12 日在日本横滨举行的 LENLS 2019 上所作的报告。
 
-#link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]
+#link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]（已收入本文集）
 
 后文“讲给计算机科学家听的 Lambek 文法”一节 \
 这份报告从直观上说明了，为什么把 Lambek 文法和上下文无关文法联系起来这么难。
 
 == “相同”“不同”“总共”的组合语义
 
-对于 #emph[same]（相同）、#emph[different]（不同）之类的对称谓词的内部解读，以及 #emph[a total of]（总共）之类的求和短语，我们提出一种严格组合的统一处理办法。我们的分析容许对称谓词和求和谓词在同一句中出现多次，还可伴有多个量化成分。我们把对称谓词和求和短语当作对选择函数作量化的、宽辖域的广义存在量词。和 Barker 的寄生辖域一样，我们把对称表达式和求和表达式看成广义量词，并把它们和全称量化联系起来。不过，我们的量词取宽辖域，而不是寄生辖域，并且避开了 Barker 对全称量化的非标准解释。
+对于 #emph[same]（相同）、#emph[different]（不同）之类的对称谓词的内部解读，以及 #emph[a total of]（总共）之类的求和短语，我们提出一种严格组合的统一处理办法。同一句中多次出现的对称谓词和求和谓词，连同与之并存的多个量化成分，我们的分析都能处理。我们把对称谓词和求和短语当作对选择函数作量化的、宽辖域的广义存在量词。和 Barker 的寄生辖域一样，我们把对称表达式和求和表达式看成广义量词，并把它们和全称量化联系起来。不过，我们的量词取宽辖域，而不是寄生辖域，并且避开了 Barker 对全称量化的非标准解释。
 
 我们借助熟悉的量词提升框架来介绍这些分析。我们把这个框架说得更精确些，把它当作类型逻辑语法的一个不那么形式化的版本。
 
@@ -220,7 +220,7 @@ New Frontiers in Artificial Intelligence. JSAI-isAI 2019. Lecture Notes in Compu
 #link("https://okmij.org/ftp/gengo/applicative-symantics/AACG1.pdf")[`AACG1.pdf`]（263K） \
 Applicative Abstract Categorial Grammars in Full Swing \
 发表于 LENLS 2015 论文集，Springer 的 Lecture Notes in Artificial Intelligence 10091，第 66–78 页，2017 年。 \
-上文摘自这篇论文的引言。末尾暗示的那种更抽象的计算方法，后来终于发展成了#link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义（TS）]。
+上文摘自这篇论文的引言。末尾暗示的那种更抽象的计算方法，后来终于发展成了#link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义（TS）]（已收入本文集的《变换语义（TS）：把句法逐步变换为语义》）。
 
 == Continuation 层级与量词辖域
 
@@ -280,7 +280,7 @@ Lambek 演算和 Lambek 文法虽有坚实的逻辑基础，Lambek 演算还是�
 
 === 参考文献
 
-AACG 经过简化、打磨和进一步的发展，成了#link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义]。
+AACG 经过简化、打磨和进一步的发展，成了#link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义]（已收入本文集的《变换语义（TS）：把句法逐步变换为语义》）。
 
 #link("https://okmij.org/ftp/gengo/applicative-symantics/AACG.pdf")[`AACG.pdf`]（277K） \
 论文发表于 NLCS'15: Third Workshop on Natural Language and Computer Science 的论文集 \

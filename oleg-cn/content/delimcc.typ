@@ -23,11 +23,11 @@
 
 我们描述 OCaml 中多提示符定界控制操作符的第一个#emph[直接]实现。说它直接，是因为它只捕获控制栈中用得着的那一段。这个实现是个库，无须改动 OCaml 的编译器或运行时系统，因而与现有的 OCaml 源代码和二进制代码完全兼容。从 2006 年起，这个库在实践中就用得很有成效。
 
-我们从给出定义的那台机器出发，逐步细化，导出一台抽象机，再把这个库作为抽象机的实现来介绍。从抽象机的角度看，我们得以提炼出一套极小的 API，叫作 scAPI，实现多提示符定界控制，有它就够了。我们论证，一个语言系统只要支持异常处理和栈溢出处理，就支持 scAPI。以 OCaml 的字节码系统和本机码系统为例，我们的库说明了如何用 scAPI 在一门有类型的语言里实现多提示符定界控制。这个办法是通用的，已经有人用它给别的现有语言系统添上了多提示符定界控制。
+我们从定义性机器出发，逐步细化，导出一台抽象机，再把这个库作为抽象机的实现来介绍。从抽象机的角度看，我们得以提炼出一套极小的 API，叫作 scAPI，实现多提示符定界控制，有它就够了。我们论证，一个语言系统只要支持异常处理和栈溢出处理，就支持 scAPI。以 OCaml 的字节码系统和本机码系统为例，我们的库说明了如何用 scAPI 在一门有类型的语言里实现多提示符定界控制。这个办法是通用的，已经有人用它给别的现有语言系统添上了多提示符定界控制。
 
 === 版本
 
-当前版本为 2012 年 2 月
+当前版本为 2012 年 2 月。
 
 === 参考文献
 
@@ -38,7 +38,7 @@
 #link("https://okmij.org/ftp/continuations/caml-shift-talk.pdf")[`caml-shift-talk.pdf`]（182K） \
 2010 年 4 月 21 日在 FLOPS10 上所作报告的幻灯片
 
-#link("https://okmij.org/ftp/continuations/green-fork.html")[`shift` as a green `fork(2)`] \
+#link("https://okmij.org/ftp/continuations/green-fork.html")[`shift` as a green `fork(2)`]（已收入本文集的《把 shift 看作 green fork》） \
 报告中用来引出 delimcc 库的例子
 
 后文“字节码和本机码 OCaml 中定界 continuation 的直接实现”一节
@@ -47,7 +47,7 @@
 
 #emph[delimcc] 是 OCaml 的多提示符定界控制操作符库。它实现了 Dybvig、Peyton Jones 和 Sabry 的接口的一个超集，提供 `shift`/`reset`、`control`/`prompt`、`shift0`、`control0` 这些定界 continuation 操作符，容许有多个提示符，提示符的类型任意。从 2006 年起，这个库就用得很有成效，用来实现（定界）动态绑定、概率程序设计、带嵌套事务的 CGI 程序设计、高效易懂的直接风格代码生成器、通过求值对 MapReduce 循环体做正规化，以及自动把 RPC 请求打包。本网站详细介绍了这些以及别的使用 delimcc 的例子。
 
-delimcc 库是第一个在有类型、成熟的主流语言中#emph[直接]实现定界控制的库。它只捕获当前 continuation 中用得着的前缀，无须做代码变换，与语言原生的异常也配合得来。异常 handler 可以随定界 continuation 一起捕获（装入捕获的 continuation 时也就一并恢复），而异常会沿途撤掉提示符。这个实现没有定型上的问题，没有古怪的 `'a cont` 类型，也用不着什么魔法。
+delimcc 库是第一个在有类型、成熟的主流语言中#emph[直接]实现定界控制的库。它只捕获当前 continuation 中用得着的前缀，无须做代码变换，与语言原生的异常也配合得来。异常处理器可以随定界 continuation 一起捕获（装入捕获的 continuation 时也就一并恢复），而异常会沿途撤掉提示符。这个实现没有定型上的问题，没有古怪的 `'a cont` 类型，也用不着什么魔法。
 
 delimcc 库是个纯粹的库，对 OCaml 系统#emph[不作任何]改动，既不改编译器，也不改运行时系统。因此，这个库与任何 OCaml 程序和任何（编译好的）OCaml 库都完全兼容。对于不捕获定界 continuation 的代码，delimcc 库无论在性能上还是在别的方面都没有影响。
 
@@ -63,7 +63,7 @@ delimcc 库的字节码版支持把捕获的 continuation 序列化。库中还�
 
 === 版本
 
-当前版本为 2023 年 6 月
+当前版本为 2023 年 6 月。
 
 === 参考文献
 
@@ -77,7 +77,7 @@ J. Functional Programming, v17, N6, pp. 687--730, 2007
 前面“OCaml 中的定界控制，抽象地讲和具体地讲”一节 \
 实现技术的说明
 
-#link("https://okmij.org/ftp/ML/ML.html#persistent-delim2cc")[Persistent twice-delimited continuations] \
+#link("https://okmij.org/ftp/ML/ML.html#persistent-delim2cc")[Persistent twice-delimited continuations]（已收入本文集的《ML 程序设计》） \
 说明如何把捕获的定界 continuation 序列化
 
 #link("https://okmij.org/ftp/continuations/cc-monad.ml")[`cc-monad.ml`]（8K） \
@@ -154,7 +154,7 @@ test5 = runIdentity . runCC $
 
 === 版本
 
-当前版本为 2018 年 12 月
+当前版本为 2018 年 12 月。
 
 === 参考文献
 
@@ -170,7 +170,7 @@ Gasbichler 和 Sperber 的定界控制微基准测试（实现 amb 操作符）�
 
 Dybvig、Peyton Jones 和 Sabry 的论文（JFP 2007）所描述的定界 continuation 的单子框架已经有了许多应用，例如公平回溯搜索、final 风格的 zipper 和概率程序设计。积累了丰富的经验以后，我们看出还有些地方可以改进，既能提高效率，更主要的是能方便程序员。下面三个新库是这个增强了的框架的几种新实现。例如，现在提示符可以绑定到顶层标识符上，再也不必显式地传来传去，也不必借助额外的 Reader 单子来传了。在好几个平台上实现定界控制的经验，也使这些新库受益匪浅。
 
-三个库提供的都是单子变换器，都有捕获和重新装入定界 continuation 的基本操作：`pushPrompt`、`shift`、`shift0`、`control`、`takeSubCont/pushSubCont`。三个库都支持多个有类型的提示符，跟 Dybvig、Peyton Jones、Sabry 论文中最初的实现都大不一样。比方说，这些新库没有一个用到 `unsafeCoerce`。三个实现都是从定界控制的规格说明推导出来的，有的从归约语义，有的从定义性解释器。新库更快。
+三个库提供的都是单子变换器，都有捕获和重新装入定界 continuation 的基本操作：`pushPrompt`、`shift`、`shift0`、`control`、`takeSubCont/pushSubCont`。三个库都支持多个有类型的提示符。三个库跟 Dybvig、Peyton Jones、Sabry 论文中最初的实现都大不一样。比方说，这些新库没有一个用到 `unsafeCoerce`。三个实现都是从定界控制的规格说明推导出来的，有的从归约语义，有的从定义性解释器。新库更快。
 
 新库之间的差别在于性能、容易理解的程度、对基础单子或提示符类型的约束、提示符的种类以及对全局提示符的支持。三个库名叫 `CCRef`、`CCExc` 和 `CCCxe`。
 
@@ -213,7 +213,7 @@ incr n = ((return . (n +)) =<<)
 
 === 版本
 
-当前版本为 2010 年 9 月
+当前版本为 2010 年 9 月。
 
 === 参考文献
 
@@ -232,7 +232,7 @@ Kido Takahiro（shelarcy）好意调整了代码，并为 Hackage 打好了包�
 回归测试集，附有使用各种提示符的大量例子
 
 #link("https://okmij.org/ftp/continuations/CCmonad/Bench_nondet.hs")[`Bench_nondet.hs`]（10K） \
-用来估计使用定界控制的开销的微基准测试。至于这些库给不用定界控制操作符的代码带来的间接开销，这个基准测试就测不出来了。所以它并不切合实际。
+用来估计使用定界控制的开销的微基准测试。至于这些库给不用定界控制操作符的代码带来的间接开销，这个基准测试就测不出来了。所以它并不贴近实际。
 
 #link("https://okmij.org/ftp/continuations/CCmonad/Generator1.hs")[`Generator1.hs`]（3K） \
 #link("https://okmij.org/ftp/continuations/CCmonad/Generator2.hs")[`Generator2.hs`]（7K） \
@@ -257,7 +257,7 @@ PDF 的第 57 页定义了多提示符定界控制的冒泡（自底向上）归
 
 === 版本
 
-当前版本为 2007 年 12 月 12 日
+当前版本为 2007 年 12 月 12 日。
 
 === 参考文献
 
@@ -292,13 +292,13 @@ OchaCaml 有两大特色，一是 `shift`/`reset` 的类型系统具有回答类
 
 这个库靠 `call/cc` 捕获 continuation。凡是用 `call/cc` 来实现定界控制的，包括 Filinski 最初对 shift 的实现，碰上别的效应时都得格外小心，这个库也不例外。这里说的别的效应包括动态绑定、异常，或是另有地方独立使用 `call/cc`。
 
-delimcc 的 Scheme 实现，见证了用 scAPI 来实现定界控制这一办法的通用性。这里的代码是从 `CCRef` 的 Haskell 代码直译过来的。虽然在任何 R5RS Scheme 系统上都能用，但只有在 `call/cc` 实现得很高效的系统上，如 Chez Scheme、Scheme48、Gambit、Larceny，才有理由指望它有好的性能。
+delimcc 的 Scheme 实现证明了用 scAPI 来实现定界控制这一办法的通用性。这里的代码是从 `CCRef` 的 Haskell 代码直译过来的。虽然在任何 R5RS Scheme 系统上都能用，但只有在 `call/cc` 实现得很高效的系统上，如 Chez Scheme、Scheme48、Gambit、Larceny，才有理由指望它有好的性能。
 
 把代码特化到只有一个提示符、只有 `shift` 这一个操作符的情形，就得到了 R5RS Scheme 中 `shift`/`reset` 的一种新实现。即便系统对 `call/cc` 的支持很低效，这个实现也有一个好处：#emph[不]泄漏内存。#emph[即使] `call/cc` 复制整个栈，捕获下来、由 `shift` 具体化的 continuation 也只是完整的 continuation 中用得着的那个前缀。换句话说，我们自动得到了所谓的 JAR 技巧（见 Scheme48 发行包里的 shift-reset.scm）。
 
 === 版本
 
-当前版本为 2009 年 10 月
+当前版本为 2009 年 10 月。
 
 === 参考文献
 
@@ -319,13 +319,13 @@ Gasbichler 和 Sperber 的一个微基准测试
 
 我们第一次给出 Friedman 和 Felleisen 的全部四个定界控制操作符的#emph[通用]而直接的实现：从 `-F-`（类似 `cupto`），经 `+F-`（又名 `control`），到 `+F+`（又名 `shift`）。这段 R5RS Scheme 代码以两个布尔标志为参数：`is-shift` 和 `keep-delimiter-upon-effect`。两个标志的四种组合对应四个定界控制操作符。我们可以在运行时改变标志，于是就能在运行时把 `shift` 变成 `control`。回归测试代码正是这么做的，因而四个 `*F*` 操作符它都能测。
 
-代码靠 `call/cc` 捕获不定界 continuation，另用一个全局可变单元。结果，这些东西不但够实现 `shift/reset`（Danvy/Filinski），也够实现 `control/prompt` 和别的 `F` 操作符。跟 Sitaram 和 Felleisen 对 `control` 的实现不同，我们的代码用不着判断 continuation 是否相等，也简单得多。我们对四个 `F` 操作符的实现都是直接实现，不靠模拟，因而性能最好。
+代码靠 `call/cc` 捕获不定界 continuation，另用一个全局可变单元。事实证明，这些不但足以实现 `shift/reset`（Danvy/Filinski），也够实现 `control/prompt` 和别的 `F` 操作符。跟 Sitaram 和 Felleisen 对 `control` 的实现不同，我们的代码用不着判断 continuation 是否相等，也简单得多。我们对四个 `F` 操作符的实现都是直接实现，不靠模拟，因而性能最好。
 
 从这个实现立刻就能得到 `control`/`prompt` 的一个 CPS 变换，从而证实了单中杰（Chung-chieh Shan）的结果。这个变换跟 Dybvig、Peyton Jones 和 Sabry 论文中讨论的那一个几乎完全相同。
 
 === 版本
 
-当前版本为 1.2，2005 年 7 月 15 日
+当前版本为 1.2，2005 年 7 月 15 日。
 
 === 参考文献
 
@@ -339,7 +339,7 @@ JFP, v17, N6, pp. 687--730, 2007
 
 == 定界 continuation 也能做 dynamic-wind
 
-为了保证发生非局部控制效应时能够释放（以及重新分配）资源，定界控制也需要像 `dynamic-wind` 这样的东西。幸好，有了定界控制操作符，写应用程序的人就能自己写 `dynamic-wind` 了。这个函数不再是原语，不再难以解释，也不再非由语言实现来提供不可。下面给出一段示例代码，推广一下大家熟悉的把异常重新抛出的做法。
+为了保证发生非局部控制效应时能够释放（以及重新分配）资源，定界控制也需要像 `dynamic-wind` 这样的东西。幸好，有了定界控制操作符，写应用程序的人就能自己写 `dynamic-wind` 了。这个函数不再是原语，不再难以解释，也不再非由语言实现来提供不可。下面给出一段示例代码，它是大家熟悉的重新抛出异常这一做法的推广。
 
 `dynamic-wind` 是 Scheme 中最复杂的过程之一。且不说读懂它要花多少时间，单看 R5RS 或 R7RS 草案里对它的描述有多长，就知道了。可是，要防止资源泄漏，这个过程又是少不了的。看看下面这段代码，它在处理文件数据时用 `call/cc` 作非局部退出：
 
@@ -353,7 +353,7 @@ JFP, v17, N6, pp. 687--730, 2007
 
 Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文件关上。可惜，一旦从非局部出口退了出去，文件就一直开着了。
 
-问题还远不止没关文件这么简单。下面的例子里，一次非局部的控制转移就悄悄地破坏了动态绑定的实现。假定我们在写一个美化打印器，为预定的行宽引入了一个动态绑定的参数。我们用所谓“浅绑定”这种高效的办法来实现这个参数。
+问题还远不止没关文件这么简单。下面的例子里，一次非局部的控制转移就悄悄地破坏了动态绑定的实现。假定我们在写一个美化打印器，为目标行宽引入了一个动态绑定的参数。我们用所谓“浅绑定”这种高效的办法来实现这个参数。
 
 ```scheme
 (define current-line-width 80)
@@ -401,7 +401,7 @@ Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文�
 
 显然，要是不用 `call/cc` 而用定界 continuation 操作符来作非局部的控制转移，也会碰到同样的问题。定界控制也需要像 `dynamic-wind` 这样的东西。幸好，定界控制又让我们能自己写出 `dynamic-wind`。
 
-我们不用 `shift`，改用一个跟它完全等价的控制操作符 `yield`。许多用 `shift` 的地方，实际上用的就是 `yield`。（既然 `shift` 能用 `yield` 写出来，反过来也一样，表达力就一点也没损失。）
+我们不用 `shift`，改用一个跟它完全等价的控制操作符 `yield`。许多用 `shift` 的地方，实际上用的就是 `yield`。（`shift` 能用 `yield` 写出来，反之亦然，所以表达力一点也没有损失。）
 
 ```scheme
 (define (yield-record-tag) yield-record-tag)
@@ -433,7 +433,7 @@ Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文�
        ))))
 ```
 
-它可以原封不动地顶替 R5RS 的 `dynamic-wind`。的确如此，因为 `call/cc` 也可以用 `yield` 写出来。所附代码演示了把 `call/cc` 和 `dynamic-wind` 都用 `yield` 重新实现以后，以前用它们的那些例子怎样照常工作。
+它可以原封不动地顶替 R5RS 的 `dynamic-wind`。真的可以：`call/cc` 也能用 `yield` 写出来。所附代码演示了把 `call/cc` 和 `dynamic-wind` 都用 `yield` 重新实现以后，以前用它们的那些例子怎样照常工作。
 
 所附代码的最后一个例子展示了一个简单的生成器，或者说两个协程，各有自己的动态环境：
 
@@ -460,7 +460,7 @@ Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文�
 
 === 版本
 
-当前版本为 2008 年，2012 年 3 月略有修订
+当前版本为 2008 年，2012 年 3 月略有修订。
 
 === 参考文献
 

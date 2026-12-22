@@ -9,7 +9,7 @@
 - 外包
 - 以 tagless-final 风格在 OCaml 中嵌入 C 的一个子集
 - tagless-final 风格的可变变量
-- #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[带有一些正确性保证的、实际的、模块化的、可组合的代数优化：DAXPY] \
+- #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[带有一些正确性保证的、实际的、模块化的、可组合的代数优化：DAXPY]（已收入本文集的《几经周折优化 AXPY》） \
   一个进阶的例子：生成高性能的 BLAS 代码
 
 == 生成 C 代码
@@ -191,7 +191,7 @@ void addv4(int * vout_11,int * v1_12,int * v2_13){
 }
 ```
 
-可见，不展开循环时，容易给 `addv` 分阶段；要完全展开时，容易给 `addvg` 分阶段。能不能把向量相加写成这样，想不展开就不展开，想完全展开、部分展开、做标量提升等等都成，不必老是重写？例子 `addv.ml` 演示如何按教科书上清清楚楚的写法把向量相加写一遍，然后模块化地施行种种优化，重用或扩展先前做过的优化。最后，经过循环分条（strip mining）和标量提升，我们得到了颇具 OpenBLAS 风貌的 C 代码：
+可见，不展开循环时，容易给 `addv` 分阶段；要完全展开时，容易给 `addvg` 分阶段。我们也许希望把向量相加写成这样：不展开、完全展开、部分展开、标量提升等等都能做，又不必一再重写它。例子 `addv.ml` 演示如何按教科书上清清楚楚的写法把向量相加写一遍，然后模块化地施行种种优化，重用或扩展先前做过的优化。最后，经过循环分条（strip mining）和标量提升，我们得到了颇具 OpenBLAS 风貌的 C 代码：
 
 ```c
 void addv(int n_16,double * ar_17,double * ar_18,double * ar_19){
@@ -365,7 +365,7 @@ for(int i_5=0; i_5<=(n_1 - 1); i_5++){
 
 这正是前面“外包”一节所生成的 `addv` 的 C 代码。我们从同一个 DSL 表达式（`addv_dsl`）生成了 OCaml 和 C 两种代码。
 
-`addv` 的 C 代码和 OCaml 代码看上去确实很像，外包的灵感就来自这里。它们看上去又都很像 `addv_dsl`。这些相似之处本不该令人惊讶：各种语言里的 addv 表达式，都是同一个 DSL 表达式 `addv_dsl` 的不同解释。用代数的话说，它们是同一个项的不同的同态像。签名 `cde` 还可以有许多类似的实现，我们从而可以得到 Fortran、WASM、LLVM IR 等等的代码。
+`addv` 的 C 代码和 OCaml 代码看上去确实很像，外包的灵感就来自这里。它们看上去又都很像 `addv_dsl`。这些相似之处本不该令人惊讶：各种语言里的 addv 表达式，都是同一个 DSL 表达式 `addv_dsl` 的不同解释。用代数的话说，它们是同一个项的不同的同态像。签名 `cde` 还可以有许多类似的实现，从而得到 Fortran、WASM、LLVM IR 等语言的代码。
 
 还有不少地方可以改进。例如，`printf` 和字符串拼接实在碍眼。不过 DSL 的用户倒不觉得：这些全藏在抽象层后面了。最终用户用的只有签名 `cde` 里的组合子，正如 `addv_dsl` 所示。组合子是有类型的，能强制生成的代码遵守目标语言的类型纪律。例如，组合子 `for_` 的类型保证了循环的下界和上界是整数表达式，循环体是语句。元循环实现或 `MOCde` 实现的存在，表明这种定类型的办法与 OCaml 的相容，因而是可靠的。要确信生成的代码一定良构，我们只须检查实现 `CCde`（比方说，要查一查语句生成器生成的代码是不是以右花括号或分号结尾）。做过这样的检查，我们就可以断言，组合子的#emph[任何]良类型应用都会产生良构、良类型的代码——根本无须查看这些代码。（实际的实现用 C 的抽象语法树来生成 C 代码，这就保证了良构性。C 的抽象语法树倒不能保证良类型性，tagless-final 的封装却能。）最后，由于生成代码的细节全藏在 DSL 组合子里，用户写的 `addv_dsl` 一类的代码就依然清楚易读。
 
@@ -511,4 +511,4 @@ return x_13;
 #link("https://okmij.org/ftp/meta-programming/tutorial/tf_simple.ml")[`tf_simple.ml`]（13K） \
 完整代码，对应于外包的简单例子 #link("https://okmij.org/ftp/meta-programming/tutorial/offshore_simple.ml")[`offshore_simple.ml`]（9K）
 
-#link("https://okmij.org/ftp/meta-programming/mutable-var.html")[Mutable Variables and Reference Types]
+#link("https://okmij.org/ftp/meta-programming/mutable-var.html")[Mutable Variables and Reference Types]（已收入本文集的《可变变量与引用类型：揭开左值的面纱，劝大家别再用它》）

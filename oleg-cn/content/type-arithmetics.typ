@@ -14,7 +14,7 @@ Phil Quirk 在 2000 年 7 月 21 日发在 comp.lang.functional 上的文章“R
 
 一进制类型算术的另一种实现，把加法、乘法和乘方实现为可逆的三元关系，任意两个运算数决定第三个——它甚至支持对数——见#link("https://okmij.org/ftp/Haskell/types.html#peano-arithm")[一个 Haskell 类型（类）程序]（已收入本文集的《拓展类型类》）。
 
-相关的网页 #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[Number-parameterized types]（已收入本文集的《以数为参数的类型》）演示了#emph[十进制]和二进制的类型算术，及其在数组连接的静态类型检查以及保证类似设备驱动的低层代码的安全方面的应用。
+相关的网页 #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[Number-parameterized types]（已收入本文集的《以数为参数的类型》）演示了#emph[十进制]和二进制的类型算术及其应用：对数组连接作静态类型检查，保证类似设备驱动的低层代码的安全。
 
 这篇文章最初是作为一个小小的观察，投到关于静态类型系统与动态类型系统各自优劣的永恒争论中去的。文章旨在说明终极的类型系统是什么样子，以及它如何趋同于纯粹的动态类型系统。这里讨论的类型系统确实是终极的，因为每个类型（集合）只含一个值。事实上，类型就是相应值的一进制编码。
 
@@ -22,7 +22,7 @@ Phil Quirk 在 2000 年 7 月 21 日发在 comp.lang.functional 上的文章“R
 
 == 实现
 
-代码 `lambda-interp.cc`（见参考文献）实现了一个给每个数指派一个不同类型的类型系统。推理规则让编译器确定算术运算和表达式结果的类型。类型的终极特化帮助编译器捕捉到哪怕最微妙的错误。特别地，一个其求值最终会包含除以零的表达式，将被标记为类型错误——在构建出可执行文件之前，更不用说运行了。我们大量依赖模板的部分特化。这是 C++ 的一个标准特性，提供项分析以及多态类型的消解。本文中的代码用 egcs-2.91.66 和 g++ 2.95.2 编译器在 FreeBSD 和 Linux 上编译通过。
+代码 `lambda-interp.cc`（见参考文献）实现了一个给每个数指派一个不同类型的类型系统。推理规则让编译器确定算术运算和表达式结果的类型。类型的终极特化帮助编译器捕捉到哪怕最微妙的错误。特别地，如果一个表达式的求值最终会出现除以零，它就会被标记为类型错误——这发生在构建出可执行文件之前，更不用说运行了。我们大量依赖模板的部分特化。这是 C++ 的一个标准特性，提供项分析以及多态类型的消解。本文中的代码用 egcs-2.91.66 和 g++ 2.95.2 编译器在 FreeBSD 和 Linux 上编译通过。
 
 === 类型加法
 
@@ -263,7 +263,7 @@ C++ 编译器就会说：
          ==> Succ (Succ (Succ (Succ (Succ Zero))))
 ```
 
-然而，在 Haskell 代码中，`Zero` 和 `Succ` 是#emph[数据]构造子。`add` 的参数和结果都是同一类型 `Integr`。在 C++ 代码中，`Zero` 既是类型又是数据构造子。然而 `Succ` 是一个#emph[类型]，而不是数据构造子！`Add` 是一个类型算子：它接受两个#emph[类型]，产生另一个类型。因此，C++ #emph[编译器]对类型的操作，正如上面的 Haskell #emph[代码]对值的操作。
+然而，在 Haskell 代码中，`Zero` 和 `Succ` 是#emph[数据]构造子。`add` 的参数和结果都是同一类型 `Integr`。在 C++ 代码中，`Zero` 既是类型又是数据构造子。但 `Succ` 却是一个#emph[类型]，而不是数据构造子！`Add` 是一个类型算子：它接受两个#emph[类型]，产生另一个类型。因此，C++ #emph[编译器]对类型的操作，正如上面的 Haskell #emph[代码]对值的操作。
 
 #table(
   columns: 2,
@@ -279,7 +279,7 @@ C++ 编译器就会说：
 
 在反复出现的关于类型的争论中，一个吊诡之处是 Robert Harper 的论点：动态类型是静态类型的一个特例。本文试图展示另一个极端——终极精确的静态类型。有趣的是，在这个极端上，静态类型与动态类型又趋同了。本文给出了一个类型系统的例子，它让编译器能检测出表达式中潜在的除以零，并将其标记为类型错误。
 
-一端是动态类型的语言。它们的（字节码）编译器简单而快速；我们扔给它的几乎任何垃圾它都乐于接受。这些语言的运行时本质上较慢，因为每个操作都必须先对其运算数做一系列检查：引用的变量确实已定义，div 运算的运算数确实是数，而且除数不为零。如果某个代码分支在某次运行中没有被执行，那么这个分支中的错误，不论多么严重或明显，都不会被报告。
+一端是动态类型的语言。它们的（字节码）编译器简单而快速；几乎扔给它什么垃圾，它都乐呵呵地照单全收。这些语言的运行时本质上较慢，因为每个操作都必须先对其运算数做一系列检查：引用的变量确实已定义，div 运算的运算数确实是数，而且除数不为零。如果某个代码分支在某次运行中没有被执行，那么这个分支中的错误，不论多么严重或明显，都不会被报告。
 
 上面勾勒的终极静态类型“语言”达到了另一个极端。现在运行时快速而平凡，因为它只是打印编译器已经确定的结果。另一方面，编译变得非常复杂。例如，为了确保所有除法运算中的除数都不为零，编译器基本上必须对除数表达式求值——实际上就是在编译时计算它们。一般而言，这样的求值可能很复杂，甚至可能不终止。
 
@@ -290,7 +290,7 @@ C++ 编译器就会说：
 #link("https://okmij.org/ftp/c++-digest/lambda-interp.cc")[`lambda-interp.cc`]（`.cc`，10K） \
 自成一体的源代码，含有类型重写系统的推理规则，并演示它们如何工作。
 
-#link("https://okmij.org/ftp/c++-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]
+#link("https://okmij.org/ftp/c++-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]（已收入本文集的《C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象》）
 
 #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[Number-parameterized types and decimal type arithmetics]（已收入本文集的《以数为参数的类型》）
 
@@ -309,4 +309,4 @@ comp.lang.c++.moderated 新闻组 \
 comp.lang.functional 新闻组 \
 文章 x/0 as a type error \[Extremely static typing\]，发表于 1999 年 10 月 3 日（星期日）01:28:43 GMT
 
-本页汇编了 1999 年 10 月 3 日和 2000 年 7 月 21 日分别发在 comp.lang.functional 和 comp.lang.c++.moderated 上的两篇文章。
+本页汇编了 1999 年 10 月 3 日和 2000 年 7 月 21 日发在 comp.lang.functional 和 comp.lang.c++.moderated 上的两篇文章。

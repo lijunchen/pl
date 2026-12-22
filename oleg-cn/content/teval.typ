@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[Interpreting types as abstract values: a tutorial on Hindley-Milner type inference]，选自 Algorithms and Data Structures, using Haskell，作者最后更新于 2013 年 11 月 5 日。]
 
-我们阐述这样一种看法：类型检查就是拿“抽象值”来求值。动态语义，也就是求值，打交道的是 0、1 等（动态的）值。静态语义，也就是类型检查，打交道的则是 `int` 之类的近似。一个类型系统，如果能正确地近似动态行为，预言其结果，就是可靠的。比如，静态语义预言一个项有类型 `int`，那么动态地对这个项求值，只要终止，得出的就是个整数。
+我们阐述这样一种看法：类型检查就是拿“抽象值”来求值。动态语义，也就是求值，打交道的是 0、1 等（动态的）值。静态语义，也就是类型检查，打交道的则是 `int` 之类的近似。类型系统如果能正确地近似动态行为、预言其结果，就是可靠的。比如，静态语义预言一个项有类型 `int`，那么动态地对这个项求值，只要终止，得出的就是个整数。
 
 我们选用两种对象语言，即简单类型 lambda 演算和带 let 多态的 lambda 演算。两者都以整数和整数运算为常量。元语言用 Haskell。我们用它为对象语言写求值器、类型检查器、类型重建器和类型推断器。
 
@@ -14,7 +14,7 @@
 
 == 版本
 
-当前版本为 1.1，2008 年 7 月
+当前版本为 1.1，2008 年 7 月。
 
 == 参考文献
 
@@ -36,7 +36,7 @@
 源项中全然没有类型标注。
 
 #link("https://okmij.org/ftp/Computation/FLOLAC/TInfTM.hs")[`TInfTM.hs`]（10K） \
-`TInfT.hs` 的一个版本，用简单的代数变换（β 扩展）把单线传递的状态藏起来。
+`TInfT.hs` 的一个版本，用简单的代数变换（β 展开）把单线传递的状态藏起来。
 
 #link("https://okmij.org/ftp/Computation/FLOLAC/TInfLetI.hs")[`TInfLetI.hs`]（10K） \
 带 `Let` 的 Curry 风格的演算：借助“内联”作多态类型检查。

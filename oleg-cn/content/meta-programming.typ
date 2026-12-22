@@ -5,28 +5,28 @@
 #note[原文：#link("https://okmij.org/ftp/meta-programming/")[Staging, Program Generation, Meta-Programming]（页面标题 Generative Programming），作者最后更新于 2026 年 1 月 1 日。]
 
 - #link("https://okmij.org/ftp/meta-programming/HPC.html")[#strong[高性能计算中的程序生成]]（已收入本文集）
-- #link("https://okmij.org/ftp/meta-programming/calculi.html")[#strong[可靠的代码生成：定义、模型、挑战]]
-- #link("https://okmij.org/ftp/meta-programming/implementations.html")[#strong[分阶段的实现]]：带静态保证的代码生成语言与系统
-- #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]
+- #link("https://okmij.org/ftp/meta-programming/calculi.html")[#strong[可靠的代码生成：定义、模型、挑战]]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
+- #link("https://okmij.org/ftp/meta-programming/implementations.html")[#strong[分阶段的实现]]（已收入本文集的《分阶段程序设计的语言与系统：设计与实现》）：带静态保证的代码生成语言与系统
+- #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]（已收入本文集）
 - 可靠而高效的语言集成查询——维持 ORDER
 - 终于有了可安全扩展而又高效的语言集成查询
 - #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html")[生成 C 代码]（已收入本文集的《从较高级的语言生成低级代码》）与#link("https://okmij.org/ftp/meta-programming/mutable-var.html")[可变变量的问题]
 - #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]（已收入本文集的《类型杂谈》）
-- #link("https://okmij.org/ftp/meta-programming/calculi.html#tricks")[连同标注一起生成代码]
-- #link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[生成相互递归的定义]
+- #link("https://okmij.org/ftp/meta-programming/calculi.html#tricks")[连同标注一起生成代码]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
+- #link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[生成相互递归的定义]（已收入本文集的《let (rec) 插入：生成（相互）递归的定义》）
 - 插入 let，不费劲，不害怕，也不心虚
 - 给记忆化函数分阶段时避免代码重复的一种单子式方法
 - 为什么写成 CPS 的程序特化得更好
 - #link("https://okmij.org/ftp/Computation/lambda-calc.html#predecessors")[更多的前驱：一次表示法的练习]（已收入本文集的《Lambda 演算与 lambda 演算器》）
 - 分阶段的下一阶段
 - #link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[系统的宏程序设计]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
-- #link("https://okmij.org/ftp/meta-programming/Quines.html")[引用自身的不动点]：用 Scheme 和 MetaOCaml 写自复制程序
-- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]：把半隐式的、成批的远程代码执行看作分阶段
+- #link("https://okmij.org/ftp/meta-programming/Quines.html")[引用自身的不动点]（已收入本文集的《自我引用的不动点：Scheme 与 MetaOCaml 中的 quine》）：用 Scheme 和 MetaOCaml 写自复制程序
+- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]（已收入本文集的《把半隐式的成批远程代码执行看作分阶段》）：把半隐式的、成批的远程代码执行看作分阶段
 - #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[tagless-final 风格中显然保持类型的有效部分求值]（已收入本文集）
 - 编者的话：《Higher-Order and Symbolic Computation》的 PEPM 2012 专刊
 - 类型（类）导向的符号微分
 - 已编译数值函数的符号微分与优化
-- #link("https://okmij.org/ftp/tagless-final/tagless-typed.html")[有类型的无标签（分阶段）解释]。类型检查、分阶段与依赖类型
+- #link("https://okmij.org/ftp/tagless-final/tagless-typed.html")[有类型的无标签（分阶段）解释]（已收入本文集的《tagless-final 风格》）。类型检查、分阶段与依赖类型
 
 == 可靠而高效的语言集成查询——维持 ORDER
 
@@ -103,7 +103,7 @@ let test_desired =
   .<let t = 2+3 in fun x_24  -> x_24 + (t * t)>.
 ```
 
-也许有人要说，足够聪明的编译器应当能做公共子表达式消除和不变代码外提，把 `test1` 产生的代码变成 `test_desired`。对于 `test1` 这样简单的代码，这些优化或许可以指望；换一个比 `2+3` 复杂些的表达式，就会让它们束手无策。首先，两个大表达式有什么相同之处，不大容易看得出来。其次，只有在要移动和共享的表达式是纯的时候，这两项优化才可靠。要是表达式调用了外部函数，编译器多半没法查明那些函数是纯的。最后，假如把 `2+3` 换成 `read_config "foo"`，而 `read_config` 要做 `IO`，编译器就不该把这样的表达式去重或移动。然而，DSL 设计者也许知道，`read_config` 虽然有效应，移动它、消去它却是安全的。它的副作用是读一个文件，这于程序的最终用户无关紧要。因此，DSL 设计者需要有个办法，能显式地做消去重复、不变代码外提一类的优化，不依赖编译器。说到底，分阶段所追求的，就是让 DSL 设计者把专门知识表达出来，用它做#emph[领域专用]的优化——实际上是把一台通用编译器变成一套领域专用的优化工具。
+也许有人要说，足够聪明的编译器应当能做公共子表达式消除和不变代码外提，把 `test1` 产生的代码变成 `test_desired`。像 `test1` 这样简单的代码，这些优化或许还能指望；换一个比 `2+3` 复杂些的表达式，就会让它们束手无策。首先，两个大表达式有什么相同之处，不大容易看得出来。其次，只有在要移动和共享的表达式是纯的时候，这两项优化才可靠。要是表达式调用了外部函数，编译器多半没法查明那些函数是纯的。最后，假如把 `2+3` 换成 `read_config "foo"`，而 `read_config` 要做 `IO`，编译器就不该把这样的表达式去重或移动。然而，DSL 设计者也许知道，`read_config` 虽然有效应，移动它、消去它却是安全的。它的副作用是读一个文件，这于程序的最终用户无关紧要。因此，DSL 设计者需要有个办法，能显式地做消去重复、不变代码外提一类的优化，不依赖编译器。说到底，分阶段所追求的，就是让 DSL 设计者把专门知识表达出来，用它做#emph[领域专用]的优化——实际上是把一台通用编译器变成一套领域专用的优化工具。
 
 我们来改变代码生成器的意义：`sqr e` 现在表示把 `e` 本身，或者把对 `e` 求值的结果，复制两份相乘。意义就是生成的代码，其中可能有 let 表达式。现在，有效应的生成器也可以有组合性了，它的副作用是插入 let。MetaOCaml 本可以把这类生成器中最简单的几个做成内建操作。然而，给 MetaOCaml 增添内建操作——就像给操作系统增添系统调用——会使系统更难维护，也更难保证正确性。一般来说，能在“用户层”高效实现的就该在那里实现。let 插入可以写成一个普通的库，靠的是定界控制库 `delimcc`。
 
@@ -169,7 +169,7 @@ with_prompt (fun p ->
 
 我们刚看到了带控制效应的代码生成，看到 let 插入既极有用又极危险，看到它在如今的 MetaOCaml 里终于安全了。说它安全，意思是：如果生成器顺利地把代码生成出来了，结果就是良类型的，作用域也是正确的。
 
-上面直截了当地实现 let 插入的尝试虽然管用，如今也安全，却不方便。得显式标出插入 let 的地方。标了好几个地方，我们或者用户就得做选择。我们想让这些选择自动做出。我们希望 `test1` 产生的就是所期望的、带 let 绑定的代码 `test_desired`。`sqr` 和 `make_incr_fun` 这两个操作——是 DSL 设计者编写的——不妨重新定义。可是 `test1` 应当原封不动。它是最终用户写的；插入 let 这件事，最终用户不该操心，也不该知道，更不用说把提示符传来传去了。
+上面直截了当地实现 let 插入的尝试虽然管用，如今也安全，却不方便。得显式标出插入 let 的地方。标了好几个地方，我们或者用户就得做选择。我们想让这些选择自动做出。我们希望 `test1` 产生的就是所期望的、带 let 绑定的代码 `test_desired`。`sqr` 和 `make_incr_fun` 这两个操作由 DSL 设计者编写，可以重新定义。可是 `test1` 应当原封不动。它是最终用户写的；插入 let 这件事，最终用户不该操心，也不该知道，更不用说把提示符传来传去了。
 
 还记得吗，试图在不对的地方插入 `let` 会引发异常。有了这个动态异常，我们就可以把 `genlet` 写成在各处试着插入——顺着调用链往上走，越走越远——直到碰上异常为止。插入 let 最好的地方，是不引发异常而又离 `genlet` 最远的地方。于是我们得到了下面这个简化了的 let 插入接口：
 
@@ -202,7 +202,7 @@ let test2 = make_incr_fun (fun x -> sqr .<.~x + 3>.)
 
 稍作改动的 `test2` 也插入了 let，这回是在另一个同样安全的地方。
 
-我们第一次演示了能自行调整、安全#emph[又]方便、还有静态保证的 let 插入。本来是要让坏生成器栽跟头的作用域挤出检查，居然帮着实现了好的生成器——而且方便得用别的办法还做不到。
+我们第一次演示了能自行调整、安全#emph[又]方便、还有静态保证的 let 插入。本来是要让坏生成器栽跟头的作用域挤出检查，居然帮着实现了好的生成器——而且比别的办法所能做到的更方便。
 
 === 版本
 
@@ -225,7 +225,7 @@ let test2 = make_incr_fun (fun x -> sqr .<.~x + 3>.)
 
 #link("https://okmij.org/ftp/ML/MetaOCaml.html#genlet")[把 let 插入做成原语]，从 MetaOCaml N104 开始（已收入本文集的《MetaOCaml：用于多阶段程序设计的 OCaml 方言》）
 
-#link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[生成相互递归的定义]：既不用 continuation 效应，也不用状态效应，就能做 let 插入和 letrec 插入
+#link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[生成相互递归的定义]（已收入本文集的《let (rec) 插入：生成（相互）递归的定义》）：既不用 continuation 效应，也不用状态效应，就能做 let 插入和 letrec 插入
 
 == 为什么写成 CPS 的程序特化得更好
 
@@ -237,7 +237,7 @@ let test2 = make_incr_fun (fun x -> sqr .<.~x + 3>.)
 \i -> (if i then 2 else 3) + 4
 ```
 
-要对它做部分求值，先把所有子表达式标为静态的 `S`（编译时已知）或动态的 `D`（到运行时才知道）。也就是说，我们做“绑定时间分析”（BTA），加上绑定时间的标注。为清楚起见，我们把分析的每一步都写出来。首先，我们没看见把这个函数应用到什么地方，因而静态地不知道 `i`：
+要对它做部分求值，先把所有子表达式标为静态的 `S`（编译时已知）或动态的 `D`（到运行时才知道）。也就是说，我们做“绑定时间分析”（BTA），加上绑定时间的标注。为清楚起见，我们把分析的每一步都写出来。首先，我们看不到这个函数被应用在哪里，因而静态地不知道 `i`：
 
 ```
 \i_D -> (if i_D then 2 else 3) + 4
@@ -286,7 +286,7 @@ let test2 = make_incr_fun (fun x -> sqr .<.~x + 3>.)
 
 这当然是一项改进：没有一个加法留到运行时做了。
 
-Bondorf（1992）给出了另一种办法，无须把源程序写成 CPS。倒过来，把特化器（部分求值器）写成 CPS，再巧妙地摆弄 continuation，就能改进绑定时间。部分求值器难写些了，源程序却可以保留原来直接的风格，仍旧得益于特化的改进。Lawall 和 Danvy（1994）表明，借助定界控制，甚至连部分求值器也可以照旧用直接风格来写。这样，要写出一个能做本文所示的那些改进的特化器，就只难了一点点。
+Bondorf（1992）给出了另一种办法，无须把源程序写成 CPS。我们应当反过来把特化器（部分求值器）写成 CPS，再巧妙地摆弄 continuation，以改进绑定时间。部分求值器难写些了，源程序却可以保留原来直接的风格，仍旧得益于特化的改进。Lawall 和 Danvy（1994）表明，借助定界控制，甚至连部分求值器也可以照旧用直接风格来写。这样，要写出一个能做本文所示的那些改进的特化器，就只难了一点点。
 
 === 版本
 
@@ -336,12 +336,12 @@ Conf. Lisp and Function Programming, 1994
 
 Proceedings of the 2006 ACM SIGPLAN Workshop on Partial Evaluation and Semantics-based Program Manipulation (PEPM), 2006, Charleston, South Carolina, USA, January 9-10, 2006, pp. 160-169. #link("http://doi.org/10.1145/1111542.1111570")[doi:10.1145/1111542.1111570]
 
-#link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[Shifting the Stage: Staging with Delimited Control] \
+#link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[Shifting the Stage: Staging with Delimited Control]（已收入本文集的《可靠的代码生成：定义、模型、挑战》） \
 另一种写起来更方便的办法，靠的是定界控制而非单子
 
 == 类型（类）导向的符号微分
 
-我们演示怎样取一个普通的 Haskell 数值函数，例如一个类型为 `D a => a -> a` 的项，其中 `D` 是一个类似 `Floating` 的类，产生另一个函数，后者是前者的#emph[符号]导数。原函数可以装在一个单独编译好的模块里交给我们，拿不到源代码也行。求出的导函数是个普通的 Haskell 数值函数，可以应用到数值参数上——也可以再求导。这个类似 Floating 的类 `D` 目前支持算术和一点三角运算。我们还支持求偏导数。
+我们演示怎样从一个普通的 Haskell 数值函数（例如类型为 `D a => a -> a` 的项，其中 `D` 是类似 `Floating` 的类）出发，产生它的#emph[符号]导函数。原函数可以装在一个单独编译好的模块里交给我们，拿不到源代码也行。求出的导函数是个普通的 Haskell 数值函数，可以应用到数值参数上——也可以再求导。这个类似 Floating 的类 `D` 目前支持算术和一点三角运算。我们还支持求偏导数。
 
 ```haskell
 test1f x = x * x + fromInteger 1
@@ -358,7 +358,7 @@ test1'' = test1f'' (10.0::Float) -- 2.0
 
 特别要强调的是，原函数可没有表示成一个代数数据类型——它是个和 `sin` 或 `tan` 一样的数值函数。尽管如此，我们仍能对它做#emph[符号]微分（有别于数值微分和自动微分）。关键的洞见是，Haskell98 支持某种形式的反射——说得确切些，支持类型导向的部分求值，因而也就支持项的重建。
 
-我们的方法还展示了怎样用类型类来规约微分规则（使规则可扩展），以及怎样用类型类模拟 GADT。2006 年我们又改进了这个办法，开发了一个代数化简器，并且避开了一切解释开销。
+我们的方法还展示了怎样用类型类来规定微分规则（使规则可扩展），以及怎样用类型类模拟 GADT。2006 年我们又改进了这个办法，开发了一个代数化简器，并且避开了一切解释开销。
 
 === 版本
 
@@ -377,7 +377,7 @@ test1'' = test1f'' (10.0::Float) -- 2.0
 
 我们的做法是把代码具体化成它的“字典视图”，对有类型的代码表达式做内涵分析，再借分阶段在 lambda 之下求值。比起先前 2004 年的做法，我们的改进在于对符号微分的结果做代数化简，并借助 Template Haskell（TH）消除解释开销。算出来的导函数可以一直编译到机器码，因而能全速运行，就像一开始就是手写的一样。
 
-在这个过程中，我们为 TH 代码表达式的一个子集开发了一个简单的类型系统（很遗憾，TH 完全没有类型），好让无意中犯的错误能及早被发现。我们引入几个组合子，对这种有类型的代码表达式做内涵分析。我们还说明怎样把 `(+)` 这样的标识符具体化为 `TH.Name`——办法是把 TH 应用到它自身。实际上，我们就有了不止一个计算阶段。
+在这个过程中，我们为 TH 代码表达式的一个子集开发了一个简单的类型系统（很遗憾，TH 完全没有类型），好及早发现无意中犯的错误。我们引入几个组合子，对这种有类型的代码表达式做内涵分析。我们还说明怎样把 `(+)` 这样的标识符具体化为 `TH.Name`——办法是把 TH 应用到它自身。实际上，我们就有了不止一个计算阶段。
 
 我们的技巧可以看作 TH 的拼接操作的逆操作：给定宿主程序中的一个（已编译的）数值表达式，我们得到它在源代码里的样子，用 TH 来表示。这个表示又可以拼接回宿主程序里，拿去编译——也许先做做化简、部分求值或符号微分。举个例子，给定一个普通的 `Floating a => a->a` 类型的数值函数的定义 `test1f x = let y = x * x in y + 1`（它可以在另一个单独编译的文件中），我们把它具体化成 TH 代码表达式，打印出来，做符号微分，再对结果做代数化简：
 

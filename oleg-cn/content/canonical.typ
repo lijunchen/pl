@@ -37,7 +37,7 @@ Thomas Wasow, Amy Perfors an David Beaver: The Puzzle of Ambiguity \
 #quote(block: true)[
   “数学文本之所以简洁、易懂，关键因素之一是使用记法约定，有时甚至是滥用记法约定。这些记法约定通常是某个数学共同体的专家们经过数十年的实践塑造而成的……因此，训练有素的读者在阅读一个排印出来的数学公式时，很容易从上下文中推断出公式中没有明写、但对精确描述所涉及的数学对象又必不可少的全部信息。”
 
-  “用证明助手把一页数学形式化，所需的对象和证明的描述，其详细程度要比人类读者理解这些描述所需的详细程度高出几个数量级。本文讨论的技术，能在形式的层面上重现数学作者所享有的便利：他们本该提供的部分信息可以省略，因为这些信息可以推断出来……”
+  “用证明辅助工具把一页数学形式化，所需的对象和证明的描述，其详细程度要比人类读者理解这些描述所需的详细程度高出几个数量级。本文讨论的技术，能在形式的层面上重现数学作者所享有的便利：他们本该提供的部分信息可以省略，因为这些信息可以推断出来……”
 ]
 
 Mahboubi 和 Tassi 那篇出色的论文就是这样开头的，它正是本页的灵感来源。这篇论文是一份浅显的教程，讲解了如何把省略的细节的推断纳入类型推断，类型在其中起什么作用，这一切与证明搜索有什么关系，以及如何以一种令人联想到 Prolog 的方式对这种类型推断编程。（可惜论文没有详细阐述最后这一点，也没有给出任何 Horn 子句。）Mahboubi 和 Tassi 的教程虽然浅显，却是面向 Coq 用户的 Coq 教程。然而他们的洞见超出了 Coq 的范围，理应更广为人知。
@@ -59,7 +59,7 @@ Assia Mahboubi, Enrico Tassi: Canonical Structures for the working Coq user \
         type 'a show_dict = 'a -> string
 ```
 
-所需的函数，称之为 `find_show`，接收一个类型 `t`，找出并返回相应的，即“典范”的、类型为 `t show_dict` 的值。然而类型不能作为参数传递：OCaml 不是依赖类型语言。能传递的是一个表示类型的值：见另一篇文章《类型表示》（本文最后一节）。设 `t trep` 是表示类型 `t` 的值的类型。
+我们要的函数不妨称为 `find_show`，它接收一个类型 `t`，找出并返回与之相应的（即“典范”的）`t show_dict` 类型的值。然而类型不能作为参数传递：OCaml 不是依赖类型语言。能传递的是一个表示类型的值，见后文“类型表示”一节。设 `t trep` 是表示类型 `t` 的值的类型。
 
 于是，我们的目标是实现函数 `find_show : 'a trep -> 'a show_dict`。通用的重载 `show` 就是
 
@@ -75,7 +75,7 @@ Assia Mahboubi, Enrico Tassi: Canonical Structures for the working Coq user \
         let ex2 = show (Pair (Int,(Pair (Int,Int)))) (10,(11,12))
 ```
 
-其中类型为 `int trep` 的 `Int` 是类型 `int` 的表示，`Pair` 是序对表示的构造子。类型检查器当然能推断出 `4` 和 `(10,(11,12))` 的类型，也可以自动合成相应的类型表示 `Int` 和 `Pair (Int,(Pair (Int,Int)))`，省得我们显式地写出它们。（也许在不久的将来，OCaml 真会像 Scala 那样合成这样的类型表示。）类型检查器合成不了的是 `t show_dict` 的值：毕竟，类型为 `t -> string` 的函数一般有许多。用户必须给出提示：哪个函数应当看作#emph[典范的] `t -> string` 函数。`find_show` 的工作就是按照提示找出这个典范函数：实际上就是找出类型 `t->string` 有居留项的#emph[那个]证据。记住 Curry–Howard 对应，`find_show` 做的就是证明搜索。
+其中类型为 `int trep` 的 `Int` 是类型 `int` 的表示，`Pair` 是序对表示的构造子。类型检查器当然能推断出 `4` 和 `(10,(11,12))` 的类型，也可以自动合成相应的类型表示 `Int` 和 `Pair (Int,(Pair (Int,Int)))`，省得我们显式地写出它们。（也许在不久的将来，OCaml 真会像 Scala 那样合成这样的类型表示。）类型检查器合成不了的是 `t show_dict` 的值：毕竟，类型为 `t -> string` 的函数一般有许多。用户必须给出提示：哪个函数应当看作#emph[典范的] `t -> string` 函数。`find_show` 的工作就是按照提示找出这个典范函数：实际上就是找出类型 `t->string` 有居留项的#emph[那个]证据。从 Curry–Howard 对应来看，`find_show` 做的就是证明搜索。
 
 Coq 的 canonical structures 实现提供了一个全局登记处，即一个数据库，程序员在其中登记那些对给定类型 `t` 应视为典范的、类似 `t show_dict` 的值。下面是我们对这种登记处的第一次尝试。登记项的类型如下：一个类型（通过其代表）与它的典范字典之间的关联。
 
@@ -124,7 +124,7 @@ Coq 的 canonical structures 实现提供了一个全局登记处，即一个数
 
 并用 `?- showable(int,X).` 这样的查询来搜索它。有些读者可能会觉得眼熟。
 
-例子 `ex2` 涉及序对。为每一个具体的序对类型 `t1 * t2` 登记典范值可不好玩。我们宁可登记一条规则：如果已经知道如何显示序对的两个分量，如何造出序对的典范 show。换句话说，#emph[只要]能显示序对的分量，就能显示序对——这可以写成 Horn 子句：
+例子 `ex2` 涉及序对。为每一个具体的序对类型 `t1 * t2` 登记典范值可不好玩。我们宁可登记一条规则，说明在已经知道如何显示序对两个分量的情况下，怎样造出序对的典范 show。换句话说，#emph[只要]能显示序对的分量，就能显示序对——这可以写成 Horn 子句：
 
 ```prolog
         showable(pair(X,Y),R) :-
@@ -171,7 +171,7 @@ Coq 的 canonical structures 实现提供了一个全局登记处，即一个数
           in loop !show_registry
 ```
 
-显然，我们的解析不做任何回溯：一旦某条规则匹配，我们就认定它，不再往下找。在 Prolog 中，我们的规则看上去是这样的：
+显然，我们的解析不做任何回溯：一旦某条规则匹配，就认定它，不再往下找。在 Prolog 中，我们的规则看上去是这样的：
 
 ```prolog
         showable(T,R) :- T = pair(X,Y), !,
@@ -200,7 +200,7 @@ Coq 中的 canonical structures 也不做回溯。不过，并没有什么能阻
 #link("https://okmij.org/ftp/ML/canonical_leadup.ml")[`canonical_leadup.ml`]（8K） \
 本教程的完整代码
 
-《类型表示》（本文最后一节）
+后文“类型表示”一节
 
 #link("https://okmij.org/ftp/Computation/typeclass.html#intensional")[Type-class resolution via intensional type analysis]（已收入本文集的《类型类的实现与理解》）：与 canonical structures 有许多相通之处
 
@@ -321,7 +321,7 @@ Coq 中的 canonical structures 也不做回溯。不过，并没有什么能阻
 #link("https://okmij.org/ftp/ML/canonical.ml")[`canonical.ml`]（13K） \
 库的实现和例子
 
-《类型表示》（本文最后一节）
+后文“类型表示”一节
 
 #link("https://okmij.org/ftp/Computation/types.html#sessions")[Session types without sophistry]（已收入本文集的《类型杂谈》） \
 在一个大型实用库中的应用。Canonical structures 用来查找序列化器和反序列化器的代码、打印类型，以及实现 `infer`，推断带有任意多个自由端点变量的进程片段的会话类型。
@@ -334,7 +334,7 @@ Coq 中的 canonical structures 也不做回溯。不过，并没有什么能阻
 
 == 类型表示 <oleg-trep>
 
-类型表示是表示类型的值。在 OCaml 以及类似的采用类型擦除的语言中，类型只在编译时使用。在运行时，函数无法得知其参数的确切类型（也就无法依据这些类型改变自己的行为）。然而，接受不同类型的值作为参数，并依据其类型来处理它们，是很有用的：例如通用打印。在 OCaml 中，这样的函数不仅要接收参数的值，还要接收其类型的某种表示。动态类型值（dynamics）、异构集合、类型安全的转换、类型安全的编组与反序列化等，也都需要类型表示。
+类型表示是表示类型的值。在 OCaml 以及类似的采用类型擦除的语言中，类型只在编译时使用。在运行时，函数无法得知其参数的确切类型（也就无法依据这些类型改变自己的行为）。然而，接受不同类型的值作为参数，并依据其类型来处理它们，是很有用的：例如通用打印。在 OCaml 中，这样的函数不仅要接收参数的值，还要接收其类型的某种表示。动态类型值（dynamics）、异质汇集、类型安全的转换、类型安全的编组与反序列化等，也都需要类型表示。
 
 因此，多年来人们开发了好几个类型表示库，见下面的参考文献。它们的区别在于对编译器和运行时内部的依赖程度，以及包含多少应用。这里我们给出最简单的库之一。它用纯 OCaml 实现，不依赖于 OCaml 的内部，甚至不需要了解它，也不使用任何不安全的操作。它可以扩展到任意用户定义的数据类型，也支持参数化类型和抽象类型。它是 Haskell 的 `Typeable` 的纯 OCaml 版本。
 
@@ -368,7 +368,7 @@ Coq 中的 canonical structures 也不做回溯。不过，并没有什么能阻
 
 也就是说，`teq` 比较两个类型表示 `t1 trep` 和 `t2 trep`。如果二者相等，它就返回 `t1` 与 `t2` 是同一类型的见证，可以用来在这两个类型的值之间安全地转换。借助 OCaml 的内部，`teq` 可以通过比较运行时的 `trep` 值一劳永逸地、高效地实现。然而我们的库光明正大，不使用任何内部的魔法。因此，库中提供了为新定义的类型扩展 `teq` 的操作，稍后演示。
 
-与其他库不同，`trep` 不提供打印或构造子内省。这些设施最好借助 canonical structures（又名“implicits for the masses”）来实现。它只提供最基本的功能，旨在作为动态类型值、以类型为索引的异构集合以及 implicits for the masses（即可编程的重载解析）的基础。
+与其他库不同，`trep` 不提供打印或构造子内省。这些设施最好借助 canonical structures（又名“implicits for the masses”）来实现。它只提供最基本的功能，旨在作为动态类型值、以类型为索引的异质汇集以及 implicits for the masses（即可编程的重载解析）的基础。
 
 下面是一个简单的演示：通用显示。
 

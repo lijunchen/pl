@@ -7,7 +7,7 @@
 原页面的目录列出了以下各项：
 
 - #link("https://okmij.org/ftp/Computation/Impressions/PrincipiaMathematica.html")[《数学原理》既现代又深刻]（已收入本文集的《〈数学原理〉既现代又深刻》）
-- #link("https://okmij.org/ftp/Computation/Impressions/Clastic.html")[生成纹理的函数式方法]
+- #link("https://okmij.org/ftp/Computation/Impressions/Clastic.html")[生成纹理的函数式方法]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/Impressions/ACL2.html")[J. Strother Moore：NQTHM 与 ACL2 定理证明器的历史与教训]（已收入本文集的《J. Strother Moore：NQTHM 与 ACL2 定理证明器的历史与教训》）
 - Pixar 的软件开发，学术界对工业界有多大用处，以及 USENIX 2006 的其他报告摘要
 - Neal Stephenson 的主题报告，逻辑文件系统，以及 USENIX 2003 的其他报告摘要

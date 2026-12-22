@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/having-effect.html")[Having an Effect]，当前版本为 2017 年 9 月，作者最后更新于 2025 年 9 月 5 日。]
 
-#note[相关文章（“把自由变量看作效应”系列）：#link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects]——代数效应与 handler 的入门介绍（已收入本文集）；#link("https://okmij.org/ftp/Computation/var-effect/index.html")[Free Variable as Effect, in Practice]——在编写解释器或编译器时把变量引用当作效应的实际好处；#link("https://okmij.org/ftp/tagless-final/Compiler/")[Compilers, Incrementally and Extensibly]——在真实的编译器中把自由变量当作效应。另见 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]：模 handler 的等价。]
+#note[相关文章（“把自由变量看作效应”系列）：#link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects]——代数效应与 handler 的入门介绍（已收入本文集）；#link("https://okmij.org/ftp/Computation/var-effect/index.html")[Free Variable as Effect, in Practice]——在编写解释器或编译器时把变量引用当作效应的实际好处；#link("https://okmij.org/ftp/tagless-final/Compiler/")[Compilers, Incrementally and Extensibly]——在真实的编译器中把自由变量当作效应。另见 #link("https://okmij.org/ftp/Denotational.html#exteff")[Not by Equations Alone: Reasoning with Extensible Effects]：模 handler 等价。]
 
 == 引言
 
@@ -75,7 +75,7 @@ OCaml 版本：Cartwright–Felleisen 框架的现代重构。示例效应有状
       _      -> DError
 ```
 
-`EApp EInc (EInt 8)` 表示我们语言中的短语（只是一个字符串）`inc 8`，而 `DInt 9` 是它的意义，一个 Haskell 整数。`eval` 的最后一个子句体现了组合性：`EApp e1 e2` 的意义只依赖于 `eval e1` 和 `eval e2`，也就是说，只依赖于实参 `e1` 和 `e2` 的意义，而不依赖于实参本身，即不依赖于它们的结构。因此，指称语义是由一个对结构归纳的解释器，即一个 fold，来定义的。
+`EApp EInc (EInt 8)` 表示我们语言中的短语（只是一个字符串）`inc 8`，而 `DInt 9` 是它的意义，一个 Haskell 整数。`eval` 的最后一个子句体现了组合性：`EApp e1 e2` 的意义只依赖于 `eval e1` 和 `eval e2`，也就是说，只依赖于实参 `e1` 和 `e2` 的意义，而不依赖于实参本身，即不依赖于它们的结构。因此，指称语义是由一个按结构归纳的解释器（即一个 fold）定义的。
 
 这个语言急需新的特性，例如布尔值、整数的相等性检查，以及条件表达式。可惜，Haskell 的数据类型是不可扩展的。因此，我们必须重新定义 `Expr` 来容纳这些扩展：
 
@@ -229,7 +229,7 @@ OCaml 版本：Cartwright–Felleisen 框架的现代重构。示例效应有状
         (DBool False,s) -> ef s
 ```
 
-`app` 的这个意义虽然合理，对许多例子也够用，却不够一般。请读者想一想为什么。第二个小问题是：为什么我们不能复用 `if_` 的 `Dom` 解释？
+`app` 的这个意义虽然合理，对许多例子也够用，却不够一般。请读者想一想为什么。第二道思考题是：为什么我们不能复用 `if_` 的 `Dom` 解释？
 
 问题不在于为新的域编写 `EBasic`、`ECond` 等实例有多复杂，而在于我们不得不编写它们。如果我们想加入带多个组成部分（可变变量）的全局状态呢？那就得引入另一个域，再一次编写 `EBasic`、`ECond` 实例。语言的特性一多，这在实践中就是个大问题。从道理上说，它也极不能令人满意：像 `EInt 1` 这样的整数字面量或加一 `EInc`，其“真正”的意义并没有改变。无论语言有没有状态，加一的意义都是整数上的后继。整数永远是整数；为了容纳越来越复杂的特性而扩展指称域时，不该逼着我们把整数重新构想一遍。
 
@@ -484,7 +484,7 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
 
 === 一等函数：采用词法作用域
 
-在稳定指称的框架中给一等函数赋予意义的第一次尝试，碰到了可以预见的问题：我们不知不觉地为绑定变量实现了动态作用域，而不是词法作用域。动态绑定竟如此“自然”，真有点邪门：实现 λ 演算时，人们最先想到的就是它。难怪 John McCarthy 和 Alan Turing 都犯过这个错误。要认识到词法绑定并把它实现出来，得多费不少功夫。毕竟，闭包这个术语是 Landin 在 1964 年才引入的，距 λ 演算的发表已有二十多年。
+在稳定指称的框架中给一等函数赋予意义的第一次尝试，碰到了可以预见的问题：我们不知不觉地为绑定变量实现了动态作用域，而不是词法作用域。动态绑定竟如此“自然”，真有点邪门：实现 lambda 演算时，人们最先想到的就是它。难怪 John McCarthy 和 Alan Turing 都犯过这个错误。要认识到词法绑定并把它实现出来，得多费不少功夫。毕竟，闭包这个术语是 Landin 在 1964 年才引入的，距 lambda 演算的发表已有二十多年。
 
 我们再来看看刚才写下的动态绑定代码中的要点：
 
@@ -532,7 +532,7 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
 
 具有预期的意义：整数 2。
 
-我们刚刚看到，即使加入具有词法作用域的一等函数，先前定义的那些特性，其指称也保持不变。无论出现在函数体内还是函数体外，加一 `inc` 的意义仍然是后继，整数字面量的意义仍然是整数。我们的指称让人想起把 λ 演算嵌入 π 演算的做法。我们的语义或许出人意料的一点是，`lam` 被当作效应。其实不必太惊讶：毕竟，创建闭包确实必须与上下文交互，也确实必须为环境分配空间。FX 和 ATS 语言同样把创建闭包当作效应，这并非偶然。
+我们刚刚看到，即使加入具有词法作用域的一等函数，先前定义的那些特性，其指称也保持不变。无论出现在函数体内还是函数体外，加一 `inc` 的意义仍然是后继，整数字面量的意义仍然是整数。我们的指称让人想起把 lambda 演算嵌入 π 演算的做法。我们的语义或许出人意料的一点是，`lam` 被当作效应。其实不必太惊讶：毕竟，创建闭包确实必须与上下文交互，也确实必须为环境分配空间。FX 和 ATS 语言同样把创建闭包当作效应，这并非偶然。
 
 ==== 参考文献
 
@@ -557,11 +557,13 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
 我们将说明，一等抽象可以与其他任何效应一视同仁，从而完成 Cartwright 和 Felleisen 在《Extensible Denotational Language Specifications》中提出的纲领：
 - 变量代换与对 C 式变量的解引用无法区分；
 - “lambda”，即创建闭包，也是一种效应；
-- （词法）闭包充当 #emph[handler]，处理其函数体执行时产生的所有变量解引用效应。我们的方法统一地处理动态绑定和词法绑定以及各种调用约定。
+- （词法）闭包充当 #emph[handler]，处理其函数体执行时产生的所有变量解引用效应。
+
+我们的方法统一地处理动态绑定、词法绑定以及各种调用约定。
 
 与 call-by-push-value 以及 ATS、FX 等语言一样，我们把 λ 抽象看作带效应的表达式。#emph[与]这些演算和语言#emph[不同]的是，我们把变量也看作带效应的表达式。绑定变量本质上是在一等存储中分配的单次赋值引用单元。在机器码中，它们通常也正是这样编译的。在分布式和异构的系统中，变量解引用是一种不平凡的效应；我们的方法有望忠实地描述这样的系统。
 
-设计带效应的语言时，通常是扩展 λ 演算，其定型判断是我们熟悉的形式：
+设计带效应的语言时，通常是扩展 lambda 演算，其定型判断是我们熟悉的形式：
 
 ```
     Gamma |- M : T e a
@@ -573,7 +575,7 @@ Mike Spivey. A functional theory of exceptions. _Science of Computer Programming
     |- M : T e a
 ```
 
-也就是说，去掉类型环境——同时也不再以 λ 演算为出发点。那么，比如 `x + 1`（其中 `x` 是自由变量）的类型该如何判断呢？`x` 的类型从何而来？我们来考虑 `ask + 1`。要给这样带效应的表达式定型，我们需要假定 `ask` 是一个带效应的操作，产生整数。于是我们写
+也就是说，去掉类型环境——同时也不再以 lambda 演算为出发点。那么，比如 `x + 1`（其中 `x` 是自由变量）的类型该如何判断呢？`x` 的类型从何而来？我们来考虑 `ask + 1`。要给这样带效应的表达式定型，我们需要假定 `ask` 是一个带效应的操作，产生整数。于是我们写
 
 ```
     |- (ask+1) : T {ask:int} int

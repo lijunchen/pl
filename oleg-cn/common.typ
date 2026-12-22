@@ -42,17 +42,28 @@
 
 // 指向已译文章的 okmij.org 链接改指本文集的译文：PDF 里跳到该文标题，网页版跳到该文的页面。
 // 对照表 okmij-targets.json 由 scripts/pages/oleg_targets.py 根据各篇“原文：”说明生成，
-// 增删或改名文章后重新运行（网页构建会自动运行）。指向本篇自己原页面的链接（原文出处、
-// 同页各节）保持不变。用法：#show link: okmij-links
+// 增删或改名文章后重新运行（网页构建会自动运行；新增页面后加 --fetch 更新各页的小节锚点）。
+// 只有译文所在页面上确有的小节才改指译文；本文集没有收录的页面和小节保持外链。
+// 指向本篇自己原页面的链接（原文出处、同页各节）也保持不变。用法：#show link: okmij-links
 #let okmij-targets = json("okmij-targets.json")
-#let okmij-target(url) = {
+#let okmij-target(url, depth: 0) = {
   if type(url) != str or not url.starts-with(okmij-targets.prefix) { return none }
   let (page, ..rest) = url.slice(okmij-targets.prefix.len()).split("#")
   if page.ends-with("index.html") { page = page.slice(0, -"index.html".len()) }
   page = okmij-targets.aliases.at(page, default: page)
   let pages = okmij-targets.pages
-  if rest.len() > 0 and (page + "#" + rest.join("#")) in pages { pages.at(page + "#" + rest.join("#")) }
-  else { pages.at(page, default: none) }
+  if rest.len() == 0 { return pages.at(page, default: none) }
+  let fragment = rest.join("#")
+  let key = page + "#" + fragment
+  if key in pages { return pages.at(key) }
+  // 原页面目录里指向别处的条目：顺着它走。
+  if key in okmij-targets.forwards and depth < 3 {
+    return okmij-target(okmij-targets.forwards.at(key), depth: depth + 1)
+  }
+  // 只有译文所在页面上确有的小节才改指译文。
+  if page not in pages { return none }
+  let known = okmij-targets.anchors.at(page, default: none)
+  if known == none or fragment in known { pages.at(page) } else { none }
 }
 #let okmij-links(it) = {
   let stem = okmij-target(it.dest)

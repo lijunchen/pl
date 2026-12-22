@@ -6,37 +6,37 @@
 
 - #link("https://okmij.org/ftp/continuations/zipper.html")[通用 zipper 及其应用]（已收入本文集的《通用 zipper：遍历的上下文》）
 - #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT]（已收入本文集的《Haskell 等语言中的单子》）——带公平操作和剪枝的回溯单子变换器。LogicT 的代码中有传教士与食人族问题的解法，还有用极小极大搜索和启发式方法下井字棋的程序。
-- #link("https://okmij.org/ftp/tagless-final/cookbook.html#ski")[从 lambda 到 SKI：第一个组合式的翻译]
+- #link("https://okmij.org/ftp/tagless-final/cookbook.html#ski")[从 lambda 到 SKI：第一个组合式的翻译]（已收入本文集的《tagless-final 风格：应用与例子》）
 - #link("https://okmij.org/ftp/Haskell/polyvariadic.html#fast-forth")[终于有了真正能用的后缀语言嵌入]（已收入本文集的《多变元函数与关键字参数：对上下文的类型做模式匹配》）
 - #link("https://okmij.org/ftp/continuations/PPYield/index.html#pp")[增量的、线性的美化打印]（已收入本文集的《简单生成器：惰性求值的替代方案》）
 - #link("https://okmij.org/ftp/Algorithms/secure-count.html")[安全计数]（已收入本文集的《安全计数与投票》）：数出一个子集有多少个成员，而不泄露他们的身份
 - #link("https://okmij.org/ftp/Computation/lambda-calc.html")[把 lambda 项的正规序求值看作自底向上的语法分析]（已收入本文集的《Lambda 演算与 lambda 演算器》）
 - #link("https://okmij.org/ftp/Haskell/misc.html#perfect-shuffle")[可证明完美的随机洗牌]（已收入本文集的《可证明完美的随机洗牌及其纯函数式实现》）及其纯函数式实现
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#iterated-zipping")[反复做 zip 的谜题]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#tree-annot")[事后给树加注]
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#tree-annot")[事后给树加注]（已收入本文集的《用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/Algorithms/BFN.html")[广度优先标号]（已收入本文集）
 - 埃拉托色尼筛法及其他数筛
 - #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#cdr-fstream")[怎样取函数式流的 `tail`]（已收入本文集的《超越 Church 编码：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构》）
 - 动态认知逻辑谜题
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html")[并行地做 fold]
+- #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html")[并行地做 fold]（已收入本文集的《幺半群与并行之乐》）
 - 用动态规划使文本两端对齐得最好
 - 推导计算所有大小为 N 的子集的快速函数
 - #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样把两个 fold 做 zip]（已收入本文集的《流与增量处理》）：以 fold 表示表的一套完整的库
 - 表示关于知识的知识：“S 先生与 P 先生”谜题
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[左 fold 与右 fold：理论与实践]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用应用序的项重写系统生成高效的中值滤波器]
+- #link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用应用序的项重写系统生成高效的中值滤波器]（已收入本文集的《用于代码生成的应用序项重写系统及其终止性分析》）
 - #link("https://okmij.org/ftp/Scheme/xml.html#Papers")[累积式的树遍历，一种更好的树 fold]（已收入本文集的《XML 与 Scheme》），及其在 XML 解析中的应用
 - #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]（已收入本文集）
-- #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[递归枚举二进制算术关系]——从加法到对数——把它们表为合取与析取
-- #link("https://okmij.org/ftp/Algorithms/circle-segments-intersect-p.html")[判定两个弓形是否相交]，或判定地球表面上两个经纬度矩形是否相交，附正确性证明
-- #link("https://okmij.org/ftp/Communications.html#cpp.advio")[算术压缩]
-- #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[探求最好的汇集遍历接口]：从枚举器到游标
+- #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[递归枚举二进制算术关系]（已收入本文集的《Prolog 与逻辑程序设计》）——从加法到对数——把它们表为合取与析取
+- #link("https://okmij.org/ftp/Algorithms/circle-segments-intersect-p.html")[判定圆上两段弧是否相交]（已收入本文集的《判定地球上两块区域是否相交》），或判定地球表面上两个经纬度矩形是否相交，附正确性证明
+- #link("https://okmij.org/ftp/Communications.html#cpp.advio")[算术压缩]（已收入本文集的《通信》）
+- #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[探求最好的汇集遍历接口]（已收入本文集的《增量的多层输入处理与汇集枚举》）：从枚举器到游标
 - #link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[谈树中的父指针]（已收入本文集的《XML 与 Scheme》）
 - #link("https://okmij.org/ftp/Computation/dynamic-binding.html#tree-outline")[打印剪枝后的树的大纲]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 - 序列的笛卡儿积
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#FTCQueue")[出奇简单的快速类型对齐队列]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[证明优先队列的一种实现的复杂度]
+- #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[证明优先队列的一种实现的复杂度]（已收入本文集的《Scheme 小小奇趣》）
 - #link("https://okmij.org/ftp/Scheme/index.html#treaps")[树堆]（已收入本文集的《Scheme 杂集》）：一种基于随机化搜索树的有序字典数据结构
 - 一趟选出树中一个随机节点：从证明到代码
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#pure-cyclic-list")[纯函数式、无变更、高效的双向链表]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
@@ -63,7 +63,7 @@ John McCarthy 是这样出题的。我们挑两个数 `a` 和 `b`，使得 `a>=b
 
 === 版本
 
-当前版本为 1.3，2006 年 6 月 23 日
+当前版本为 1.3，2006 年 6 月 23 日。
 
 === 参考文献
 
@@ -101,7 +101,7 @@ Journal of Logic and Computation, 2008, v18, N4, pp. 563--588. \
 
 === 版本
 
-当前版本为 1.1，2010 年 6 月
+当前版本为 1.1，2010 年 6 月。
 
 === 参考文献
 
@@ -121,7 +121,7 @@ Proc. 15th International Conference on Conceptual Structures (ICCS). LNCS 4604, 
 
 === 版本
 
-当前版本为 2003 年 4 月 15 日
+当前版本为 2003 年 4 月 15 日。
 
 === 参考文献
 
@@ -131,13 +131,13 @@ Proc. 15th International Conference on Conceptual Structures (ICCS). LNCS 4604, 
 
 == 用动态规划使文本两端对齐得最好
 
-这段代码以怎样在一台用等宽字体的打印机上把一段文字排得漂亮为例，演示动态规划。给定依次排列的 `n` 个词，我们要把它们紧凑地排在版心之内，使整段话看起来尽量齐整些。说得精确一点，把每行行尾的空格数取三次方，再把除末行以外各行的这些数加起来，我们想让这个和尽可能小。详情见代码中的注释。
+这段代码以在等宽字体的打印机上美观地排印一段文字为例，演示动态规划。给定依次排列的 `n` 个词，我们要把它们紧凑地排在版心之内，使整段话看起来尽量齐整些。说得精确一点，把每行行尾的空格数取三次方，再把除末行以外各行的这些数加起来，我们想让这个和尽可能小。详情见代码中的注释。
 
 算法的时间和空间复杂度都是 $O(n^2)$。
 
 === 版本
 
-当前版本为 2.0，2001 年 4 月
+当前版本为 2.0，2001 年 4 月。
 
 === 参考文献
 
@@ -156,7 +156,7 @@ David Eppstein（livejournal.com 用户 11011110）指出，本题是凹的一�
 
 下篇又从问题的数学定义出发，得到一个简单、正确、效率高得惊人的解法。最后的解法，迄今为止最快的解法，仍然是纯函数式的。关键在于选对了定义。
 
-讨论中，Doug Quale 给出了用 Haskell 和 Scheme 写的惰性流实现，并同上面的解法作了比较。Eli Barzilay 描述了几种记忆化的版本，性能更好。两个 USENET 讨论串里，Doug Quale 和 Eli Barzilay 对记忆化与惰性各有所长的精彩讨论值得一读。其中还有许多计时比较。
+讨论中，Doug Quale 给出了用 Haskell 和 Scheme 写的惰性流实现，并同上面的解法作了比较。Eli Barzilay 描述了几种记忆化的版本，性能还要更好。两个 USENET 讨论串里有 Doug Quale 和 Eli Barzilay 关于记忆化与惰性各自长短的精彩讨论。其中还有许多计时比较。
 
 === 参考文献
 
@@ -186,7 +186,7 @@ David Eppstein（livejournal.com 用户 11011110）指出，本题是凹的一�
 
 === 版本
 
-当前版本为 1.5，2007 年 2 月 12 日
+当前版本为 1.5，2007 年 2 月 12 日。
 
 === 参考文献
 
@@ -229,7 +229,7 @@ Lucky numbers: another number sieve \
 
 === 版本
 
-当前版本为 1.1，2001 年 1 月 11 日
+当前版本为 1.1，2001 年 1 月 11 日。
 
 === 参考文献
 

@@ -15,7 +15,7 @@
 - #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html")[不动点组合子的多副面孔]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/having-effect.html")[产生效应]（已收入本文集）
 
-- #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[加法和乘法的做法居然还有新发现]
+- #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[加法和乘法的做法居然还有新发现]（已收入本文集的《Prolog 与逻辑程序设计》）
 - #link("https://okmij.org/ftp/Computation/limits-of-information.html")[对信息这一概念的疑问]（已收入本文集的《信息有多基本？》），兼谈 Shannon 熵公式的一个初等推导
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#tdd")[测试驱动开发的奇特案例]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - 把程序设计看作协作指称
@@ -34,15 +34,15 @@
 - #link("https://okmij.org/ftp/Computation/simple-encodings.html")[把 System T/PCF 看作一种表达力出人意料的程序设计语言]（已收入本文集的《简单类型编码：把 PCF 看作一种表达力出人意料的程序设计语言》）
 
 - #link("https://okmij.org/ftp/gengo/index.html#LGCS")[写给计算机科学家的 Lambek 文法]（已收入本文集的《自然语言语义学》）
-- #link("https://okmij.org/ftp/meta-programming/mutable-var.html")[可变变量与引用类型]：揭开左值的面纱，劝大家别再用它
+- #link("https://okmij.org/ftp/meta-programming/mutable-var.html")[可变变量与引用类型]（已收入本文集的《可变变量与引用类型：揭开左值的面纱，劝大家别再用它》）：揭开左值的面纱，劝大家别再用它
 
 - #link("https://okmij.org/ftp/Computation/relatively-prime-prob.html")[随机互素]（已收入本文集的《随机选取的整数互素的概率》）：随机选取的整数互素的概率
 - #link("https://okmij.org/ftp/Computation/dynamic-binding.html")[定界动态绑定]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
-- #link("https://okmij.org/ftp/gengo/NASSLLI10/index.html")[Lambda：句法与语义的终极接口]
+- #link("https://okmij.org/ftp/gengo/NASSLLI10/index.html")[Lambda：句法与语义的终极接口]（已收入本文集）
 - 严格和惰性的纯函数式语言中的自引用值与反向指针
 
 - 把 Makefile 看作函数式语言程序
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#fp-arrays-assembly")[指令调度与命令式的函数式程序设计的相似之处]
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#fp-arrays-assembly")[指令调度与命令式的函数式程序设计的相似之处]（已收入本文集的《用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/Computation/decidable-halt.html")[`halt` 可判定的一种非平凡语言]（已收入本文集的《停机可判定的一类非平凡函数》）
 
 - 谓词执行的发明人 Konrad Zuse
@@ -50,7 +50,7 @@
 - #link("https://okmij.org/ftp/Computation/uncountable-sets.html")[非循环的表、不可数的树与超实数]（已收入本文集的《非循环的表与不可数的树》）
 - #link("https://okmij.org/ftp/Computation/serialization.html")[并发的与可串行化的计算]（已收入本文集）
 - 把选择公理看作集合的黑箱式游标 API
-- #link("https://okmij.org/ftp/Scheme/misc.html#closure-misconceptions")[关于闭包的两个误解]
+- #link("https://okmij.org/ftp/Scheme/misc.html#closure-misconceptions")[关于闭包的两个误解]（已收入本文集的《Scheme 小小奇趣》）
 
 - 会议、报告与论文的#link("https://okmij.org/ftp/Computation/Impressions/")[评论、印象和摘要]（已收入本文集的《我对会议、报告和论文的评论、印象与综述》）
 - 函数式与逻辑程序设计研讨会 FLOPS 2016 论文选辑
@@ -66,7 +66,7 @@
 
 === 版本
 
-当前版本为 2012 年 1 月
+当前版本为 2012 年 1 月。
 
 === 参考文献
 
@@ -79,7 +79,7 @@
 
 Post 系统（不妨想想生成文法）靠反复代换——把子串换成别的串——来变换串；代换还可以依赖于上下文。代换用有限的一列规则（文法的产生式）表示。应用规则的次序并无规定。马尔可夫正规算法，顾名思义，是基于规则的代换系统的一种受限的“正规”形式。代换按严格规定的次序进行，且不理会周围的上下文。整个串变换过程是确定的，一套简单的机构——一台“机器”——就能完成。马尔可夫正规算法无愧于“算法”之名。（这里有个在英文里看不出来的文字游戏：“算法”在俄文里是“алгоритм”。马尔可夫把他的系统叫作“алгорифм”。）
 
-所以，马尔可夫正规算法就是一台机器，按有次序的一列改写规则反复改写给定的输入串。每条规则是一对串：原串 `src` 和替换串 `rplc`，两者都可以是空串。有些规则可以标成终止规则。机器的工作循环如下：在这一列规则中找出#emph[第一条]其 `src` 是输入串的子串的规则。把#emph[最左边]那一次出现的 `src` 换成这条规则的 `rplc`。若是终止规则，就停机。否则，以刚改写好的串为输入，从头开始下一轮。若一条规则也用不上，就停机。
+所以，马尔可夫正规算法就是一台机器，按有次序的一列改写规则反复改写给定的输入串。每条规则是一对串：原串 `src` 和替换串 `rplc`，两者都可以是空串。有些规则可以标成终止规则。机器的工作循环如下：在这一列规则中找出#emph[第一条]适用的规则，即其 `src` 作为子串出现在输入串里的规则。把#emph[最左边]那一次出现的 `src` 换成这条规则的 `rplc`。若是终止规则，就停机。否则，以刚改写好的串为输入，从头开始下一轮。若一条规则也用不上，就停机。
 
 举例说，下面这一列规则写成了 OCaml 数组。它把一个高位在前的二进制数（由 `0` 和 `1` 组成的串）变成一串竖线，用一进制表示同一个数。
 
@@ -123,7 +123,7 @@ let gcd = [|
 
 === 版本
 
-当前版本为 2019 年 10 月
+当前版本为 2019 年 10 月。
 
 === 参考文献
 
@@ -258,7 +258,7 @@ Henry Baker 说过，“不用副作用，就不可能建立无穷树——也�
 
 === 版本
 
-当前版本为 1.1，2000 年 2 月 14 日
+当前版本为 1.1，2000 年 2 月 14 日。
 
 === 参考文献
 
@@ -266,7 +266,7 @@ Henry Baker 说过，“不用副作用，就不可能建立无穷树——也�
 USENET 文章 #emph[Self-referential values and expressiveness of strict vs. non-strict languages] \
 于 2000 年 2 月 14 日（星期一）20:14:49 GMT 发表在新闻组 comp.lang.scheme 和 comp.lang.functional 上。
 
-#link("https://okmij.org/ftp/Scheme/misc.html#unitary-type")[Unitary type as a self-referential set]
+#link("https://okmij.org/ftp/Scheme/misc.html#unitary-type")[Unitary type as a self-referential set]（已收入本文集的《Scheme 小小奇趣》）
 
 #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#ccard-transform")[Pure-functional transformations of cyclic graphs and the Credit Card Transform]（已收入本文集的《带环图的纯函数式变换与信用卡变换》）
 
@@ -305,7 +305,7 @@ $(call make-scmi,util.scm catch-error.scm,vmyenv)
 
 === 版本
 
-当前版本为 4.6，2003 年 10 月 30 日
+当前版本为 4.6，2003 年 10 月 30 日。
 
 === 参考文献
 
@@ -325,7 +325,7 @@ $(call make-scmi,util.scm catch-error.scm,vmyenv)
 
 === 版本
 
-当前版本为 2004 年 12 月 23 日
+当前版本为 2004 年 12 月 23 日。
 
 === 参考文献
 
@@ -341,7 +341,7 @@ Neelakantan Krishnaswami: #emph[Re: FP-style map over set] \
 
 === 版本
 
-当前版本为 2000 年 9 月 10 日
+当前版本为 2000 年 9 月 10 日。
 
 === 参考文献
 
@@ -365,7 +365,7 @@ val it = (~1,["#","Yes"],"#",["#","#","#","#","#"])
 
 === 版本
 
-当前版本为 1992 年 8 月 5 日
+当前版本为 1992 年 8 月 5 日。
 
 === 参考文献
 

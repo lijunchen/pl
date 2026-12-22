@@ -22,9 +22,9 @@
 
 捕获的 continuation 表示为抽象类型 `'a cont` 的值。既然它不是函数，就需要一个操作符 `throw`，把要消费的值传给 continuation，让它“继续”下去。`throw` 的类型与抛出异常的 `raise` 的类型相似，表明这两个“函数”都不会返回。
 
-无类型的 CPS 变换也可能让不定界 continuation 显得像函数。毕竟，它们确实表示为函数——在元语言中。必须把编写 CPS 代码#emph[所用]的元语言，与被做 CPS 变换的对象语言清楚地区分开。类型能让这一区分一目了然。类型为 `Int` 的对象语言表达式，其 CPS 变换具有元语言类型 `(Int->w)->w`，其中 `w` 是“回答类型”。一个对象语言函数，比如 `Int->Bool`，在 CPS 中表示为类型为 `(Bool->w) -> (Int->w)` 的元语言值。接收 `Int` 值的对象层 continuation 具有元语言类型 `Int->w`。对象语言的 continuation 表示为元语言的函数，但它的类型使它有别于对象语言函数的表示。
+无类型的 CPS 变换也可能让不定界 continuation 显得像函数。毕竟，它们确实表示为函数——在元语言中。必须把#emph[用来]编写 CPS 代码的元语言，与#emph[对其]做 CPS 变换的对象语言清楚地区分开。类型能让这一区分一目了然。类型为 `Int` 的对象语言表达式，其 CPS 变换具有元语言类型 `(Int->w)->w`，其中 `w` 是“回答类型”。一个对象语言函数，比如 `Int->Bool`，在 CPS 中表示为类型为 `(Bool->w) -> (Int->w)` 的元语言值。接收 `Int` 值的对象层 continuation 具有元语言类型 `Int->w`。对象语言的 continuation 表示为元语言的函数，但它的类型使它有别于对象语言函数的表示。
 
-区分不定界 continuation 与函数，不仅能减少混淆，还能让我们深入洞察计算的对偶性。continuation 是一个余值（co-value）。项是生产者，其类型为 `t`；而项的上下文——消费者，或者说余项（co-term）——可以赋予类型 `NOT t`，它同构于 `t -> Falsum`。回答类型 `Falsum` 没有构造子：非形式地说，它描述的是一台崩溃了的计算机的结果。不定界 continuation 的类型 `t -> Falsum` 表明：continuation 虽然看上去像函数，却永远不会返回，因为没有办法创建 `Falsum` 值。换句话说，不定界 continuation 的“结果”永远不可能被程序本身使用；它已在“身后”。因此，类型为 `t -> Falsum` 的值见证了产生类型为 `t` 的值是不可能的。类型 `t -> Falsum` 表示的命题是 `t` 所表示命题的否定。
+区分不定界 continuation 与函数，不仅能减少混淆，还能让我们深入洞察计算的对偶性。continuation 是一个余值（co-value）。项是生产者，其类型为 `t`；而项的上下文——消费者，或者说余项（co-term）——可以赋予类型 `NOT t`，它同构于 `t -> Falsum`。回答类型 `Falsum` 没有构造子：非形式地说，它描述的是一台崩溃了的计算机的结果。不定界 continuation 的类型 `t -> Falsum` 表明：continuation 虽然看上去像函数，却永远不会返回，因为没有办法创建 `Falsum` 值。换句话说，不定界 continuation 的“结果”永远不可能被程序本身使用；它是“身后之事”。因此，类型为 `t -> Falsum` 的值见证了产生类型为 `t` 的值是不可能的。类型 `t -> Falsum` 表示的命题是 `t` 所表示命题的否定。
 
 === 参考文献
 
@@ -84,7 +84,7 @@ Nick Benton: Undoing Dynamic Typing. FLOPS 2008. \
          callCC1 f = CPS1 $ \k -> unCPS1 (f k) k
 ```
 
-类型检查器不停地抱怨：`callCC` 的代码把 `CPS1` 的类型中量化的 `w` 与 `K1` 的类型中量化的 `w` 等同起来了。类型检查器说得有道理。回答类型是崩溃了的计算机所得值的类型；程序不能对这个值有任何用处，也不能关心这个类型。表面上看，类型 `CPS1` 和 `K1` 说的正是这一点：回答类型是任意的。但它又不能完全任意：由 `callCC` 捕获的 continuation，与被捕获了 continuation 的那个计算，最终导向同一个崩溃了的计算机的值。`callCC1` 的代码说的是：捕获的 `K1` 的回答类型必须与 `CPS1` 的相同。而 `callCC1` 的签名无法表达这个约束。
+类型检查器不停地抱怨：`callCC` 的代码把 `CPS1` 的类型中量化的 `w` 与 `K1` 的类型中量化的 `w` 等同起来了。类型检查器说得有道理。回答类型是崩溃了的计算机所得值的类型；程序无法使用这个值，也不能关心这个类型。表面上看，类型 `CPS1` 和 `K1` 说的正是这一点：回答类型是任意的。但它又不能完全任意：由 `callCC` 捕获的 continuation，与被捕获了 continuation 的那个计算，最终导向同一个崩溃了的计算机的值。`callCC1` 的代码说的是：捕获的 `K1` 的回答类型必须与 `CPS1` 的相同。而 `callCC1` 的签名无法表达这个约束。
 
 引入一个其值无法使用的类型，还有另一种办法：定义一个没有构造子的代数数据类型——空类型（不考虑 bottom）。单子值和 continuation 于是具有如下类型：
 
@@ -131,7 +131,7 @@ Nick Benton: Undoing Dynamic Typing. FLOPS 2008. \
          runCont m = unCont m id
 ```
 
-与单子变换器库的第一个不同在于捕获的 continuation 的类型 `K w a`，它不对应任何对象函数。因此，调用 continuation 需要一个专门的操作：`throw`。于是，我们的实现在语法和类型上都突出了不定界 continuation 与函数的区别。第二个、也是主要的不同，在于 `runCont` 的高秩类型，它确保计算真的没有查看回答类型。回答类型自始至终是固定的，然而计算无从知道它是什么。因此，`w` 可以随意选择——我们也正是这样做的，在程序构造完成之后。于是，`runCont` 的高秩类型阻止程序在内部用 `runCont` 去运行其计算的某些部分。MTL 的 `runCont` 没有这样的限制，这说明后者是#emph[定界] continuation 的单子。
+与单子变换器库的第一个不同在于捕获的 continuation 的类型 `K w a`，它不对应任何对象语言函数。因此，调用 continuation 需要一个专门的操作：`throw`。于是，我们的实现在语法和类型上都突出了不定界 continuation 与函数的区别。第二个、也是主要的不同，在于 `runCont` 的高秩类型，它确保计算真的没有查看回答类型。回答类型自始至终是固定的，然而计算无从知道它是什么。因此，`w` 可以随意选择——我们也正是这样做的，在程序构造完成之后。于是，`runCont` 的高秩类型阻止程序在内部用 `runCont` 去运行其计算的某些部分。MTL 的 `runCont` 没有这样的限制，这说明后者是#emph[定界] continuation 的单子。
 
 当前版本为 2011 年 2 月。
 
@@ -154,7 +154,7 @@ Nick Benton: Undoing Dynamic Typing. FLOPS 2008. \
 
 我们写的是单子版本的 `loop`，这样才能从中跳出来（例如通过抛出异常）。从类型看，上面的 `fix` 是应用序的不动点组合子（就像严格语言中通常用的那种），要与 Haskell 中截然不同的惰性的 `mfix` 区分开。用 `fix` 写出 `loop` 轻而易举。反过来行吗？
 
-直觉上应当可以：毕竟，任何递归程序，不管多么一般，最终都要在 CPU 上执行，而 CPU 运行的是一个简单的尾递归循环。细节非常微妙，最终的结果也毫不直观、难以理解。让人纳闷它怎么居然能行。Andrzej Filinski 第一个系统地由迭代推导出了递归，见他在 1992 年 Continuation Workshop 上发表的论文。期刊版本把这个例子发展得更深入，使之成为计算对偶性的绝佳例证。我们给出另一种更短的推导——用 Haskell 而不是 ML，借助单子，并展示正向和反向的等式推理。这个例子也展示了上面开发的真正的不定界 continuation 的 Haskell 库。我们通过等式推导出下面这个命题的构造性证明来解决这个问题：
+直觉上应当可以：毕竟，任何递归程序，不管多么一般，最终都要在 CPU 上执行，而 CPU 运行的是一个简单的尾递归循环。细节非常微妙，最终的结果也毫不直观、难以理解。让人纳闷它怎么竟然能行得通。Andrzej Filinski 第一个系统地由迭代推导出了递归，见他在 1992 年 Continuation Workshop 上发表的论文。期刊版本把这个例子发展得更深入，使之成为计算对偶性的绝佳例证。我们给出另一种更短的推导——用 Haskell 而不是 ML，借助单子，并展示正向和反向的等式推理。这个例子也展示了上面开发的真正的不定界 continuation 的 Haskell 库。我们通过等式推导出下面这个命题的构造性证明来解决这个问题：
 
 ```haskell
          forall f x k. exists h y. fix f x k = loop h y k
@@ -363,7 +363,7 @@ Lisp and Symbolic Computation, vol. 7, no.1, pp. 11-38 (January 1994) \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/callcc-calc-page.html")[Normal-order direct-style beta-evaluator with syntax-rules, and the repeated applications of call/cc]
+#link("https://okmij.org/ftp/Scheme/callcc-calc-page.html")[Normal-order direct-style beta-evaluator with syntax-rules, and the repeated applications of call/cc]（已收入本文集的《用 syntax-rules 写的正规序直接风格 β 求值器，以及 call/cc 的反复应用》）
 
 #link("https://okmij.org/ftp/Scheme/callcc-fixpoint.txt")[`callcc-fixpoint.txt`]（16K） \
 Self-application as the fixpoint of call/cc \

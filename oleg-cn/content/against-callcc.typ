@@ -48,7 +48,7 @@
 - Ruby 1.9 及以后的版本把 `callcc` 特性踢到了库里，以此解决这个问题
   - Ruby 2.0 会包含这个库吗？
 
-他的报告不厌其详地讲述了 call/cc 给语言开发者带来的痛苦，并且表明（还有其他一些内容），用 `call/cc` 实现线程在实践中效果非常糟糕。
+他的报告详尽地痛陈了 call/cc 给语言开发者带来的痛苦，还表明了（除其他内容外）用 `call/cc` 实现线程在实践中效果非常糟糕。
 
 最近，在讨论 Scheme 修订#super[7]报告草案时，人们又争论了是否废弃 call/cc。本页概括并扩展了其中的主要论点。
 
@@ -72,7 +72,7 @@ R7RS 邮件列表上的讨论，2012 年 2 月至 3 月。 \
 
 这个问题在最直截了当的情形中就已出现，比如用 `call/cc` 实现生成器的标准做法。把一个生成器转换为流（惰性列表），再以尾递归的方式枚举它、不积累任何数据，几秒钟之内内存就会耗尽。相反，如果用不会泄漏的 `shift` 来写这个生成器，同样的流转换和枚举代码只需常量内存。用 `call/cc` 时，所枚举的流的头部被捕获的完整 continuation 中那段不需要的部分引用着。于是新生成的流元素无法被垃圾回收，最终填满整个内存。
 
-在可移植的 R#super[n]RS Scheme 中如何堵住这一内存泄漏，似乎没有好的答案。蹦床（trampoline）虽能修复泄漏，却会改变程序的行为，导致不断地进行动态的回卷与重卷（unwinding and rewinding），影响动态环境、当前端口等。下一节会提到几个例子。
+在可移植的 R#super[n]RS Scheme 中如何堵住这一内存泄漏，似乎没有好的答案。蹦床（trampoline）虽能修复泄漏，却会改变程序的行为，导致不断地动态回卷与重卷（unwinding and rewinding），影响动态环境、当前端口等。下一节会提到几个例子。
 
 下面是另一个非常简单的例子，它依赖于 Filinski（POPL 1994）用 `call/cc` 实现 `shift` 的标准做法。
 
@@ -114,7 +114,7 @@ Filinski 在 POPL 1994 的论文中表明：“可组合 continuation 构造本�
 
 其中 `e` 是任意表达式，`v` 是值，`E[]` 是任意求值上下文，`C[]` 是不含 `(reset [])` 的求值上下文。正如 POPL 94 所写：“`shift` 捕获（并抹去）直到动态地包围它的最近的 `reset` 为止的求值上下文（每个程序都在一个隐式的、包围一切的 `reset` 中运行），并把这个上下文作为普通函数传给它的参数。”关于这一小步语义的讨论，可参见例如 Asai 和 Kameyama 在 APLAS 2007 上的论文。POPL 94 用的是 `shift` 和 `reset` 的 CPS 语义，它与小步语义一致。
 
-为了演示，我们使用一个 R5RS Scheme 系统（如 Petite Chez 和 Scheme48），以及 POPL 94 中用 `call/cc` 实现 `shift` 的原始代码——还有 Scheme48 发行版中收入的、修正了内存泄漏的版本。SML 也写过类似的例子。我们用 R5RS 过程 `with-output-to-file` 把 `display` 的输出重定向到文件。这个过程连同 `current-output-port` 都是动态绑定的实例。我们也可以不用 `with-output-to-file`，而用可移植的通用动态绑定实现 SRFI-39，或者 Scheme48 中的 fluid 之类的内建设施。在所有这些动态绑定的实现中，都会出现同样的问题。
+为了演示，我们使用一个 R5RS Scheme 系统（如 Petite Chez 和 Scheme48），以及 POPL 94 中用 `call/cc` 实现 `shift` 的原始代码——还有 Scheme48 发行版中收入的、修正了内存泄漏的版本。针对 SML 也写过类似的例子。我们用 R5RS 过程 `with-output-to-file` 把 `display` 的输出重定向到文件。这个过程连同 `current-output-port` 都是动态绑定的实例。我们也可以不用 `with-output-to-file`，而用可移植的通用动态绑定实现 SRFI-39，或者 Scheme48 中的 fluid 之类的内建设施。在所有这些动态绑定的实现中，都会出现同样的问题。
 
 第一个反例表明，在 POPL 94 的代码中，`shift` 对其体求值时并没有移除捕获的 continuation，这与它的小步语义相悖。我们把归约语义应用于下面的代码：
 
@@ -131,7 +131,7 @@ Filinski 在 POPL 1994 的论文中表明：“可组合 continuation 构造本�
            (display "shift"))
 ```
 
-它在标准输出上打印。然而，对原代码求值，标准输出上却什么也看不到。对代码做一步小步归约，得到的结果与原代码的结果不同。
+它在标准输出上打印。然而，对原代码求值，标准输出上却什么也看不到。对代码做小步归约，得到的结果与原代码的结果不同。
 
 第二个反例表明，`shift` 捕获的定界 continuation 的行为不像函数。调用这个“函数”时，它会改变其调用的上下文。下面的代码
 
@@ -159,7 +159,7 @@ Filinski 在 POPL 1994 的论文中表明：“可组合 continuation 构造本�
 
 然而，对这两个表达式求值，结果并不相同。后一段代码在标准输出上什么也不打印：`display` 的输出如预期那样重定向到了文件。而对前一段代码求值，`display` 的输出出现在标准输出上，文件却是空的。令人不安的还不只是预测结果与观察结果之间的差异：我们达不到一个实际的目标，即在调用捕获的 continuation 时重定向输出。
 
-如果使用可移植的 SRFI-39 动态绑定实现，或者内建的 parameter（Chez Scheme）或 fluid（Scheme48），也会出现同样的两个问题。把 POPL 94 的 SML 代码与 SML 原生的异常混用，同样会导致无法依据 `shift` 的语义预测程序的行为。这些都是实际问题。单中杰（Chung-chieh Shan）在 ICFP 06 上的报告（见 PDF 第 31 页，幻灯片 13）展示了一个 OCaml 示例程序，它用一个以 `shift` 写成的生成器来枚举文件内容。这个程序还依靠异常处理来确保枚举结束时——无论正常结束还是异常结束——文件总会被关闭。如果使用 POPL 94 的 `shift` 实现和 OCaml 原生的异常，文件就可能没有关闭。因此，POPL 94 的实现可能导致极难发现的缺陷。
+如果使用可移植的 SRFI-39 动态绑定实现，或者内建的参数对象（Chez Scheme）或 fluid（Scheme48），也会出现同样的两个问题。把 POPL 94 的 SML 代码与 SML 原生的异常混用，同样会导致无法依据 `shift` 的语义预测程序的行为。这些都是实际问题。单中杰（Chung-chieh Shan）在 ICFP 06 上的报告（见 PDF 第 31 页，幻灯片 13）展示了一个 OCaml 示例程序，它用一个以 `shift` 写成的生成器来枚举文件内容。这个程序还依靠异常处理来确保枚举结束时——无论正常结束还是异常结束——文件总会被关闭。如果使用 POPL 94 的 `shift` 实现和 OCaml 原生的异常，文件就可能没有关闭。因此，POPL 94 的实现可能导致极难发现的缺陷。
 
 查看一下 POPL 94 的代码，就能看出问题所在。
 
@@ -197,7 +197,7 @@ POPL 1994 中用 `call/cc` 实现 `shift` 的代码。
 
 #link("https://okmij.org/ftp/continuations/traps-srfi.scm")[`traps-srfi.scm`]（5K） \
 #link("https://okmij.org/ftp/continuations/traps-s48.scm")[`traps-s48.scm`]（3K） \
-另外两个例子的完整代码，用到了动态绑定：或是原生的（fluid），或是作为可移植的库实现的（SRFI-39）。前一个文件应当能在任何 R5RS Scheme 系统上运行。后一个文件使用 Scheme48 的 fluid 变量，以及修正了内存泄漏的 POPL 94 代码（它是 Scheme48 发行版的一部分）。两种情形都会出现同样的问题。
+另外两个例子的完整代码，用到了动态绑定：或是原生的（fluid），或是作为可移植的库实现的（SRFI-39）。前一个文件应当能在任何 R5RS Scheme 系统上运行。后一个文件使用 Scheme48 的流体变量，以及修正了内存泄漏的 POPL 94 代码（它是 Scheme48 发行版的一部分）。两种情形都会出现同样的问题。
 
 #link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[Delimited Dynamic Binding]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》） \
 论文第 4.1 节表明，蹦床在语义上并不透明。论文附有为多种语言系统编写的大量代码，演示把动态绑定与用 `call/cc` 实现的定界控制混用时出现的问题。
@@ -228,7 +228,7 @@ PLDI, 1996, pp. 99-107 \
 
 `dynamic-wind` 的存在本身就宣判了 `call/cc` 的罪状。首先，它表明 `call/cc` 并不是唯一的核心控制原语：语言开发者还得编写 `dynamic-wind`。其次，`dynamic-wind` 使得用 `call/cc` 写成的生成器、线程和其他控制操作的性能代价高得离谱，开发者别无选择，只能把这些控制操作也实现为原语。如果所有有意思的控制操作都实现为原语，又何必需要 `call/cc`？
 
-资源管理中常用的一种纪律是区域。按其本性，区域不应允许跨越它们捕获 continuation：区域给 continuation 定了界。
+资源管理中常用的一种规范做法是区域（region）。按其本性，区域不应允许跨越它们捕获 continuation：区域给 continuation 定了界。
 
 === 参考文献
 

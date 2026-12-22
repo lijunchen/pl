@@ -29,14 +29,14 @@
 
 以下各项另有文档：
 
-- #link("https://okmij.org/ftp/Scheme/misc.html#lazy-stream")[把 Haskell 函数写成 CL/Scheme 宏]
-- #link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[可移植的、区分大小写的符号，以及标识符的意义]
-- #link("https://okmij.org/ftp/Scheme/define-struct.html")[怎样用 syntax-rules 构造“标识符”]
-- #link("https://okmij.org/ftp/Scheme/util.html#assert")[一个 `assert` 宏]，失败时给出有用的报告，既有用 syntax-rule 写的，也有用 defmacro 写的。
-- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[一个 `cond-expand` 宏]：用低层宏实现 SRFI-0
-- #link("https://okmij.org/ftp/Scheme/util.html#define-opt")[`define-opt`]：带可选参数和默认值的简洁的定义形式
-- #link("https://okmij.org/ftp/Scheme/util.html#LAND")[一个 `and-let*` 特殊形式]：带守卫的 `let*` 形式
-- #link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或者说，无类型的 MetaOCaml]，以及它所用的 α 转换宏
+- #link("https://okmij.org/ftp/Scheme/misc.html#lazy-stream")[把 Haskell 函数写成 CL/Scheme 宏]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[可移植的、区分大小写的符号，以及标识符的意义]（已收入本文集）
+- #link("https://okmij.org/ftp/Scheme/define-struct.html")[怎样用 syntax-rules 构造“标识符”]（已收入本文集）
+- #link("https://okmij.org/ftp/Scheme/util.html#assert")[一个 `assert` 宏]（已收入本文集的《Scheme 实用函数》），失败时给出有用的报告，既有用 syntax-rule 写的，也有用 defmacro 写的。
+- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[一个 `cond-expand` 宏]（已收入本文集的《Scheme 实用函数》）：用低层宏实现 SRFI-0
+- #link("https://okmij.org/ftp/Scheme/util.html#define-opt")[`define-opt`]（已收入本文集的《Scheme 实用函数》）：带可选参数和默认值的简洁的定义形式
+- #link("https://okmij.org/ftp/Scheme/util.html#LAND")[一个 `and-let*` 特殊形式]（已收入本文集的《Scheme 实用函数》）：带守卫的 `let*` 形式
+- #link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或者说，无类型的 MetaOCaml]（已收入本文集的《分阶段程序设计的语言与系统：设计与实现》），以及它所用的 α 转换宏
 
 == 应用式的 syntax-rules：更容易组合的宏
 
@@ -218,7 +218,7 @@ Matthias Felleisen 和 Daniel P. Friedman: Control operators, the SECD machine, 
 
 == 一个简单的线性模式匹配器
 
-宏 `match-case-simple` 是一个匹配线性模式的简单的模式匹配器。它既小又高效。早在 2005 年，把定理证明器 leanTAP 翻译成 miniKanren 时，就开发了它，用来把一阶逻辑公式变换成否定正规式。在任何 R5RS 和 R6RS Scheme 系统上它都应该能用。这个宏是 Bigloo 的功能十分强大的特殊形式 `match-case` 的一个大为简化的版本。Bigloo 的 `match-case` 是内置的，并不是宏。
+宏 `match-case-simple` 是一个简单的线性模式匹配器，既小又高效。它早在 2005 年就开发出来了，当时是为了把定理证明器 leanTAP 翻译成 miniKanren，用它把一阶逻辑公式变换成否定正规形。在任何 R5RS 和 R6RS Scheme 系统上它都应该能用。这个宏是 Bigloo 中功能十分强大的特殊形式 `match-case` 的大为简化的版本。Bigloo 的 `match-case` 是内置的，并不是宏。
 
 为了领略一下这个模式匹配器的味道，我们写一个描述值的函数：
 
@@ -416,7 +416,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/callcc-calc-page.html")[Normal-order direct-style beta-evaluator with syntax-rules, and the repeated applications of call/cc]
+#link("https://okmij.org/ftp/Scheme/callcc-calc-page.html")[Normal-order direct-style beta-evaluator with syntax-rules, and the repeated applications of call/cc]（已收入本文集的《用 syntax-rules 写的正规序直接风格 β 求值器，以及 call/cc 的反复应用》）
 
 #link("https://okmij.org/ftp/Scheme/callcc-fixpoint.txt")[`callcc-fixpoint.txt`]（纯文本文件） \
 那篇文章的附录给出了正规化器的完整代码，展示了它的许多测试和例子。
@@ -433,9 +433,9 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 
 有一种更系统的写 syntax-rule 宏的办法，就是机械地把相应的 Scheme 过程变换成宏。开发和调试 Scheme 函数容易得多。一旦确信我们的 Scheme 代码能用，就把过程交给一个从 Scheme 到 syntax-rules 的编译器——结果只管用，别去看。
 
-这个从 Scheme 到 syntax-rules 的编译器把（脱了糖的）纯函数式 Scheme 过程机械地转换成相应的 CPS 风格的 syntax-rule 宏。目前，编译到 syntax-rules 的过程几乎没做优化。结果很慢。一般说来，Bigloo 和其他许多系统上 syntax-rules 的实现都很费时间和内存。正因如此，Bigloo 默认关掉了它：要在 Bigloo 上启用 syntax-rule 宏，得特别指定一个 `-hygien` 选项。看来没人费心去优化宏展开器，因为没人提出过这个要求。
+这个从 Scheme 到 syntax-rules 的编译器把（脱了糖的）纯函数式 Scheme 过程机械地转换成相应的 CPS syntax-rule 宏。目前，编译到 syntax-rules 这一步几乎没做优化，结果很慢。一般说来，Bigloo 和其他许多系统上 syntax-rules 的实现都很费时间和内存。正因如此，Bigloo 默认关掉了它：要在 Bigloo 上启用 syntax-rule 宏，得特别指定一个 `-hygien` 选项。看来没人费心去优化宏展开器，因为没人提出过这个要求。
 
-不过我们得强调，用系统的方法#emph[写]宏有多快。我们所有的开发和测试都用普通的 Scheme 过程来做。一旦写对了过程，翻译出来的 syntax-rule 宏就#emph[拿来就能用]。
+不过我们得强调，用系统的方法写宏有多快。我们所有的开发和测试都用普通的 Scheme 过程来做。一旦写对了过程，翻译出来的 syntax-rule 宏就#emph[拿来就能用]。
 
 === 版本
 
@@ -569,7 +569,7 @@ R5RS 对 syntax-rules 的行为——特别是对那些将在顶层出现的标�
 - 打印 `4` 的有：PLT Scheme 202、SCM（用自带的宏展开器）、Gauche Scheme、Gambit（用 Hieb 和 Dybvig 实现的 syntax-rules/syntax-case）、Al Petrofsky 的可移植宏展开器。
 - 报变量未绑定的错的有：用 Will Clinger 的展开器（又叫 Macros that work）的 SCM、Petite Chez Scheme 6.0a、Bigloo 2.4b。
 
-不但如此，Richard Kelsey 在讨论中还提出，这种“非确定性”的行为是与生俱来的，根源在于顶层定义到底算不算绑定出现，R5RS 认可这里可以不确定。不过得指出，SCM 随所用宏展开器的不同而给出两个不同的答案。看来，要紧的不是 Scheme 系统怎样对待顶层的 `define`，而是宏展开器#emph[以为]底下那个系统怎样对待顶层的 `define`。
+不但如此，Richard Kelsey 在讨论中还提出，这种“非确定性”的行为是与生俱来的，根源在于顶层定义到底算不算绑定出现，R5RS 认可这里可以不确定。不过得指出，SCM 随所用宏展开器的不同而给出两个不同的答案。看来，要紧的不是 Scheme 系统怎样对待顶层的 `define`，而是宏展开器以为底下那个系统怎样对待顶层的 `define`。
 
 Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我们倒可以借此追溯各种 Scheme 实现里的宏展开器的谱系了。
 
@@ -687,7 +687,7 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 #link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[Functional XML parsing framework]（已收入本文集的《XML 与 Scheme》） \
 处理关键字的元宏 `ssax:define-labeled-arg-macro` 出现在 SSAX XML 解析器的主模块 `SSAX.scm`（5.0 版）中。那个文件给出了一个带标号参数的宏的“工业级”例子，即 `ssax:make-parser`。这个解析器符合 R5RS，能在许多 Scheme 平台上运行。有兴趣的读者在 `SSAX.scm` 里还可以找到另外几个奇特的 R5RS 宏。
 
-#link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[Implementing keyword and default arguments, function's resource database]
+#link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[Implementing keyword and default arguments, function's resource database]（已收入本文集的《Scheme 小小奇趣》）
 
 == syntax-rules 的图灵完备性与卫生性
 
@@ -695,9 +695,9 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 
 我们形式地证明，上述结论并不能这样推出：即使我们容许一个用图灵完备的系统表达的未知的宏处理我们的代码，也#emph[并非什么都说不准了]。这取决于宏系统。
 
-事实上，考虑 R5RS 宏系统的一个真子集，规定 `define-syntax`、`let-syntax` 和 `letrec-syntax` 不得出现在任何一条 syntax-rule 的模板中。这样，所有语法变换器的集合，在宏展开开始以前就已知道。这样的宏系统保持宏展开的卫生条件。Kohlbecker、Friedman、Felleisen 和 Duba 在 Hygienic macro expansion（1986）中把这个条件定义为：“生成的标识符，若在完全展开的程序中成了绑定出现，就只许绑定在同一转写步骤中生成的变量。”那篇论文对一个同我们这里的等价的宏系统，形式地证明了这个条件。然而，这样的宏系统是图灵完备的：我们可以用受限的 R5RS 宏写一部图灵机。下面的代码展示了这个构造性证明。
+事实上，考虑 R5RS 宏系统的一个真子集，规定 `define-syntax`、`let-syntax` 和 `letrec-syntax` 不得出现在任何一条 syntax-rule 的模板中。这样，在宏展开开始以前，所有语法变换器的集合就已经确定了。这样的宏系统保持宏展开的卫生条件。Kohlbecker、Friedman、Felleisen 和 Duba 在 Hygienic macro expansion（1986）中把这个条件定义为：“生成的标识符，若在完全展开的程序中成了绑定出现，就只许绑定在同一转写步骤中生成的变量。”对一个与我们的宏系统等价的宏系统，那篇论文形式地证明了这个条件成立。然而，这样的宏系统是图灵完备的：我们可以用受限的 R5RS 宏写一部图灵机。下面的代码展示了这个构造性证明。
 
-所以，即使我们把代码包在一个用图灵完备的系统表达的、我们一无所知的宏里，仍然有可能确信宏展开的卫生条件得到了保持。
+所以，即使我们把代码包在一个用图灵完备的系统表达的、我们一无所知的宏里，仍然可以确信宏展开的卫生条件得到了保持。
 
 === 版本
 
@@ -718,7 +718,7 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 
 syntax-rules 能判定某些参数在字面上是什么类型：序对、向量、空表、布尔值。我们还可以写一条 syntax-rule，检验它的参数是不是#emph[某个特定的]数、#emph[某个特定的]字符、#emph[某个特定的]字符串。一条 syntax-rule 却不能判定它的参数是不是#emph[一个]字符串，或是不是#emph[一个]整数。
 
-很长一段时间里，我一直以为我们写不出一条 syntax-rule 来检验它的参数是不是#emph[一个]符号。具体地说，我想要一个相当于库函数 `symbol?`、却在宏展开时用的东西。为了不和库函数混淆，我们把这个宏叫作 `symbol??`。这个宏应该取三个参数：任意一个语法形式和两个 continuation，即 `kt` 和 `kf`。宏 `symbol??` 当且仅当第一个参数是符号时展开为 `kt`。只要参数是符号以外的#emph[任何东西]，就展开为 `kf`。我一直相信，用 syntax-rules 不可能写出这样一个宏 `symbol??`——直到 2003 年 8 月我把它写了出来。
+很长一段时间里，我一直以为我们写不出一条 syntax-rule 来检验它的参数是不是#emph[一个]符号。具体地说，我想要库函数 `symbol?` 在宏展开时的对应物。为了不和库函数混淆，我们把这个宏叫作 `symbol??`。这个宏应该取三个参数：任意一个语法形式和两个 continuation，即 `kt` 和 `kf`。宏 `symbol??` 当且仅当第一个参数是符号时展开为 `kt`。只要参数是符号以外的#emph[任何东西]，就展开为 `kf`。我一直相信，用 syntax-rules 不可能写出这样一个宏 `symbol??`——直到 2003 年 8 月我把它写了出来。
 
 ```scheme
 (define-syntax symbol??
@@ -746,11 +746,11 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
 文章里有详细的解释、同 defmacro 和 syntax-case 的比较、源代码和测试用例。 \
 发表于 comp.lang.scheme 新闻组，2003 年 9 月 30 日（星期二）12:03:44 -0700。
 
-#link("https://okmij.org/ftp/Scheme/util.html#assert")[An `assert` macro with informative reports on failure] \
+#link("https://okmij.org/ftp/Scheme/util.html#assert")[An `assert` macro with informative reports on failure]（已收入本文集的《Scheme 实用函数》） \
 有了 `symbol??` 这条 syntax-rule，好的 `assert` 形式终究可以用 R5RS Scheme 写出来了。
 
 #link("https://okmij.org/ftp/Scheme/assert-syntax-rule.txt")[A good assert macro, now as a syntax-rule]（纯文本文件） \
-文章举了几个例子来说明 `assert` 宏，并给出完整的实现。代码包括几条通用的 syntax-rules，如 `id-memv??`、`symbol??` 和 `k!reverse`，还包括给定任意 Scheme 表达式、算出其中出现的所有标识符组成的表（不含重复项）的 syntax-rules。我们自始至终用的都是轻量级的 CPS 风格的 syntax-rule 宏。 \
+文章举了几个例子来说明 `assert` 宏，并给出完整的实现。代码包括几条通用的 syntax-rules，如 `id-memv??`、`symbol??` 和 `k!reverse`，还有一些 syntax-rules，能算出任意 Scheme 表达式中出现的全部标识符组成的表（不含重复项）。我们自始至终用的都是轻量级的 CPS syntax-rule 宏。 \
 发表于 comp.lang.scheme 新闻组，2003 年 10 月 14 日（星期二）11:53:09 -0700。
 
 == 用 syntax-rules 做 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具
@@ -896,8 +896,8 @@ How to Write Seemingly Unhygienic and Referentially Opaque Macros with Syntax-ru
 #link("https://okmij.org/ftp/Scheme/dirtier-macros.scm")[`dirtier-macros.scm`]（8K） \
 源代码和测试。
 
-#link("https://okmij.org/ftp/Scheme/define-struct.html")[How to build ‘identifiers’ with syntax-rules] \
-#link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[Portable case-sensitive symbols, and the meaning of identifiers] \
+#link("https://okmij.org/ftp/Scheme/define-struct.html")[How to build ‘identifiers’ with syntax-rules]（已收入本文集的《怎样用 syntax-rules 构造“标识符”》） \
+#link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[Portable case-sensitive symbols, and the meaning of identifiers]（已收入本文集的《可移植的、区分大小写的符号，以及标识符的意义》） \
 这两个链接展示了“扩展的”标识符这个想法的实际应用：可移植的、区分大小写的符号，以及用 syntax-rules 实现 `define-structure` 宏。
 
 == 参数化的语法：运行时没有解释开销的解释器
@@ -950,7 +950,7 @@ How to Write Seemingly Unhygienic and Referentially Opaque Macros with Syntax-ru
 
 在这个非标准解释下，我们一直用的那个例子求值得到 8，因为里面有两个 `lambda`、两个字面常量、两次乘法和两次应用。
 
-我们的主要例子是分别按值调用、按引用调用和按名调用这几种求值策略，对源语言表达式求值。我们还可以做部分求值和 CPS 转换，正如那篇关于 tagless-typed 的论文所述。
+我们的主要例子是分别按值调用、按引用调用和按名调用这几种求值策略，对源语言表达式求值。我们还可以做部分求值和 CPS 转换，正如那篇 tagless-typed 论文所述。
 
 === 版本
 
@@ -963,4 +963,4 @@ R5RS 源代码和测试。
 
 #link("https://okmij.org/ftp/tagless-final/")[Tagless-Final Style]（已收入本文集的《tagless-final 风格》）
 
-#link("https://okmij.org/ftp/tagless-final/cookbook.html#call-by-any")[Parameterizing expressions by the evaluation order]
+#link("https://okmij.org/ftp/tagless-final/cookbook.html#call-by-any")[Parameterizing expressions by the evaluation order]（已收入本文集的《tagless-final 风格：应用与例子》）

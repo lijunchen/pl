@@ -10,15 +10,15 @@
 
 == HOPE'23 论文
 
-变量环境是理解自由变量的由来已久的方式，在程序设计语言理论中以及编写解释器和某些编译器时都在使用。代数效应提供了另一种方式，早在 HOPE 2017 上就已指出。它虽然是理论上的一个奇趣，却可能有出人意料的实际好处：一种编写编译器的新方式，带有增量的类型检查、简便的变量使用分析和叶函数分析。这份进展报告给出了这一想法的原型并加以说明。
+变量环境是理解自由变量的由来已久的方式，在程序设计语言理论中以及编写解释器和某些编译器时都在使用。代数效应提供了另一种方式，早在 HOPE 2017 上就已指出。它虽然只是理论上的奇趣，却可能有出人意料的实际好处：一种编写编译器的新方式，带有增量的类型检查、简便的变量使用分析和叶函数分析。这份进展报告给出了这一想法的原型并加以说明。
 
-在环境语义中，表达式的意义是一个以环境为参数的函数，而环境是不透明的，无法检查。我们无法知道环境中哪些变量实际上被用到了，用了多少次。代数效应使指称更可观察：处理器可以监视提问，查出哪些变量被问到了，问了多少次。于是我们在编译的正常过程中，可以说几乎不花代价地得到了变量使用分析。
+在环境语义中，表达式的意义是一个以环境为参数的函数，而环境是不透明的，无法检查。我们无法知道环境中哪些变量实际上被用到了，用了多少次。代数效应使指称更可观察：handler 可以监视所提的问题，查出哪些变量被问到了，问了多少次。于是，变量使用分析在正常的编译过程中就顺带得到了，可以说几乎不花代价。
 
 这一前景在真实的程序设计语言的真实编译器上能否兑现，还有待观察。我打算在编译器课程的新一期中试用这种技术来找出答案（课程正在进行中）。
 
 === 版本
 
-当前版本为 2023 年 12 月
+当前版本为 2023 年 12 月。
 
 === 参考文献
 
@@ -44,7 +44,7 @@ Higher-order Programming is an Effect（HOPE 2017 投稿）
 
 #link("https://okmij.org/ftp/Computation/var-effect/step1/lexer.mll")[`step1/lexer.mll`]（\<1K） \
 #link("https://okmij.org/ftp/Computation/var-effect/step1/parser.mly")[`step1/parser.mly`]（2K） \
-源语言的具体语法：整数字面量、加法、带括号的表达式——以（ocaml）lex/（ocaml）yacc 文法的形式给出。分析器把具体语法与抽象语法联系起来。`lexer.mll` 在后面的所有步骤中原样使用。
+源语言的具体语法：整数字面量、加法、带括号的表达式——以（ocaml）lex/（ocaml）yacc 文法的形式给出。语法分析器把具体语法与抽象语法联系起来。`lexer.mll` 在后面的所有步骤中原样使用。
 
 #link("https://okmij.org/ftp/Computation/var-effect/step1/eval1.ml")[`step1/eval1.ml`]（\<1K） \
 `lang.mli` 最直截了当的实现：表达式的意义就是它的值。因此它是源语言（的项）的求值器。
@@ -53,7 +53,7 @@ Higher-order Programming is an Effect（HOPE 2017 投稿）
 与 `eval1.ml` 相同，但打印中间结果。这样我们的解释器就真的像熟悉的台式计算器那样工作了。引入中间结果打印的原因，是便于看出求值有多急切或多延迟。延迟与内存使用相关。
 
 #link("https://okmij.org/ftp/Computation/var-effect/step1/main.ml")[`step1/main.ml`]（\<1K） \
-把一切——分析器、抽象语法求值器和观察者——组装起来的驱动程序。这个驱动程序在所有步骤中都使用。
+把一切——语法分析器、抽象语法求值器和观察者——组装起来的驱动程序。这个驱动程序在所有步骤中都使用。
 
 #link("https://okmij.org/ftp/Computation/var-effect/step1/Makefile")[`step1/Makefile`]（\<1K） \
 如何构建
@@ -65,7 +65,7 @@ Higher-order Programming is an Effect（HOPE 2017 投稿）
 
 现在我们给 `step1` 的语言扩充变量和 let 表达式。我们用环境为含自由变量的项赋予意义。
 
-这里的扩展是指以编译后的二进制形式重用——而不是复制粘贴，更不是就地修改较早的代码。例如，假设 `step1/lang.mli`——step1 语言的抽象语法——在当前目录中可以以名字 `langInt.mli`（作为符号链接）访问。那么它扩充变量和 let 表达式，就只是加上新的语言形式：
+这里的扩展是指以编译后的二进制形式重用——而不是复制粘贴，更不是就地修改较早的代码。例如，假设 `step1/lang.mli`——step1 语言的抽象语法——以符号链接 `langInt.mli` 的形式出现在当前目录中。那么给它扩充变量和 let 表达式，只需加上新的语言形式：
 
 ```ocaml
         include module type of LangInt
@@ -85,10 +85,10 @@ Higher-order Programming is an Effect（HOPE 2017 投稿）
 给 `step1` 的抽象语法扩充变量和 let 表达式（如上所示）
 
 #link("https://okmij.org/ftp/Computation/var-effect/step2/parser.mly")[`step2/parser.mly`]（2K） \
-扩充后的语言的分析器
+扩充后的语言的语法分析器
 
 #link("https://okmij.org/ftp/Computation/var-effect/step2/eval.ml")[`step2/eval.ml`]（\<1K） \
-扩充后的求值器。假定求值器 `step1/eval1.ml` 以符号链接 `evalInt.ml` 的形式存在。它被包含进来并加以扩充。
+扩充后的求值器。假定求值器 `step1/eval1.ml` 以符号链接 `evalInt.ml` 的形式存在。我们把它包含进来并加以扩充。
 
 #link("https://okmij.org/ftp/Computation/var-effect/step2/test1.sh")[`step2/test1.sh`]（\<1K）
 
@@ -128,7 +128,7 @@ Reader 及其他效应：freer 单子实现
 #link("https://okmij.org/ftp/Computation/var-effect/step4/parser.mly")[`step4/parser.mly`]（2K）
 
 #link("https://okmij.org/ftp/Computation/var-effect/step4/eval.ml")[`step4/eval.ml`]（3K） \
-扩展 `step3` 的求值器，假定它以符号链接 `evalLet.ml` 的形式存在。虽然我们用效应处理变量引用，但我们真正实现了词法作用域：在函数定义处而不是调用处的处理环境中对函数体求值。
+扩展 `step3` 的求值器，假定它以符号链接 `evalLet.ml` 的形式存在。虽然我们用效应处理变量引用，但实现的确实是词法作用域：在函数定义处而不是调用处的处理环境中对函数体求值。
 
 #link("https://okmij.org/ftp/Computation/var-effect/step4/test1.sh")[`step4/test1.sh`]（2K） \
 测试用例，现在包括函数和词法作用域
@@ -137,7 +137,7 @@ Reader 及其他效应：freer 单子实现
 
 == step5：另一种做法，加入全局函数
 
-作为 `step4` 的替代，我们往 `step3` 的语言中加入二等的全局函数。它们的声明必须出现在程序的最前面，而且不能嵌套。这样类似 C 的语言更容易编译到 Wasm。（带嵌套函数声明的类似 Pascal 的语言也可以编译到 Wasm。不过那会使我们的原型变得复杂，不太适合作为例证。）
+作为 `step4` 的替代，我们往 `step3` 的语言中加入二等的全局函数。它们的声明必须出现在程序的最前面，而且不能嵌套。这种类似 C 的语言更容易编译到 Wasm。（带嵌套函数声明的类似 Pascal 的语言也可以编译到 Wasm。不过那会使我们的原型变得复杂，不太适合作为例证。）
 
 === 参考文献
 
@@ -174,7 +174,7 @@ Reader 及其他效应：freer 单子实现
 === 参考文献
 
 #link("https://okmij.org/ftp/Computation/var-effect/step7/")[`step7/`] \
-这一步的目录。源语言——它的抽象语法、具体语法和分析器——与 `step3` 中的相同。新文件如下。
+这一步的目录。源语言——它的抽象语法、具体语法和语法分析器——与 `step3` 中的相同。新文件如下。
 
 #link("https://okmij.org/ftp/Computation/var-effect/step7/eval_wasm.ml")[`step7/eval_wasm.ml`]（\<1K） \
 把基本的 `step1` 语言的解释器变成了编译器

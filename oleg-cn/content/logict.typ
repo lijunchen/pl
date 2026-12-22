@@ -17,16 +17,16 @@
 - #link("https://okmij.org/ftp/Haskell/set-monad.html")[高效的 Set 单子]（已收入本文集的《如何限制一个单子而不破坏它》）
 - #link("https://okmij.org/ftp/Computation/free-monad.html")[自由单子与 freer 单子：把单子收回柜子里]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/IO-monad-history.html")[1965 年就已实现的 IO 单子]（已收入本文集）
-- #link("https://okmij.org/ftp/Scheme/monad-in-Scheme.html")[Scheme 中的单子]
+- #link("https://okmij.org/ftp/Scheme/monad-in-Scheme.html")[Scheme 中的单子]（已收入本文集的《Scheme 中的单子式程序设计》）
 - #link("https://okmij.org/ftp/Haskell/types.html#restricted-datatypes")[受限单子]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）
 - #link("https://okmij.org/ftp/Haskell/types.html#state-algebra")[作为项代数的 State 单子]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）
 - #link("https://okmij.org/ftp/Computation/having-effect.html")[产生效应]（已收入本文集）
 - #link("https://okmij.org/ftp/continuations/undelimited.html#proper-contM")[不定界 continuation 的单子]（已收入本文集的《不定界 continuation 是余值而不是函数》）
 - #link("https://okmij.org/ftp/formalizations/index.html#monadic-SystemF")[把扩充了单子的 System F 形式化]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》），并机械地证明其类型可靠性
 - Monte Carlo 单子：“概率数”的算术
-- #link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[把 Scheme 的多值看作效应]。单子的反射与具体化
+- #link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[把 Scheme 的多值看作效应]（已收入本文集的《Scheme 小小奇趣》）。单子的反射与具体化
 - #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：把非确定性看作一种 DSL]（已收入本文集的《不用单子的效应：非确定性——回到元语言》）
-- #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#iteratee")[Iteratee IO]：作为单子的 iteratee
+- #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#iteratee")[Iteratee IO]（已收入本文集的《增量的多层输入处理与汇集枚举》）：作为单子的 iteratee
 - 依次编号的单子
 - #link("https://okmij.org/ftp/continuations/implementations.html#CC-monads")[多提示符定界控制的三种单子变换器]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 - #link("http://www.cas.mcmaster.ca/~carette/pa_monad/")[OCaml 中类似 Haskell 的单子式 `do` 记法]（与 Jacques Carette 和 Lydia E. van Dijk 合作）
@@ -46,13 +46,13 @@
         where rr tm      =   msplit tm >>= reflect
 ```
 
-可以把 `mzero` 和 `mplus` 读作推广的列表构造子 `[]` 和 `(:)`，把 `(>>=)` 读作参数顺序颠倒的应用。更复杂的那些定律确保效应不被重复。可以公允地说，foldr/build 和 destroy/unfoldr 融合技术适用于 Haskell 列表，而 LogicT 论文中的 msplit/reflect 则是适用于任意（甚至可能是严格的）基础单子之上的一般回溯计算的#emph[融合律]。那种计算可能看上去完全不像列表；事实上，LogicT 论文给出了一个用定界 continuation 的例子，其中 `abort` 扮演 `nil` 的角色，`shift` 扮演 `cons` 的角色。
+可以把 `mzero` 和 `mplus` 读作推广的列表构造子 `[]` 和 `(:)`，把 `(>>=)` 读作参数顺序颠倒的应用。更复杂的那些定律确保效应不被重复。可以公允地说，foldr/build 和 destroy/unfoldr 融合技术适用于 Haskell 列表，而 LogicT 论文中的 msplit/reflect 则是一条#emph[融合律]，适用于任意（甚至可能是严格的）基础单子之上的一般回溯计算。那种计算可能看上去完全不像列表；事实上，LogicT 论文给出了一个用定界 continuation 的例子，其中 `abort` 扮演 `nil` 的角色，`shift` 扮演 `cons` 的角色。
 
 本文是与单中杰（Chung-chieh Shan）、Dan Friedman 和 Amr Sabry 的合作成果。
 
 === 版本
 
-当前版本为 1.3，2010 年 9 月
+当前版本为 1.3，2010 年 9 月。
 
 === 参考文献
 
@@ -78,7 +78,7 @@ Proc. ICFP'02, 2002, pp. 124-132
 
 == 简单的公平且终止的回溯单子变换器
 
-这里的代码实现了 `MonadPlus`，以及带公平合取和公平析取、具有明显良好的终止性质的 `MonadPlus` 变换器。在较为常规的 `MonadPlus` 实现（例如 `List` 单子）可能发散的地方，这个实现会终止。下面是一个例子：
+这里的代码实现了 `MonadPlus` 及相应的 `MonadPlus` 变换器，它们带有公平合取和公平析取，终止性质也格外好。在较为常规的 `MonadPlus` 实现（例如 `List` 单子）可能发散的地方，这个实现会终止。下面是一个例子：
 
 ```haskell
         pythagorean_triples :: MonadPlus m => m (Int,Int,Int)
@@ -105,7 +105,7 @@ Proc. ICFP'02, 2002, pp. 124-132
 
 === 版本
 
-当前版本为 1.1.0.1，2005 年 10 月 31 日；2014 年 1 月加入 LogicT
+当前版本为 1.1.0.1，2005 年 10 月 31 日；2014 年 1 月加入 LogicT。
 
 === 参考文献
 
@@ -121,13 +121,13 @@ Proc. ICFP'02, 2002, pp. 124-132
 
 函数式逻辑程序设计和概率程序设计已经展示了把惰性（带结果共享的非严格求值）与非确定性结合起来的广泛好处。然而在函数式程序设计中，人们却很少享受到这些好处，因为函数式语言中现有的非严格性、共享和非确定性特性很难结合在一起。
 
-我们提出一种实用的方法，来编写高效而清晰的纯函数式惰性非确定性程序。为了达到这个目标，我们把程序嵌入到具有高质量实现的现有语言（如 Haskell、SML 和 OCaml）中，惰性地作出选择并用带有非确定性成分的数据来表示数据，使用定制的单子数据类型和搜索策略，并提供等式定律供程序员推理自己的代码。
+我们提出一种实用的方法，来编写高效而清晰的纯函数式惰性非确定性程序。为此，我们把程序嵌入到具有高质量实现的现有语言（如 Haskell、SML 和 OCaml）中；惰性地作出选择，并表示带有非确定性成分的数据；使用定制的单子数据类型和搜索策略；还提供等式定律，供程序员推理自己的代码。
 
 本文是与 Sebastian Fischer 和单中杰的合作成果。
 
 === 版本
 
-当前版本为 2011 年 8 月
+当前版本为 2011 年 8 月。
 
 === 参考文献
 
@@ -142,7 +142,7 @@ Journal of Functional Programming 21(4-5):413--465, 2011 \
 #link("https://okmij.org/ftp/Haskell/FLP/Deriving1.hs")[`Deriving1.hs`]（17K） \
 基于另一组定律的可执行小步语义
 
-论文中描述的带显式共享的非确定性定律很简洁，但由于对底值做模式匹配，它们不是构造性的。这里的代码引入了另一组定律。代码实现了一个带非确定性和共享的小型单子语言的小步语义。这个语义基于另一组等式定律的定向版本。因此，这段代码就是这些定律是构造性的证明。
+论文中描述的带显式共享的非确定性定律很简洁，但由于对底值做模式匹配，它们不是构造性的。这里的代码引入了另一组定律。代码实现了一个带非确定性和共享的小型单子语言的小步语义。这个语义基于另一组等式定律的定向版本。因此，这段代码本身就证明了这些定律是构造性的。
 
 数据类型 `MP a` 表示该语言的语法。函数 `step` 的各个子句以声明的形式定义了归约关系。这个语义是可执行的；有一些函数可以对项求值，需要的话还能观察中间结果。代码包含详尽的测试集。
 
@@ -162,7 +162,7 @@ HANSEI 中非确定性函数的记忆化是按照论文中解释的原理、用�
         gbind :: m p q a -> (a -> m q r b) -> m p r b
 ```
 
-在普通的单子里，`m` 是一个参数的类型构造子。这里的 `m` 有三个类型参数，`p`、`q` 和 `a`。参数 `a` 是单子式计算所产生的值的类型。另两个参数分别描述执行计算之前和之后计算状态的类型。和普通单子一样，要求 `gbind` 满足结合律，`gret` 既是 `gbind` 的左单位又是它的右单位。显然，所有普通单子都是 Monadish 的特例。和普通的 Monad 类一样，Monadish 在 Haskell98 中就能实现。
+在普通的单子里，`m` 是单参数的类型构造子。这里的 `m` 有三个类型参数，`p`、`q` 和 `a`。参数 `a` 是单子式计算所产生的值的类型。另两个参数分别描述执行计算之前和之后计算状态的类型。和普通单子一样，要求 `gbind` 满足结合律，`gret` 既是 `gbind` 的左单位又是它的右单位。显然，所有普通单子都是 Monadish 的特例。和普通的 Monad 类一样，Monadish 在 Haskell98 中就能实现。
 
 在许多场合，人们都察觉到了对这种以类型状态为索引的“单子”的需要。举例来说，我们可以引入一个 Monadish `LIO p q a`，其中 `p` 和 `q` 各为 `Locked` 或 `Unlocked`，表示某一把锁的状态。单看计算的类型，就能知道这个计算是取得了锁（推断出的类型为 `LIO Unlocked Locked a`），取得锁又释放了它（类型为 `LIO Unlocked Unlocked a`），还是根本没用这把锁（类型为 `LIO p p a`，对 `p` 多态）。要#emph[静态地]保证只有持有锁时才能释放它，就容易了。用普通单子也能解决加锁问题（定义一个像 `with_lock` 那样的函数，在逆变位置用到这个单子）。后一种解法麻烦些。我们想要表示的效应越复杂，比方说要表示能改变回答类型的定界控制操作符所引起的控制效应，它也就越发麻烦。
 
@@ -170,7 +170,7 @@ Robert Atkey 在 MSFP 2006 上对这种状态可变的参数化“单子”作�
 
 === 版本
 
-当前版本为 1.1，2006 年 12 月 18 日
+当前版本为 1.1，2006 年 12 月 18 日。
 
 === 参考文献
 
@@ -194,7 +194,7 @@ Matthieu Sozeau: Type-safe printf using delimited continuations, in Coq（2008 �
 #link("https://okmij.org/ftp/Haskell/regions.html#light-weight")[Lightweight monadic regions]（已收入本文集的《基于区域的资源管理》） \
 论文第 6 节描述了一个手工管理资源的 Haskell 库。资源的释放是显式的，安全性由一种线性类型来保证。我们在 Haskell 中借助幻影类型和参数化的单子，静态地跟踪资源的类型状态，从而实现线性类型。
 
-#link("https://okmij.org/ftp/tagless-final/cookbook.html#linear")[Linear and affine lambda-calculi] \
+#link("https://okmij.org/ftp/tagless-final/cookbook.html#linear")[Linear and affine lambda-calculi]（已收入本文集的《tagless-final 风格：应用与例子》） \
 tagless-final 编码用状态可变的“单子”跟踪与绑定变量相关联的资源，强制对变量的引用满足线性要求。
 
 #link("https://okmij.org/ftp/Haskell/regions.html#dynlock")[Tracking dynamic values in types]（已收入本文集的《基于区域的资源管理》）
@@ -343,7 +343,7 @@ JFP 2021 的论文 Not by Equations Alone 极其详尽地讨论了非确定性�
 
 === 版本
 
-当前版本为 2015 年 1 月
+当前版本为 2015 年 1 月。
 
 === 参考文献
 
@@ -369,7 +369,7 @@ Ralf Hinze: Deriving Backtracking Monad Transformers. ICFP 2000
 
 === 版本
 
-当前版本为 1.1，2001 年 10 月 31 日
+当前版本为 1.1，2001 年 10 月 31 日。
 
 === 参考文献
 
@@ -387,7 +387,7 @@ Re: Non-local arithmetic. \
 
 === 版本
 
-当前版本为 1.1，2003 年 9 月 2 日
+当前版本为 1.1，2003 年 9 月 2 日。
 
 === 参考文献
 
@@ -400,14 +400,14 @@ Re: Non-local arithmetic. \
 
 === 版本
 
-当前版本为 1.1，2003 年 8 月 26 日
+当前版本为 1.1，2003 年 8 月 26 日。
 
 === 参考文献
 
 #link("https://okmij.org/ftp/Computation/monadic-reflection.txt")[`monadic-reflection.txt`]（3K） \
 文章最初以 Re: monads and reflection \[was: overloading\] 为题，于 2003 年 8 月 26 日星期二 12:00:45 -0700 贴在新闻组 comp.lang.scheme 上。
 
-#link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[Scheme's multiple values as an effect] \
+#link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[Scheme's multiple values as an effect]（已收入本文集的《Scheme 小小奇趣》） \
 另一处对单子的反射与具体化的讨论
 
 == 依次编号的单子
@@ -418,7 +418,7 @@ Re: Non-local arithmetic. \
 
 === 版本
 
-当前版本为 1.1，2001 年 10 月 9 日
+当前版本为 1.1，2001 年 10 月 9 日。
 
 === 参考文献
 

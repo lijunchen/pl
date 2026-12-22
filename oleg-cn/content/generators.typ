@@ -4,9 +4,9 @@
 
 #note[原文：#link("https://okmij.org/ftp/continuations/generators.html")[Generators: the API for traversal, iteration and non-determinism]，作者最后更新于 2026 年 6 月 8 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/continuations/parallel-loops.html")[Generators and Parallel Loops]；#link("https://okmij.org/ftp/continuations/PPYield/")[Simple Generators v. Lazy Evaluation]（已收入本文集）；#link("https://okmij.org/ftp/Streams.html")[Streams and Incremental Processing]。]
+#note[相关文章：#link("https://okmij.org/ftp/continuations/parallel-loops.html")[Generators and Parallel Loops]（已收入本文集）；#link("https://okmij.org/ftp/continuations/PPYield/")[Simple Generators v. Lazy Evaluation]（已收入本文集）；#link("https://okmij.org/ftp/Streams.html")[Streams and Incremental Processing]。]
 
-生成器（generator），有时也称迭代器（iterator），它对控制的抽象，就如同函数对操作的抽象。生成器的传播花了不少时间：它最早出现于 20 世纪 60 年代初，到 70 年代末已完全成熟，而成为主流只是相对晚近的事。其实，简单版本的生成器真的非常简单：本质上就是一次普通的函数调用。它们甚至可以用 C 来实现——事实上，20 世纪 80 年代确实有一个 C 编译器这样实现过。
+生成器（generator，有时也称迭代器 iterator）对控制进行抽象，正如函数对操作进行抽象。它的普及花了不少时间：它最早出现于 20 世纪 60 年代初，到 70 年代末已完全成熟，而成为主流只是相对晚近的事。其实，简单版本的生成器真的非常简单：本质上就是一次普通的函数调用。它们甚至可以用 C 来实现——事实上，20 世纪 80 年代确实有一个 C 编译器这样实现过。
 
 生成器起初是遍历链式数据结构的一种 API。到 20 世纪 70 年代中期，人们把它与回溯（一般地说，与非确定性）以及模块化的按需处理联系了起来；到 70 年代末，它被公认为程序设计语言中最一般的控制构造。同样在 70 年代末，人们还认识到了生成器的简单版本：表达力较弱，但实现起来简单得惊人，不需要任何特殊的运行时。
 
@@ -46,7 +46,7 @@ Daniel G. Bobrow and Bertram Raphael. New Programming languages for AI research.
 
 == 推送与拉取
 
-要把握生成器的种种样貌，一个好办法是区分推送（push）与拉取（pull），本节就来讲解这一区分。这一区分也与流处理相关：毕竟，流也是一种遍历的 API。本节集中讨论生成器的语义；熟悉的 `yield` 和 `for` 语法放在“for–yield 接口”一节讨论。
+要把握生成器的种种样貌，一个好办法是区分推送（push）与拉取（pull），本节就来讲解这一区分。这一区分也与流处理相关：毕竟，流也是一种遍历的 API。本节集中讨论生成器的语义；熟悉的 `yield` 和 `for` 语法放在后文“for–yield 接口”一节讨论。
 
 推送生成器是“主动的”：它自己遍历集合，对遇到的每个元素调用用户提供的函数，即“访问者”（visitor）。相反，拉取生成器只在被要求时才提供下一个元素（或报告没有元素了）。推送生成器封装了遍历循环，而使用拉取生成器时，必须由程序员来写循环，一次次地拉取生成器。我们将会看到，常与生成器联系在一起的 `yield`／`for` 循环接口，用推送生成器或拉取生成器都能实现。
 
@@ -111,7 +111,7 @@ Daniel G. Bobrow and Bertram Raphael. New Programming languages for AI research.
           g (fun i -> l := i :: !l); List.rev !l
 ```
 
-生成器的一个显著优点是，很容易组合或调整现有的生成器来得到新的生成器：生成器很容易组合。可以写出一整套生成器操作的库。例如，
+生成器的一个显著优点是，组合或调整现有的生成器，就能轻松得到新的生成器：生成器易于组合。可以写出一整套生成器操作的库。例如，
 
 ```ocaml
         let map : ('a -> 'b) -> 'a push_gen -> 'b push_gen = fun f g -> fun visitor ->
@@ -178,7 +178,7 @@ Daniel G. Bobrow and Bertram Raphael. New Programming languages for AI research.
 
 === 拉取生成器
 
-拉取生成器是一个对象，它代表对集合的遍历的当前状态——有一个取得当前元素的方法或属性，还有一个推进遍历的方法，通常叫 `next` 之类的名字，如果枚举尚未结束、因而 `current` 属性有效，它就返回 `true`。我们刚才描述的，是 20 世纪 70 年代的程序设计语言（Alphard）中的生成器——碰巧它也就是当今 .NET 中的 `IEnumerator` 接口。（Alphard 的生成器一旦成功构造就是有效的，而 .NET 的枚举器得先调用一次 `next`，即 `MoveNext`。）Alphard 的生成器还带有前置条件、后置条件和不变式，以便验证循环。拉取生成器也会让人想起 C 中的 FILE i/o：一个 `FILE` 句柄，以及基本操作 `feof` 和 `fgetc`。或者让人想起输出状态机：`next` 就是状态转移函数。
+拉取生成器是一个对象，表示集合遍历的当前状态：它有一个取得当前元素的方法或属性，还有一个推进遍历的方法，通常叫 `next` 之类的名字；如果枚举尚未结束、因而 `current` 属性有效，`next` 就返回 `true`。我们刚才描述的，是 20 世纪 70 年代的程序设计语言（Alphard）中的生成器——碰巧它也就是当今 .NET 中的 `IEnumerator` 接口。（Alphard 的生成器一旦成功构造就是有效的，而 .NET 的枚举器得先调用一次 `next`，即 `MoveNext`。）Alphard 的生成器还带有前置条件、后置条件和不变式，以便验证循环。拉取生成器也会让人想起 C 中的 FILE i/o：一个 `FILE` 句柄，以及基本操作 `feof` 和 `fgetc`。或者让人想起输出状态机：`next` 就是状态转移函数。
 
 在有 option 类型的语言中，拉取生成器的接口可以简化为单个方法，称之为 `read`，它返回当前元素（如果有的话），并推进遍历（如果可能的话）。形式地说，生成器接口由下面的签名描述：
 
@@ -217,9 +217,9 @@ Daniel G. Bobrow and Bertram Raphael. New Programming languages for AI research.
           end)
 ```
 
-它与引入生成器的那篇 Alphard 论文中的代码几乎相同（除了语法上的巨大差别）。
+它与引入生成器的那篇 Alphard 论文中的代码几乎相同（语法上的天壤之别不算）。
 
-打印一个整数范围的平方的例子，现在必须包含一个循环：推送生成器自己运行，而拉取生成器必须被反复轮询，即拉取。
+打印整数范围内各数平方的例子，现在必须包含一个循环：推送生成器自己运行，而拉取生成器必须被反复轮询，即拉取。
 
 ```ocaml
         let module M = (val upto 1 5) in
@@ -231,7 +231,7 @@ Daniel G. Bobrow and Bertram Raphael. New Programming languages for AI research.
         in loop M.h
 ```
 
-每次都写这样一个循环很烦人；因此，值得为用拉取生成器做完整遍历定义一个操作：
+每次都写这样一个循环很烦人；因此，值得定义一个操作，用拉取生成器完成整个遍历：
 
 ```ocaml
         let every : type a. a pull_gen -> (a -> unit) -> unit = fun (module M) ->
@@ -338,7 +338,7 @@ Daniel G. Bobrow and Bertram Raphael. New Programming languages for AI research.
 
 虽然我们没有谈到，但推送生成器与 fold 和 F-代数有关，拉取生成器则与 unfold 和 F-余代数有关。
 
-正如我们已经看到的，每个拉取生成器都可以转换为推送生成器：`every`。反过来就很微妙了：一般需要某种挂起机制（协程、定界控制，这需要运行时的支持）。一个足够一般、足够多态的推送生成器可以不借助定界控制和运行时支持而转换为拉取生成器；然而，每个元素的空间和时间开销就不再是常量了。
+正如我们已经看到的，每个拉取生成器都可以转换为推送生成器：`every`。反过来就麻烦了：一般需要某种挂起机制（协程、定界控制，这需要运行时的支持）。一个足够一般、足够多态的推送生成器可以不借助定界控制和运行时支持而转换为拉取生成器；然而，每个元素的空间和时间开销就不再是常量了。
 
 ==== 参考文献
 
@@ -350,12 +350,12 @@ Communications of the ACM, v20, N8, pp. 553-564. August 1977
 
 #link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers]（已收入本文集的《流与增量处理》）
 
-#link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee]：增量式的多层输入处理与集合枚举
+#link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee]（已收入本文集的《增量的多层输入处理与汇集枚举》）：增量式的多层输入处理与集合枚举
 
 #link("https://okmij.org/ftp/continuations/generators.ml")[`generators.ml`]（17K） \
 完整的 OCaml 代码
 
-#link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[Towards the best collection traversal interface]
+#link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[Towards the best collection traversal interface]（已收入本文集的《增量的多层输入处理与汇集枚举》）
 
 == for–yield 接口
 
@@ -395,7 +395,7 @@ Communications of the ACM, v20, N8, pp. 553-564. August 1977
 
 Alphard 中的生成器是拉取式的；CLU 中的是推送式的。for 循环记法对两者都适用。用拉取生成器写我们的例子时，`for_` 就不是恒等函数，而是 `every`（即拉取到推送的转换器）。
 
-作为 for 记法一个稍有意思些的例子，我们重新实现求两个集合的共同元素。在“推送生成器”一节中，这个例子是用组合子风格写的，重复如下：
+作为 for 记法一个稍有意思些的例子，我们重新实现求两个集合的共同元素。在前面“推送生成器”一节中，这个例子是用组合子风格写的，重复如下：
 
 ```ocaml
         let cartesian (g1:'a push_gen) (g2:'b push_gen) : ('a*'b) push_gen =
@@ -417,15 +417,15 @@ Alphard 中的生成器是拉取式的；CLU 中的是推送式的。for 循环�
           end
 ```
 
-其中 `with_break` 封装了一个非局部退出（借助一个局部异常）。用非局部退出来终止生成器，也是最早出现在 CLU 中。
+其中 `with_break` 封装了一个非局部退出（借助一个局部异常）。用非局部退出来终止生成器，最早也出现在 CLU 中。
 
 顺便提一句，Alphard 不仅引入了借助生成器的一般 for 循环，还引入了所谓的 `first` 循环，用来找出遍历中第一个满足给定条件的元素。这一构造在递归函数论中很突出。然而，几乎没有哪个语言把它作为语法提供。
 
 === yield
 
-`yield` 已成为生成器最容易辨认的标志。它几乎从一开始就伴随着生成器。Alphard 没有 yield。生成器必须写成显式的状态机，就像我们在“拉取生成器”一节中所做的那样。CLU 借用生成器时，把它从拉取式简化为推送式，并第一次引入了 `yield` 来帮助编写生成器。灵感来自 Simula 67 的协程。（Icon 有一个类似的形式，称为 `suspend`，借自 SL5，同样受到 Simula 协程的启发。）CLU 表明，`yield` 可以高效地编译为一次普通的函数调用。（据 Liskov 回忆，CLU 的开发者之一 Russ Atkinson 在访问 CMU 的 Mary Shaw 小组、了解了生成器之后，在从匹兹堡飞往波士顿的飞机上就把这一切都搞定了。）
+`yield` 已成为生成器最容易辨认的标志。它几乎从一开始就伴随着生成器。Alphard 没有 yield。生成器必须写成显式的状态机，就像我们在前面“拉取生成器”一节中所做的那样。CLU 借用生成器时，把它从拉取式简化为推送式，并第一次引入了 `yield` 来帮助编写生成器。灵感来自 Simula 67 的协程。（Icon 有一个类似的形式，称为 `suspend`，借自 SL5，同样受到 Simula 协程的启发。）CLU 表明，`yield` 可以高效地编译为一次普通的函数调用。（据 Liskov 回忆，CLU 的开发者之一 Russ Atkinson 在访问 CMU 的 Mary Shaw 小组、了解了生成器之后，在从匹兹堡飞往波士顿的飞机上就把这一切都搞定了。）
 
-随着时间的推移，以 `yield` 为标志的生成器传播到了其他语言中。Python 从 2.2 版起就有了生成器和关键字 `yield`。下面这个例子引自 David Mertz 的 Charming Python 专栏文章，它被当作一个优雅的、堪称典范的生成器。
+随着时间的推移，以 `yield` 为标志的生成器传播到了其他语言中。Python 从 2.2 版起就有了生成器和关键字 `yield`。下面这个例子引自 David Mertz 的 Charming Python 专栏文章，是一个优雅而堪称典范的生成器。
 
 ```python
         >>>> # A recursive generator that generates Tree leaves in in-order.
@@ -438,7 +438,7 @@ Alphard 中的生成器是拉取式的；CLU 中的是推送式的。for 循环�
         ...             yield x
 ```
 
-谈论协程和挂起，可能会让 `yield` 听起来像魔法：需要特殊的编译器支持和特殊的运行时。不过，让我们回想一下“推送生成器”一节中用普通 OCaml 写的 `inorder` 生成器，把变量 `visitor` 改个名字（再插入一点恒等的语法糖）：
+谈论协程和挂起，可能会让 `yield` 听起来像魔法：需要特殊的编译器支持和特殊的运行时。不过，让我们回想一下前面“推送生成器”一节中用普通 OCaml 写的 `inorder` 生成器，把变量 `visitor` 改个名字（再插入一点恒等的语法糖）：
 
 ```ocaml
         let rec inorder (t:tree) : label push_gen = fun yield ->

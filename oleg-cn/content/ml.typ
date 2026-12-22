@@ -6,8 +6,8 @@
 
 - #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处]（已收入本文集）
 - #link("https://okmij.org/ftp/ML/MetaOCaml.html")[MetaOCaml：用于多阶段程序设计的 OCaml 方言]（已收入本文集）
-- #link("https://okmij.org/ftp/ML/myawk/index.html")[在 OCaml 中写类似 shell、AWK、Perl 的脚本]
-- #link("https://okmij.org/ftp/meta-programming/calculi.html#staged-poly-gen")[生成带多态 let 的代码：值限制、复制与共享之歌]
+- #link("https://okmij.org/ftp/ML/myawk/index.html")[在 OCaml 中写类似 shell、AWK、Perl 的脚本]（已收入本文集）
+- #link("https://okmij.org/ftp/meta-programming/calculi.html#staged-poly-gen")[生成带多态 let 的代码：值限制、复制与共享之歌]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
 
 - #strong[嵌入 OCaml 的领域专用语言（DSL）]
 
@@ -23,7 +23,7 @@
 
 - OCaml 里一直就有 do-while 循环
 - #link("https://okmij.org/ftp/tagless-final/Compiler/index.html#build")[又一个构建系统]：不光是用 OCaml 写的，它本身就是 OCaml（已收入本文集的《逐步构造可扩展的编译器》）
-- #link("https://okmij.org/ftp/ML/module-extensibility.html")[模块的可扩展性与分离编译]
+- #link("https://okmij.org/ftp/ML/module-extensibility.html")[模块的可扩展性与分离编译]（已收入本文集）
 
 - #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[为字节码和本机码两种 OCaml 直接实现定界 continuation]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 - #link("https://okmij.org/ftp/Denotational.html#eff")[在 OCaml 中直接实现 Eff]（已收入本文集的《为语义一辩》）
@@ -32,14 +32,14 @@
 - #link("https://okmij.org/ftp/continuations/PPYield/index.html#gen-OCaml")[简单生成器]（已收入本文集的《简单生成器：惰性求值的替代方案》）
 
 - 可持久化的双重定界 continuation
-- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]：把半隐式的、成批的远程代码执行看作分阶段
+- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]（已收入本文集的《把半隐式的成批远程代码执行看作分阶段》）：把半隐式的、成批的远程代码执行看作分阶段
 - OCaml 中（定界的）动态作用域变量
 
 - 类型导向的记忆化
 - #link("https://okmij.org/ftp/ML/canonical.html#trep")[类型表示]（已收入本文集的《Canonical structures：可编程的类型类与 implicits》）
-- #link("https://okmij.org/ftp/ML/first-class-modules/index.html")[一等模块、泛型程序设计与 GADT]
+- #link("https://okmij.org/ftp/ML/first-class-modules/index.html")[一等模块、泛型程序设计与 GADT]（已收入本文集的《一等模块：隐藏的威力与诱人的前景》）
 
-- #link("https://okmij.org/ftp/Computation/Computation.html#SML-Turing")[Standard ML 中的图灵机]
+- #link("https://okmij.org/ftp/Computation/Computation.html#SML-Turing")[Standard ML 中的图灵机]（已收入本文集的《程序设计与计算》）
 - 全局量化的局部异常
 
 - #link("http://eptcs.web.cse.unsw.edu.au/content.cgi?ML2014")[前言：EPTCS 198]，2014 年 ML 家族研讨会和 OCaml 用户与开发者研讨会论文集
@@ -48,40 +48,40 @@
 
 嵌入 OCaml 的 DSL 的索引（大多采用 tagless-final 风格）
 
-/ tagless-final 嵌入入门: #link("https://okmij.org/ftp/tagless-final/course/optimizations.html#primer")[tagless-final 初阶]
-/ 门与电路：硬件描述 DSL 及其优化: #link("https://okmij.org/ftp/tagless-final/course2/")[讲义]
+/ tagless-final 嵌入入门: #link("https://okmij.org/ftp/tagless-final/course/optimizations.html#primer")[tagless-final 初阶]（已收入本文集的《tagless-final 风格中模块化的、可组合的、有类型的优化》）
+/ 门与电路：硬件描述 DSL 及其优化: #link("https://okmij.org/ftp/tagless-final/course2/")[讲义]（已收入本文集的《从代数与语义两方面看 tagless-final 优化》）
 / 代数数据类型: #link("https://okmij.org/ftp/tagless-final/datatypes.html")[代数数据类型与模式匹配]（已收入本文集）
 / 有效应的 DSL 的嵌入、分析和编译:
   - #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：非确定性]（已收入本文集的《不用单子的效应：非确定性——回到元语言》）
-  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#algeff")[代数效应与 handler 的 DSL]
-  - #link("https://okmij.org/ftp/meta-programming/mutable-var.html#formalities")[带有引用类型、指针、可变变量的 DSL]：把 OCaml 式的引用类型变量翻译成 C 式的可变变量
+  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#algeff")[代数效应与 handler 的 DSL]（已收入本文集的《tagless-final 风格：应用与例子》）
+  - #link("https://okmij.org/ftp/meta-programming/mutable-var.html#formalities")[带有引用类型、指针、可变变量的 DSL]（已收入本文集的《可变变量与引用类型：揭开左值的面纱，劝大家别再用它》）：把 OCaml 式的引用类型变量翻译成 C 式的可变变量
 / 语言集成查询：数据库专用语言:
   - #link("https://okmij.org/ftp/meta-programming/index.html#QUEL")[QUEL]：语言集成查询及其到 SQL 的编译。无论语言本身还是到 SQL 的变换规则，用户都可以安全地扩展（已收入本文集的《分阶段、程序生成与元程序设计》）
   - #link("https://okmij.org/ftp/meta-programming/index.html#SQUR")[SQUR]：带排序操作 `ORDER BY` 和 `LIMIT` 的语言集成查询。现在编译到 SQL 用的是 normalization by evaluation，不再靠改写（已收入本文集的《分阶段、程序生成与元程序设计》）
 / lambda 演算:
   - #link("https://okmij.org/ftp/tagless-final/semantics.html")[求值器、正规化器与归约器：从指称语义到操作语义]（已收入本文集的《求值器、正规化器、归约器：从指称语义到操作语义》）
-  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#ski")[从 lambda 到 SKI]：lambda 演算（有类型的和无类型的）的 DSL，组合子演算的 DSL，以及从前者到后者的翻译
-  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#dblevels")[用 De Bruijn #emph[层级]嵌入 lambda 演算]
+  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#ski")[从 lambda 到 SKI]（已收入本文集的《tagless-final 风格：应用与例子》）：lambda 演算（有类型的和无类型的）的 DSL，组合子演算的 DSL，以及从前者到后者的翻译
+  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#dblevels")[用 de Bruijn #emph[层级]嵌入 lambda 演算]（已收入本文集的《tagless-final 风格：应用与例子》）
   - #link("https://okmij.org/ftp/Computation/lambda-calc.html#lambda-normalizer-ocaml")[用起来很方便的 lambda 演算嵌入及其（正规序）正规化]（已收入本文集的《Lambda 演算与 lambda 演算器》）
 / 两阶段语言：基于组合子的代码生成:
-  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[简单得出人意料的分阶段实现]
+  - #link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[简单得出人意料的分阶段实现]（已收入本文集的《tagless-final 风格：应用与例子》）
   - #link("https://okmij.org/ftp/meta-programming/calculi.html#refined-classif")[`<NJ>`]：用可变状态生成代码的 DSL，首次做到了既有类型安全性和卫生性，又不必施加特设的限制（已收入本文集的《细化的环境分类器：用可变单元生成类型安全、作用域安全的代码》）
-  - #link("https://okmij.org/ftp/meta-programming/genletrec/index.html#impl")[带有 let 插入、letrec 插入和相互递归的 letrec 插入的两阶段嵌入式 DSL]，只用普普通通的 OCaml
+  - #link("https://okmij.org/ftp/meta-programming/genletrec/index.html#impl")[带有 let 插入、letrec 插入和相互递归的 letrec 插入的两阶段嵌入式 DSL]（已收入本文集的《let (rec) 插入：生成（相互）递归的定义》），只用普普通通的 OCaml
   - #link("https://okmij.org/ftp/meta-programming/tutorial/genc.html#tf")[带数组、循环和可变变量的类 C 的 DSL]，以及它到 C 的编译（已收入本文集的《从较高级的语言生成低级代码》）
 / 流:
   - #link("https://okmij.org/ftp/Streams.html#strymonas")[流处理流水线的 DSL]，编译成仿佛手工优化过的命令式代码（已收入本文集的《流与增量处理》）
-  - #link("https://okmij.org/ftp/ML/powser.html#design")[无穷流的 DSL]，把惰性、延迟和强制求值都抽象出来
-  - #link("https://okmij.org/ftp/ML/myawk/index.html")[在 OCaml 中写类似 shell、AWK、Perl 的脚本]
+  - #link("https://okmij.org/ftp/ML/powser.html#design")[无穷流的 DSL]（已收入本文集的《严格乐器上的流之乐》），把惰性、延迟和强制求值都抽象出来
+  - #link("https://okmij.org/ftp/ML/myawk/index.html")[在 OCaml 中写类似 shell、AWK、Perl 的脚本]（已收入本文集）
 / 会话类型: #link("https://okmij.org/ftp/Computation/types.html#sessions")[不玩花招的会话类型]（已收入本文集的《类型杂谈》）
 / 多提示符定界控制:
   - #link("https://okmij.org/ftp/continuations/implementations.html")[多提示符定界控制的可执行的直接指称语义]，或者说，完全用 OCaml 写成的、作为 DSL 的 delimcc 库（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
   - #link("https://okmij.org/ftp/continuations/index.html#multi-atm")[轻轻松松修改回答类型]：带回答类型修改的定界控制的 DSL，以及到 delimcc 接口的编译（已收入本文集的《Continuation 与定界控制》）
 / 自然语言语义:
-  - #link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法当作嵌入式 DSL：给语义学家的工具]
+  - #link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]（已收入本文集）
   - #link("https://okmij.org/ftp/gengo/poly-event/index.html")[多项式事件语义]（已收入本文集的《多项式事件语义：一种无变量的事件语义》）
-/ 基本线性代数的 DSL 与模块化的优化: #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]，第 4、5 章
-/ 图像处理：从解释器到编译器: #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]，第 6 章
-/ 概率程序设计: #link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[嵌入式概率程序设计]。DSL 2009 的论文在第 2 节中给出随机程序的两种嵌入：tagless-final 的和直接的（或者说，“很浅的”）。后者依赖于定界控制库 delimcc。
+/ 基本线性代数的 DSL 与模块化的优化: #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]（已收入本文集），第 4、5 章
+/ 图像处理：从解释器到编译器: #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]（已收入本文集），第 6 章
+/ 概率程序设计: #link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[嵌入式概率程序设计]（已收入本文集的《嵌入式概率领域专用语言 HANSEI：离散分布、重要性采样、嵌套推断》）。DSL 2009 的论文在第 2 节中给出随机程序的两种嵌入：tagless-final 的和直接的（或者说，“很浅的”）。后者依赖于定界控制库 delimcc。
 
 == 类型导向的记忆化
 
@@ -118,7 +118,7 @@ let cons h t = BLST.Fix (Right (h,t))
 
 === 版本
 
-当前版本为 2009 年 1 月
+当前版本为 2009 年 1 月。
 
 === 参考文献
 
@@ -186,18 +186,18 @@ let test_list =
  (1, ("A", (0.1, ())));...]
 ```
 
-有趣得多的一个例子是用 De Bruijn #emph[层级]的简单类型 lambda 演算的 tagless-final 嵌入。
+有趣得多的一个例子是用 de Bruijn #emph[层级]的简单类型 lambda 演算的 tagless-final 嵌入。
 
 === 版本
 
-当前版本为 2018 年 11 月
+当前版本为 2018 年 11 月。
 
 === 参考文献
 
 #link("https://okmij.org/ftp/ML/hlist_simple.ml")[`hlist_simple.ml`]（6K） \
 完整的 OCaml 代码和几个例子
 
-#link("https://okmij.org/ftp/tagless-final/cookbook.html#dblevels")[Embedding of lambda calculus with De Bruijn levels]
+#link("https://okmij.org/ftp/tagless-final/cookbook.html#dblevels")[Embedding of lambda calculus with De Bruijn levels]（已收入本文集的《tagless-final 风格：应用与例子》）
 
 最初的 #link("https://okmij.org/ftp/Haskell/dependent-types.html#HList")[Strongly typed heterogeneous collections]，用 Haskell 写成（已收入本文集的《近似的依赖类型程序设计》）
 
@@ -311,15 +311,15 @@ while stm; test do () done
 
 delimcc 是字节码 OCaml 的一等定界 continuation 库，新版现在支持把捕获的 continuation 序列化并存起来。存起来的 continuation 可以在原进程里调用，也可以在运行同一个可执行文件的另一个进程里调用。有了持久化，就可以给进程设检查点、迁移进程——特别是，可以在#emph[任何一个不加改动的] Web 服务器（例如 Apache）上做 CGI 编程。序列化的 continuation 定了两重界——既在“控制”上，也在“数据”上；后一重定界才使它们小巧紧凑，才使这件事成为可能。delimcc 纯粹是个库：它对 OCaml 系统#emph[不作任何]改动，对不捕获定界 continuation 的代码也没有影响。
 
-也许有人觉得，要使捕获的 continuation 持久化，举手之劳罢了：毕竟，OCaml 已经支持把包括闭包在内的值打包了。真动手把捕获的定界 continuation 打包，很快就会发现，照直打包会失败，报错说试图序列化抽象数据类型。兴许还能查出来，惹麻烦的抽象数据类型是 `_chan`。捕获的定界 continuation（一段栈，外加些管理数据）引用了 delimcc 和其他 OCaml 库在堆上建立的数据结构。这些数据结构中有些是闭包，含有模块的环境，可能还引用了像 `prerr` 这样的 OCaml 标准函数。这个函数是个闭包，封在里面的通道 `stderr` 没法序列化。这就点出了第一个问题：要是把从捕获的 continuation 可达的所有数据统统序列化，结果很可能把堆和全局环境的很大一部分都打了包。这样做不光效率低，而且要命，因为我们很可能碰到通道和其他无法序列化的数据结构。
+也许有人觉得，要使捕获的 continuation 持久化，举手之劳罢了：毕竟，OCaml 已经支持编组包括闭包在内的值了。真动手编组捕获的定界 continuation，很快就会发现，照直编组会失败，报错说试图序列化抽象数据类型。兴许还能查出来，惹麻烦的抽象数据类型是 `_chan`。捕获的定界 continuation（一段栈，外加些管理数据）引用了 delimcc 和其他 OCaml 库在堆上建立的数据结构。这些数据结构中有些是闭包，含有模块的环境，可能还引用了像 `prerr` 这样的 OCaml 标准函数。这个函数是个闭包，封在里面的通道 `stderr` 没法序列化。这就点出了第一个问题：要是把从捕获的 continuation 可达的所有数据统统序列化，结果很可能把堆和全局环境的很大一部分都编组进去。这样做不光效率低，而且要命，因为我们很可能碰到通道和其他无法序列化的数据结构。
 
 不过，还有个更严重的问题。要是把从捕获的定界 continuation 可达的数据统统序列化，也就把 delimcc 库自己用的两块全局状态序列化了。等把存起来的 continuation 反序列化时，就会为这些全局数据新建一份副本，恢复出来的 continuation 里面引用的是这份副本。这样一来，整个程序里就会有两份 delimcc 的全局数据，一份供主程序用，一份供反序列化出来的 continuation 用。在许多场合，这种隔离或许正合心意，可是在我们这里却恰恰错了：捕获的 continuation 与宿主的 continuation 看见的不是同一个系统，没法协同工作。想想有些操作系统提供的进程检查点功能，也许会有所启发（还可以看看 Emacs 和 TeX 常用的 `undump`）。给进程设检查点时，我们只想保存进程的 continuation（不是创建该进程的调度器的 continuation，更不是操作系统的其余 continuation）。我们也想保存与进程有关的数据，比如进程控制块，以及对所分配的内存和其他资源的描述。通常，各个进程的控制块是串在一起的；保存一个进程的控制块时，我们断然不想把从它可达的一切都保存起来。在检查点上保存进程状态时，通常不会保存文件系统的状态——甚至不会保存进程用到的所有文件的状态。一来，这不切实际。更要紧的是，有时这样做是错的。譬如，一个进程也许会往日志文件里写东西，比如往 syslog 里写。我们特意不想把 syslog 的内容和进程映像一块儿存下来。我们想让恢复出来的进程往系统日志后面追加，可不想让它顶替掉原来的日志！
 
-当然，改动了输入文件以后，再恢复挂起的进程，也可能是错的。哪些该按值保存，哪些只该按引用保存，颇难回答。不过，有一点很清楚，两种机制都需要。delimcc 库的序列化代码的确提供了这两种机制。灵感来自这样一个事实：OCaml 自己的打包函数处理闭包时，按引用序列化 OCaml 代码。delimcc 库把这个做法推广到了数据。这个库容许把数据（目前必须是老一代堆中的闭包）登记在一个全局数组里。序列化 continuation 时，库遍历它，把所有对已登记的闭包的引用换成全局数组里的下标；接着我们调用 OCaml 自己的序列化例程，把结果打包。之后，再撤销这番用下标替换闭包的改动。这样摆弄值并非没有先例：为了检测共享，OCaml 自己的打包例程也要摆弄输入的值。全局数组的这种用法，和 MetaOCaml 实现跨阶段持久性的办法很相像。
+当然，改动了输入文件以后，再恢复挂起的进程，也可能是错的。哪些该按值保存，哪些只该按引用保存，颇难回答。不过，有一点很清楚，两种机制都需要。delimcc 库的序列化代码的确提供了这两种机制。灵感来自这样一个事实：OCaml 自己的编组函数处理闭包时，按引用序列化 OCaml 代码。delimcc 库把这个做法推广到了数据。这个库支持把数据（目前必须是老一代堆中的闭包）登记在一个全局数组里。序列化 continuation 时，库遍历它，把所有对已登记的闭包的引用换成全局数组里的下标；接着我们调用 OCaml 自己的序列化例程，把结果编组。之后，再撤销这番用下标替换闭包的改动。这样临时改动值并非没有先例：为了检测共享，OCaml 自己的编组例程也会改动输入的值。全局数组的这种用法，和 MetaOCaml 实现跨阶段持久性的办法很相像。
 
 === 版本
 
-当前版本为 1.7，2008 年 4 月
+当前版本为 1.7，2008 年 4 月。
 
 === 参考文献
 
@@ -340,7 +340,7 @@ delimcc 库的说明 \
 
 === 版本
 
-当前版本为 2.1，2025 年 6 月
+当前版本为 2.1，2025 年 6 月。
 
 === 参考文献
 
@@ -379,7 +379,7 @@ Higher-Order and Symbolic Computation, 11, 233-279 (1998)
 
 === 版本
 
-当前版本为 1.2，2006 年 6 月 14 日
+当前版本为 1.2，2006 年 6 月 14 日。
 
 === 参考文献
 
@@ -439,7 +439,7 @@ let pythr = toplevel pyth;; (* the result: (3,4,5) *)
 
 === 版本
 
-当前版本为 1.1，2007 年 2 月 10 日
+当前版本为 1.1，2007 年 2 月 10 日。
 
 === 参考文献
 
@@ -505,7 +505,7 @@ module Attempt0 = struct
 end
 ```
 
-`loop` 是货真价实的尾递归（注意：`try` 块的体#emph[不在]尾位置上），而且用不着任何辅助数据结构。可惜类型检查器不接受那个异常声明，按那样写，`Done` 该携带一个具有一切类型的值。OCaml 中没有这种值，即便有也派不上用场。横竖我们也不是这个意思：我们是希望 `Done` 携带的值，和多态函数 `fold_file` 的结果类型相同。我们该在 `fold_file` #emph[里面]声明这个异常。出人意料的是，这还真办得到：`Delimcc.prompt` 恰恰就是这样一种“局部异常”。只消对上面的代码局部稍作调整，就能编译了。这是我们的第一种翻译。
+`loop` 是货真价实的尾递归（注意：`try` 块的体#emph[不在]尾位置上），而且用不着任何管理性的数据结构。可惜类型检查器不接受那个异常声明，按那样写，`Done` 该携带一个具有一切类型的值。OCaml 中没有这种值，即便有也派不上用场。横竖我们也不是这个意思：我们是希望 `Done` 携带的值，和多态函数 `fold_file` 的结果类型相同。我们该在 `fold_file` #emph[里面]声明这个异常。出人意料的是，这还真办得到：`Delimcc.prompt` 恰恰就是这样一种“局部异常”。只消对上面的代码局部稍作调整，就能编译了。这是我们的第一种翻译。
 
 ```ocaml
 open Delimcc
@@ -552,7 +552,7 @@ let module TestR = TestFold(AttemptR) in TestR.test;;
 
 === 版本
 
-当前版本为 1.2，2007 年 10 月 4 日
+当前版本为 1.2，2007 年 10 月 4 日。
 
 === 参考文献
 

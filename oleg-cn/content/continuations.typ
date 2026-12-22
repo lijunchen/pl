@@ -22,7 +22,7 @@
 - #link("https://okmij.org/ftp/continuations/map-story.html")[一个时间旅行的故事]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT：公平而表达力强的回溯单子变换器]（已收入本文集的《Haskell 等语言中的单子》）
 - #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]（已收入本文集的《Haskell 等语言中的单子》）
-- #link("https://okmij.org/ftp/ML/myawk/index.html")[shell 管道的本质]，或者说，CPS 也可以用起来很方便
+- #link("https://okmij.org/ftp/ML/myawk/index.html")[shell 管道的本质]（已收入本文集的《在 OCaml 中写类似 shell、AWK、Perl 的脚本》），或者说，CPS 也可以用起来很方便
 - #link("https://okmij.org/ftp/continuations/undelimited.html")[不定界 continuation 不是函数]（已收入本文集的《不定界 continuation 是余值而不是函数》）
 - #link("https://okmij.org/ftp/formalizations/index.html#shift")[定界控制的类型可靠性的机械化证明]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》）
 - 带嵌套事务的 CGI 程序设计所用的可持久化的定界 continuation
@@ -30,26 +30,26 @@
 - 带定界控制（提示符有类型）的简单类型 lambda 演算不是强正规化的
 - #link("https://okmij.org/ftp/continuations/implementations.html#denot")[多提示符定界控制的可执行的直接指称语义]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 - 借助定界 continuation 得到一般递归类型
-- #link("https://okmij.org/ftp/ML/ML.html#amb")[OCaml 中的非确定性选择（amb）]
+- #link("https://okmij.org/ftp/ML/ML.html#amb")[OCaml 中的非确定性选择（amb）]（已收入本文集的《ML 程序设计》）
 - 从有类型的 prompt/control 得到不动点组合子
-- #link("https://okmij.org/ftp/kakuritu/Hansei.html")[OCaml 中的嵌入式概率程序设计]
-- #link("https://okmij.org/ftp/lift-reduce/lift-reduce.html")[通过求值对循环体做正规化]：多提示符定界 continuation 的一个应用
+- #link("https://okmij.org/ftp/kakuritu/Hansei.html")[OCaml 中的嵌入式概率程序设计]（已收入本文集的《嵌入式概率领域专用语言 HANSEI：离散分布、重要性采样、嵌套推断》）
+- #link("https://okmij.org/ftp/lift-reduce/lift-reduce.html")[通过求值对循环体做正规化]（已收入本文集的《通过求值把循环体正规化》）：多提示符定界 continuation 的一个应用
 - Slide-Effect：幻灯片的叠层与定界控制
 - #link("https://okmij.org/ftp/meta-programming/index.html#let-insert")[插入 let，无须痛苦、害怕或内疚]（已收入本文集的《分阶段、程序生成与元程序设计》）
-- #link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[带定界控制的分阶段]
-- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]：把半隐式的成批远程代码执行看作分阶段
+- #link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[带定界控制的分阶段]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
+- #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]（已收入本文集的《把半隐式的成批远程代码执行看作分阶段》）：把半隐式的成批远程代码执行看作分阶段
 - #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 - #link("https://okmij.org/ftp/Haskell/polyvariadic.html")[多变元函数与关键字参数：对上下文的类型做模式匹配]（已收入本文集）
-- #link("https://okmij.org/ftp/ML/ML.html#poly-exn")[把提示符看作局部异常]
-- ML 中的#link("https://okmij.org/ftp/ML/ML.html#resumable-exn")[可恢复异常]
-- #link("https://okmij.org/ftp/continuations/green-fork.html")[把 shift 看作 green fork]
-- #link("https://okmij.org/ftp/continuations/shift-v-fork.html")[POSIX C 与 OCaml 中的概率程序设计]：`shift` 与 `fork(2)` 的比较
+- #link("https://okmij.org/ftp/ML/ML.html#poly-exn")[把提示符看作局部异常]（已收入本文集的《ML 程序设计》）
+- ML 中的#link("https://okmij.org/ftp/ML/ML.html#resumable-exn")[可恢复异常]（已收入本文集的《ML 程序设计》）
+- #link("https://okmij.org/ftp/continuations/green-fork.html")[把 shift 看作 green fork]（已收入本文集）
+- #link("https://okmij.org/ftp/continuations/shift-v-fork.html")[POSIX C 与 OCaml 中的概率程序设计]（已收入本文集的《POSIX C 与 OCaml 中的概率程序设计：shift 与 fork》）：`shift` 与 `fork(2)` 的比较
 - #link("https://okmij.org/ftp/continuations/differentiating-parsers.html")[对语法分析器求导]（已收入本文集）
 - 按名调用的有类型 shift/reset 演算
 - #link("https://okmij.org/ftp/gengo/index.html#hier")[Continuation 层级与量词辖域]（已收入本文集的《自然语言语义学》）：灵活的 continuation 层级
 - #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 call/cc 的不动点]（已收入本文集的《不定界 continuation 是余值而不是函数》）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/meta-programming/Generative.html#bti")[为什么用 CPS 写的程序特化得更好]
+- #link("https://okmij.org/ftp/meta-programming/Generative.html#bti")[为什么用 CPS 写的程序特化得更好]（已收入本文集的《分阶段、程序生成与元程序设计》）
 - #link("https://okmij.org/ftp/continuations/stack-env.html")[以栈作变量绑定环境]（已收入本文集的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》）
 - #link("https://okmij.org/ftp/gengo/")[自然语言语义中的定界 continuation]（已收入本文集的《自然语言语义学》）
 
@@ -65,7 +65,7 @@
 
 === 版本
 
-当前版本为 2011 年 9 月 27 日
+当前版本为 2011 年 9 月 27 日。
 
 === 参考文献
 
@@ -85,7 +85,7 @@ OchaCaml 和 Haskell 的教程讲义 \
 
 == Slide-Effect：幻灯片的叠层与定界控制
 
-凡是用 PowerPoint、Beamer，乃至老式的普通幻灯片做过报告的人，恐怕都试过叠层（overlay）：逐步显露或隐去一张幻灯片的部分内容，就能简单地做出动画效果。不过，意识到自己这样做就在体验定界控制的人，想来不多。怎么回事呢？本文就来细说。我们将会看到，定界控制相当普遍。即使程序设计语言或系统没有专门的定界控制设施，也能实现定界控制。我们还要看看，当真有这种设施——定界控制操作符——时，它能带来什么。即便是定界控制的行家，在这里也许也能看到点新鲜东西：一个多次使用定界 continuation 的实际例子。人们以为这种用法既少见又少有用处，以至于有些系统干脆不提供它。
+凡是用 PowerPoint、Beamer，乃至老式的普通幻灯片做过报告的人，恐怕都试过叠层（overlay）：逐步显露或隐去一张幻灯片的部分内容，就能简单地做出动画效果。不过，意识到自己这样做就在体验定界控制的人，想来不多。怎么回事呢？本文就来细说。我们将会看到，定界控制相当普遍。即使程序设计语言或系统没有专门的定界控制设施，也能实现定界控制。我们还要看看，当真有这种设施——定界控制操作符——时，它能带来什么。即便是定界控制的行家，在这里也许也能看到点新鲜东西：一个可多次调用的定界控制的实际例子。人们以为这种定界控制既少有人用，也少有用处，以至于有些系统干脆不提供它。
 
 贯穿全文的例子是一张相当典型的带叠层的 Beamer 幻灯片：
 
@@ -192,7 +192,7 @@ end
 
 弊病也是明摆着的：全局可变状态。想想要是在帧的内容里递归调用 `make_overlays`，会出什么事。这可能是一时失手，也可能完全正当，比如要排一个“小帧”。多花点功夫虽能把可变状态藏起来，可它终究少不了，因为它是 `make_overlays` 和 `only` 之间的通信渠道。
 
-得承认，`FramerState` 最大的毛病在于不美：一遍又一遍从头重画所有的东西，总让人觉得不对劲。在例子里，清单的第一项和上面的文字始终不动。这一部分总可以只画一次，让输出的各页共享吧？同样，清单的第二项出现在第 2、3、4 个叠层上。要是到清单这一项为止只画一次，输出时共享，岂不很好？
+得承认，`FramerState` 最大的毛病在于不美：一遍又一遍从头重画所有的东西，总让人觉得不对劲。在例子里，清单的第一项和上面的文字始终不动。这一部分总可以只画一次，让输出的各页共享吧？同样，清单的第二项出现在第 2、3、4 个叠层上。要是把到这一项为止的部分只画一次，在输出中共享，岂不很好？
 
 顺着这个思路就走到了定界控制。再来看看贯穿全文的那个帧表达式，重抄在下面：
 
@@ -222,7 +222,7 @@ module FramerCont : framer = struct
 ...
 ```
 
-与 `FramerState` 一样，`make_overlays` 和 `only` 这两个操作也要通信，这一回用的是控制而不是可变状态。（顺便说一句，很早就有人指出，可变状态可以用定界控制模拟。）通信是单向的，很简单：`only` 把它的参数报告给接收方（也叫 handler，是 `make_overlays` 的一部分），把活儿全交给它干。要紧的是，`only` 在求值的那一点捕获一段栈，作为 continuation `k`。一旦调用这个 continuation，帧表达式的求值就从保存下来的那一点继续进行。这个 continuation 可以调用好几次，每次恢复计算，都从同一个共享的栈开始。
+与 `FramerState` 一样，`make_overlays` 和 `only` 这两个操作也要通信，这一回用的是控制而不是可变状态。（顺便说一句，很早就有人指出，可变状态可以用定界控制模拟。）通信是单向的，很简单：`only` 把它的参数报告给接收方（也叫 handler，是 `make_overlays` 的一部分），把活儿全交给它干。要紧的是，`only` 在它被求值的那一点捕获栈的一部分，作为 continuation `k`。一旦调用这个 continuation，帧表达式的求值就从保存下来的那一点继续进行。这个 continuation 可以调用好几次，每次恢复计算，都从同一个共享的栈开始。
 
 函数 `make_overlays` 试着从 `only numbers content` 接着往下求值两次：一次是为 `numbers` 中列出的那些叠层（因而包括 `content`），一次是为没列出的那些叠层。`only` 的 continuation 中还可能有另一个 `only`，又是一个选择点。不过，并非所有选择都可行，因为沿着 `only` 的一个选择继续下去，就对叠层编号加上了约束。函数 `make_overlays` 跟踪这些约束，细节见源代码。总之，`FramerCont` 构造叠层时保持了共享，避免了无谓的重复求值。
 
@@ -232,14 +232,14 @@ PDF 本身就有叠层，或者说转场，不过除 Acrobat 之外，似乎很�
 
 === 版本
 
-当前版本为 2024 年 10 月
+当前版本为 2024 年 10 月。
 
 === 参考文献
 
 #link("https://okmij.org/ftp/continuations/slide_effect.ml")[`slide_effect.ml`]（13K） \
 本文的 OCaml 代码，附测试和求值跟踪。其中一部分需要 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）。
 
-#link("https://okmij.org/ftp/kakuritu/Hansei.html")[Hansei]：OCaml 中的嵌入式概率程序设计 \
+#link("https://okmij.org/ftp/kakuritu/Hansei.html")[Hansei]（已收入本文集的《嵌入式概率领域专用语言 HANSEI：离散分布、重要性采样、嵌套推断》）：OCaml 中的嵌入式概率程序设计 \
 这门嵌入式概率程序设计语言的关键就在于用了（可多次调用的）定界控制。
 
 David Wingate, Andreas Stuhlmüller and Noah D. Goodman: Lightweight Implementations of Probabilistic Programming Languages Via Transformational Compilation. AISTATS 2011, Revision 3. February 8, 2014 \
@@ -308,14 +308,14 @@ an_exp =
 
 === 版本
 
-当前版本为 2022 年 2 月
+当前版本为 2022 年 2 月。
 
 === 参考文献
 
 #link("https://okmij.org/ftp/continuations/Searches.hs")[`Searches.hs`]（14K） \
 完整的 Haskell 代码，附有大量注释、说明和测试。注释解释了搜索树何以要这样定义，里面为什么要有一个 thunk。
 
-#link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[Embedded probabilistic programming] \
+#link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[Embedded probabilistic programming]（已收入本文集的《嵌入式概率领域专用语言 HANSEI：离散分布、重要性采样、嵌套推断》） \
 论文解释了如何把非确定性程序具体化为惰性搜索树。这里用的是同样的技术，只是改用 Haskell 而不用 OCaml，也不涉及概率。
 
 #link("https://okmij.org/ftp/Haskell/index.html#memo-off")[Preventing memoization in (AI) search problems]（已收入本文集的《Haskell 程序设计杂篇》） \
@@ -352,13 +352,13 @@ Technical Report TR611, Department of Computer Science, Indiana University, 2005
 
 == 轻轻松松修改回答类型：有类型的定界控制操作符的提示符传递风格翻译
 
-定界控制操作符有个突出特点，能在计算过程中修改回答类型。有了这个特点，即回答类型修改（简称 ATM），各种有意思的程序，如有类型的 printf，都可以表达得简洁漂亮。不过，要把这些操作符嵌入标准的函数式语言也就难了。本文给出一个有类型的翻译，把带 ATM 的定界控制操作符 shift 和 reset 翻译到一门熟悉的语言中去。那门语言有多提示符的 shift 和 reset，却没有 ATM。这样一来，在标准语言里不改动类型系统也能用上 ATM。我们的翻译推广了 Kiselyov 用直接风格实现有类型的 printf 的做法：用两个提示符来模拟回答类型的修改，在计算过程中传递这两个提示符。我们证明了这个翻译保持定型。由于朴素的提示符传递风格翻译即使遇到纯的项也会生成并传递许多提示符，我们又给出一个优化过的翻译，只在有需要时才生成提示符，同样保持类型。最后，我们给出一个 tagless-final 风格的实现，单凭构造方式就保证了定型正确。
+定界控制操作符有个突出特点，能在计算过程中修改回答类型。有了这个特点，即回答类型修改（简称 ATM），各种有意思的程序，如有类型的 printf，都可以表达得简洁漂亮。不过，要把这些操作符嵌入标准的函数式语言也就难了。这篇论文给出一个有类型的翻译，把带 ATM 的定界控制操作符 shift 和 reset 翻译到一门熟悉的语言中去。那门语言有多提示符的 shift 和 reset，却没有 ATM。这样一来，在标准语言里不改动类型系统也能用上 ATM。我们的翻译推广了 Kiselyov 用直接风格实现有类型的 printf 的做法：用两个提示符来模拟回答类型的修改，在计算过程中传递这两个提示符。我们证明了这个翻译保持定型。由于朴素的提示符传递风格翻译即使遇到纯的项也会生成并传递许多提示符，我们又给出一个优化过的翻译，只在有需要时才生成提示符，同样保持定型。最后，我们给出一个 tagless-final 风格的实现，单凭构造方式就保证了定型正确。
 
 这是与 Ikuo Kobori 和 Yukiyoshi Kameyama 的合作研究。
 
 === 版本
 
-当前版本为 2016 年 6 月
+当前版本为 2016 年 6 月。
 
 === 参考文献
 
@@ -374,7 +374,7 @@ Electronic Proceedings in Theoretical Computer Science EPTCS 212 (Post-Proceedin
 
 === 版本
 
-当前版本为 1.7，2008 年 4 月
+当前版本为 1.7，2008 年 4 月。
 
 === 参考文献
 
@@ -402,7 +402,7 @@ Olivier Danvy 好意指出，他和 Andrzej Filinski 在 1998 年也设计过一
 
 === 版本
 
-当前版本为 2006 年 9 月 30 日
+当前版本为 2006 年 9 月 30 日。
 
 === 参考文献
 
@@ -428,7 +428,7 @@ Proc. Functional Programming Languages and Computer Architecture Conf., June 26-
 
 === 版本
 
-当前版本为 1.1，2007 年 6 月
+当前版本为 1.1，2007 年 6 月。
 
 === 参考文献
 
@@ -449,7 +449,7 @@ Proc. Functional Programming Languages and Computer Architecture Conf., June 26-
 
 我们给出一个 Church 风格、按名调用的 lambda 演算，带有定界控制操作符 shift/reset 和一等上下文。除通常的 lambda 抽象——容许代入一般的项，甚至带效应的项——之外，这个演算还支持严格的 lambda 抽象。后者只能应用于值。reset 和严格函数对值的需求决定了求值顺序。这个演算与熟悉的按值调用的 shift/reset 演算最为接近，借助严格函数就能把后者嵌入进来。
 
-这个演算是有类型的，项和上下文都赋有类型。类型对操作语义作抽象解释，因而简明地描述了对项求值时可能出现的一切效应。要是一个项不论在什么上下文中、不论在什么给它的自由变量（如果有的话）提供绑定的环境中，求值都不发生效应，即不包含 shift 转移，就赋给它纯的类型。一个项，若求值时可能有 shift 转移，就有一个带效应的类型，既描述这个项最终的回答类型，也描述对它求值所需的定界上下文。控制操作符可以改变所在上下文的回答类型。
+这个演算是有类型的，项和上下文都赋有类型。类型对操作语义作抽象解释，因而简明地描述了对项求值时可能出现的一切效应。有的项无论处在什么上下文中，也无论环境给它的自由变量（如果有的话）绑定什么，求值时都不发生效应，即不含 shift 转移；这样的项赋以纯类型。求值时可能含 shift 转移的项则有带效应的类型，它既描述这个项最终的回答类型，也描述对它求值所需的定界上下文。控制操作符可以改变所在上下文的回答类型。
 
 === 参考文献
 
@@ -468,7 +468,7 @@ ESSLLI 2008 Workshop on Symmetric calculi and Ludics for the semantic interpreta
 
 == 从有类型的 prompt/control 得到不动点组合子
 
-在近作 “Typed Dynamic Control Operators for Delimited Continuations” 中，Kameyama 和 Yonezawa 在他们的多态定型的 prompt/control 演算里展示了一个发散项。因此，与 Asai 和 Kameyama 的多态定型的 shift/reset 演算不同，前一个演算不是强正规化的。与无类型的情形不同，有类型的 control 不能用 shift 宏表达。Kameyama 和 Yonezawa 猜想，在他们的演算里也能表达（有类型的）不动点操作符。这个猜想是对的。下面沿用他们论文中的记法，来推导这个不动点组合子。不过，这个组合子的类型并不完全多态，结果类型必须有居留项。
+在近作 “Typed Dynamic Control Operators for Delimited Continuations” 中，Kameyama 和 Yonezawa 在他们的多态定型的 prompt/control 演算里展示了一个发散项。因此，他们的这个演算与 Asai 和 Kameyama 的多态定型的 shift/reset 演算不同，不是强正规化的。与无类型的情形不同，有类型的 control 不能用 shift 宏表达。Kameyama 和 Yonezawa 猜想，在他们的演算里也能表达（有类型的）不动点操作符。这个猜想是对的。下面沿用他们论文中的记法，来推导这个不动点组合子。不过，这个组合子的类型并不完全多态，结果类型必须有居留项。
 
 设 `f` 是个类型为 `a -> a` 的纯函数，`d` 是类型为 `a` 的一个值（论文里把 `d` 写成一个黑点）。像论文里一样，我们用 `#` 表示 prompt。表达式
 
@@ -504,11 +504,11 @@ f (\x . #(k d; k d) x)
 
 于是，`FX x` 等于 `f (\x . FX x) x`，这就是说，`FX` 是 `f` 的按值调用的不动点。
 
-手头没有 Kameyama 和 Yonezawa 的演算的实现，我们也能用从 cupto 导出的 control 来测试这个表达式。后者在 OCaml 中有实现。我们无法检验这个 fix 的定型，因为 cupto 的类型系统太粗了。不过，我们能检验它的动态行为。为了不必传递结果类型有居留项的见证，我们把结果类型定为 `a->a`，它显然有居留项，就是恒等函数。
+手头虽没有 Kameyama 和 Yonezawa 的演算的实现，我们仍能用从 cupto 导出的 control 来测试这个表达式。后者在 OCaml 中有实现。我们无法检验这个 fix 的定型，因为 cupto 的类型系统太粗了。不过，我们能检验它的动态行为。为了不必传递结果类型有居留项的见证，我们把结果类型定为 `a->a`，它显然有居留项，就是恒等函数。
 
 === 版本
 
-当前版本为 1.1，2007 年 10 月 24 日
+当前版本为 1.1，2007 年 10 月 24 日。
 
 === 参考文献
 
@@ -538,7 +538,7 @@ ML 里，利用同构递归（数据）类型就能给出 `RecType` 的一个实
 
 === 版本
 
-当前版本为 1.1，2007 年 10 月 30 日；1.2，2011 年 10 月
+当前版本为 1.1，2007 年 10 月 30 日；1.2，2011 年 10 月。
 
 === 参考文献
 

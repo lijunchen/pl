@@ -28,7 +28,7 @@
 
 === 版本
 
-当前版本为 1993 年 12 月
+当前版本为 1993 年 12 月。
 
 === 参考文献
 
@@ -47,7 +47,7 @@ Self-similarity of the Multiresolutional Image/Video Decomposition: Smart Expans
 
 === 版本
 
-当前版本为 1995 年 3 月
+当前版本为 1995 年 3 月。
 
 === 参考文献
 
@@ -98,6 +98,6 @@ Culik 博士的网站上有 WFA（加权有限自动机）压缩的例子和他�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/SIMDC95/Paper_Summary.html")[论文]，发表于 NASA Science Information Management and Data Compression Workshop SIMDCW'95 会议录，James C. Tilton 编，第 123--130 页。（NASA Conference publication 3315）
+#link("https://okmij.org/ftp/SIMDC95/Paper_Summary.html")[论文]（已收入本文集的《在海军 SPAWAR 中心站产品显示环境中分发压缩的卫星图像》），发表于 NASA Science Information Management and Data Compression Workshop SIMDCW'95 会议录，James C. Tilton 编，第 123--130 页。（NASA Conference publication 3315）
 
 在 NASA 研讨会上作的#link("https://okmij.org/ftp/SIMDC95/")[报告]，是一组网页。我当真是在浏览器（Netscape）里讲这篇论文的。那是 1995 年，Web 还是个新鲜事物。

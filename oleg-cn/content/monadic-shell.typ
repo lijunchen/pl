@@ -18,7 +18,7 @@
 
 从 shell 的角度看，过滤器 `echo` 和 `cat` 是其参数（输入文件和命令行参数）的纯的、引用透明的函数。运算符 `|`（管道）“强制”其左边的命令——一个产出输出的承诺——产生一个流，作为管道右边命令的#emph[参数]。因此，shell 管道相当于单子的 `>>=` 运算符。
 
-进一步，可以写出 Haskell 单子式输入输出的各种形式与 UNIX shell 操作之间的如下对应：
+此外，还可以写出 Haskell 单子式输入输出的各种形式与 UNIX shell 操作之间的如下对应：
 
 #align(center, table(
   columns: 2, align: left, stroke: none, inset: (x: 1em, y: 0.4em),
@@ -35,7 +35,7 @@
   table.hline(),
 ))
 
-与 Haskell 中一样，`cat /dev/null` 和 `(a; b)` 构成一个幺半群；`return x` 和 `>>=` 也是如此。确实，`cat /dev/null` 是“命令连接符”`(a; b)` 的左单位元和右单位元，而命令连接是结合的。同理，
+与 Haskell 中一样，`cat /dev/null` 和 `(a; b)` 构成一个幺半群；`return x` 和 `>>=` 也是如此。事实上，`cat /dev/null` 是“命令连接符”`(a; b)` 的左单位元和右单位元，而命令连接是结合的。同理，
 
 #align(center, table(
   columns: 4, align: left, stroke: none, inset: (x: 0.8em, y: 0.4em),
@@ -56,7 +56,7 @@
 
 === 单子式命令的并行执行与顺序执行
 
-人们可能会怀疑管道与单子的类比是否确切：`m >>= \x-> n` 先执行 `m` 再执行 `n`，而 `m | n` 则是并行地运行 `m` 和 `n`。
+有人可能会怀疑管道与单子的类比是否确切，因为`m >>= \x-> n` 先执行 `m` 再执行 `n`，而 `m | n` 则是并行地运行 `m` 和 `n`。
 
 考虑这样的情形：管道 `m | n` 中的命令 `m` 只产生 100 字节的输出就结束了。再假定 `m` 被调度为先运行。由于 `m` 的输出完全装得进管道缓冲区（大多数操作系统中为 4k），`m` 可以在 `n` 开始运行之前就结束。于是整个管道就等价于
 
@@ -72,7 +72,7 @@
 
 顺带一提，在单任务操作系统 MS-DOS 下，管道正是这样实现的。无论如何，操作系统都为顺序流的消费者和生产者屏蔽了输入输出的细节。不管物理的数据交换通道是什么——本地文件、远程文件、管道、TCP 管道等等——进程使用的都是同样的操作系统原语。
 
-因此，UNIX 管道可以看作一种优化。管道与经由临时文件交换数据具有相同的顺序语义，只是省去了操作系统创建文件和进行物理输入输出的麻烦。此外，与任何惰性装置一样，管道能够处理无界的通信。这是它与 Haskell 的 `m >>= \x-> n` 唯一不同之处。而即便是这一区别，如果 `m` 产生的结果是惰性表或流，而 `n` 又不急于对其参数完全求值，`|` 与 `>>=` 之间的界线也会变得模糊。
+因此，UNIX 管道可以看作一种优化。管道与经由临时文件交换数据具有相同的顺序语义，只是省去了操作系统创建文件和进行物理输入输出的麻烦。此外，与任何惰性装置一样，管道能够处理无界的通信。这是它与 Haskell 的 `m >>= \x-> n` 唯一不同之处。不过，如果 `m` 产生的结果是惰性表或流，而 `n` 又不急于对其参数完全求值，那么就连 `|` 与 `>>=` 之间的这一区别也会变得模糊。
 
 由此可见，把管道看作写入临时文件，它们就与单子颇为相似。
 
@@ -97,7 +97,7 @@ Philip Wadler 关于单子的论文，特别是［Wadler97］，以及他的补�
 ［Wadler97］How to Declare an Imperative. ACM Comp. Surveys, Vol. 29, No. 3, September 1997
 
 ［Monadic-io-Scheme］Monadic scheme of i/o \
-#link("https://okmij.org/ftp/Scheme/misc.html#monadic-io")
+#link("https://okmij.org/ftp/Scheme/misc.html#monadic-io")（已收入本文集的《Scheme 小小奇趣》）
 
 ［exec-with-piped］Writing agents in sh: conversing through a pipe \
-#link("https://okmij.org/ftp/Communications.html#sh-agents")
+#link("https://okmij.org/ftp/Communications.html#sh-agents")（已收入本文集的《通信》）

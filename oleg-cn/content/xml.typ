@@ -42,7 +42,7 @@
 
 == 论文与报告
 
-#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")[SXML 简介] \
+#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")[SXML 简介]（已收入本文集的《XML 与 Scheme：一个微型报告》） \
 2000 年 9 月 17 日在蒙特利尔举行的 Workshop on Scheme and Functional Programming 2000 上的一个微型报告。
 
 A better XML parser through functional programming \
@@ -103,11 +103,11 @@ SSAX 到各种 Scheme 系统（包括 Bigloo、Guile、Chicken 和 PLT Scheme）
 
 前面“论文与报告”一节
 
-#link("https://okmij.org/ftp/Haskell/Iteratee/index.html#xml")[XML 解析框架的 Haskell Iteratee 版本]
+#link("https://okmij.org/ftp/Haskell/Iteratee/index.html#xml")[XML 解析框架的 Haskell Iteratee 版本]（已收入本文集的《增量的多层输入处理与汇集枚举》）
 
 #link("http://lists.sourceforge.net/lists/listinfo/ssax-sxml")[SSAX/SXML 邮件列表]
 
-#link("https://okmij.org/ftp/Scheme/SSAX-benchmark-1.html")[比较 SSAX 与 Expat 这两个 XML 解析器的功能与性能]
+#link("https://okmij.org/ftp/Scheme/SSAX-benchmark-1.html")[比较 SSAX 与 Expat 这两个 XML 解析器的功能与性能]（已收入本文集）
 
 #link("https://okmij.org/ftp/Scheme/SSAX-v4.txt")[SAX/DOM/SXML parsers with support for XML Namespaces and validation]（纯文本文件） \
 2001 年 3 月 15 日（星期四）19:31:16 GMT 贴在 comp.lang.scheme 和 comp.text.xml 新闻组上的一篇文章。
@@ -117,7 +117,7 @@ SSAX 第 1 版的发布公告。1999 年 11 月 28 日（星期日）23:12:50 GM
 
 === 所需的软件
 
-#link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析原语]
+#link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析原语]（已收入本文集的《理清输入流》）
 
 == SXML 规范
 
@@ -134,7 +134,7 @@ SXML 规范的主文件就是用 SXML 自己写的。用适当的样式表，便
 #link("https://okmij.org/ftp/Scheme/SXML.scm")[`SXML.scm`]（52K） \
 用 SXML 写的主文件。文件的第二部分是一份样式表，供把规范排成 HTML 之用。
 
-#link("https://okmij.org/ftp/Scheme/SXML.html")[`SXML.html`]（51K） \
+#link("https://okmij.org/ftp/Scheme/SXML.html")[`SXML.html`]（已收入本文集的《SXML 规范》）（51K） \
 规范的网页，由上述 SXML 转换而来。
 
 #link("https://okmij.org/ftp/Scheme/SXML-paper.tex")[`SXML-paper.tex`]（40K） \
@@ -173,7 +173,7 @@ SXPath 是 SXML 的查询语言。SXML 是 XML 信息集（Infoset）的一个�
 
 === 所需的软件
 
-#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]
+#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》）
 
 == SXML 的遍历与变换
 
@@ -197,11 +197,11 @@ type HANDLER = TRIGGER-SYMB x TREE -> TREE
 
 函数 `pre-post-order` 遍历一棵 `TREE`。`TREE` 或者是 `SXML-NODE`，或者是 `SXML-NODELIST`。对每个形如 `(SXML-NAME SXML-NODE...)` 的 `SXML-NODE`，函数在其 `BINDINGS` 中查找与给定的 `SXML-NAME` 关联的项。若找不到，函数就试着找 `*default*` 绑定。后一次尝试也失败便是错误。
 
-找到绑定后，函数 `pre-post-order` 首先检查这个绑定是否指定了前序遍历。若是，就把处理器“应用”于当前结点。否则，函数 `pre-post-order` 先在当前绑定的前头添上 `NEW-BINDINGS`，对当前结点的每个孩子递归调用自身。然后把处理器应用于当前结点的头和变换过的孩子。处理器的结果也应当是一棵 `TREE`，它成为变换后的树的一个 `SXML-NODE`。若当前的 `SXML-NODE` 是个文本串，就查找特殊的 `*text*` 绑定。
+找到绑定后，函数 `pre-post-order` 首先检查这个绑定是否指定了前序遍历。若是，就把处理器“应用”于当前节点。否则，函数 `pre-post-order` 先在当前绑定的前头添上 `NEW-BINDINGS`，对当前节点的每个孩子递归调用自身。然后把处理器应用于当前节点的头和变换过的孩子。处理器的结果也应当是一棵 `TREE`，它成为变换后的树的一个 `SXML-NODE`。若当前的 `SXML-NODE` 是个文本串，就查找特殊的 `*text*` 绑定。
 
-出现在 `(TRIGGER-SYMB NEW-BINDINGS . HANDLER)` 中的 `NEW-BINDINGS` 与 `BINDINGS` 同形。`NEW-BINDINGS` 是一份局部样式表。只有在遍历某个特定结点（其名为 `TRIGGER-SYMBOL`）的孩子时，它才生效。`NEW-BINDINGS` 中的绑定优先于“父”样式表中的绑定。
+出现在 `(TRIGGER-SYMB NEW-BINDINGS . HANDLER)` 中的 `NEW-BINDINGS` 与 `BINDINGS` 同形。`NEW-BINDINGS` 是一份局部样式表。只有在遍历某个特定节点（其名为 `TRIGGER-SYMBOL`）的孩子时，它才生效。`NEW-BINDINGS` 中的绑定优先于“父”样式表中的绑定。
 
-`*macro*` 绑定指定的也是前序遍历。`*macro*` 绑定的处理器应用于当前结点。可是，所得结果并不成为输出树中的结点，还要对它再遍历一遍。这样，`*macro*` 绑定就相当于 Scheme 中的语法绑定。固然可以把 `*macro*` 写成 `*preorder*` 绑定，让它的处理器递归调用 `pre-post-order`，但事实证明，这个模式出现得相当频繁，值得为它专设一种记法。“宏”这个字眼突出了不动点的计算：我们把一个 SXML 结点接连改写成别的结点，直到得到表示目标 HTML、XML 或 LaTeX 文档的文本片段为止。
+`*macro*` 绑定指定的也是前序遍历。`*macro*` 绑定的处理器应用于当前节点。可是，所得结果并不成为输出树中的节点，还要对它再遍历一遍。这样，`*macro*` 绑定就相当于 Scheme 中的语法绑定。固然可以把 `*macro*` 写成 `*preorder*` 绑定，让它的处理器递归调用 `pre-post-order`，但事实证明，这个模式出现得相当频繁，值得为它专设一种记法。“宏”这个字眼突出了不动点的计算：我们把一个 SXML 节点接连改写成别的节点，直到得到表示目标 HTML、XML 或 LaTeX 文档的文本片段为止。
 
 `SRV:send-reply:: FRAGMENT x FRAGMENT ... -> BOOL`
 
@@ -209,7 +209,7 @@ type HANDLER = TRIGGER-SYMB x TREE -> TREE
 
 `replace-range:: BEG-PRED x END-PRED x FOREST -> FOREST`
 
-函数 `replace-range` 深度优先地遍历 `FOREST`，把一段段结点剪掉或替换掉。这里
+函数 `replace-range` 深度优先地遍历 `FOREST`，把一段段节点剪掉或替换掉。这里
 
 ```
 type FOREST = (NODE ...)
@@ -218,7 +218,7 @@ beg-pred:: NODE -> #f | FOREST
 end-pred:: NODE -> #f | FOREST
 ```
 
-要剪掉或替换的结点区间由两个谓词 `beg-pred` 和 `end-pred` 指定。划定区间的两个结点不必有同一个直接父结点，不必在同一层，区间的终止结点甚至可以不存在。过程 `replace-range` 从区间的起始结点起，直到终止结点（不包括它）为止，移去其间的结点。此外还可以用一个结点或一张结点表来替换区间的起始结点。剪去一段结点，是在深度优先遍历森林的过程中做的。一个结点若被剪光了枝条，这个结点也就被移去了。这个过程可以从一片森林里剪去若干段互不相交的结点。
+要剪掉或替换的节点区间由两个谓词 `beg-pred` 和 `end-pred` 指定。划定区间的两个节点不必有同一个直接父节点，不必在同一层，区间的终止节点甚至可以不存在。过程 `replace-range` 从区间的起始节点起，直到终止节点（不包括它）为止，移去其间的节点。此外还可以用一个节点或一张节点表来替换区间的起始节点。剪去一段节点，是在深度优先遍历森林的过程中做的。一个节点若被剪光了枝条，这个节点也就被移去了。这个过程可以从一片森林里剪去若干段互不相交的节点。
 
 === 平台
 
@@ -244,7 +244,7 @@ SXML 规范主文件中的 HTML 转换样式表很好地例示了 `*preorder*`�
 
 === 所需的软件
 
-#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]
+#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》）
 
 == HSXML：有类型的 SXML
 
@@ -277,9 +277,9 @@ HSXML 主文件 \
 
 == 在 Scheme 中撰写 HTML/XML
 
-与 XML 解析相反的过程是 SXML 的#emph[美化打印]：从抽象的 XML 语法翻译到具体的语法，得到 XML 或 HTML 文档。有了美化打印，就可以用 SXML 的形式撰写和组装 XML 文档了。论简洁和表达力，SXML 都胜过原样的标记语言。SXML 就是普通的 Scheme 代码，可以在任何懂 Scheme 的编辑器里输入；它作为数据结构是一张表，同样可以写成字面表达式或准字面表达式。再者，普通的 Scheme 函数也能产生 SXML，这样写起来或许更简练，手段更高明，也不那么烦琐了，下面的代码就说明了这一点。
+与 XML 解析相反的过程是 SXML 的#emph[美化打印]：从抽象的 XML 语法翻译到具体的语法，得到 XML 或 HTML 文档。有了美化打印，就可以用 SXML 的形式撰写和组装 XML 文档了。论简洁和表达力，SXML 都胜过原样的标记语言。SXML 表示的是普通的 Scheme 代码，可以在任何懂 Scheme 的编辑器里输入；SXML 作为数据结构是一张表，同样可以写成字面表达式或准字面表达式。再者，普通的 Scheme 函数也能产生 SXML，这样写起来或许更简练，手段更高明，也不那么烦琐了，下面的代码就说明了这一点。
 
-美化打印分两趟。第一趟按#emph[后]序遍历一棵 S 表达式树，把它变换成一棵 HTML 片段树。把片段树摊平了，连在一起，就得到了最终的 HTML 文档。当然，犯不着真去摊平树、拼接字符串。我们只消深度优先地遍历片段树，逐一写出片段就行了。这样一来，所有字符和其他数据一经创建，就一直待在最初分配给它们的地方。#emph[从头到尾都不复制数据。]像 `string->number` 这样的函数也隐含在这个过程中。
+美化打印分两趟。第一趟按#emph[后]序遍历一棵 S 表达式树，把它变换成一棵 HTML 片段树。把片段树摊平了，连在一起，就得到了最终的 HTML 文档。当然，犯不着真去摊平树、拼接字符串。我们只消深度优先地遍历片段树，逐一写出片段就行了。这样一来，所有字符和其他数据一经创建，就一直待在最初分配给它们的地方。#emph[从头到尾都不复制数据。]`string->number` 之类的转换也是隐式完成的。
 
 第二趟是前序遍历片段树，由函数 `SRV:send-reply` 来做。这个函数除了写出遇到的字符数据，还执行 thunk，略过 `'()` 和 `#f`。有了这一条，我们就可以把条件式嵌进表示 HTML 的 S 表达式里，例如：
 
@@ -367,7 +367,7 @@ SXML 容许高阶“标签”，让组装 XML 或 HTML 文档更加方便，正�
 本页的 SXML 形式。这是本网页的主文件。
 
 #link("https://okmij.org/ftp/Scheme/lib/SXML-to-HTML.scm")[`SXML-to-HTML.scm`]（5K） \
-附有注释的源代码，包括顶层的 HTML 变换器、生成标记的 SXML 结点处理器，以及给“坏”字符加转义的辅助函数。
+附有注释的源代码，包括顶层的 HTML 变换器、生成标记的 SXML 节点处理器，以及给“坏”字符加转义的辅助函数。
 
 #link("https://okmij.org/ftp/Scheme/tests/vSXML-to-HTML.scm")[`vSXML-to-HTML.scm`]（6K） \
 验证（示例）代码
@@ -381,7 +381,7 @@ SXML 容许高阶“标签”，让组装 XML 或 HTML 文档更加方便，正�
 #link("https://okmij.org/ftp/Scheme/sxslt-advanced.scm")[`sxslt-advanced.scm`]（16K） \
 这个例子带有#emph[极详尽]的注释。它把一份类似 SHTML、各节相互嵌套的 SXML 文档变换成一个网页，递归地给节和小节编号。我们用适当的 HTML 标签（H2、H3、……）把节和小节的标题标出来。这个例子还生成一份分层的目录，放在第一节前面。
 
-#link("https://okmij.org/ftp/Scheme/web.html#search-mslib")[用 Scheme 写“动态服务器页面”] \
+#link("https://okmij.org/ftp/Scheme/web.html#search-mslib")[用 Scheme 写“动态服务器页面”]（已收入本文集的《Scheme 中的 Web 与 CGI 程序设计》） \
 一个用这里的 HTML 生成办法来编写动态服务器页面的例子，页面中有复杂的、带状态的表单。
 
 #link("http://www.cs.auc.dk/~normark/laml/")[LAML] \
@@ -419,9 +419,9 @@ Technical Report TR611, Department of Computer Science, Indiana University, 2005
 
 == 用更新游标联合处理两个不可变的 SXML 文档
 
-我们举个例子，说明怎样“并排”遍历两个 SXML 文档，并以纯函数式的方式更新沿途遇到的任意结点。这个例子说明了 zipper——不可变数据结构中的更新游标——的好处。
+我们举个例子，说明怎样“并排”遍历两个 SXML 文档，并以纯函数式的方式更新沿途遇到的任意节点。这个例子说明了 zipper——不可变数据结构中的更新游标——的好处。
 
-我们这个不那么平凡的例子，是要找出两个 SXML 文档的相应段落在字符内容上的差异。我们假定，这两个 SXML 文档所含的段落数相同。段落外面可能还套有别的元素，诸如 `div`、章等等，套法在两个文档中可能不一样。比较文档时，我们不理会这类差异。段落中含有文本，其间或许夹杂着 `em` 之类的标记。我们比较两个 SXML 文档中相应段落的文本，给有差异的段落标上记号，返回另外两个相应段落都已这样标好记号的 SXML 文档。我们只比较字符内容，#emph[不管]这些内容是怎么分成串的，外面又套了些什么标记元素。例如，下面两段就算作相同：
+我们这个不那么平凡的例子，是要找出两个 SXML 文档的相应段落在字符内容上的差异。我们假定，这两个 SXML 文档所含的段落数相同。段落外面可能还套有别的元素，诸如 `div`、章等等，套法在两个文档中可能不一样。比较文档时，我们不理会这类差异。段落中含有文本，其间或许夹杂着 `em` 之类的标记。我们比较两个 SXML 文档中相应段落的文本，给有差异的段落标上记号，返回两份新的 SXML 文档，其中有差异的段落都已这样标好。我们只比较字符内容，#emph[不管]这些内容是怎么分成串的，外面又套了些什么标记元素。例如，下面两段就算作相同：
 
 ```scheme
 (p "This" " " "is a " (strong "simple") " example!")
@@ -442,7 +442,7 @@ Technical Report TR611, Department of Computer Science, Indiana University, 2005
 #link("https://okmij.org/ftp/Scheme/streams-diff.scm")[`streams-diff.scm`]（10K） \
 zipper、段落求差函数和各个例子的实现。
 
-#link("https://okmij.org/ftp/Scheme/misc.html#zipper")[Scheme 中的 zipper]
+#link("https://okmij.org/ftp/Scheme/misc.html#zipper")[Scheme 中的 zipper]（已收入本文集的《Scheme 小小奇趣》）
 
 == 文学式 XML/DTD 编程
 
@@ -517,7 +517,7 @@ JMGRIB：用于格点数据的联合气象海洋（METOC）XML 格式。依次�
 一个带有#emph[极详尽]的注释的 SXSLT 例子。这个例子把一份类似 SHTML、各节相互嵌套的 SXML 文档变换成一个网页，递归地给节和小节编号。我们用适当的 HTML 标签（H2、H3、……）把节和小节的标题标出来。这个例子还生成一份分层的目录，放在第一节前面。
 
 #link("https://okmij.org/ftp/Scheme/sxml-nesting-depth-label.scm")[`sxml-nesting-depth-label.scm`]（5K） \
-按嵌套深度给 SXML 文档中相互嵌套的各节作标号。这又是一个遍历 SXML 文档的例子，所用的样式表随结点而异。
+按嵌套深度给 SXML 文档中相互嵌套的各节作标号。这又是一个遍历 SXML 文档的例子，所用的样式表随节点而异。
 
 #link("https://okmij.org/ftp/Scheme/sxml-to-sxml.scm")[`sxml-to-sxml.scm`]（9K） \
 把 SXML 变换成 SXML：SXML 变换的复合。代码引入并测试了一个版本的 `pre-post-order`，它把一份 SXML 文档变换成一份#emph[严格符合规范]的 SXML 文档。也就是说，`pre-post-order` 变换的结果可以用 SXPath 来查询，或者再用 SXSLT 来变换。
@@ -612,7 +612,7 @@ SSAX 解析器可以看作一个类似于 `for-each` 的枚举器。这里的汇
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/enumerators-callcc.html")[General ways to traverse collections]
+#link("https://okmij.org/ftp/Scheme/enumerators-callcc.html")[General ways to traverse collections]（已收入本文集的《遍历汇集的一般方法》）
 
 #link("http://www.xmlpull.org/") \
 XML Pull: Common API for XML Pull Parsing
@@ -623,9 +623,9 @@ XML Pull: Common API for XML Pull Parsing
 
 == 论 SXML 树中的父指针
 
-本文讨论和比较了确定一个 SXML 结点的父结点的五种不同方法。要构造性地证明 SXML 是 XML 信息集的一个完整模型、SXPath 是 XPath 推荐标准的一个完整实现，证明存在这样的方法是至关重要的一步。确定父子关系的五种技术中，有四种无须修改数据，可以在纯的、严格的函数式语言中实现。五种技术中有三种借助附在 SXML 结点上的标注。标注的性质，以及加上标注和使用标注的时间复杂度，因所用的技术而异。
+本文讨论和比较了确定一个 SXML 节点的父节点的五种不同方法。SXML 是 XML 信息集的完整模型，SXPath 是 XPath 推荐标准的完整实现——要构造性地证明这两点，这些方法的存在是至关重要的一步。确定父子关系的五种技术中，有四种无须修改数据，可以在纯的、严格的函数式语言中实现。五种技术中有三种借助附在 SXML 节点上的标注。标注的性质，以及加上标注和使用标注的时间复杂度，因所用的技术而异。
 
-源代码还给出了几个按 SAX 风格解析 XML 的高级例子：定制的解析器#emph[一边]读文档，#emph[一边]维护结点字典和指向父结点的链接。
+源代码还给出了几个按 SAX 风格解析 XML 的高级例子：定制的解析器#emph[一边]读文档，#emph[一边]维护节点字典和指向父节点的链接。
 
 === 版本
 
@@ -676,7 +676,7 @@ XML Schema 引入了若干种原子的 XML 数据类型和相应的验证规则�
 SOAP 1.2 于 2003 年 6 月 24 日成为 W3C 推荐标准。SOAP 1.2 从前叫作 XML 协议，和 SOAP 1.1、XML-RPC 颇不相同。特别是，SOAP 1.2 容许 SXML（S 表达式）消息系统声称自己符合 SOAP 1.2。的确，SOAP 并#emph[不]要求用 XML！推荐标准是这么说的：
 
 #quote(block: true)[
-  SOAP 消息被规定为一个 XML 信息集 \[XML InfoSet\]。虽说本文档中所有的 SOAP 消息示例都是用 XML 1.0 的语法给出的，在结点间传递 SOAP 消息时也可以（MAY）用别的表示（见第 4 节“SOAP 协议绑定框架”）。
+  SOAP 消息被规定为一个 XML 信息集 \[XML InfoSet\]。虽说本文档中所有的 SOAP 消息示例都是用 XML 1.0 的语法给出的，在节点间传递 SOAP 消息时也可以（MAY）用别的表示（见第 4 节“SOAP 协议绑定框架”）。
 
   ……
 
@@ -738,7 +738,7 @@ SOAP 1.2 于 2003 年 6 月 24 日成为 W3C 推荐标准。SOAP 1.2 从前叫�
 
 要是这门程序设计语言是 Scheme，两条路都格外好走。Scheme 的具体语法也基本上就是它的抽象语法。另一方面，SXML——XML 的一种抽象语法——有一种表示，（按照 R5RS 的语法定义）既能解析成 Scheme 的“数据”，又能解析成 Scheme 的“表达式”。在 SXML 里，Scheme 和 XML 的抽象语法合而为一了。
 
-下面两篇文章对这两种办法各举了例子。特别是，第二篇文章表明，SXML 美化打印器足够一般，足以让我们为 Scheme 定义一种明白无歧义的 XML 语法。这可不是件平凡的事，看看下面的 Scheme 表达式或许就知道了：
+下面两篇文章对这两种办法各举了例子。特别是，第二篇文章表明，SXML 美化打印器足够一般，足以让我们为 Scheme 定义一种意义明确的 XML 语法。这可不是件平凡的事，看看下面的 Scheme 表达式或许就知道了：
 
 ```scheme
 (begin (append a (x y) '(b) '(c "d" 1 (f g) '(h i) `g () '() (()) j)))

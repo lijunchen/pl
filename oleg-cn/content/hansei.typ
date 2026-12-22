@@ -5,12 +5,12 @@
 #note[原文：#link("https://okmij.org/ftp/kakuritu/")[Embedded domain-specific languages for probabilistic programming]（页面标题 Probabilistic Programming），作者最后更新于 2019 年 12 月 30 日。]
 
 - 引言
-- #link("https://okmij.org/ftp/kakuritu/Hansei.html")[#strong[Hansei]]：嵌入式概率 DSL，支持离散分布、重要性采样和嵌套推断
+- #link("https://okmij.org/ftp/kakuritu/Hansei.html")[#strong[Hansei]]（已收入本文集的《嵌入式概率领域专用语言 HANSEI：离散分布、重要性采样、嵌套推断》）：嵌入式概率 DSL，支持离散分布、重要性采样和嵌套推断
 - #link("https://okmij.org/ftp/kakuritu/Hakaru10/")[#strong[Hakaru10]]：嵌入式概率 DSL，支持离散分布和连续分布、MCMC（MH）采样（已收入本文集的《嵌入式概率领域专用语言 Hakaru10：离散分布与连续分布、MCMC（MH）采样》）
 - 概率程序设计的轻量级实现存在的问题
 - 混合条件分布的 Metropolis–Hastings 算法
 - 用于统计机器学习的元程序设计
-- #link("https://okmij.org/ftp/lift-reduce/lift-reduce.html#derivation")[提升推断：通过求值把循环正规化]
+- #link("https://okmij.org/ftp/lift-reduce/lift-reduce.html#derivation")[提升推断：通过求值把循环正规化]（已收入本文集的《通过求值把循环体正规化》）
 
 == 引言
 

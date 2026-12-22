@@ -6,11 +6,11 @@
 
 - 生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系
 - 快速且可向量化的 atan
-- #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[几经周折优化 AXPY]
-- #link("https://okmij.org/ftp/Algorithms/matmul.html")[从几个不大常见的角度看矩阵与矩阵相乘]
+- #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[几经周折优化 AXPY]（已收入本文集）
+- #link("https://okmij.org/ftp/Algorithms/matmul.html")[从几个不大常见的角度看矩阵与矩阵相乘]（已收入本文集）
 - #link("https://okmij.org/ftp/meta-programming/HPC.html#GE-generation")[生成高效而又高度特化的高斯消去代码]（已收入本文集的《高性能计算中的程序生成》）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Smolyak")[稀疏网格]：多维插值、逼近与积分（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/ML/powser.html")[认真对待幂级数]
+- #link("https://okmij.org/ftp/ML/powser.html")[认真对待幂级数]（已收入本文集的《严格乐器上的流之乐》）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Bernoulli")[快速计算伯努利数]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#basewidth")[任意底数下大数的高效整数对数]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - 程序设计语言对新兴存储器技术的支持：第 181 届湘南研讨会
@@ -23,11 +23,11 @@
 
 == 生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系
 
-最近的工作表明，可以用分阶段和抽象解释推导出正确的组合电路族，并以对规模为 $2^n$ 的快速傅里叶变换（FFT）的深入分析说明了这种技术。生成的代码质量颇有希望，不过，它用的浮点运算比著名的 FFTW 小段代码（codelet）和分裂基算法都多。
+最近的工作表明，可以用分阶段和抽象解释推导出正确的组合电路族，并以对规模为 $2^n$ 的快速傅里叶变换（FFT）的深入分析说明了这种技术。生成的代码质量虽然颇有希望，用的浮点运算却比著名的 FFTW 小段代码（codelet）和分裂基算法都多。
 
-本文表明，用分阶段和抽象解释，事实上可以生成浮点运算次数分别与分裂基算法和 FFTW 一样的电路。不仅如此，在复数乘法的两种标准实现之间作一选择，得到的结果就分别与这两种算法相符。这样，我们就给出了推导这两种不同算法的一个构造性方法。
+本文表明，用分阶段和抽象解释，事实上可以生成浮点运算次数分别与分裂基算法和 FFTW 一样的电路。不仅如此，在复数乘法的两种标准实现之间作一选择，得到的结果就分别与这两种算法相符。这样，我们就给出了推导这两种不同算法的构造性方法。
 
-要生成运算次数与 FFTW 丝毫不差的基 2 FFT 内核，比人们想象的难得#emph[多]。把教科书上的 FFT 代码针对某个给定的样本数 $N$ 特化，再用一个部分求值器或聪明的编译器来消去平凡的乘法（乘以 1 和 0）、平凡的加法（加到 0 上），并提取公因子——这样做是远远不够的。首先，特化后的 FFT 代码里会有 `-2.44921270764475452e-16` 这样的因子（这是算出来的 `sin((pi/. 2.0) *. 4.0)` 的 IEEE 双精度值）。这个因子不为零，相应的乘法也就不是平凡的了，尽管它本该是的。
+要生成运算次数与 FFTW 丝毫不差的基 2 FFT 内核，比人们想象的难得#emph[多]。把教科书上的 FFT 代码针对某个给定的样本数 $N$ 特化，再用一个部分求值器或聪明的编译器来消去平凡的乘法（乘以 1 和 0）、平凡的加法（加 0），并提取公因子——这样做是远远不够的。首先，特化后的 FFT 代码里会有 `-2.44921270764475452e-16` 这样的因子（这是算出来的 `sin((pi/. 2.0) *. 4.0)` 的 IEEE 双精度值）。这个因子不为零，相应的乘法也就不是平凡的了，尽管它本该是的。
 
 常出现的表达式 `(sin(pi/4)*x + cos(pi/4)*y)` 提出了一个更微妙的问题：理想的 `sin(pi/4)` 和 `cos(pi/4)` 虽然相等，算出来的值却不相等。所以，只看到 FFT 各个因子的数值的部分求值器或编译器，没法把这个表达式变换成 `sin(pi/4)*(x + y)`，省掉一次乘法。这样看来，生成最优 FFT 内核的必要条件是采用精确的三角运算。单位根 `exp(-I j*2pi/N)` 必须当作符号来处理，不能当作数值来处理。这个条件还#emph[不]充分：要赶上 FFTW 的运算次数，还得再看出一点来——利用对称性（见下面的生成器代码中的函数 `add_sub_aa`）。
 
@@ -88,7 +88,7 @@ FFTW: Fastest Fourier Transform in the West
 
 可以看到，速度是 libc 的 15 倍，比 GNU Radio 原来的代码也快了不少。
 
-总之，我们给出了一个改进的 `fast_atan2f`，可以用在 GNU Radio 和别的 SDR 软件里。它与 GNU Radio 的一样精确，一样可移植，却快得多。性能也是可移植的：我们的代码在 x86-64（有 SSE 和 AVX2）上和 AArch32（树莓派 Zero）上都跑得很好。
+总之，我们给出了一个改进的 `fast_atan2f`，可以用在 GNU Radio 和别的 SDR 软件里。它与 GNU Radio 的一样精确，一样可移植，却明显更快。性能也是可移植的：我们的代码在 x86-64（有 SSE 和 AVX2）上和 AArch32（树莓派 Zero）上都跑得很好。
 
 === 版本
 
@@ -153,7 +153,7 @@ LinAlg 的接口定义
 #link("https://okmij.org/ftp/Algorithms/LinAlg/LAStreams.h")[`LAStreams.h`]（28K） \
 LAStreams 的接口定义
 
-#link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions] \
+#link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]（已收入本文集的《C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象》） \
 用了 LinAlg 中的许多代码片段
 
 #link("https://okmij.org/ftp/cpp-digest/more_promises.txt")[`more_promises.txt`]（9K） \
@@ -193,7 +193,7 @@ LinAlg 也提交给了 Netlib。
 
 == 一个学会玩二十一点的神经元
 
-一段极简单的 C 代码，靠自己跟自己玩二十一点，#emph[学会]怎么玩。代码实现了一个货真价实的、带反向传播的神经网络。网络只由一个神经元组成，拥有整整一个字节的智能。神经元有“权重”和“阈值”。在当前输入上算出的激活函数值超过当前阈值时，神经元就“放电”。用打牌的话来说，神经元根据当前的点数和手里的 A 的张数，决定是再要一张牌还是停牌。随着牌局的进行，用反向传播来调整阈值（神经元的记忆）——如果在这么简陋的场合你还能认得出反向传播的话。
+一段极简单的 C 代码，靠自己跟自己玩二十一点，#emph[学会]怎么玩。代码实现了一个货真价实的、带反向传播的神经网络。网络只由一个神经元组成，只有区区一个字节的智能。神经元有“权重”和“阈值”。在当前输入上算出的激活函数值超过当前阈值时，神经元就“放电”。用打牌的话来说，神经元根据当前的点数和手里的 A 的张数，决定是再要一张牌还是停牌。随着牌局的进行，用反向传播来调整阈值（神经元的记忆）——如果在这么简陋的场合你还能认得出反向传播的话。
 
 === 版本
 

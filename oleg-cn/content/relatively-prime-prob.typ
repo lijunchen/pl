@@ -107,7 +107,7 @@ $ 1/P(K, n) = product_(i=1)^K 1/(1 - (1\/p_i)^n) = 1 + sum {1/j^n | j "是素因
 
 == 结语
 
-#link("https://okmij.org/ftp/Scheme/misc.html#Eratosthenes-sieve")[An efficient Eratosthenes Sieve implementation] 一文描述了用 Scheme 写的一个高效的 Eratosthenes 筛法，并利用 Scheme 的精确有理数运算演示了引理 1。
+#link("https://okmij.org/ftp/Scheme/misc.html#Eratosthenes-sieve")[An efficient Eratosthenes Sieve implementation]（已收入本文集的《算法与数据结构》）一文描述了用 Scheme 写的一个高效的 Eratosthenes 筛法，并利用 Scheme 的精确有理数运算演示了引理 1。
 
 ζ 函数零点的位置与素数定理以及 Riemann 猜想有关： \
 #link("http://mathworld.wolfram.com/RiemannHypothesis.html") \

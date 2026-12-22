@@ -32,7 +32,7 @@
 - 对 SXML #emph[求值]
 - SOAP 1.2 与 SXML
 
-#strong[#link("https://okmij.org/ftp/Scheme/web.html")[Web 与 CGI 程序设计]]
+#strong[#link("https://okmij.org/ftp/Scheme/web.html")[Web 与 CGI 程序设计]（已收入本文集的《Scheme 中的 Web 与 CGI 程序设计》）]
 
 在 Scheme 中做 HTML、XML、FORM、HTTP 和 CGI 程序设计的工具和实际可用的例子：
 
@@ -41,7 +41,7 @@
 - MIME 实体的解析
 - 进行一次 HTTP 事务
 - `get-url` 与 Web 代理
-- #link("https://okmij.org/ftp/Scheme/web.html#parsing.query-string")[`CGI:url-unquote`]：供 #emph[CGI 脚本]解析 `QUERY_STRING` 和 `POST` 消息的实用工具
+- #link("https://okmij.org/ftp/Scheme/web.html#parsing.query-string")[`CGI:url-unquote`]（已收入本文集的《Scheme 中的 Web 与 CGI 程序设计》）：供 #emph[CGI 脚本]解析 `QUERY_STRING` 和 `POST` 消息的实用工具
 
 #strong[树堆（treap）]
 
@@ -52,13 +52,13 @@
 - 一件地道的 Scheme 式 SQL 工具
 - 最原始而又近乎通用的数据库接口：用脚本驱动 SQL 前端，把 Scheme 与数据库接起来
 
-#strong[#link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析]]
+#strong[#link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析]（已收入本文集的《理清输入流》）]
 
 若干实用函数，用来理清由字符、符号和词法单元构成的流。这些过程或者跳过词法单元，或者按包含或定界的语义构造并返回词法单元。该页还讲解了几段实用的示例代码。 \
-#link("https://okmij.org/ftp/Scheme/web.html#parsing.query-string")[`CGI:url-unquote`]：供 #emph[CGI 脚本]解析 `QUERY_STRING` 的实用工具 \
+#link("https://okmij.org/ftp/Scheme/web.html#parsing.query-string")[`CGI:url-unquote`]（已收入本文集的《Scheme 中的 Web 与 CGI 程序设计》）：供 #emph[CGI 脚本]解析 `QUERY_STRING` 的实用工具 \
 #link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[解析 XML 文档的函数式框架]（已收入本文集的《XML 与 Scheme》）
 
-#strong[#link("https://okmij.org/ftp/Scheme/binary-io.html")[二进制解析]]
+#strong[#link("https://okmij.org/ftp/Scheme/binary-io.html")[二进制解析]（已收入本文集的《二进制 I/O 及其应用》）]
 
 - 经过优化的#emph[宽范围]比特读取器
 - 处理 TIFF 文件。一个 `tiff-prober`
@@ -69,9 +69,9 @@
 
 #emph[KANREN] 是个带一等关系的声明式逻辑程序设计系统，嵌入在 Scheme 的一个纯函数式子集中。这个系统有集合论语义、真正的并、公平调度、一等关系、词法作用域的逻辑变量，以及深度优先和迭代加深两种策略。系统不用截断（cut）就达到了高性能和强表达力。
 
-#link("https://okmij.org/ftp/Scheme/misc.html#sokuza-kanren")[sokuza-kanren]：一个极简的、类似 Kanren 的系统，让人尝尝逻辑程序设计的滋味。
+#link("https://okmij.org/ftp/Scheme/misc.html#sokuza-kanren")[sokuza-kanren]（已收入本文集的《Scheme 小小奇趣》）：一个极简的、类似 Kanren 的系统，让人尝尝逻辑程序设计的滋味。
 
-#link("https://okmij.org/ftp/Prolog/Prolog.html#Soutei")[Soutei，一个基于逻辑的信任管理系统]。第一版是用 Scheme 实现的，办法是把 Soutei 的断言编译到 Kanren。
+#link("https://okmij.org/ftp/Prolog/Prolog.html#Soutei")[Soutei，一个基于逻辑的信任管理系统]（已收入本文集的《Prolog 与逻辑程序设计》）。第一版是用 Scheme 实现的，办法是把 Soutei 的断言编译到 Kanren。
 
 #strong[#link("https://okmij.org/ftp/Scheme/macros.html")[低层和高层宏程序设计]]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 
@@ -93,8 +93,8 @@
 - #link("https://okmij.org/ftp/Scheme/macros.html#setf")[把 `setf`——一个多态的、通用的赋值器——写成一个简单的 Scheme 宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 - #link("https://okmij.org/ftp/Scheme/macros.html#macro-trace")[可移植的 R5RS syntax-rule 跟踪器]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 - #link("https://okmij.org/ftp/Scheme/macros.html#turing-completeness-hygiene")[syntax-rules 的图灵完备性与卫生性]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
-- #link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[可移植的、区分大小写的符号，以及标识符的意义]
-- #link("https://okmij.org/ftp/Scheme/define-struct.html")[怎样用 syntax-rules 构造“标识符”]
+- #link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[可移植的、区分大小写的符号，以及标识符的意义]（已收入本文集）
+- #link("https://okmij.org/ftp/Scheme/define-struct.html")[怎样用 syntax-rules 构造“标识符”]（已收入本文集）
 - #link("https://okmij.org/ftp/Scheme/macros.html#macro-expand-time-env")[宏展开时的环境和用作标识符的 S 表达式]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 - #link("https://okmij.org/ftp/Scheme/macros.html#syntax-param")[参数化的语法：运行时没有解释开销的解释器]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 
@@ -114,41 +114,41 @@ Friedman–Felleisen 的四个 `F` 操作符的一个通用的 R5RS 实现。
 
 #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 
-#link("https://okmij.org/ftp/Scheme/enumerators-callcc.html")[遍历汇集的一般方法] \
-最复杂的一种情形：只枚举汇集的一个子集，所做的动作还取决于先前遍历过的结点。我们还讨论 Python、Icon、Scheme 中的生成器，比较游标和惰性表。
+#link("https://okmij.org/ftp/Scheme/enumerators-callcc.html")[遍历汇集的一般方法]（已收入本文集） \
+最复杂的一种情形：只枚举汇集的一个子集，所做的动作还取决于先前遍历过的节点。我们还讨论 Python、Icon、Scheme 中的生成器，比较游标和惰性表。
 
-#link("https://okmij.org/ftp/Scheme/monad-in-Scheme.html")[Scheme 中的单子式程序设计] \
+#link("https://okmij.org/ftp/Scheme/monad-in-Scheme.html")[Scheme 中的单子式程序设计]（已收入本文集） \
 在 Scheme 中做单子式程序设计的一个例子。把某个状态单子的 Haskell 代码和相应的 Scheme 代码并排列出来看。
 
-- #link("https://okmij.org/ftp/Scheme/misc.html#monadic-io")[单子、Scheme 与 IO]
-- #link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[把多值看作一种效应。单子式反射与具体化]
+- #link("https://okmij.org/ftp/Scheme/misc.html#monadic-io")[单子、Scheme 与 IO]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[把多值看作一种效应。单子式反射与具体化]（已收入本文集的《Scheme 小小奇趣》）
 - #link("https://okmij.org/ftp/Computation/monads.html#fair-bt-stream")[简单的、公平且终止的回溯单子]（已收入本文集的《Haskell 等语言中的单子》）的 #link("http://cvs.sourceforge.net/viewcvs.py/kanren/kanren/mini/book-si.scm")[Scheme 实现]，用作 mini-#link("http://kanren.sf.net")[Kanren] 的另一个求值器。
 
-#link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[Scheme 作自己的元语言] \
+#link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[Scheme 作自己的元语言]（已收入本文集的《Scheme 小小奇趣》） \
 可以用 Scheme 对它自己的代码作形式推理。例子有：形式证明优先队列的某个实现的复杂度，形式证明 `call/cc` 与 `Y` 之间的一种关系。
 
-#link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或者说无类型的 MetaOCaml] \
+#link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或者说无类型的 MetaOCaml]（已收入本文集的《分阶段程序设计的语言与系统：设计与实现》） \
 Scheme 中的元程序设计，阶段数任意，支持跨阶段持久性。也可以说，为什么括号并非准引用。
 
 后文“纯函数式面向对象系统”一节
 
-#strong[#link("https://okmij.org/ftp/Scheme/util.html")[实用函数]]
+#strong[#link("https://okmij.org/ftp/Scheme/util.html")[实用函数]（已收入本文集的《Scheme 实用函数》）]
 
-- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[一套#emph[标准前奏]]
-- #link("https://okmij.org/ftp/Scheme/util.html#assert")[一个 `assert` 宏]，失败时给出有用的报告
-- #link("https://okmij.org/ftp/Scheme/util.html#define-opt")[`define-opt`]：一种简明的定义形式，带可选参数和默认值
-- #link("https://okmij.org/ftp/Scheme/util.html#lookup-def")[`lookup-def`：在各种格式的关联表中查找值，处理查找失败的情形]
-- 直截了当的和不那么直截了当的 #link("https://okmij.org/ftp/Scheme/OS-interf.html")[POSIX 接口]，包括进程间“通信” `OS:within-critical-section`，以及经由 TCP、单向和#emph[双]向管道读写
-- #link("https://okmij.org/ftp/Scheme/OS-interf.html")[扫描 UNIX（POSIX）目录]，取得#link("https://okmij.org/ftp/Scheme/OS-interf.html#file-info")[文件状态信息]
-- #link("https://okmij.org/ftp/Scheme/util.html#srfi-12")[异常处理 SRFI（SRFI-12）的原生实现]
-- #link("https://okmij.org/ftp/Scheme/util.html#iterator-any")[迭代器 `ANY?`]
-- #link("https://okmij.org/ftp/Scheme/util.html#LAND")[`AND-LET*`：带局部绑定的 `AND`]，一种#emph[有守卫的] `LET*` 特殊形式（#emph[SRFI-2]）
-- #link("https://okmij.org/ftp/Scheme/util.html#catch-errors")[错误捕获器]
-- #link("https://okmij.org/ftp/Scheme/util.html#string-util")[`string-split`、`substring?`、`list-intersperse`] 等操作串与表的实用工具
-- #link("https://okmij.org/ftp/Scheme/util.html#env")[又一种#emph[环境]]，类似于 Smalltalk 中的共享字典（pool dictionary）或 Forth 中的词表
-- #link("https://okmij.org/ftp/Scheme/OS-interf.html#enhanced-port-io")[`write-substring` 和 `port-copy`]，有极高效的快速路径代码
+- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[一套#emph[标准前奏]]（已收入本文集的《Scheme 实用函数》）
+- #link("https://okmij.org/ftp/Scheme/util.html#assert")[一个 `assert` 宏]（已收入本文集的《Scheme 实用函数》），失败时给出有用的报告
+- #link("https://okmij.org/ftp/Scheme/util.html#define-opt")[`define-opt`]（已收入本文集的《Scheme 实用函数》）：一种简明的定义形式，带可选参数和默认值
+- #link("https://okmij.org/ftp/Scheme/util.html#lookup-def")[`lookup-def`：在各种格式的关联表中查找值，处理查找失败的情形]（已收入本文集的《Scheme 实用函数》）
+- 直截了当的和不那么直截了当的 #link("https://okmij.org/ftp/Scheme/OS-interf.html")[POSIX 接口]（已收入本文集的《文件、目录、网络及其他 OS/POSIX 接口》），包括进程间“通信” `OS:within-critical-section`，以及经由 TCP、单向和#emph[双]向管道读写
+- #link("https://okmij.org/ftp/Scheme/OS-interf.html")[扫描 UNIX（POSIX）目录]（已收入本文集的《文件、目录、网络及其他 OS/POSIX 接口》），取得#link("https://okmij.org/ftp/Scheme/OS-interf.html#file-info")[文件状态信息]（已收入本文集的《文件、目录、网络及其他 OS/POSIX 接口》）
+- #link("https://okmij.org/ftp/Scheme/util.html#srfi-12")[异常处理 SRFI（SRFI-12）的原生实现]（已收入本文集的《Scheme 实用函数》）
+- #link("https://okmij.org/ftp/Scheme/util.html#iterator-any")[迭代器 `ANY?`]（已收入本文集的《Scheme 实用函数》）
+- #link("https://okmij.org/ftp/Scheme/util.html#LAND")[`AND-LET*`：带局部绑定的 `AND`]（已收入本文集的《Scheme 实用函数》），一种#emph[有守卫的] `LET*` 特殊形式（#emph[SRFI-2]）
+- #link("https://okmij.org/ftp/Scheme/util.html#catch-errors")[错误捕获器]（已收入本文集的《Scheme 实用函数》）
+- #link("https://okmij.org/ftp/Scheme/util.html#string-util")[`string-split`、`substring?`、`list-intersperse`]（已收入本文集的《Scheme 实用函数》） 等操作字符串与表的实用工具
+- #link("https://okmij.org/ftp/Scheme/util.html#env")[又一种#emph[环境]]（已收入本文集的《Scheme 实用函数》），类似于 Smalltalk 中的共享字典（pool dictionary）或 Forth 中的词表
+- #link("https://okmij.org/ftp/Scheme/OS-interf.html#enhanced-port-io")[`write-substring` 和 `port-copy`]（已收入本文集的《文件、目录、网络及其他 OS/POSIX 接口》），有极高效的快速路径代码
 
-#strong[#link("https://okmij.org/ftp/Scheme/Request-Language.html")[请求气象产品的一门委托语言及其解释方案]]
+#strong[#link("https://okmij.org/ftp/Scheme/Request-Language.html")[请求气象产品的一门委托语言及其解释方案]（已收入本文集）]
 
 一门小小的领域专用语言，由一个 Scheme 解释器解释。
 
@@ -157,10 +157,10 @@ Scheme 中的元程序设计，阶段数任意，支持跨阶段持久性。也�
 
 后文“有序树（项）上的非线性匹配与高效的（循环）合一”一节
 
-#link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html")[C++ 与 Scheme 中的 lambda 抽象之比较] \
+#link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html")[C++ 与 Scheme 中的 lambda 抽象之比较]（已收入本文集） \
 C++ 中的 lambda 表达式、闭包和柯里化的例子。
 
-#link("https://okmij.org/ftp/Perl/Perl.html#Scheme-Perl")[Perl 中的 Scheme，或者说把 Perl 当作 Scheme]
+#link("https://okmij.org/ftp/Perl/Perl.html#Scheme-Perl")[Perl 中的 Scheme，或者说把 Perl 当作 Scheme]（已收入本文集的《Perl 杂篇》）
 
 #strong[#link("https://okmij.org/ftp/Computation/index.html")[（函数式）程序设计与计算]]（已收入本文集的《程序设计与计算》）
 
@@ -173,31 +173,31 @@ C++ 中的 lambda 表达式、闭包和柯里化的例子。
 用 Scheme 实现大型分布式系统的一份个案研究。#emph[Metcast] 是个请求应答和订阅系统，用来分发、发布和广播实时气象信息。世界气象组织数据流的解码器、Metcast 服务器、XML 编码器和解码器、辅助和监控用的 CGI 脚本，全是用 Scheme 写的。 \
 在 #link("http://www.cs.rice.edu/~matthias/Scheme2000/")[Workshop on Scheme and Functional Programming 2000]（蒙特利尔，2000 年 9 月 17 日）上发表的#link("https://okmij.org/ftp/papers/Scheme-Metcast-paper.ps.gz")[论文]与所作的#link("https://okmij.org/ftp/papers/Scheme-Metcast-talk.ps.gz")[报告]。
 
-#link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用于代码生成的应用序项改写系统及其终止性分析] \
+#link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用于代码生成的应用序项重写系统及其终止性分析]（已收入本文集的《用于代码生成的应用序项重写系统及其终止性分析》） \
 生成高效的中值滤波器。
 
 后文“读入时应用：值与代码的构造子”一节 \
 读入时应用是 Scheme 值的一种可扩展的外部表示，尤其适用于不便写出来的值，比如端口、记录、`pi`、`log2` 和依赖于编译器选项的数据。此外，仿照 SRFI-0 和 Common Lisp 的特性表达式，还可以拿 `#,` 形式来做条件编译。
 
-#strong[#link("https://okmij.org/ftp/Scheme/misc.html")[杂篇]]
+#strong[#link("https://okmij.org/ftp/Scheme/misc.html")[杂篇]（已收入本文集的《Scheme 小小奇趣》）]
 
-- #link("https://okmij.org/ftp/Scheme/misc.html#lazy-flattener")[用惰性病毒把一张（循环的）表摊平]
-- #link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[实现关键字参数和默认参数，函数的资源数据库]
-- #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[用计算机语言表达形式证明：Y Scheme]
+- #link("https://okmij.org/ftp/Scheme/misc.html#lazy-flattener")[用惰性病毒把一张（循环的）表摊平]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[实现关键字参数和默认参数，函数的资源数据库]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[用计算机语言表达形式证明：Y Scheme]（已收入本文集的《Scheme 小小奇趣》）
 - #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 `call/cc` 的不动点]（已收入本文集的《不定界 continuation 是余值而不是函数》）
-- #link("https://okmij.org/ftp/Scheme/misc.html#zipper")[Scheme 中的 zipper]
-- #link("https://okmij.org/ftp/Scheme/misc.html#lazy-stream")[Scheme 中的惰性 Fibonacci #emph[流]：值还是#emph[宏]]
-- #link("https://okmij.org/ftp/Scheme/misc.html#curry-fold")[柯里化、去柯里化与 `fold` 组合子]
-- #link("https://okmij.org/ftp/Scheme/misc.html#ML-as-Scheme")[静态定型与动态定型相交融：在 ML 中用 Scheme 编程]
-- #link("https://okmij.org/ftp/Scheme/misc.html#open-eval")[对开放代码作 `eval` 求值]
-- #link("https://okmij.org/ftp/Scheme/misc.html#bottom-terms")[CL/Scheme 的四个求值器及其 `bottom` 项]
-- #link("https://okmij.org/ftp/c++-digest/index.html#pointer-closure")[充当闭包的 C 指针]
-- #link("https://okmij.org/ftp/Scheme/misc.html#closure-misconceptions")[关于闭包的两个误解]
+- #link("https://okmij.org/ftp/Scheme/misc.html#zipper")[Scheme 中的 zipper]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#lazy-stream")[Scheme 中的惰性 Fibonacci #emph[流]：值还是#emph[宏]]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#curry-fold")[柯里化、去柯里化与 `fold` 组合子]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#ML-as-Scheme")[静态定型与动态定型相交融：在 ML 中用 Scheme 编程]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#open-eval")[对开放代码作 `eval` 求值]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#bottom-terms")[CL/Scheme 的四个求值器及其 `bottom` 项]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/c++-digest/index.html#pointer-closure")[充当闭包的 C 指针]（已收入本文集的《C++ 帖子选集》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#closure-misconceptions")[关于闭包的两个误解]（已收入本文集的《Scheme 小小奇趣》）
 - 自我传播的（#emph[有传染性]的）Lisp 代码
-- #link("https://okmij.org/ftp/Scheme/misc.html#if-function")[把 `IF` 当作纯函数]
-- #link("https://okmij.org/ftp/Scheme/misc.html#unitary-type")[作为自指集合的单元类型]
-- #link("https://okmij.org/ftp/Scheme/closure-eqv.html")[“可变”闭包的等价性]，以及避免捕获的自由变量改名
-- #link("https://okmij.org/ftp/Scheme/misc.html#dotted-pairs")[计算 Scheme 对象树中的点对和其他叶子有多少]
+- #link("https://okmij.org/ftp/Scheme/misc.html#if-function")[把 `IF` 当作纯函数]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/misc.html#unitary-type")[作为自指集合的单位类型]（已收入本文集的《Scheme 小小奇趣》）
+- #link("https://okmij.org/ftp/Scheme/closure-eqv.html")[“可变”闭包的等价性]（已收入本文集的《“可变”闭包的等价性，以及 Scheme 代码中避免捕获的自由变量改名》），以及避免捕获的自由变量改名
+- #link("https://okmij.org/ftp/Scheme/misc.html#dotted-pairs")[计算 Scheme 对象树中的点对和其他叶子有多少]（已收入本文集的《Scheme 小小奇趣》）
 - #link("https://okmij.org/ftp/c++-digest/computable-include.txt")[用 C 预处理器玩 #emph[Scheme]：#strong[可计算的] `#include`]。文章讲的是 `C`，却透着 `Scheme` 味儿
 - #link("http://conway.rutgers.edu/~ccshan/wiki/blog/posts/Quines/")[自我引述的不动点]：用 Scheme 和 MetaOCaml 写的自复制程序（quine）
 
@@ -245,7 +245,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 
 === 所需的软件
 
-#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]
+#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》）
 
 === 其他档案中的资料
 
@@ -257,7 +257,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 
 两棵树中，有一棵（做匹配时）或两棵（做合一时）可以含有变量。变量名以下划线开头。名字只有一个下划线的变量是匿名的通配变量，跟 Prolog 里的那个一样。
 
-匹配或合一的结果是一组从模式变量到项的绑定。我们把这一组绑定叫作“环境”（env）。在项改写的文献里，通常称之为“代换”。过程 `match-tree` 和 `unify-trees` 以初始环境为参数，返回所得的环境——使两棵树完全相同的代换。有了初始环境这个参数，用户就可以把已有的代换传进来，逐步匹配或合一一组项。不过，初始环境常常就是 `'()`。要是匹配或合一失败，这两个过程就返回 `#f`。
+匹配或合一的结果是一组从模式变量到项的绑定。我们把这一组绑定叫作“环境”（env）。在项重写的文献里，这样一组绑定通常称为“代换”。过程 `match-tree` 和 `unify-trees` 以初始环境为参数，返回所得的环境——使两棵树完全相同的代换。有了初始环境这个参数，用户就可以把已有的代换传进来，逐步匹配或合一一组项。不过，初始环境常常就是 `'()`。要是匹配或合一失败，这两个过程就返回 `#f`。
 
 过程 `match-tree TREE1 TREE2 ENV -> ENV`
 
@@ -284,7 +284,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 #link("https://okmij.org/ftp/Scheme/lib/tree-unif.scm")[`tree-unif.scm`]（30K） \
 上述三个过程和辅助函数的完整源代码，附有注释。代码里还有一大套匹配与合一的测试。
 
-#link("https://okmij.org/ftp/Scheme/PostL-paper.html")[An applicative-order term rewriting system for code generation, and its termination analysis]：生成高效的中值滤波器 \
+#link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用于代码生成的应用序项重写系统及其终止性分析]（已收入本文集的《用于代码生成的应用序项重写系统及其终止性分析》）：生成高效的中值滤波器 \
 项匹配和合一算法的一个应用。
 
 #link("https://okmij.org/ftp/Scheme/tree-unif.txt")[`tree-unif.txt`] \
@@ -292,7 +292,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 
 === 所需的软件
 
-#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]
+#link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》）
 
 == 数据库接口
 
@@ -302,7 +302,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 
 `DB1:fold-left PROC INITIAL-SEED QUERY-OBJECT`
 
-通过默认的数据库连接向数据库提交 `QUERY-OBJECT`。（在这个实现中，它由组成一条 SQL 语句的各个片段倒过来排成一张表，末尾的分号不要。）
+通过默认的数据库连接向数据库提交 `QUERY-OBJECT`。（在这个实现中，`QUERY-OBJECT` 是一张表，由组成一条 SQL 语句的各个片段按逆序排成，不带末尾的分号。）
 
 `PROC` 是一个过程，参数为 `SEED COL COL ...`。过程 `PROC` 接受 `1+n` 个参数，其中 `n` 是查询所得的表的列数。过程 `PROC` 必须返回两个值：`CONTINUE? NEW-SEED`。
 
@@ -335,18 +335,18 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 与平台无关的高阶分布式 SQL 数据库接口：最原始而又近乎通用的数据库接口 \
 首次发布这件工具时的公告，并说明怎样跨网络用脚本驱动 SQL。
 
-#link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[走向最好的汇集遍历接口] \
+#link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[走向最好的汇集遍历接口]（已收入本文集的《增量的多层输入处理与汇集枚举》） \
 `DB1:fold-left` 接口在理论上和实践上的根据。
 
 ==== 所需的软件
 
-- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]
-- #link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析原语]
-- #link("https://okmij.org/ftp/Communications.html#sh-agents")[脚本工具 `exec_with_piped`]
+- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》）
+- #link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析原语]（已收入本文集的《理清输入流》）
+- #link("https://okmij.org/ftp/Communications.html#sh-agents")[脚本工具 `exec_with_piped`]（已收入本文集的《通信》）
 
 === 最原始而又近乎通用的数据库接口
 
-用脚本驱动 SQL 用户前端，给 Scheme 与数据库提供一个接口。最省钱的办法，我们拿 Illustra 关系数据库管理系统来示范。手头宽裕些的人，可以在 Scheme 里用脚本驱动 SQL 解释器，采用货真价实的客户机—服务器方式。我们用 Informix 7.2 On-Line 来展示这个接口。
+用脚本驱动 SQL 用户前端，给 Scheme 与数据库提供一个接口。最寒酸的穷人方案以 Illustra 关系数据库管理系统为例来演示。阔气一点的接口则在 Scheme 内部用脚本驱动 SQL 解释器，走的是货真价实的客户机—服务器路子，我们用 Informix 7.2 On-Line 来展示。
 
 ==== 版本
 
@@ -362,9 +362,9 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 
 ==== 所需的软件
 
-- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]
-- #link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析原语]
-- #link("https://okmij.org/ftp/Communications.html#sh-agents")[脚本工具 `exec_with_piped`]
+- #link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》）
+- #link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析原语]（已收入本文集的《理清输入流》）
+- #link("https://okmij.org/ftp/Communications.html#sh-agents")[脚本工具 `exec_with_piped`]（已收入本文集的《通信》）
 
 ==== 其他档案中的资料
 
@@ -376,7 +376,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 
 这段代码实现了一个没有类、以委托为基础的面向对象系统，类似于 Self 或 JavaScript 中的系统。这是个完备的面向对象系统，有封装、对象同一性、继承和多态。它又是个纯函数式系统，下面的代码里#emph[连一次]赋值或别的变更也没有。
 
-要判定两个对象是否同一，就把谓词 `eq?` 应用到它们响应 `identity` 消息所得的结果上。`set-x` 方法返回一个具有新状态的对象，仍与原对象有相同的标识。在某种意义上，状态变了的对象是原对象的“孩子”。难怪这个面向对象系统里“变更”和继承的实现如此相像。
+要判定两个对象是否同一，就把谓词 `eq?` 应用到它们响应 `identity` 消息所得的结果上。`set-x` 方法返回一个状态更新了的对象，但其同一性与原对象相同。在某种意义上，状态变了的对象是原对象的“孩子”。难怪这个面向对象系统里“变更”和继承的实现如此相像。
 
 === 版本
 

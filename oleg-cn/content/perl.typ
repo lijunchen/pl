@@ -5,10 +5,10 @@
 #note[原文：#link("https://okmij.org/ftp/Perl/")[Perl Miscellanea]（页面标题 Perl Programming），作者最后更新于 2001 年 12 月 7 日。]
 
 #link("https://okmij.org/ftp/Perl/do-sh.pl-txt")[`do-sh.pl`] \
-#link("https://okmij.org/ftp/Rem-http-sh.html")[通过 HTTP 使用远程“命令提示符”（#emph[rsh]、伪 telnet）]
+#link("https://okmij.org/ftp/Rem-http-sh.html")[通过 HTTP 使用远程“命令提示符”（#emph[rsh]、伪 telnet）]（已收入本文集的《基于 HTTP 的远程“命令提示符”（伪 telnet）》）
 
 #link("https://okmij.org/ftp/Perl/MCHFS-server.pl-txt")[`MCHFS-server.pl`] \
-#link("https://okmij.org/ftp/USENIX99/")[HTTPFS 网络文件系统]的一个服务器，把所在计算机的整个文件系统“导出”给远程客户。
+#link("https://okmij.org/ftp/USENIX99/")[HTTPFS 网络文件系统]（已收入本文集的《基于 HTTP 的网络文件系统：远程访问和修改文件与“文件”》）的一个服务器，把所在计算机的整个文件系统“导出”给远程客户。
 
 #link("https://okmij.org/ftp/Perl/HFS822-server.pl-txt")[`HFS822-server.pl`] \
 另一个 HTTPFS 服务器，提供对结构化文档（一封电子邮件）的只读访问，就像它是文件系统里的一个#emph[目录]一样。

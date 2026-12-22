@@ -36,8 +36,8 @@
 - 致谢
 
 - #link("https://okmij.org/ftp/meta-programming/")[分阶段、程序生成与元程序设计]（已收入本文集的《分阶段、程序生成与元程序设计》）
-- #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]
-- #link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或曰无类型的 MetaOCaml]
+- #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]（已收入本文集）
+- #link("https://okmij.org/ftp/meta-programming/implementations.html#meta-scheme")[MetaScheme，或曰无类型的 MetaOCaml]（已收入本文集的《分阶段程序设计的语言与系统：设计与实现》）
 
 == 概要
 
@@ -72,7 +72,7 @@ MetaOCaml 发行版中的文件 `NOTES.txt` 更详细地描述了 MetaOCaml 的�
 
 === 版本
 
-当前版本为 N153，2025 年 5 月
+当前版本为 N153，2025 年 5 月。
 
 === 参考文献
 
@@ -83,7 +83,7 @@ MetaOCaml: Ten Years Later（见后文“十年后的 MetaOCaml”一节）
 #link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness]（已收入本文集的《流与增量处理》） \
 最近一项最引人注目的应用
 
-#link("https://okmij.org/ftp/meta-programming/tutorial/")[Reconciling Abstraction with High Performance: A MetaOCaml approach] \
+#link("https://okmij.org/ftp/meta-programming/tutorial/")[Reconciling Abstraction with High Performance: A MetaOCaml approach]（已收入本文集的《兼顾抽象与高性能：MetaOCaml 的做法》） \
 讲 MetaOCaml 的书
 
 #link("https://okmij.org/ftp/ML/ml2013-talk.pdf")[`ml2013-talk.pdf`]（200K） \
@@ -214,7 +214,7 @@ MetaOCaml 支持任意多个后续阶段，让我们不但能写代码生成器�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/meta-programming/tutorial/")[Reconciling Abstraction with High Performance: A MetaOCaml approach]
+#link("https://okmij.org/ftp/meta-programming/tutorial/")[Reconciling Abstraction with High Performance: A MetaOCaml approach]（已收入本文集的《兼顾抽象与高性能：MetaOCaml 的做法》）
 
 Walid Taha: A Gentle Introduction to Multi-stage Programming
 
@@ -329,10 +329,10 @@ fun x -> build_fun_simple "y" (fun y ->
 
 === 参考文献
 
-#link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[A surprisingly simple implementation of staging] \
-上面勾勒的简单办法还真管用，而且可以用来实现一门实用的两阶段语言。就连生成多态 let 绑定的问题也解决了——不过那是很近的事。
+#link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[A surprisingly simple implementation of staging]（已收入本文集的《tagless-final 风格：应用与例子》） \
+上面勾勒的简单办法还真管用，而且可以用来实现一门实用的两阶段语言。就连生成多态 let 绑定的问题也解决了——不过直到最近才解决。
 
-#link("https://okmij.org/ftp/meta-programming/calculi.html#metaocaml-transl")[New translation from nested quasiquotes to code-generation combinators: efficient, typed, easier to retrofit] \
+#link("https://okmij.org/ftp/meta-programming/calculi.html#metaocaml-transl")[New translation from nested quasiquotes to code-generation combinators: efficient, typed, easier to retrofit]（已收入本文集的《可靠的代码生成：定义、模型、挑战》） \
 从 BER N114 起就实现了。
 
 == 数据构造子的限制
@@ -545,7 +545,7 @@ val print_code_as_ast : 'a closed_code -> unit
 
 从 N104 版开始，如果生成器本身是（用 `metaocamlopt`）编译成本机代码的，BER MetaOCaml 就能把生成的代码也编译成本机代码。这样编译好的代码再链接回正在运行的程序——因而可以做运行时代码特化。
 
-得强调，运行时代码特化只是 MetaOCaml 的一种用法。另一种用法实际上更为突出，已有三个颇具规模的项目用到了它：性能与手写代码相当的流库；为 FFT 内核生成最优代码；为高斯消去生成最优代码。高斯消去是一大族算法，它的参数有运算的域（`int`、`float`、多项式），选主元的办法，是否需要计算行列式、秩、置换矩阵，矩阵的布局，还有其他五六个方面。高斯消去常常要用在内层循环里，性能就至关重要了。因此，所有这些参数都得静态地定下来。我和 Jacques Carette 一起，针对特定的参数选择生成了许多高斯消去过程。生成的代码存在文件里，交给 `ocamlopt` 编译成库。代码生成器虽是字节码 OCaml，生成的代码却可以存起来，由有优化功能的本机代码版 OCaml 编译。我们也用字节码方式运行，不过只用来测试。FFT 项目也差不多：生成器是字节码的，测试用字节码方式运行，生成的代码是 C，用 Intel C 编译器编译。
+需要强调的是，运行时代码特化只是 MetaOCaml 的一种用法。另一种用法实际上更为突出，已有三个颇具规模的项目用到了它：性能与手写代码相当的流库；为 FFT 内核生成最优代码；为高斯消去生成最优代码。高斯消去是一大族算法，它的参数有运算的域（`int`、`float`、多项式），选主元的办法，是否需要计算行列式、秩、置换矩阵，矩阵的布局，还有其他五六个方面。高斯消去常常要用在内层循环里，性能就至关重要了。因此，所有这些参数都得静态地定下来。我和 Jacques Carette 一起，针对特定的参数选择生成了许多高斯消去过程。生成的代码存在文件里，交给 `ocamlopt` 编译成库。代码生成器虽是字节码 OCaml，生成的代码却可以存起来，由有优化功能的本机代码版 OCaml 编译。我们也用字节码方式运行，不过只用来测试。FFT 项目也差不多：生成器是字节码的，测试用字节码方式运行，生成的代码是 C，用 Intel C 编译器编译。
 
 再强调一遍，字节码形式的生成器产生的代码，可以交给任何合适的编译器来编译。生成器和它所生成的代码各自采用什么方式（字节码还是本机代码），两者互不相干。
 
@@ -737,7 +737,7 @@ let t = letl ~name:"v" .<1+2>. (fun v -> .<4 + .~v>.)
 
 === 参考文献
 
-#link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[Shifting the Stage: Staging with Delimited Control]
+#link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[Shifting the Stage: Staging with Delimited Control]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
 
 == 生成相互递归的定义
 
@@ -802,7 +802,7 @@ val sac2 : (int -> int) code = .<
 
 === 参考文献
 
-#link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[PEPM 2019 和 2022 的论文]有详细的讨论，最后得出了 MetaOCaml 实现的接口。
+#link("https://okmij.org/ftp/meta-programming/genletrec/index.html")[PEPM 2019 和 2022 的论文]（已收入本文集的《let (rec) 插入：生成（相互）递归的定义》）有详细的讨论，最后得出了 MetaOCaml 实现的接口。
 
 BER MetaOCaml 发行版中的 `test/genletrec.ml` 展示了更多例子，包括从图式描述生成有限自动机。
 
@@ -880,7 +880,7 @@ end
 
 === 参考文献
 
-#link("https://okmij.org/ftp/meta-programming/tutorial/")[Reconciling Abstraction with High Performance: A MetaOCaml approach] \
+#link("https://okmij.org/ftp/meta-programming/tutorial/")[Reconciling Abstraction with High Performance: A MetaOCaml approach]（已收入本文集的《兼顾抽象与高性能：MetaOCaml 的做法》） \
 书中第 3.2.1 节“A Digression on CSP”讲了显式提升，从 N107 起就实现了（包括提升表、option 值，尤其是数组）。
 
 == 下一步的打算
@@ -942,4 +942,4 @@ BER MetaOCaml 是对最初的 MetaOCaml 的一次彻底重写。
 
 最初的 MetaOCaml 的经费主要来自 Walid Taha 主持的美国国家科学基金会（NSF）项目 “ITR/SY(CISE): Putting Multi-Stage Annotations to Work”。分阶段最初的开发和实现大部分是 Cristiano Calcagno 做的。Edward Pizzi 实现了代码的美化打印，后来 Jacques Carette 作了修改。INRIA 的 Xavier Leroy 在编译器的具体细节上帮了忙。
 
-非常感谢 Jacques Carette、Walid Taha、Jeremy Yallop、Yukiyoshi Kameyama 和他在筑波大学的实验室的成员们、单中杰（Chung-chieh Shan）、Cedric Cellier、Jun Inoue 同我作了许多有益的讨论，给了我许多鼓励。也感谢 Tran Minh Quang、Mustafa Elsheik 和 Nicolas Ojeda Bar 报告问题和参与测试。
+非常感谢 Jacques Carette、Walid Taha、Jeremy Yallop、Yukiyoshi Kameyama 及其在筑波大学实验室的成员、单中杰（Chung-chieh Shan）、Cedric Cellier、Jun Inoue 同我作了许多有益的讨论，给了我许多鼓励。也感谢 Tran Minh Quang、Mustafa Elsheik 和 Nicolas Ojeda Bar 报告问题和参与测试。

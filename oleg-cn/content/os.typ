@@ -8,12 +8,12 @@
 
 - #link("https://okmij.org/ftp/continuations/zipper.html#context-OS")[操作系统中的定界 continuation]（已收入本文集的《通用 zipper：遍历的上下文》）
 - #link("https://okmij.org/ftp/continuations/zipper.html#zipper-fs")[基于 zipper 的文件服务器／操作系统]（已收入本文集的《通用 zipper：遍历的上下文》）
-- #link("https://okmij.org/ftp/HTTP-VFS.html")[建立在 HTTP 之上的可扩展虚拟文件系统／网络文件系统]
-- #link("https://okmij.org/ftp/syscall-interpose.html")[打开扩展文件名]，以及如何不打补丁，在链接时从用户层截获系统调用、介入库函数的调用
-- #link("https://okmij.org/ftp/ML/myawk/index.html")[不用进程、管道或 shell 实现 shell 的流水线]
+- #link("https://okmij.org/ftp/HTTP-VFS.html")[建立在 HTTP 之上的可扩展虚拟文件系统／网络文件系统]（已收入本文集的《HTTP 虚拟文件系统》）
+- #link("https://okmij.org/ftp/syscall-interpose.html")[打开扩展文件名]（已收入本文集的《不打补丁，在链接时从用户层截获系统调用、介入库函数》），以及如何不打补丁，在链接时从用户层截获系统调用、介入库函数的调用
+- #link("https://okmij.org/ftp/ML/myawk/index.html")[不用进程、管道或 shell 实现 shell 的流水线]（已收入本文集的《在 OCaml 中写类似 shell、AWK、Perl 的脚本》）
 - #link("https://okmij.org/ftp/Streams.html")[分层 I/O：增量的多层输入处理]（已收入本文集的《流与增量处理》）
-- #link("https://okmij.org/ftp/DreamOS.html")[终极操作系统之梦]
-- #link("https://okmij.org/ftp/Communications.html")[网络与通信]
+- #link("https://okmij.org/ftp/DreamOS.html")[终极操作系统之梦]（已收入本文集）
+- #link("https://okmij.org/ftp/Communications.html")[网络与通信]（已收入本文集的《通信》）
 - 用 C++ 写的简单操作系统内核
 - Macintosh 软件
 
@@ -27,7 +27,7 @@
 
 === 版本
 
-当前版本为 1.1，1992 年 11 月
+当前版本为 1.1，1992 年 11 月。
 
 === 参考文献
 
@@ -51,7 +51,7 @@ C++ is good for writing OS kernels. Here's an example（C++ 很适合写操作�
 
 极为详尽地说明 `xPRAM` 是什么，里面有什么，怎么读写。
 
-#link("https://okmij.org/ftp/xPRAM.html")[`xPRAM.html`]
+#link("https://okmij.org/ftp/xPRAM.html")[`xPRAM.html`]（已收入本文集的《扩展 PRAM》）
 
 === 由 AliasRecord 得到文件的全路径名
 

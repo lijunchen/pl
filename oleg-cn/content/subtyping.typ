@@ -4,7 +4,7 @@
 
 #note[原文是三个相互关联的网页：#link("https://okmij.org/ftp/Computation/Subtyping/")[Subtyping, Subclassing, and Trouble with OOP]（作者最后更新于 2001 年 7 月 4 日）、#link("https://okmij.org/ftp/Computation/Subtyping/Preventing-Trouble.html")[Subclassing errors, OOP style and practically checkable rules to prevent them]（2001 年 5 月 1 日）和 #link("https://okmij.org/ftp/Computation/Subtyping/References.html")[References and Footnotes]（2005 年 5 月 5 日）。这里合为一篇，文中的［Code］［LSP］等指本篇最后的“参考文献与脚注”。]
 
-对子类型、子类化的隐患以及避免这些隐患的实用规则的详尽讨论。
+本文详尽讨论子类型，以及子类化带来的隐蔽问题和避免这些问题的实用规则。
 
 这个话题更形式化、更一般的阐述，见 2001 年蒙特雷研讨会（2001 年 6 月 19--21 日，加州蒙特雷）上的一篇论文和一个报告：#link("https://okmij.org/papers/Subtyping-OOP.ps.gz")[`Subtyping-OOP.ps.gz`]（35K）和 #link("https://okmij.org/papers/MTR2001-Subtyping-talk.ps.gz")[`MTR2001-Subtyping-talk.ps.gz`]（67K）。
 
@@ -487,7 +487,7 @@ Andy Gaynor 提出了正确的问题。本文不过是一个回答。
 
   我们可能希望有一个类似 merge 的操作，作用于 Set 时总是产生 Set。我们可以引入一个新操作：merge-if-not-there。可以专门为 Set 定义它。或者，也可以在 Bag 上定义这个操作；由于每个 Set 都是 Bag，凭借包含多态，它也适用于 Set。Set 在 merge-if-not-there 下#emph[是]封闭的。
 
-  另一方面，要使 Set 在 `merge` 下封闭，我们可以把两个 Set 合并的结果投影——强制——回 Set，即 Bag 的子集。FBag/FSet 包采用的就是这种做法。如果我们 `merge` 两个 FSet，并希望得到一个 FSet 作为结果，就必须明确地说出来，即应用一个投影（强制）算子：`FSet::FSet(const FBag& bag)`。这个算子创建一个没有重复元素的新 FBag。这一事实使后者成为一个 FSet。于是 \
+  另一方面，要使 Set 在 `merge` 下封闭，我们可以把两个 Set 合并的结果投影——强制——回 Set，即 Bag 的子集。FBag/FSet 包采用的就是这种做法。如果我们 `merge` 两个 FSet，并希望得到一个 FSet 作为结果，就必须明确地说出来，即应用一个投影（强制）算子：`FSet::FSet(const FBag& bag)`。这个算子创建一个没有重复元素的新 FBag。这一事实使这个新 FBag 成为 FSet。于是 \
   `FSet(ValB + ValD) => ValD`，一个 FSet。],
   [整数在操作 `multiply` 下是封闭的，但整数的子集——uf-integer——在 `multiply` 下#emph[不是]封闭的。另一方面，整数和 uf-integer 在 `reduce` 下都是封闭的。
 
@@ -529,7 +529,7 @@ Andy Gaynor 提出了正确的问题。本文不过是一个回答。
 
 === 用 BRules 进行多态程序设计
 
-上面的 FSet/FBag 例子展示了 BRules 在通过限制基类型而形成的子类型语境下的情况。原来，BRules 对存在（抽象）类型同样适用。
+上面的 FSet/FBag 例子展示的是 BRules 用于子类型的情形，这种子类型通过限制基类型而形成。原来，BRules 用于存在（抽象）类型同样有效。
 
 #table(
   columns: 2,
@@ -658,9 +658,9 @@ Invited Talk, Winter 1994 USENIX Conference, January 17 - 21, 1994, San Francisc
 Shajan Miah, "Critique of the Object Oriented Paradigm: Beyond Object-Orientation," 14th May, 1997 \
 #link("http://members.aol.com/shaz7862/critique.htm")
 
-这篇文章和下一篇文章对 OOP 的主张进行了实验检验。OO 的支持者认为 OO 范型有助于写出好的软件。开发一个通过质量控制的应用所需的总时间、缺陷的数量和比率、修复缺陷所需的时间——都是可以测量的量。因此，应当可以通过实验把 OOP 与其他方法论加以比较。\
+下面这篇文章和再下一篇对 OOP 的主张做了实验检验。OO 的支持者认为 OO 范型有助于写出好的软件。开发一个通过质量控制的应用所需的总时间、缺陷的数量和比率、修复缺陷所需的时间——都是可以测量的量。因此，应当可以通过实验把 OOP 与其他方法论加以比较。\
 诚然，不存在“平均程序员”这样的人。同理，也不存在“平均病人”。每个人对药物的反应都是独特的。尽管如此，还是有标准的技术——临床试验和统计方法——可以有把握地确定某种药物对治疗某种疾病是否有效。类似的检验技术也可以应用于软件工程。\
-这篇文章和下面一篇报告了这样的检验。它们发现，与其他方法论相比，OOP 非但不有助于、反而有损于程序员的生产率。这是一个#emph[实验结果]。
+这两篇文章报告的就是这样的检验。它们发现，与其他方法论相比，OOP 非但无助于、反而有损于程序员的生产率。这是一个#emph[实验结果]。
 
 Hatton, L., "Does OO sync with how we think?" \
 IEEE Software , Volume: 15 Issue: 3 , May-June 1998, pp. 46 -54. \

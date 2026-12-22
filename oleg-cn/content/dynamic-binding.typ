@@ -6,7 +6,7 @@
 
 #note[原页面的目录还链接了以下几篇别处的文章：#link("https://okmij.org/ftp/continuations/stack-env.html")[Implementing lexical binding in terms of dynamic binding]（通过捕获动态环境，用动态绑定实现词法绑定；已收入本文集的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》）；#link("https://okmij.org/ftp/Computation/var-effect/index.html#paper")[Free Variable as Effect, in Practice]（在函数定义处对应用求值，借助动态绑定实现词法绑定）。“作为效应的 lambda”，即词法绑定与动态绑定的对偶，见本文集所收的《产生效应》。]
 
-沿用 Moreau（HOSC 1998）的说法，我们把这样的变量称为#emph[动态变量]：它与值的关联只存在于某个表达式的动态范围之内，即控制仍停留在该表达式内部的期间。如果同一变量同时存在多个关联，则最新的那个起作用。这样的关联称为#emph[动态绑定]。说到具有动态范围的变量的不定作用域时，用#emph[动态作用域]一词较为方便。动态变量的例子有异常 handler 和效应 handler、`stdin`，以及（对移动代码而言的）`hostname`。有了这个抽象的规格说明，动态绑定可以用许多方式实现：给每个函数添加一个环境参数（所谓环境传递风格）、使用全局可变单元（浅绑定）、代数效应，等等。
+沿用 Moreau（HOSC 1998）的说法，我们把这样的变量称为#emph[动态变量]：它与值的关联只存在于某个表达式的动态范围之内，即控制仍停留在该表达式内部的期间。如果同一变量同时存在多个关联，则最新的那个起作用。这样的关联称为#emph[动态绑定]。说到具有动态范围的变量的不定作用域时，用#emph[动态作用域]一词较为方便。动态变量的例子有异常处理器和效应 handler、`stdin`，以及（对移动代码而言的）`hostname`。有了这个抽象的规格说明，动态绑定可以用许多方式实现：给每个函数添加一个环境参数（所谓环境传递风格）、使用全局可变单元（浅绑定）、代数效应，等等。
 
 动态变量也称为“流体变量”（fluid variable）或“参数”（parameter）。关于动态绑定的历史、术语以及详尽的动机，请参阅
 
@@ -28,13 +28,13 @@ Higher-Order and Symbolic Computation, 11, 233-279 (1998)
 
 我们给 `DB+DC` 扩充了可变的动态变量，以及一种机制：不仅能取得动态变量最新的绑定，还能取得更早的绑定。这一机制提供了栈检查，以及（更一般地）把执行上下文当作归纳数据结构来做折叠的能力。
 
-本文回应了 Moreau 的呼吁：“一个统一 continuation、副作用和动态绑定的框架”。我们的定界动态绑定是一种新的、有用的抽象形式——对动态环境的一部分作抽象，正如 lambda 让我们对词法环境的一部分作抽象。
+这篇论文回应了 Moreau 的呼吁：“一个统一 continuation、副作用和动态绑定的框架”。我们的定界动态绑定是一种新的、有用的抽象形式——对动态环境的一部分作抽象，正如 lambda 让我们对词法环境的一部分作抽象。
 
 这是与单中杰（Chung-chieh Shan）和 Amr Sabry 的合作研究。
 
 === 版本
 
-当前版本为 1.1，2006 年 7 月
+当前版本为 1.1，2006 年 7 月。
 
 === 参考文献
 
@@ -80,18 +80,18 @@ Scheme48 专用的代码。它实现的 shift/reset，就 Scheme48 原生的动�
 
 === 版本
 
-当前版本为 2006 年 6 月
+当前版本为 2006 年 6 月。
 
 == 捕获与恢复动态环境
 
 定界动态绑定的这一扩展让我们能捕获（具体化）当前的动态环境。所捕获的动态环境以后可以反射回去：加到当前环境之上。（我们本可以做完全的替换；不过对主要的应用——为词法绑定建模——来说，加上去就够了，而且可以通用地实现。）
 
-这一扩展可以专门地实现：例如，如果动态绑定是通过环境传递翻译实现的，捕获与恢复就很直接。如果动态绑定是用定界控制或代数效应实现的，也可以用效应来捕获环境。捕获与恢复还可以用普通的动态绑定通用地实现。
+这一扩展可以针对具体的动态绑定实现专门实现：例如，如果动态绑定是通过环境传递翻译实现的，捕获与恢复就很直接。如果动态绑定是用定界控制或代数效应实现的，也可以用效应来捕获环境。捕获与恢复还可以用普通的动态绑定通用地实现。
 
 应用：
 
 - #link("https://okmij.org/ftp/continuations/stack-env.html")[Implementing lexical binding in terms of dynamic binding]（已收入本文集的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》）
-- #link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[A surprisingly simple implementation of staging]
+- #link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[A surprisingly simple implementation of staging]（已收入本文集的《tagless-final 风格：应用与例子》）
 
 === 参考文献
 
@@ -117,7 +117,7 @@ Scheme48 专用的代码。它实现的 shift/reset，就 Scheme48 原生的动�
 
 === 版本
 
-当前版本为 2006 年 12 月 6 日
+当前版本为 2006 年 12 月 6 日。
 
 === 参考文献
 
@@ -140,7 +140,7 @@ Scheme48 专用的代码。它实现的 shift/reset，就 Scheme48 原生的动�
 
 === 版本
 
-当前版本为 1.2，2006 年 9 月 20 日
+当前版本为 1.2，2006 年 9 月 20 日。
 
 === 参考文献
 
@@ -152,7 +152,7 @@ Mechanising dynamic binding \
 
 == Haskell 的“隐式参数”不是动态作用域的
 
-Haskell 的隐式参数常被看作类似于动态作用域的变量，比如 Common Lisp 的“special”变量、Scheme 的 `current-input-port`、`stdin`，以及许多语言中的异常 handler。然而必须认识到，隐式参数并没有真正的动态作用域，下面的代码说明了这一点。
+Haskell 的隐式参数常被看作类似于动态作用域的变量，比如 Common Lisp 的“special”变量、Scheme 的 `current-input-port`、`stdin`，以及许多语言中的异常处理器。然而必须认识到，隐式参数并没有真正的动态作用域，下面的代码说明了这一点。
 
 ```scheme
         (let ((p (make-parameter #f)))
@@ -172,7 +172,7 @@ Haskell 的隐式参数常被看作类似于动态作用域的变量，比如 Co
 
 === 版本
 
-当前版本为 2005 年春
+当前版本为 2005 年春。
 
 == 动态变量加定界控制：定义不良，出人意料
 
@@ -228,7 +228,7 @@ Scheme48 专用的代码，使用 Scheme48 提供的定界 continuation 和异�
 
 === 版本
 
-当前版本为 2006 年 7 月
+当前版本为 2006 年 7 月。
 
 == 带动态绑定的简单类型 lambda 演算不是强正规化的
 
@@ -245,7 +245,7 @@ Moreau 曾在另一种设定下证明，动态绑定给语言带来了新的表�
 
 === 版本
 
-当前版本为 2006 年 9 月 29 日
+当前版本为 2006 年 9 月 29 日。
 
 === 参考文献
 

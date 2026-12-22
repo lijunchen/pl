@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/fixed-point-combinators.html")[Many faces of the fixed-point combinator]，作者最后更新于 2024 年 12 月 7 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/meta-programming/Quines.html")[Self-quoting fixpoints]——Scheme 与 MetaOCaml 中的 quine；#link("https://okmij.org/ftp/Computation/overriding-selfapplication.html")[Y overriding self-application]——实际程序中的 Y；本文集所收的《不定界 continuation 是余值而不是函数》的最后一节“自应用是 `call/cc` 的不动点”。]
+#note[相关文章：本文集所收的#link("https://okmij.org/ftp/meta-programming/Quines.html")[《自我引用的不动点：Scheme 与 MetaOCaml 中的 quine》]；#link("https://okmij.org/ftp/Computation/overriding-selfapplication.html")[《用 Y 覆盖自应用》]，讲实际程序中的 Y；本文集所收的《不定界 continuation 是余值而不是函数》的最后一节“自应用是 `call/cc` 的不动点”。]
 
 == 在实用的有类型语言中写出不动点组合子的种种方法
 
@@ -161,7 +161,7 @@
            List.map tied (iota n)
 ```
 
-于是得到一个具有所需接口的多变元不动点组合子。`List.nth` 和 `iota` 很容易让人想起 Queinnec 在《LISP In Small Pieces》一书中描述的 `NfixN2`。然而 `List.nth`（在 Scheme 中是 `list-ref`）不仅低效（对列表做下标访问需要遍历列表，因而不是常量时间），而且在审美上也令人不快。理想情况下，子句列表应当作为抽象的集合来处理，只用 fold 或 map 之类的操作，而不用随机访问的 `List.nth`。这样就很容易推广到元组等其他集合。
+于是得到一个具有所需接口的多变元不动点组合子。`List.nth` 和 `iota` 让人强烈地联想到 Queinnec 在《LISP In Small Pieces》一书中描述的 `NfixN2`。然而 `List.nth`（在 Scheme 中是 `list-ref`）不仅低效（对列表做下标访问需要遍历列表，因而不是常量时间），而且在审美上也令人不快。理想情况下，子句列表应当作为抽象的集合来处理，只用 fold 或 map 之类的操作，而不用随机访问的 `List.nth`。这样就很容易推广到元组等其他集合。
 
 现在我们去掉 `List.nth`，提高 `fix_poly_v2` 的效率。出发点是更简单的 `fix_poly_temp`：发散的问题以后总可以用 η 扩展来修正。设 `fl` 是 `fix_poly_temp l`，其中 `l` 是某个长度为 `n` 的适当列表，并设 `clause` 是 `fun self idx -> (List.nth l idx)(List.map self (iota n))`。我们来推算：
 
@@ -175,7 +175,7 @@
         === map (fun idx -> List.nth l idx (map (fix clause) (iota n))) (iota n)
             {回想 (map (fix clause) (iota n)) 就是 fix_poly_temp l，即 fl}
         === map (fun idx -> List.nth l idx fl) (iota n)
-            {bη 扩展}
+            {β 扩展}
         === map (fun idx -> (fun li -> li fl) (List.nth l idx)) (iota n)
             {回想 map (f . g) l === map f (map g l)，以及
                      map (fun idx -> List.nth l idx) (iota (List.length l)) === l }
@@ -246,7 +246,7 @@
 
 总之：我们开发出了迄今为止最简单的相互不动点多变元组合子：`\l -> fix (\self -> map ($ self) l)`。
 
-当前版本：2002 年（Scheme 版本），2003 年（Haskell 版本），2013 年 8 月（简单的 OCaml 版本）。
+当前版本为 2002 年（Scheme 版本）、2003 年（Haskell 版本）、2013 年 8 月（简单的 OCaml 版本）。
 
 === 参考文献
 
@@ -259,7 +259,7 @@ Haskell 中 `fix_poly` 的若干例子
 Polyvariadic Y: a mutually least fixpoint combinator for several terms \
 2003 年 10 月 27 日发布在 Haskell Cafe 邮件列表上的消息。
 
-#link("https://okmij.org/ftp/meta-programming/genletrec/index.html#mutrec")[Generating Mutually Recursive Definitions] \
+#link("https://okmij.org/ftp/meta-programming/genletrec/index.html#mutrec")[Generating Mutually Recursive Definitions]（已收入本文集的《let (rec) 插入：生成（相互）递归的定义》） \
 这篇文章完整地阐述并解释了基于 GADT 的一般多变元不动点组合子。
 
 Mayer Goldberg: A Variadic Extension of Curry's Fixed-Point Combinator \
@@ -267,7 +267,7 @@ Higher-Order and Symbolic Computation, v18, N3-4, pp 371-388, 2005
 
 == 从多变元组合子到多变元模式
 
-上一节介绍了几个多变元不动点组合子，包括迄今为止最简单的那个。它们都是真正的 lambda 项，计算任意的、静态未知个数的函数（称为子句）的最小相互不动点。与此不同，文献中常见的不是多变元不动点组合子项，而是#emph[项模式]（用 C++ 的说法就是模板）：作为#emph[元项]（项的生成器），它们使用省略号 `...`，并以子句的个数为索引，而这个个数在实例化模式时必须已知。
+上一节介绍了几个多变元不动点组合子，包括迄今为止最简单的那个。它们都是真正的 lambda 项，对任意多个、个数静态未知的函数（称为子句）计算最小相互不动点。与此不同，文献中常见的不是多变元不动点组合子项，而是#emph[项模式]（用 C++ 的说法就是模板）：作为#emph[元项]（项的生成器），它们使用省略号 `...`，并以子句的个数为索引，而这个个数在实例化模式时必须已知。
 
 我们要表明：如果子句（要求不动点的函数）的个数已知，我们的多变元组合子就可以机械地特化——得到的结果与实例化项模式的结果类似，但处在有类型、严格的环境中。因此，多变元不动点组合子更为一般，对子句个数静态已知和未知的情形都适用。和前面一样，我们用 OCaml 来开发：严格性让人留意发散，类型让人留意错误。
 
@@ -278,7 +278,7 @@ Higher-Order and Symbolic Computation, v18, N3-4, pp 371-388, 2005
           = fun l -> fix (fun self l -> List.map (fun li x -> li (self l) x) l) l
 ```
 
-（外层的 η 扩展是为了避开单态限制。）这是一个真正的 OCaml 项，它接受一个由 `('a -> 'b) list -> ('a -> 'b)` 函数（子句）组成的列表，返回它们的相互不动点组成的列表。正如 OCaml 这样的严格语言所应当的，这个不动点组合子是应用序的：不动点必须是 `'a->'b` 函数值。子句（要求不动点的函数）的个数是任意的，静态未知。这里 `fix` 是普通的应用序不动点组合子：
+（外层的 η 扩展是为了避开单态限制。）这是一个真正的 OCaml 项，它接受一个由 `('a -> 'b) list -> ('a -> 'b)` 函数（子句）组成的列表，返回它们的相互不动点组成的列表。与 OCaml 这样的严格语言相称，这个不动点组合子是应用序的：不动点必须是 `'a->'b` 函数值。子句（要求不动点的函数）的个数是任意的，静态未知。这里 `fix` 是普通的应用序不动点组合子：
 
 ```ocaml
         let rec fix : (('a -> 'b) -> ('a -> 'b)) -> ('a -> 'b) = fun f x ->
@@ -359,7 +359,7 @@ Higher-Order and Symbolic Computation, v18, N3-4, pp 371-388, 2005
           three1 7
 ```
 
-我们已经可以止步了：`fix3` 没有列表，也没有映射。不过它还有元组，这让 `fix3` 用起来比必要的更不方便。有些元组很容易通过柯里化去掉：
+我们已经可以止步了：`fix3` 没有列表，也没有映射。不过它还有元组，它们让 `fix3` 用起来多了些不必要的麻烦。有些元组很容易通过柯里化去掉：
 
 ```ocaml
         let fix3 = fun l ->
@@ -582,7 +582,7 @@ John D. Ramsdell. The Alonzo Functional Programming Language. SIGPLAN Notices, 1
          return term
 ```
 
-和前面一样，`a_term` 非确定地挑选一个 lambda 项，用 De Bruijn 记法表示。函数 `check_equal :: MonadPlus m => Exp -> Exp -> m ()` 检查两个项是否 βη 相等（检查的是同余关系，而不是利用 Church–Rosser 定理）。两个项可能以不止一种方式相等；任何一种方式都够了。一旦相等得到确认，搜索组合子 `once` 就剪掉其余多余的搜索。
+和前面一样，`a_term` 非确定地挑选一个 lambda 项，用 de Bruijn 记法表示。函数 `check_equal :: MonadPlus m => Exp -> Exp -> m ()` 检查两个项是否 βη 相等（检查的是同余关系，而不是利用 Church–Rosser 定理）。两个项可能以不止一种方式相等；任何一种方式都够了。一旦相等得到确认，搜索组合子 `once` 就剪掉其余多余的搜索。
 
 === 参考文献
 
@@ -595,7 +595,7 @@ BRICS Report RS-05-1, University of Aarhus \
 
 == 自应用与递归：U 组合子
 
-熟悉的应用序不动点组合子适用于按值调用的语言，它相当冗长：
+我们熟悉的应用序不动点组合子适用于按值调用的语言，写出来却相当冗长：
 
 ```scheme
         (define (Y f)

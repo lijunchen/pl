@@ -10,16 +10,16 @@
 - 超出纯 Prolog：威力与危险
 - 逻辑程序设计中的异常
 - #link("https://okmij.org/ftp/kakuritu/logic-programming.html#vs-prolog")[重新思考 Prolog]（已收入本文集的《把 HANSEI 用作声明式逻辑程序设计语言》）
-- #link("https://okmij.org/ftp/Scheme/misc.html#sokuza-kanren")[尝尝逻辑程序设计的滋味]：把 Kanren 提炼到最简单的地步
+- #link("https://okmij.org/ftp/Scheme/misc.html#sokuza-kanren")[尝尝逻辑程序设计的滋味]（已收入本文集的《Scheme 小小奇趣》）：把 Kanren 提炼到最简单的地步
 - #link("https://okmij.org/ftp/kakuritu/logic-programming.html")[Hansei 中的逻辑程序设计]（已收入本文集的《把 HANSEI 用作声明式逻辑程序设计语言》）
 - 用纯 Prolog 写的 leanTAP 定理证明器
 - 用 Kanren 写的 leanTAP 定理证明器
-- #link("https://okmij.org/ftp/formalizations/inductive-definitions.html#enkitei-prolog")[ENKITEI：带归纳定义的自然演绎的交互式证明系统]
+- #link("https://okmij.org/ftp/formalizations/inductive-definitions.html#enkitei-prolog")[ENKITEI：带归纳定义的自然演绎的交互式证明系统]（已收入本文集的《逻辑框架与逻辑程序设计中的归纳证明》）
 - 纯 Prolog 中的 lambda 演算器与 α 转换
 - #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[带剪枝和 `bagofN` 的公平回溯单子]（已收入本文集的《Haskell 等语言中的单子》） \
   解“传教士与食人族”问题，用极小极大搜索和启发式方法下井字棋
 - #link("https://okmij.org/ftp/Algorithms.html#mr-s-p")[表示关于知识的知识]（已收入本文集的《算法与数据结构》）：“S 先生和 P 先生”谜题
-- #link("https://okmij.org/ftp/Prolog/Lines-of-Fire.html")[解 Ecco 博士的谜题“火力线”]
+- #link("https://okmij.org/ftp/Prolog/Lines-of-Fire.html")[解 Ecco 博士的谜题“火力线”]（已收入本文集的《“火力线”谜题的多种解》）
 - 骑士巡游
 - N 皇后问题
 
@@ -59,7 +59,7 @@ Pure, Declarative, and Constructive Arithmetic Relations (Declarative Pearl) \
 
 #link("https://okmij.org/ftp/Prolog/Arithm/DefinitionTree.hs")[`DefinitionTree.hs`]（14K） \
 定义树，一种用来对正规逻辑程序的求值进行推理的模型 \
-这个文件是一个用 Haskell 写的功能完备的 Prolog 解释器。它最突出的特点是没有生成名字的效应。求值策略再也不必操心新鲜名字的生成，因而更容易推理。
+这个文件是一个用 Haskell 写的功能完备的 Prolog 解释器。它最突出的特点是没有生成名字的效应。求值策略不必再操心新鲜名字的生成，因而更便于推理。
 
 == Soutei，一个基于逻辑的信任管理系统
 
@@ -67,7 +67,7 @@ Pure, Declarative, and Constructive Arithmetic Relations (Declarative Pearl) \
 
 我们描述 Soutei 在实际的发布—订阅式 Web 服务中的部署。这个服务的管理是分布式的，分区进行。我们特别强调一个常被忽略的方面：对创建资源以及创建相应的策略这两件事本身，也要授权。
 
-Soutei 把 Binder 从研究原型带到了现实世界。要支持大规模的、真正分布式的策略，须对 Binder 作出不小的改动，特别是加上模式限制和采用目标驱动的自顶向下求值。为了使我们的求值器更加健壮，我们描述了一种公平且终止的回溯算法。
+Soutei 把 Binder 从研究原型带到了现实世界。要支持大规模的、真正分布式的策略，须对 Binder 做不小的改动，特别是加上模式限制和采用目标驱动的自顶向下求值。为了使我们的求值器更加健壮，我们描述了一种公平且终止的回溯算法。
 
 与 Andrew Pimlott 的合作研究。
 
@@ -92,7 +92,7 @@ Soutei 2.1 版：Haskell 库和几个示例应用程序
 
 一阶 Horn 子句逻辑常被称为纯 Prolog。否定即失败、`copy_term/2`、截断（cut）和 `var/1` 是“非纯的”、逻辑之外的特性。每一种特性都能使逻辑程序更有表达力——也都可能使它#emph[不合逻辑]。非纯特性每用一次，都得说明理由，否则我们的程序算出来的可能是胡说八道。这里我们汇集了几种让人难以舍弃非纯特性的用法，也举些例子说明，写出不可靠的程序，竟能容易到让人难堪的地步。程序员得掂量一下，非纯特性多给的这份威力，是否值得为确保使用安全而多费那份心。
 
-截断 `!/0` 在逻辑程序中很常见。Lee Naish 曾论证说，少了截断或类似的承诺选择操作符，就写不出任何大型的实用逻辑程序。已有严格的证明表明，少了否定和剪枝，#emph[许多]简单的 Datalog 查询在多项式时间和空间内就回答不了。要用 ML 式的模式匹配写出确定性计算，截断或否定尤其有用。要往表里添一个元素，除非表里已经有它了——这件事用纯 Prolog 来写#emph[相当]困难。朴素的程序
+截断 `!/0` 在逻辑程序中很常见。Lee Naish 曾论证说，少了截断或类似的承诺选择操作符，就写不出任何大型的实用逻辑程序。已有严格的证明表明，少了否定和剪枝，#emph[许多]简单的 Datalog 查询在多项式时间和空间内就回答不了。要用 ML 式的模式匹配写出确定性计算，截断或否定尤其有用。要往表里添一个元素，除非表里已经有它了——这件事用纯 Prolog 来写#emph[非常]困难。朴素的程序
 
 ```prolog
 insert(X,L,L) :- member(X,L).
@@ -430,7 +430,7 @@ knight_tour(4,pos(0,1)).
  0:  15   0   1   2
 ```
 
-格子里的数目表示这一格在巡游中的次序。巡游从标着 0 的那一格开始，接着依次经过标着 1、2、3……15 的各格。
+格子里的数字表示这一格在巡游中的次序。巡游从标着 0 的那一格开始，接着依次经过标着 1、2、3……15 的各格。
 
 稍加改动，就可以让代码打印出从给定位置出发的所有闭巡游——不一定走遍棋盘。要有走遍棋盘的闭巡游，`N` 必须能被 3 整除，而且至少为 6。
 

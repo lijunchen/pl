@@ -8,9 +8,9 @@
 
 + #link("https://okmij.org/ftp/Computation/Subtyping/")[C++ 中子类化的问题与解决办法、谓词类和不用赋值的程序设计]（另有一组文档，已收入本文集的《子类型、子类化与 OOP 的麻烦》）
 + C++ 中真正的 lambda 抽象
-+ #link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象]（另文）
++ #link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象]（已收入本文集）
 + 把 C++ 编译器当作类型项重写引擎
-+ #link("https://okmij.org/ftp/cpp-digest/poly-list.html")[ANSI C 中不用强制类型转换的全称多态表]（另文）
++ #link("https://okmij.org/ftp/cpp-digest/poly-list.html")[ANSI C 中不用强制类型转换的全称多态表]（已收入本文集的《C 中真正的多态表》）
 + 软件开发能不能超越微软的风格？
 + 脆弱基类问题的一种解法
 + 以有限自动机的风格写程序
@@ -32,9 +32,9 @@
 
 以下是若干软件包的发布消息和介绍，详见各软件包相应的文档。
 
-+ #link("https://okmij.org/ftp/Communications.html#cpp.advio")[`c++advio`——可移植的二进制数据处理与压缩]
++ #link("https://okmij.org/ftp/Communications.html#cpp.advio")[`c++advio`——可移植的二进制数据处理与压缩]（已收入本文集的《通信》）
 + #link("https://okmij.org/ftp/Graphics.html#cpp.improc")[`grayimage_classlib`]（已收入本文集的《灰度图像处理》）
-+ #link("https://okmij.org/ftp/Communications.html#tcp-relay")[用有限自动机异步转发 TCP 分组（一个小例子）]
++ #link("https://okmij.org/ftp/Communications.html#tcp-relay")[用有限自动机异步转发 TCP 分组（一个小例子）]（已收入本文集的《通信》）
 + #link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[扩充了的 `LinAlg.shar` 中（惰性的）#strong[SVD] 许诺给你一个矩阵]（已收入本文集的《数值数学与科学计算》）
 
 == 软件开发能不能超越#emph[微软]的风格？
@@ -43,7 +43,7 @@
 
 === 摘要
 
-用 C++ 和 C 写出安全、快速而又#emph[漂亮]的代码。本文从一个不同寻常的角度，同时着眼于安全#strong[和]性能，讨论对汇集的顺序访问（相对于随机访问）、指针与引用、函数类、纳入、临时对象和临时类。
+用 C++ 和 C 写出安全、快速而又#emph[漂亮]的代码。本文从一个不同寻常的角度，同时着眼于安全#strong[和]性能，讨论对集合的顺序访问（相对于随机访问）、指针与引用、函数类、纳入、临时对象和临时类。
 
 本文介绍了几种高效而强有力（却鲜为人知）的模式，能使代码安全又整洁：精确瞄准目标的指针、嵌套函数、惰性对象、偷走对象的主体、自然迭代器。几个有好有坏的代码片段，显出了精心编写代码的好处。
 
@@ -113,10 +113,10 @@
 #link("https://okmij.org/ftp/NumMath.html#cpp.linalg")[Basic Linear Algebra and Optimization classlib]（已收入本文集的《数值数学与科学计算》） \
 上面那段代码就出自这个类库。要编译并运行这个例子，需要这个软件包（其实只要其中几个文件）。
 
-#link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions] \
+#link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]（已收入本文集的《C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象》） \
 ICFP'98 上的海报展示，还演示了用 C++ 做函数式程序设计的另外几个要素。
 
-#link("https://okmij.org/ftp/cpp-digest/Lambda-CPP-more.html")[Lambda abstractions in C++ vs. Scheme] \
+#link("https://okmij.org/ftp/cpp-digest/Lambda-CPP-more.html")[Lambda abstractions in C++ vs. Scheme]（已收入本文集的《C++ 与 Scheme 中的 lambda 抽象之比较》） \
 又举了四个例子，说明 C++ 中的 lambda 表达式、闭包和柯里化。
 
 == 把指针看作闭包
@@ -181,10 +181,10 @@ Speaking in Iostreams-ese 一文对这段代码有详细得多的介绍，所谈
 #link("https://okmij.org/ftp/Scheme/keyword-arguments.txt")[一篇说明这一手法的 USENET 文章]（纯文本文件） \
 试图相当一般地讨论关键字参数和默认参数，举了 Scheme、C++、Perl 和少许 Haskell 的例子。
 
-#link("https://okmij.org/ftp/Communications.html#cpp.advio")[Advanced i/o and Arithmetic Compression classlib] \
+#link("https://okmij.org/ftp/Communications.html#cpp.advio")[Advanced i/o and Arithmetic Compression classlib]（已收入本文集的《通信》） \
 除了输入输出和压缩代码之外，这个包还提供#emph[词汇表]，即带有动态“继承”路径的（多态或单态）字典。这些词汇表给出了运行时变量查找的一种实现。这个包的本领还不止于此：借助作用域和一般性各不相同的默认值，它能分层查找参数。
 
-#link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[Database as-a (OO)P language] \
+#link("https://okmij.org/ftp/Scheme/misc.html#keyword-args")[Database as-a (OO)P language]（已收入本文集的《Scheme 小小奇趣》） \
 把变量查找看成在函数环境上做数据库查询的一个实例。
 
 === 其他存档
@@ -198,7 +198,7 @@ Implementing keyword and default arguments, function's resource database，发�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/cpp-digest/CPP-GUI-mismatch.html")[论文和报告] \
+#link("https://okmij.org/ftp/cpp-digest/CPP-GUI-mismatch.html")[论文和报告]（已收入本文集的《为什么 C++ 不太适合 GUI 程序设计》） \
 MacHack'95，The Tenth Annual Technical Conference for Leading Edge Developers，密歇根州 Southfield，1995 年 6 月 22–24 日。
 
 MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI，1995，第 68–70 页。
@@ -223,7 +223,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 #link("https://okmij.org/ftp/Computation/type-arithmetics.html")[Type Arithmetics: Computation based on the theory of types]（已收入本文集的《类型算术》） \
 文章本身。
 
-#link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]
+#link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]（已收入本文集的《C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象》）
 
 == 拿 C 预处理器玩点 Scheme 的花样：#strong[可计算的] `#include`
 
@@ -339,7 +339,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 日期：1995 年 12 月 8 日（星期五）09:44:19 CST \
 新闻组：rec.games.programmer、comp.lang.c++、comp.sys.mac.programmer.games
 
-介绍上一个飞行版本的旧文（1994 年 7 月 20 日）#link("https://okmij.org/ftp/cpp-digest/flight_thru_clouds.txt")[Simple virtual reality thing - flight thru clouds (w/ C++ source)] 今天仍值得一看。
+介绍上一个飞行版本的旧文（1994 年 7 月 20 日）#link("https://okmij.org/ftp/cpp-digest/flight_thru_clouds.txt")[Simple virtual reality thing - flight thru clouds (w/ C++ source)] 至今仍有参考价值。
 
 == #link("https://okmij.org/ftp/cpp-digest/toy_OS.txt")[C++ #strong[的确]适合写操作系统内核。这里有个例子。]
 

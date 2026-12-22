@@ -10,15 +10,15 @@
 
 1985 年，Corrado Böhm 和 Alessandro Berarducci 发表了在多态 lambda 演算（System F）中对严格正的代数数据类型的编码。他们展示了如何把数据类型上的操作——构造，尤其是模式匹配——#emph[系统地]、自动地翻译到只有应用和抽象的语言中。他们证明了这一编码是一一的、满的：它编码了所有严格正的代数数据类型，而且没有多余的垃圾。例如，类型为 `forall a. ((a->a)->a->a)` 的所有闭正规项的集合，恰好就是编码后的自然数的集合。多态类型成了“一套描述数据结构的记号系统”。不仅如此，编码与数据类型上的操作可交换：它是一个同构。用现代的话说，他们展示了如何以一组 System F 项为载体集，构造严格正函子的初始代数。
 
-Böhm–Berarducci 编码常常与 Church 编码相混淆。首先，Church 编码是在#emph[无类型的] lambda 演算中表示数据类型，它并不严密。没有类型，就无法把编码某个数据类型的 lambda 项，同不表示该数据类型任何值的项区分开来。两种方法的主要区别很微妙。一言以蔽之，Church 编码只描述引入，而 Böhm 和 Berarducci 还定义了对编码数据类型的消去，即模式匹配。例如，表 `[1,2]` 在两种编码中都表示为项 `\f x -> f 1 (f 2 x)`。写出函数 `head` 很容易，把它应用于上面的 lambda 项就返回 `1`。定义 `tail` 就难得多了：把它应用于上面的项，应当返回 `\f x -> f 2 x`，即 `[2]` 的编码。读者不妨停下来试着写写这个函数。答案是 Church 数前驱的推广，看起来很取巧，不清楚该如何推广到其他数据结构的编码上，又如何使之自动化。Böhm 和 Berarducci 第一个展示了“诀窍”，即在任何代数数据类型的编码上编写模式匹配函数的#emph[系统]方法。
+Böhm–Berarducci 编码常常与 Church 编码相混淆。首先，Church 编码是在#emph[无类型的] lambda 演算中表示数据类型，它并不严密。没有类型，就无法把编码某个数据类型的 lambda 项，同不表示该数据类型任何值的项区分开来。两种方法的主要区别很微妙。一言以蔽之，Church 编码只描述引入，而 Böhm 和 Berarducci 还定义了对编码数据类型的消去，即模式匹配。例如，表 `[1,2]` 在两种编码中都表示为项 `\f x -> f 1 (f 2 x)`。写出函数 `head` 很容易，把它应用于上面的 lambda 项就返回 `1`。定义 `tail` 就难得多了：把它应用于上面的项，应当返回 `\f x -> f 2 x`，即 `[2]` 的编码。读者不妨停下来试着写写这个函数。答案是 Church 数前驱的推广，看起来是特设的：不清楚该如何把它推广到其他数据结构的编码上，又如何使之自动化。Böhm 和 Berarducci 第一个展示了“诀窍”，即在任何代数数据类型的编码上编写模式匹配函数的#emph[系统]方法。
 
 Böhm 和 Berarducci 的论文有许多深刻的洞见。可惜它的表述过于一般，使论文极难读懂。它有一种禅意：除非你已经知道它的结论，否则就读不懂它。我之所以理解了其中模式匹配的表示，是因为我独立地重新发现了这个“诀窍”，并专门在论文里找它。本文试图在一个简单的例子上解释并演示这篇论文的主要思想。
 
-回顾一下，Böhm–Berarducci 编码把代数数据类型及其上的操作翻译到 System F 中，而 System F 只有抽象、应用和基本类型常量。这一编码只适用于现在所谓“严格正的”数据类型：构造子的定义域中没有函数（见他们论文中的注 1.1 (d)）。例如，这一编码不适用于高阶抽象语法。编码把递归的（确切地说是归纳的）数据类型表示为 System F 项，其类型不是递归的，但是高秩的。非正式地说，编码把类型层的原始递归换成了项层的原始递归加上至多二阶的高秩类型。这一编码可以在 OCaml 或 Haskell 中实现，两者都支持高秩类型。我们将会看到，由于反复的重新编码，这一编码有一个固有的严重性能问题。
+回顾一下，Böhm–Berarducci 编码把代数数据类型及其上的操作翻译到 System F 中，而 System F 只有抽象、应用和基本类型常量。这一编码只适用于现在所谓“严格正的”数据类型：构造子的定义域中没有函数（见他们论文中的注 1.1 (d)）。例如，这一编码不适用于高阶抽象语法。编码把递归的（确切地说是归纳的）数据类型表示为 System F 项，其类型不是递归的，但是高秩的。非正式地说，编码把类型层的原始递归换成了项层的原始递归加上秩至多为 2 的高秩类型。这一编码可以在 OCaml 或 Haskell 中实现，两者都支持高秩类型。我们将会看到，由于反复的重新编码，这一编码有一个固有的严重性能问题。
 
 === 版本
 
-当前版本为 2012 年 4 月
+当前版本为 2012 年 4 月。
 
 === 参考文献
 
@@ -67,7 +67,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
           onadd (fold_Exp onlit onneg onadd e1) (fold_Exp onlit onneg onadd e2)
 ```
 
-为了让 `fold_Exp` 用起来更方便，有理由把它的参数（说明如何处理数据类型的 `Lit`、`Neg` 和 `Add` 结点）归拢到一个记录中：
+为了让 `fold_Exp` 用起来更方便，有理由把它的参数（说明如何处理数据类型的 `Lit`、`Neg` 和 `Add` 节点）归拢到一个记录中：
 
 ```haskell
         data ExpOps a = ExpOps{ olit :: Int -> a,
@@ -119,7 +119,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 === 版本
 
-当前版本为 2012 年 4 月
+当前版本为 2012 年 4 月。
 
 === 参考文献
 
@@ -138,7 +138,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
                                 oadd :: a -> a -> a }
 ```
 
-也就是说，`oadd` 是一个二元运算（作用于载体集的元素，即类型 `a` 的居民），`oneg` 是一元的，而 `olit` 是一族（以整数为索引的）常量。上一节我们已经见过这个记录，当时它只是为了方便而把 `fold_Exp` 的参数归拢起来。
+也就是说，`oadd` 是一个二元运算（作用于载体集的元素，即类型 `a` 的居留项），`oneg` 是一元的，而 `olit` 是一族（以整数为索引的）常量。上一节我们已经见过这个记录，当时它只是为了方便而把 `fold_Exp` 的参数归拢起来。
 
 `Exp` 的 Böhm–Berarducci 编码实质上就是：
 
@@ -236,7 +236,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 === 版本
 
-当前版本为 2020 年 7 月
+当前版本为 2020 年 7 月。
 
 === 参考文献
 
@@ -286,7 +286,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
          ExpD{unED :: forall w. (Int -> w) -> (ExpBB -> w) -> (ExpBB -> ExpBB -> w) -> w}
 ```
 
-可以把 `ExpD` 称为 `Exp` 的伴随的、用于拆解的编码，它与 `unroll` 的关系，正如 `ExpBB` 与 `fold_Exp` 的关系。与 `ExpBB` 一样，`ExpD` 的值可以归纳地构造，构造子如下：
+可以把 `ExpD` 称为 `Exp` 的配套拆解编码，它与 `unroll` 的关系，正如 `ExpBB` 与 `fold_Exp` 的关系。与 `ExpBB` 一样，`ExpD` 的值可以归纳地构造，构造子如下：
 
 ```haskell
         dlit :: Int -> ExpD
@@ -302,7 +302,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 这些构造子的代码看起来与 `ExpBB` 的构造子 `lit`、`neg` 和 `add` 的代码相似得容易让人上当——但请仔细看！
 
-既然 `ExpD` 的值可以归纳地构造，`ExpBB` 就能做到这一点：`ExpBB` 体现了我们这个数据类型的结构递归，即归纳原理。因此：
+既然 `ExpD` 的值可以归纳地构造，`ExpBB` 就能构造它们：`ExpBB` 体现了我们这个数据类型的结构递归，即归纳原理。因此：
 
 ```haskell
         decon :: ExpBB -> ExpD
@@ -347,7 +347,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 === 版本
 
-当前版本为 2020 年 7 月
+当前版本为 2020 年 7 月。
 
 === 参考文献
 
@@ -433,7 +433,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 === 版本
 
-当前版本为 2012 年 4 月
+当前版本为 2012 年 4 月。
 
 === 参考文献
 
@@ -446,7 +446,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 == Tagless-final 表示与 Böhm–Berarducci 表示，以及对 tagless-final 项的模式匹配
 
-`Exp` 数据类型这个例子是 tagless-final 编码讲义中的入门例子。讲义在介绍了数据类型 `Exp` 及其上的操作（与“基准：操作代数数据类型”一节类似）之后，引入了它的 tagless-final 表示，即下面的类型类
+`Exp` 数据类型这个例子是 tagless-final 编码讲义中的入门例子。讲义在介绍了数据类型 `Exp` 及其上的操作（与前面“基准：操作代数数据类型”一节类似）之后，引入了它的 tagless-final 表示，即下面的类型类
 
 ```haskell
         class ExpSYM repr where
@@ -489,7 +489,7 @@ tagless-final 项上的操作就是 DSL 的解释器——也就是 `ExpSYM` 的
 
 由此可见，对于普通的代数数据类型，tagless-final 表示是 Böhm–Berarducci 编码的一种形式——它借助 Haskell 的类型类、OCaml 的模块或 Scala 的 implicits 之类的语言设施，把 Böhm–Berarducci 编码中无处不在的对构造子的抽象（如 `\onlit onneg onadd ...`）归拢并隐藏起来。这种归拢和隐藏不仅使编码后的项更易于书写和阅读，还有助于使编码可扩展（因为 Haskell 的类型类字典，就像 ML 的模块和 Scala 的 trait 一样，是可扩展的）。Tagless-final 编码还适用于非正的数据类型和高阶抽象语法。
 
-从一开始，对 tagless-final 风格的讲解就引出了如何对其项做模式匹配的问题。教程和讲义展示了各种因事制宜的技术。Böhm–Berarducci 的方法则引入了对 tagless-final 项做模式匹配和解构的一般方法，下面就来演示。
+从一开始，对 tagless-final 风格的讲解就引出了如何对其项做模式匹配的问题。教程和讲义展示了各种特设的技术。Böhm–Berarducci 的方法则引入了对 tagless-final 项做模式匹配和解构的一般方法，下面就来演示。
 
 前面已经提到，`Exp` 数据类型的 tagless-final 表示是类型为 `forall repr. ExpSYM repr => repr` 的 Haskell 项。由于 Haskell（GHC）不（太）支持非直谓多态，引入下面的包装会有帮助
 
@@ -506,9 +506,9 @@ tagless-final 项上的操作就是 DSL 的解释器——也就是 `ExpSYM` 的
           add (ExpBB1 e1) (ExpBB1 e2) = ExpBB1 $ add e1 e2
 ```
 
-Haskell（以及其他语言）所提供的类 Hindley–Milner 的多态，通常已足以卓有成效地运用 tagless-final 方法。因此，很少需要引入 `ExpBB1` 这样的代数。不过，Böhm–Berarducci 的方法关键地依赖于一等多态。
+Haskell（以及其他语言）所提供的类 Hindley–Milner 的多态，通常已足以卓有成效地运用 tagless-final 方法。因此，很少需要引入 `ExpBB1` 这样的代数。不过，Böhm–Berarducci 的方法离不开一等多态。
 
-Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过，如“拆解 fold”一节所述，用代数签名的函子表示更为方便：
+Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过，如前面“拆解 fold”一节所述，用代数签名的函子表示更为方便：
 
 ```haskell
         data ExpF a = FLit Int
@@ -534,7 +534,7 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
           add e1 e2 = FAdd (roll e1) (roll e2)
 ```
 
-这样就行了。现在我们可以对 tagless-final 项做模式匹配，就好像它们是普通的代数数据类型一样。下面是 `view` 操作（与“基准：操作代数数据类型”一节中的 `view` 比较）：
+这样就行了。现在我们可以对 tagless-final 项做模式匹配，就好像它们是普通的代数数据类型一样。下面是 `view` 操作（可与前面“基准：操作代数数据类型”一节中的 `view` 比较）：
 
 ```haskell
         viewBBd:: ExpF ExpBB1 -> String
@@ -566,11 +566,11 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
 
 它看上去与 `Exp` 数据类型上原来的 `push_neg` 非常相像，连按子句定义的形式都一样。
 
-不过应当记住，Böhm–Berarducci 的解构有固有的低效。因此在实践中，人们通常更愿意用 tagless-final 讲义中讲解的那些因事制宜的方法，以及 normalization-by-evaluation。
+不过应当记住，Böhm–Berarducci 的解构有固有的低效。因此在实践中，人们通常更愿意用 tagless-final 讲义中讲解的那些特设的方法，以及 normalization-by-evaluation。
 
 === 参考文献
 
-#link("https://okmij.org/ftp/tagless-final/course/index.html")[Typed Tagless-Final Interpretations: Introductory Course]
+#link("https://okmij.org/ftp/tagless-final/course/index.html")[Typed Tagless-Final Interpretations: Introductory Course]（已收入本文集的《有类型的 tagless-final 解释：入门课》）
 
 #link("https://okmij.org/ftp/tagless-final/Algebra.html")[Introduction to Algebras for Computer Scientists]（已收入本文集的《代数》），把 tagless-final 表示作为代数来介绍
 
@@ -608,7 +608,7 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
 
 === 版本
 
-当前版本为 1.2，2005 年 7 月 4 日
+当前版本为 1.2，2005 年 7 月 4 日。
 
 === 参考文献
 

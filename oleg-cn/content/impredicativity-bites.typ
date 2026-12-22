@@ -4,9 +4,9 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/impredicativity-bites.html")[Impredicativity + injectivity + type case analysis = inconsistency (Russell paradox)]，作者最后更新于 2012 年 11 月 5 日。]
 
-本页总结了关于一种不一致性的讨论：非直谓性、对类型的分情形分析，以及类型构造子的某种单射性，三者结合就会导致不一致。System F 和 System F#sub[ω] 允许非直谓多态，却仍是强正规化的。加上类型分情形分析和类型构造子的某种单射性，连弱正规化性也保不住了。不借助任何值层或类型层的递归，我们写出一个不可正规化的项，它通过编码 Russell 悖论来见证自身的不存在。
+本页总结了关于一种不一致性的讨论：非直谓性、对类型的分情形分析，以及类型构造子的某种单射性，三者结合就会导致不一致。System F 和 System F#sub[ω] 允许非直谓多态，却仍是强正规化的。加上类型分情形分析和类型构造子的某种单射性，连弱正规化性也保不住了。不借助任何值层或类型层的递归，我们编码 Russell 悖论，写出一个不可正规化的项，它见证了自身的不存在。
 
-讨论是由 Matthieu Sozeau 于 2010 年 1 月 27 日在 Haskell Cafe 上发起的，他描述了在用 GADT 和 Rank2Types 把最近发现的一个 Coq 悖论编码到 Haskell 中时，类型检查器出现的发散。后续的讨论提炼出了问题的实质，结果发现它与 Coq 和 Agda 上的那个问题不同。本页在 2010 年 1 月 30 日所发消息的基础上扩充而成，讲解系统地推导荒谬项的技术，并在三个类型分情形分析的例子上演示它，分别用 GADT 和类型族。感谢 Dan Doel、Daniel Fischer 和 Martin Sulzmann 在 2010 年 1 月的讨论中提出的意见。非常感谢 Stephanie Weirich 后来的讨论，特别是她对 System FC 中单射性的讲解。
+讨论由 Matthieu Sozeau 于 2010 年 1 月 27 日在 Haskell Cafe 上发起：他用 GADT 和 Rank2Types 把最近发现的一个 Coq 悖论编码到 Haskell 中，遇到了类型检查器发散的情况。后续的讨论提炼出了问题的实质，结果发现它与 Coq 和 Agda 上的那个问题不同。本页在 2010 年 1 月 30 日所发消息的基础上扩充而成，讲解系统地推导荒谬项的技术，并在三个类型分情形分析的例子上演示，分别用到 GADT 和类型族。感谢 Dan Doel、Daniel Fischer 和 Martin Sulzmann 在 2010 年 1 月的讨论中提出的意见。非常感谢 Stephanie Weirich 后来的讨论，特别是她对 System FC 中单射性的讲解。
 
 == 背景
 
@@ -20,7 +20,7 @@
          prd x = [x]
 ```
 
-类型 `P` 是多态的；被量化的变量 `a`（隐含地）取值于非多态的类型（单态类型），因而不能用 `P` 来实例化。正因如此，我们不能把 `prd` 应用于其自身。下面这里表面上的自应用
+类型 `P` 是多态的；被量化的变量 `a`（隐含地）取值于非多态的类型（单态类型），因而不能用 `P` 来实例化。正因如此，我们不能把 `prd` 应用于其自身。下面表面上的自应用
 
 ```haskell
          tprd1 = case prd prd of [f] -> f True
@@ -105,7 +105,7 @@ The Stanford Encyclopedia of Philosophy (Spring 2010 Edition), Edward N. Zalta (
          data R c = MkR (c -> False)
 ```
 
-我们希望用 `R` 实例化类型变量 `c`，以重新得到想要的递归类型。非直谓性——用包含 `R c` 本身在内的所有类型的类来定义类型类 `R c`——在这里至关重要。然而我们不能用 `R` 实例化 `c`，因为两者的 kind 不同：`c` 的 kind 是 `*`，而 `R` 是类型构造子，kind 为 `*->*`。一个天真的变通办法
+我们希望用 `R` 实例化类型变量 `c`，以重新得到想要的递归类型。非直谓性在这里至关重要：`R c` 这一类类型是用全体类型（其中就包括 `R c` 本身）来定义的。然而我们不能用 `R` 实例化 `c`，因为两者的 kind 不同：`c` 的 kind 是 `*`，而 `R` 是类型构造子，kind 为 `*->*`。一个天真的变通办法
 
 ```haskell
          data R c = MkR (c () -> False)
@@ -127,7 +127,7 @@ GADT 前来解围，提供了所需的“相移”。用原始的 GADT 记法写
 
 用 `R` 实例化 `c`，并注意到当 `c'` 为 `R ()` 时 `R (R ())` 与 `R c'` 重合，就得到了想要的恶性循环。
 
-在 `cond_false` 的定义中，参数 `x` 必须具有类型 `R (c ())`，因为它是由数据构造子 `MkR` 构造的。另一方面，`cond_false` 的类型签名赋予 `x` 的类型是 `R (R ())`。我们得到等式 `R (R ()) ~ R (c ())`，由 `R` 的单射性化简为 `R () ~ c ()`。要再往前走，需要 System FC 中称为 `Fst` 的性质：由 `a x ~ b y` 可推出 `a ~ b`，这就给出了想要的实例化 `R ~ c`。性质 `Fst` 在 GHC 7.4 中被去掉了，但据说正在恢复的路上。到那时这个例子就又能工作了。GHC 7.4 给出的错误信息相当有说明力，印证了我们的分析：
+在 `cond_false` 的定义中，参数 `x` 必须具有类型 `R (c ())`，因为它是由数据构造子 `MkR` 构造的。另一方面，`cond_false` 的类型签名赋予 `x` 的类型是 `R (R ())`。我们得到等式 `R (R ()) ~ R (c ())`，由 `R` 的单射性化简为 `R () ~ c ()`。要再往前走，需要 System FC 中称为 `Fst` 的性质：由 `a x ~ b y` 可推出 `a ~ b`，这就给出了想要的实例化 `R ~ c`。性质 `Fst` 在 GHC 7.4 中被去掉了，但据说正在恢复的路上。到那时这个例子就又能工作了。GHC 7.4 给出的错误信息很能说明问题，印证了我们的分析：
 
 ```
          Could not deduce (c ~ R)
@@ -160,7 +160,7 @@ GADT 前来解围，提供了所需的“相移”。用原始的 GADT 记法写
          absurd = cond_false (MkR cond_false)
 ```
 
-在定义 `cond_false` 中，参数 `x` 必须具有类型 `R (J c)`，因为它由 `MkR` 构造。签名 `R (J R)` 的赋予给出等式 `R (J c) ~ R (J R)`，两次应用单射性之后就得到想要的 `c ~ R`。Stephanie Weirich 指出，GHC 化简器输出的 `cond_false` 的 System FC 项中，确实出现了两次由单射性导出的强制转换（称为 `Nth`）的应用。
+在定义 `cond_false` 中，参数 `x` 必须具有类型 `R (J c)`，因为它由 `MkR` 构造。签名赋予 `x` 类型 `R (J R)`，由此得到等式 `R (J c) ~ R (J R)`，两次应用单射性之后就得到想要的 `c ~ R`。Stephanie Weirich 指出，GHC 化简器输出的 `cond_false` 的 System FC 项中，确实出现了两次由单射性导出的强制转换（称为 `Nth`）的应用。
 
 借助“由假推出一切”（Ex Falso Quodlibet），这个例子还可以变得更加荒谬：
 
@@ -179,7 +179,7 @@ GADT 前来解围，提供了所需的“相移”。用原始的 GADT 记法写
          absurd = cond_false (MkR cond_false)
 ```
 
-真的，每个类型都有居民，而 `absurd` 就是证据。
+确实，每个类型都有居留项，`absurd` 就是证据。
 
 == 用数据族推导 `absurd`
 
@@ -229,4 +229,4 @@ GADT 前来解围，提供了所需的“相移”。用原始的 GADT 记法写
          f :: Interpret a -> False
 ```
 
-数据类型类 `R c` 的定义是非直谓的，因为 `c` 取值于所有类型，可以用 `R` 类本身的成员来实例化。`cond_false` 的类型签名和项 `MkR cond_false` 就做了这样的实例化。`cond_false` 的签名赋予 `x` 类型 `R (J R)`，给出等式 `R a ~ R (J R)`。类型构造子 `R` 的单射性把这个等式变为 `a ~ J R`。在 `f` 的类型中用 `J R` 代换 `a`，得到 `Interpret (J R)`，它与类型族实例相匹配，因而改进为 `R (J R)`。这一改进必须拆开类型 `J R`，提取其组成部分。改进之后，`f` 的参数类型与 `x` 的类型相符，`cond_false` 的类型检查就成功了。在 `absurd` 中，`cond_false` 的参数类型要求 `MkR cond_false` 具有类型 `R (J R)`，由单射性得出 `c` 实例化为 `J R`。应用类型族实例之后，类型检查器断定 `MkR cond_false` 和 `absurd` 都是类型正确的。
+`R c` 这一类数据类型的定义是非直谓的，因为 `c` 取值于所有类型，可以用这一类中的成员来实例化。`cond_false` 的类型签名和项 `MkR cond_false` 就做了这样的实例化。`cond_false` 的签名赋予 `x` 类型 `R (J R)`，给出等式 `R a ~ R (J R)`。类型构造子 `R` 的单射性把这个等式变为 `a ~ J R`。在 `f` 的类型中用 `J R` 代换 `a`，得到 `Interpret (J R)`，它与类型族实例相匹配，因而改进为 `R (J R)`。这一改进必须拆开类型 `J R`，提取其组成部分。改进之后，`f` 的参数类型与 `x` 的类型相符，`cond_false` 的类型检查就成功了。在 `absurd` 中，`cond_false` 的参数类型要求 `MkR cond_false` 具有类型 `R (J R)`，由单射性得出 `c` 实例化为 `J R`。应用类型族实例之后，类型检查器断定 `MkR cond_false` 和 `absurd` 都是类型正确的。
