@@ -300,7 +300,7 @@ equational theory	等式理论
 equi-recursive	等价递归	
 equirecursive kinds		保留英文
 equirecursive type	等价递归类型	
-equivalence modulo handlers	模处理器等价	
+equivalence modulo handlers	模 handler 等价	
 equivalence relation	等价关系	
 erasure	擦除	
 error propagation		保留英文
@@ -768,6 +768,7 @@ program equivalence	程序等价
 progress	进展性	
 progress theorem	进展性定理	
 promotion		保留英文
+proof assistant	证明辅助工具	
 proof theory	证明论	
 proof-carrying code	携带证明的代码	
 proper list	真表	
@@ -1132,6 +1133,7 @@ wildcard binding	通配绑定
 witness	见证	
 word algebra / ground-term algebra	字代数 / 基项代数	
 worklist	工作表	
+XML parser	XML 解析器	XML 语境下的通行译法
 Y combinator	Y 组合子	
 Z combinator	Z 组合子	
 zero version	零版本	
