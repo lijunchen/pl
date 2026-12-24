@@ -77,7 +77,7 @@
 
 要是请人举出几种计算模型，常听到的答案会是图灵机、lambda 演算，兴许还有寄存器机。听到 Post 系统或马尔可夫算法的机会就小得多了。这很可惜。在逻辑和理论计算机科学中大家再熟悉不过的推理规则，就是 Post 系统的一种表现形式。模板引擎、EBNF 规则、XSLT，乃至宏，也都是。仔细看看这些系统，看看关于它们的表达力的那些颇为出人意料的结果，也许会有所启发。毕竟，Chomsky 就从中得了启发；他的上下文无关文法和其他生成文法都受了 Post 系统的影响。计算模型也不光有理论上的趣味。马尔可夫算法催生了一门实实在在的程序设计语言 Refal，早在模式匹配成为寻常事以前，它就以模式匹配为基础了。窥孔优化器也是马尔可夫算法。
 
-Post 系统（不妨想想生成文法）靠反复代换——把子串换成别的串——来变换串；代换还可以依赖于上下文。代换用有限的一列规则（文法的产生式）表示。应用规则的次序并无规定。马尔可夫正规算法，顾名思义，是基于规则的代换系统的一种受限的“正规”形式。代换按严格规定的次序进行，且不理会周围的上下文。整个串变换过程是确定的，一套简单的机构——一台“机器”——就能完成。马尔可夫正规算法无愧于“算法”之名。（这里有个在英文里看不出来的文字游戏：“算法”在俄文里是“алгоритм”。马尔可夫把他的系统叫作“алгорифм”。）
+Post 系统（不妨想想生成文法）变换串的办法，是反复代换，把子串换成别的串；代换还可以依赖于上下文。代换用有限的一列规则（文法的产生式）表示。应用规则的次序并无规定。马尔可夫正规算法，顾名思义，是基于规则的代换系统的一种受限的“正规”形式。代换按严格规定的次序进行，且不理会周围的上下文。整个串变换过程是确定的，一套简单的机构——一台“机器”——就能完成。马尔可夫正规算法无愧于“算法”之名。（这里有个在英文里看不出来的文字游戏：“算法”在俄文里是“алгоритм”。马尔可夫把他的系统叫作“алгорифм”。）
 
 所以，马尔可夫正规算法就是一台机器，按有次序的一列改写规则反复改写给定的输入串。每条规则是一对串：原串 `src` 和替换串 `rplc`，两者都可以是空串。有些规则可以标成终止规则。机器的工作循环如下：在这一列规则中找出#emph[第一条]适用的规则，即其 `src` 作为子串出现在输入串里的规则。把#emph[最左边]那一次出现的 `src` 换成这条规则的 `rplc`。若是终止规则，就停机。否则，以刚改写好的串为输入，从头开始下一轮。若一条规则也用不上，就停机。
 
@@ -209,7 +209,7 @@ Konrad Zuse 的 Z3 远远走在了时代前面。和 ENIAC 不同，它由软件
 Raul Rojas: Simulating Konrad Zuse's Computers \
 Dr. Dobbs J., September 2000, pp. 64-69
 
-#link("https://okmij.org/ftp/Computation/Zuse-accolades.txt")[`Zuse-accolades.txt`]（6K） \
+#link("https://okmij.org/ftp/Computation/Zuse-accolades.txt")[`Zuse-accolades.txt`]（已收入本文集的《Konrad Zuse 理应得到更多的赞誉》）（6K） \
 就上述文章给编辑的信。刊登于 Dr. Dobbs J., December 2000, p. 10
 
 Zuse and Intel: A letter from reader Ben Laurie \
@@ -262,7 +262,7 @@ Henry Baker 说过，“不用副作用，就不可能建立无穷树——也�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/functional-selfref.txt")[`functional-selfref.txt`]（3K） \
+#link("https://okmij.org/ftp/Computation/functional-selfref.txt")[`functional-selfref.txt`]（已收入本文集的《自引用的值，以及严格语言与非严格语言的表达力》）（3K） \
 USENET 文章 #emph[Self-referential values and expressiveness of strict vs. non-strict languages] \
 于 2000 年 2 月 14 日（星期一）20:14:49 GMT 发表在新闻组 comp.lang.scheme 和 comp.lang.functional 上。
 
@@ -277,7 +277,7 @@ Henry G. Baker: #emph[Equal Rights for Functional Objects or, The More Things Ch
 
 == 把 Makefile 看作函数式语言程序
 
-虽然看上去像是闲来无事的遐想，下面这种 Makefile 的用法（或说滥用）却是由一个实际问题引出来的，也确实派上了用场。一个项目要在许多平台上运行许多测试用例，Makefile 的规则数于是急剧膨胀。每个测试目标有自己的一组源代码文件，用来构建该目标。每个（Scheme）平台又各有一套办法，把源代码文件组装成一个项目；在某个平台上构建时，有些源代码文件可能还得略去。原来 GNU `make` 是个函数式程序设计系统，凭这一点，我们把规则数从`目标数`乘以`平台数`，减到了仅仅是`目标数`#emph[加上]`平台数`。
+虽然看上去像是闲来无事的遐想，下面这种 Makefile 的用法（或说滥用）却是由一个实际问题引出来的，也确实派上了用场。一个项目要在许多平台上运行许多测试用例，Makefile 的规则数于是急剧膨胀。每个测试目标有自己的一组源代码文件，用来构建该目标。每个（Scheme）平台又各有一套办法，把源代码文件组装成一个项目；在某个平台上构建时，有些源代码文件可能还得略去。原来 GNU `make` 是个函数式程序设计系统，凭这一点，我们把规则数从 `目标数` 乘以 `平台数`，减到了仅仅是 `目标数` #emph[加上] `平台数`。
 
 GNU `make` 的语言的确是函数式的，组合子（`map` 和 `filter`）、应用、匿名抽象一应俱全。没错，GNU `make` 支持 lambda 抽象。下面是那个 Makefile 中的一例，是在 SCM Scheme 系统上构建测试目标的一条规则。源代码文件的表和目标（测试主文件）的名字作为两个实参传给这条规则：
 
@@ -309,7 +309,7 @@ $(call make-scmi,util.scm catch-error.scm,vmyenv)
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/Make-functional.txt")[`Make-functional.txt`]（3K） \
+#link("https://okmij.org/ftp/Computation/Make-functional.txt")[`Make-functional.txt`]（已收入本文集的《把 Makefile 看作函数式程序》）（3K） \
 这封邮件交代了用函数式 Makefile 使回归测试自动化的动机，还举了几个例子。于 2002 年 11 月 18 日（星期一）12:48:41 -0800 发表在 SSAX-SXML 邮件列表上。
 
 #link("https://okmij.org/ftp/Scheme/tests/Makefile")[`Makefile`]（7K） \
@@ -329,7 +329,7 @@ $(call make-scmi,util.scm catch-error.scm,vmyenv)
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/axiom-of-choice.txt")[`axiom-of-choice.txt`]（5K） \
+#link("https://okmij.org/ftp/Computation/axiom-of-choice.txt")[`axiom-of-choice.txt`]（已收入本文集的《选择公理：集合的黑箱 API》）（5K） \
 上述短文
 
 Neelakantan Krishnaswami: #emph[Re: FP-style map over set] \
@@ -345,7 +345,7 @@ Neelakantan Krishnaswami: #emph[Re: FP-style map over set] \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/sendmail-as-turing-machine.txt")[`sendmail-as-turing-machine.txt`]（11K） \
+#link("https://okmij.org/ftp/Computation/sendmail-as-turing-machine.txt")[`sendmail-as-turing-machine.txt`]（已收入本文集的《把 sendmail 当作图灵机》）（11K） \
 文章 #emph[Sendmail as a Turing machine]，于 2000 年 9 月 10 日（星期日）22:26:33 GMT 发表在新闻组 comp.lang.functional 和 comp.mail.sendmail 上。
 
 #link("https://okmij.org/ftp/Computation/sendmail.cf")[`sendmail.cf`]（37K） \

@@ -15,12 +15,12 @@
 - 带关键字参数（带标号的参数）的宏
 - 宏展开时的环境和用作标识符的 S 表达式
 - 怎样用 syntax-rules 写出看似不卫生、引用不透明的宏
-- 怎样对 `set!` 做 `map`
-- 用 syntax-rules 做 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具
+- 怎样对 `set!` 作 `map`
+- 用 syntax-rules 作 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具
 - 把 `quote` 写成宏
 - 把运行时宏当作模式匹配库
 - 参数化的语法：运行时没有解释开销的解释器
-- 把 `setf`——一个多态的、通用的赋值器——写成一个简单的 Scheme 宏
+- 把多态的、通用的赋值器 `setf` 写成一个简单的 Scheme 宏
 - syntax-rule 层面的 `??!lambda` 和 `??!apply`
 - 可移植的 R5RS syntax-rule 跟踪器
 - syntax-rules 的图灵完备性与卫生性
@@ -42,7 +42,7 @@
 
 R5RS 的 syntax-rule 宏系统似乎只能应付简单的宏。要写出可以组合的宏，从已经写好、测试过的部件组装出复杂的宏，十分困难。以往使 syntax-rules 可以组合的办法，无论在记法上还是在计算上，都很笨重。本文介绍另一种轻量级的写法，基于 CK 抽象机来写可以组合的 syntax-rules。
 
-我们演示递归的、高阶的应用式宏。定义这些宏的风格看起来很像 ML 或（严格的）Haskell。我们写出可以组合的、类似于按值调用的宏，用不着求助于 continuation 传递风格，因而也无须宏层面的 lambda。语法仍然是直接风格，容许嵌套应用。
+下面的应用式宏可以是递归的、高阶的，定义的风格看起来很像 ML 或（严格的）Haskell。要写出这种可以组合的、类似于按值调用的宏，用不着求助于 continuation 传递风格，因而也无须宏层面的 lambda。语法仍然是直接风格，容许嵌套应用。
 
 syntax-rules 之所以难以组合，在于它们的求值顺序：调用宏时，并不展开它的参数。这一点本身并不妨碍函数复合，因为正规序的 lambda 演算和 Haskell 这样的非严格语言，也不对函数应用的参数求值。不过，lambda 演算有一等的匿名抽象。Haskell 还有 `case` 形式，它强迫对表达式求值，求到足以在各个模式匹配子句之间作出选择为止。syntax-rules 则没有任何这样的补偿。一般说来，syntax-rule 拿不到它的参数表达式展开的结果。本页“系统地编写宏”一文详细解释了这个可组合性问题。迄今唯一的出路是用 continuation 传递风格（CPS）来写宏，实际上改变了求值顺序。然而，CPS 代码很难读。此外，构造 continuation 需要一种记法来表示一等的、最好是匿名的 syntax-rule 抽象。这种抽象虽说可以模拟，结果却写起来难看，算起来费力。有些宏展开器在展开带匿名抽象的 CPS 宏时，耗费的时间和内存多得惊人。
 
@@ -56,7 +56,7 @@ syntax-rules 之所以难以组合，在于它们的求值顺序：调用宏时�
 
 表中各项的顺序无关紧要。写 `permute` 不许用 CPS。]
 
-我们的答案是把标准的 Haskell 代码直译过来。这段代码用最直接的算法求出所有排列：
+答案是把标准的 Haskell 代码直译过来。这段代码用最直接的算法求出所有排列：
 
 ```haskell
 perm :: [a] -> [[a]]
@@ -68,9 +68,9 @@ ins x [] = [[x]]
 ins x (h:t) = (x:h:t) : map (h:) (ins x t)
 ```
 
-后面会看到，我们的代码看上去和上面的差不多，只是括号多了些。
+后面会看到，宏的代码看上去和上面的差不多，只是括号多了些。
 
-我们的宏按 #emph[CK 风格]编写。我们区分#emph[值]和一般的应用式表达式。值总是像 `'(1 2 3)` 这样加了引号。一般的应用式表达式则可能含有嵌套的应用，例如 `(c-append '(1) (c-cons '2 '(3 4)))`。值被看作 CK 求值的结果。这里是第一个例子，CK 风格的宏 `cons`：
+这些宏按 #emph[CK 风格]编写，#emph[值]和一般的应用式表达式区分得很清楚。值总是像 `'(1 2 3)` 这样加了引号。一般的应用式表达式则可能含有嵌套的应用，例如 `(c-append '(1) (c-cons '2 '(3 4)))`。值看作 CK 求值的结果。这里是第一个例子，CK 风格的宏 `cons`：
 
 ```scheme
 (define-syntax c-cons
@@ -78,9 +78,9 @@ ins x (h:t) = (x:h:t) : map (h:) (ins x t)
     ((c-cons s 'h 't) (ck s '(h . t)))))
 ```
 
-CK 宏总是多收一个参数，放在第一位，通常叫 `s`。宏绝不应该查看 `s`，只把它传给下面要讲的宏 `ck`。CK 宏的参数，除了 `s` 以外，一律是值，宏可以随意对它们做模式匹配。CK 宏总是展开为对宏 `ck` 的调用，传给它参数 `s`，随后是产生的值，或者是将会产生结果值的表达式。宏 `c-cons` 产生一个值，因此加了引号。
+CK 宏总是多收一个参数，放在第一位，通常叫 `s`。宏绝不应该查看 `s`，只把它传给下面要讲的宏 `ck`。CK 宏的参数，除了 `s` 以外，一律是值，宏可以随意对它们作模式匹配。CK 宏总是展开为对宏 `ck` 的调用，传给它参数 `s`，随后是产生的值，或者是将会产生结果值的表达式。宏 `c-cons` 产生一个值，因此加了引号。
 
-现在我们来演示递归和函数复合，或者说，嵌套应用。我们用刚定义的 `c-cons` 来定义一个宏 `c-append`。
+现在来看递归和函数复合，或者说，嵌套应用。用刚定义的 `c-cons` 可以定义宏 `c-append`。
 
 ```scheme
 (define-syntax c-append
@@ -98,7 +98,7 @@ append [] l2    = l2
 append (h:t) l2 = h : (append t l2)
 ```
 
-CK 风格的核心是 CK 抽象机。它在应用式表达式上聚焦，再重新聚焦，靠用户定义的 CK 宏来做（基本的）归约。这部机器实现为一条 syntax-rule，即 `ck`。它在栈（所有 CK 宏的第一个参数）上操作。栈由形如 `(op va ... [] ea ...)` 的帧构成，在下面的代码中表示为 `((op va ...) ea ...)`。这里 `op` 是做归约的 CK 宏的名字，零个或多个 `va` 必须全是值，零个或多个 `ea` 则是任意表达式。
+CK 风格的核心是 CK 抽象机。它在应用式表达式中找到焦点，归约后再移动焦点，（基本的）归约则靠用户定义的 CK 宏来做。这部机器实现为一条 syntax-rule，即 `ck`。它在栈（所有 CK 宏的第一个参数）上操作。栈由形如 `(op va ... [] ea ...)` 的帧构成，在下面的代码中表示为 `((op va ...) ea ...)`。这里 `op` 是执行归约的 CK 宏的名字，零个或多个 `va` 必须全是值，零个或多个 `ea` 则是任意表达式。
 
 ```scheme
 (define-syntax ck
@@ -122,7 +122,7 @@ CK 风格的核心是 CK 抽象机。它在应用式表达式上聚焦，再重�
 ))
 ```
 
-为了开动机器，我们展开 `(ck () exp)`，在初始的空栈上对 CK 表达式 `exp` 求值。顺利的话，Scheme 表达式 `(ck () (c-append '(1 2 3) '(4 5)))` 经宏展开会得到 `(1 2 3 4 5)`。Scheme 表达式求值器会试着对它求值，结果报错，因为 1 不是过程。只想看宏展开的结果，不再做任何求值，就得给结果加上引号：
+为了开动机器，展开 `(ck () exp)`，在初始的空栈上对 CK 表达式 `exp` 求值。顺利的话，Scheme 表达式 `(ck () (c-append '(1 2 3) '(4 5)))` 经宏展开会得到 `(1 2 3 4 5)`。Scheme 表达式求值器会试着对它求值，结果报错，因为 1 不是过程。只想看宏展开的结果，不再作任何求值，就得给结果加上引号：
 
 ```scheme
 (define-syntax c-quote
@@ -130,7 +130,7 @@ CK 风格的核心是 CK 抽象机。它在应用式表达式上聚焦，再重�
     ((c-quote s 'x) (ck s ''x))))
 ```
 
-我们运行第一个应用式宏，得到的结果见下面的注释。
+运行第一个应用式宏，结果见下面的注释。
 
 ```scheme
 (ck () (c-quote (c-append '(1 2 3) '(4 5))))
@@ -170,7 +170,7 @@ CK 风格的核心是 CK 抽象机。它在应用式表达式上聚焦，再重�
 ; ==> (10 1 10 2 10 3 10 4)
 ```
 
-我们为 syntax-rule 的表处理库定义的东西已经够多了，足以解答 Dan Friedman 的问题：
+syntax-rule 的表处理库里，已经定义的东西够多了，足以解答 Dan Friedman 的问题：
 
 ```scheme
 (define-syntax c-perm
@@ -193,7 +193,7 @@ CK 风格的核心是 CK 抽象机。它在应用式表达式上聚焦，再重�
     ((perm . args) (ck () (c-quote (c-perm 'args))))))
 ```
 
-我们确实算出了给定的表的所有排列：
+给定的表的所有排列，确实算出来了：
 
 ```scheme
 (perm 1 2 3)
@@ -220,7 +220,7 @@ Matthias Felleisen 和 Daniel P. Friedman: Control operators, the SECD machine, 
 
 宏 `match-case-simple` 是一个简单的线性模式匹配器，既小又高效。它早在 2005 年就开发出来了，当时是为了把定理证明器 leanTAP 翻译成 miniKanren，用它把一阶逻辑公式变换成否定正规形。在任何 R5RS 和 R6RS Scheme 系统上它都应该能用。这个宏是 Bigloo 中功能十分强大的特殊形式 `match-case` 的大为简化的版本。Bigloo 的 `match-case` 是内置的，并不是宏。
 
-为了领略一下这个模式匹配器的味道，我们写一个描述值的函数：
+为了领略一下这个模式匹配器的味道，写一个描述值的函数：
 
 ```scheme
 (define (test-match x)
@@ -253,7 +253,7 @@ Matthias Felleisen 和 Daniel P. Friedman: Control operators, the SECD machine, 
        ()    -- 匹配空表
 ```
 
-作为一个更有趣的例子，我们给出 Scheme 的一个小子集的元循环解释器：
+更有趣的例子是元循环解释器，解释 Scheme 的一个小子集：
 
 ```scheme
 (define (int code env)
@@ -295,7 +295,7 @@ Matthias Felleisen 和 Daniel P. Friedman: Control operators, the SECD machine, 
 
 Al Petrofsky 详细讲解了怎样写高级的 syntax-rule 宏，本文是接着他那篇指南写的。这里讨论嵌套使用 syntax-rules 的宏，也就是展开式里含有其他宏的定义的宏，可能遇到的两个微妙的陷阱。第一个陷阱和词法作用域及遮蔽有关：模式变量不起遮蔽作用。第二个陷阱和给子宏传参数有关。
 
-只要留神这两个陷阱，再用上 CPS 和尾调用，你就会发现——说来出人意料——写 R5RS 宏和写普通的尾递归 Scheme 过程相当像。
+只要留神这两个陷阱，再用上 CPS 和尾调用，你就会惊奇地发现，写 R5RS 宏和写普通的尾递归 Scheme 过程相当像。
 
 === 版本
 
@@ -303,7 +303,7 @@ Al Petrofsky 详细讲解了怎样写高级的 syntax-rule 宏，本文是接着
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/r5rs-macros-pitfalls.txt")[给出更多例子和实现的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/r5rs-macros-pitfalls.txt")[给出更多例子和实现的 USENET 文章]（已收入本文集的《R5RS 宏的两个隐蔽陷阱》）（纯文本文件） \
 题为 Re: An Advanced Syntax-Rules Primer for the Mildly Insane，发表于 comp.lang.scheme 新闻组，2002 年 3 月 5 日（星期二）13:46:54 -0800。
 
 Al Petrofsky. #link("http://groups.google.com/groups?selm=87it8db0um.fsf%40radish.petrofsky.org")[An Advanced Syntax-Rules Primer for the Mildly Insane] \
@@ -317,15 +317,15 @@ R5RS 的宏 lambda 是一种记法，把一个参数化的、将来要做的宏�
 (??!lambda (bound-var ...) body)
 ```
 
-这里 `bound-var` 是标识符，`body` 是一个可以含有 `(??! bound-var)` 形式的表达式，而 `??!lambda` 只是个符号。务必强调，`??!lambda` 既不是语法变量，也不是被绑定的变量。`??!lambda` 形式看上去也许像宏应用，却并非宏应用。这个区别至关重要：Hilsdale 和 Friedman 想找一个宏来充当宏层面的 lambda，没有成功。我们的宏层面的抽象本身并不是宏。`??!lambda` 形式是一等的：可以传给 R5RS 宏，可以由 R5RS 宏返回，也可以嵌套。
+这里 `bound-var` 是标识符，`body` 是一个可以含有 `(??! bound-var)` 形式的表达式，而 `??!lambda` 只是个符号。务必强调，`??!lambda` 既不是语法变量，也不是绑定变量。`??!lambda` 形式看上去也许像宏应用，却并非宏应用。这个区别至关重要：Hilsdale 和 Friedman 想找一个宏来充当宏层面的 lambda，没有成功。这里的宏层面的抽象本身并不是宏。`??!lambda` 形式是一等的：可以传给 R5RS 宏，可以由 R5RS 宏返回，也可以嵌套。
 
-`??!lambda` 形式由一个宏 `??!apply` 来解释。确切地说，我们规定下面的宏应用
+`??!lambda` 形式由一个宏 `??!apply` 来解释。确切地说，规定下面的宏应用
 
 ```scheme
 (??!apply (??!lambda (bound-var ...) body) arg ...)
 ```
 
-展开为 `body`，其中所有未受遮蔽的 `(??! bound-var)` 都以卫生的方式替换为 `arg`。在 Scheme 里，问号和感叹号都算普通字符。因此 `??!lambda`、`??!apply` 和 `??!` 都是普通的符号——不过看起来古怪，故意如此。一个 `??!lambda` 形式可以有一个或几个绑定变量，相应的 `??!apply` 形式应该有同样多个参数。
+展开为 `body`，其中所有未受遮蔽的 `(??! bound-var)` 都以卫生的方式替换为 `arg`。在 Scheme 里，问号和感叹号都算普通字符。因此 `??!lambda`、`??!apply` 和 `??!` 都是普通的符号，只是看起来古怪，那是故意的。一个 `??!lambda` 形式可以有一个或几个绑定变量，相应的 `??!apply` 形式应该有同样多个参数。
 
 === 版本
 
@@ -343,15 +343,15 @@ Scheme and Functional Programming 2000，2000 年 9 月。
 
 == 系统地编写宏
 
-嵌入一种领域专用记法，或者用别的办法在语法上扩充一种核心语言，往往需要相当精巧的宏。一件复杂的东西，如果能用较小的、分别设计和测试的部件组合起来，就比较容易开发。R5RS Scheme 宏和 Camlp4 的引用式等宏系统是从头部开始、按名调用或者说正规序的重写系统。这样的系统一般不具有组合性。我们熟悉的函数调用和函数复合的惯用写法，在这里都不大用得上，更不用说 fold 之类更高层的组合子了。因此，宏往往是铁板一块，到处递归，为应付眼前的问题而写，写出来得靠灵机一动，读懂也得靠同样的灵机一动。正如 R5RS 第 7.3 节所示，即使在简单的情形下，我们也不得不拐弯抹角，耍些小花招。
+嵌入一种领域专用记法，或者用别的办法在语法上扩充一种核心语言，往往需要相当精巧的宏。一件复杂的东西，如果能用较小的、分别设计和测试的部件组合起来，就比较容易开发。R5RS Scheme 宏和 Camlp4 的引用式等宏系统是从头部开始、按名调用或者说正规序的重写系统。这样的系统一般不具有组合性。熟悉的函数调用和函数复合的惯用写法，在这里都不大用得上，更不用说 fold 之类更高层的组合子了。因此，宏往往是铁板一块，到处递归，为应付眼前的问题而写，写出来得靠灵机一动，读懂也得靠同样的灵机一动。正如 R5RS 第 7.3 节所示，即使在简单的情形下，也不得不拐弯抹角，耍些小花招。
 
-然而，用 continuation 传递风格（CPS）写的宏总能组合。要让 CPS 宏切实可用，还得给宏的 continuation 找到一种编码。想通了怎样在宏层面做匿名抽象，我们就找到了这块缺失的拼图。这种传递抽象的技术是一般的，对 Camlp4、Tcl 等从头部开始的代码生成系统也适用。
+然而，用 continuation 传递风格（CPS）写的宏总能组合。要让 CPS 宏切实可用，还得给宏的 continuation 找到一种编码。想通了怎样在宏层面作匿名抽象，也就找到了这块缺失的拼图。这种传递抽象的技术是一般的，对 Camlp4、Tcl 等从头部开始的代码生成系统也适用。
 
-具体到 R5RS 宏，我们给出一个更强的结果：从相应的 Scheme 过程翻译过来，就能系统地开发 R5RS 宏。这个结果出人意料，因为通常 R5RS 宏和普通的 Scheme 过程看起来一点也不像。
+具体到 R5RS 宏，还有一个更强的结果：从相应的 Scheme 过程翻译过来，就能系统地开发 R5RS 宏。这个结果出人意料，因为通常 R5RS 宏和普通的 Scheme 过程看起来一点也不像。
 
-下面的几个例子说明怎样构造总能组合的宏。在某些情况下，还能同没按这套方法写的“遗留”宏组合。附带的好处是，这种技术使 R5RS 宏成为函数式的，恢复了模块化原则，甚至让高阶组合子成为可能。
+下面的几个例子说明怎样构造总能组合的宏。在某些情况下，还能同没按这套方法写的“遗留”宏组合。附带的好处是，用这种技术写出的 R5RS 宏是函数式的，又合乎模块化原则了，甚至还能写高阶组合子。
 
-另外几个例子详述了借道 CPS 变换把 Scheme 过程翻译成 R5RS 宏的办法。一个从 Scheme 到 syntax-rules 的编译器可以机械地做这种翻译。
+另外几个例子详述了借道 CPS 变换把 Scheme 过程翻译成 R5RS 宏的办法。一个从 Scheme 到 syntax-rules 的编译器可以机械地完成这种翻译。
 
 === 版本
 
@@ -365,13 +365,13 @@ Macros that Compose: Systematic Macro Programming \
 #link("https://okmij.org/ftp/Scheme/Macros-talk.pdf")[`Macros-talk.pdf`]（102K） \
 论文发表于 LNCS 第 2487 卷，版权归 Springer-Verlag 所有。文件 `CPS-Macros.ps.gz` 是这篇有版权的论文在本站的副本。文件 `Macros-talk.pdf` 是 2002 年 10 月 7 日在 GPCE 2002 上所作报告的记录。报告里贯穿始终的那个例子选得更好。论文的完整出处：载 Don Batory、Charles Consel、Walid Taha 编，Generative Programming and Component Engineering: ACM SIGPLAN/SIGSOFT Conference, GPCE 2002. Pittsburgh, PA, USA, October 6–8, 2002. Lecture Notes in Computer Science，第 2487 卷，第 202–217 页。Springer-Verlag，2002 年 10 月。
 
-#link("https://okmij.org/ftp/Scheme/syntax-rule-CPS-lambda.txt")[USENET 文章 Transparent macro-CPS programming]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/syntax-rule-CPS-lambda.txt")[USENET 文章 Transparent macro-CPS programming]（已收入本文集的《透明的宏 CPS 编程》）（纯文本文件） \
 发表于 comp.lang.scheme 新闻组，2001 年 11 月 30 日（星期五）17:24:21 -0800。 \
 文章举了几个例子，说明怎样通过组合来开发复杂的宏。其中一个例子是在编译时实现 Peano–Church 数码的阶乘。得到的宏 `?plc-fact` 是真正模块化的：它是用分别定义和测试过的算术宏（`?plc-pred`、`?plc-mul`）和比较宏搭起来的。
 
-#link("https://okmij.org/ftp/Scheme/quotify.txt")[USENET 文章 Scheme procedure -> R5RS macro, by example of quotify]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/quotify.txt")[USENET 文章 Scheme procedure -> R5RS macro, by example of quotify]（已收入本文集的《从 Scheme 过程到 R5RS 宏：以 quotify 为例》）（纯文本文件） \
 发表于 comp.lang.scheme 新闻组，2002 年 2 月 6 日（星期三）16:21:50 -0800。 \
-系统地构造 R5RS 宏的又一个例子。这篇文章把系统的方法用来解决 comp.lang.scheme 上提出的一个实际问题。我们先把所需的 S 表达式变换算法实现为一个普通的 Scheme 过程。等算法测试好了，就机械地把 Scheme 过程转换成一个 R5RS 宏。为清楚起见，文章中我们手工做这一步转换。机械的翻译则是那个从 Scheme 到 syntax-rules 的编译器的一个测试用例。
+系统地构造 R5RS 宏的又一个例子。这篇文章把系统的方法用来解决 comp.lang.scheme 上提出的一个实际问题。先把所需的 S 表达式变换算法实现为一个普通的 Scheme 过程。等算法测试好了，就机械地把 Scheme 过程转换成一个 R5RS 宏。为清楚起见，文章中这一步转换是手工完成的。机械的翻译则是那个从 Scheme 到 syntax-rules 的编译器的一个测试用例。
 
 #link("https://okmij.org/ftp/Scheme/quotify.scm")[`quotify.scm`]（10K） \
 上文的代码。在 Bigloo 2.4b 和 Scheme48 下测试过。
@@ -400,11 +400,11 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 
 === 直接风格：2004 年 12 月版
 
-2004 年 12 月版以#emph[直接]风格实现了正规序的 β 正规化器。这个版本是#emph[单独一个]短小、快速、自成一体的宏。它不直接做 α 改名，也不直接做代换。一切都与正规化融为一体，一切都推迟到尽可能晚的时刻。这里唯一的递归是通过 `NORM` 自己做的。
+2004 年 12 月版以#emph[直接]风格实现了正规序的 β 正规化器。这个版本是#emph[单独一个]短小、快速、自成一体的宏。它不直接作 α 改名，也不直接作代换。一切都与正规化融为一体，一切都推迟到尽可能晚的时刻。这里唯一的递归是 `NORM` 调用自己。
 
 这个版本的演算器遵循显式代换演算，同自底向上的语法分析十分相像。演算器给定一个项栈和一个环境栈，把一个项化为正规形，两个栈起初都是空的。有两个栈，也就有两种移进和两种归约。应用移进项栈。遇到可约式，就归约项栈，移进环境栈。变量则从环境栈上归约。
 
-这个简短、独立的 syntax-rule 宏清楚地表明，lambda 演算的确很简单——从表面上看。
+这个简短、独立的 syntax-rule 宏清楚地表明，lambda 演算的确很简单，至少从表面上看是这样。
 
 === 版本
 
@@ -418,10 +418,10 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 
 #link("https://okmij.org/ftp/Scheme/callcc-calc-page.html")[Normal-order direct-style beta-evaluator with syntax-rules, and the repeated applications of call/cc]（已收入本文集的《用 syntax-rules 写的正规序直接风格 β 求值器，以及 call/cc 的反复应用》）
 
-#link("https://okmij.org/ftp/Scheme/callcc-fixpoint.txt")[`callcc-fixpoint.txt`]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/callcc-fixpoint.txt")[`callcc-fixpoint.txt`]（已收入本文集的《自应用是 call/cc 的不动点》）（纯文本文件） \
 那篇文章的附录给出了正规化器的完整代码，展示了它的许多测试和例子。
 
-#link("https://okmij.org/ftp/Computation/rewriting-rule-lambda.txt")[USENET 文章 Re-writing abstractions, or Lambda: the ultimate pattern macro]（纯文本文件） \
+#link("https://okmij.org/ftp/Computation/rewriting-rule-lambda.txt")[USENET 文章 Re-writing abstractions, or Lambda: the ultimate pattern macro]（已收入本文集的《重写中的抽象，或 lambda：终极模式宏》）（纯文本文件） \
 发表于 comp.lang.functional 和 comp.lang.scheme 新闻组，2001 年 12 月 16 日（星期日）13:14:02 -0800。 \
 文章除了有详尽的讨论之外，还给出了元语言的 lambda 求值器的源代码，附有回归测试。
 
@@ -431,11 +431,11 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 
 == 一个从 Scheme 到 syntax-rules 的编译器
 
-有一种更系统的写 syntax-rule 宏的办法，就是机械地把相应的 Scheme 过程变换成宏。开发和调试 Scheme 函数容易得多。一旦确信我们的 Scheme 代码能用，就把过程交给一个从 Scheme 到 syntax-rules 的编译器——结果只管用，别去看。
+有一种更系统的写 syntax-rule 宏的办法，就是机械地把相应的 Scheme 过程变换成宏。开发和调试 Scheme 函数容易得多。一旦确信 Scheme 代码能用，就把过程交给一个从 Scheme 到 syntax-rules 的编译器。结果只管用，别去看。
 
-这个从 Scheme 到 syntax-rules 的编译器把（脱了糖的）纯函数式 Scheme 过程机械地转换成相应的 CPS syntax-rule 宏。目前，编译到 syntax-rules 这一步几乎没做优化，结果很慢。一般说来，Bigloo 和其他许多系统上 syntax-rules 的实现都很费时间和内存。正因如此，Bigloo 默认关掉了它：要在 Bigloo 上启用 syntax-rule 宏，得特别指定一个 `-hygien` 选项。看来没人费心去优化宏展开器，因为没人提出过这个要求。
+这个从 Scheme 到 syntax-rules 的编译器把（脱了糖的）纯函数式 Scheme 过程机械地转换成相应的 CPS syntax-rule 宏。目前，编译到 syntax-rules 这一步几乎没有优化，结果很慢。一般说来，Bigloo 和其他许多系统上 syntax-rules 的实现都很费时间和内存。正因如此，Bigloo 默认关掉了它：要在 Bigloo 上启用 syntax-rule 宏，得特别指定一个 `-hygien` 选项。看来没人费心去优化宏展开器，因为没人提出过这个要求。
 
-不过我们得强调，用系统的方法写宏有多快。我们所有的开发和测试都用普通的 Scheme 过程来做。一旦写对了过程，翻译出来的 syntax-rule 宏就#emph[拿来就能用]。
+不过得强调，用系统的方法写宏有多快。所有的开发和测试都用普通的 Scheme 过程来做。一旦写对了过程，翻译出来的 syntax-rule 宏就#emph[拿来就能用]。
 
 === 版本
 
@@ -450,7 +450,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 
 == 对 syntax-rule 宏展开器的压力测试
 
-不同的 Scheme 系统，syntax-rule 宏展开器的性能可以相差多达三个数量级。这是给下面这个 syntax-rule 压力测试计时得出的结论。对测试程序求值，会打印出符号 `'prime`，意思是数 5 是素数。素性检验本身是在宏展开时做的。所用算法是埃拉托斯特尼筛法的一个纯函数式实现（见宏 `?sieve`）。这个测试是用从 Scheme 到 syntax-rules 的编译器把 Scheme 过程翻译成 syntax-rules 的一次练习的“副作用”。
+不同的 Scheme 系统，syntax-rule 宏展开器的性能可以相差多达三个数量级。这是给下面这个 syntax-rule 压力测试计时得出的结论。对测试程序求值，会打印出符号 `'prime`，意思是数 5 是素数。素性检验本身是在宏展开时完成的。所用算法是埃拉托斯特尼筛法的一个纯函数式实现（见宏 `?sieve`）。这个测试是用从 Scheme 到 syntax-rules 的编译器把 Scheme 过程翻译成 syntax-rules 的一次练习的“副作用”。
 
 不妨把下面的文件装入你最喜欢的 Scheme 系统试试。在能力相当的硬件上，结果可能相差几个数量级：从 0.9 秒（最新版的 Chez Scheme）到 15 分钟不等。
 
@@ -467,7 +467,7 @@ Scheme and Functional Programming 2000，2000 年 9 月。本文提出了一个�
 #link("https://okmij.org/ftp/Scheme/syntax-rule-stress-test.scm")[`syntax-rule-stress-test.scm`]（7K） \
 压力测试的源代码，装入 Scheme 系统或送给它作为输入即可。
 
-#link("https://okmij.org/ftp/Scheme/Eratosthenes-sieve-macro.txt")[USENET 文章 Scheme->syntax-rules \[Was: hygienic macro primality tester\]]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/Eratosthenes-sieve-macro.txt")[USENET 文章 Scheme->syntax-rules \[Was: hygienic macro primality tester\]]（已收入本文集的《Eratosthenes 筛法：从 Scheme 过程到 syntax-rules 宏》）（纯文本文件） \
 发表于 comp.lang.scheme 新闻组，2002 年 7 月 15 日（星期一）20:25:53 -0700。 \
 文章解释了埃拉托斯特尼筛法在 Scheme 中的非纯函数式和纯函数式的实现，用从 Scheme 到 syntax-rules 的编译器把纯函数式的实现转换成 syntax-rules。
 
@@ -478,11 +478,11 @@ Cadence Research Systems 和 Chez Scheme 的主页。从这里可以得到 Chez 
 
 == 怎样用 syntax-rules 写出看似不卫生、引用不透明的宏
 
-这篇论文详细说明，人们口耳相传的关于 R5RS 宏的卫生性和引用透明性的说法，怎样经不起一番系统的攻击。我们演示的 syntax-rules 似乎能捕获用户的标识符，又容许最近的词法绑定捕获它们自己的标识符。换句话说，我们写出了一些 R5RS 宏，做成了通常认为不可能的事。我们所用的基本手法来自 Petrofsky，即从宏的参数中抽出变量。本文把 Petrofsky 的想法加以推广，用来攻击引用透明性。
+这篇论文详细说明，人们口耳相传的关于 R5RS 宏的卫生性和引用透明性的说法，怎样经不起一番系统的攻击。论文给出的 syntax-rules 似乎能捕获用户的标识符，又容许最近的词法绑定捕获它们自己的标识符。换句话说，这里写出的一些 R5RS 宏，做成了通常认为不可能的事。所用的基本手法来自 Petrofsky，即从宏的参数中抽出变量。本文把 Petrofsky 的想法加以推广，用来攻击引用透明性。
 
-这篇论文还说明怎样遮蔽 `lambda` 形式。被遮蔽的 `lambda` 表现得像是染上了病毒。病毒在 `lambda` 体内传播，依次感染别的 `lambda`。每有一次绑定，病毒就重新定义那个正在伪装的宏。这种重定义是使引用在整体上不透明的关键所在。尽管我们到头来把所有绑定形式都颠覆了，却仍然保持了 R5RS 所给出的 Scheme 语义。
+这篇论文还说明怎样遮蔽 `lambda` 形式。遮蔽后的 `lambda` 表现得像是染上了病毒。病毒在 `lambda` 体内传播，依次感染别的 `lambda`。每有一次绑定，病毒就重新定义那个正在伪装的宏。引用在整体上不透明，关键就在这种重定义。尽管到头来把所有绑定形式都颠覆了，却仍然保持了 R5RS 所给出的 Scheme 语义。
 
-本文的新结果在于表明，R5RS 宏的表达力虽说受到了有意的限制，威力仍然大得惊人。我们揭示了人们普遍接受的关于 syntax-rule 宏的非形式化断言中的错误和不确切之处，指出有必要认真地做一番形式化。对实际写程序的人，这篇论文是一种鼓励：原来，越来越强大的 R5RS 宏都是写得出来的。
+本文的新结果在于：R5RS 宏的表达力虽说受到了有意的限制，威力仍然大得惊人。关于 syntax-rule 宏，人们普遍接受的非形式化断言中有错误，也有不确切之处，有必要认真地作一番形式化。对实际写程序的人，这篇论文是一种鼓励：R5RS 宏还可以写得越来越强大。
 
 === 版本
 
@@ -496,7 +496,7 @@ Cadence Research Systems 和 Chez Scheme 的主页。从这里可以得到 Chez 
 #link("https://okmij.org/ftp/Scheme/Dirty-Macros-talk.pdf")[`Dirty-Macros-talk.pdf`]（104K） \
 在这次研讨会上的报告。2002 年 10 月 3 日，宾夕法尼亚州匹兹堡。
 
-== 把 `setf`——一个多态的、通用的赋值器——写成一个简单的 Scheme 宏
+== 把多态的、通用的赋值器 `setf` 写成一个简单的 Scheme 宏
 
 一篇讨论怎样在 Scheme 中使用和实现类似 LISP 的 `setf` 特殊形式的文章。下面是 `setf!` 的例子：
 
@@ -526,14 +526,14 @@ x
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/setf.txt")[给出更多例子和实现的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/setf.txt")[给出更多例子和实现的 USENET 文章]（已收入本文集的《setf：用简单的 Scheme 宏写成的多态通用设值器》）（纯文本文件） \
 题为 setf -- a polymorphic, generic setter -- as a simple Scheme macro，发表于 comp.lang.scheme 新闻组，1998 年 7 月 7 日（星期二）16:18:18 GMT。
 
-后文“怎样对 `set!` 做 `map`”一节
+后文“怎样对 `set!` 作 `map`”一节
 
 == R5RS 宏的一个阴暗角落，规范没有说清楚的地方
 
-R5RS 对 syntax-rules 的行为——特别是对那些将在顶层出现的标识符的改名——没有规定完全。宏展开器的不同实现在这方面很不相同。
+R5RS 没有完全规定 syntax-rules 的行为，特别是那些将在顶层出现的标识符怎样改名。宏展开器的不同实现在这方面很不相同。
 
 下面有个能说明问题的测试。它是一条定义 `letrec` 的 syntax-rule（从 R5RS 第 7.3 节原样取来），只改了一个地方：把片段
 
@@ -555,9 +555,9 @@ R5RS 对 syntax-rules 的行为——特别是对那些将在顶层出现的标�
   body ...))
 ```
 
-我们还把名字改成了 `letrec1`，以免和标准的 `letrec` 混淆。如果在顶层使用 `letrec1`，而且不计较它对全局名字空间的污染，我们大概会期待 `letrec1` 和 `letrec` 在语义上等价。
+名字还改成了 `letrec1`，以免和标准的 `letrec` 混淆。如果在顶层使用 `letrec1`，而且不计较它对全局名字空间的污染，大概会期待 `letrec1` 和 `letrec` 在语义上等价。
 
-果真如此吗？为了检验这个说法，我们对下面的表达式求值：
+果真如此吗？为了检验这个说法，对下面的表达式求值：
 
 ```scheme
 (letrec1 ((x 1) (y 2)) (display (+ x y)) (newline))
@@ -571,7 +571,7 @@ R5RS 对 syntax-rules 的行为——特别是对那些将在顶层出现的标�
 
 不但如此，Richard Kelsey 在讨论中还提出，这种“非确定性”的行为是与生俱来的，根源在于顶层定义到底算不算绑定出现，R5RS 认可这里可以不确定。不过得指出，SCM 随所用宏展开器的不同而给出两个不同的答案。看来，要紧的不是 Scheme 系统怎样对待顶层的 `define`，而是宏展开器以为底下那个系统怎样对待顶层的 `define`。
 
-Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我们倒可以借此追溯各种 Scheme 实现里的宏展开器的谱系了。
+Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在倒可以借此追溯各种 Scheme 实现里的宏展开器的谱系了。
 
 === 版本
 
@@ -587,7 +587,7 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 
 == 把 `quote` 写成宏
 
-`quote` 到底有多基本？真能把 `quote` 实现为宏，一点儿也不作弊吗？下面的文章给出了肯定的答复。我们定义了一个低层宏 `my-quote`，行为和 `quote` 一模一样，自己却不用 `quote`。也不用任何别的特殊形式，除了原样的或加了语法糖的 `lambda`（即 `let`、`cond`）。这个宏用到一个 R5RS 函数 `string->symbol`，那是个普通的 Scheme 函数。
+`quote` 到底有多基本？真能把 `quote` 实现为宏，一点儿也不作弊吗？下面的文章给出了肯定的答复。文中定义了一个低层宏 `my-quote`，行为和 `quote` 一模一样，自己却不用 `quote`。也不用任何别的特殊形式，除了原样的或加了语法糖的 `lambda`（即 `let`、`cond`）。这个宏用到一个 R5RS 函数 `string->symbol`，那是个普通的 Scheme 函数。
 
 这样，文章就说明了 `quote` #emph[不是]一个原始构造。因此，实现者尽可以从他的 Scheme 系统的核心中去掉 `quote`。
 
@@ -604,25 +604,25 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/quote-as-macro.txt")[给出实现和更多例子的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/quote-as-macro.txt")[给出实现和更多例子的 USENET 文章]（已收入本文集的《把 quote 定义成宏》）（纯文本文件） \
 题为 Quote as a macro，发表于 comp.lang.scheme 新闻组，2001 年 5 月 10 日（星期四）01:00:27 +0000。
 
-== 怎样对 `set!` 做 `map`
+== 怎样对 `set!` 作 `map`
 
-下面的文章讲怎样#emph[重载] `set!`，让我们能这样写：
+下面的文章讲怎样#emph[重载] `set!`，以便这样写：
 
 ```scheme
 (set! (if (< x y) x y) 3.1415)
 ```
 
-我们甚至可以对
+甚至可以对
 
 ```scheme
 (map (lambda (var val) (set! var val))
   (list x y z) (list 1 2 3))
 ```
 
-求值，来改变与变量 `x`、`y`、`z` 关联的值。我们照样可以用 `set!` 去变更普通的绑定，如 `(set! u (+ x y))`。
+求值，来改变与变量 `x`、`y`、`z` 关联的值。照样可以用 `set!` 去变更普通的绑定，如 `(set! u (+ x y))`。
 
 === 版本
 
@@ -630,14 +630,14 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/map-set.txt")[给出更多例子和实现的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/map-set.txt")[给出更多例子和实现的 USENET 文章]（已收入本文集的《怎样映射 set!》）（纯文本文件） \
 题为 How to map a set! \[Was: How to play with the first arg of set! ?\]，发表于 comp.lang.scheme 新闻组，2002 年 6 月 23 日（星期日）19:03:25。
 
 == 带关键字参数（带标号的参数）的宏
 
-许多语言都有带标号的参数（又叫关键字参数），例如 Tcl/Tk、OCaml、Perl。可以说，这也给它们增添了表达力。有些 Scheme 系统实现了 DSSSL 扩展，让我们能把参数按任意顺序，以关键字和值组成的序对传给过程。哪个参数得哪个值，一目了然。写程序的人不必把过程参数的确切顺序背下来。如果默认值合用，甚至可以略去几个参数。
+许多语言都有带标号的参数（又叫关键字参数），例如 Tcl/Tk、OCaml、Perl。可以说，这也给它们增添了表达力。有些 Scheme 系统实现了 DSSSL 扩展，可以按任意顺序，把参数以关键字和值组成的序对传给过程。哪个参数得哪个值，一目了然。写程序的人不必把过程参数的确切顺序背下来。如果默认值合用，甚至可以略去几个参数。
 
-可惜，给宏传参数还是得按位置。即便有 DSSSL 扩展，它也不适用于特殊形式。本文给宏和过程引入了可移植的、#emph[符合 R5RS 的]关键字参数（带标号的参数）。标号与值组成的序对可以任意排列，有默认值的参数可以略去，必需的带标号的参数则一定要给出。我们用一个元宏来实现带标号的参数。它取一个普通宏（按位置传参的宏）的名字和它的参数说明，定义一个新宏，接受带标号的参数。#emph[凡是]可以用来辨认东西的，都能当标号。最简单的情形，标号是个标识符。不过字符串、数、字符、DSSSL 关键字（如果有的话），全都能用作标号。文章举了许多例子。要是给一个参数用字符串作标号，这个字符串就成了该参数的文档。这套办法也可以用在普通过程上。于是，即使系统不支持 DSSSL，我们也能给（一阶）函数用上关键字参数。
+可惜，给宏传参数还是得按位置。即便有 DSSSL 扩展，它也不适用于特殊形式。本文给宏和过程引入了可移植的、#emph[符合 R5RS 的]关键字参数（带标号的参数）。标号与值组成的序对可以任意排列，有默认值的参数可以略去，必需的带标号的参数则一定要给出。实现带标号的参数，用的是一个元宏。它取一个普通宏（按位置传参的宏）的名字和它的参数说明，定义一个新宏，接受带标号的参数。#emph[凡是]可以用来辨认东西的，都能当标号。最简单的情形，标号是个标识符。不过字符串、数、字符、DSSSL 关键字（如果有的话），全都能用作标号。文章举了许多例子。要是给一个参数用字符串作标号，这个字符串就成了该参数的文档。这套办法也可以用在普通过程上。于是，即使系统不支持 DSSSL，（一阶）函数也能用上关键字参数。
 
 下面举几个有意思的例子。第一个例子让一个普通过程接受关键字参数，关键字用的是字符串。关键字的解析在宏展开时完成。
 
@@ -680,7 +680,7 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/keyword-arg-macro.txt")[给出更多例子和自足的实现的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/keyword-arg-macro.txt")[给出更多例子和自足的实现的 USENET 文章]（已收入本文集的《带有标签参数的宏和过程》）（纯文本文件） \
 全部代码都符合 R5RS，在 Petite Chez Scheme 6.0a、scheme48 和 SCM 上测试过。 \
 题为 Macros and procedures with labeled arguments，发表于 comp.lang.scheme 新闻组，2004 年 5 月 2 日（星期日）16:14:04 -0700。
 
@@ -691,13 +691,13 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 
 == syntax-rules 的图灵完备性与卫生性
 
-有人声称，syntax-rules 的图灵完备性使得宏的卫生性无法强制保证。人们或许会想，凭借图灵完备的威力，我们可以在 syntax-rules 之上实现一个不卫生的宏展开器。于是，据说我们见到一个宏调用 `(foo expr)`，就无法肯定展开式是否满足卫生条件。
+有人声称，syntax-rules 既然图灵完备，宏的卫生性就无法强制保证。人们或许会想，凭借图灵完备的威力，可以在 syntax-rules 之上实现一个不卫生的宏展开器。于是，据说见到一个宏调用 `(foo expr)`，就无法肯定展开式是否满足卫生条件。
 
-我们形式地证明，上述结论并不能这样推出：即使我们容许一个用图灵完备的系统表达的未知的宏处理我们的代码，也#emph[并非什么都说不准了]。这取决于宏系统。
+本文形式地证明，上述结论并不能这样推出：即使容许一个用图灵完备的系统表达的未知的宏处理自己的代码，也#emph[并非什么都说不准了]。这取决于宏系统。
 
-事实上，考虑 R5RS 宏系统的一个真子集，规定 `define-syntax`、`let-syntax` 和 `letrec-syntax` 不得出现在任何一条 syntax-rule 的模板中。这样，在宏展开开始以前，所有语法变换器的集合就已经确定了。这样的宏系统保持宏展开的卫生条件。Kohlbecker、Friedman、Felleisen 和 Duba 在 Hygienic macro expansion（1986）中把这个条件定义为：“生成的标识符，若在完全展开的程序中成了绑定出现，就只许绑定在同一转写步骤中生成的变量。”对一个与我们的宏系统等价的宏系统，那篇论文形式地证明了这个条件成立。然而，这样的宏系统是图灵完备的：我们可以用受限的 R5RS 宏写一部图灵机。下面的代码展示了这个构造性证明。
+事实上，考虑 R5RS 宏系统的一个真子集，规定 `define-syntax`、`let-syntax` 和 `letrec-syntax` 不得出现在任何一条 syntax-rule 的模板中。这样，在宏展开开始以前，所有语法变换器的集合就已经确定了。这样的宏系统保持宏展开的卫生条件。Kohlbecker、Friedman、Felleisen 和 Duba 在 Hygienic macro expansion（1986）中把这个条件定义为：“生成的标识符，若在完全展开的程序中成了绑定出现，就只许绑定在同一转写步骤中生成的变量。”对一个与上述宏系统等价的宏系统，那篇论文形式地证明了这个条件成立。然而，这样的宏系统是图灵完备的：用受限的 R5RS 宏可以写一部图灵机。下面的代码就是这个构造性证明。
 
-所以，即使我们把代码包在一个用图灵完备的系统表达的、我们一无所知的宏里，仍然可以确信宏展开的卫生条件得到了保持。
+所以，即使把代码包在一个用图灵完备的系统表达的、自己一无所知的宏里，仍然可以确信宏展开的卫生条件得到了保持。
 
 === 版本
 
@@ -708,17 +708,17 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在我�
 #link("https://okmij.org/ftp/Scheme/turing-completeness-limited-macros.scm")[`turing-completeness-limited-macros.scm`]（5K） \
 源代码和测试。 \
 图灵机的有限控制器是一组简单的 syntax-rules。纸带实现为一对表：一张表描述从纸带开头直到当前位置的部分。另一张表表示从当前位置往后的纸带。详情见代码中的注释。 \
-作为例子，代码实现并测试了两部具体的图灵机：一部做自然数加法（用一进制），另一部是判定机。后者判定纸带上两个用作界符的空白之间，记号的个数是偶数还是奇数。
+作为例子，代码实现并测试了两部具体的图灵机：一部作自然数加法（用一进制），另一部是判定机。后者判定纸带上两个用作界符的空白之间，记号的个数是偶数还是奇数。
 
 这段代码在 USENET 文章 Turing-completeness of simple syntax-rules 中介绍过。发表于 comp.lang.scheme 新闻组，2003 年 9 月 15 日（星期一）22:14:40 -0700。
 
 == 怎样用 syntax-rules 写 `symbol?`
 
-我们给出一个用 syntax-rule 写的宏谓词，它可以应用于#emph[任意]表达式，正确而可靠地判定这个表达式是不是符号字面量，而不是序对、向量、字符串字面量、数值字面量等等。光是有这么个谓词，就已经出人意料、有悖直觉了。为求完整，也供参考，我们还给出两个检验标识符同一性的宏谓词：`id-eq??` 和 `id-eqv??`。
+下面的宏谓词用 syntax-rule 写成，可以应用于#emph[任意]表达式，正确而可靠地判定它是不是符号字面量，而不是序对、向量、字符串字面量、数值字面量等等。光是有这么个谓词，就已经出人意料、有悖直觉了。为求完整，也供参考，另有两个检验标识符同一性的宏谓词：`id-eq??` 和 `id-eqv??`。
 
-syntax-rules 能判定某些参数在字面上是什么类型：序对、向量、空表、布尔值。我们还可以写一条 syntax-rule，检验它的参数是不是#emph[某个特定的]数、#emph[某个特定的]字符、#emph[某个特定的]字符串。一条 syntax-rule 却不能判定它的参数是不是#emph[一个]字符串，或是不是#emph[一个]整数。
+syntax-rules 能判定某些参数在字面上是什么类型：序对、向量、空表、布尔值。还可以写一条 syntax-rule，检验它的参数是不是#emph[某个特定的]数、#emph[某个特定的]字符、#emph[某个特定的]字符串。一条 syntax-rule 却不能判定它的参数是不是#emph[一个]字符串，或是不是#emph[一个]整数。
 
-很长一段时间里，我一直以为我们写不出一条 syntax-rule 来检验它的参数是不是#emph[一个]符号。具体地说，我想要库函数 `symbol?` 在宏展开时的对应物。为了不和库函数混淆，我们把这个宏叫作 `symbol??`。这个宏应该取三个参数：任意一个语法形式和两个 continuation，即 `kt` 和 `kf`。宏 `symbol??` 当且仅当第一个参数是符号时展开为 `kt`。只要参数是符号以外的#emph[任何东西]，就展开为 `kf`。我一直相信，用 syntax-rules 不可能写出这样一个宏 `symbol??`——直到 2003 年 8 月我把它写了出来。
+很长一段时间里，我一直以为写不出一条 syntax-rule 来检验它的参数是不是#emph[一个]符号。具体地说，我想要库函数 `symbol?` 在宏展开时的对应物。为了不和库函数混淆，这个宏叫作 `symbol??`。这个宏应该取三个参数：任意一个语法形式和两个 continuation，即 `kt` 和 `kf`。宏 `symbol??` 当且仅当第一个参数是符号时展开为 `kt`。只要参数是符号以外的#emph[任何东西]，就展开为 `kf`。我一直相信，用 syntax-rules 不可能写出这样一个宏 `symbol??`，直到 2003 年 8 月我把它写了出来。
 
 ```scheme
 (define-syntax symbol??
@@ -742,20 +742,20 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/macro-symbol-p.txt")[How to write symbol? with syntax-rules]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/macro-symbol-p.txt")[How to write symbol? with syntax-rules]（已收入本文集的《怎样用 syntax-rules 写出 symbol?》）（纯文本文件） \
 文章里有详细的解释、同 defmacro 和 syntax-case 的比较、源代码和测试用例。 \
 发表于 comp.lang.scheme 新闻组，2003 年 9 月 30 日（星期二）12:03:44 -0700。
 
 #link("https://okmij.org/ftp/Scheme/util.html#assert")[An `assert` macro with informative reports on failure]（已收入本文集的《Scheme 实用函数》） \
 有了 `symbol??` 这条 syntax-rule，好的 `assert` 形式终究可以用 R5RS Scheme 写出来了。
 
-#link("https://okmij.org/ftp/Scheme/assert-syntax-rule.txt")[A good assert macro, now as a syntax-rule]（纯文本文件） \
-文章举了几个例子来说明 `assert` 宏，并给出完整的实现。代码包括几条通用的 syntax-rules，如 `id-memv??`、`symbol??` 和 `k!reverse`，还有一些 syntax-rules，能算出任意 Scheme 表达式中出现的全部标识符组成的表（不含重复项）。我们自始至终用的都是轻量级的 CPS syntax-rule 宏。 \
+#link("https://okmij.org/ftp/Scheme/assert-syntax-rule.txt")[A good assert macro, now as a syntax-rule]（已收入本文集的《用 syntax-rules 写成的 assert 宏》）（纯文本文件） \
+文章举了几个例子来说明 `assert` 宏，并给出完整的实现。代码包括几条通用的 syntax-rules，如 `id-memv??`、`symbol??` 和 `k!reverse`，还有一些 syntax-rules，能算出任意 Scheme 表达式中出现的全部标识符组成的表（不含重复项）。自始至终用的都是轻量级的 CPS syntax-rule 宏。 \
 发表于 comp.lang.scheme 新闻组，2003 年 10 月 14 日（星期二）11:53:09 -0700。
 
-== 用 syntax-rules 做 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具
+== 用 syntax-rules 作 CPS 变换和 β 正规化：把宏展开器当作证明辅助工具
 
-证明关于反复应用 `call/cc` 的那个定理，宏展开器帮了大忙。证明依赖一次相当繁琐的 CPS 变换，几乎到了人的耐心所能忍受的极限。手工做复杂的 CPS 变换，出错容易，查错难。为了简化证明，也为了增加我们对证明的信心，我们写了一个 syntax-rule 宏，对项做 CPS 变换。这个宏很简单，正确性一目了然。可惜，CPS 变换做得简单，就会引入许多管理性的可约式，得到的项很难分析。因此我们又实现了一个 syntax-rule 宏，把项化为正规形，归约掉管理性的可约式。后面这个宏起着 lambda 演算器的作用。
+证明关于反复应用 `call/cc` 的那个定理，宏展开器帮了大忙。证明依赖一次相当繁琐的 CPS 变换，几乎到了人的耐心所能忍受的极限。手工作复杂的 CPS 变换，出错容易，查错难。为了简化证明，也为了让证明更可信，我们写了一个 syntax-rule 宏，对项作 CPS 变换。这个宏很简单，正确性一目了然。可惜，CPS 变换写得简单，就会引入许多管理性的可约式，得到的项很难分析。因此我们又实现了一个 syntax-rule 宏，把项化为正规形，归约掉管理性的可约式。后面这个宏起着 lambda 演算器的作用。
 
 === 参考文献
 
@@ -763,9 +763,9 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
 
 == 把 `lambda` 当作库语法
 
-`lambda` 是一种基本的语法形式吗？能不能用别的什么东西来改写 `lambda`？能不能用 syntax-rules 重新实现顶层的 `lambda`？本文说明我们能。这样一来，我们就有办法重载顶层的 `lambda` 了，可以用来跟踪程序，也可以用来捣蛋。R5RS 的宏系统再一次出乎我们的意料。
+`lambda` 是一种基本的语法形式吗？能不能用别的什么东西来改写 `lambda`？能不能用 syntax-rules 重新实现顶层的 `lambda`？本文说明，能。这样一来，就有办法重载顶层的 `lambda` 了，可以用来跟踪程序，也可以用来捣蛋。R5RS 的宏系统再一次出乎我们的意料。
 
-在文章里，我们重载 `lambda` 来跟踪一切显式的和隐式的 lambda 应用。隐式的应用来自 `let` 形式的使用。我们在顶层这样重载 `lambda`：
+文章里重载 `lambda`，来跟踪一切显式的和隐式的 lambda 应用。隐式的应用来自 `let` 形式的使用。在顶层这样重载 `lambda`：
 
 ```scheme
 (define-syntax lambda
@@ -778,7 +778,7 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
        (begin body1 body2 ...)))))
 ```
 
-这篇文章落在 R5RS 的灰色地带。R5RS 不保证我们重载 lambda 的办法在每个 Scheme 系统上都管用。另一方面，R5RS 也没说我们的办法是错的。套用 Niels Bohr 的话，这种重载 lambda 的手法就可以叫作“非平凡的”了。这个手法在 Scheme48 和 Bigloo 2.4b 上测试过。作些改动，这些例子在 Petite Chez Scheme 上也能用。Matthias Radestock 在一篇回帖中解释了 Chez Scheme 那种行为的缘由：它把顶层的 `let-syntax` 和 `letrec-syntax` 当作拼接构造，和顶层的 `begin` 类似。他指出，这个派生的 lambda 很可能是第一个表明 `let-syntax` 的拼接行为会损失表达力的例子。
+这篇文章落在 R5RS 的灰色地带。R5RS 不保证这样重载 lambda 在每个 Scheme 系统上都管用。另一方面，R5RS 也没说这个办法是错的。套用 Niels Bohr 的话，这种重载 lambda 的手法就可以叫作“非平凡的”了。这个手法在 Scheme48 和 Bigloo 2.4b 上测试过。作些改动，这些例子在 Petite Chez Scheme 上也能用。Matthias Radestock 在一篇回帖中解释了 Chez Scheme 那种行为的缘由：它把顶层的 `let-syntax` 和 `letrec-syntax` 当作拼接构造，和顶层的 `begin` 类似。他指出，这个派生的 lambda 很可能是第一个表明 `let-syntax` 的拼接行为会损失表达力的例子。
 
 === 版本
 
@@ -786,12 +786,12 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/lambda-derived.txt")[给出更多例子和实现的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/lambda-derived.txt")[给出更多例子和实现的 USENET 文章]（已收入本文集的《作为库语法的 lambda》）（纯文本文件） \
 题为 lambda as a \_library\_ syntax，发表于 comp.lang.scheme 新闻组，2003 年 12 月 28 日（星期日）16:05:43 -0800。
 
 == 把运行时宏当作模式匹配库
 
-本文说明，运行时确实有宏。宏——即语法变换器和语法对象——可以存在变量里，传给普通过程，在运行时应用。我们举三个例子。最后一个例子只用 syntax-rules，而且写的时候格外留心，务求没有一处同 R5RS 相抵触。这个例子在 Scheme48、Petite Chez Scheme、SCM 和 Gauche 上都能运行，演示了怎样在运行时使用 syntax-rules 的模式匹配机制。
+本文说明，运行时确实有宏。宏，即语法变换器和语法对象，可以存在变量里，传给普通过程，在运行时应用。文中举了三个例子。最后一个例子只用 syntax-rules，而且写的时候格外留心，务求没有一处同 R5RS 相抵触。这个例子在 Scheme48、Petite Chez Scheme、SCM 和 Gauche 上都能运行，演示了怎样在运行时使用 syntax-rules 的模式匹配机制。
 
 例如，对下面的表达式求值，就编译了一个变换器，并把结果同名字 `foo` 关联起来：
 
@@ -813,12 +813,12 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/run-time-macros.txt")[给出更多例子的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/run-time-macros.txt")[给出更多例子的 USENET 文章]（已收入本文集的《一等的宏：在运行时作模式匹配》）（纯文本文件） \
 题为 First-class macros: pattern-match at run-time，发表于 comp.lang.scheme 新闻组，2004 年 1 月 28 日（星期三）20:30:54 -0800。
 
 == 可移植的 R5RS syntax-rule 跟踪器
 
-开发复杂的 syntax-rules 时，我们也许想看看中间几步展开的结果。有些 Scheme 系统可能有跟踪宏的设施，比如 `expand1`。下面介绍一个小窍门，极其简单，也不完全通用，却颇有用，能让我们看到宏展开的中间结果。这个办法应该在任何 R5RS Scheme 中都管用：
+开发复杂的 syntax-rules 时，也许想看看中间几步展开的结果。有些 Scheme 系统可能有跟踪宏的设施，比如 `expand1`。下面介绍一个小窍门，极其简单，也不完全通用，却颇有用，借它能看到宏展开的中间结果。这个办法应该在任何 R5RS Scheme 中都管用：
 
 ```scheme
 (define-syntax mtrace
@@ -829,7 +829,7 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
       x))))
 ```
 
-我们可以用 `mtrace` 把一个宏表达式，或者一条 syntax-rule 的模板部分，括起来。下面的文章举例说明了怎样用 `mtrace` 来跟踪一个复杂的递归宏——`letrec`——的展开。
+可以用 `mtrace` 把一个宏表达式，或者一条 syntax-rule 的模板部分，括起来。下面的文章举例说明了怎样用 `mtrace` 来跟踪 `letrec` 这个复杂的递归宏的展开。
 
 === 版本
 
@@ -837,12 +837,12 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/macro-trace.txt")[给出更多例子和实现的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/macro-trace.txt")[给出更多例子和实现的 USENET 文章]（已收入本文集的《查看宏展开的结果》）（纯文本文件） \
 题为 Re: See results of macro expansion，发表于 comp.lang.scheme 新闻组，2004 年 11 月 2 日（星期二）17:15:22 -0800。
 
 == 宏展开时的环境和用作标识符的 S 表达式
 
-我们引入宏 `make-env`，用它来维护一个宏展开时的环境。我们可以在这个环境中绑定值（把值同键关联起来），再按键查出值来。这个环境用的是词法作用域。我们可以用一个绑定遮蔽另一个。例如：
+宏 `make-env` 用来维护一个宏展开时的环境。可以在这个环境中绑定值（把值同键关联起来），再按键查出值来。这个环境用的是词法作用域，可以用一个绑定遮蔽另一个。例如：
 
 ```scheme
 (make-env
@@ -859,7 +859,7 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
 ; ==> (list 1 2 (list 3 2))
 ```
 
-我们把宏展开时的环境用在了一个不同寻常的地方：写程序时，拿 S 表达式而不是符号当标识符。程序是个闭项。把所有标识符都做 α 改名，程序的意义不变。因此，标识符不必非是符号不可。只要能比较相等，什么都行。是 Al Petrofsky 向我指出了这个关键之处。下面的宏 `make-env1` 把这个想法推广到拿表当标识符：这个宏维护一个语法环境，键是 S 表达式，值是相应的标识符。例如，下面是#emph[正确的] Scheme 代码：
+宏展开时的环境，用在了一个不同寻常的地方：写程序时，拿 S 表达式而不是符号当标识符。程序是个闭项。把所有标识符都作 α 改名，程序的意义不变。因此，标识符不必非是符号不可。只要能比较相等，什么都行。是 Al Petrofsky 向我指出了这个关键之处。下面的宏 `make-env1` 把这个想法推广到拿表当标识符：这个宏维护一个语法环境，键是 S 表达式，值是相应的标识符。例如，下面是#emph[正确的] Scheme 代码：
 
 ```scheme
 (make-env1
@@ -878,9 +878,9 @@ syntax-rules 能判定某些参数在字面上是什么类型：序对、向量�
        'abx 'ab 'x)))
 ```
 
-`(lambda ((id a b ...)) body)` 这一形式把键 `(a b c ...)` 绑定到值 `temp~xxx`。这个值是 syntax-rules 宏生成的一个临时的、染了色的标识符。卫生性保证这些标识符是唯一的。宏 `make-env1` 把 `(lambda ((id a b ...)) body)` 改写成 `(lambda (temp~xxx) re-written-body)`。我们确实可以在 lambda 的体里用像 `(id a b ...)` 这样的复合标识符。这里 `id` 和“查找”同义。在#emph[当前环境]（由 `make-env1` 隐式维护）中展开 `id`，就会把 `(id a b ...)` 换成相应的值——标识符 `temp~xxx`——它正是 lambda 所绑定的那一个标识符。这是让整套办法行得通的关键条件。
+`(lambda ((id a b ...)) body)` 这一形式把键 `(a b c ...)` 绑定到值 `temp~xxx`。这个值是 syntax-rules 宏生成的一个临时的、染了色的标识符。卫生性保证这些标识符是唯一的。宏 `make-env1` 把 `(lambda ((id a b ...)) body)` 改写成 `(lambda (temp~xxx) re-written-body)`。的确可以在 lambda 的体里用像 `(id a b ...)` 这样的复合标识符。这里 `id` 和“查找”同义。在#emph[当前环境]（由 `make-env1` 隐式维护）中展开 `id`，就会把 `(id a b ...)` 换成相应的值，即标识符 `temp~xxx`，它正是 lambda 所绑定的那一个标识符。这是让整套办法行得通的关键条件。
 
-拿复杂的 S 表达式表示标识符，目的在于这样的表达式可以用 syntax-rules 来操纵。我们真的能写出拼接标识符的 syntax-rule 宏。下面提到的代码做的恰是这件事。
+拿复杂的 S 表达式表示标识符，目的在于这样的表达式可以用 syntax-rules 来操纵。真的能写出拼接标识符的 syntax-rule 宏。下面提到的代码做的恰是这件事。
 
 === 版本
 
@@ -902,13 +902,13 @@ How to Write Seemingly Unhygienic and Referentially Opaque Macros with Syntax-ru
 
 == 参数化的语法：运行时没有解释开销的解释器
 
-用 Scheme 写解释器，借此实现领域专用语言，是教科书上的典型应用。即使源语言实质上就是 Scheme 本身（的一个子集），我们也可能想写个解释器：也许因为源语言的求值顺序不同于宿主 Scheme 系统的，也许因为我们要加上跟踪的功能，也许因为我们想用非标准的方式解释 Scheme 表达式。部分求值和许多程序分析，比如数据流和控制流分析，都能表述为非标准的、抽象的解释。
+用 Scheme 写解释器，借此实现领域专用语言，是教科书上的典型应用。即使源语言实质上就是 Scheme 本身（的一个子集），也可能想写个解释器：也许因为源语言的求值顺序不同于宿主 Scheme 系统的，也许因为要加上跟踪的功能，也许因为想用非标准的方式解释 Scheme 表达式。部分求值和许多程序分析，比如数据流和控制流分析，都能表述为非标准的、抽象的解释。
 
-解释器在表示成数据结构的源语言表达式上做 fold。因此，运行时它得反复遍历表达式，辨认出原始的表达式形式，再分派给各自的处理例程：这就是“按语法分派”。分派是所谓“解释开销”的一个来源。假如源语言和宿主系统唯一的区别在于标准库函数的语义，我们可以把源语言表达式变成一个 thunk，编译好，再用 `set!` 重新定义标准库函数，然后求值。现在源语言表达式能“全速”运行了——差不多吧。在编译源表达式的时候，必须告诉编译器不要内联标准函数，否则重新定义它们就不起作用了。因此，间接调用标准函数的开销依然存在。要是我们想重新定义 `if`、`lambda` 或应用这样的特殊形式，例如要规定某一种求值顺序，那么这种减少开销的办法就不适用了。
+解释器在表示成数据结构的源语言表达式上作 fold。因此，运行时它得反复遍历表达式，辨认出原始的表达式形式，再分派给各自的处理例程：这就是“按语法分派”。分派是所谓“解释开销”的一个来源。假如源语言和宿主系统唯一的区别在于标准库函数的语义，就可以把源语言表达式变成一个 thunk，编译好，再用 `set!` 重新定义标准库函数，然后求值。现在源语言表达式能“全速”运行了，差不多吧。在编译源表达式的时候，必须告诉编译器不要内联标准函数，否则重新定义它们就不起作用了。因此，间接调用标准函数的开销依然存在。要是想重新定义 `if`、`lambda` 或应用这样的特殊形式，例如要规定某一种求值顺序，那么这种减少开销的办法就不适用了。
 
-我们说明怎样避免在运行时按语法分派，怎样对特殊形式做抽象，赋予 `lambda`、应用等种种非标准的含义来解释一个表达式。代码用 R5RS Scheme 写成。关键在于把按语法分派放到宏展开时做。我们给出一个 R5RS 宏 `xlate`，它取一个表达式和一个环境。环境是一张关联表，给出了内置构造、库函数和特殊形式（包括应用）的解释。宏 `xlate` 遍历给定的源语言表达式，辨认出原始形式，把环境当作代换，替换这些原始形式。得到的 Scheme 表达式（其中内置构造和特殊形式已有了新的定义）可以照常交给宿主 Scheme 系统求值或编译。为避免在变量环境中查找的开销，我们用高阶抽象语法。
+本文说明怎样避免在运行时按语法分派，怎样对特殊形式作抽象，赋予 `lambda`、应用等种种非标准的含义来解释一个表达式。代码用 R5RS Scheme 写成。关键在于把按语法分派放到宏展开时做。R5RS 宏 `xlate` 接受表达式和环境。环境是一张关联表，给出了内置构造、库函数和特殊形式（包括应用）的解释。宏 `xlate` 遍历给定的源语言表达式，辨认出原始形式，把环境当作代换，替换这些原始形式。得到的 Scheme 表达式（其中内置构造和特殊形式已有了新的定义）可以照常交给宿主 Scheme 系统求值或编译。为避免在变量环境中查找的开销，这里用高阶抽象语法。
 
-第一个例子是标准解释：我们解释一个 Scheme 表达式，就和宿主 Scheme 系统对它求值一样。下面的翻译就是恒等变换。
+第一个例子是标准解释：解释一个 Scheme 表达式，就和宿主 Scheme 系统对它求值一样。下面的翻译就是恒等变换。
 
 ```scheme
 (define-syntax standard
@@ -927,7 +927,7 @@ How to Write Seemingly Unhygienic and Referentially Opaque Macros with Syntax-ru
 ; 12
 ```
 
-一个极简单的非标准解释是数一数表达式中“构造子”的个数。现在每个表达式，连同 lambda 表达式在内，求值都得到一个整数。我们不再把抽象当作值。
+一个极简单的非标准解释是数一数表达式中“构造子”的个数。现在每个表达式，连同 lambda 表达式在内，求值都得到一个整数。抽象不再当作值。
 
 ```scheme
 (define-syntax count-ctr
@@ -948,9 +948,9 @@ How to Write Seemingly Unhygienic and Referentially Opaque Macros with Syntax-ru
 ; 8
 ```
 
-在这个非标准解释下，我们一直用的那个例子求值得到 8，因为里面有两个 `lambda`、两个字面常量、两次乘法和两次应用。
+在这个非标准解释下，一直在用的那个例子求值得到 8，因为里面有两个 `lambda`、两个字面常量、两次乘法和两次应用。
 
-我们的主要例子是分别按值调用、按引用调用和按名调用这几种求值策略，对源语言表达式求值。我们还可以做部分求值和 CPS 转换，正如那篇 tagless-typed 论文所述。
+主要的例子是分别按值调用、按引用调用和按名调用这几种求值策略，对源语言表达式求值。还可以作部分求值和 CPS 转换，正如那篇 tagless-typed 论文所述。
 
 === 版本
 

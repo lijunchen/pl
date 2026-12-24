@@ -36,6 +36,9 @@ ALIASES = {
     "tagless-final/tagless-typed.html": "tagless-final/",
     "c++-digest/": "cpp-digest/",
     "c++-digest/Functional-Cpp.html": "cpp-digest/Functional-Cpp.html",
+    "c++-digest/computable-include.txt": "cpp-digest/computable-include.txt",
+    "c++-digest/tcp_relay.txt": "cpp-digest/tcp_relay.txt",
+    "LinAlg.README.txt": "Algorithms/LinAlg/README.txt",
     "c++-digest/Lambda-CPP-more.html": "cpp-digest/Lambda-CPP-more.html",
 }
 

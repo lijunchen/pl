@@ -56,7 +56,7 @@ Web 代理是代表用户在网上冲浪的应用程序；它们做的事情之�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/web-robot.txt")[Tcl, Scheme, Web, robot \[Re: Why Scheme?\]]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/web-robot.txt")[Tcl, Scheme, Web, robot \[Re: Why Scheme?\]]（已收入本文集的《Tcl、Perl 与 Scheme：网络机器人与去除 HTML 标签》）（纯文本文件） \
 1999 年 12 月 26 日星期日 22:50:47 GMT 贴在新闻组 comp.lang.scheme 上的文章。文中有这个股票报价机器人的 Scheme 和 Tcl 源代码。Scheme 代码中包括 `get-url` 函数的源代码。
 
 #link("https://okmij.org/ftp/syscall-interpose.html")[把单向、双向和 TCP 管道当作普通文件]（已收入本文集的《不打补丁，在链接时从用户层截获系统调用、介入库函数》） \
@@ -81,7 +81,7 @@ Web 代理是代表用户在网上冲浪的应用程序；它们做的事情之�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/extended_file_names.txt")[Way extended handling of files and "files"]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/extended_file_names.txt")[Way extended handling of files and "files"]（已收入本文集的《文件名里有什么：文件与“文件”的大大扩展》）（纯文本文件） \
 1999 年 2 月 21 日星期日 22:57:26 GMT 贴在新闻组 comp.lang.scheme 上的文章
 
 #link("https://okmij.org/ftp/syscall-interpose.html")[把单向、双向和 TCP 管道当作普通文件]（已收入本文集的《不打补丁，在链接时从用户层截获系统调用、介入库函数》） \
@@ -267,7 +267,7 @@ HTTP 服务器处理形如 \
 #link("https://okmij.org/ftp/Scheme/tail-f.scm")[注释详尽的源代码。]（纯文本文件） \
 代码实现了全部的 CGI 功能、tail-f 功能和服务器推送。它还声明并实现了一个循环缓冲区对象，可以单独使用。
 
-#link("https://okmij.org/ftp/web-computer.txt")[The Web IS a computer, HTML its language (and a pushy Scheme CGI setting it off)]（纯文本文件） \
+#link("https://okmij.org/ftp/web-computer.txt")[The Web IS a computer, HTML its language (and a pushy Scheme CGI setting it off)]（已收入本文集的《网络就是计算机，HTML 是它的语言》）（纯文本文件） \
 1997 年 3 月 25 日星期二 13:17:13 CST 贴在新闻组 comp.lang.scheme、comp.programming、comp.infosystems.www.authoring.cgi 和 comp.infosystems.www.misc 上的 USENET 文章。
 
 === 所需的软件

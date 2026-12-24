@@ -26,7 +26,7 @@
 - #link("https://okmij.org/ftp/continuations/undelimited.html")[不定界 continuation 不是函数]（已收入本文集的《不定界 continuation 是余值而不是函数》）
 - #link("https://okmij.org/ftp/formalizations/index.html#shift")[定界控制的类型可靠性的机械化证明]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》）
 - 带嵌套事务的 CGI 程序设计所用的可持久化的定界 continuation
-- #link("https://okmij.org/ftp/Streams.html#zip-folds")[如何 zip 两个 fold]（已收入本文集的《流与增量处理》）：一个完整的表库，表表示为两个 continuation
+- #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样 zip 两个 fold]（已收入本文集的《流与增量处理》）：一个完整的列表库，列表表示为两个 continuation
 - 带定界控制（提示符有类型）的简单类型 lambda 演算不是强正规化的
 - #link("https://okmij.org/ftp/continuations/implementations.html#denot")[多提示符定界控制的可执行的直接指称语义]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
 - 借助定界 continuation 得到一般递归类型
@@ -39,7 +39,7 @@
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[带定界控制的分阶段]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
 - #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]（已收入本文集的《把半隐式的成批远程代码执行看作分阶段》）：把半隐式的成批远程代码执行看作分阶段
 - #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
-- #link("https://okmij.org/ftp/Haskell/polyvariadic.html")[多变元函数与关键字参数：对上下文的类型做模式匹配]（已收入本文集）
+- #link("https://okmij.org/ftp/Haskell/polyvariadic.html")[多变元函数与关键字参数：对上下文的类型作模式匹配]（已收入本文集）
 - #link("https://okmij.org/ftp/ML/ML.html#poly-exn")[把提示符看作局部异常]（已收入本文集的《ML 程序设计》）
 - ML 中的#link("https://okmij.org/ftp/ML/ML.html#resumable-exn")[可恢复异常]（已收入本文集的《ML 程序设计》）
 - #link("https://okmij.org/ftp/continuations/green-fork.html")[把 shift 看作 green fork]（已收入本文集）
@@ -61,7 +61,7 @@
 
 这份教程想领大家轻松跨进 continuation 的门槛，尝尝用控制操作符 `shift` 和 `reset`、用一等定界 continuation 编程的滋味。教程不假定听众对 continuation 已有所知，要帮助大家动手写出简单的协程和非确定性搜索。有了这番准备，CW 2011 的报告听起来应该更容易懂，也更能领略其中的妙处。
 
-我们假定听众对函数式程序设计语言，如 OCaml、Standard ML、Scheme 和 Haskell，有起码的了解。无须事先懂得 continuation。欢迎大家带上笔记本电脑跟着写程序。
+听众需要对函数式程序设计语言，如 OCaml、Standard ML、Scheme 和 Haskell，有起码的了解。无须事先懂得 continuation。欢迎大家带上笔记本电脑跟着写程序。
 
 === 版本
 
@@ -78,14 +78,14 @@ OchaCaml 和 Haskell 的教程讲义 \
 #link("https://okmij.org/ftp/continuations/Haskell-tutorial.pdf")[`Haskell-tutorial.pdf`]（86K）
 
 #link("https://okmij.org/ftp/continuations/ContExample.hs")[`ContExample.hs`]（4K） \
-用 Haskell 的 `Cont` 单子——定界控制的单子——写的 shift/reset 示例代码
+用 Haskell 的 `Cont` 单子（定界控制的单子）写的 shift/reset 示例代码
 
 #link("https://okmij.org/ftp/continuations/ContTutorial.hs")[`ContTutorial.hs`]（9K） \
 教程中 Haskell 部分的完整代码
 
 == Slide-Effect：幻灯片的叠层与定界控制
 
-凡是用 PowerPoint、Beamer，乃至老式的普通幻灯片做过报告的人，恐怕都试过叠层（overlay）：逐步显露或隐去一张幻灯片的部分内容，就能简单地做出动画效果。不过，意识到自己这样做就在体验定界控制的人，想来不多。怎么回事呢？本文就来细说。我们将会看到，定界控制相当普遍。即使程序设计语言或系统没有专门的定界控制设施，也能实现定界控制。我们还要看看，当真有这种设施——定界控制操作符——时，它能带来什么。即便是定界控制的行家，在这里也许也能看到点新鲜东西：一个可多次调用的定界控制的实际例子。人们以为这种定界控制既少有人用，也少有用处，以至于有些系统干脆不提供它。
+凡是用 PowerPoint、Beamer，乃至老式的普通幻灯片做过报告的人，恐怕都试过叠层（overlay）：逐步显露或隐去一张幻灯片的部分内容，就能简单地做出动画效果。不过，意识到自己这样做就在体验定界控制的人，想来不多。怎么回事呢？本文就来细说。定界控制其实相当普遍。即使程序设计语言或系统没有专门的定界控制设施，也能实现定界控制。还要看看，当真有这种设施，即定界控制操作符时，它能带来什么。即便是定界控制的行家，在这里也许也能看到点新鲜东西：一个可多次调用的定界控制的实际例子。人们以为这种定界控制既少有人用，也少有用处，以至于有些系统干脆不提供它。
 
 贯穿全文的例子是一张相当典型的带叠层的 Beamer 幻灯片：
 
@@ -110,11 +110,11 @@ It has several points
 \end{frame}
 ```
 
-这里，`\only<numbers>{content}` 表示 `content` 只出现在 `numbers` 列出的那些叠层上（`\note<X>{Y}` 基本上就是 `\only<X>{\note{Y}}` 的简写）。因此，这张幻灯片有四个叠层（提到的叠层编号最大是 4）。在第一个叠层上，分项列举的清单里只有最上面那一项（附有第一条备注，显不显示备注取决于 Beamer 的设置）。这一项和它上面的文字一直保留到最后。第二个叠层添了清单的第二项（和相应的备注），也一直保留下去。下一个叠层又添了第三项，到最后一个叠层，这一项就被换掉了。当然，Beamer 还有别的叠层操作符，不过它们要么能用 `\only` 实现，要么实现方式与之相仿。因此我们只考虑 `\only`。
+这里，`\only<numbers>{content}` 表示 `content` 只出现在 `numbers` 列出的那些叠层上（`\note<X>{Y}` 基本上就是 `\only<X>{\note{Y}}` 的简写）。因此，这张幻灯片有四个叠层（提到的叠层编号最大是 4）。在第一个叠层上，分项列举的清单里只有最上面那一项（附有第一条备注，显不显示备注取决于 Beamer 的设置）。这一项和它上面的文字一直保留到最后。第二个叠层添了清单的第二项（和相应的备注），也一直保留下去。下一个叠层又添了第三项，到最后一个叠层，这一项就被换掉了。当然，Beamer 还有别的叠层操作符，不过它们要么能用 `\only` 实现，要么实现方式与之相仿。因此只考虑 `\only`。
 
-我们要介绍并比较 `\only` 的两种实现，一种不用定界控制，一种用。Beamer 是用 TeX 写的，而 TeX 这门语言不太适合用来表述算法（泛泛地说，也不太适合用来编程）。我们改用 OCaml。OCaml（至少到 4.14 版为止）有通用的定界控制设施（`delimcc` 库），第二种实现要用到它。
+本文要介绍并比较 `\only` 的两种实现，一种不用定界控制，一种用。Beamer 是用 TeX 写的，而 TeX 这门语言不太适合用来表述算法（泛泛地说，也不太适合用来编程），所以改用 OCaml。OCaml（至少到 4.14 版为止）有通用的定界控制设施（`delimcc` 库），第二种实现要用到它。
 
-Beamer 读进上面这张幻灯片的 TeX 代码，输出若干页 PDF，每个叠层一页。在 OCaml 的实现里，我们专注于叠层的展开，略去排版和 PDF 的绘制。也就是说，给定一个带叠层操作符的帧，把它展开成一张由“画好”的帧组成的表，里面不再有叠层操作符。帧在 OCaml 里的表示，恐怕是能想到的最朴素的了，就是一个 `frame` 数据结构：
+Beamer 读进上面这张幻灯片的 TeX 代码，输出若干页 PDF，每个叠层一页。在 OCaml 的实现里，专注于叠层的展开，略去排版和 PDF 的绘制。也就是说，给定一个带叠层操作符的帧，把它展开成一张由“画好”的帧组成的列表，里面不再有叠层操作符。帧在 OCaml 里的表示，恐怕是能想到的最朴素的了，就是一个 `frame` 数据结构：
 
 ```ocaml
 type frame = Frame of string * content list
@@ -127,9 +127,9 @@ type frame = Frame of string * content list
 let frame t c = Frame(t,c)
 ```
 
-帧的内容由字面字符串、分项清单和备注组成，刚好够我们的例子用。要把它排成 Markdown、HTML 或别的什么格式都很容易。
+帧的内容由字面字符串、分项清单和备注组成，刚好够这个例子用。要把它排成 Markdown、HTML 或别的什么格式都很容易。
 
-至于叠层，我们假定只有这么一个最小的接口：
+至于叠层，假定只有这么一个最小的接口：
 
 ```ocaml
 module type framer = sig
@@ -138,7 +138,7 @@ module type framer = sig
 end
 ```
 
-函数 `make_overlays` 接受一个帧#emph[表达式]（用 thunk 表示），其中可以有 `only`，返回一张由完整的帧组成的表，每个叠层一帧。叠层表达式中可以出现的函数 `only`，只在列出的那些叠层上显示它的 `content`。上面那张 Beamer 幻灯片在 OCaml 中表示如下。这里用的实际上是一门简单的嵌入式 DSL，用来写带叠层的幻灯片。
+函数 `make_overlays` 接受一个帧#emph[表达式]（用 thunk 表示），其中可以有 `only`，返回一张由完整的帧组成的列表，每个叠层一帧。叠层表达式中可以出现的函数 `only`，只在列出的那些叠层上显示它的 `content`。上面那张 Beamer 幻灯片在 OCaml 中表示如下。这里用的实际上是一门简单的嵌入式 DSL，用来写带叠层的幻灯片。
 
 ```ocaml
 module Ex(S:framer) = struct
@@ -164,7 +164,7 @@ module Ex(S:framer) = struct
 end
 ```
 
-显然，用 OCaml 写幻灯片远不如用 TeX 方便（用带可选参数的智能构造子，或者更好些，用 `ppx` 预处理器，可以多少弥补一点）。我们把 `framer` 接口的实现显式地做成了这段代码的参数，因为要有两种实现。
+显然，用 OCaml 写幻灯片远不如用 TeX 方便（用带可选参数的智能构造子，或者更好些，用 `ppx` 预处理器，可以多少弥补一点）。`framer` 接口的实现显式地作成了这段代码的参数，因为要有两种实现。
 
 `framer` 的第一种实现，很可能就是 Beamer 实现叠层展开的办法。想法很简单：反复执行帧表达式，每次换一个动态环境，也就是换一个当前叠层编号。操作符 `\only<numbers>{content}`（OCaml 中的 `only [numbers] content`#footnote[译注　原文此处作 `note [numbers] content`，据上下文和代码改。]）略去它的 `content`，除非 `numbers` 列出了当前叠层的编号。
 
@@ -209,7 +209,7 @@ frame "My Slide" [
  ]
 ```
 
-按从左到右的顺序求值时，先求 `Lit "This is my talk"`，再求 `Lit "It has several points"`，然后进入 `List` 表达式，对它的第一项求值。求值在堆上构造 `content` 数据结构，把它们连起来，从栈上引用它们。现在到了第一个 `only`。各叠层的公共部分到这里为止：有些叠层接下来有 `Lit "Then it comes to that";`，有些则没有。不论哪种情形，到此为止的栈是共享的。从一个选择点恢复计算，同时共享此前得到的结果——定界控制恰好就是干这个的。
+按从左到右的顺序求值时，先求 `Lit "This is my talk"`，再求 `Lit "It has several points"`，然后进入 `List` 表达式，对它的第一项求值。求值在堆上构造 `content` 数据结构，把它们连起来，从栈上引用它们。现在到了第一个 `only`。各叠层的公共部分到这里为止：有些叠层接下来有 `Lit "Then it comes to that";`，有些则没有。不论哪种情形，到此为止的栈是共享的。从一个选择点恢复计算，同时共享此前得到的结果，定界控制恰好就是干这个的。
 
 ```ocaml
 module FramerCont : framer = struct
@@ -222,11 +222,11 @@ module FramerCont : framer = struct
 ...
 ```
 
-与 `FramerState` 一样，`make_overlays` 和 `only` 这两个操作也要通信，这一回用的是控制而不是可变状态。（顺便说一句，很早就有人指出，可变状态可以用定界控制模拟。）通信是单向的，很简单：`only` 把它的参数报告给接收方（也叫 handler，是 `make_overlays` 的一部分），把活儿全交给它干。要紧的是，`only` 在它被求值的那一点捕获栈的一部分，作为 continuation `k`。一旦调用这个 continuation，帧表达式的求值就从保存下来的那一点继续进行。这个 continuation 可以调用好几次，每次恢复计算，都从同一个共享的栈开始。
+与 `FramerState` 一样，`make_overlays` 和 `only` 这两个操作也要通信，这一回用的是控制而不是可变状态。（顺便说一句，很早就有人指出，可变状态可以用定界控制模拟。）通信是单向的，很简单：`only` 把它的参数报告给接收方（也叫 handler，是 `make_overlays` 的一部分），把活儿全交给它干。要紧的是，对 `only` 求值时，它就在那一点捕获栈的一部分，作为 continuation `k`。一旦调用这个 continuation，帧表达式的求值就从保存下来的那一点继续进行。这个 continuation 可以调用好几次，每次恢复计算，都从同一个共享的栈开始。
 
 函数 `make_overlays` 试着从 `only numbers content` 接着往下求值两次：一次是为 `numbers` 中列出的那些叠层（因而包括 `content`），一次是为没列出的那些叠层。`only` 的 continuation 中还可能有另一个 `only`，又是一个选择点。不过，并非所有选择都可行，因为沿着 `only` 的一个选择继续下去，就对叠层编号加上了约束。函数 `make_overlays` 跟踪这些约束，细节见源代码。总之，`FramerCont` 构造叠层时保持了共享，避免了无谓的重复求值。
 
-要强调的是，`only` 的 continuation `k` 被调用（重新装入）了两次，这就是所谓可多次调用（multi-shot）的定界控制。从第 5 版起，OCaml 以代数效应的形式提供定界控制，不过是“一次性”（one-shot）的：捕获的 continuation 只能重新装入一次（往往几乎是当即就装入）。这的确是定界控制最常见的用法。要表示非确定性，可多次调用的定界控制必不可少（见概率程序设计库 Hansei），而一般人以为它也就只有这个用处。看到可多次调用的定界控制还另有用处，多少让人（包括我在内）有点意外。
+要强调的是，`only` 的 continuation `k` 调用（重新装入）了两次，这就是所谓可多次调用（multi-shot）的定界控制。从第 5 版起，OCaml 以代数效应的形式提供定界控制，不过是“一次性”（one-shot）的：捕获的 continuation 只能重新装入一次（往往几乎是当即就装入）。这的确是定界控制最常见的用法。要表示非确定性，可多次调用的定界控制必不可少（见概率程序设计库 Hansei），而一般人以为它也就只有这个用处。看到可多次调用的定界控制还另有用处，多少让人（包括我在内）有点意外。
 
 PDF 本身就有叠层，或者说转场，不过除 Acrobat 之外，似乎很少有阅读器实现它。要是有人想写个支持转场的 PDF 阅读器，本文或许可以作个参考。说不定还会想用用定界控制……
 
@@ -250,7 +250,7 @@ David Wingate, Andreas Stuhlmüller and Noah D. Goodman: Lightweight Implementat
 
 == 定界控制与广度优先、深度优先和迭代加深搜索
 
-这份教程式的 Haskell 代码举例说明定界控制在非确定性搜索中的应用。对于同一个非确定性程序，我们能换用不同的搜索策略，而无须改写程序。办法是把非确定性计算#emph[具体化]为一棵惰性搜索树，随后就能以不同的方式考察这棵树。于是，非确定性搜索的策略写出来就是标准的深度优先、广度优先等等的树遍历。
+这份教程式的 Haskell 代码举例说明定界控制在非确定性搜索中的应用。对于同一个非确定性程序，能换用不同的搜索策略，而无须改写程序。办法是把非确定性计算#emph[具体化]为一棵惰性搜索树，随后就能以不同的方式考察这棵树。于是，非确定性搜索的策略写出来就是标准的深度优先、广度优先等等的树遍历。
 
 搜索树就是普通的树数据类型，分支按需构造。树可以是无穷的，下面的例子就是如此。
 
@@ -258,22 +258,22 @@ David Wingate, Andreas Stuhlmüller and Noah D. Goodman: Lightweight Implementat
 data SearchTree a = Leaf a | Node [() -> SearchTree a]
 ```
 
-我们实现三种树遍历，把叶节点的值收集到一张表里：
+这里实现三种树遍历，把叶节点的值收集到一个列表里：
 
 ```haskell
 dfs, bfs, iter_deepening :: SearchTree a -> [a]
 ```
 
-（实际上，广度优先搜索我们用了好几个版本，优化的程度各不相同。）
+（实际上，广度优先搜索用了好几个版本，优化的程度各不相同。）
 
-借助标准单子变换器库中的 `Cont` 单子及其操作 `shift` 和 `reset`，我们实现两个原语：从一张有限表中非确定性地选出一个值，以及把一个计算具体化为一棵 `SearchTree`：
+借助标准单子变换器库中的 `Cont` 单子及其操作 `shift` 和 `reset`，来实现两个原语：从一张有限列表中非确定性地选出一个值，以及把一个计算具体化为一棵 `SearchTree`：
 
 ```haskell
 choose :: [a] -> Cont (SearchTree w) a
 reify  :: Cont (SearchTree a) a -> SearchTree a
 ```
 
-别的非确定性操作——`failure`、`mplus`（把两个计算合在一起）、`choose'`（从一张可能无穷的表里选择）——都是用 `choose` 写的。
+别的非确定性操作，即 `failure`、`mplus`（把两个计算合在一起）、`choose'`（从一张可能无穷的列表里选择），都是用 `choose` 写的。
 
 贯穿始终的例子是一个实际的归纳程序设计问题的简化版：给定一串输入输出对 `[(Int,Int)]`，求一个具有这种输入输出行为的 `Int->Int` 函数。搜索范围内的函数由下面的数据结构表示：
 
@@ -304,7 +304,7 @@ an_exp =
  where numbers = [-2..2]
 ```
 
-搜索树无穷，深度优先搜索便用不得。广度优先和迭代加深都是完备的策略，只要有解就都找得着。例如，给定输入输出对序列 `[(0,1), (1,1), (2,3)]`，我们找到 `K 1 :+ (X :* (K (-1) :+ X))`（对应于函数 `1 + x*(x-1)`），它的行为的确如所给的那样。在稍大一点的问题 `[(0,1), (1,1), (2,3), (-1,3)]` 上做基准测试，优化过的广度优先搜索耗用 303MB 内存，迭代加深则用 64MB（时间大致一样）。这个归纳程序设计问题虽说是个玩具，却并不简单。给定输入输出对 `[(0,1), (1,3), (-1,3), (2,15)]`，广度优先搜索很快就分配了 8GB 内存，被内核杀掉了。迭代加深分配得慢得多，最后还是到了 8GB，也送了命。
+搜索树无穷，深度优先搜索便用不得。广度优先和迭代加深都是完备的策略，只要有解就都找得着。例如，给定输入输出对序列 `[(0,1), (1,1), (2,3)]`，就找到 `K 1 :+ (X :* (K (-1) :+ X))`（对应于函数 `1 + x*(x-1)`），它的行为的确如所给的那样。在稍大一点的问题 `[(0,1), (1,1), (2,3), (-1,3)]` 上作基准测试，优化过的广度优先搜索耗用 303MB 内存，迭代加深则用 64MB（时间大致一样）。这个归纳程序设计问题虽说是个玩具，却并不简单。给定输入输出对 `[(0,1), (1,3), (-1,3), (2,15)]`，广度优先搜索很快就分配了 8GB 内存，让内核杀掉了。迭代加深分配得慢得多，最后还是到了 8GB，也送了命。
 
 === 版本
 
@@ -316,14 +316,14 @@ an_exp =
 完整的 Haskell 代码，附有大量注释、说明和测试。注释解释了搜索树何以要这样定义，里面为什么要有一个 thunk。
 
 #link("https://okmij.org/ftp/kakuritu/Hansei.html#derivation")[Embedded probabilistic programming]（已收入本文集的《嵌入式概率领域专用语言 HANSEI：离散分布、重要性采样、嵌套推断》） \
-论文解释了如何把非确定性程序具体化为惰性搜索树。这里用的是同样的技术，只是改用 Haskell 而不用 OCaml，也不涉及概率。
+论文解释了怎样把非确定性程序具体化为惰性搜索树。这里用的是同样的技术，只是改用 Haskell 而不用 OCaml，也不涉及概率。
 
 #link("https://okmij.org/ftp/Haskell/index.html#memo-off")[Preventing memoization in (AI) search problems]（已收入本文集的《Haskell 程序设计杂篇》） \
 讲解避免不合心意的隐式记忆化的诀窍。
 
 Joachim Breitner: dup -- Explicit un-sharing in Haskell \
 2012 年 7 月。#link("https://arxiv.org/abs/1207.2017") \
-详细讨论不想要的记忆化以及如何避免它。
+详细讨论不想要的记忆化以及怎样避免它。
 
 == 怎样去掉动态提示符：静态与动态定界 continuation 操作符的表达力相同
 
@@ -331,7 +331,7 @@ Joachim Breitner: dup -- Explicit un-sharing in Haskell \
 
 报告形式地证明了用 `shift` 实现的 `control` 的确有它的标准归约语义。
 
-报告给出了已知最简单的 `control`、`shift0` 和 `control0`（类似 `cupto`）的 Scheme 实现。用报告里的方法我们还能再设计出 700 个定界控制操作符，随心所欲地切分和组合栈片段。
+报告给出了已知最简单的 `control`、`shift0` 和 `control0`（类似 `cupto`）的 Scheme 实现。用报告里的方法还能再设计出 700 个定界控制操作符，随心所欲地切分和组合栈片段。
 
 === 参考文献
 
@@ -352,7 +352,7 @@ Technical Report TR611, Department of Computer Science, Indiana University, 2005
 
 == 轻轻松松修改回答类型：有类型的定界控制操作符的提示符传递风格翻译
 
-定界控制操作符有个突出特点，能在计算过程中修改回答类型。有了这个特点，即回答类型修改（简称 ATM），各种有意思的程序，如有类型的 printf，都可以表达得简洁漂亮。不过，要把这些操作符嵌入标准的函数式语言也就难了。这篇论文给出一个有类型的翻译，把带 ATM 的定界控制操作符 shift 和 reset 翻译到一门熟悉的语言中去。那门语言有多提示符的 shift 和 reset，却没有 ATM。这样一来，在标准语言里不改动类型系统也能用上 ATM。我们的翻译推广了 Kiselyov 用直接风格实现有类型的 printf 的做法：用两个提示符来模拟回答类型的修改，在计算过程中传递这两个提示符。我们证明了这个翻译保持定型。由于朴素的提示符传递风格翻译即使遇到纯的项也会生成并传递许多提示符，我们又给出一个优化过的翻译，只在有需要时才生成提示符，同样保持定型。最后，我们给出一个 tagless-final 风格的实现，单凭构造方式就保证了定型正确。
+定界控制操作符有个突出特点，能在计算过程中修改回答类型。有了这个特点，即回答类型修改（简称 ATM），各种有意思的程序，如有类型的 printf，都可以表达得简洁漂亮。不过，要把这些操作符嵌入标准的函数式语言也就难了。这篇论文给出一个有类型的翻译，把带 ATM 的定界控制操作符 shift 和 reset 翻译到一门熟悉的语言中去。那门语言有多提示符的 shift 和 reset，却没有 ATM。这样一来，在标准语言里不改动类型系统也能用上 ATM。这个翻译推广了 Kiselyov 用直接风格实现有类型的 printf 的做法：用两个提示符来模拟回答类型的修改，在计算过程中传递这两个提示符。我们证明了这个翻译保持定型。由于朴素的提示符传递风格翻译即使遇到纯的项也会生成并传递许多提示符，我们又给出一个优化过的翻译，只在有需要时才生成提示符，同样保持定型。最后，我们给出一个 tagless-final 风格的实现，单凭构造方式就保证了定型正确。
 
 这是与 Ikuo Kobori 和 Yukiyoshi Kameyama 的合作研究。
 
@@ -366,11 +366,11 @@ Electronic Proceedings in Theoretical Computer Science EPTCS 212 (Post-Proceedin
 
 == 带嵌套事务的 CGI 程序设计所用的可持久化的定界 continuation
 
-我们介绍一个简单的 CGI 框架，用来编写带嵌套事务的 Web 程序。框架用的是原封不动的 OCaml 系统，配上任意一个也原封不动的 Web 服务器（如 Apache）。有了这个库，写 Web 应用（CGI 脚本）就跟用 read 和 printf 写交互式控制台程序一样直截了当。脚本写起来，像讲故事似的，自自然然地一问一答，尽可以用词法作用域、异常、可变数据和别的命令式特性（要是用得着的话）。脚本甚至能当作交互式控制台应用来编译、运行。给基本的读写原语换个实现，控制台程序就成了 CGI 脚本。
+这是一个简单的 CGI 框架，用来编写带嵌套事务的 Web 程序。框架用的是原封不动的 OCaml 系统，配上任意一个也原封不动的 Web 服务器（如 Apache）。有了这个库，写 Web 应用（CGI 脚本）就跟用 read 和 printf 写交互式控制台程序一样直截了当。脚本写起来，像讲故事似的，自自然然地一问一答，尽可以用词法作用域、异常、可变数据和别的命令式特性（要是用得着的话）。脚本甚至能当作交互式控制台应用来编译、运行。给基本的读写原语换个实现，控制台程序就成了 CGI 脚本。
 
-我们的库依赖于提供可持久化的定界 continuation 的 delimcc 库。捕获的定界 continuation 可以存到磁盘上，留待日后在另一个进程中加载和恢复。也可以把捕获的 continuation 序列化，编码成字符串，嵌到响应所返回的网页表单的隐藏字段中。用了 continuation，我们就可以免去迭代，靠“后退”按钮来办。定界 continuation 自然地支持“线程局部”的作用域，序列化出来也很紧凑。这个库在现成的 OCaml 系统上就能用，系统不必做任何改动。
+这个库依赖于提供可持久化的定界 continuation 的 delimcc 库。捕获的定界 continuation 可以存到磁盘上，留待日后在另一个进程中加载和恢复。也可以把捕获的 continuation 序列化，编码成字符串，嵌到响应所返回的网页表单的隐藏字段中。用了 continuation，就可以免去迭代，靠“后退”按钮来办。定界 continuation 自然地支持“线程局部”的作用域，序列化出来也很紧凑。这个库在现成的 OCaml 系统上就能用，系统不必做任何改动。
 
-定界 continuation 还帮我们实现了嵌套事务。一个简单的博客应用演示了用户怎样在编辑和预览博文之间任意往返，甚至可以开好几个窗口。写好的文章却只能提交一次。
+靠定界 continuation 还实现了嵌套事务。一个简单的博客应用演示了用户怎样在编辑和预览博文之间任意往返，甚至可以开好几个窗口。写好的文章却只能提交一次。
 
 === 版本
 
@@ -396,7 +396,7 @@ let loop () =
   push_prompt p (fun () -> let r = delta () in fun v -> r) delta
 ```
 
-单中杰还给出了解释：回答类型是个箭头类型，藏着一个递归类型。换句话说，`delta` 的类型 `unit -> 'a` 隐去了回答类型，也隐去了这个函数不纯这一事实。
+单中杰还给出了解释：回答类型是个箭头类型，藏着一个递归类型。换句话说，`delta` 的类型 `unit -> 'a` 隐去了回答类型，也看不出这个函数是不纯的。
 
 Olivier Danvy 好意指出，他和 Andrzej Filinski 在 1998 年也设计过一个类似的不终止的例子，用的是他们在 SML/NJ 里实现的那个版本的 shift。他们的例子同样靠的是回答类型为箭头类型。
 
@@ -447,21 +447,21 @@ Proc. Functional Programming Languages and Computer Architecture Conf., June 26-
 
 == 按名调用的有类型 shift/reset 演算
 
-我们给出一个 Church 风格、按名调用的 lambda 演算，带有定界控制操作符 shift/reset 和一等上下文。除通常的 lambda 抽象——容许代入一般的项，甚至带效应的项——之外，这个演算还支持严格的 lambda 抽象。后者只能应用于值。reset 和严格函数对值的需求决定了求值顺序。这个演算与熟悉的按值调用的 shift/reset 演算最为接近，借助严格函数就能把后者嵌入进来。
+本文提出 Church 风格、按名调用的 lambda 演算，带有定界控制操作符 shift/reset 和一等上下文。通常的 lambda 抽象容许代入一般的项，甚至带效应的项；除此之外，这个演算还支持严格的 lambda 抽象。后者只能应用于值。reset 和严格函数对值的需求决定了求值顺序。这个演算与熟悉的按值调用的 shift/reset 演算最为接近，借助严格函数就能把后者嵌入进来。
 
 这个演算是有类型的，项和上下文都赋有类型。类型对操作语义作抽象解释，因而简明地描述了对项求值时可能出现的一切效应。有的项无论处在什么上下文中，也无论环境给它的自由变量（如果有的话）绑定什么，求值时都不发生效应，即不含 shift 转移；这样的项赋以纯类型。求值时可能含 shift 转移的项则有带效应的类型，它既描述这个项最终的回答类型，也描述对它求值所需的定界上下文。控制操作符可以改变所在上下文的回答类型。
 
 === 参考文献
 
 #link("https://okmij.org/ftp/gengo/cbn-xi-calc.elf")[`cbn-xi-calc.elf`]（19K） \
-实现动态语义（`eval*` 关系）和类型推断（`teval` 关系）的 Twelf 代码。`teval` 关系是确定的，而且终止，从而构造性地证明了我们这个 Church 风格的演算的类型系统是可判定的。代码中有大量给项求值和确定它的类型的例子。
+实现动态语义（`eval*` 关系）和类型推断（`teval` 关系）的 Twelf 代码。`teval` 关系是确定的，而且终止，这就构造性地证明了这个 Church 风格的演算的类型系统是可判定的。代码中有大量给项求值和确定它的类型的例子。
 
 #link("https://okmij.org/ftp/gengo/gengo-side-effects-cbn.pdf")[`gengo-side-effects-cbn.pdf`]（161K） \
 Call-by-name linguistic side effects \
 ESSLLI 2008 Workshop on Symmetric calculi and Ludics for the semantic interpretation. 4-7 August, 2008. Hamburg, Germany.
 
 #link("https://okmij.org/ftp/gengo/index.html#nl-cbe")[Compilation by evaluation as syntax-semantics interface]（已收入本文集的《自然语言语义学》） \
-有类型的按名调用的 shift/reset 的第一个有意思的应用，原来出自语言学。这篇论文分几步发展出这个演算，图 3 给出了最后所得演算的语法和动态语义，图 4、5 给出了类型系统。文中详述了几个归约和类型重构的例子，并讨论了相关工作。
+有类型的按名调用的 shift/reset 的第一个有意思的应用，竟出自语言学。这篇论文分几步发展出这个演算，图 3 给出了最后所得演算的语法和动态语义，图 4、5 给出了类型系统。文中详述了几个归约和类型重构的例子，并讨论了相关工作。
 
 前面“定界 continuation 的一个子结构类型系统”一节 \
 那篇 TLCA 2007 的论文引入了一种抽象解释技术，用来重构定界控制演算里一个项的效应类型。这种技术把项逐步归约到它的抽象形式，也就是类型。TLCA 论文用的是按值调用的演算，带有所谓动态控制操作符 `shift0`。这里，我们把这种技术用在带静态控制操作符 `shift` 的按名调用演算上。
@@ -470,7 +470,7 @@ ESSLLI 2008 Workshop on Symmetric calculi and Ludics for the semantic interpreta
 
 在近作 “Typed Dynamic Control Operators for Delimited Continuations” 中，Kameyama 和 Yonezawa 在他们的多态定型的 prompt/control 演算里展示了一个发散项。因此，他们的这个演算与 Asai 和 Kameyama 的多态定型的 shift/reset 演算不同，不是强正规化的。与无类型的情形不同，有类型的 control 不能用 shift 宏表达。Kameyama 和 Yonezawa 猜想，在他们的演算里也能表达（有类型的）不动点操作符。这个猜想是对的。下面沿用他们论文中的记法，来推导这个不动点组合子。不过，这个组合子的类型并不完全多态，结果类型必须有居留项。
 
-设 `f` 是个类型为 `a -> a` 的纯函数，`d` 是类型为 `a` 的一个值（论文里把 `d` 写成一个黑点）。像论文里一样，我们用 `#` 表示 prompt。表达式
+设 `f` 是个类型为 `a -> a` 的纯函数，`d` 是类型为 `a` 的一个值（论文里把 `d` 写成一个黑点）。像论文里一样，用 `#` 表示 prompt。表达式
 
 ```
 #( control k.(f #(k d; k d)) ; control k.(f #(k d; k d)) )
@@ -486,7 +486,7 @@ ESSLLI 2008 Workshop on Symmetric calculi and Ludics for the semantic interpreta
 #(f #(f #(f ..... )))
 ```
 
-我们用的是按值调用的语言，所以上面的结果用处还不太大，好歹是个不错的开端。我们只需做个 η 展开：设 `f` 的类型是 `(a->b) -> (a->b)`。令 `d` 为任意一个类型为 `a->b` 的值，它见证了返回类型有居留项。我们构造项
+这里用的是按值调用的语言，所以上面的结果用处还不太大，好歹是个不错的开端。只需作个 η 展开：设 `f` 的类型是 `(a->b) -> (a->b)`。令 `d` 为任意一个类型为 `a->b` 的值，它见证了返回类型有居留项。构造项
 
 ```
 FX = #( control k.(f (\x . #(k d; k d) x)) ; control k.(f (\x . #(k d; k d) x)) )
@@ -500,11 +500,11 @@ FX = #( control k.(f (\x . #(k d; k d) x)) ; control k.(f (\x . #(k d; k d) x)) 
 f (\x . #(k d; k d) x)
 ```
 
-注意到 `k d` 正是 `control k.(f (\x . #(k d; k d) x))`，我们就得到 `f (\x . FX x)`。
+注意到 `k d` 正是 `control k.(f (\x . #(k d; k d) x))`，就得到 `f (\x . FX x)`。
 
 于是，`FX x` 等于 `f (\x . FX x) x`，这就是说，`FX` 是 `f` 的按值调用的不动点。
 
-手头虽没有 Kameyama 和 Yonezawa 的演算的实现，我们仍能用从 cupto 导出的 control 来测试这个表达式。后者在 OCaml 中有实现。我们无法检验这个 fix 的定型，因为 cupto 的类型系统太粗了。不过，我们能检验它的动态行为。为了不必传递结果类型有居留项的见证，我们把结果类型定为 `a->a`，它显然有居留项，就是恒等函数。
+手头虽没有 Kameyama 和 Yonezawa 的演算的实现，仍能用从 cupto 导出的 control 来测试这个表达式。后者在 OCaml 中有实现。这个 fix 的定型无法检验，因为 cupto 的类型系统太粗了。不过，它的动态行为可以检验。为了不必传递结果类型有居留项的见证，把结果类型定为 `a->a`，它显然有居留项，就是恒等函数。
 
 === 版本
 
@@ -520,7 +520,7 @@ Proc. Fifth Asian Symposium on Programming Languages and Systems (APLAS 2007), L
 
 == 借助定界 continuation 得到一般递归类型
 
-一般递归类型通常定义为（见 Kameyama 和 Yonezawa）`\mu X. F[X]`，其中 `X` 可以在 `F[X]` 中负出现（即逆变地出现）。如果 `X` 只正出现（如在整数表的类型 `\mu X. (1 + Int * X)` 中），所得的类型常称为归纳类型。
+一般递归类型通常定义为（见 Kameyama 和 Yonezawa）`\mu X. F[X]`，其中 `X` 可以在 `F[X]` 中负出现（即逆变地出现）。如果 `X` 只正出现（如在整数列表的类型 `\mu X. (1 + Int * X)` 中），所得的类型常称为归纳类型。
 
 一个一般递归类型，比如 `\mu X. X->Int->Int`，可以用下面的签名来刻画：
 
@@ -534,7 +534,7 @@ end
 
 条件是 `(unwrap . wrap)` 为恒等函数。只要有了这个签名的一个实现，就可以把无类型 lambda 演算中像 `\x. x x` 这样的项抄到有类型的演算里去。
 
-ML 里，利用同构递归（数据）类型就能给出 `RecType` 的一个实现。然而还有另一个实现，用的是 ML 的异常。由于异常是定界控制的特例，我们又得到了一个证明：带有 cupto 一类的定界控制的简单类型 lambda 演算不是强正规化的。
+ML 里，利用同构递归（数据）类型就能给出 `RecType` 的一个实现。然而还有另一个实现，用的是 ML 的异常。由于异常是定界控制的特例，这就又得到了一个证明：带有 cupto 一类的定界控制的简单类型 lambda 演算不是强正规化的。
 
 === 版本
 

@@ -21,7 +21,7 @@
 
 == OCaml 中的定界控制，抽象地讲和具体地讲
 
-我们描述 OCaml 中多提示符定界控制操作符的第一个#emph[直接]实现。说它直接，是因为它只捕获控制栈中用得着的那一段。这个实现是个库，无须改动 OCaml 的编译器或运行时系统，因而与现有的 OCaml 源代码和二进制代码完全兼容。从 2006 年起，这个库在实践中就用得很有成效。
+在 OCaml 中#emph[直接]实现多提示符的定界控制操作符，这是第一次。说它直接，是因为它只捕获控制栈中用得着的那一段。这个实现是个库，无须改动 OCaml 的编译器或运行时系统，因而与现有的 OCaml 源代码和二进制代码完全兼容。从 2006 年起，这个库在实践中就用得很有成效。
 
 我们从定义性机器出发，逐步细化，导出一台抽象机，再把这个库作为抽象机的实现来介绍。从抽象机的角度看，我们得以提炼出一套极小的 API，叫作 scAPI，实现多提示符定界控制，有它就够了。我们论证，一个语言系统只要支持异常处理和栈溢出处理，就支持 scAPI。以 OCaml 的字节码系统和本机码系统为例，我们的库说明了如何用 scAPI 在一门有类型的语言里实现多提示符定界控制。这个办法是通用的，已经有人用它给别的现有语言系统添上了多提示符定界控制。
 
@@ -264,7 +264,7 @@ PDF 的第 57 页定义了多提示符定界控制的冒泡（自底向上）归
 Kenichi Asai and Yukiyoshi Kameyama: Polymorphic Delimited Continuations. APLAS 2007 \
 #link("http://logic.cs.tsukuba.ac.jp/~kam/paper/aplas07.pdf")
 
-#link("https://okmij.org/ftp/continuations/genuine-shift-reset.txt")[`genuine-shift-reset.txt`]（6K） \
+#link("https://okmij.org/ftp/continuations/genuine-shift-reset.txt")[`genuine-shift-reset.txt`]（已收入本文集的《Haskell98 中真正的 shift/reset》）（6K） \
 Genuine shift/reset in Haskell98 \
 宣布 Haskell 实现的消息，并用参数化（广义）单子来讲解这个实现。2007 年 12 月 12 日（星期三）02:23:52 -0800（PST）发到 Haskell 邮件列表上。
 
@@ -288,7 +288,7 @@ OchaCaml 有两大特色，一是 `shift`/`reset` 的类型系统具有回答类
 
 == R5RS Scheme 中的多提示符定界控制
 
-我们展示 OCaml 多提示符定界控制库 delimcc 的 R5RS Scheme 版。从 `cupto` 到 `control`、`shift0`、`shift` 的多提示符版本，这个库把定界控制操作符全都实现了，提供的是 Dybvig、Peyton Jones 和 Sabry 所提接口的一个超集。
+这是 OCaml 多提示符定界控制库 delimcc 的 R5RS Scheme 版。从 `cupto` 到 `control`、`shift0`、`shift` 的多提示符版本，这个库把定界控制操作符全都实现了，提供的是 Dybvig、Peyton Jones 和 Sabry 所提接口的一个超集。
 
 这个库靠 `call/cc` 捕获 continuation。凡是用 `call/cc` 来实现定界控制的，包括 Filinski 最初对 shift 的实现，碰上别的效应时都得格外小心，这个库也不例外。这里说的别的效应包括动态绑定、异常，或是另有地方独立使用 `call/cc`。
 
@@ -399,7 +399,7 @@ Scheme 过程 `with-input-from-file` 负责打开文件，并在返回时把文�
 
 经由捕获的 continuation 重新进入动态作用域时，这段代码还会恢复新绑定。例子见所附代码。
 
-显然，要是不用 `call/cc` 而用定界 continuation 操作符来作非局部的控制转移，也会碰到同样的问题。定界控制也需要像 `dynamic-wind` 这样的东西。幸好，定界控制又让我们能自己写出 `dynamic-wind`。
+显然，要是不用 `call/cc` 而用定界 continuation 操作符来作非局部的控制转移，也会碰到同样的问题。定界控制也需要像 `dynamic-wind` 这样的东西。幸好，有了定界控制，又能自己写出 `dynamic-wind`。
 
 我们不用 `shift`，改用一个跟它完全等价的控制操作符 `yield`。许多用 `shift` 的地方，实际上用的就是 `yield`。（`shift` 能用 `yield` 写出来，反之亦然，所以表达力一点也没有损失。）
 

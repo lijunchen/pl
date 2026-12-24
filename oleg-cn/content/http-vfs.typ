@@ -6,7 +6,7 @@
 
 HTTPFS 项目的目标，是让人通过一条 HTTP 管道访问远程的文件、目录和其他容器（例如结构化文本文档、操作系统的表）。HTTPFS 系统允许取回、#emph[创建]和#emph[修改]这些资源，就像它们是本地文件系统上的普通文件和目录一样。远程主机可以是任何能运行 Perl CGI 脚本的 UNIX 或 Win9x/WinNT 机器，可以直接访问，也可以经由 Web 代理或网关访问。HTTPFS 完全在用户空间运行。目前的实现完全支持读取远程 HTTP 主机上的文件，以及创建、写入、追加和截断文件。对于并发的文件访问，HTTPFS 提供的隔离级别比 POSIX 文件系统语义所规定的更强，更接近 AFS。它既提供程序接口，即大家熟悉的 `open()`、`read()`、`write()`、`close()` 等调用，也提供交互界面，即通过流行的文件浏览器 Midnight Commander 来使用。
 
-HTTPFS 让人得以一窥 Plan9 的一颗明珠——给各不相同的资源以统一的、以文件为中心的命名——却不需要 Plan9。这个文件系统展示了 HTTP 的本领：它能做的远不止传送网页。HTTP 有望成为头号协议，把计算、存储等资源黏合在一起，组成一个分布式系统——就像 9P 在 Plan9 中扮演的角色。
+给各不相同的资源以统一的、以文件为中心的命名，是 Plan9 的一颗明珠；有了 HTTPFS，不需要 Plan9 也能一窥它的光彩。这个文件系统展示了 HTTP 的本领：它能做的远不止传送网页。HTTP 有望成为头号协议，把计算、存储等资源黏合在一起，组成一个分布式系统——就像 9P 在 Plan9 中扮演的角色。
 
 HTTPFS 的几篇文章主张：与一句流行的口号#emph[相反]，不是浏览器成了操作系统，而是#emph[操作系统本身]就是浏览器。
 
@@ -38,7 +38,7 @@ GNU Midnight Commander
 
 == 历史
 
-#link("https://okmij.org/ftp/http-mcfs.txt")[Bridging HTTP FS and a Network File System MCFS]（纯文本文件）， \
+#link("https://okmij.org/ftp/http-mcfs.txt")[Bridging HTTP FS and a Network File System MCFS]（已收入本文集的《在 HTTP 文件系统与网络文件系统 MCFS 之间架桥》）（纯文本文件）， \
 发表在 `comp.os.linux.development.system, comp.infosystems.www.misc, comp.os.linux.misc, comp.client-server, comp.os.misc` 新闻组上的一篇 USENET 文章，1998 年 8 月 21 日（星期五）19:59:18 GMT。
 
 #link("https://okmij.org/ftp/USENIX99/US98talk.tar.gz")[HTTP Virtual File System for Midnight Commander]（一组 `.html` 网页） \

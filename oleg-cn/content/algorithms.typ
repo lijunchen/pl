@@ -22,7 +22,7 @@
 - #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html")[并行地做 fold]（已收入本文集的《幺半群与并行之乐》）
 - 用动态规划使文本两端对齐得最好
 - 推导计算所有大小为 N 的子集的快速函数
-- #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样把两个 fold 做 zip]（已收入本文集的《流与增量处理》）：以 fold 表示表的一套完整的库
+- #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样把两个 fold 做 zip]（已收入本文集的《流与增量处理》）：以 fold 表示列表的一套完整的库
 - 表示关于知识的知识：“S 先生与 P 先生”谜题
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[左 fold 与右 fold：理论与实践]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
 - #link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用应用序的项重写系统生成高效的中值滤波器]（已收入本文集的《用于代码生成的应用序项重写系统及其终止性分析》）
@@ -31,7 +31,7 @@
 - #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[递归枚举二进制算术关系]（已收入本文集的《Prolog 与逻辑程序设计》）——从加法到对数——把它们表为合取与析取
 - #link("https://okmij.org/ftp/Algorithms/circle-segments-intersect-p.html")[判定圆上两段弧是否相交]（已收入本文集的《判定地球上两块区域是否相交》），或判定地球表面上两个经纬度矩形是否相交，附正确性证明
 - #link("https://okmij.org/ftp/Communications.html#cpp.advio")[算术压缩]（已收入本文集的《通信》）
-- #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[探求最好的汇集遍历接口]（已收入本文集的《增量的多层输入处理与汇集枚举》）：从枚举器到游标
+- #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#enumerator-stream")[探求最好的汇集遍历接口]（已收入本文集的《增量的多层输入处理与汇集枚举》）：从 enumerator 到游标
 - #link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[谈树中的父指针]（已收入本文集的《XML 与 Scheme》）
 - #link("https://okmij.org/ftp/Computation/dynamic-binding.html#tree-outline")[打印剪枝后的树的大纲]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 - 序列的笛卡儿积
@@ -46,7 +46,7 @@
 
 == 表示关于知识的知识：“S 先生与 P 先生”谜题
 
-我们给出“S 先生与 P 先生”谜题的一个简洁的 Haskell 解法。我们用的是模态的多世界语义，编码起来很直截了当。
+“S 先生与 P 先生”谜题，用 Haskell 来解十分简洁。我们用的是模态的多世界语义，编码起来很直截了当。
 
 John McCarthy 是这样出题的。我们挑两个数 `a` 和 `b`，使得 `a>=b`，两个数都在 \[2,99\] 这个范围内。把积 `a*b` 告诉 P 先生，把和 `a+b` 告诉 S 先生。于是有了下面这段对话：
 
@@ -70,7 +70,7 @@ John McCarthy 是这样出题的。我们挑两个数 `a` 和 `b`，使得 `a>=b
 John McCarthy: Formalization of two Puzzles Involving Knowledge. 1987 \
 #link("http://www-formal.stanford.edu/jmc/puzzles.html")
 
-#link("https://okmij.org/ftp/Haskell/Mr-S-P.lhs")[`Mr-S-P.lhs`]（4K） \
+#link("https://okmij.org/ftp/Haskell/Mr-S-P.lhs")[`Mr-S-P.lhs`]（已收入本文集的《S 先生与 P 先生之谜》）（4K） \
 完整的文学程序设计风格的 Haskell98 代码。 \
 最早提到这段代码的是 2003 年 1 月 27 日贴在 Lambda-the-Ultimate 上的一则消息。这一版加上了简单的记忆化。
 
@@ -115,7 +115,7 @@ Proc. 15th International Conference on Conceptual Structures (ICCS). LNCS 4604, 
 
 == 一趟选出树中一个随机节点：从证明到代码
 
-我们给出一个过程，从一棵树中随机选出一个节点，每个节点被选中的概率都一样。我们只遍历一遍树，事先也不知道树中有多少个节点。这个可证明正确的算法是蓄水池抽样的一个实例。
+怎样从一棵树中随机选出一个节点，使每个节点选中的概率都一样？下面的过程就能做到。我们只遍历一遍树，事先也不知道树中有多少个节点。这个可证明正确的算法是蓄水池抽样的一个实例。
 
 过程用 R5RS Scheme 的纯函数式子集写成，附有正确性证明。得强调一下，证明不是写完代码以后补上的，而是和实现一起做出来的。按我们的经验，琢磨该怎样证明，再把证明写下来，对设计算法和写代码着实大有帮助。证明一写完，代码立刻就有了，而且一次就跑通了。
 
@@ -150,7 +150,7 @@ David Eppstein（livejournal.com 用户 11011110）指出，本题是凹的一�
 
 == 推导计算所有大小为 N 的子集的快速函数
 
-下面这篇分上下两部分的文章试图给这样一个问题设计出最快的解法：给定一个集合，找出它的所有给定大小的子集。确切地说，给定集合 `L` 和数 `N`，返回 `L` 的所有基数为 `N` 的子集组成的集合。集合用表表示。我们用 R5RS Scheme。
+下面这篇分上下两部分的文章试图给这样一个问题设计出最快的解法：给定一个集合，找出它的所有给定大小的子集。确切地说，给定集合 `L` 和数 `N`，返回 `L` 的所有基数为 `N` 的子集组成的集合。集合用列表表示。我们用 R5RS Scheme。
 
 上篇从问题的数学定义出发，得到一个简单、正确、效率却不高的解法。然后我们试着有系统地优化这个函数，直到得到最快的函数，比迄今提出的其他解法都快得多。最后的解法仍然是纯函数式的。我们还演示了，各种算法相比谁快谁慢，选用哪个 Scheme 解释器还真有关系。
 
@@ -160,10 +160,10 @@ David Eppstein（livejournal.com 用户 11011110）指出，本题是凹的一�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/subsets-size-n-part1.txt")[`subsets-size-n-part1.txt`]（13K） \
+#link("https://okmij.org/ftp/Scheme/subsets-size-n-part1.txt")[`subsets-size-n-part1.txt`]（已收入本文集的《求给定大小的所有子集：最快的纯函数式解法》）（13K） \
 上篇。最初以 Re: Subsets of a list 为题，于 2002 年 1 月 12 日星期六 00:52:23 -0800 贴在新闻组 comp.lang.scheme 上。
 
-#link("https://okmij.org/ftp/Scheme/subsets-size-n-part2.txt")[`subsets-size-n-part2.txt`]（9K） \
+#link("https://okmij.org/ftp/Scheme/subsets-size-n-part2.txt")[`subsets-size-n-part2.txt`]（已收入本文集的《求给定大小的所有子集：最快的纯函数式解法》）（9K） \
 下篇。最初以 The FASTEST subsets function \[Was: Subsets of a list\] 为题，于 2002 年 1 月 12 日星期六 00:56:01 -0800 贴在新闻组 comp.lang.scheme 上。 \
 文章后来又补上了一个进一步优化的解法，编译后性能应当更好。
 
@@ -193,12 +193,12 @@ David Eppstein（livejournal.com 用户 11011110）指出，本题是凹的一�
 Melissa O'Neill: Re: Genuine Eratosthenes sieve \
 几封解释筛法及其与冒牌货的区别的信，2007 年 2 月贴在 Haskell-Cafe 邮件列表上。
 
-#link("https://okmij.org/ftp/Scheme/Eratosthenes-sieve.txt")[`Eratosthenes-sieve.txt`]（6K） \
+#link("https://okmij.org/ftp/Scheme/Eratosthenes-sieve.txt")[`Eratosthenes-sieve.txt`]（已收入本文集的《Eratosthenes 筛法：从 Scheme 过程到 syntax-rules 宏》）（6K） \
 Eratosthenes sieve and its optimal implementation \
 解释原来的埃拉托色尼筛法及其优化。 \
 原文以 Re: arbitrary precision rationals 为题，于 2001 年 11 月 13 日星期二 15:07:34 -0800 贴在新闻组 comp.lang.scheme 上。
 
-#link("https://okmij.org/ftp/Haskell/number-sieve.lhs")[`number-sieve.lhs`]（4K） \
+#link("https://okmij.org/ftp/Haskell/number-sieve.lhs")[`number-sieve.lhs`]（已收入本文集的《更好的 Eratosthenes 筛法与幸运数》）（4K） \
 纯函数式的、极简的埃拉托色尼筛法和幸运数筛法的文学程序设计风格的 Haskell98 源代码。 \
 代码最初见于 2007 年 2 月 12 日星期一 18:37:46 -0800（PST）贴在 Haskell-Cafe 邮件列表上的文章 Even better Eratosthenes sieve and lucky numbers。
 
@@ -233,6 +233,6 @@ Lucky numbers: another number sieve \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/cross-product.txt")[`cross-product.txt`]（2K） \
+#link("https://okmij.org/ftp/Scheme/cross-product.txt")[`cross-product.txt`]（已收入本文集的《序列的叉积》）（2K） \
 Re: combinatorial stuff ?? \
 带有完整代码和运行记录的文章，2001 年 1 月 11 日星期四 19:59:45 GMT 贴在新闻组 comp.lang.scheme 上。

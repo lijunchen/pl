@@ -45,7 +45,7 @@
 #link("https://okmij.org/ftp/Scheme/flatten-list.scm")[flatten-list.scm]（3K） \
 源代码
 
-#link("https://okmij.org/ftp/Scheme/virus-flattener.txt")[Flattening a (cyclic) list by a lazy virus]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/virus-flattener.txt")[Flattening a (cyclic) list by a lazy virus]（已收入本文集的《用惰性病毒压平（循环）表》）（纯文本文件） \
 介绍这个技巧的文章，1997 年 10 月 20 日星期一 18:19:12 GMT 贴在新闻组 `comp.lang.scheme` 上
 
 === 所需的软件
@@ -66,7 +66,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/monadic-io.txt")[展示这种单子式方案的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/monadic-io.txt")[展示这种单子式方案的 USENET 文章]（已收入本文集的《Scheme 中的单子式 I/O》）（纯文本文件） \
 文章“Monadic scheme of I/O”，1998 年 3 月 29 日星期日 21:45:07 GMT 贴在新闻组 `comp.lang.scheme`、`comp.lang.lisp`、`comp.lang.functional` 上
 
 #link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》） \
@@ -96,10 +96,10 @@ Philip Wadler, How to Declare an Imperative - ACM Computing Surveys, 1997, v. 29
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/priority-queue-complexity.txt")[一篇 USENET 文章，形式证明某个优先队列实现的复杂度。]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/priority-queue-complexity.txt")[一篇 USENET 文章，形式证明某个优先队列实现的复杂度。]（已收入本文集的《优先队列与树堆：效率和复杂度证明》）（纯文本文件） \
 文章以“Can one prove complexity of priority queues?”为题，于 1998 年 10 月 12 日星期一 23:51:39 GMT 贴在新闻组 `comp.lang.scheme` 上
 
-#link("https://okmij.org/ftp/Scheme/Scheme-meta-language.txt")[一篇对上文作反思的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/Scheme-meta-language.txt")[一篇对上文作反思的 USENET 文章]（已收入本文集的《用计算机语言表达形式证明：以 Scheme 论 Scheme》）（纯文本文件） \
 文章以“Expressing formal proofs in a computer language: Y Scheme”为题，于 1998 年 10 月 18 日星期日 20:58:45 GMT 贴在新闻组 `comp.lang.scheme`、`comp.theory`、`sci.logic` 上
 
 #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 `call/cc` 的不动点]（已收入本文集的《不定界 continuation 是余值而不是函数》） \
@@ -117,7 +117,7 @@ Philip Wadler, How to Declare an Imperative - ACM Computing Surveys, 1997, v. 29
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/keyword-arguments.txt")[Implementing keyword and default arguments, function's resource database]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/keyword-arguments.txt")[Implementing keyword and default arguments, function's resource database]（已收入本文集的《实现关键字参数和默认参数：作为环境的参数表》）（纯文本文件） \
 1998 年 10 月 27 日星期二 20:55:50 GMT 贴在新闻组 `comp.lang.dylan`、`comp.lang.clos`、`comp.lang.scheme`、`comp.functional` 上的文章
 
 #link("https://okmij.org/ftp/Scheme/macros.html#keyword-args")[带关键字参数（带标号的参数）的宏]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
@@ -144,7 +144,7 @@ Database as-a (OO)P language: late binding, delegation, inheritance, and the Fra
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/closures-assignment.txt")[文章正文，附示范用的 Scheme 代码。]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/closures-assignment.txt")[文章正文，附示范用的 Scheme 代码。]（已收入本文集的《闭包、赋值与环境》）（纯文本文件） \
 文章以“Re: Closures without assignment”为题，分两条消息贴在新闻组 `comp.lang.functional` 上，时间是 2003 年 5 月 28 日星期三 15:45:19 -0700 和 2003 年 5 月 29 日星期四 16:39:58 -0700
 
 == Scheme 中的 zipper
@@ -161,7 +161,7 @@ zipper 是具体化为数据结构的#emph[定界 continuation]。不知为何�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/zipper-in-scheme.txt")[Zipper in scheme]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/zipper-in-scheme.txt")[Zipper in scheme]（已收入本文集的《Scheme 中的 zipper：遍历函数的导数》）（纯文本文件） \
 这篇文章的第一版于 2004 年 10 月 24 日星期日 16:19:36 -0700 贴在新闻组 `comp.lang.scheme` 上
 
 #link("https://okmij.org/ftp/Scheme/xml.html#SXML-diff")[用更新游标联合处理两个不可变的 SXML 文档]（已收入本文集的《XML 与 Scheme》）
@@ -182,11 +182,11 @@ Final Shift for Call/cc: Direct Implementation of Shift and Reset. ICFP 2002, pp
 
 == 把多值看作一种效应。单子式反射与具体化
 
-我们给出对 Scheme 中多值的一种看法，希望它不那么令人困惑：把多值看作一种计算上的#emph[异常]。函数 `values` 以多于或少于一个参数调用时，根本不返回，而是抛出一个异常。文章定义了一种翻译，把 R5RS Scheme 翻译成一种没有多值、但有 SRFI-12 异常的 Scheme。
+怎样看待 Scheme 中的多值？这里换一种看法，希望不那么令人困惑：把多值看作一种计算上的#emph[异常]。函数 `values` 以多于或少于一个参数调用时，根本不返回，而是抛出一个异常。文章定义了一种翻译，把 R5RS Scheme 翻译成一种没有多值、但有 SRFI-12 异常的 Scheme。
 
 和任何效应一样，多值不是一等的。不过，我们可以把效应转换成它的指称。指称是一等值，可以存放在数据结构中，可以传给函数，也可以从函数返回。我们还可以把效应的指称变回效应本身。第一种操作——从效应到其指称——叫作（单子式）具体化；它的逆操作叫作（单子式）反射。文章详细阐述了 R5RS Scheme 中多值效应的这一对反射／具体化操作。
 
-第二篇文章写得更早，演示了其他效应的具体化／反射，例如运行时异常（如对空表取 `car`）。这种技术使得错误处理可以是词法作用域的。我们要指出，用异常编程类似于多线程编程。把异常具体化，就能把对异常的处理挂起，从而引入“临界区”。换句话说，有了具体化／反射，用异常编程就成了“协作式多线程”，而不是“抢占式多线程”。
+第二篇文章写得更早，演示了其他效应的具体化／反射，例如运行时异常（如对空表取 `car`）。用这种技术，错误处理可以是词法作用域的。我们要指出，用异常编程类似于多线程编程。把异常具体化，就能把对异常的处理挂起，从而引入“临界区”。换句话说，有了具体化／反射，用异常编程就成了“协作式多线程”，而不是“抢占式多线程”。
 
 === 版本
 
@@ -194,10 +194,10 @@ Final Shift for Call/cc: Direct Implementation of Shift and Reset. ICFP 2002, pp
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/multiple-values-effect.txt")[Multiple values as an effect]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/multiple-values-effect.txt")[Multiple values as an effect]（已收入本文集的《把多值看作效应》）（纯文本文件） \
 这篇 USENET 文章最初于 2003 年 10 月 21 日星期二 13:11:27 -0700 贴在新闻组 `comp.lang.scheme` 上
 
-#link("https://okmij.org/ftp/Scheme/reified-exceptions.txt")[Reified exceptions]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/reified-exceptions.txt")[Reified exceptions]（已收入本文集的《具体化的异常：给 (car '()) 加 1》）（纯文本文件） \
 文章表明，其他效应，如除以零或对空表取 `car`，也可以具体化，从而当作一等值来处理。文章最初以“Re: multilambda implementation: recreational macrology challenge!”为题，于 2002 年 6 月 10 日星期一 13:16:23 -0700 贴在新闻组 `comp.lang.scheme` 上
 
 == 逻辑程序设计的滋味
@@ -227,10 +227,10 @@ Scheme 中一个更完善的逻辑程序设计系统，是《The Reasoned Scheme
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/interaction-env-unreliable.txt")[Re: define-top-level-value]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/interaction-env-unreliable.txt")[Re: define-top-level-value]（已收入本文集的《在自定义环境中求值，以及为何不能依赖交互环境》）（纯文本文件） \
 2003 年 8 月 10 日星期日 15:51:18 -0700 贴在新闻组 `comp.lang.scheme` 上的文章
 
-#link("https://okmij.org/ftp/Scheme/eval-in-env.txt")[Re: Eval and Define]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/eval-in-env.txt")[Re: Eval and Define]（已收入本文集的《在自定义环境中求值，以及为何不能依赖交互环境》）（纯文本文件） \
 附有代码和运行记录的文章，最初于 2001 年 12 月 30 日星期日 15:41:44 -0800 贴在新闻组 `comp.lang.scheme` 上
 
 == CL/Scheme 的四个求值器及其 `bottom` 项
@@ -241,7 +241,7 @@ Common Lisp/Scheme 系统内置的求值器不止一个，而是四个。除了�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/lambda-calculi-of-Scheme.txt")[Lambda-calculi of four built-in CL/Scheme evaluators]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/lambda-calculi-of-Scheme.txt")[Lambda-calculi of four built-in CL/Scheme evaluators]（已收入本文集的《CL 与 Scheme 内建的四个求值器各是什么 lambda 演算》）（纯文本文件） \
 1999 年 7 月 11 日星期日 22:33:16 GMT 贴在新闻组 `comp.lang.functional`、`comp.lang.lisp`、`comp.lang.scheme` 上的文章
 
 == Scheme 中的惰性 Fibonacci #emph[流]：值还是宏
@@ -272,13 +272,13 @@ Scheme 宏代码
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/lazy-Fibonacci.txt")[Lazy Fibonacci Scheme]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/lazy-Fibonacci.txt")[Lazy Fibonacci Scheme]（已收入本文集的《Scheme 中的惰性斐波那契数列》）（纯文本文件） \
 附有完整代码和运行记录的文章，1998 年 12 月 23 日星期三 15:01:28 贴在新闻组 `comp.lang.scheme` 上
 
 前文“摊平（循环的）表时的惰性求值与惰性递归”一节 \
 Scheme 中惰性流的又一个例子
 
-#link("https://okmij.org/ftp/Scheme/lazy-macro-computation.txt")[Haskell functions as CL/Scheme macros]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/lazy-macro-computation.txt")[Haskell functions as CL/Scheme macros]（已收入本文集的《把 Haskell 函数写成 CL 或 Scheme 的宏》）（纯文本文件） \
 2002 年 2 月 15 日星期五 14:40:19 -0800 贴在新闻组 `comp.lang.functional` 和 `comp.lang.scheme` 上的文章
 
 Art Duncan 的总结“Follow Up: Tail Recursive Fibonacci Programs”，1999 年 1 月 7 日贴出。总结的末尾有一段引人入胜的讨论，讲在严格语言中编写惰性计算的一般规则。
@@ -295,7 +295,7 @@ Robert Harper 说过，动态类型是静态类型的一个特例。这篇文章
 
 我们只限于 Scheme 的纯函数式子集。引用和一等 continuation 不难添上。“Scheme”过程用高阶语法表达。和真正的 Scheme 一样，嵌入的 Scheme 过程接受参数的表。
 
-有人也许会说，`String`、`Proc` 这样的数据类型构造子的出现，以及显式使用应用函数 `s_app`，使得 Scheme 的嵌入不够完美。但我们必须指出，在“Scheme”用户代码里，数据类型构造子只出现在字面量处。可以把 `Str` 缩写成 `S`、`List` 缩写成 `L`、`Int` 缩写成 `I`，写成 `L[S"string"; I(1); L[]]`。然后宣布 `S"..."` 就是串字面量的#emph[语法]，等等。顺带一提，`ocamlbuild` 似乎恰恰采用了这种做法。类型标签既然可以看作字面量语法的一部分，如果真有此意，camlp4 可以让语法更好看些。
+有人也许会说，`String`、`Proc` 这样的数据类型构造子的出现，以及显式使用应用函数 `s_app`，让 Scheme 的嵌入不够完美。但我们必须指出，在“Scheme”用户代码里，数据类型构造子只出现在字面量处。可以把 `Str` 缩写成 `S`、`List` 缩写成 `L`、`Int` 缩写成 `I`，写成 `L[S"string"; I(1); L[]]`。然后宣布 `S"..."` 就是串字面量的#emph[语法]，等等。顺带一提，`ocamlbuild` 似乎恰恰采用了这种做法。类型标签既然可以看作字面量语法的一部分，如果真有此意，camlp4 可以让语法更好看些。
 
 `s_app` 本可以取个更短的名字，或者做成中缀操作符，外观也许会好些。元语言仍然是有类型的，所以万一漏写了 `s_app`，立刻就会得到类型错误。和在 Scheme 中一样，可以写把整数应用于串的式子，不管它多么荒谬：`s_app I(1) L[S"x"]`。这段代码只要从不执行，就不会出错。但不可以写 `I(1) L[S"x"]`，因为那不是合法的对象层表达式。说得不太正式一点，OCaml 的类型检查器强制了嵌入的动态语言的语法……
 
@@ -307,7 +307,7 @@ Robert Harper 说过，动态类型是静态类型的一个特例。这篇文章
 注释完备的 OCaml 源代码 \
 最初发表在文章“ML as Scheme: Dynamic typing in a strongly-typed language”中，该文于 2000 年 11 月 29 日星期三 04:32:40 GMT 贴在新闻组 `comp.lang.scheme` 和 `comp.lang.functional` 上
 
-#link("https://okmij.org/ftp/Scheme/scheme-ml.txt")[后续文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/scheme-ml.txt")[后续文章]（已收入本文集的《把 ML 当作 Scheme：强类型语言中的动态类型》）（纯文本文件） \
 进一步讨论静态类型与动态类型的交融，2000 年 11 月 30 日星期四 03:50:57 GMT 贴出
 
 Nicolas Pouillard：#link("http://gallium.inria.fr/~pouillar/")[ocamlbuild] \
@@ -332,7 +332,7 @@ Nicolas Pouillard：#link("http://gallium.inria.fr/~pouillar/")[ocamlbuild] \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/curry-fold.txt")[Re: Currying and Uncurrying in Scheme]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/curry-fold.txt")[Re: Currying and Uncurrying in Scheme]（已收入本文集的《柯里化、反柯里化与 fold》）（纯文本文件） \
 2000 年 9 月 2 日星期六 00:55:21 GMT 贴在新闻组 `comp.lang.scheme` 上的文章
 
 == 自我传播的（#emph[有传染性]的）Lisp 代码
@@ -345,7 +345,7 @@ Nicolas Pouillard：#link("http://gallium.inria.fr/~pouillar/")[ocamlbuild] \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/circular-list-infections.txt")[circular-list-infections.txt]（7K） \
+#link("https://okmij.org/ftp/Scheme/circular-list-infections.txt")[circular-list-infections.txt]（已收入本文集的《感染循环表：会自我感染的代码》）（7K） \
 说明和 eLISP 源代码
 
 == 把 `IF` 当作纯函数
@@ -362,7 +362,7 @@ Barry Margolin 在他的跟帖中对这个话题作了极好的总结：
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/if-function.txt")['if' as a \_function\_, in Scheme and Python]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/if-function.txt")['if' as a \_function\_, in Scheme and Python]（已收入本文集的《作为函数的 if：Scheme 与 Python》）（纯文本文件） \
 1999 年 8 月 19 日星期四 22:31:49 GMT 贴在新闻组 `comp.lang.scheme` 上的文章
 
 == 作为自指集合的单位类型
@@ -377,7 +377,7 @@ Barry Margolin 在他的跟帖中对这个话题作了极好的总结：
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/unitary-type.txt")[Unitary type as a self-referential set]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/unitary-type.txt")[Unitary type as a self-referential set]（已收入本文集的《作为自指集合的单元素类型》）（纯文本文件） \
 2000 年 2 月 14 日星期一 20:07:43 GMT 贴在新闻组 `comp.lang.scheme`、`comp.lang.functional` 上的文章
 
 #link("http://google.com/groups?threadm=aoUq4.39906%24vi4.95949%40dfw-read.news.verio.net")[关于过程值等价性的讨论串]
@@ -396,7 +396,7 @@ Barry Margolin 在他的跟帖中对这个话题作了极好的总结：
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/dotted-pairs.txt")[Re: Dotted Pairs , and searching for them in trees]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/dotted-pairs.txt")[Re: Dotted Pairs , and searching for them in trees]（已收入本文集的《点对，以及怎样在树中寻找它们》）（纯文本文件） \
 附有完整代码和运行记录的文章，1999 年 4 月 25 日星期日 20:39:55 GMT 贴在新闻组 `comp.lang.scheme` 上
 
 == Alpha 编辑器的 Scheme 模式

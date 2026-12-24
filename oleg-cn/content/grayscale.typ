@@ -37,7 +37,7 @@ Mac 和 PowerMac，Win95/WinNT
 
 == 参考文献
 
-#link("https://okmij.org/ftp/image/image.README.txt")[README 文件]（纯文本文件）
+#link("https://okmij.org/ftp/image/image.README.txt")[README 文件]（已收入本文集的《灰度图像处理库使用说明》）（纯文本文件）
 
 #link("https://okmij.org/ftp/image/grayimage-2.4.tar.gz")[`grayimage.tar.gz`]（258K） \
 完整的源代码以及验证／示例代码

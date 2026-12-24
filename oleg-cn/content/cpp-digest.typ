@@ -64,7 +64,7 @@
 
 这种技术要求我们在构造层次结构时遵守一定的规矩。好处是它保证了，要让对基类的修改生效，只须重新编译最顶层的那个类。层次结构的其余部分（也许已经编译成一组各自独立的库）可以照旧使用。
 
-不妨自己试试，构建、再“升级”#link("https://okmij.org/ftp/packages/FBCSolution.tar.gz")[`FBCSolution.tar.gz`] 中用作例子的“库”和目标程序，#emph[不]重新编译它们。详情见 #link("https://okmij.org/ftp/cpp-digest/FBCSolution.txt")[README 文件]。
+不妨自己试试，构建、再“升级”#link("https://okmij.org/ftp/packages/FBCSolution.tar.gz")[`FBCSolution.tar.gz`] 中用作例子的“库”和目标程序，#emph[不]重新编译它们。详情见 #link("https://okmij.org/ftp/cpp-digest/FBCSolution.txt")[README 文件]（已收入本文集的《脆弱基类问题的一种解法》）。
 
 1997 年 6 月 27 日
 
@@ -148,7 +148,7 @@ C 的指针和响应 `ref` 与 `set` 消息的 Scheme 闭包之间有着深刻�
 
 === 参考文献
 
-一篇 USENET 文章 #link("https://okmij.org/ftp/Scheme/pointer-as-closure.txt")[C pointer \<-\> Scheme closure: how to emulate & in Scheme]（纯文本文件） \
+一篇 USENET 文章 #link("https://okmij.org/ftp/Scheme/pointer-as-closure.txt")[C pointer \<-\> Scheme closure: how to emulate & in Scheme]（已收入本文集的《函数式语言中的面向对象，以及指针即闭包》）（纯文本文件） \
 发表于 comp.lang.scheme 新闻组，2002 年 2 月 26 日（星期二）15:01:31 -0800。
 
 Usenet 上的讨论 Why can't mutation be expressed mathematically?? \
@@ -178,7 +178,7 @@ Speaking in Iostreams-ese 一文对这段代码有详细得多的介绍，所谈
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/keyword-arguments.txt")[一篇说明这一手法的 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/keyword-arguments.txt")[一篇说明这一手法的 USENET 文章]（已收入本文集的《实现关键字参数和默认参数：作为环境的参数表》）（纯文本文件） \
 试图相当一般地讨论关键字参数和默认参数，举了 Scheme、C++、Perl 和少许 Haskell 的例子。
 
 #link("https://okmij.org/ftp/Communications.html#cpp.advio")[Advanced i/o and Arithmetic Compression classlib]（已收入本文集的《通信》） \
@@ -205,9 +205,9 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == 把 C++ 编译器当作表达力强的类型推断引擎
 
-本文将说明，任何标准的 C++ 编译器都能处理代数数据类型、进行项分析和做类型算术。C++ #emph[编译器]充当了一个项重写引擎——一个以类型标识符为对象的无类型 lambda 演算解释器。发现有地方试图除以零并中止编译的，正是编译器——这时还没有构建出可执行文件，更不用说运行了。我们大量依赖模板的部分特化。这是 C++ 的一个标准特性，提供项分析以及多态类型的消解。本文中的代码用 egcs-2.91.66 和 g++ 2.95.2 编译器在 FreeBSD 和 Linux 上编译通过。
+本文将说明，任何标准的 C++ 编译器都能处理代数数据类型、分析项、做类型算术。C++ #emph[编译器]充当了一个项重写引擎——一个以类型标识符为对象的无类型 lambda 演算解释器。发现有地方试图除以零并中止编译的，正是编译器——这时还没有构建出可执行文件，更不用说运行了。我们大量依赖模板的部分特化。这是 C++ 的一个标准特性，提供项分析以及多态类型的消解。本文中的代码用 egcs-2.91.66 和 g++ 2.95.2 编译器在 FreeBSD 和 Linux 上编译通过。
 
-这个项重写引擎有点像表达式模板。不过，两者有重要的差别。表达式模板处理的是表示 C++ 表达式的项，例如 `a=b+2*c`，其中 `a`、`b` 和 `c` 是矩阵。表达式模板会把它重写为另一个表达式（或一串表达式），显式地遍历矩阵 `a`、`b` 和 `c` 的所有元素。因此，表达式模板操纵的变量，其类型——在上例中是 `Matrix`——已经知道了。本文的项重写引擎处理的是#emph[类型]和类型标识符。引擎重写的是类型构造子，而不是程序变量。引擎给出的结果是推断出的表达式的类型。
+这个项重写引擎有点像表达式模板。不过，两者有重要的差别。表达式模板处理的是表示 C++ 表达式的项，例如 `a=b+2*c`，其中 `a`、`b` 和 `c` 是矩阵。表达式模板会把它重写为另一个表达式（或一串表达式），显式地遍历矩阵 `a`、`b` 和 `c` 的所有元素。因此，表达式模板操纵的变量，类型是已知的，在上例中就是 `Matrix`。本文的项重写引擎处理的是#emph[类型]和类型标识符。引擎重写的是类型构造子，而不是程序变量。引擎给出的结果是推断出的表达式的类型。
 
 当然，项重写并非 C++ 独有。有人或许会说，Prolog、ML 或 Erlang 等别的语言更适合做这件事。不过，别忘了，做项重写的是 C++ #emph[编译器]，重写的是类型表达式。Prolog 和 Scheme 是具有潜在类型的（动态类型）语言，不适用于我们眼下讨论的静态类型推断。ML 和 Haskell 会做很精巧的类型推断，但它们的类型系统是可判定的。本文所演示的这种终极的静态类型化，需要表达力更强的类型系统。除了 C++，Cayenne 等有依赖类型的语言也能做到。不过，在当今的主要程序设计语言中，似乎只有 C++ 能够实现这种终极的静态类型系统，在#emph[编译时]对#emph[类型]进行十分一般的项重写。
 
@@ -243,7 +243,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 #strong[解法]
 
-见#link("https://okmij.org/ftp/cpp-digest/computable-include.txt")[扩展摘要]。
+见#link("https://okmij.org/ftp/cpp-digest/computable-include.txt")[扩展摘要]（已收入本文集的《可计算的 `#include`》）。
 
 == 安排国际象棋锦标赛的赛程：虽难，却办得到
 
@@ -263,11 +263,11 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/cpp-digest/lynx_fsm.README.txt")[README 文件]（纯文本文件）
+#link("https://okmij.org/ftp/cpp-digest/lynx_fsm.README.txt")[README 文件]（已收入本文集的《用高级有限自动机做简单的 HTML 格式化器》）（纯文本文件）
 
 #link("https://okmij.org/ftp/packages/lynx_fsm.shar.gz")[完整源代码]（`.shar.gz`，7K）
 
-#link("https://okmij.org/ftp/cpp-digest/finite_automaton.txt")[Advanced Finite Automaton as a simple HTML formatter \[Crazy Example\]] \
+#link("https://okmij.org/ftp/cpp-digest/finite_automaton.txt")[Advanced Finite Automaton as a simple HTML formatter \[Crazy Example\]]（已收入本文集的《用高级有限自动机做简单的 HTML 格式化器》） \
 发表于 comp.lang.c、comp.lang.c.moderated、comp.infosystems.www.misc 新闻组，1995 年 5 月 9 日（星期二）09:25:21 CDT。
 
 == 以有限自动机的风格写程序
@@ -294,6 +294,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == #link("https://okmij.org/ftp/cpp-digest/type_conv_magic.txt")[把 MacOS 的数据结构透明地纳入 C++]
 
+全文已收入本文集的《在 C++ 中把 `(char *)` 神奇地转换成 Pascal 字符串》 \
 关键词：Pascal 字符串、Rectangle、C++、类库 \
 日期：1994 年 5 月 31 日（星期二）09:30:42 CDT \
 新闻组：comp.sys.mac.programmer
@@ -302,6 +303,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == #link("https://okmij.org/ftp/cpp-digest/opaque.txt")[类中的不透明基类与变量：权宜之计、建议和梦想]
 
+全文已收入本文集 \
 摘要：模拟不透明的私有变量和基类 \
 关键词：不透明的类变量、不透明的基类、权宜之计与模拟 \
 日期：1994 年 6 月 14 日（星期二）11:00:22 CDT \
@@ -309,6 +311,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == #link("https://okmij.org/ftp/cpp-digest/class_method_ptrs.txt")[指向类方法的指针：怎样取得、保存和使用（一个小花招）]
 
+全文已收入本文集的《指向类方法的指针：取得、保存与使用》 \
 摘要：不按规定、却更合乎传统地用方法指针 \
 关键词：类方法指针、函数指针、调用分派 \
 日期：1994 年 8 月 9 日（星期二）10:43:35 CDT \
@@ -316,6 +319,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == #link("https://okmij.org/ftp/cpp-digest/nested_func.txt")[在局部上下文中迭代的妙法，C++ 中的嵌套函数]
 
+全文已收入本文集 \
 摘要：在动作函数自己的局部上下文中调用它的 `foreach()` 迭代器 \
 关键词：嵌套函数、局部环境、局部类、迭代器 \
 日期：1994 年 12 月 6 日（星期二）08:49:28 CST \
@@ -325,6 +329,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 === #link("https://okmij.org/ftp/cpp-digest/more_nested_func.txt")[C++ 中的局部过程与自然迭代器（一个荒唐的例子）]
 
+全文已收入本文集的《在局部上下文中迭代的妙法：C++ 中的嵌套函数》 \
 摘要：从 `grayimage_classlib` 里摘出的一段代码，展示了“嵌套的”C++ 函数（而且#emph[为数甚多]） \
 关键词：嵌套函数、迭代器、闭包、C++、屏幕外图像 \
 日期：1995 年 9 月 7 日（星期四）10:27:59 CDT \
@@ -334,15 +339,17 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == #link("https://okmij.org/ftp/cpp-digest/circle-in-clouds.txt")[在云中#emph[虚拟地]盘旋（附 C++ 源代码）]
 
+全文已收入本文集的《在云中穿行与盘旋（附 C++ 源代码）》 \
 摘要：发布消息，一个简单的虚拟现实应用程序和它的 C++ 源代码已经上传 \
 关键词：体素三维绘制、可视化、动画、高程图、平移 \
 日期：1995 年 12 月 8 日（星期五）09:44:19 CST \
 新闻组：rec.games.programmer、comp.lang.c++、comp.sys.mac.programmer.games
 
-介绍上一个飞行版本的旧文（1994 年 7 月 20 日）#link("https://okmij.org/ftp/cpp-digest/flight_thru_clouds.txt")[Simple virtual reality thing - flight thru clouds (w/ C++ source)] 至今仍有参考价值。
+介绍上一个飞行版本的旧文（1994 年 7 月 20 日）#link("https://okmij.org/ftp/cpp-digest/flight_thru_clouds.txt")[Simple virtual reality thing - flight thru clouds (w/ C++ source)]（已收入本文集的《在云中穿行与盘旋（附 C++ 源代码）》）至今仍有参考价值。
 
 == #link("https://okmij.org/ftp/cpp-digest/toy_OS.txt")[C++ #strong[的确]适合写操作系统内核。这里有个例子。]
 
+全文已收入本文集的《C++ 的确适合写操作系统内核：玩具操作系统 toy_OS》 \
 摘要：发布消息，完全用 C++ 写成的 `toy_OS` \
 关键词：操作系统内核、系统程序设计、线程、多进程 \
 日期：1994 年 9 月 13 日（星期二）09:43:22 CDT \

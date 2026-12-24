@@ -25,6 +25,7 @@
    "prelim",
    "problem"
   ],
+  "Algorithms/LinAlg/README.txt": [],
   "Algorithms/circle-segments-intersect-p.html": [
    "alg",
    "ex",
@@ -115,6 +116,9 @@
    "tutor",
    "vax-scripting"
   ],
+  "Babel/EditorBK/user-guide.txt": [],
+  "Babel/Tutor/paper.txt": [],
+  "Babel/calorimeter-handler/0README.dr": [],
   "Communications.html": [
    "TLT30G-LAPNet",
    "cpp.advio",
@@ -224,6 +228,11 @@
    "propfn",
    "types"
   ],
+  "Computation/Impressions/USENIX01-impressions.txt": [],
+  "Computation/Impressions/USENIX02-impressions.txt": [],
+  "Computation/Impressions/USENIX03-impressions.txt": [],
+  "Computation/Impressions/USENIX06-impressions.txt": [],
+  "Computation/Make-functional.txt": [],
   "Computation/Subtyping/": [
    "Acknowledgment",
    "Immutability",
@@ -250,6 +259,9 @@
    "OOP-problems",
    "Subtyping-Subclassing"
   ],
+  "Computation/Zuse-accolades.txt": [],
+  "Computation/axiom-of-choice.txt": [],
+  "Computation/computer-and-infinity.txt": [],
   "Computation/decidable-halt.html": [],
   "Computation/dynamic-binding.html": [
    "DB-formalization",
@@ -292,6 +304,7 @@
    "introduction",
    "performance"
   ],
+  "Computation/functional-selfref.txt": [],
   "Computation/having-effect.html": [
    "HOPE",
    "conclusions",
@@ -310,6 +323,8 @@
    "stable-state",
    "state1"
   ],
+  "Computation/lambda-calc-div-neg.txt": [],
+  "Computation/lambda-calc-opposites.txt": [],
   "Computation/lambda-calc.html": [
    "alpha-conv",
    "basic",
@@ -331,6 +346,8 @@
    "reduction-puzzle",
    "switch"
   ],
+  "Computation/lightweight-guarantees/eliminating-array-bound-check.lhs": [],
+  "Computation/lightweight-guarantees/eliminating-mult-array-bound-check.lhs": [],
   "Computation/lightweight-static-guarantees.html": [
    "ADT",
    "KMP",
@@ -361,6 +378,8 @@
    "Semantic",
    "Shannon"
   ],
+  "Computation/list-representations.txt": [],
+  "Computation/monadic-reflection.txt": [],
   "Computation/monadic-shell.html": [
    "Acknowledgment",
    "All",
@@ -391,6 +410,7 @@
    "U-comb",
    "staged-memo"
   ],
+  "Computation/proving-monad-laws.txt": [],
   "Computation/relatively-prime-prob.html": [
    "Final",
    "Full",
@@ -398,6 +418,8 @@
    "Leading",
    "Lemma"
   ],
+  "Computation/rewriting-rule-lambda.txt": [],
+  "Computation/sendmail-as-turing-machine.txt": [],
   "Computation/serialization.html": [
    "headers"
   ],
@@ -523,6 +545,11 @@
    "tdd",
    "total-sp"
   ],
+  "Haskell/CCard-transform-DFA.lhs": [],
+  "Haskell/CaughtMonadIO.lhs": [],
+  "Haskell/Fibration.lhs": [],
+  "Haskell/HSXML/Description.txt": [],
+  "Haskell/Haskell1/Haskell1.txt": [],
   "Haskell/Iteratee/": [
    "1enum2iter",
    "2enum1iter",
@@ -539,12 +566,23 @@
    "xml",
    "xml-incr"
   ],
+  "Haskell/Iteratee/Lazy-vs-correct.txt": [],
+  "Haskell/LC_Pnum.lhs": [],
+  "Haskell/LC_basic.lhs": [],
+  "Haskell/LC_neg.lhs": [],
+  "Haskell/LC_switch.lhs": [],
+  "Haskell/Lambda_calc.lhs": [],
+  "Haskell/Mr-S-P.lhs": [],
+  "Haskell/PeanoArithm.lhs": [],
   "Haskell/Reflection.html": [
    "conclusion",
    "introduction",
    "iteratee",
    "list-appends"
   ],
+  "Haskell/RestrictedMonad.lhs": [],
+  "Haskell/StreamPEval.lhs": [],
+  "Haskell/TranslucentAppFunctor.lhs": [],
   "Haskell/TypeClass.html": [
    "FD-check",
    "Haskell1",
@@ -555,6 +593,20 @@
    "poly2",
    "undecidable-inst-defense"
   ],
+  "Haskell/TypeFN.lhs": [],
+  "Haskell/TypeLC.lhs": [],
+  "Haskell/Typed-SXML.txt": [],
+  "Haskell/Zipper1.lhs": [],
+  "Haskell/Zipper2.lhs": [],
+  "Haskell/bluff.lhs": [],
+  "Haskell/bothTrue.txt": [],
+  "Haskell/car-fstream.lhs": [],
+  "Haskell/categorical-max3.txt": [],
+  "Haskell/categorical-maxn.lhs": [],
+  "Haskell/class-based-dispatch.lhs": [],
+  "Haskell/de-biforestation.lhs": [],
+  "Haskell/de-typechecker.lhs": [],
+  "Haskell/deepest-functor.lhs": [],
   "Haskell/dependent-types.html": [
    "HList",
    "Prepose",
@@ -565,6 +617,8 @@
    "navbar",
    "non-empty-list"
   ],
+  "Haskell/differentiation/Diff.txt": [],
+  "Haskell/differentiation/differentiation.lhs": [],
   "Haskell/extensible/": [
    "ExtensibleDS",
    "History",
@@ -594,6 +648,8 @@
    "non-det",
    "region"
   ],
+  "Haskell/fold-stream.lhs": [],
+  "Haskell/fp-arrays-assembly.txt": [],
   "Haskell/generics.html": [
    "PolyVariant",
    "SYB3TypeCode",
@@ -610,6 +666,12 @@
    "type-fam",
    "warm-up"
   ],
+  "Haskell/instance-ambiguity-resolution.lhs": [],
+  "Haskell/isFunction.lhs": [],
+  "Haskell/keyword-arguments.lhs": [],
+  "Haskell/local-dep-problem.txt": [],
+  "Haskell/local-func-dependency.lhs": [],
+  "Haskell/memo-array.lhs": [],
   "Haskell/number-parameterized-types.html": [
    "binary-arithm",
    "decimal-types",
@@ -617,7 +679,14 @@
    "timed-monad",
    "typed-memory-areas"
   ],
+  "Haskell/number-sieve.lhs": [],
+  "Haskell/numbered-monad.txt": [],
+  "Haskell/open-coproduct.txt": [],
+  "Haskell/partial-signatures.lhs": [],
   "Haskell/perfect-shuffle.txt": [],
+  "Haskell/pointless-translation.lhs": [],
+  "Haskell/poly2.txt": [],
+  "Haskell/polyvar-comp.lhs": [],
   "Haskell/polyvariadic.html": [
    "TIP-transform",
    "ZipN",
@@ -629,6 +698,7 @@
    "polyvar-fn",
    "polyvartype-fn"
   ],
+  "Haskell/random-var-monad.txt": [],
   "Haskell/regions.html": [
    "dynlock",
    "heavy-weight",
@@ -644,6 +714,10 @@
    "restricted-monad",
    "set-cps"
   ],
+  "Haskell/smash-along.txt": [],
+  "Haskell/smash-first.txt": [],
+  "Haskell/solve-read-show.lhs": [],
+  "Haskell/stanamically-balanced-trees.lhs": [],
   "Haskell/typeEQ.html": [
    "TTypeable",
    "anti-over",
@@ -673,6 +747,8 @@
    "translucent-functor",
    "unsound-typeable"
   ],
+  "Haskell/vararg-fn.lhs": [],
+  "Haskell/zip-folds.lhs": [],
   "JMV-TNG/": [
    "h-Features",
    "h-Metcast-API",
@@ -704,6 +780,7 @@
    "poly-exn",
    "resumable-exn"
   ],
+  "ML/GADT.txt": [],
   "ML/MetaOCaml.html": [
    "CSP",
    "ber-design",
@@ -736,6 +813,7 @@
    "navbar",
    "trep"
   ],
+  "ML/dynvar.txt": [],
   "ML/first-class-modules/": [
    "GADT",
    "generics",
@@ -798,6 +876,7 @@
    "navbar",
    "power-series"
   ],
+  "ML/resumable.txt": [],
   "NumMath.html": [
    "FFT-generation",
    "bjack-learner",
@@ -818,6 +897,7 @@
   "Perl/": [
    "Scheme-Perl"
   ],
+  "Perl/Scheme-in-Perl.txt": [],
   "Prolog/": [
    "FSM-minimization",
    "Soutei",
@@ -856,6 +936,12 @@
    "read-apply",
    "treaps"
   ],
+  "Scheme/Eratosthenes-sieve-macro.txt": [],
+  "Scheme/Eratosthenes-sieve.txt": [],
+  "Scheme/LaXmL.txt": [
+   "Introduction",
+   "prod-1"
+  ],
   "Scheme/OS-interf.html": [
    "enhanced-port-io",
    "file-info",
@@ -863,6 +949,7 @@
    "readdir",
    "signals-threads"
   ],
+  "Scheme/PCDATA.txt": [],
   "Scheme/PostL-paper.html": [
    "Baader",
    "Code",
@@ -899,6 +986,9 @@
    "What",
    "Why"
   ],
+  "Scheme/SSAX-v1.txt": [],
+  "Scheme/SSAX-v4.txt": [],
+  "Scheme/SXML-as-database.txt": [],
   "Scheme/SXML-short-paper.html": [
    "SXML",
    "SXmanip",
@@ -956,6 +1046,11 @@
    "prod-N2",
    "prod-N3"
   ],
+  "Scheme/Scheme-meta-language.txt": [],
+  "Scheme/XML-as-Scheme-1.txt": [],
+  "Scheme/XML-as-Scheme-2.txt": [],
+  "Scheme/assert-syntax-rule.txt": [],
+  "Scheme/assert.txt": [],
   "Scheme/binary-io.html": [
    "binary-parsing",
    "bit-reader",
@@ -963,10 +1058,18 @@
    "reading-FP",
    "tiff"
   ],
+  "Scheme/bit-reader.txt": [],
   "Scheme/callcc-calc-page.html": [],
+  "Scheme/callcc-fixpoint.txt": [],
+  "Scheme/circular-list-infections.txt": [],
   "Scheme/closure-eqv.html": [
    "rename-vars"
   ],
+  "Scheme/closures-assignment.txt": [],
+  "Scheme/cond-expand.txt": [],
+  "Scheme/cross-product.txt": [],
+  "Scheme/curry-fold.txt": [],
+  "Scheme/db-interface.txt": [],
   "Scheme/define-struct.html": [
    "CooL-symbols",
    "Explanation",
@@ -984,6 +1087,8 @@
    "def-struct1-code",
    "syntax-rule-dark-corner"
   ],
+  "Scheme/dehtmlize.txt": [],
+  "Scheme/dotted-pairs.txt": [],
   "Scheme/enumerators-callcc.html": [
    "Conclusions",
    "Cursors",
@@ -1005,6 +1110,28 @@
    "iteratees",
    "nonrec-fold-stream"
   ],
+  "Scheme/eval-Scheme-to-XML.txt": [],
+  "Scheme/eval-in-env.txt": [],
+  "Scheme/exceptions-threads.txt": [],
+  "Scheme/extended_file_names.txt": [],
+  "Scheme/if-function.txt": [],
+  "Scheme/interaction-env-unreliable.txt": [],
+  "Scheme/io.txt": [],
+  "Scheme/keyword-arg-macro.txt": [],
+  "Scheme/keyword-arguments.txt": [],
+  "Scheme/lambda-calculi-of-Scheme.txt": [],
+  "Scheme/lambda-derived.txt": [],
+  "Scheme/land.txt": [],
+  "Scheme/lazy-Fibonacci.txt": [],
+  "Scheme/lazy-macro-computation.txt": [],
+  "Scheme/literate-DTD.txt": [
+   "Parameter",
+   "Parameter.code",
+   "Parameter.description",
+   "Parameter.units"
+  ],
+  "Scheme/macro-symbol-p.txt": [],
+  "Scheme/macro-trace.txt": [],
   "Scheme/macros.html": [
    "Macro-CPS-programming",
    "Macro-lambda",
@@ -1029,6 +1156,7 @@
    "syntax-rules-compiler",
    "turing-completeness-hygiene"
   ],
+  "Scheme/map-set.txt": [],
   "Scheme/misc.html": [
    "ML-as-Scheme",
    "alpha-scm-mode",
@@ -1062,6 +1190,10 @@
    "Serially-numbering",
    "monads"
   ],
+  "Scheme/monadic-io.txt": [],
+  "Scheme/multiple-values-effect.txt": [],
+  "Scheme/oop-in-fp.txt": [],
+  "Scheme/parent-pointers.txt": [],
   "Scheme/parsing.html": [
    "Sample",
    "dehtmlize",
@@ -1074,6 +1206,30 @@
    "read-whole-file",
    "tokenizers"
   ],
+  "Scheme/pointer-as-closure.txt": [],
+  "Scheme/prim-db-intf.txt": [],
+  "Scheme/priority-queue-complexity.txt": [],
+  "Scheme/priority-queue.txt": [],
+  "Scheme/quote-as-macro.txt": [],
+  "Scheme/quotify.txt": [],
+  "Scheme/r5rs-macros-pitfalls.txt": [],
+  "Scheme/read-time-apply.txt": [],
+  "Scheme/reading-IEEE-floats.txt": [],
+  "Scheme/reified-exceptions.txt": [],
+  "Scheme/run-time-macros.txt": [],
+  "Scheme/scheme-ml.txt": [],
+  "Scheme/setf.txt": [],
+  "Scheme/soap-sxml.txt": [],
+  "Scheme/srfi-12.txt": [],
+  "Scheme/streams-diff.txt": [],
+  "Scheme/subsets-size-n-part1.txt": [],
+  "Scheme/subsets-size-n-part2.txt": [],
+  "Scheme/sxml-math.txt": [],
+  "Scheme/syntax-rule-CPS-lambda.txt": [],
+  "Scheme/tiff.txt": [],
+  "Scheme/treap-post.txt": [],
+  "Scheme/tree-unif.txt": [],
+  "Scheme/unitary-type.txt": [],
   "Scheme/universally-CooL-symbols.html": [
    "A",
    "Another",
@@ -1108,6 +1264,9 @@
    "string-split",
    "string-util"
   ],
+  "Scheme/validate-errors.txt": [],
+  "Scheme/virus-flattener.txt": [],
+  "Scheme/web-robot.txt": [],
   "Scheme/web.html": [
    "cgi-util",
    "http-trans",
@@ -1141,6 +1300,7 @@
    "typed-SXML",
    "validation"
   ],
+  "Scheme/zipper-in-scheme.txt": [],
   "Streams.html": [
    "LA",
    "all-things-flow",
@@ -1180,6 +1340,7 @@
   "USENIX99/FS-HTTP-map.html": [
    "status-info"
   ],
+  "Venus.README.txt": [],
   "Venus.html": [
    "Venus.flight",
    "venus-circle"
@@ -1244,6 +1405,7 @@
    "push-pull",
    "push-vs-pull"
   ],
+  "continuations/genuine-shift-reset.txt": [],
   "continuations/green-fork.html": [
    "non-det",
    "puzzle",
@@ -1339,6 +1501,7 @@
    "Out-of-Scope",
    "Upshot"
   ],
+  "cpp-digest/FBCSolution.txt": [],
   "cpp-digest/Functional-Cpp.html": [],
   "cpp-digest/Lambda-CPP-more.html": [
    "Acknowledgment",
@@ -1350,6 +1513,16 @@
    "Ex5",
    "headers"
   ],
+  "cpp-digest/circle-in-clouds.txt": [],
+  "cpp-digest/class_method_ptrs.txt": [],
+  "cpp-digest/computable-include.txt": [],
+  "cpp-digest/finite_automaton.txt": [],
+  "cpp-digest/flight_thru_clouds.txt": [],
+  "cpp-digest/lynx_fsm.README.txt": [],
+  "cpp-digest/more_nested_func.txt": [],
+  "cpp-digest/more_promises.txt": [],
+  "cpp-digest/nested_func.txt": [],
+  "cpp-digest/opaque.txt": [],
   "cpp-digest/poly-list.html": [
    "CARD85",
    "Conclusions",
@@ -1362,6 +1535,10 @@
    "poly-list-v1.c",
    "poly-list.c"
   ],
+  "cpp-digest/tcp_relay.txt": [],
+  "cpp-digest/toy_OS.txt": [],
+  "cpp-digest/type_conv_magic.txt": [],
+  "cppadvio.README.txt": [],
   "formalizations/": [
    "intrinsic",
    "meta-shift",
@@ -1430,6 +1607,7 @@
    "footer",
    "navbar"
   ],
+  "http-mcfs.txt": [],
   "image/ArrayL/": [
    "footer",
    "navbar",
@@ -1445,6 +1623,7 @@
    "simdc95",
    "thesis"
   ],
+  "image/image.README.txt": [],
   "kakuritu/": [
    "LW-Problem",
    "cond-mixture",
@@ -1488,6 +1667,7 @@
    "vs-prolog",
    "zebra"
   ],
+  "layered-io.txt": [],
   "lift-reduce/lift-reduce.html": [
    "derivation",
    "introduction",
@@ -1612,6 +1792,8 @@
    "tf"
   ],
   "papers/DreamOSPaper.html": [],
+  "papers/LL3-collections-enumerators.txt": [],
+  "piped_agents.txt": [],
   "syscall-interpose.html": [
    "Application",
    "Introduction",
@@ -1781,6 +1963,9 @@
    "derivation",
    "print-show"
   ],
+  "typed-formatting/PrintScanF.txt": [],
+  "typed-formatting/PrintScanI.txt": [],
+  "web-computer.txt": [],
   "xPRAM.html": [
    "go-figure",
    "internal",

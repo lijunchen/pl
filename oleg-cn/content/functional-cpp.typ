@@ -95,7 +95,7 @@ LinAlg 的验证代码里还有许多闭包的例子。
      Matrix haar = haar_matrix(5);
 ```
 
-注意：`haar_matrix` 是个#emph[类]。`haar_matrix(5)` #emph[看上去]也许像一次普通的函数调用，得出一个矩阵；其实它既不分配矩阵，也不返回矩阵。`haar_matrix()` 做出的是一个#emph[许诺]——一个只有几个字节长的对象。一个专门的 Matrix 构造函数 `Matrix::Matrix(const LazyMatrix& recipe)` 就在需要矩阵的地方把矩阵 `haar` 造出来。
+注意：`haar_matrix` 是个#emph[类]。`haar_matrix(5)` #emph[看上去]也许像一次普通的函数调用，得出一个矩阵；其实它既不分配矩阵，也不返回矩阵。`haar_matrix()` 做出的是一个#emph[许诺]，即一个只有几个字节长的对象。一个专门的 Matrix 构造函数 `Matrix::Matrix(const LazyMatrix& recipe)` 就在需要矩阵的地方把矩阵 `haar` 造出来。
 
 这种惰性构造既安全又高效，#emph[#strong[既]不用引用计数，也不用深复制]。
 

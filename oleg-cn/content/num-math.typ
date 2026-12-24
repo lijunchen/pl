@@ -88,7 +88,7 @@ FFTW: Fastest Fourier Transform in the West
 
 可以看到，速度是 libc 的 15 倍，比 GNU Radio 原来的代码也快了不少。
 
-总之，我们给出了一个改进的 `fast_atan2f`，可以用在 GNU Radio 和别的 SDR 软件里。它与 GNU Radio 的一样精确，一样可移植，却明显更快。性能也是可移植的：我们的代码在 x86-64（有 SSE 和 AVX2）上和 AArch32（树莓派 Zero）上都跑得很好。
+总之，我们改进了 `fast_atan2f`，可以用在 GNU Radio 和别的 SDR 软件里。它与 GNU Radio 的一样精确，一样可移植，却明显更快。性能也是可移植的：我们的代码在 x86-64（有 SSE 和 AVX2）上和 AArch32（树莓派 Zero）上都跑得很好。
 
 === 版本
 
@@ -107,7 +107,7 @@ FFTW: Fastest Fourier Transform in the West
 
 == LinAlg：基本线性代数与优化类库
 
-这个 C++ 类库实现了实值的 `Matrix`、`Vector`、子矩阵和 `LAStream`，以及它们之上的许多运算，从基本运算一直到 SVD。它的特色有高效的矩阵#emph[视图]（行、列、对角线）、矩阵#emph[流]和 `LazyMatrices`。惰性构造让我们能自然而然地写出矩阵表达式，既不引入隐藏的临时对象，也不用深复制，更不用做任何引用计数。
+这个 C++ 类库实现了实值的 `Matrix`、`Vector`、子矩阵和 `LAStream`，以及它们之上的许多运算，从基本运算一直到 SVD。它的特色有高效的矩阵#emph[视图]（行、列、对角线）、矩阵#emph[流]和 `LazyMatrices`。有了惰性构造，就能自然而然地写出矩阵表达式，既不引入隐藏的临时对象，也不用深复制，更不用做任何引用计数。
 
 LinAlg 着重于矩阵流，它提供对矩阵或其一部分的顺序访问。`LABlockStream` 可以跨越任意一个矩形块，小到一个元素，大到整个矩阵。矩阵流可以 `seek`，也可以取子区间。流或子流总是内联创建的。它们是安全的，不分配堆存储。
 
@@ -142,7 +142,7 @@ README 文件对这些功能及其用法讲得详细得多。文件里有许多�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Algorithms/LinAlg/README.txt")[`README.txt`]（49K）
+#link("https://okmij.org/ftp/Algorithms/LinAlg/README.txt")[`README.txt`]（已收入本文集的《LinAlg：数值数学类库使用说明》）（49K）
 
 #link("https://okmij.org/ftp/Algorithms/LinAlg/LinAlg.tar.gz")[`LinAlg.tar.gz`]（115K） \
 完整的源代码、验证代码、示例代码和测试运行的输出
@@ -156,7 +156,7 @@ LAStreams 的接口定义
 #link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]（已收入本文集的《C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象》） \
 用了 LinAlg 中的许多代码片段
 
-#link("https://okmij.org/ftp/cpp-digest/more_promises.txt")[`more_promises.txt`]（9K） \
+#link("https://okmij.org/ftp/cpp-digest/more_promises.txt")[`more_promises.txt`]（已收入本文集的《许诺给你一个矩阵的（惰性）SVD》）（9K） \
 扩充的 LinAlg.shar 中，许诺给出一个矩阵的（惰性）SVD \
 一篇老文章，今天仍有意义。1996 年 2 月 27 日（星期二）11:31:08 CST 发表于新闻组 comp.c++.moderated、comp.sys.mac.programmer.tools、comp.sys.mac.scitech、sci.math.num-analysis。
 

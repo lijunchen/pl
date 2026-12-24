@@ -35,7 +35,7 @@ Scheme 中的二进制 I/O 依平台而异：R5RS 没有规定 `read-byte` 之�
 
 用比特读取器可以从任意的流中读出一个比特，接着再读一个比特——或者再读两个，或者 3、7、8、23、30、32 个比特，然后是 33 个、65535 个、81920 个……比特。依照 Scheme 的传统，比特读取器对一次能从流中读多少比特，#emph[不]设任何人为的上限。限度自然只有流的长度和系统虚拟内存的大小。源代码附带的验证测试确实一口气读出了一个文件的全部比特——也一个比特一个比特地读过，还有介于两者之间的许多情形。
 
-比特读取器有意不预读：直到真正需要某个字节的（某些）比特的那一刻，才去读这个字节。所以它可以#emph[严格]按顺序处理由不同的比特流／字节流拼接而成的输入，用不着“退回一个字符”“反读字符”之类的技巧。例如，`make-bit-reader` 被用来读取 GRIB 格式的气象数据文件；这种文件由几个带头部和标记的比特流组成。这个比特读取器的特点在于对字节缓冲和优化的细致考究。
+比特读取器有意不预读：直到真正需要某个字节的（某些）比特的那一刻，才去读这个字节。所以它可以#emph[严格]按顺序处理由不同的比特流／字节流拼接而成的输入，用不着“退回一个字符”“反读字符”之类的技巧。例如，`make-bit-reader` 用来读取 GRIB 格式的气象数据文件；这种文件由几个带头部和标记的比特流组成。这个比特读取器的特点在于对字节缓冲和优化的细致考究。
 
 代码在 Gambit-C 3.0 和 MIT Scheme 5d2 上测试过。代码里有所需逻辑原语的 R5RS 版本，所以应该能在任何 R5RS Scheme 系统上运行。比特读取器虽然如此通用，却仍针对常见的用法作了优化。文章讨论的计时基准测试里，这些经过优化的情形格外显眼。
 
@@ -53,7 +53,7 @@ Scheme 中的二进制 I/O 依平台而异：R5RS 没有规定 `read-byte` 之�
 #link("http://savannah.nongnu.org/cgi-bin/viewcvs/sunterlib/sunterlib/s48/binary-parse/")[Scheme Untergrund Library 中的比特读取器] \
 承蒙 Martin Gasbichler 移植。
 
-#link("https://okmij.org/ftp/Scheme/bit-reader.txt")[一篇 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/bit-reader.txt")[一篇 USENET 文章]（已收入本文集的《读取二进制数据：IEEE 浮点数与任意位数》）（纯文本文件） \
 介绍这段代码，并给出几项性能基准测试的结果。从这些计时也能看出 Scheme 系统本身的性能。文章以“\_wide-range\_ optimized bit reader and its performance”为题，于 2000 年 10 月 22 日星期日 20:20:56 GMT 贴在新闻组 `comp.lang.scheme` 上。
 
 == 字节序 I/O
@@ -138,7 +138,7 @@ TIFF 库是个读取和分析 TIFF 图像文件的 Scheme 库。用它可以取�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/tiff.txt")[这个库的发布公告，含例子和细节]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/tiff.txt")[这个库的发布公告，含例子和细节]（已收入本文集的《读取 TIFF 文件》）（纯文本文件） \
 文章以“\[ANN\] Reading TIFF files”为题，于 2003 年 10 月 7 日星期二 18:24:12 -0700 贴在新闻组 `comp.lang.scheme` 上。
 
 #link("https://okmij.org/ftp/Scheme/lib/tiff.scm")[tiff.scm]（30K） \
@@ -157,7 +157,7 @@ TIFF 探查程序：TIFF 库的一个示例应用。它打印出输入 TIFF 文�
 
 == 在 R5RS Scheme 中读取 IEEE 二进制浮点数
 
-我们演示怎样只用 R5RS 定义的过程读取 IEEE #emph[二进制]浮点数。不需要任何特殊的语言扩展、外部函数接口或库。唯一的假定是：`char->integer` 返回的整数与该函数的参数——一个 8 位 ASCII 字符——有相同的位模式。许多 Scheme 系统都满足这个假定。
+只用 R5RS 定义的过程，也能读取 IEEE #emph[二进制]浮点数。不需要任何特殊的语言扩展、外部函数接口或库。唯一的假定是：`char->integer` 的参数是 8 位 ASCII 字符，返回的整数与它有相同的位模式。许多 Scheme 系统都满足这个假定。
 
 代码能读取从 `minfloat` 到 `maxfloat`（含两端）的 4 字节单精度 IEEE 浮点数。代码不处理 `+Inf`、`-Inf` 和各种 `NaN`，不过照代码注释里的解释，添上这些是轻而易举的事。
 
@@ -169,5 +169,5 @@ TIFF 探查程序：TIFF 库的一个示例应用。它打印出输入 TIFF 文�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/reading-IEEE-floats.txt")[一篇 USENET 文章，含完整代码和测试集]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/reading-IEEE-floats.txt")[一篇 USENET 文章，含完整代码和测试集]（已收入本文集的《读取二进制数据：IEEE 浮点数与任意位数》）（纯文本文件） \
 文章以“Reading IEEE binary floats in R5RS Scheme”为题，于 2000 年 3 月 8 日星期三 03:24:25 GMT 贴在新闻组 `comp.lang.scheme` 上。

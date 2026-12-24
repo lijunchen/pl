@@ -91,11 +91,11 @@ BEOS R4b4
 
 === 参考文献
 
-#link("https://okmij.org/ftp/cppadvio.README.txt")[README 文件]（纯文本文件）
+#link("https://okmij.org/ftp/cppadvio.README.txt")[README 文件]（已收入本文集的《c++advio：高级输入输出、算术压缩与网络的 C++ 类库》）（纯文本文件）
 
 #link("https://okmij.org/ftp/packages/cppadvio.tar.gz")[完整的源代码包]（`.tar.gz`，77K）
 
-#link("https://okmij.org/ftp/layered-io.txt")[关于分层 I/O 的说明]
+#link("https://okmij.org/ftp/layered-io.txt")[关于分层 I/O 的说明]（已收入本文集的《分层的输入输出》）
 
 #link("https://okmij.org/ftp/syscall-interpose.html")[打开扩展文件名]（已收入本文集的《不打补丁，在链接时从用户层截获系统调用、介入库函数》）
 
@@ -119,7 +119,7 @@ BEOS R4b4
 - `exec_with_piped.c`，脚本工具本身
 - `nntp_scripting.sh`，一个 #emph[shell 新闻代理]——用 `exec_with_piped` 给远程 NNTP 守护进程（经由 #emph[telnet] 访问）写脚本的例子
 
-#link("https://okmij.org/ftp/piped_agents.txt")["Scripting daemons through pipes; e.g.: newsreader in sh? (yes!)"]（通过管道给守护进程写脚本；比如，用 sh 写新闻阅读器？行！）（纯文本文件） \
+#link("https://okmij.org/ftp/piped_agents.txt")["Scripting daemons through pipes; e.g.: newsreader in sh? (yes!)"]（已收入本文集的《通过管道操纵守护进程：用 sh 写新闻阅读器？可以！》）（通过管道给守护进程写脚本；比如，用 sh 写新闻阅读器？行！）（纯文本文件） \
 一篇解释这一技术的 USENET 文章，1996 年 1 月 24 日贴在新闻组 `comp.unix.programmer, comp.unix.admin, comp.unix.internals, comp.unix.shell` 上。
 
 #link("https://okmij.org/ftp/Scheme/index.html#db.scripting")["The most primitive and nearly universal database interface"]（最原始而又几乎通用的数据库接口）（已收入本文集的《Scheme 杂集》）， \
@@ -127,7 +127,7 @@ BEOS R4b4
 
 == `TCPStream`——TCP 信道上的 C++ 标准 `iostream`
 
-`TCPStream` 是一个标准 C++ 流，用来向 TCP 连接推送数据、从 TCP 连接取数据。不妨说，`TCPStream` 假定的是半双工模式。所有面向事务或面向请求—应答的 TCP 协议——HTTP、SMTP、POP、NNTP、基于 TCP 的 RPC，这里只举很少几个——都在这种模式下工作。这种模式意味着对信道的读和写可以共享同一个缓冲区。“get”操作会悄悄地把先前的“put”操作存入的数据全部冲刷出去。同样，“put”操作会丢弃先前读入但尚未消费的所有数据。
+`TCPStream` 是一个标准 C++ 流，用来向 TCP 连接推送数据、从 TCP 连接取数据。不妨说，`TCPStream` 假定的是半双工模式。面向事务或面向请求—应答的 TCP 协议，如 HTTP、SMTP、POP、NNTP、基于 TCP 的 RPC，全都在这种模式下工作。这种模式意味着对信道的读和写可以共享同一个缓冲区。“get”操作会悄悄地把先前的“put”操作存入的数据全部冲刷出去。同样，“put”操作会丢弃先前读入但尚未消费的所有数据。
 
 `TCPStream` 的功能与 `fstream` 完全相同：唯一的区别是，TCP 信道上的 I/O 操作可能要过好一阵才能完成。让整个应用程序干等是不合理的。因此，应用程序有机会告诉正在创建的 TCP 缓冲区，它不想让网络 I/O 阻塞。应用程序的做法是派生并实例化一个 `NetCallback` 对象。如果当前注册的 `NetCallback::async_io_hint()` 返回 `true`，新创建的 TCP 套接字就被设成（POSIX）非阻塞模式；流要冲刷或填充缓冲区而操作又不能立即完成时，流就调用 `NetCallback::yield()`。这个函数返回后，流再试一次输入／输出操作。
 
@@ -240,5 +240,5 @@ C/C++ Users Journal，第 15 卷第 5 期，1997 年 5 月，第 47–55 页。
 
 #link("https://okmij.org/ftp/Scheme/web.html#tail-f")[`tail-f.scm` 脚本]的说明（已收入本文集的《Scheme 中的 Web 与 CGI 程序设计》）
 
-#link("https://okmij.org/ftp/web-computer.txt")[一篇解释这一技术的 USENET 文章]（纯文本文件）， \
+#link("https://okmij.org/ftp/web-computer.txt")[一篇解释这一技术的 USENET 文章]（已收入本文集的《网络就是计算机，HTML 是它的语言》）（纯文本文件）， \
 1997 年 3 月 25 日（星期二）13:17:13 CST 贴在新闻组 `comp.lang.scheme, comp.programming, comp.infosystems.www.authoring.cgi, comp.infosystems.www.misc` 上。

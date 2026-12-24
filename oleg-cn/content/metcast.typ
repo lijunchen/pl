@@ -114,7 +114,7 @@ Metcast 请求可以是有条件的：可以索取在指定时刻之后修改过
 
 / 认证与授权: 这项功能 Metcast 同样白白得到。Metcast 可以利用 Web 服务器已有的全部认证机制：按客户端的域名或 IP 地址限制访问；根据 id、口令或其他令牌验证用户；建立安全的传输通道。
 
-/ 用电子邮件递送产品: HTTP 服务器可以#emph[轻而易举地]用电子邮件发送气象产品，因为 HTTP 和电子邮件依靠同一种协议（MIME）来递送丰富的内容。任何符合 MIME 标准的电子邮件客户端都能接收、归档和“查看”（处理）这些数据。编码和压缩的能力也白白得到了：任何合规的电子邮件客户端在把消息呈现给用户或交给辅助程序之前，都会自动、透明地解码经过编码或压缩的消息。详见 MIME 标准 #link("https://okmij.org/ftp/JMV-TNG/References.html#ref-RFC2045")[\[RFC2045\]] 和 HTTP 标准 #link("https://okmij.org/ftp/JMV-TNG/References.html#ref-RFC2068")[\[RFC2068\]] 中对 `transfer-encoding` 头部的讨论。
+/ 用电子邮件递送产品: HTTP 服务器可以#emph[轻而易举地]用电子邮件发送气象产品，因为 HTTP 和电子邮件依靠同一种协议（MIME）来递送丰富的内容。任何符合 MIME 标准的电子邮件客户端都能接收、归档和“查看”（处理）这些数据。编码和压缩也不费力气就有了：任何合规的电子邮件客户端在把消息呈现给用户或交给辅助程序之前，都会自动、透明地解码经过编码或压缩的消息。详见 MIME 标准 #link("https://okmij.org/ftp/JMV-TNG/References.html#ref-RFC2045")[\[RFC2045\]] 和 HTTP 标准 #link("https://okmij.org/ftp/JMV-TNG/References.html#ref-RFC2068")[\[RFC2068\]] 中对 `transfer-encoding` 头部的讨论。
 
 / 气象产品的通用解码: 某种类型的气象内容该怎样解码和呈现，由标准的 #link("https://okmij.org/ftp/JMV-TNG/Helpers.html")[`mailcap`] 文件规定。所有电子邮件客户端和 Web 浏览器都用这同一个文件来查明怎样处理收到的某种 MIME 类型的消息。因此，一个气象产品#emph[无论]以何种方式发送或接收——通过电子邮件，由 Web 浏览器从 Web 服务器取得，由 Metcast `retriever` 从 Web 服务器取得，由 `receiver` 从舰队 `broadcaster` 接收，或者其他任何组合——都以完全相同的方式处理和查看。
 

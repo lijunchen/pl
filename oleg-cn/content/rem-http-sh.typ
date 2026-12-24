@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Rem-http-sh.html")[Remote "command prompt" (pseudo-telnet) over HTTP]，作者最后更新于 1999 年 7 月 4 日。]
 
-HTTP 能做的远不止提供网页。说实在的，它就是寻常百姓用的 #emph[9P]。例如，HTTP 可以轻而易举地支持“远程 shell”连接，即便是在异种平台（如 Mac、UNIX、WinNT）之间。实现如此简单，着实令人着迷——想想它提供的能力，就更是如此。
+HTTP 能做的远不止提供网页。说实在的，它就是寻常百姓用的 #emph[9P]。例如，HTTP 可以轻而易举地支持“远程 shell”连接，即便是在异种平台（如 Mac、UNIX、WinNT）之间。实现如此简单，着实令人着迷；想想它能做多少事，就更是如此。
 
 下面的“框架集”是一次远程 shell 会话的快照：Mac 上运行的浏览器显示着从一台 Linux 机器上取来的网页表单；表单的 `ACTION` 是 WinNT 服务器上由 IIS 执行的 CGI 脚本 `do-sh.pl`。
 

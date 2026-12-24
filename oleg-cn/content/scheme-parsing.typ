@@ -242,7 +242,7 @@
 
 ==== 参考文献
 
-#link("https://okmij.org/ftp/Scheme/dehtmlize.txt")[A quick comparison of Scheme and Perl regarding parsing of input]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/dehtmlize.txt")[A quick comparison of Scheme and Perl regarding parsing of input]（已收入本文集的《Tcl、Perl 与 Scheme：网络机器人与去除 HTML 标签》）（纯文本文件） \
 文章本身。原以“HTTP fetching”为题，于 2001 年 2 月 28 日 03:07:49 +0100 贴在新闻组 `comp.lang.scheme` 上。
 
 === 怎样把整个文件或端口读进一个串

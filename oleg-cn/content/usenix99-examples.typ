@@ -8,7 +8,7 @@
 
 == 使用示例 1：通过 POSIX 文件 API 访问 HTTPFS（MCHFS 服务器）
 
-我得先请听众包涵：为了交代背景，我需要展示几段相当乏味的代码，但愿到最后多少会有点意思。这些代码算是文件系统 API 的一组测试用例：
+先请听众包涵：为了交代背景，得看几段相当乏味的代码，但愿到最后多少会有点意思。这些代码算是文件系统 API 的一组测试用例：
 
 ```c
 static const char pattern [] = "1234\n467\r\n\007A!\177";
@@ -110,7 +110,7 @@ int main(void)
 
 这一次调用测试驱动程序，在一台#emph[远程]的 Sun/Solaris 计算机（运行 Apache Web 服务器）上#emph[创建]、#emph[读取]、#emph[写入]、#emph[截断]、#emph[修改]文件 `/tmp/x2`，并取得它的状态。为了保护无辜，只改动了主机名。
 
-对测试驱动程序的下一次调用
+接着再调用一次测试驱动程序：
 
 ```c
   ...
@@ -180,7 +180,7 @@ June 6th - June 11th.
 
 （消息正文大意：本函仅为最后确认，您或您的某位“同谋”的论文已被今年 6 月 6 日至 11 日 USENIX 年度技术会议的 FREENIX 分会录用。）
 
-我们稍稍变个花样：
+稍稍变个花样：
 
 ```c
  ...
@@ -207,7 +207,7 @@ Information for a file 'http://sunhost/cgi-bin/admin/
 
 这回 `stat()` 函数报告说 `/tmp/message1`#strong[`/`] 是一个目录。注意它的修改时间：那正是这条消息#emph[收到]的时间。
 
-既然 `/tmp/message1` 现在扮演目录，里面就该有文件。我们试试其中一个：
+既然 `/tmp/message1` 现在扮演目录，里面就该有文件。试试其中一个：
 
 ```c
  ...
@@ -279,7 +279,7 @@ A 37-byte long file 'http://sunhost/cgi-bin/admin/
 
 Midnight Commander 是用于类 Unix 操作系统的目录浏览器兼文件管理器（见论文参考文献中的 \[MC\]）。它的界面与 John Socha 为 DOS 写的 Norton Commander 相似，也与 Microsoft Windows 的资源管理器相似。Midnight Commander（MC）可以同时显示两个目录的内容。除了文件名，视图还可以显示大小、类型、修改日期等文件属性。在 MC 里，可以从当前视图中选中一组文件，只需按一两个键或点一两下鼠标，就能对当前文件或选中的文件执行多种操作（复制、改名、查看、编辑等）。
 
-MC 通过 MCFS 支持远程文件访问。MCFS 是一种远程文件访问协议，要求远程机器上运行一个 MCFS 服务器。我提供了一个“适配器”——一个与 HTTPFS 客户端链接在一起的 MCFS 服务器——它把 MCFS 的指令翻译成 HTTPFS 请求。这样，Midnight Commander #emph[不必对代码作任何修改]，就白白获得了通过 HTTPFS 访问远程文件的能力。
+MC 通过 MCFS 支持远程文件访问。MCFS 是一种远程文件访问协议，要求远程机器上运行一个 MCFS 服务器。我提供了一个“适配器”——一个与 HTTPFS 客户端链接在一起的 MCFS 服务器——它把 MCFS 的指令翻译成 HTTPFS 请求。这样，Midnight Commander #emph[不必对代码作任何修改]，就白白得到了一项本领：通过 HTTPFS 访问远程文件。
 
 下面这个示例会话，希望能说明 HTTPFS 与 MC 联手能做些什么。这是 Linux/i686 计算机上一次真实会话的记录，只改动了主机名。
 
@@ -338,7 +338,7 @@ File: default.htm         Col 0     2715 bytes  [grow]                    0%
 
 具有讽刺意味的是，启动来显示 `default.htm` 的应用程序是 #emph[`lynx`]——MC 查看 HTML 内容的标准查看器。
 
-我们切换到 MC 的另一个窗格，再切换一次目录：
+切换到 MC 的另一个窗格，再切换一次目录：
 
 ```
      cd mc:sol-server/sol-server/cgi-bin/
@@ -423,9 +423,9 @@ Hint: Tired of these messages? Turn them off from the Options/Layout menu.
 
 == 使用示例 4：RFC822 文件系统与 Midnight Commander
 
-与前面的示例 3 一样，本节展示未经修改的 Midnight Commander 怎样通过 HTTP 浏览远程文件系统。这一次，HTTPFS 服务器是 HFS822，它在一份结构化文档——一条 RFC822 消息——之上实现了一个“文件”系统。
+与前面的示例 3 一样，本节展示未经修改的 Midnight Commander 怎样通过 HTTP 浏览远程文件系统。这一次，HTTPFS 服务器是 HFS822，它在一份结构化文档，即一条 RFC822 消息之上，实现了一个“文件”系统。
 
-和前面一样，我们启动 Midnight Commander，在提示符下输入下面这条切换目录的命令：
+和前面一样，启动 Midnight Commander，在提示符下输入下面这条切换目录的命令：
 
 ```
      cd mc:adapterh/remhost/cgi-bin/
@@ -465,7 +465,7 @@ final confirmation for FREENIX track
 1Help 2UnWrap 3Quit 4Hex 5Line 6RxSrch 7Search 8Raw 9Format 10Quit
 ```
 
-我们退出查看器，回到 MC 的双窗格，此时文件 `Subject` 仍是选中的当前文件。接着按 F5，把这个文件从一个窗格复制到另一个窗格：从一个伪文件系统复制到真实的文件系统上。后者也可以是一个远程的 HTTPFS 系统，甚至隔着防火墙。在 Midnight Commander 看来，RFC822 头部 `Subject` #emph[就是]一个文件。下面是复制操作的确认框：
+退出查看器，回到 MC 的双窗格，此时文件 `Subject` 仍是选中的当前文件。接着按 F5，把这个文件从一个窗格复制到另一个窗格：从一个伪文件系统复制到真实的文件系统上。后者也可以是一个远程的 HTTPFS 系统，甚至隔着防火墙。在 Midnight Commander 看来，RFC822 头部 `Subject` #emph[就是]一个文件。下面是复制操作的确认框：
 
 ```
                                  Copy

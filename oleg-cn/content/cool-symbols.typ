@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/universally-CooL-symbols.html")[Portable case-sensitive symbols, and the meaning of identifiers]，作者最后更新于 2013 年 4 月 2 日。]
 
-好几个实际项目都需要可移植的、区分大小写的符号。最自然的答案是一种保守的词法扩展：为区分大小写的符号定一种可移植的记法。这种记法完全保持 R5RS Scheme 的词法结构，可以在任何 R5RS 系统上使用。用这种记法表示的区分大小写的符号，由一个#emph[可移植的宏]转写成真正区分大小写的符号。我们考察两种实现：一种用低层宏，另一种用 syntax-rule，通用性稍差。在 comp.lang.scheme 新闻组上对这种记法及其转写的讨论，引出了出人意料的深刻见解：关于 Scheme 的可移植词法扩展，关于把代码当作数据，关于 syntax-rules 宏的能力，以及关于标识符的意义本身。
+好几个实际项目都需要可移植的、区分大小写的符号。最自然的答案是一种保守的词法扩展：为区分大小写的符号定一种可移植的记法。这种记法完全保持 R5RS Scheme 的词法结构，可以在任何 R5RS 系统上使用。用这种记法表示的区分大小写的符号，由一个#emph[可移植的宏]转写成真正区分大小写的符号。本文考察两种实现：一种用低层宏，另一种用 syntax-rule，通用性稍差。comp.lang.scheme 新闻组上讨论过这种记法及其转写，引出了出人意料的深刻见解：关于 Scheme 的可移植词法扩展，关于把代码当作数据，关于 syntax-rules 宏的能力，以及关于标识符的意义本身。
 
 本页已由 Webhostinghub.com（#link("http://www.webhostinghub.com/")）的 Maria Ramos 译成#link("http://www.webhostinghub.com/support/es/misc/una-notacion-cool")[西班牙文]。
 
@@ -42,7 +42,7 @@ R5RS 说：“除了在字符常量和串常量中，字母的大写和小写形
          'ASymbol
 ```
 
-在许多 Scheme 系统上可能被改变大小写。因此，下面的表达式
+在许多 Scheme 系统上，大小写可能会变。因此，下面的表达式
 
 ```scheme
          (eq? (string->symbol "ASymbol") 'ASymbol)
@@ -72,11 +72,11 @@ SSAX XML 解析器 \[SSAX\] 依靠 `string->symbol` 把标签名和属性名变�
 
 === 规定
 
-我们引入记法 `'"ASymbol"`——一个加了引号的串——来表示#emph[区分]大小写的 `ASymbol`。这种记法只在 `run-test` 或类似形式的体内有效。
+引入记法 `'"ASymbol"`，即一个加了引号的串，来表示#emph[区分]大小写的 `ASymbol`。这种记法只在 `run-test` 或类似形式的体内有效。
 
 === 用低层宏实现
 
-这种记法的实现办法是：扫描 run-test 的体，把每一处 `(quote "str")` 换成 `(string->symbol "str")` 的结果。为使实现更通用，我们把扫描和替换的任务分出来，交给宏 `sensitize-case`。
+这种记法的实现办法是：扫描 run-test 的体，把每一处 `(quote "str")` 换成 `(string->symbol "str")` 的结果。为使实现更通用，扫描和替换的任务单独分出来，交给宏 `sensitize-case`。
 
 ```scheme
          (define-macro sensitize-case
@@ -160,7 +160,7 @@ SSAX.scm 的源代码 \[SSAX\] 给出了多得多的例子，例如
 ```
 ]
 
-`run-test` 的 syntax-rule 实现见 \[Petrofsky\]。`sensitize-case` 的做法和 Petrofsky 的做法有什么不同，看一看一个 `run-test` 示例表达式的展开结果就最清楚了。具体地说，我们考察字面表达式 `'('"a")` 的转写，它是一个字面的单元素表，含有一个区分大小写的符号。
+`run-test` 的 syntax-rule 实现见 \[Petrofsky\]。`sensitize-case` 的做法和 Petrofsky 的做法有什么不同，看一看一个 `run-test` 示例表达式的展开结果就最清楚了。具体地说，考察字面表达式 `'('"a")` 的转写，它是一个字面的单元素表，含有一个区分大小写的符号。
 
 在 Petrofsky 的实现中，
 
@@ -189,7 +189,7 @@ SSAX.scm 的源代码 \[SSAX\] 给出了多得多的例子，例如
 
 == 区分大小写的符号的又一用例
 
-Jens Axel Soegaard 指出了区分大小写的符号的又一个用例。他写道（见 \[case-command\]）：
+Jens Axel Soegaard 指出了区分大小写的符号的又一个用例。Soegaard 写道（见 \[case-command\]）：
 
 #quote(block: true)[
 我用了这个结构
@@ -204,7 +204,7 @@ Jens Axel Soegaard 指出了区分大小写的符号的又一个用例。他写�
 由于 case 用的是 `eqv?`，我发现 `command` 为符号 `F`（来自一个串）时，哪一个分支都不满足。case 子句里只能用数据，所以我没法把代码改成 `((string->symbol "F") !)` 来补救。
 ]
 
-上面讨论的两种做法都能解决这个问题。我们确实可以在任何 R5RS Scheme 系统上对符号做区分大小写的 `case` 匹配，只需：（i）把区分大小写的符号写成 `'"SymBol"`（也就是一个单引号，后面跟着拼出该符号的串）；（ii）把这样的代码包在 `sensitize-case` 宏或 Al Petrofsky 的 `run-test` 宏里。
+上面讨论的两种做法都能解决这个问题。的确，在任何 R5RS Scheme 系统上，都可以对符号作区分大小写的 `case` 匹配，只需：（i）把区分大小写的符号写成 `'"SymBol"`（也就是一个单引号，后面跟着拼出该符号的串）；（ii）把这样的代码包在 `sensitize-case` 宏或 Al Petrofsky 的 `run-test` 宏里。
 
 例如，下面的表达式
 
@@ -225,7 +225,7 @@ Jens Axel Soegaard 指出了区分大小写的符号的又一个用例。他写�
 
 Ray Dillinger \[Dillinger\] 想知道能不能把“非经典”的符号（由 `symbol->string`#footnote[译注　原文如此；按文意，创建符号的应是 `string->symbol`。] 创建，可能含有空格和其他不好的字符）用作标识符。
 
-`sensitize-case` 宏把加引号的串真正替换成对应的符号——即使在特殊形式的绑定位置上也是如此。因此，这个宏可以用来制造极其古怪的绑定。
+`sensitize-case` 宏把加引号的串真正替换成对应的符号，即使在特殊形式的绑定位置上也是如此。因此，这个宏可以用来制造极其古怪的绑定。
 
 ```scheme
          (sensitize-case

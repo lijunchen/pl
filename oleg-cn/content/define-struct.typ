@@ -22,10 +22,10 @@
 特殊形式：`define-structure name field...` \
 define-structure 展开为一组定义，定义下列过程：
 
-- `make-name`——一个 `k` 参数的过程，用 `k` 个字段的值构造一个新记录。
-- `name?`——一个过程，检验它唯一的参数是否属于给定的记录类型。
-- `name-field`——每个 `field` 对应一个过程，接受一个给定记录类型的值作为唯一的参数，返回记录相应字段的内容。
-- `name-field-set!`——每个 `field` 对应一个两参数的过程，第一个参数是给定记录类型的值。第二个参数赋给记录的相应字段，返回 void 对象。
+- `make-name`：有 `k` 个参数的过程，用 `k` 个字段的值构造一个新记录。
+- `name?`：检验唯一的参数是否属于给定记录类型的过程。
+- `name-field`：每个 `field` 对应一个这样的过程，唯一的参数是给定记录类型的值，返回记录相应字段的内容。
+- `name-field-set!`：每个 `field` 对应一个这样的过程，有两个参数，第一个是给定记录类型的值，第二个赋给记录的相应字段；返回 void 对象。
 
 例如：
 
@@ -44,20 +44,20 @@ define-structure 展开为一组定义，定义下列过程：
 
 == 引言
 
-有时我们确实想写这样一个宏：它的展开定义一些函数，函数名以宏的某个参数为基础。例如，Peter Keller 在 2002 年 12 月 14 日贴到 comp.lang.scheme 上的消息里，想要的正是这个。他想要一个宏 `define-frobnicate`，使得 `(define-frobnicate foo)` 的展开定义函数 `foo-ref` 和 `foo-set!`。他得到的是标准答复：R5RS 宏系统里不可能有参数化的标识符。
+有时确实想写这样一个宏：它展开后定义一些函数，函数名由宏的某个参数派生。例如，Peter Keller 在 2002 年 12 月 14 日贴到 comp.lang.scheme 上的消息里，想要的正是这个：一个宏 `define-frobnicate`，把 `(define-frobnicate foo)` 展开，就定义了函数 `foo-ref` 和 `foo-set!`。得到的是标准答复：R5RS 宏系统里不可能有参数化的标识符。
 
-真的不可能吗？本页说明怎样写一个 syntax-rule 宏，与 Gambit 的 define-structure 几乎一模一样。字段访问表达式看起来几乎与 `(point-x p)` 相同，只差#strong[一个]字符！而且，在我们的结构里取字段和设字段，与 Gambit 中相应的操作同样高效。我们的取值器和设值器是#emph[一等]值。我们的 define-structure 是 define-record-type 之上的语法糖：记录数据类型的实际实现依靠 SRFI-9。
+真的不可能吗？本页说明怎样写一个 syntax-rule 宏，与 Gambit 的 define-structure 几乎一模一样。字段访问表达式看起来几乎与 `(point-x p)` 相同，只差#strong[一个]字符！而且，在这样的结构里取字段和设字段，与 Gambit 中相应的操作同样高效。取值器和设值器都是#emph[一等]值。这个 define-structure 是 define-record-type 之上的语法糖：记录数据类型的实际实现依靠 SRFI-9。
 
 == 洞见与示例
 
-我们从那个永恒的问题开始：“名字里有什么？”像 `point-x` 这样的字段访问器的名字代表一个（过程）值。我们应用的、存进数据结构的、作为参数或结果传递的，正是这个值。当然还有别的办法指称这个值，例如把它作为一个高阶分派过程的结果。要访问结构 `point` 的字段 `x`，可以写
+先从那个永恒的问题说起：“名字里有什么？”像 `point-x` 这样的字段访问器的名字代表一个（过程）值。应用的也好，存进数据结构的也好，作为参数或结果传递的也好，都是这个值。当然还有别的办法指称这个值，例如把它作为一个高阶分派过程的结果。要访问结构 `point` 的字段 `x`，可以写
 
 ```scheme
          ((point-dispatcher 'x) p)
          ((point-dispatcher 'x 'set!) 5.0)
 ```
 
-这种记法有点难看，多了一对括号和几个引号。何况它还带来运行时开销：分派到访问过程这件事现在要在运行时做。这正是宏的用武之地。
+这种记法有点难看，多了一对括号和几个引号。何况它还有运行时开销：选定哪个访问过程，现在要到运行时才做。这正是宏的用武之地。
 
 宏和下面两个例子的完整定义都在 \[def-struct-code\] 里。第一个例子是：
 
@@ -77,7 +77,7 @@ define-structure 展开为一组定义，定义下列过程：
          )
 ```
 
-要访问 point 的字段，我们写 `(point x p)` 和 `(point color p)`，而不是像 Gambit 中那样写 `(point-x p)` 和 `(point-color p)`。正如许诺的，只差一个字符。我们还写 `make point` 而不写 `make-point`。我们的设值器看起来也和 Gambit 的相似，只是把连字符换成了空格。
+要访问 point 的字段，我们写 `(point x p)` 和 `(point color p)`，而不是像 Gambit 中那样写 `(point-x p)` 和 `(point-color p)`。正如许诺的，只差一个字符。同样，写的是 `make point` 而不是 `make-point`。设值器看起来也和 Gambit 的相似，只是把连字符换成了空格。
 
 === 取值器和设值器是一等的
 
@@ -102,13 +102,13 @@ define-structure 展开为一组定义，定义下列过程：
          )
 ```
 
-我们要特别指出这一行
+特别要指出这一行
 
 ```scheme
          `(,(wish adj) #f ,(wish noun) ,(wish punct))
 ```
 
-这里，访问器 `(wish adj)` 是一个一等值，存进了一个数据结构（表），而这个表又传给了高阶组合子 `for-each`。同样，我们也可以 `apply` 引入的这些“标识符”（Al Petrofsky 在讨论中指出了这一点）：
+这里，访问器 `(wish adj)` 是一等值，存进了一个数据结构（表），这个表又传给高阶组合子 `for-each`。引入的这些“标识符”同样可以用 `apply` 来应用（Al Petrofsky 在讨论中指出了这一点）：
 
 ```scheme
          (define-structure point x y color)
@@ -152,21 +152,21 @@ define-structure 展开为一组定义，定义下列过程：
              ((point *make*~2 . args~2) (maker~2 . args~2))))
 ```
 
-Scheme48 和其他一些系统允许我们查看宏的展开结果：
+在 Scheme48 和其他一些系统中，可以查看宏的展开结果：
 
 ```scheme
          > ,expand (point x p)
          '(#{Generated getter 252} p)
 ```
 
-也就是说，`(point x p)` 展开成对相应取值过程的调用。到取值器的分派在#emph[宏展开]时就完成了。因此，我们的 `(point x p)` 形式在运行时与 Gambit 中的 `(point-x p)` 同样高效。
+也就是说，`(point x p)` 展开成对相应取值过程的调用。到取值器的分派在#emph[宏展开]时就完成了。因此，`(point x p)` 形式在运行时与 Gambit 中的 `(point-x p)` 同样高效。
 
 ```scheme
          > ,expand (point x)
          #{Generated getter 252}
 ```
 
-得到的是一个#emph[标识符]，它绑定到取值过程。我们可以把这个值存进数据结构，作为参数或结果传递。
+得到的是一个#emph[标识符]，它绑定到取值过程。这个值可以存进数据结构，也可以作为参数或结果传递。
 
 == 可移植的实现
 
@@ -194,7 +194,7 @@ Scheme48 和其他一些系统允许我们查看宏的展开结果：
 
 == “关键字”
 
-define-structure 宏与“关键字”配合得天衣无缝——即使在不支持 DSSSL 的 Scheme 系统上也是如此。
+define-structure 宏与“关键字”配合得天衣无缝，即使在不支持 DSSSL 的 Scheme 系统上也是如此。
 
 在原文章的讨论中 \[Usenet-discussion\]，Al Petrofsky 写道：
 
@@ -210,7 +210,7 @@ define-structure 宏与“关键字”配合得天衣无缝——即使在不支
 要让 `(point x bar)` 这样的宏调用起作用，`x` 就不能被遮蔽。因此，你的系统并不比单纯的 srfi-9 好多少，至少在这一点上是如此：结构类型的每个字段都要用掉顶层地址空间里的一个名字。
 ]
 
-这正是“关键字”的用武之地。关键字——至少真正的 DSSSL 关键字——本来就不该用作标识符，而是用作符号标号，特别是参数表标号和字段标号。因此，使用“关键字”并不消耗标识符的供应。而且，用“关键字”作字段标号，代码也更好看。还是用前面那份代码 \[def-struct1-code\]，下面的片段能运行并打印出预期的结果——在 SCM（它没有 DSSSL 关键字）、Petite Chez Scheme（不支持关键字）和 Bigloo（它#emph[确实]支持关键字）上都是如此。类似的代码在 Scheme48（同样不支持关键字）上也能运行。
+这正是“关键字”的用武之地。关键字（至少真正的 DSSSL 关键字）本来就不该用作标识符，而是用作符号标号，特别是参数表标号和字段标号。因此，使用“关键字”并不消耗标识符的供应。而且，用“关键字”作字段标号，代码也更好看。还是用前面那份代码 \[def-struct1-code\]，下面的片段在 SCM（它没有 DSSSL 关键字）、Petite Chez Scheme（不支持关键字）和 Bigloo（它#emph[确实]支持关键字）上都能运行，并打印出预期的结果。类似的代码在 Scheme48（同样不支持关键字）上也能运行。
 
 ```scheme
          (define-structure point (x: y: color:)
@@ -225,11 +225,11 @@ define-structure 宏与“关键字”配合得天衣无缝——即使在不支
          ))
 ```
 
-最妙的是：我们不需要对代码或顶层做任何事情——不需要 DSSSL 支持，在没有关键字的系统上也不需要引入标识符 `x:`、`y:` 等等。它在哪里都#emph[直接就能用]。
+最妙的是，代码和顶层都不用动：不需要 DSSSL 支持，在没有关键字的系统上也不需要引入标识符 `x:`、`y:` 等等。它在哪里都#emph[直接就能用]。
 
 == 其他做法
 
-与 Al Petrofsky 关于 CooL 符号的讨论，引出了用 syntax rules 模拟参数化标识符的另一种做法 \[CooL-symbols\]。文章 \[S-exp-as-identifiers\] 展示了怎样用 syntax rules 真正地拼接“标识符”。后一种做法提出了“什么是标识符”这个问题——许多关于卫生宏的论文都讨论过这个问题。这种做法是 Kohlbecker 改名算法顺理成章的产物。该算法依赖于程序的源形式与宏展开后的形式之间的差别——我们可以反过来利用这个差别。例如，源程序中的标识符甚至不必是符号！还要认识到，核心求值器对下面这个表达式
+与 Al Petrofsky 关于 CooL 符号的讨论，引出了用 syntax rules 模拟参数化标识符的另一种做法 \[CooL-symbols\]。文章 \[S-exp-as-identifiers\] 展示了怎样用 syntax rules 真正地拼接“标识符”。后一种做法引出了“什么是标识符”这个问题，许多关于卫生宏的论文都讨论过它。这种做法是 Kohlbecker 改名算法顺理成章的产物。该算法依赖于程序的源形式与宏展开后的形式之间的差别，而这个差别可以反过来利用。例如，源程序中的标识符甚至不必是符号！还要认识到，核心求值器对下面这个表达式
 
 ```scheme
           ((lambda (voltage resistance) (/ voltage resistance)) 110 10)

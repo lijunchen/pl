@@ -78,11 +78,11 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/assert.txt")[A good assert macro]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/assert.txt")[A good assert macro]（已收入本文集的《一个好用的 assert 宏》）（纯文本文件） \
 一篇 USENET 文章：讲动机，讨论各种系统中的断言检查，介绍这个更好的 assert 宏，举例说明用法，并评述其实现。 \
 文章于 2001 年 9 月 23 日星期日 13:23:29 -0700 贴在新闻组 `comp.lang.scheme` 上。
 
-#link("https://okmij.org/ftp/Scheme/assert-syntax-rule.txt")[A good assert macro, now as a syntax-rule]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/assert-syntax-rule.txt")[A good assert macro, now as a syntax-rule]（已收入本文集的《用 syntax-rules 写成的 assert 宏》）（纯文本文件） \
 文章用几个例子演示这个 assert 宏，并给出完整的 R5RS 实现。代码中有几个通用的 syntax-rule，如 `id-memv??`、`symbol??` 和 `k!reverse`，还有一些 syntax-rule，用来算出任意 Scheme 表达式中出现的全部标识符的表（不含重复）。我们通篇依靠轻量级的 CPS syntax-rule 宏。 \
 文章于 2003 年 10 月 14 日星期二 11:53:09 -0700 贴在新闻组 `comp.lang.scheme` 上。
 
@@ -124,7 +124,7 @@ SRFI-12: Exception Handling. By William Clinger, R. Kent Dybvig, Matthew Flatt, 
 #link("https://okmij.org/ftp/Scheme/tests/vsrfi-12.scm")[vsrfi-12.scm]（5K） \
 验证代码：SRFI-12 中的全部例子，外加更多
 
-#link("https://okmij.org/ftp/Scheme/srfi-12.txt")[Resurrect exception handling SRFI (SRFI-12)]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/srfi-12.txt")[Resurrect exception handling SRFI (SRFI-12)]（已收入本文集的《让异常处理的 SRFI-12 复活》）（纯文本文件） \
 2001 年 11 月 18 日星期日 13:00:16 -0800 贴在新闻组 `comp.lang.scheme` 上的文章。文章给出了几个 SRFI-12 的用例，还展示了 SRFI-12 与这些 Scheme 系统结合到了什么程度。
 
 == `define-opt`：一种简明的 `define` 形式，允许可选参数
@@ -183,7 +183,7 @@ r4rs-define-formals = variable* | variable* . variable
 
 形式 `lookup-def` 在关联表 `((key value) ...)` 或 `((key . value) ...)` 中查找与某个符号键相关联的值。如果关联的形式为
 
-/ `(key . value)`，其中 `value` 不是对: 就返回 `value`
+/ 若为 `(key . value)`，其中 `value` 不是对: 就返回 `value`
 / `(key value)`: 就返回 `value`
 / `(key value1 value2 value3 ...)`: 就返回 `(value1 value2 value3 ...)`
 
@@ -227,7 +227,7 @@ r4rs-define-formals = variable* | variable* . variable
 #link("https://okmij.org/ftp/Scheme/lib/catch-error.scm")[catch-error.scm]（2K） \
 带注释的源代码。
 
-#link("https://okmij.org/ftp/Scheme/validate-errors.txt")[Testing Scheme functions and special forms: catching expected errors]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/validate-errors.txt")[Testing Scheme functions and special forms: catching expected errors]（已收入本文集的《测试函数和特殊形式：捕获预期的错误》）（纯文本文件） \
 1999 年 1 月 10 日星期日 23:29:44 GMT 贴在新闻组 `comp.lang.scheme` 上的文章。文章介绍了一些工具，用来验证 Scheme 函数和特殊形式中报告错误的代码。
 
 == 又一种#emph[环境]
@@ -499,7 +499,7 @@ list-tail-diff L1 L2 -> LST
 #link("https://okmij.org/ftp/Scheme/tests/vland.scm")[vland.scm]（10K） \
 注释详尽的验证代码。这段代码示范了怎样验证特殊形式——一件颇有难度的事。
 
-#link("https://okmij.org/ftp/Scheme/land.txt")[LAND\*: an AND with local bindings]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/land.txt")[LAND\*: an AND with local bindings]（已收入本文集的《LAND\*：带局部绑定的 AND》）（纯文本文件） \
 1998 年 2 月 22 日星期日 21:53:52 GMT 贴在新闻组 `comp.lang.scheme` 上的文章。 \
 文章讲了 `AND-LET*` 的动机、示例应用、语法和指称语义，还讨论了用守卫编程，把这个形式与 `=>` 作了比较，并提到为特殊形式写测试用例的难处。
 

@@ -6,20 +6,20 @@
 
 #note[原页面的目录还链接了本文集所收的《多变元函数与关键字参数》，以及 #link("https://okmij.org/ftp/Scheme/xml.html#typed-SXML")[Typed SXML]：局部函数依赖的一个详尽例子。]
 
-如果类型 `tau1` 等于 `tau2`——或者在适当实例化这些类型中的某些类型变量之后可以相等——那么类型改进约束 `TypeCast tau1 tau2` 成立。与类似的约束 `TypeEq tau1 tau2 HTrue` 不同，`TypeCast` 确实会实例化 `tau1` 和 `tau2` 中的类型变量。
+如果类型 `tau1` 等于 `tau2`，或者适当实例化其中的某些类型变量之后可以相等，那么类型改进约束 `TypeCast tau1 tau2` 就成立。与类似的约束 `TypeEq tau1 tau2 HTrue` 不同，`TypeCast` 确实会实例化 `tau1` 和 `tau2` 中的类型变量。
 
-类型类 `TypeCast` 是在 HList 中引入的，完整版 HList 论文的第 9 节、特别是附录 D 对它有描述 \
+类型类 `TypeCast` 是在 HList 中引入的，说明见完整版 HList 论文的第 9 节，特别是附录 D \
 #link("https://okmij.org/ftp/Haskell/HList-ext.pdf")[`HList-ext.pdf`]
 
 `TypeCast` 约束与“boxy 类型”有联系，与类型相等强制转换直接相关：\
 Martin Sulzmann, Manuel Chakravarty, and Simon Peyton Jones, “System F with Type Equality Coercions” \
 #link("http://research.microsoft.com/%7Esimonpj/papers/ext-f")
 
-类型改进约束可以表达局部的、按实例而非整个类的函数依赖。`TypeCast` 约束对于类型层面的类型内省——类型层面的 #emph[typecase]——特别有用。下面的消息给出了许多例子。
+类型改进约束可以表达局部的函数依赖，即只属于单个实例、而不属于整个类的函数依赖。`TypeCast` 约束对类型层面的类型内省，即类型层面的 #emph[typecase]，特别有用。下面的帖子给出了许多例子。
 
-== 如何为#emph[非]函数写实例
+== 怎样为#emph[非]函数写实例
 
-有时人们希望为非函数写一个类实例。例如，Jerzy Karczmarczuk 想把向量实现为函数式对象，于是他引入了
+有时，我们希望为“不是函数”的类型写一个实例。例如，Jerzy Karczmarczuk 想把向量实现为函数式对象，于是引入了
 
 ```haskell
          class Vspace a v | v -> a
@@ -29,7 +29,7 @@ Martin Sulzmann, Manuel Chakravarty, and Simon Peyton Jones, “System F with Ty
 
 函数依赖是必需的：向量的类型唯一地决定了域中标量的类型。第一个实例本应处理标量，第二个实例处理真正的向量。可惜，GHC 不接受第二个实例，即使带上 -fallow-overlapping-instances 标志也不行：这个实例违反了函数依赖。事实上，第一个实例也会匹配类型 `c->v`：第一个实例可以特化为 `instance Vspace (c->v) (c->v)`，它与第二个实例合在一起，显然违背了函数依赖：`c->v` 并不唯一地决定类型类的第一个参数。
 
-下面的消息说明了如何以一般的方式解决这个问题：即如何修改实例 `Vspace a a`，使它只在类型 `a` #emph[不是]函数类型时才适用。解决办法是一个类 `IsFunction v f`，其第二个参数由第一个参数唯一决定。确切地说，当且#emph[仅当]第一个参数是箭头类型，即对某些 `x`、`y` 形如 `x->y` 时，第二个参数被推断为类型 `HTrue`。在其他任何情况下，`IsFunction` 的第二个参数被推断为类型 `HFalse`。
+下面的帖子给出了一般的解法，说明怎样修改实例 `Vspace a a`，使它只在类型 `a` #emph[不是]函数类型时才适用。解决办法是一个类 `IsFunction v f`，其第二个参数由第一个参数唯一决定。确切地说，当且#emph[仅当]第一个参数是箭头类型，即对某些 `x`、`y` 形如 `x->y` 时，第二个参数被推断为类型 `HTrue`。在其他任何情况下，`IsFunction` 的第二个参数被推断为类型 `HFalse`。
 
 虽然 `IsFunction` 的实现需要重叠的实例，但使用它并不需要。
 
@@ -39,13 +39,13 @@ Martin Sulzmann, Manuel Chakravarty, and Simon Peyton Jones, “System F with Ty
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/isFunction.lhs")[`isFunction.lhs`]（5K） \
+#link("https://okmij.org/ftp/Haskell/isFunction.lhs")[`isFunction.lhs`]（已收入本文集的《区分函数与非函数：函数依赖的一个难题》）（5K） \
 带讲解和例子的文学式 Haskell 代码 \
 代码最初以 Problem with fundeps. 为题发表在 Haskell-Cafe 邮件列表上，2005 年 1 月 3 日星期一 22:33:45 -0800
 
 == 最深的函子：在任意嵌套的汇集上 `fmap`
 
-下面的泛型代码在任意深地嵌套的“汇集”上执行 `fmap`：IO 的映射表的 `maybe` 的表，等等。这段代码对任何可以 `fmap` 的东西都适用：任何 Functor 以及 Functor 的任何组合。
+下面的泛型代码在任意深地嵌套的“汇集”上执行 `fmap`，例如列表中是 `maybe`，`maybe` 中是映射表，映射表中是 IO，等等。凡是可以 `fmap` 的东西，即任何 Functor 以及 Functor 的任何组合，这段代码都适用。
 
 ```haskell
          test1 = f_map (+1) [[[1::Int,2,3]]]
@@ -54,7 +54,7 @@ Martin Sulzmann, Manuel Chakravarty, and Simon Peyton Jones, “System F with Ty
                  >>= print
 ```
 
-这里 `test4` 执行时得到的结果是 `Just (Just [Just [False],Nothing])`。我们确实能影响深埋在 `IO (Maybe (Maybe [Maybe [Bool]]))` 这样的复杂结构中的条目（例如布尔值）。有了这一特性，最深的函子可以归入类似 SYB 的泛型编程一类。
+这里 `test4` 执行时得到的结果是 `Just (Just [Just [False],Nothing])`。可见，即使条目（例如布尔值）深埋在 `IO (Maybe (Maybe [Maybe [Bool]]))` 这样的复杂结构中，我们也确实能处理到它。就此而言，最深的函子可以归入类似 SYB 的泛型编程一类。
 
 === 版本
 
@@ -62,7 +62,7 @@ Martin Sulzmann, Manuel Chakravarty, and Simon Peyton Jones, “System F with Ty
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/deepest-functor.lhs")[`deepest-functor.lhs`]（3K） \
+#link("https://okmij.org/ftp/Haskell/deepest-functor.lhs")[`deepest-functor.lhs`]（已收入本文集的《最深的函子：任意嵌套汇集上的 fmap》）（3K） \
 带讲解和例子的文学式 Haskell 代码 \
 代码最初以 Deepest functor [was: fmap for lists of lists of lists of ...] 为题发表在 Haskell-Cafe 邮件列表上，2006 年 3 月 14 日星期二 22:27:53 -0800
 
@@ -82,7 +82,7 @@ Paolo Martini（在 2006 年 4 月 26 日的消息中）提出了深层 join 函
 
 最后一个 `m` 一般无法去掉，因为某些单子，例如 `IO`，不提供任何类型为 `m a -> a` 的函数。
 
-可以说 `deep'join` 是一个“折叠起来的”join。对于 List 单子，深层 join 就是表的展平。
+可以说 `deep'join` 就是“折叠”了的 join。对于 List 单子，深层 join 就是列表的展平。
 
 === 版本
 
@@ -95,7 +95,7 @@ Paolo Martini（在 2006 年 4 月 26 日的消息中）提出了深层 join 函
 
 == 局部函数依赖
 
-局部函数依赖是按实例而不是为整个类声明的函数依赖。本文用 Creighton Hogg 提出的一个示例问题说明这一特性的用处。他为向量和标量定义了如下的泛型乘法代码
+局部函数依赖是只对单个实例、而不是对整个类声明的函数依赖。本文借 Creighton Hogg 提出的问题来说明它的用处。他为向量和标量定义了如下的泛型乘法代码
 
 ```haskell
          data Vec a = Vec (Array Int a) Int
@@ -106,13 +106,13 @@ Paolo Martini（在 2006 年 4 月 26 日的消息中）提出了深层 join 函
          test = 10 <*> (vector 10 [0..9])
 ```
 
-问题在于测试表达式通不过类型检查。为测试表达式右边推断出的类型是
+问题在于测试表达式通不过类型检查。对于测试表达式的右边，推断出的类型是
 
 ```haskell
          (Num a, Num b, Product a (Vec b) c) => c
 ```
 
-可惜，约束 `Product` 无法消解，因为没有实例 `Product a (Vec b) c`。现有的实例没那么一般，只适用于 `a` 和 `b` 相同的情形。我们可以给 `test` 加上各种类型标注，使它通过类型检查。
+可惜，约束 `Product` 无法消解，因为没有实例 `Product a (Vec b) c`。现有的实例没有这么一般，只适用于 `a` 和 `b` 相同的情形。我们可以给 `test` 加上各种类型标注，使它通过类型检查。
 
 或者，我们不必标注每个涉及 `<*>` 的表达式，而是像下面这样“标注”实例。这样，原来没有标注的 `test` 定义就能通过类型检查了。
 
@@ -121,7 +121,7 @@ Paolo Martini（在 2006 年 4 月 26 日的消息中）提出了深层 join 函
              (<*>) num (Vec a s) = Vec (fmap (* (typeCast num)) a) s
 ```
 
-因此，给定实例 `C a a` 和约束 `C a b`，我们会看到失败：`C a a` 不匹配 `C a b`。没有函数依赖时，实例选择可以实例化实例头中的类型变量，但不能实例化约束中的类型变量。改写后的实例 `TypeCast a b => C a b` 实际上描述了同一组类型。然而现在 `C a b` 匹配这个实例——#emph[然后] TypeCast 约束迫使 `a` 和 `b` 相同。这些#emph[局部的]、按实例的函数依赖显著增强了实例选择的能力：从单纯的匹配提升到某种类型改进（朝着完全的合一）。最终结果是用户需要写的类型标注更少了。
+总之，给定实例 `C a a` 和约束 `C a b`，结果是失败，因为 `C a a` 不匹配 `C a b`。没有函数依赖时，实例选择可以实例化实例头中的类型变量，但不能实例化约束中的类型变量。改写后的实例 `TypeCast a b => C a b` 描述的其实是同一组类型。不过现在 `C a b` 先与这个实例匹配，#emph[然后] TypeCast 约束才迫使 `a` 和 `b` 相同。这种#emph[局部的]、属于单个实例的函数依赖显著增强了实例选择的能力：从单纯的匹配，提高到带有某种类型改进（向完全的合一靠近）。结果是，用户需要写的类型标注更少了。
 
 === 版本
 
@@ -129,11 +129,11 @@ Paolo Martini（在 2006 年 4 月 26 日的消息中）提出了深层 join 函
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/local-func-dependency.lhs")[`local-func-dependency.lhs`]（5K） \
+#link("https://okmij.org/ftp/Haskell/local-func-dependency.lhs")[`local-func-dependency.lhs`]（已收入本文集的《局部函数依赖》）（5K） \
 带讲解和一个例子的文学式 Haskell 代码 \
 代码最初以 Local Fundeps [was: Fundeps: I feel dumb] 为题发表在 Haskell-Cafe 邮件列表上，2006 年 4 月 13 日星期四 19:56:17 -0700
 
-#link("https://okmij.org/ftp/Haskell/local-dep-problem.txt")[`local-dep-problem.txt`]（3K） \
+#link("https://okmij.org/ftp/Haskell/local-dep-problem.txt")[`local-dep-problem.txt`]（已收入本文集的《函数依赖与最一般类型：一例令人困惑的报错》）（3K） \
 更详细地解释原问题和重载解析算法：先确定表达式的最一般类型，之后才选择匹配的（而不是合一的！）实例。\
 这条消息最初以 Re: Fundeps: I feel dumb 为题发表在 Haskell-Cafe 邮件列表上，2006 年 4 月 13 日星期四 03:27:03 -0000
 
@@ -145,7 +145,7 @@ Paolo Martini（在 2006 年 4 月 26 日的消息中）提出了深层 join 函
 
 == 消解重载的歧义
 
-Nicolas Frisby 提出了一个关于控制实例选择顺序，或者说类型改进规则的应用顺序的问题。这个问题与单子变换器有些关系。他描述了如下一个带三个实例的类型类的例子：
+Nicolas Frisby 提出了一个问题：怎样控制实例选择的顺序，或者说类型改进规则的应用顺序。这个问题与单子变换器有些关系。他举的例子是下面这个类型类，它有三个实例：
 
 ```haskell
          class C f g where nest :: f a -> g a
@@ -154,7 +154,7 @@ Nicolas Frisby 提出了一个关于控制实例选择顺序，或者说类型�
          instance C f g => C f (TransR g)
 ```
 
-第一个实例是基本情形。第二个实例告诉我们如何仅从 `nest :: f a -> g a` 得到 `nest :: TransL f a -> g a`。第三个实例类似。现在的问题是把 `nest` 应用于类型为 `TransL IdL a` 的值，并期望结果是 `TransR IdR a`。我们可以先用第三个实例，再用第二个。或者反过来。由于这个歧义——尽管在这里无害——代码通不过类型检查。本文说明 `TypeCast` 如何帮助我们精确地规定实例选择的顺序，从而消除任何歧义。
+第一个实例是基本情形。第二个实例说明，只要有了 `nest :: f a -> g a`，怎样得到 `nest :: TransL f a -> g a`。第三个实例类似。现在的问题是，把 `nest` 应用于类型为 `TransL IdL a` 的值，并要求结果的类型是 `TransR IdR a`。可以先用第三个实例，再用第二个；也可以反过来。这种歧义在这里虽然无害，代码却因此通不过类型检查。本文说明怎样用 `TypeCast` 精确地规定实例选择的顺序，消除一切歧义。
 
 === 版本
 
@@ -162,22 +162,22 @@ Nicolas Frisby 提出了一个关于控制实例选择顺序，或者说类型�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/instance-ambiguity-resolution.lhs")[`instance-ambiguity-resolution.lhs`]（4K） \
+#link("https://okmij.org/ftp/Haskell/instance-ambiguity-resolution.lhs")[`instance-ambiguity-resolution.lhs`]（已收入本文集的《消除实例声明中无害的歧义》）（4K） \
 带讲解和例子的文学式 Haskell 代码 \
 代码最初以 Re: technique to allow innocuous ambiguity in instance declarations? 为题发表在 Haskell-Cafe 邮件列表上，2006 年 7 月 11 日星期二 22:35:31 -0700
 
 == 解决 `show . read` 问题
 
-Niklas Broberg 描述了从不同类型的数据构造 XML 文档的不同实现的问题。我们希望写 `p (p "foo")`，并指定所要的 XML 文档类型，例如
+Niklas Broberg 提出一个问题：怎样用不同类型的数据，构造 XML 文档的不同实现。我们希望写出 `p (p "foo")`，并指定所要的 XML 文档类型，例如
 
 ```haskell
          (p (p "foo")) :: XMLTree
          (p (p "foo")) :: IO ()  -- 用于写出 XML 文档
 ```
 
-函数 `p` 显然必须以类型 `p :: a -> xml` 重载。然而，`p (p "foo")` 表现出 `show . read` 问题。内层 `p` 调用的结果类型应当是什么？函数依赖有助于消解歧义；可惜，这里我们无法断言任何依赖。`String` 应当能用于不同类型的 XML 文档，所以不能说 `p` 的参数决定结果。而且，同一类型的 XML 文档也可以由不同类型的子节点创建。
+函数 `p` 显然必须以类型 `p :: a -> xml` 重载。然而，`p (p "foo")` 表现出 `show . read` 问题。内层 `p` 调用的结果类型应当是什么？函数依赖有助于消除歧义；可惜，这里没有任何依赖可以声明。`String` 应当能用于不同类型的 XML 文档，所以不能说 `p` 的参数决定结果。而且，同一类型的 XML 文档也可以由不同类型的子节点创建。
 
-本文给出了一个不涉及代理或类型标注的解决方案。我们用一个“语法提示”告诉类型检查器我们想要哪个中间类型，并断言局部函数依赖。
+本文给出一个解法，既不涉及代理，也不需要类型标注。我们用“语法提示”告诉类型检查器想要哪个中间类型，并声明局部函数依赖。
 
 === 版本
 
@@ -185,7 +185,7 @@ Niklas Broberg 描述了从不同类型的数据构造 XML 文档的不同实现
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/solve-read-show.lhs")[`solve-read-show.lhs`]（3K） \
+#link("https://okmij.org/ftp/Haskell/solve-read-show.lhs")[`solve-read-show.lhs`]（已收入本文集的《局部函数依赖：解决 show . read 问题和 XML 生成问题》）（3K） \
 文学式 Haskell 代码 \
 它最初以 Local functional dependencies: solving show . read and XML generation problems 为题发表在 Haskell-Cafe 邮件列表上，2006 年 8 月 14 日星期一 16:00:35 -0000
 

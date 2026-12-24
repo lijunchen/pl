@@ -31,7 +31,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/cpp-digest/toy_OS.txt")[`toy_OS.txt`]（8K） \
+#link("https://okmij.org/ftp/cpp-digest/toy_OS.txt")[`toy_OS.txt`]（已收入本文集的《C++ 的确适合写操作系统内核：玩具操作系统 toy_OS》）（8K） \
 C++ is good for writing OS kernels. Here's an example（C++ 很适合写操作系统内核，下面就是一例） \
 1994 年 9 月 13 日（星期二）09:43:22 CDT 贴在新闻组 comp.lang.c++ 上的文章
 

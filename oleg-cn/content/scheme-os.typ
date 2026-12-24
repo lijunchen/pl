@@ -138,7 +138,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/exceptions-threads.txt")[一篇 USENET 文章，含完整代码和运行记录]（纯文本文件）
+#link("https://okmij.org/ftp/Scheme/exceptions-threads.txt")[一篇 USENET 文章，含完整代码和运行记录]（已收入本文集的《用信号处理器切换线程》）（纯文本文件）
 
 === 其他档案中的资料
 

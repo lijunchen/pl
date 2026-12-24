@@ -19,7 +19,7 @@
 
 下面的文档汇集了我对 USENIX 2001 年度技术会议（2001 年 6 月 28–30 日，马萨诸塞州波士顿）的报告摘要和主观印象。Radia Perlman 讲协议设计中的迷思、失误与口耳相传的说法，是这次会议上最好的、让人长见识最多的报告，更不用说也是最有趣的了。我头一回意识到，现有的 TCP/IP 框架从技术上说并非最好的解决办法，而且问题重重（比如与多播有关的问题）。早就有好得多的办法，比如 CLNP。可惜，它们纯粹出于政治原因被否决了。
 
-另一个值得一提的报告是 David Mazieres 讲用户层文件系统工具包。这个叫作 SFS 的工具包让我们能写异步的 RPC 服务器，比如用户层的 NFS 守护进程。异步 RPC 程序设计大体上遵循 continuation-passing style。因此，这个工具包用上了 C++ 模板的种种巧技，来创建（部分求值后的函数的）闭包，捕获 continuation，以及做基于引用计数的自动内存管理。讨论时，有人问，像 SFS 这样既有用又人人需要的工具包，为什么以前没人实现过？David Mazieres 回答说，他起初试着用纯 C 来写 SFS。给闭包和 continuation 做内存管理，复杂得令人咋舌。他只好放弃。David Mazieres 说，直到现在，C++ 有了诸如模板的部分实例化之类的特性，才有可能写出那些管理内存、处理 continuation 的巧妙代码。听了这个回答，人自然要问：何不改用一种更好的语言，一种内建了垃圾回收、闭包和 continuation 的语言？
+另一个值得一提的报告是 David Mazieres 讲用户层文件系统工具包。用这个叫作 SFS 的工具包，可以写异步的 RPC 服务器，比如用户层的 NFS 守护进程。异步 RPC 程序设计大体上遵循 continuation-passing style。因此，这个工具包用上了 C++ 模板的种种巧技，来创建（部分求值后的函数的）闭包，捕获 continuation，以及做基于引用计数的自动内存管理。讨论时，有人问，像 SFS 这样既有用又人人需要的工具包，为什么以前没人实现过？David Mazieres 回答说，他起初试着用纯 C 来写 SFS。给闭包和 continuation 做内存管理，复杂得令人咋舌。他只好放弃。David Mazieres 说，直到现在，C++ 有了诸如模板的部分实例化之类的特性，才有可能写出那些管理内存、处理 continuation 的巧妙代码。听了这个回答，人自然要问：何不改用一种更好的语言，一种内建了垃圾回收、闭包和 continuation 的语言？
 
 文档中有以下各篇报告的摘要：
 
@@ -55,7 +55,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/Impressions/USENIX01-impressions.txt")[`USENIX01-impressions.txt`]（36K） \
+#link("https://okmij.org/ftp/Computation/Impressions/USENIX01-impressions.txt")[`USENIX01-impressions.txt`]（已收入本文集的《USENIX 2001 年度技术会议报告摘要》）（36K） \
 报告摘要集（提纲形式）
 
 == 线程的局限，以及 USENIX 2002 的其他报告摘要
@@ -91,7 +91,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/Impressions/USENIX02-impressions.txt")[`USENIX02-impressions.txt`]（58K） \
+#link("https://okmij.org/ftp/Computation/Impressions/USENIX02-impressions.txt")[`USENIX02-impressions.txt`]（已收入本文集的《USENIX 2002 年度技术会议报告摘要》）（58K） \
 报告摘要集（提纲形式）
 
 == Neal Stephenson 的主题报告，逻辑文件系统，以及 USENIX 2003 的其他报告摘要
@@ -134,7 +134,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/Impressions/USENIX03-impressions.txt")[`USENIX03-impressions.txt`]（57K） \
+#link("https://okmij.org/ftp/Computation/Impressions/USENIX03-impressions.txt")[`USENIX03-impressions.txt`]（已收入本文集的《USENIX 2003 年度技术会议报告摘要》）（57K） \
 报告摘要集（提纲形式）
 
 == Pixar 的软件开发，学术界对工业界有多大用处，以及 USENIX 2006 的其他报告摘要
@@ -147,5 +147,5 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Computation/Impressions/USENIX06-impressions.txt")[`USENIX06-impressions.txt`]（27K） \
+#link("https://okmij.org/ftp/Computation/Impressions/USENIX06-impressions.txt")[`USENIX06-impressions.txt`]（已收入本文集的《USENIX 2006 笔记》）（27K） \
 报告摘要集（提纲形式）

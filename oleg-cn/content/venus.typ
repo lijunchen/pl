@@ -31,7 +31,7 @@ Mac/PowerMac（CodeWarrior 7--12）
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Venus.README.txt")[README 文件]（纯文本文件）
+#link("https://okmij.org/ftp/Venus.README.txt")[README 文件]（已收入本文集的《Venus：在云中“虚拟”飞行（软件说明）》）（纯文本文件）
 
 #link("https://okmij.org/ftp/packages/Venus-v35.cpt.hqx")[从本站下载应用程序与源代码归档文件]（`.cpt.hqx`，475K） \
 内含 PowerMac 应用程序、CodeWarrior 11 工程和源代码。

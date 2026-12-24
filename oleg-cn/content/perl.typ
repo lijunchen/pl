@@ -18,7 +18,7 @@
 
 #link("https://okmij.org/ftp/Perl/Update-w-Taker.pl-txt")[`Update-w-Taker.pl`]（服务器） \
 #link("https://okmij.org/ftp/Perl/uptow.pl-txt")[`uptow.pl`]（客户） \
-一个简单的 HTTP #emph[上传]工具。它有点让人想起 Microsoft FrontPage 的服务器扩展。用这个工具，可以把内容——网页、图像、二进制文件——从一台计算机推送到另一台。假如源平台是 Winxx/WinNT，可以写一个只有一行的 `.bat` 文件，只要把文件拖放到图标上就能上传。这个工具可以通过 Web 代理和网关工作。因此，能下载网页，照理也就能上传网页。
+一个简单的 HTTP #emph[上传]工具。它有点让人想起 Microsoft FrontPage 的服务器扩展。用这个工具，可以把网页、图像、二进制文件等内容从一台计算机推送到另一台。假如源平台是 Winxx/WinNT，可以写一个只有一行的 `.bat` 文件，只要把文件拖放到图标上就能上传。这个工具可以通过 Web 代理和网关工作。因此，能下载网页，照理也就能上传网页。
 
 这个工具在下面这篇文章中有详细介绍，并放在更广的背景下作了讨论：#link("http://www.usenix.org/publications/login/2000-4/features/speaking.html")[Speaking HTTP: A File-Uploader Tool]，USENIX \;login:，第 25 卷第 2 期，2000 年 4 月，第 6–14 页。
 
@@ -32,7 +32,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Perl/Scheme-in-Perl.txt")[一篇 USENET 文章]（纯文本文件）
+#link("https://okmij.org/ftp/Perl/Scheme-in-Perl.txt")[一篇 USENET 文章]（已收入本文集的《Perl 中的 Scheme，或把 Perl 当作 Scheme》）（纯文本文件）
 
 === 其他存档
 

@@ -14,7 +14,7 @@
 
 == 参考文献
 
-#link("https://okmij.org/ftp/Haskell/CCard-transform-DFA.lhs")[`CCard-transform-DFA.lhs`]（10K） \
+#link("https://okmij.org/ftp/Haskell/CCard-transform-DFA.lhs")[`CCard-transform-DFA.lhs`]（已收入本文集的《先买后付：把带环的非确定性自动机确定化》）（10K） \
 以文学程序设计的方式讲解这项技术的 Haskell 代码。 \
 代码最早见于 2002 年 8 月 8 日星期四 16:11:30 -0700 贴在 Haskell-Cafe 邮件列表上的信 Transformations of cyclic graphs \[Was: Efficiency of list indices in definitions\]。
 

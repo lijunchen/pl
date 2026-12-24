@@ -144,7 +144,7 @@ Scheme 中的元程序设计，阶段数任意，支持跨阶段持久性。也�
 - #link("https://okmij.org/ftp/Scheme/util.html#iterator-any")[迭代器 `ANY?`]（已收入本文集的《Scheme 实用函数》）
 - #link("https://okmij.org/ftp/Scheme/util.html#LAND")[`AND-LET*`：带局部绑定的 `AND`]（已收入本文集的《Scheme 实用函数》），一种#emph[有守卫的] `LET*` 特殊形式（#emph[SRFI-2]）
 - #link("https://okmij.org/ftp/Scheme/util.html#catch-errors")[错误捕获器]（已收入本文集的《Scheme 实用函数》）
-- #link("https://okmij.org/ftp/Scheme/util.html#string-util")[`string-split`、`substring?`、`list-intersperse`]（已收入本文集的《Scheme 实用函数》） 等操作字符串与表的实用工具
+- #link("https://okmij.org/ftp/Scheme/util.html#string-util")[`string-split`、`substring?`、`list-intersperse`]（已收入本文集的《Scheme 实用函数》）等操作字符串与表的实用工具
 - #link("https://okmij.org/ftp/Scheme/util.html#env")[又一种#emph[环境]]（已收入本文集的《Scheme 实用函数》），类似于 Smalltalk 中的共享字典（pool dictionary）或 Forth 中的词表
 - #link("https://okmij.org/ftp/Scheme/OS-interf.html#enhanced-port-io")[`write-substring` 和 `port-copy`]（已收入本文集的《文件、目录、网络及其他 OS/POSIX 接口》），有极高效的快速路径代码
 
@@ -235,9 +235,9 @@ Martin Gasbichler 好心地把树堆移植到了 Scheme48，并把它收入了 S
 
 #link("http://savannah.nongnu.org/cgi-bin/viewcvs/sunterlib/sunterlib/scsh/treaps/")[Scheme Untergrund Library 中的树堆]
 
-#link("https://okmij.org/ftp/Scheme/treap-post.txt")[一篇宣布发布树堆的 USENET 文章]（纯文本文件）
+#link("https://okmij.org/ftp/Scheme/treap-post.txt")[一篇宣布发布树堆的 USENET 文章]（已收入本文集的《优先队列与树堆：效率和复杂度证明》）（纯文本文件）
 
-#link("https://okmij.org/ftp/Scheme/priority-queue.txt")[一篇力荐用树堆来高效地实现优先队列的 USENET 文章]（纯文本文件）
+#link("https://okmij.org/ftp/Scheme/priority-queue.txt")[一篇力荐用树堆来高效地实现优先队列的 USENET 文章]（已收入本文集的《优先队列与树堆：效率和复杂度证明》）（纯文本文件）
 
 R. Seidel and C. R. Aragon, #emph[Randomized Search Trees], Algorithmica, 16(4/5):464–497, 1996.
 
@@ -287,7 +287,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 #link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用于代码生成的应用序项重写系统及其终止性分析]（已收入本文集的《用于代码生成的应用序项重写系统及其终止性分析》）：生成高效的中值滤波器 \
 项匹配和合一算法的一个应用。
 
-#link("https://okmij.org/ftp/Scheme/tree-unif.txt")[`tree-unif.txt`] \
+#link("https://okmij.org/ftp/Scheme/tree-unif.txt")[`tree-unif.txt`]（已收入本文集的《高效的（循环）项合一》） \
 “\[ANN\] Efficient (cyclic) unification”，2003 年 7 月 7 日星期一 13:14:28 -0700 贴在新闻组 `comp.lang.scheme` 上的文章。
 
 === 所需的软件
@@ -321,7 +321,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 ==== 参考文献
 
 #link("https://okmij.org/ftp/Scheme/lib/db-util1.scm")[`db-util1.scm`]（23K） \
-枚举器以及 S 表达式版 SQL 的“解释器”的实现。后者把 S 表达式翻译成 SQL 代码串，这一部分与数据库无关。
+enumerator 以及 S 表达式版 SQL 的“解释器”的实现。后者把 S 表达式翻译成 SQL 代码串，这一部分与数据库无关。
 
 #link("https://okmij.org/ftp/Scheme/db-util.scm")[`db-util.scm`]（12K） \
 低层接口的源代码。开头的注释说明接口，并解释实现上的技术细节。
@@ -356,9 +356,9 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 
 #link("https://okmij.org/ftp/Scheme/prim-db-intf.scm")[`prim-db-intf.scm`]（3K）
 
-#link("https://okmij.org/ftp/Scheme/prim-db-intf.txt")[一篇解释这个办法的 USENET 文章]（纯文本文件）
+#link("https://okmij.org/ftp/Scheme/prim-db-intf.txt")[一篇解释这个办法的 USENET 文章]（已收入本文集的《Scheme 的数据库接口》）（纯文本文件）
 
-#link("https://okmij.org/ftp/Scheme/db-interface.txt")[另一篇 USENET 文章，解释怎样让脚本跨网络工作]（纯文本文件）
+#link("https://okmij.org/ftp/Scheme/db-interface.txt")[另一篇 USENET 文章，解释怎样让脚本跨网络工作]（已收入本文集的《Scheme 的数据库接口》）（纯文本文件）
 
 ==== 所需的软件
 
@@ -387,7 +387,7 @@ Stefan Nilsson, #emph[Treaps in Java], Dr. Dobb's Journal, July 1997, p. 40–44
 #link("https://okmij.org/ftp/Scheme/pure-oo-system.scm")[`pure-oo-system.scm`]（6K） \
 源代码，附有注释和用作说明的测试。
 
-#link("https://okmij.org/ftp/Scheme/oop-in-fp.txt")[一篇 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/oop-in-fp.txt")[一篇 USENET 文章]（已收入本文集的《函数式语言中的面向对象，以及指针即闭包》）（纯文本文件） \
 讨论在非纯和纯的函数式语言里，怎样把对象实现为函数（闭包）。
 
 === 其他档案中的资料
@@ -529,7 +529,7 @@ interpreting a string:
 #link("https://okmij.org/ftp/Scheme/vread-apply.scm")[`vread-apply.scm`]（4K） \
 检验代码，开头的注释说明怎样运行。这段代码还检查 `#,` 形式中的语法和语义错误能否被正确地检测出来并报告。
 
-#link("https://okmij.org/ftp/Scheme/read-time-apply.txt")[一篇 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/read-time-apply.txt")[一篇 USENET 文章]（已收入本文集的《读时应用，以及用它实现的 cond-expand》）（纯文本文件） \
 讨论读入构造子、读入时应用以及它们的实现。
 
 #link("https://okmij.org/ftp/Scheme/cond-expand.scm")[`cond-expand.scm`]（3K） \
@@ -538,7 +538,7 @@ interpreting a string:
 #link("https://okmij.org/ftp/Scheme/vcond-expand.scm")[`vcond-expand.scm`]（3K） \
 检验代码，特意用了 ANSI Common Lisp 标准 X3.226 第 24.1.2.1.1 节中特性表达式的例子。
 
-#link("https://okmij.org/ftp/Scheme/cond-expand.txt")[一篇 USENET 文章]（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/cond-expand.txt")[一篇 USENET 文章]（已收入本文集的《读时应用，以及用它实现的 cond-expand》）（纯文本文件） \
 讲 `#+`/`#-`、SRFI-0、SRFI-7 以及 Scheme 的条件编译与读入时应用的关系。
 
 === 其他档案中的资料

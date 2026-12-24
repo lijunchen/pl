@@ -8,7 +8,7 @@
 
 许多语言都有格式化输入输出设施，C 的 `printf` 和 `scanf` 就是典型。除了 Danvy 的函数式反解析及其在 SML/NJ 中的实现之外，格式化输入输出设施要么不是类型安全的，要么不是 applicative 的。即使在 Haskell 中，类型检查器也不能阻止程序员给 `printf` 传入比格式字符串所需更多或更少的参数。OCaml 支持有类型的 `sprintf` 和 `sscanf`，但靠的是给这些函数一种特殊而古怪的类型化，以及对字符串字面量的特设重载。
 
-我们的目标是把类型安全的格式化 IO 做成一个由格式化器、格式分析器和格式描述符构成的普通库。我们的库接口本质上就是 OCaml 格式化 IO 的接口，只是没有那种古怪的类型化。为了具体起见，下面讨论 `sprintf` 和 `sscanf`，其他格式化 IO 函数与之类似。函数 `sprintf` 的参数是一个格式描述符和要格式化的值，结果是格式化后的字符串。除格式描述符外，其余参数的类型和个数都取决于格式描述符。反过来，`sscanf` 接受输入字符串、格式描述符和一个消费函数作为参数。函数 `sscanf` 按照格式描述符分析收到的字符串，把提取出的数据传给消费函数，并返回其结果。同样，消费函数参数的个数和类型取决于格式描述符。函数 `sscanf` 是偏的，因为分析可能失败。我们还要求格式描述符是一等的：能作为参数传递、作为结果返回，还能增量地构建。
+目标是把类型安全的格式化 IO 写成普通的库，由格式化器、格式分析器和格式描述符构成。库的接口本质上与 OCaml 的格式化 IO 相同，只是没有那种古怪的类型。为具体起见，下面讨论 `sprintf` 和 `sscanf`，其他格式化 IO 函数与之类似。函数 `sprintf` 的参数是一个格式描述符和要格式化的值，结果是格式化后的字符串。除格式描述符外，其余参数的类型和个数都取决于格式描述符。反过来，`sscanf` 接受输入字符串、格式描述符和一个消费函数作为参数。函数 `sscanf` 按照格式描述符分析收到的字符串，把提取出的数据传给消费函数，并返回其结果。同样，消费函数参数的个数和类型取决于格式描述符。函数 `sscanf` 是偏的，因为分析可能失败。我们还要求格式描述符是一等的：能作为参数传递、作为结果返回，还能增量地构建。
 
 函数 `sprintf` 是多变元的：它接受任意个数、任意类型的参数。而且，`sprintf` 的第一个参数决定了后续参数的个数和类型。写这样的函数似乎需要依赖类型。而 Olivier Danvy 出人意料地发现，类型安全的 `sprintf` 可以写成一个普通的 SML 函数。Hinze 和 Asai 演示了更多类型安全的 applicative 格式化器。`sscanf` 的参数个数固定，但作为最后一个参数传入的消费函数却没有固定的类型：其参数的个数和类型由格式描述符决定。看来又需要依赖类型了。在任何主流函数式语言中都能写出类型安全的 `sscanf`，这一点知道的人不多。至于类型安全的 `sprintf` 和 `sscanf` 能否共享同一个格式描述符，看来一直无人知晓。
 
@@ -27,9 +27,9 @@ Higher-Order and Symbolic Computation, 2009, v22, N3, pp. 275--291. \
 
 == 作为嵌入式 DSL 的格式化 IO：initial 的观点
 
-我们演示共享同一个格式描述符的类型安全的 `sprintf` 和 `sscanf`。我们的解决方案平凡得出奇，其要旨是一个简单的嵌入式领域专用语言（DSL），用来书写格式描述符。函数 `sprintf` 和 `sscanf` 是这个语言的两个解释器，按照给定的格式构建或分析字符串。格式描述符是这个 DSL 中的项，它的解释方式远不止两种。例如，可以写一个解释器来统计整数描述符的个数，或者把格式描述符转换为 C 的格式字符串。可以写出类似 `sscanf` 的函数，其输入来自文件、缓冲区等。
+类型安全的 `sprintf` 和 `sscanf` 可以共享同一个格式描述符，办法平凡得出奇：设计一个简单的嵌入式领域专用语言（DSL），用来书写格式描述符。函数 `sprintf` 和 `sscanf` 就是这个语言的两个解释器，按照给定的格式构建或分析字符串。格式描述符是这个 DSL 中的项，它的解释方式远不止两种。例如，可以写一个解释器来统计整数描述符的个数，或者把格式描述符转换为 C 的格式字符串。可以写出类似 `sscanf` 的函数，其输入来自文件、缓冲区等。
 
-本文采用 initial tagless 的有类型嵌入，把格式化 DSL 嵌入 Haskell。语言的项表示为 GADT。我们还演示了类型层面的 lambda 抽象在 Hindley–Milner 类型系统中就已经可以表达；GADT 及其固有的多态递归帮助我们使用这些抽象。
+本文采用 initial tagless 的有类型嵌入，把格式化 DSL 嵌入 Haskell。语言的项表示为 GADT。由此还可以看到，在 Hindley–Milner 类型系统中，就已经能表达类型层面的 lambda 抽象；而要使用这些抽象，就要靠 GADT 及其固有的多态递归。
 
 下面是格式化和反格式化的典型例子：
 
@@ -43,7 +43,7 @@ Higher-Order and Symbolic Computation, 2009, v22, N3, pp. 275--291. \
 
 格式描述符由原始描述符（比如 `lit "string"`、`int`、`char`）用 `(^)` 连接而成。`sprintf $ lit "Hello world"` 的类型是 `String`，而 `sprintf $ fmt3` 的类型是 `Char -> Int -> String`。类似地，`sscanf` 把分析出的值交给消费者，消费者的类型也随格式描述符而变。我们的 `sprintf` 和 `sscanf` 确实使用同一个格式描述符 `fmt3`，而且它是一个一等值。
 
-实现基于 Hinze 的观察（“Formatting: a class act”，JFP 2003）：格式描述符是一个“类型变换器”，即一个函子。例如，格式描述符 `int` 关联着一个把类型 `t` 变换为类型 `Int -> t` 的函子。Hinze 用 Curry 风格表示函子：与 `int` 关联的函子就是 `(Int ->)`。我们使用一种更直接的 Church 风格表示。考虑类型 `F a b`，其中 `F` 是一个二元类型构造子，`a` 是一个类型变量，`b` 是一个可能包含一处或多处 `a` 的类型。这样的 `F a b` 可以看作一个类型抽象，即类型层面的 lambda 函数。要把这个函数应用于参数，就把 `a` 与参数合一，`F` 的第二个参数便成为应用的结果。这个想法来自 Prolog 中 lambda 项的一种编码：把 lambda 项编码为序对 `(X,body)`，其第一个分量是逻辑变量。甚至标准的 lambda 记法也不过是把变量与函数体配对的一种花哨方式。
+实现基于 Hinze 的观察（“Formatting: a class act”，JFP 2003）：格式描述符是一个“类型变换器”，即一个函子。例如，格式描述符 `int` 关联着一个把类型 `t` 变换为类型 `Int -> t` 的函子。Hinze 用 Curry 风格表示函子：与 `int` 关联的函子就是 `(Int ->)`。我们使用一种更直接的 Church 风格表示。考虑类型 `F a b`，其中 `F` 是一个二元类型构造子，`a` 是一个类型变量，`b` 是一个可能包含一处或多处 `a` 的类型。这样的 `F a b` 可以看作一个类型抽象，即类型层面的 lambda 函数。要把这个函数应用于参数，只需把 `a` 与参数合一，`F` 的第二个参数便是应用的结果。这个想法来自 Prolog 中 lambda 项的一种编码：把 lambda 项编码为序对 `(X,body)`，其第一个分量是逻辑变量。甚至标准的 lambda 记法也不过是把变量与函数体配对的一种花哨方式。
 
 === 版本
 
@@ -57,7 +57,7 @@ Higher-Order and Symbolic Computation, 2009, v22, N3, pp. 275--291. \
 #link("https://okmij.org/ftp/ML/GADT.ml")[`GADT.ml`]（15K） \
 OCaml 中的同一段代码（见文件中的例 1）
 
-#link("https://okmij.org/ftp/typed-formatting/PrintScanI.txt")[`PrintScanI.txt`]（6K） \
+#link("https://okmij.org/ftp/typed-formatting/PrintScanI.txt")[`PrintScanI.txt`]（已收入本文集的《共用同一格式说明的有类型 sprintf 与 sscanf》）（6K） \
 The initial view on typed sprintf and sscanf \
 带更多讲解的消息，发表在 Haskell 邮件列表上，2008 年 8 月 31 日星期日 19:40:41 -0700 (PDT)
 
@@ -65,7 +65,7 @@ The initial view on typed sprintf and sscanf \
 
 == 作为嵌入式 DSL 的格式化 IO：final 的观点
 
-对于共享同一个格式描述符的类型安全 `sprintf` 和 `sscanf` 问题，我们给出一个对偶的解决方案。前面我们以 #emph[initial] 风格把格式描述符的嵌入式领域专用语言（DSL）定义成了数据类型。这个语言也可以用 #emph[final] 风格定义。对最终用户来说，区别几乎察觉不到：initial 解决方案的所有例子都能原样工作（除了单态限制引起的少许调整）。不过，initial 风格需要 GADT，而 final 解决方案完全在 Haskell98 之内。尽管常听到有人贬低 Haskell98，它却强大到足以表达以类型为下标的项——人们本以为这需要 GADT 或类似依赖类型的扩展。
+要让类型安全的 `sprintf` 和 `sscanf` 共享同一个格式描述符，还有一个对偶的办法。前面以 #emph[initial] 风格，把格式描述符的嵌入式领域专用语言（DSL）定义成了数据类型。这个语言也可以用 #emph[final] 风格定义。对最终用户来说，区别几乎察觉不到：initial 解决方案的所有例子都能原样工作（除了单态限制引起的少许调整）。不过，initial 风格需要 GADT，而 final 解决方案完全在 Haskell98 之内。尽管常听到有人贬低 Haskell98，它却足以表达以类型为下标的项，而人们本以为这需要 GADT 或类似依赖类型的扩展。
 
 从 initial 风格到 final 风格的变换遵循下面参考文献中的对应关系。事实上，final 实现是通过 Emacs 的“代码挪动”从 initial 实现“推导”出来的。修正了语法错误之后，代码一次就跑通了。
 
@@ -79,7 +79,7 @@ The initial view on typed sprintf and sscanf \
 带许多例子的完整 Haskell98 代码 \
 这段代码用于有类型 tagless-final 解释器的课程，因此加了许多注释。
 
-#link("https://okmij.org/ftp/typed-formatting/PrintScanF.txt")[`PrintScanF.txt`]（4K） \
+#link("https://okmij.org/ftp/typed-formatting/PrintScanF.txt")[`PrintScanF.txt`]（已收入本文集的《共用同一格式说明的有类型 sprintf 与 sscanf》）（4K） \
 The final view on typed sprintf and sscanf \
 发表在 Haskell 邮件列表上的消息，2008 年 9 月 2 日星期二 00:57:18 -0700 (PDT)
 
@@ -93,7 +93,7 @@ The final view on typed sprintf and sscanf \
            infoM $ printf "%s saw %s with %s" (show x) (show y) (show z)
 ```
 
-一遍又一遍地写 `show`，很快就让人厌烦。原来，我们可以省掉这些重复的 `show`，而且仍然符合 Haskell98。
+一遍又一遍地写 `show`，很快就让人厌烦。其实这些重复的 `show` 可以省掉，而且仍然符合 Haskell98。
 
 我们的多变元泛型 `printf` 就像带有类似 `printf` 格式字符串的多变元 `show`。只要某个类型（无论现有的还是将来的）有 `Show` 实例，我们的 `printf` 就能处理该类型的值。例如：
 
@@ -113,7 +113,7 @@ The final view on typed sprintf and sscanf \
 
 难看的 `unR` 只是为了与 Haskell98 兼容：有了灵活实例（flexible instances）就不需要它了。另一方面，Evan Klitzke 的代码用 `infoM` 对格式化的结果作后处理，`infoM` 可以涵盖 `unR`。
 
-我们的泛型 `printf` 还有个更大的问题，原来的 `Text.Printf.printf` 也有，那就是偏性：给 `printf` 传入过多或过少参数之类的错误，要到运行时才能捕获。我们当然可以做得更好。
+我们的泛型 `printf` 还有个更大的问题，原来的 `Text.Printf.printf` 也有，那就是偏性：给 `printf` 传入过多或过少参数之类的错误，要到运行时才能捕获。当然还有更好的办法。
 
 === 版本
 
@@ -128,7 +128,7 @@ The final view on typed sprintf and sscanf \
 
 == 带类似 C 的格式字符串的安全而泛型的 printf/scanf
 
-我们实现一个 `printf`，它接受一个类似 C 的格式字符串以及可变个数的后续参数。与 C 或 Haskell 的 `printf` 不同，我们的 `printf` 是全的：如果后续参数（即要格式化的值）的类型或个数与格式字符串不符，就会在编译时报告类型错误。在人们熟悉的格式描述符 `%s` 和 `%d` 之外，我们增加了 `%a`，用来格式化任何可 show 的值。`%a` 就像 Common Lisp 的格式描述符 `~a`。类似地，我们构建了一个 `scanf`，它接受一个类似 C 的格式字符串，以及一个参数个数可变的消费函数。参数的类型和个数必须与格式字符串相符，否则报告类型错误。
+我们实现的 `printf`，接受类似 C 的格式字符串以及个数可变的后续参数。与 C 或 Haskell 的 `printf` 不同，我们的 `printf` 是全的：如果后续参数（即要格式化的值）的类型或个数与格式字符串不符，就会在编译时报告类型错误。在人们熟悉的格式描述符 `%s` 和 `%d` 之外，我们增加了 `%a`，用来格式化任何可 show 的值。`%a` 就像 Common Lisp 的格式描述符 `~a`。类似地，我们实现的 `scanf`，接受类似 C 的格式字符串，以及参数个数可变的消费函数。参数的类型和个数必须与格式字符串相符，否则报告类型错误。
 
 我们的方法是本页别处所述安全 `printf` 和 `scanf` 的一个变体：用 Template Haskell 把格式字符串翻译成格式描述符 DSL 中的短语，再用 final 方法把这个 DSL 嵌入 Haskell。
 
@@ -175,11 +175,11 @@ The final view on typed sprintf and sscanf \
 == 函数式反解析与解析
 
 ［论文摘要］ \
-Danvy 的#emph[函数式反解析]问题（JFP 1998）是实现一个类型安全的 `printf` 函数，它按照给定的格式把一串异质的参数转换为一个字符串。对偶的问题是实现一个类型安全的 `scanf` 函数，它把同一个格式#emph[解释]（Friedman & Wand LFP 1984，Friedman & Wand 2008）为一串同样异质的、绑定零个或多个变量的模式，从而从字符串中提取出一串异质的参数。我们从这两个问题的形式规约（Wand JACM 1980，TCS 1982）出发，#emph[推导]出它们的多个解。
+Danvy 提出的#emph[函数式反解析]问题（JFP 1998），是实现类型安全的 `printf` 函数，按照给定的格式，把一串异质的参数转换为字符串。对偶的问题是实现类型安全的 `scanf` 函数，从字符串中提取出一串异质的参数；它把同一个格式#emph[解释]（Friedman & Wand LFP 1984，Friedman & Wand 2008）为一串同样异质的模式，每个模式绑定零个或多个变量。我们从这两个问题的形式规约（Wand JACM 1980，TCS 1982）出发，#emph[推导]出它们的多个解。
 
-一方面，我们的解表明了未经扩展的 Hindley–Milner 类型系统如何能在静态保证类型安全的前提下访问异质序列。另一方面，我们的解演示了如何使用#emph[控制操作符]（Felleisen 等人 LFP 1988，Meyer & Wand 1985）与作为#emph[协程]的格式进行通信（Wand LFP 1980，Haynes 等人 LFP 1984）。
+从这些解可以看出，一方面，Hindley–Milner 类型系统不必扩展，也能访问异质序列，并静态地保证类型安全；另一方面，可以把格式看作#emph[协程]（Wand LFP 1980，Haynes 等人 LFP 1984），用#emph[控制操作符]（Felleisen 等人 LFP 1988，Meyer & Wand 1985）与它通信。
 
-与 Kenichi Asai 和 Chung-chieh Shan 的合作研究。
+与 Kenichi Asai 和单中杰的合作研究。
 
 === 版本
 
@@ -191,7 +191,7 @@ Danvy 的#emph[函数式反解析]问题（JFP 1998）是实现一个类型安�
 发表于 Higher-Order and Symbolic Computation, v24, N4, 2011, 311-340 的论文 \
 #link("http://dx.doi.org/10.1007/s10990-012-9087-2")[doi:10.1007/s10990-012-9087-2]
 
-Chung-chieh Shan. 在纪念 Mitchell Wand 的研讨会上所作报告的幻灯片。2009 年 8 月 23 日，波士顿。\
+单中杰在纪念 Mitchell Wand 的研讨会上所作报告的幻灯片。2009 年 8 月 23 日，波士顿。\
 #link("http://www.cs.rutgers.edu/~ccshan/binding/printf-scanf-slides.pdf")
 
 #link("https://okmij.org/ftp/typed-formatting/derive5.ml")[`derive5.ml`]（26K） \
@@ -205,7 +205,7 @@ Chung-chieh Shan. 在纪念 Mitchell Wand 的研讨会上所作报告的幻灯�
 
 == 真正的依赖类型以及伪造它们
 
-OCaml、Haskell，看样子还有 GCC，都有对依赖类型的模拟，有时模拟得非常接近。类型安全的 `printf` 是个很好的例子，可以说明真正的依赖类型与这些模拟之间的深刻区别。我们将看到如何推导出这些模拟，如何一步步得到更简单的类型，以及必须为此牺牲什么。
+OCaml、Haskell，看样子还有 GCC，都有对依赖类型的模拟，有时模拟得非常接近。类型安全的 `printf` 是个很好的例子，可以说明真正的依赖类型与这些模拟之间的深刻区别。下面将会看到，怎样推导出这些模拟，怎样一步步得到更简单的类型，又必须为此牺牲什么。
 
 从表面上看，给类似 C 的格式化器 `printf` 定类型需要依赖类型。毕竟，`printf fmt` 的类型（其参数的个数和类型）取决于格式字符串 `fmt` 的#emph[值]。然而本页列出了类型安全 `printf` 在 Hindley–Milner 系统、OCaml 和 Haskell 中的许多实现。它们都以这样或那样的方式用到了一等的定界 continuation，要么直接使用，要么以 continuation 传递风格（CPS）编码。这是否意味着定界 continuation 以某种方式“实现”了依赖类型？
 
@@ -235,9 +235,9 @@ OCaml、Haskell，看样子还有 GCC，都有对依赖类型的模拟，有时�
 
 另一个极端是 GCC：它不加任何警告地接受 C 版本的 `fts`，也同样高高兴兴地接受会导致段错误的 `fts` 调用。没有哪个主流语言能给 `fts` 一个可靠的类型，从而静态地保证对该函数的应用不会崩溃。
 
-例子 `fts` 证实了类似 C 的类型安全 `printf` 需要依赖类型。不过，有一些近似同样类型安全，却没有这种要求。下面我们设计两种有代表性的近似。在依赖类型的 `sprintf` 下，`sprintf "Hello"` 的类型是 `String`，而 `sprintf "The value of %c is %d"` 有不同的类型 `Char -> Int -> String`。然而在两种情况下，格式描述符的类型都是同一个 `String`。因此，类型检查器必须分析那个字符串的内容（即它的值），并据此推理。事实上，上面 OCaml 关于 `fts` 的错误消息就暴露出类型检查器确实在分析格式字符串。可惜，OCaml 的类型系统无法表达分析 `"%"` 的结果。
+例子 `fts` 证实了类似 C 的类型安全 `printf` 需要依赖类型。不过，有些近似同样类型安全，却没有这种要求。下面设计其中有代表性的两种。在依赖类型的 `sprintf` 下，`sprintf "Hello"` 的类型是 `String`，而 `sprintf "The value of %c is %d"` 有不同的类型 `Char -> Int -> String`。然而在两种情况下，格式描述符的类型都是同一个 `String`。因此，类型检查器必须分析那个字符串的内容（即它的值），并据此推理。事实上，上面 OCaml 关于 `fts` 的错误消息就暴露出类型检查器确实在分析格式字符串。可惜，OCaml 的类型系统无法表达分析 `"%"` 的结果。
 
-如果我们自己来分析格式字符串，把字面文本分离出来，把转换说明明确写出，会怎么样？我们不再给 `printf` 传 `"The value of %c is %d"`，而是传下面这种分析后的形式作为格式描述符：
+如果我们自己来分析格式字符串，把字面文本分离出来，把转换说明明确写出，会怎么样？这时传给 `printf` 的格式描述符不再是 `"The value of %c is %d"`，而是下面这种分析后的形式：
 
 ```haskell
          fmtG = LIT "The value of " :^ CHAR :^ LIT " is " :^ INT
@@ -329,9 +329,9 @@ OCaml、Haskell，看样子还有 GCC，都有对依赖类型的模拟，有时�
          -- "The value of x is 3"
 ```
 
-这样我们就推导出了 Danvy 最初的类型安全 `printf` 实现之一。让程序员编写已解释的格式描述符（这里算不上负担：`fmtI` 比 `fmtG` 敲的键还少），我们得到了更为简单的类型化。我们不再需要 GADT `Desc a`；而且，类型函数 `PFormat` 被并入了 `lit`、`int` 等的类型中，不必显式定义。因此，类型安全的 `printf'` 和 `fmtI` 在 Hindley–Milner 系统中就可以定类型。由于解释器 `interp` 被固定了下来，我们也就失去了改换它的能力，即无法再以别的方式解释格式描述符，如分析输入、格式化输出到网络管道等。顺便说一句，如果用类型类对解释器作抽象，我们就重新获得了改变解释器的能力——得到 tagless-final 的类型安全 `printf`。
+这样我们就推导出了 Danvy 最初的类型安全 `printf` 实现之一。让程序员编写已解释的格式描述符（这里算不上负担：`fmtI` 比 `fmtG` 敲的键还少），我们得到了更为简单的类型化。我们不再需要 GADT `Desc a`；而且，类型函数 `PFormat` 被并入了 `lit`、`int` 等的类型中，不必显式定义。因此，类型安全的 `printf'` 和 `fmtI` 在 Hindley–Milner 系统中就可以定类型。由于固定了解释器 `interp`，也就不能再改换它，无法以别的方式解释格式描述符，如分析输入、格式化输出到网络管道等。顺便说一句，如果用类型类对解释器作抽象，就又能改变解释器，得到的就是 tagless-final 的类型安全 `printf`。
 
-解释器 `interp` 是以 continuation `k` 传递的风格写成的——这是 `PFormat` 的结构强加给我们的。那个类型函数的最后一个子句
+解释器 `interp` 用的是传递 continuation `k` 的风格，这是 `PFormat` 的结构决定的，由不得我们。那个类型函数的最后一个子句
 
 ```haskell
          type instance PFormat (a,b) w = PFormat a (PFormat b w)
@@ -339,7 +339,7 @@ OCaml、Haskell，看样子还有 GCC，都有对依赖类型的模拟，有时�
 
 说明格式描述符是依次解释的：先由描述符 `a` 接收并格式化它的参数，然后是描述符 `b`。换句话说，标注 `(a,b)` 在上下文 `w` 中的含义，就是 `a` 在上下文 `(PFormat b w)` 中的含义。人们马上就会想到 CPS。顺便说一句，推断出的 `(^)` 的类型看起来与 Danvy 和 Filinski 为 `shift` 设计的类型与效应系统中字符串拼接的类型一模一样。
 
-总之，我们给出了一个只有在依赖类型系统中才能定类型的 `printf` 的简单例子。这个例子 `fts` 是依赖类型的试金石，能把真正的依赖类型系统与模拟区分开来。我们描述了推导这些模拟的方法——逐步把分析和解释格式字符串的负担从类型检查器转移给程序员——从而从依赖函数走向非依赖的类型函数，最终完全不需要类型函数。对 `printf` 来说幸运的是，表达能力的损失微乎其微，负担也很轻，而且可以说本来就值得承担。
+总之，`fts` 是使用 `printf` 的简单例子，只有在依赖类型系统中才能定类型。它是依赖类型的试金石，能把真正的依赖类型系统与模拟区分开来。这些模拟可以逐步推导出来：把分析和解释格式字符串的负担，一点点从类型检查器转移给程序员，于是从依赖函数走向非依赖的类型函数，最终完全不需要类型函数。对 `printf` 来说幸运的是，表达能力的损失微乎其微，负担也很轻，而且可以说本来就值得承担。
 
 === 版本
 

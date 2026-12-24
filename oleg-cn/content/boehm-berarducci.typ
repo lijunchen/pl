@@ -8,13 +8,13 @@
 
 == 引言
 
-1985 年，Corrado Böhm 和 Alessandro Berarducci 发表了在多态 lambda 演算（System F）中对严格正的代数数据类型的编码。他们展示了如何把数据类型上的操作——构造，尤其是模式匹配——#emph[系统地]、自动地翻译到只有应用和抽象的语言中。他们证明了这一编码是一一的、满的：它编码了所有严格正的代数数据类型，而且没有多余的垃圾。例如，类型为 `forall a. ((a->a)->a->a)` 的所有闭正规项的集合，恰好就是编码后的自然数的集合。多态类型成了“一套描述数据结构的记号系统”。不仅如此，编码与数据类型上的操作可交换：它是一个同构。用现代的话说，他们展示了如何以一组 System F 项为载体集，构造严格正函子的初始代数。
+1985 年，Corrado Böhm 和 Alessandro Berarducci 发表了在多态 lambda 演算（System F）中对严格正的代数数据类型的编码。数据类型上的操作，包括构造，尤其是模式匹配，都可以#emph[系统地]、自动地翻译到只有应用和抽象的语言中。他们证明了这一编码是一一的、满的：所有严格正的代数数据类型都能编码，而且没有多余的垃圾。例如，类型为 `forall a. ((a->a)->a->a)` 的所有闭正规项的集合，恰好就是编码后的自然数的集合。多态类型成了“一套描述数据结构的记号系统”。不仅如此，编码与数据类型上的操作可交换：它是同构。用现代的话说，他们以一组 System F 项为载体集，构造出了严格正函子的初始代数。
 
-Böhm–Berarducci 编码常常与 Church 编码相混淆。首先，Church 编码是在#emph[无类型的] lambda 演算中表示数据类型，它并不严密。没有类型，就无法把编码某个数据类型的 lambda 项，同不表示该数据类型任何值的项区分开来。两种方法的主要区别很微妙。一言以蔽之，Church 编码只描述引入，而 Böhm 和 Berarducci 还定义了对编码数据类型的消去，即模式匹配。例如，表 `[1,2]` 在两种编码中都表示为项 `\f x -> f 1 (f 2 x)`。写出函数 `head` 很容易，把它应用于上面的 lambda 项就返回 `1`。定义 `tail` 就难得多了：把它应用于上面的项，应当返回 `\f x -> f 2 x`，即 `[2]` 的编码。读者不妨停下来试着写写这个函数。答案是 Church 数前驱的推广，看起来是特设的：不清楚该如何把它推广到其他数据结构的编码上，又如何使之自动化。Böhm 和 Berarducci 第一个展示了“诀窍”，即在任何代数数据类型的编码上编写模式匹配函数的#emph[系统]方法。
+Böhm–Berarducci 编码常常与 Church 编码相混淆。首先，Church 编码是在#emph[无类型的] lambda 演算中表示数据类型，它并不严密。没有类型，就无法把编码某个数据类型的 lambda 项，同不表示该数据类型任何值的项区分开来。两种方法的主要区别很微妙。一言以蔽之，Church 编码只描述引入，而 Böhm 和 Berarducci 还定义了对编码数据类型的消去，即模式匹配。例如，列表 `[1,2]` 在两种编码中都表示为项 `\f x -> f 1 (f 2 x)`。写出函数 `head` 很容易，把它应用于上面的 lambda 项就返回 `1`。定义 `tail` 就难得多了：把它应用于上面的项，应当返回 `\f x -> f 2 x`，即 `[2]` 的编码。读者不妨停下来试着写写这个函数。答案是 Church 数前驱的推广，看起来是特设的：不清楚怎样推广到其他数据结构的编码，又怎样自动得出。Böhm 和 Berarducci 最早说出了其中的“诀窍”，即一套#emph[系统]的方法，能在任何代数数据类型的编码上编写模式匹配函数。
 
-Böhm 和 Berarducci 的论文有许多深刻的洞见。可惜它的表述过于一般，使论文极难读懂。它有一种禅意：除非你已经知道它的结论，否则就读不懂它。我之所以理解了其中模式匹配的表示，是因为我独立地重新发现了这个“诀窍”，并专门在论文里找它。本文试图在一个简单的例子上解释并演示这篇论文的主要思想。
+Böhm 和 Berarducci 的论文有许多深刻的洞见。可惜它的表述过于一般，极难读懂。它有一种禅意：除非已经知道结论，否则就读不懂。我能理解其中怎样表示模式匹配，是因为独立地重新发现了这个“诀窍”，再专门到论文里去找。本文就用一个简单的例子，来解释这篇论文的主要思想。
 
-回顾一下，Böhm–Berarducci 编码把代数数据类型及其上的操作翻译到 System F 中，而 System F 只有抽象、应用和基本类型常量。这一编码只适用于现在所谓“严格正的”数据类型：构造子的定义域中没有函数（见他们论文中的注 1.1 (d)）。例如，这一编码不适用于高阶抽象语法。编码把递归的（确切地说是归纳的）数据类型表示为 System F 项，其类型不是递归的，但是高秩的。非正式地说，编码把类型层的原始递归换成了项层的原始递归加上秩至多为 2 的高秩类型。这一编码可以在 OCaml 或 Haskell 中实现，两者都支持高秩类型。我们将会看到，由于反复的重新编码，这一编码有一个固有的严重性能问题。
+回顾一下，Böhm–Berarducci 编码把代数数据类型及其上的操作翻译到 System F 中，而 System F 只有抽象、应用和基本类型常量。这一编码只适用于现在所谓“严格正的”数据类型：构造子的定义域中没有函数（见两人论文中的注 1.1 (d)）。例如，这一编码不适用于高阶抽象语法。编码把递归的（确切地说是归纳的）数据类型表示为 System F 项，其类型不是递归的，但是高秩的。非正式地说，编码把类型层的原始递归换成了项层的原始递归加上秩至多为 2 的高秩类型。这一编码可以在 OCaml 或 Haskell 中实现，两者都支持高秩类型。后面将会看到，由于反复的重新编码，这一编码有一个固有的严重性能问题。
 
 === 版本
 
@@ -31,7 +31,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 == 基准：操作代数数据类型
 
-我们先在一个简单的例子上回顾通常怎样使用代数数据类型：声明它，定义构造子，定义其值的消费者和变换器。这个例子作为基准。接下来两节我们用 Böhm–Berarducci 编码把它改写到没有数据类型的语言 System F 中。这个例子借自 tagless-final 讲义，它把一个由整数加法和取负构成的平凡“领域特定语言”的表达式表示为下面的代数数据类型（用 Haskell 写；代码也有 OCaml 版本）：
+先在一个简单的例子上回顾通常怎样使用代数数据类型：声明它，定义构造子，定义其值的消费者和变换器。这个例子作为基准。接下来两节用 Böhm–Berarducci 编码把它改写到没有数据类型的语言 System F 中。这个例子借自 tagless-final 讲义，它把一个由整数加法和取负构成的平凡“领域特定语言”的表达式表示为下面的代数数据类型（用 Haskell 写；代码也有 OCaml 版本）：
 
 ```haskell
         data Exp = Lit Int
@@ -67,7 +67,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
           onadd (fold_Exp onlit onneg onadd e1) (fold_Exp onlit onneg onadd e2)
 ```
 
-为了让 `fold_Exp` 用起来更方便，有理由把它的参数（说明如何处理数据类型的 `Lit`、`Neg` 和 `Add` 节点）归拢到一个记录中：
+为了让 `fold_Exp` 用起来更方便，有理由把它的参数（说明怎样处理数据类型的 `Lit`、`Neg` 和 `Add` 节点）归拢到一个记录中：
 
 ```haskell
         data ExpOps a = ExpOps{ olit :: Int -> a,
@@ -90,7 +90,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 请记住这个 `view_ops` 结构：它会一次又一次地出现。
 
-一个示例项变换器把取负往下推，把项转换为“取负正规形”，其中只有字面量被取负，而且只取负一次。这段代码仍然使用模式匹配，但它不是结构递归的（见倒数第二个子句）。
+一个示例项变换器把取负往下推，把项转换为“取负正规形”，其中只对字面量取负，而且只取负一次。这段代码仍然使用模式匹配，但它不是结构递归的（见倒数第二个子句）。
 
 ```haskell
         push_neg :: Exp -> Exp
@@ -103,7 +103,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         push_neg (Add e1 e2) = Add (push_neg e1) (push_neg e2)
 ```
 
-这个函数无法表达为 fold——至少无法以显而易见的方式表达。Böhm 和 Berarducci 的深刻洞见在于：像 `push_neg` 这样的变换器，同样可以表示为 fold。
+这个函数无法表达为 fold，至少无法以显而易见的方式表达。Böhm 和 Berarducci 的深刻洞见在于：像 `push_neg` 这样的变换器，同样可以表示为 fold。
 
 下面是几个示例变换及其结果（在注释中给出）。#footnote[译注　原文本节和最后一节的两段代码末尾各有一处多余的 `|]]`，是网页生成时的残留，这里删去了。]
 
@@ -128,9 +128,9 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 == 作为 fold 的代数数据类型
 
-我们用 Böhm–Berarducci 编码把数据类型表示为 lambda 项，改写这个代数数据类型的基准例子。编码后的项及其上的操作仍用 Haskell 写——但只用 Haskell 中一个全的、没有数据类型的片段，它直接对应于 System F。（同样的代码也有 OCaml 版本。）
+本节用 Böhm–Berarducci 编码把数据类型表示为 lambda 项，改写这个代数数据类型的基准例子。编码后的项及其上的操作仍用 Haskell 写，但只用 Haskell 中一个全的、没有数据类型的片段，它直接对应于 System F。（同样的代码也有 OCaml 版本。）
 
-数据类型 `Exp` 的编码分两步定义。首先，我们把 `Exp` 看作一个代数：一个值的集合，连同其上的运算。下面这个#emph[非递归的] Haskell 记录表示该代数的签名——运算的名字及其元数（类型）：
+数据类型 `Exp` 的编码分两步定义。首先，把 `Exp` 看作一个代数：一个值的集合，连同其上的运算。下面这个#emph[非递归的] Haskell 记录表示该代数的签名，即运算的名字及其元数（类型）：
 
 ```haskell
         data ExpOps a = ExpOps{ olit :: Int -> a,
@@ -138,7 +138,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
                                 oadd :: a -> a -> a }
 ```
 
-也就是说，`oadd` 是一个二元运算（作用于载体集的元素，即类型 `a` 的居留项），`oneg` 是一元的，而 `olit` 是一族（以整数为索引的）常量。上一节我们已经见过这个记录，当时它只是为了方便而把 `fold_Exp` 的参数归拢起来。
+也就是说，`oadd` 是一个二元运算（作用于载体集的元素，即类型 `a` 的居留项），`oneg` 是一元的，而 `olit` 是一族（以整数为索引的）常量。上一节已经见过这个记录，当时它只是为了方便而把 `fold_Exp` 的参数归拢起来。
 
 `Exp` 的 Böhm–Berarducci 编码实质上就是：
 
@@ -146,7 +146,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         type ExpBB1 = forall a. (ExpOps a -> a)
 ```
 
-我们虽然摆脱了类型层的递归，代之以秩 2 类型，却仍然依赖记录。结果应当只包含（项和类型的）应用与抽象。为此，我们把记录参数柯里化：
+这样虽然摆脱了类型层的递归，代之以秩 2 类型，却仍然依赖记录。结果应当只包含（项和类型的）应用与抽象。为此，把记录参数柯里化：
 
 ```haskell
         newtype ExpBB
@@ -175,18 +175,18 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         lam e:ExpBB. Lam A. lam (onlit:Int->A) (onneg:A->A) (onadd:A->A->A). onneg (e [A] onlit onneg onadd)
 ```
 
-其中 `[A]` 表示对 `A` 的类型应用。在 Haskell 中，我们用 `ExpBB` 表示类型抽象，用 `unExpBB` 表示类型应用。
+其中 `[A]` 表示对 `A` 的类型应用。在 Haskell 中，用 `ExpBB` 表示类型抽象，用 `unExpBB` 表示类型应用。
 
-回头看看上一节 `fold_Exp` 的定义，Böhm–Berarducci 编码的工作原理就清楚了：数据类型的值 `exp :: Exp` 被编码为一个与 `\onlit onneg onadd -> fold_Exp onlit onneg onadd exp :: ExpBB` 等价的 lambda 项。
+回头看看上一节 `fold_Exp` 的定义，Böhm–Berarducci 编码的工作原理就清楚了：数据类型的值 `exp :: Exp` 编码为一个与 `\onlit onneg onadd -> fold_Exp onlit onneg onadd exp :: ExpBB` 等价的 lambda 项。
 
-顺带一提，我们可以把构造子 `lit`、`neg` 和 `add` 归拢到一个 `ExpOps` 记录中：
+顺带一提，可以把构造子 `lit`、`neg` 和 `add` 归拢到一个 `ExpOps` 记录中：
 
 ```haskell
         bb_ops :: ExpOps ExpBB
         bb_ops = ExpOps {olit = lit, oneg = neg, oadd = add}
 ```
 
-也就是说，`ExpBB` 值的集合连同其上的 `bb_ops` 运算，构成一个 `Exp` 代数。这一事实的全部意义我们以后会看到。
+也就是说，`ExpBB` 值的集合连同其上的 `bb_ops` 运算，构成一个 `Exp` 代数。这意味着什么，以后会看得更清楚。
 
 示例项
 
@@ -224,13 +224,13 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         viewBB e = unExpBB e (olit view_ops) (oneg view_ops) (oadd view_ops)
 ```
 
-不妨停下来想一想 `viewBB tbb1` 到底做了什么。回想一下，`tbb1` 是 `Exp` 项 `ti1` 编码的结果，实质上就是 `\onlit onneg onadd -> fold_Exp onlit onneg onadd ti1`。于是 `viewBB` 把 `view_ops` 的运算作为 `onlit`、`onneg`、`onadd` 参数提供给 `tbb1`，用 `view_ops` 对 `ti1` 做 fold。确实，`viewBB tbb1` 所做的，与 `view ti1` 对原来的 `Exp` 项所做的完全一样。如果不用 `view_ops`，而用 `bb_ops` 呢？也就是说，`unExpBB tbb1 (olit bb_ops) (oneg bb_ops) (oadd bb_ops)` 的结果是什么？稍加思索便知，结果就是 `tbb1` 本身。事实上，对任何项 `e :: ExpBB`，都有
+不妨停下来想一想 `viewBB tbb1` 到底做了什么。回想一下，`tbb1` 是 `Exp` 项 `ti1` 编码的结果，实质上就是 `\onlit onneg onadd -> fold_Exp onlit onneg onadd ti1`。于是 `viewBB` 把 `view_ops` 的运算作为 `onlit`、`onneg`、`onadd` 参数提供给 `tbb1`，用 `view_ops` 对 `ti1` 作 fold。确实，`viewBB tbb1` 所做的，与 `view ti1` 对原来的 `Exp` 项所做的完全一样。如果不用 `view_ops`，而用 `bb_ops` 呢？也就是说，`unExpBB tbb1 (olit bb_ops) (oneg bb_ops) (oadd bb_ops)` 的结果是什么？稍加思索便知，结果就是 `tbb1` 本身。事实上，对任何项 `e :: ExpBB`，都有
 
 ```haskell
         unExpBB e (olit bb_ops) (oneg bb_ops) (oadd bb_ops) ~= e
 ```
 
-其中 `~=` 表示外延等价。这是 Böhm–Berarducci 论文第 7 节中著名的等式 (\*) 的一个实例。它看起来平凡至极。但我们再多想一想。像示例 `ti1` 这样的 `Exp` 项，是用 `Lit`、`Neg` 和 `Add` 归纳地构造出来的。它的 Böhm–Berarducci 编码 `tbb1` 是对 `ti1` 的 fold，用的是所提供的 fold 参数（代数运算）。可以说，`tbb1` 用用户提供的构造子描述了示例项的归纳构造。然而 `tbb1` 本身又是以 `lit`、`neg` 和 `add` 为构造子归纳地构造出来的。归纳构造本身是归纳地构造出来的。
+其中 `~=` 表示外延等价。这是 Böhm–Berarducci 论文第 7 节中著名的等式 (\*) 的一个实例。它看起来平凡至极。但再多想一想。像示例 `ti1` 这样的 `Exp` 项，是用 `Lit`、`Neg` 和 `Add` 归纳地构造出来的。它的 Böhm–Berarducci 编码 `tbb1` 是对 `ti1` 的 fold，用的是所提供的 fold 参数（代数运算）。可以说，`tbb1` 用用户提供的构造子描述了示例项的归纳构造。然而 `tbb1` 本身又是以 `lit`、`neg` 和 `add` 为构造子归纳地构造出来的。归纳构造本身是归纳地构造出来的。
 
 不过，上面的解释很可能让人不知所云。那就不如去看更多的应用和例子。总有一天会豁然开朗。
 
@@ -248,9 +248,9 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 == 拆解 fold
 
-`Exp` 上那些不是 fold、即不是结构递归的操作，该怎么处理？怎样用某种“模式匹配”来拆解 `ExpBB` 值？原来 Böhm 和 Berarducci 也回答了这个问题。可惜，只有独立地重新发现之后，才能看懂那个答案。但愿下面对 `ExpBB` 上模式匹配的解释更容易理解。
+`Exp` 上那些不是 fold、即不是结构递归的操作，该怎么处理？怎样用某种“模式匹配”来拆解 `ExpBB` 值？Böhm 和 Berarducci 其实也回答了这个问题。可惜，只有独立地重新发现之后，才能看懂那个答案。但愿下面对 `ExpBB` 上模式匹配的解释更容易理解。
 
-为了建立直觉，我们退回到 `Exp` 代数的签名 `ExpOps`，换一种方式来刻画它，写成一个严格正函子（由常量、和与积构造出来的函子）的形式：
+为了建立直觉，退回到 `Exp` 代数的签名 `ExpOps`，换一种方式来刻画它，写成一个严格正函子（由常量、和与积构造出来的函子）的形式：
 
 ```haskell
         data ExpF a = FLit Int
@@ -277,9 +277,9 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
           onadd e1 e2 = FAdd (roll e1) (roll e2)
 ```
 
-`roll` 和 `unroll` 这两个名字意在让人联想到同构递归类型与其一步展开之间的同构的见证。这两个函数在 Böhm–Berarducci 的论文中出现过，只是藏得比较深。请注意，`roll` 和 `unroll` 正如同构的见证应有的那样，互为逆。例如，`roll . unroll` #emph[外延地]等价于恒等函数。也就是说，对于任何由构造子 `lit`、`neg` 和 `add` 构建的具体值 `x :: ExpBB`，`roll (unroll x)` 就是 `x`——这可以对 `x` 的构造作归纳来证明。在论文中，`roll . unroll` 与恒等函数的外延等价，实质上就陈述在第 7 节的等式 (\*) 中。显然，`roll . unroll` 并不#emph[内涵地]是恒等函数，因为任何 beta 归约和 eta 归约的序列都不能把 `\x -> roll (unroll x)` 变得与 `\x -> x` 相同。然而这两个项不能被任何上下文区分开来：它们是上下文观察等价的。（Böhm 和 Berarducci 为这种等价引入了符号 `~=`，并指出刻画它是一个悬而未决的问题。）
+`roll` 和 `unroll` 这两个名字意在让人联想到同构递归类型与其一步展开之间的同构的见证。这两个函数在 Böhm–Berarducci 的论文中出现过，只是藏得比较深。请注意，`roll` 和 `unroll` 正如同构的见证应有的那样，互为逆。例如，`roll . unroll` #emph[外延地]等价于恒等函数。也就是说，对于任何由构造子 `lit`、`neg` 和 `add` 构建的具体值 `x :: ExpBB`，`roll (unroll x)` 就是 `x`，这可以对 `x` 的构造作归纳来证明。在论文中，`roll . unroll` 与恒等函数的外延等价，实质上就陈述在第 7 节的等式 (\*) 中。显然，`roll . unroll` 并不#emph[内涵地]是恒等函数，因为任何 beta 归约和 eta 归约的序列都不能把 `\x -> roll (unroll x)` 变得与 `\x -> x` 相同。然而任何上下文都不能把这两个项区分开来：它们是上下文观察等价的。（Böhm 和 Berarducci 为这种等价引入了符号 `~=`，并指出刻画它是一个悬而未决的问题。）
 
-函数 `unroll` 实质上暴露了 `ExpBB` 值的“顶层”构造子，它告诉我们如何系统地定义 `ExpBB` 的解构子。
+函数 `unroll` 实质上暴露了 `ExpBB` 值的“顶层”构造子，由此可知怎样系统地定义 `ExpBB` 的解构子。
 
 ```haskell
         newtype ExpD =
@@ -300,16 +300,16 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
          onadd (unED e1 lit neg add) (unED e2 lit neg add)
 ```
 
-这些构造子的代码看起来与 `ExpBB` 的构造子 `lit`、`neg` 和 `add` 的代码相似得容易让人上当——但请仔细看！
+这些构造子的代码看起来与 `ExpBB` 的构造子 `lit`、`neg` 和 `add` 的代码相似得容易让人上当，但请仔细看！
 
-既然 `ExpD` 的值可以归纳地构造，`ExpBB` 就能构造它们：`ExpBB` 体现了我们这个数据类型的结构递归，即归纳原理。因此：
+既然 `ExpD` 的值可以归纳地构造，`ExpBB` 就能构造它们：`ExpBB` 体现了这个数据类型的结构递归，即归纳原理。因此：
 
 ```haskell
         decon :: ExpBB -> ExpD
         decon e = unExpBB e dlit dneg dadd
 ```
 
-这个从 `ExpBB` 到 `ExpD` 的转换就是解构子。作为演示，我们用“模式匹配”即解构来改写 `viewBB`：
+这个从 `ExpBB` 到 `ExpD` 的转换就是解构子。作为演示，用“模式匹配”即解构来改写 `viewBB`：
 
 ```haskell
         viewBBd:: ExpBB -> String
@@ -343,7 +343,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 函数 `push_negBB` 看上去与原来的 `push_neg` 颇为相像，连嵌套的“模式匹配”都一样。（用 tagless-final 形式写，见下文，它看上去与 `push_neg` 几乎一模一样。）
 
-仔细琢磨 `roll` 和 `unroll`，就会发现其低效之处：对含 `N` 个 `neg` 构造子的值 `neg (neg (neg ... (lit 1)))` 做 `unroll`，要做 `N` 次 `roll`。对一个 `ExpBB` 值做一次解构，所需的时间与该值的总大小（构建该值所用的构造子个数）成正比。反复做解构的函数 `viewBBd`，所需时间是值的大小的平方。
+仔细琢磨 `roll` 和 `unroll`，就会发现其低效之处：对含 `N` 个 `neg` 构造子的值 `neg (neg (neg ... (lit 1)))` 作 `unroll`，要作 `N` 次 `roll`。对一个 `ExpBB` 值作一次解构，所需的时间与该值的总大小（构建该值所用的构造子个数）成正比。反复解构的函数 `viewBBd`，所需时间是值的大小的平方。
 
 === 版本
 
@@ -359,9 +359,9 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
 
 == 作为初始代数的 Böhm–Berarducci 编码
 
-对编码稍作修改，就能得到一个深刻的代数洞见。这一修改不见于 Böhm 和 Berarducci 的论文，因为它有点超出他们把数据类型翻译为 lambda 项的范围。不过修改后的编码与原来的编码是同构的。这一修改使 `roll` 和 `unroll` 格外优雅，帮助我们把编码看作初始代数，并把编码与 continuation 和流联系起来。
+对编码稍作修改，就能得到一个深刻的代数洞见。这一修改不见于 Böhm 和 Berarducci 的论文，因为它有点超出把数据类型翻译为 lambda 项的范围。不过修改后的编码与原来的编码是同构的。修改之后，`roll` 和 `unroll` 格外优雅，也更容易把编码看作初始代数，把它与 continuation 和流联系起来。
 
-前面已经提到，`Exp` 代数的签名——其构造子的名字和类型——既可以由数据类型 `ExpOps a` 刻画，也可以同样好地由 `ExpF a` 刻画（`Exp` 数据类型本身也行，不过 `Exp` 是递归的）。这种联系还要更深：`ExpOps a` 与 `ExpF a -> a` 是等价的。下面是见证。
+前面已经提到，`Exp` 代数的签名，即其构造子的名字和类型，既可以用数据类型 `ExpOps a` 来刻画，也同样可以用 `ExpF a` 来刻画（`Exp` 数据类型本身也行，不过 `Exp` 是递归的）。这种联系还要更深：`ExpOps a` 与 `ExpF a -> a` 是等价的。下面是见证。
 
 ```haskell
         sigma_dict :: (ExpF a -> a) -> ExpOps a
@@ -375,7 +375,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         dict_sigma ops (FAdd e1 e2) = oadd ops e1 e2
 ```
 
-这种等价不会让任何人吃惊：它是和（在我们这里是 `ExpF`）与积（`ExpOps`）之间对偶性的一个特例，也是 de Morgan 律的一种体现。因此，载体为 `U` 的 `Exp` 代数的运算，既可以刻画为一个 `ExpOps U` 值，也可以写成函数 `ExpF U -> U` 的形式。前面提到过 Böhm–Berarducci 编码的非柯里化形式：
+这种等价不会让任何人吃惊：它是和（在这里是 `ExpF`）与积（`ExpOps`）之间对偶性的一个特例，也是 de Morgan 律的一种体现。因此，载体为 `U` 的 `Exp` 代数的运算，既可以刻画为一个 `ExpOps U` 值，也可以写成函数 `ExpF U -> U` 的形式。前面提到过 Böhm–Berarducci 编码的非柯里化形式：
 
 ```haskell
         type ExpBB1 = forall a. (ExpOps a -> a)
@@ -387,7 +387,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         newtype ExpC = ExpC{unExpC :: forall a. (ExpF a -> a) -> a}
 ```
 
-它与 continuation 的联系是显而易见的。我们来显式地写出构造子：
+它与 continuation 的联系是显而易见的。来显式地写出构造子：
 
 ```haskell
         sigma_expC :: ExpF ExpC -> ExpC
@@ -415,7 +415,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         hc sigma e = unExpC e sigma
 ```
 
-这个唯一的同态不仅优雅，而且实用。回想一下以 `String` 为载体集的 `view_ops` 代数。我们可以把它改写成等价的函子形式：
+这个唯一的同态不仅优雅，而且实用。回想一下以 `String` 为载体集的 `view_ops` 代数。可以把它改写成等价的函子形式：
 
 ```haskell
         sigma_view :: ExpF String -> String
@@ -429,7 +429,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         viewC = hc sigma_view
 ```
 
-我们已经证明，修改后的、因而也是原来的 Böhm–Berarducci 编码是初始代数。这一修改给剥去一层“构造子”的操作赋予了富于洞见的形式，也为把编码与余代数联系起来铺平了道路。
+至此已经证明，修改后的、因而也是原来的 Böhm–Berarducci 编码是初始代数。这一修改给剥去一层“构造子”的操作赋予了富于洞见的形式，也为把编码与余代数联系起来铺平了道路。
 
 === 版本
 
@@ -462,7 +462,7 @@ Philip Wadler: Recursive types in polymorphic lambda calculus \
         tf1 = add (lit 8) (neg (add (lit 1) (lit 2)))
 ```
 
-tagless-final 项上的操作就是 DSL 的解释器——也就是 `ExpSYM` 的实例。下面是熟悉的 `view` 解释器，用来显示项：
+tagless-final 项上的操作就是 DSL 的解释器，也就是 `ExpSYM` 的实例。下面是熟悉的 `view` 解释器，用来显示项：
 
 ```haskell
         instance ExpSYM String where
@@ -487,9 +487,9 @@ tagless-final 项上的操作就是 DSL 的解释器——也就是 `ExpSYM` 的
 
 这实质上就是 `tbb1`，即 Böhm–Berarducci 编码后的项（确切地说，用的是编码的 `ExpBB1` 变体）。于是实例 `ExpSYM String` 就是那个已经见过许多次的特定记录 `view_ops :: ExpOps String`，而 `tf1_view` 就是 `tf1' view_ops`。
 
-由此可见，对于普通的代数数据类型，tagless-final 表示是 Böhm–Berarducci 编码的一种形式——它借助 Haskell 的类型类、OCaml 的模块或 Scala 的 implicits 之类的语言设施，把 Böhm–Berarducci 编码中无处不在的对构造子的抽象（如 `\onlit onneg onadd ...`）归拢并隐藏起来。这种归拢和隐藏不仅使编码后的项更易于书写和阅读，还有助于使编码可扩展（因为 Haskell 的类型类字典，就像 ML 的模块和 Scala 的 trait 一样，是可扩展的）。Tagless-final 编码还适用于非正的数据类型和高阶抽象语法。
+由此可见，对于普通的代数数据类型，tagless-final 表示是 Böhm–Berarducci 编码的一种形式，它借助 Haskell 的类型类、OCaml 的模块或 Scala 的 implicits 之类的语言设施，把 Böhm–Berarducci 编码中无处不在的对构造子的抽象（如 `\onlit onneg onadd ...`）归拢并隐藏起来。这种归拢和隐藏之后，编码后的项更易于书写和阅读，编码也更容易扩展（因为 Haskell 的类型类字典，就像 ML 的模块和 Scala 的 trait 一样，是可扩展的）。Tagless-final 编码还适用于非正的数据类型和高阶抽象语法。
 
-从一开始，对 tagless-final 风格的讲解就引出了如何对其项做模式匹配的问题。教程和讲义展示了各种特设的技术。Böhm–Berarducci 的方法则引入了对 tagless-final 项做模式匹配和解构的一般方法，下面就来演示。
+自从有人讲解 tagless-final 风格，就有人问，怎样对其中的项作模式匹配？教程和讲义中有各种特设的技术，而 Böhm–Berarducci 的方法是一般的，能对任何 tagless-final 项作模式匹配和解构，下面就来看看。
 
 前面已经提到，`Exp` 数据类型的 tagless-final 表示是类型为 `forall repr. ExpSYM repr => repr` 的 Haskell 项。由于 Haskell（GHC）不（太）支持非直谓多态，引入下面的包装会有帮助
 
@@ -497,7 +497,7 @@ tagless-final 项上的操作就是 DSL 的解释器——也就是 `ExpSYM` 的
         newtype ExpBB1 = ExpBB1{unExpBB1 :: forall repr. ExpSYM repr => repr }
 ```
 
-我们前面遇到过 `ExpBB1`，它是 Böhm–Berarducci 编码修改后的形式，并且已经看到它是一个初始代数，其运算为：
+前面遇到过 `ExpBB1`，它是 Böhm–Berarducci 编码修改后的形式，并且已经看到它是一个初始代数，其运算为：
 
 ```haskell
         instance ExpSYM ExpBB1 where
@@ -534,7 +534,7 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
           add e1 e2 = FAdd (roll e1) (roll e2)
 ```
 
-这样就行了。现在我们可以对 tagless-final 项做模式匹配，就好像它们是普通的代数数据类型一样。下面是 `view` 操作（可与前面“基准：操作代数数据类型”一节中的 `view` 比较）：
+这样就行了。现在可以对 tagless-final 项作模式匹配，就好像它们是普通的代数数据类型一样。下面是 `view` 操作（可与前面“基准：操作代数数据类型”一节中的 `view` 比较）：
 
 ```haskell
         viewBBd:: ExpF ExpBB1 -> String
@@ -579,7 +579,7 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
 
 == 怎样取函数式流的尾部
 
-我们展示 Böhm–Berarducci 编码在一种余代数数据类型——流——上的应用。Böhm–Berarducci 的构造子不借助一般递归，就无法构建无穷流。然而，Böhm–Berarducci 的解构子可以原样用于解构和变换流，即使是无穷流。给定如下的函数式流或其单子版本：
+流是一种余代数数据类型，Böhm–Berarducci 编码也可以用于它。不借助一般递归，Böhm–Berarducci 的构造子就无法构建无穷流；解构子却可以原样用来解构和变换流，即使是无穷流。给定如下的函数式流或其单子版本：
 
 ```haskell
         newtype FStream a = SFK (forall ans. SK a ans -> FK ans -> ans)
@@ -602,7 +602,7 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
                 sk a fk' = fk' >>= (\rest -> return (Cons a (\ () -> rest)))
 ```
 
-然而，如果单子 `m` 是严格的（即 bind 运算符 `>>=` 会强制其第一个参数——例如 `IO` 单子就是如此），那么在查看前几个元素之前，我们就必须把函数式流完全转换成普通的流。如果源函数式流是无穷的，`mfstream_to_stream` 就会发散。
+然而，如果单子 `m` 是严格的（即 bind 运算符 `>>=` 会强制其第一个参数，例如 `IO` 单子就是如此），那么在查看前几个元素之前，就必须把函数式流完全转换成普通的流。如果源函数式流是无穷的，`mfstream_to_stream` 就会发散。
 
 下面的代码解释了这个问题，并给出一般的解决方案，它是 `LogicT` 单子变换器的基础。
 
@@ -612,7 +612,7 @@ Böhm–Berarducci 原来的方法只用抽象和应用来表达一切。不过�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/car-fstream.lhs")[`car-fstream.lhs`]（6K） \
+#link("https://okmij.org/ftp/Haskell/car-fstream.lhs")[`car-fstream.lhs`]（已收入本文集的《怎样取函数式流的尾部》）（6K） \
 文学式 Haskell 代码，附有例子和解释。
 
 #link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)]（已收入本文集的《流与增量处理》）
