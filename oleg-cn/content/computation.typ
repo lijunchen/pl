@@ -17,7 +17,7 @@
 
 - #link("https://okmij.org/ftp/Prolog/Prolog.html#pure-arithm")[加法和乘法的做法居然还有新发现]（已收入本文集的《Prolog 与逻辑程序设计》）
 - #link("https://okmij.org/ftp/Computation/limits-of-information.html")[对信息这一概念的疑问]（已收入本文集的《信息有多基本？》），兼谈 Shannon 熵公式的一个初等推导
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#tdd")[测试驱动开发的奇特案例]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#tdd")[测试驱动开发的奇特案例]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - 把程序设计看作协作指称
 
 - 把 Sendmail 当作图灵机
@@ -31,7 +31,7 @@
 
 - #link("https://okmij.org/ftp/tagless-final/Compiler/index.html")[编译器：循序渐进，自始至终用 tagless-final 风格]（已收入本文集的《逐步构造可扩展的编译器》）
 - #link("https://okmij.org/ftp/Babel/index.html#RTRAN")[R 技术]（已收入本文集的《程序设计语言忆旧》）：一种来自 20 世纪 60 年代的程序设计方法，叫你眼下多动脑筋，日后少调试
-- #link("https://okmij.org/ftp/Computation/simple-encodings.html")[把 System T/PCF 看作一种表达力出人意料的程序设计语言]（已收入本文集的《简单类型编码：把 PCF 看作一种表达力出人意料的程序设计语言》）
+- #link("https://okmij.org/ftp/Computation/simple-encodings.html")[把 System T/PCF 看作一种表达力出人意料的程序设计语言]（已收入本文集的《简单类型编码：PCF 的表达力出人意料》）
 
 - #link("https://okmij.org/ftp/gengo/index.html#LGCS")[写给计算机科学家的 Lambek 文法]（已收入本文集的《自然语言语义学》）
 - #link("https://okmij.org/ftp/meta-programming/mutable-var.html")[可变变量与引用类型]（已收入本文集的《可变变量与引用类型：揭开左值的面纱，劝大家别再用它》）：揭开左值的面纱，劝大家别再用它
@@ -48,11 +48,11 @@
 - 谓词执行的发明人 Konrad Zuse
 - #link("https://okmij.org/ftp/Computation/Subtyping/")[子类型、子类化与 OOP 的麻烦]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/uncountable-sets.html")[非循环的表、不可数的树与超实数]（已收入本文集的《非循环的表与不可数的树》）
-- #link("https://okmij.org/ftp/Computation/serialization.html")[并发的与可串行化的计算]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/serialization.html")[并发计算与可串行化计算]（已收入本文集）
 - 把选择公理看作集合的黑箱式游标 API
 - #link("https://okmij.org/ftp/Scheme/misc.html#closure-misconceptions")[关于闭包的两个误解]（已收入本文集的《Scheme 小小奇趣》）
 
-- 会议、报告与论文的#link("https://okmij.org/ftp/Computation/Impressions/")[评论、印象和摘要]（已收入本文集的《我对会议、报告和论文的评论、印象与综述》）
+- 会议、报告与论文的#link("https://okmij.org/ftp/Computation/Impressions/")[评论、印象和摘要]（已收入本文集的《会议、报告与论文：评论、印象与综述》）
 - 函数式与逻辑程序设计研讨会 FLOPS 2016 论文选辑
 - 用代数效应和效应 handler 编程与推理
 
@@ -209,7 +209,7 @@ Konrad Zuse 的 Z3 远远走在了时代前面。和 ENIAC 不同，它由软件
 Raul Rojas: Simulating Konrad Zuse's Computers \
 Dr. Dobbs J., September 2000, pp. 64-69
 
-#link("https://okmij.org/ftp/Computation/Zuse-accolades.txt")[`Zuse-accolades.txt`]（已收入本文集的《Konrad Zuse 理应得到更多的赞誉》）（6K） \
+#link("https://okmij.org/ftp/Computation/Zuse-accolades.txt")[`Zuse-accolades.txt`]（已收入本文集的《Konrad Zuse 理应得到更多赞誉》）（6K） \
 就上述文章给编辑的信。刊登于 Dr. Dobbs J., December 2000, p. 10
 
 Zuse and Intel: A letter from reader Ben Laurie \

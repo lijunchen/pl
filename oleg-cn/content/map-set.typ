@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 怎样映射 set! <oleg-map-set>
+= 怎样 map 一个 set! <oleg-map-set>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/map-set.txt")[How to map a set!]，2002 年 6 月 23 日发布在新闻组 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/macros.html#map-set")[How to map set!]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）。]
 

@@ -9,7 +9,7 @@
 - 静态的正统一阶逻辑中的回指
 - Continuation 层级与量词辖域
 - #link("https://okmij.org/ftp/gengo/NASSLLI10/")[Lambda：句法与语义的终极接口]（已收入本文集）
-- #link("https://okmij.org/ftp/gengo/poly-event/")[多项式事件语义：一种无变量的事件语义]（已收入本文集）
+- #link("https://okmij.org/ftp/gengo/poly-event/")[多项式事件语义：不用变量的事件语义]（已收入本文集）
 - 两种风格的语义分析：证明搜索与计算
 - #link("https://okmij.org/ftp/gengo/transformational-semantics/")[变换语义（TS）]（已收入本文集的《变换语义（TS）：把句法逐步变换为语义》）
 - #link("https://okmij.org/ftp/gengo/LG-algebra.html")[把 Lambek 文法作为嵌入式 DSL：语义学家的工具]（已收入本文集）

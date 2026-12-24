@@ -265,7 +265,7 @@ Scheme 数据库访问工具 \
 #link("http://www.metnet.navy.mil/Metcast/Code/gief-serve.scm") \
 在生产环境中使用基于左 fold 的数据库接口的一个例子。
 
-\[TIFF\] #link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[Handling a TIFF file in Scheme]（已收入本文集的《二进制 I/O 及其应用》）
+\[TIFF\] #link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[Handling a TIFF file in Scheme]（已收入本文集的《二进制输入输出及其应用》）
 
 \[Treap\] #link("https://okmij.org/ftp/Scheme/index.html#treaps")[Treaps:]（已收入本文集的《Scheme 杂集》）A sorted dictionary data structure based on randomized search trees.
 

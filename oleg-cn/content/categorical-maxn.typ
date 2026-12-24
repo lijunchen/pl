@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 范畴论者会喜欢的深度去柯里化的积 <oleg-categorical-maxn>
+= 深度去柯里化的积：范畴论者会喜欢的写法 <oleg-categorical-maxn>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/categorical-maxn.lhs")[Deeply uncurried products, as categorists might like them]，2003 年 4 月 30 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/polyvariadic.html#categorical-max3")[Categorical products in Haskell]（已收入本文集的《多变元函数与关键字参数：对上下文的类型做模式匹配》）。]
 
@@ -24,7 +24,7 @@ max7 = max3 . ((max2 * max3) * max2)
 
 == 积
 
-最简单的 `max3` 可以用所要的形式写出来#footnote[译注　这就是作者两年前给出的答案，见《积与 max3：Haskell 中的范畴论乘积》。]：
+最简单的 `max3` 可以用所要的形式写出来#footnote[译注　这就是作者两年前给出的答案，见《积与 max3：Haskell 中范畴意义上的积》。]：
 
 ```haskell
 prod x y = \(argx,argy) -> ((x argx),(y argy))

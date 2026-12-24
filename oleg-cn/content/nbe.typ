@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= Normalization by evaluation 浅易教程 <oleg-nbe>
+= Normalization by evaluation 入门教程 <oleg-nbe>
 
 #note[原文：#link("https://okmij.org/ftp/tagless-final/NBE.html")[Elementary Tutorial on Normalization-by-Evaluation]，作者最后更新于 2020 年 8 月 12 日。]
 

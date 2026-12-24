@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/dependent-types.html")[Approximate Dependent-Type Programming]，作者最后更新于 2019 年 8 月 4 日。]
 
-#note[原页面的目录还链接了本文集所收的《以数为参数的类型》《拓展类型类》中的“以类为参数的类，以及类型层面的对数”、《基于区域的资源管理》中的“在类型中跟踪动态值：安全加锁”、《Lambda 演算与 lambda 演算器》中的类型层面 lambda 演算器，以及 #link("https://okmij.org/ftp/typed-formatting/index.html")[Type-safe functional formatted IO]（类型安全的 printf/scanf）。目录中“标准近似”一项尚未写成。]
+#note[原页面的目录还链接了本文集所收的《以数为参数的类型》《把类型类用到极致》中的“以类为参数的类，以及类型层面的对数”、《基于区域的资源管理》中的“在类型中跟踪动态值：安全加锁”、《Lambda 演算与 lambda 演算器》中的类型层面 lambda 演算器，以及 #link("https://okmij.org/ftp/typed-formatting/index.html")[Type-safe functional formatted IO]（类型安全的 printf/scanf）。目录中“标准近似”一项尚未写成。]
 
 Haskell 不是依赖类型语言，至少不是按依赖类型来设计的。尽管如此，连 Haskell98 也容许某种形式的依赖类型，足以静态地防止恼人的“空列表的头部”错误。在引入带函数依赖的多参数类型类之后，人们很快（Hallgren，2001）就意识到可以用类型来计算。HList（2004）把整个列表库提升到了类型层面，打开了类型计算的闸门，一直到 SkewLists（Martinez 等人，PEPM 2013）和 RSA。后来有了类型族，用类型编程看上去就更像函数式程序设计了。2004 年，人们又有了另一个关键的认识：借助多态递归，可以在一族类型中动态地选择，使所选的类型实际上依赖于运行时的值。singleton 编程和 GADT 使这一模式臻于完善。“显然，主流的函数式语言（特别是 Haskell）以种种方式容许依赖类型的近似，许多程序员已经在实际使用它们了。”（Altenkirch 等人，2005）
 

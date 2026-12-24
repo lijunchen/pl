@@ -81,7 +81,7 @@ Web 代理是代表用户在网上冲浪的应用程序；它们做的事情之�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/extended_file_names.txt")[Way extended handling of files and "files"]（已收入本文集的《文件名里有什么：文件与“文件”的大大扩展》）（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/extended_file_names.txt")[Way extended handling of files and "files"]（已收入本文集的《文件名里有什么：大大扩展对文件与“文件”的处理》）（纯文本文件） \
 1999 年 2 月 21 日星期日 22:57:26 GMT 贴在新闻组 comp.lang.scheme 上的文章
 
 #link("https://okmij.org/ftp/syscall-interpose.html")[把单向、双向和 TCP 管道当作普通文件]（已收入本文集的《不打补丁，在链接时从用户层截获系统调用、介入库函数》） \

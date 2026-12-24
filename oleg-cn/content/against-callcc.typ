@@ -239,7 +239,7 @@ comp.lang.scheme 上的讨论串，1998 年 5 月 15 日至 24 日。
 dynamic-wind \
 comp.lang.scheme 上的讨论串，2001 年 10 月 31 日至 11 月 13 日，共 143 条消息。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[Delimited continuations do dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[Delimited continuations do dynamic-wind]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 
 == 不定界 continuation 在实践中并不存在
 

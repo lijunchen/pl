@@ -2,7 +2,7 @@
 
 = 读取二进制数据：IEEE 浮点数与任意位数 <oleg-bit-reader>
 
-#note[原文：#link("https://okmij.org/ftp/Scheme/bit-reader.txt")[\_wide-range\_ optimized bit reader and its performance] 与 #link("https://okmij.org/ftp/Scheme/reading-IEEE-floats.txt")[Reading IEEE binary floats in R5RS Scheme]，分别于 2000 年 10 月 22 日和 3 月 8 日发布在新闻组 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/binary-io.html#bit-reader")[Reading variable number of bits from a sequential input stream]（已收入本文集的《二进制 I/O 及其应用》）。]
+#note[原文：#link("https://okmij.org/ftp/Scheme/bit-reader.txt")[\_wide-range\_ optimized bit reader and its performance] 与 #link("https://okmij.org/ftp/Scheme/reading-IEEE-floats.txt")[Reading IEEE binary floats in R5RS Scheme]，分别于 2000 年 10 月 22 日和 3 月 8 日发布在新闻组 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/binary-io.html#bit-reader")[Reading variable number of bits from a sequential input stream]（已收入本文集的《二进制输入输出及其应用》）。]
 
 == 用 R5RS Scheme 读取 IEEE 二进制浮点数
 

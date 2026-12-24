@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 二进制 I/O 及其应用 <oleg-scheme-binary-io>
+= 二进制输入输出及其应用 <oleg-scheme-binary-io>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/binary-io.html")[Binary I/O and applications]，作者最后更新于 2008 年 12 月 5 日。]
 

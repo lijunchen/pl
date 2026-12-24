@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 一个时间旅行的故事 <oleg-map-story>
+= 时间旅行的故事 <oleg-map-story>
 
 #note[原文：#link("https://okmij.org/ftp/continuations/map-story.html")[A Time-Travel Story]，作者最后更新于 2017 年 7 月 11 日。]
 

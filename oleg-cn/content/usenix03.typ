@@ -2,7 +2,7 @@
 
 = USENIX 2003 年度技术会议报告摘要 <oleg-usenix03>
 
-#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX03-impressions.txt")[USENIX03-impressions]。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix03")[Neal Stephenson's keynote, a Logic File System, and other summaries from USENIX 2003]（已收入本文集的《我对会议、报告和论文的评论、印象与综述》）。]
+#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX03-impressions.txt")[USENIX03-impressions]。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix03")[Neal Stephenson's keynote, a Logic File System, and other summaries from USENIX 2003]（已收入本文集的《会议、报告与论文：评论、印象与综述》）。]
 
 == 概况
 

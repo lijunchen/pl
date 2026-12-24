@@ -333,7 +333,7 @@ SYB1 在遍历项并对特定类型的子项调用用户函数时，依赖于运
 #link("http://code.haskell.org/generics/comparison/SmashA/Syb4A.hs") \
 带完整注释的代码，包括核心以及 gmap、gfold、gshow、geq 的几种典型遍历策略。所有这些策略都有例子。该目录中的其他文件是 Alexey Rodriguez Yakushev、Alex Gerdes 和 Johan Jeuring 的泛型程序设计比较框架中的示例应用和例子。代码在 GHC 6.4.1 和 6.6 上测试过。
 
-#link("https://okmij.org/ftp/Haskell/smash-first.txt")[`smash-first.txt`]（已收入本文集的《粉碎样板代码，不用类，也不用 Typeable》）（8K） \
+#link("https://okmij.org/ftp/Haskell/smash-first.txt")[`smash-first.txt`]（已收入本文集的《不用类和 Typeable，照样粉碎样板代码》）（8K） \
 Smash your boiler-plate without class and Typeable \
 描述最初的 Smash 方法的消息，发表在 Haskell 邮件列表上，2006 年 8 月 10 日 21:16:34 -0000
 

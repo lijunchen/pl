@@ -15,7 +15,7 @@ tagless-final 方法的特色是可扩展性：DSL 表达式一经写好，就�
 #strong[论文与教程]
 
 - 有类型的 tagless-final 解释器：第一门课，入门课（附已出版的讲义）
-- #link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[模块化的、可组合的、有类型的优化]（已收入本文集的《tagless-final 风格中模块化的、可组合的、有类型的优化》）
+- #link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[模块化的、可组合的、有类型的优化]（已收入本文集的《tagless-final 风格的优化：模块化、可组合、有类型》）
 - #link("https://okmij.org/ftp/tagless-final/course2/index.html")[从代数与语义两方面看 tagless-final 优化]（已收入本文集）
 - 终于无标签了，部分求值了：为较简单的有类型语言写无标签的分阶段解释器〔第一篇论文〕
 
@@ -31,7 +31,7 @@ tagless-final 方法的特色是可扩展性：DSL 表达式一经写好，就�
 
 - #link("https://okmij.org/ftp/tagless-final/Algebra.html")[代数]（已收入本文集）
 - #link("https://okmij.org/ftp/Denotational.html")[指称语义]（已收入本文集的《为语义一辩》）
-- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[用 de Bruijn 索引作 tagless-final 部分求值]（已收入本文集的《tagless-final 风格中显然保持类型的有效部分求值》）
+- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[用 de Bruijn 索引作 tagless-final 部分求值]（已收入本文集的《tagless-final 风格的部分求值：切实有效，类型保持一望而知》）
 - #link("https://okmij.org/ftp/tagless-final/typed-compilation.html")[有类型的类型检查]（已收入本文集的《有类型的类型检查与有类型的编译》）
 - 有类型的无标签表示：final 与 initial 的联系
 - 抽象范畴语法：自然语言的 tagless-final 风格
@@ -147,8 +147,8 @@ itf (Add e1 e2) = add (itf e1) (itf e2)
 #link("https://okmij.org/ftp/tagless-final/InFin.hs")[`InFin.hs`]（8K） \
 Haskell 代码，给出了两种表示的完整定义、几个解释器的例子、完整的双射及其复合。代码里还有几个具体的例子。
 
-#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[作为嵌入式 DSL 的格式化 IO：initial 的观点]（已收入本文集的《类型安全的函数式格式化 IO》） \
-#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-FIn")[作为嵌入式 DSL 的格式化 IO：final 的观点]（已收入本文集的《类型安全的函数式格式化 IO》） \
+#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[作为嵌入式 DSL 的格式化 IO：initial 的观点]（已收入本文集的《类型安全的函数式格式化输入输出》） \
+#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-FIn")[作为嵌入式 DSL 的格式化 IO：final 的观点]（已收入本文集的《类型安全的函数式格式化输入输出》） \
 以格式化模式的 DSL 为例，作 initial 嵌入和 final 嵌入
 
 == 抽象范畴语法：自然语言的 tagless-final 风格

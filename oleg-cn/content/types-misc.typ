@@ -4,11 +4,11 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/types.html")[Types]，作者最后更新于 2021 年 1 月 1 日。]
 
-- #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处]（已收入本文集）
+- #link("https://okmij.org/ftp/ML/generalization.html")[OCaml 类型检查器怎样工作：兼谈多态与垃圾回收的相通之处]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/typeclass.html")[类型类的实现与理解]（已收入本文集）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值：Hindley–Milner 类型推断教程]（已收入本文集）
-- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html#injectivity")[Leibniz 相等终究可以做成单射的]（已收入本文集的《较简单类型语言中的高级多态》）
-- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[较简单类型语言中的高级多态]（已收入本文集）
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html#injectivity")[Leibniz 相等终究可以做成单射的]（已收入本文集的《在类型较简单的语言中实现高级多态》）
+- #link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[在类型较简单的语言中实现高级多态]（已收入本文集）
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#staged-poly-gen")[let 多态、值限制及其放宽的动机与发展]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
 - 不玩花招的会话类型
 - 类型推断与不死的代码
@@ -19,7 +19,7 @@
 - #link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]（已收入本文集的《Canonical structures：可编程的类型类与 implicits》）：可编程的重载解析
 - #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应与可扩展的类型状态]（已收入本文集的《可扩展效应：单子变换器的替代方案》）
 - #link("https://okmij.org/ftp/Haskell/types.html#stanamic-AVL")[多态的、静动结合地平衡的 AVL 树]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）
-- #link("https://okmij.org/ftp/typed-formatting/index.html#dep-type")[以类型安全的 printf 为例，谈真正的依赖类型与仿造依赖类型]（已收入本文集的《类型安全的函数式格式化 IO》）
+- #link("https://okmij.org/ftp/typed-formatting/index.html#dep-type")[以类型安全的 printf 为例，谈真正的依赖类型与仿造依赖类型]（已收入本文集的《类型安全的函数式格式化输入输出》）
 - #link("https://okmij.org/ftp/Computation/lambda-calc.html#haskell-type-level")[抽象与多态]（已收入本文集的《Lambda 演算与 lambda 演算器》）：三行 Haskell 写成的类型层面的 lambda 演算器
 - 直觉主义逻辑与经典逻辑中的逆向类型检查与定理证明
 - #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[以数为参数的类型与十进制类型算术]（已收入本文集的《以数为参数的类型》）

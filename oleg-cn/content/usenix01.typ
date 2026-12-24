@@ -2,7 +2,7 @@
 
 = USENIX 2001 年度技术会议报告摘要 <oleg-usenix01>
 
-#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX01-impressions.txt")[USENIX01-impressions]，1.0 版，2001 年 7 月 6 日。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix01")[Protocol design, closures in OS systems programming, and other summaries from USENIX 2001]（已收入本文集的《我对会议、报告和论文的评论、印象与综述》）。]
+#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX01-impressions.txt")[USENIX01-impressions]，1.0 版，2001 年 7 月 6 日。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix01")[Protocol design, closures in OS systems programming, and other summaries from USENIX 2001]（已收入本文集的《会议、报告与论文：评论、印象与综述》）。]
 
 == 概况
 

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 走向最佳的汇集 API <oleg-best-collection-api>
+= 探寻最佳的汇集 API <oleg-best-collection-api>
 
 #note[原文：#link("https://okmij.org/ftp/papers/LL3-collections-enumerators.txt")[Towards the best collection API]，提交给 LL3 研讨会的论文摘要。索引页条目见 #link("https://okmij.org/ftp/Haskell/Iteratee/#enumerator-stream")[Towards the best collection traversal interface]（已收入本文集的《增量的多层输入处理与汇集枚举》）。]
 

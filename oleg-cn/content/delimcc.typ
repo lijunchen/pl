@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= OCaml、Haskell 和 Scheme 中定界控制的实现 <oleg-delimcc>
+= 定界控制在 OCaml、Haskell 和 Scheme 中的实现 <oleg-delimcc>
 
 #note[原文：#link("https://okmij.org/ftp/continuations/implementations.html")[Implementations of delimited control in OCaml, Haskell, Scheme]（页面标题 Implementing Delimited Control），作者最后更新于 2023 年 6 月 17 日。各节注明了各自的版本。]
 
@@ -272,7 +272,7 @@ Genuine shift/reset in Haskell98 \
 #link("https://okmij.org/ftp/Haskell/SRTest.hs")[`SRTest.hs`]（2K） \
 完整的源代码和测试，包括类型安全的 sprintf
 
-#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe Formatted IO]（已收入本文集的《类型安全的函数式格式化 IO》） \
+#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe Formatted IO]（已收入本文集的《类型安全的函数式格式化输入输出》） \
 类型安全的 sprintf 和 sscanf 的许多别的实现
 
 #link("https://okmij.org/ftp/Computation/monads.html#param-monad")[Variable (type)state ‘monad’]（已收入本文集的《Haskell 等语言中的单子》） \

@@ -2,7 +2,7 @@
 
 = Haskell 程序设计：引人入胜的类型 <oleg-haskell-types>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/types.html")[Haskell Programming: Attractive Types]，作者最后更新于 2019 年 8 月 4 日。原页面开头是作者网站上关于 Haskell 类型的文章的目录，其中已收入本文集的有《基于区域的资源管理》《拓展类型类》《如何限制一个单子而不破坏它》《多变元函数与关键字参数：对上下文的类型做模式匹配》《非直谓性 + 单射性 + 类型分情形分析 = 不一致（Russell 悖论）》《类型类的实现与理解》《类型相等谓词：从 OverlappingInstances 到克服它》《较简单类型语言中的高级多态》《以数为参数的类型》《Lambda 演算与 lambda 演算器》等。下面只译本页自己的各节。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/types.html")[Haskell Programming: Attractive Types]，作者最后更新于 2019 年 8 月 4 日。原页面开头是作者网站上关于 Haskell 类型的文章的目录，其中已收入本文集的有《基于区域的资源管理》《把类型类用到极致》《怎样限制单子而不破坏它》《多变元函数与关键字参数：对上下文的类型做模式匹配》《非直谓性 + 单射性 + 类型分情形分析 = 不一致（Russell 悖论）》《类型类的实现与理解》《类型相等谓词：从 OverlappingInstances 到克服它》《在类型较简单的语言中实现高级多态》《以数为参数的类型》《Lambda 演算与 lambda 演算器》等。下面只译本页自己的各节。]
 
 #quote(block: true)[
 Haskell 已经成为高级类型技巧的实验室和游乐场 \
@@ -57,7 +57,7 @@ Hughes 在 1999 年提议引入受限数据类型。本文说明，这个提议�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/set-monad.html#set-cps")[CPS-transforming a restricted monad to the ordinary one]（已收入本文集的《如何限制一个单子而不破坏它》）
+#link("https://okmij.org/ftp/Haskell/set-monad.html#set-cps")[CPS-transforming a restricted monad to the ordinary one]（已收入本文集的《怎样限制单子而不破坏它》）
 
 #link("https://okmij.org/ftp/Haskell/RestrictedMonad.lhs")[`RestrictedMonad.lhs`]（已收入本文集的《现在就能用的受限数据类型》）（4K） \
 文学式 Haskell 源代码和几个测试 \
@@ -84,7 +84,7 @@ Chris Okasaki 随后发来一篇详细的帖子，介绍 AVL 树的一种非常�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/stanamically-balanced-trees.lhs")[`stanamically-balanced-trees.lhs`]（已收入本文集的《静动结合地保持平衡的多态二叉树》）（12K） \
+#link("https://okmij.org/ftp/Haskell/stanamically-balanced-trees.lhs")[`stanamically-balanced-trees.lhs`]（已收入本文集的《静动结合的多态平衡二叉树》）（12K） \
 文学式 Haskell 源代码和几个测试 \
 代码最初以 Polymorphic stanamically balanced binary trees 为题发表在 Haskell 邮件列表上，2003 年 4 月 20 日星期日 15:25:12 -0700 (PDT)
 

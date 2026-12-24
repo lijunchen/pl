@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 多项式事件语义：一种无变量的事件语义 <oleg-poly-event>
+= 多项式事件语义：不用变量的事件语义 <oleg-poly-event>
 
 #note[原文：#link("https://okmij.org/ftp/gengo/poly-event/")[Polynomial Event Semantics: A variable-free event semantics]，作者最后更新于 2025 年 1 月 1 日。]
 

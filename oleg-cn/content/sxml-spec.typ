@@ -403,7 +403,7 @@ XML 是大小写敏感的语言。XML 元素、属性、处理指令目标等的
 \<#link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[xml.html\#XML-parser]\>（已收入本文集的《XML 与 Scheme》）
 
 \[SXML-short-paper\] Oleg Kiselyov. XML and Scheme. An introduction to SXML and SXPath; illustration of SXPath expressiveness and comparison with XPath. September 17, 2000. \
-\<#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")[Scheme/SXML-short-paper.html]\>（已收入本文集的《XML 与 Scheme：一个微型报告》）
+\<#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")[Scheme/SXML-short-paper.html]\>（已收入本文集的《XML 与 Scheme：微型报告》）
 
 \[Parent-pointers\] Oleg Kiselyov. On parent pointers in SXML trees. February 12, 2003. \
 \<#link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[Scheme/xml.html\#parent-ptr]\>（已收入本文集的《XML 与 Scheme》）

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 柯里化、反柯里化与 fold <oleg-curry-fold>
+= 柯里化、去柯里化与 fold <oleg-curry-fold>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/curry-fold.txt")[Re: Currying and Uncurrying in Scheme]，2000 年 9 月 2 日发布在新闻组 comp.lang.scheme 上，后来增补了例子。索引页条目见 #link("https://okmij.org/ftp/Scheme/misc.html#curry-fold")[Currying, Uncurrying, and the fold combinator]（已收入本文集的《Scheme 小小奇趣》）。]
 
@@ -95,7 +95,7 @@ n = 1 时，错误更加明显：
 ((lambda (x y ...) body) a1 a2 ... an)
 ```
 
-证明相当简单，对反柯里化操作的次数作归纳即可。
+证明相当简单，对去柯里化操作的次数作归纳即可。
 
 下面说明 `curry`、`uncurry` 与 `fold` 之间的关系：
 

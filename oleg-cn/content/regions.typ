@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/regions.html")[Region-based resource management]，作者最后更新于 2015 年 9 月 7 日。原页面是一组短文的合集，各节注明了各自的版本。]
 
-#note[原页面的目录还链接了#link("https://okmij.org/ftp/ML/generalization.html")[Hindley-Milner type generalization and region-based memory management]，即本文集所收的《OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处》。]
+#note[原页面的目录还链接了#link("https://okmij.org/ftp/ML/generalization.html")[Hindley-Milner type generalization and region-based memory management]，即本文集所收的《OCaml 类型检查器怎样工作：兼谈多态与垃圾回收的相通之处》。]
 
 == 引言
 

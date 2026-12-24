@@ -14,7 +14,7 @@
 - MonadPlus 的定律
 - #link("https://okmij.org/ftp/Computation/monadic-shell.html")[作为 IO 单子的 UNIX 管道。单子式输入输出与 UNIX shell 程序设计]（已收入本文集的《UNIX shell 中的单子式输入输出》）
 - #link("https://okmij.org/ftp/Haskell/regions.html")[单子式区域]（已收入本文集的《基于区域的资源管理》）
-- #link("https://okmij.org/ftp/Haskell/set-monad.html")[高效的 Set 单子]（已收入本文集的《如何限制一个单子而不破坏它》）
+- #link("https://okmij.org/ftp/Haskell/set-monad.html")[高效的 Set 单子]（已收入本文集的《怎样限制单子而不破坏它》）
 - #link("https://okmij.org/ftp/Computation/free-monad.html")[自由单子与 freer 单子：把单子收回柜子里]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/IO-monad-history.html")[1965 年就已实现的 IO 单子]（已收入本文集）
 - #link("https://okmij.org/ftp/Scheme/monad-in-Scheme.html")[Scheme 中的单子]（已收入本文集的《Scheme 中的单子式程序设计》）
@@ -25,10 +25,10 @@
 - #link("https://okmij.org/ftp/formalizations/index.html#monadic-SystemF")[把扩充了单子的 System F 形式化]（已收入本文集的《语言的形式化与类型可靠性等元理论证明的机械化》），并机械地证明其类型可靠性
 - Monte Carlo 单子：“概率数”的算术
 - #link("https://okmij.org/ftp/Scheme/misc.html#multiple-value-effect")[把 Scheme 的多值看作效应]（已收入本文集的《Scheme 小小奇趣》）。单子的反射与具体化
-- #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：把非确定性看作一种 DSL]（已收入本文集的《不用单子的效应：非确定性——回到元语言》）
+- #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：把非确定性看作一种 DSL]（已收入本文集的《不用单子的效应：让非确定性回到元语言》）
 - #link("https://okmij.org/ftp/Haskell/Iteratee/index.html#iteratee")[Iteratee IO]（已收入本文集的《增量的多层输入处理与汇集枚举》）：作为单子的 iteratee
 - 依次编号的单子
-- #link("https://okmij.org/ftp/continuations/implementations.html#CC-monads")[多提示符定界控制的三种单子变换器]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- #link("https://okmij.org/ftp/continuations/implementations.html#CC-monads")[多提示符定界控制的三种单子变换器]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 - #link("http://www.cas.mcmaster.ca/~carette/pa_monad/")[OCaml 中类似 Haskell 的单子式 `do` 记法]（与 Jacques Carette 和 Lydia E. van Dijk 合作）
 - #link("https://okmij.org/ftp/Haskell/misc.html#catch-MonadIO")[在一般的 `MonadIO` 中捕获异常]（已收入本文集的《Haskell 程序设计杂篇》）
 
@@ -149,7 +149,7 @@ Journal of Functional Programming 21(4-5):413--465, 2011 \
 #link("https://okmij.org/ftp/kakuritu/index.html")[HANSEI: Embedded Probabilistic Programming]（已收入本文集的《用于概率程序设计的嵌入式领域专用语言》） \
 HANSEI 中非确定性函数的记忆化是按照论文中解释的原理、用线程局部存储实现的。
 
-#link("https://okmij.org/ftp/Haskell/set-monad.html")[Efficient Set monads]（已收入本文集的《如何限制一个单子而不破坏它》） \
+#link("https://okmij.org/ftp/Haskell/set-monad.html")[Efficient Set monads]（已收入本文集的《怎样限制单子而不破坏它》） \
 共享非确定性计算的可能中间结果的另一种方式
 
 == 参数化的“单子”
@@ -184,7 +184,7 @@ Robert Atkey: Parameterised Notions of Computation. MSFP2006
 #link("https://okmij.org/ftp/Computation/resource-aware-prog/RealTime.hs")[`RealTime.hs`]（8K） \
 写设备驱动程序及其生成器时，用 Monadish 静态地跟踪时钟滴答数，来强制满足时序和协议的限制。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[Delimited continuations with effect typing, full soundness, answer-type modification and polymorphism]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
+#link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[Delimited continuations with effect typing, full soundness, answer-type modification and polymorphism]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》） \
 用参数化的单子实现真正的 shift/reset 控制操作符。
 
 Matthieu Sozeau: Type-safe printf using delimited continuations, in Coq（2008 年 1 月） \

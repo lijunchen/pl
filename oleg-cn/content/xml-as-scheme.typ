@@ -103,7 +103,7 @@ SXML 美化打印器依靠函数 `post-order`，它遍历 SXML（或者更一般
 
 === 参考资料
 
-［1］#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")（已收入本文集的《XML 与 Scheme：一个微型报告》）
+［1］#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")（已收入本文集的《XML 与 Scheme：微型报告》）
 
 ［2］#link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")（已收入本文集的《XML 与 Scheme》） \
 这个 SXML 解析器用 Scheme 写成，能处理 XML 命名空间、CDATA 段、处理指令等。

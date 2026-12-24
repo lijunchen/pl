@@ -12,9 +12,9 @@
 - #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 `call/cc` 的不动点]（已收入本文集的《不定界 continuation 是余值而不是函数》）
 - 把多值看作一种效应。单子式反射与具体化
 - Scheme 中的 zipper
-- #link("https://okmij.org/ftp/continuations/implementations.html#generic-control")[从 `control0` 经 `control` 到 `shift`]：一个通用的 R5RS 实现（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- #link("https://okmij.org/ftp/continuations/implementations.html#generic-control")[从 `control0` 经 `control` 到 `shift`]：一个通用的 R5RS 实现（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 - 实现关键字参数和默认参数，函数的资源数据库
-- #link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html")[C++ 与 Scheme 中的 lambda 抽象之比较]（已收入本文集）
+- #link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html")[C++ 与 Scheme 的 lambda 抽象比较]（已收入本文集）
 - CL/Scheme 的四个求值器及其 `bottom` 项
 - 静态类型与动态类型相交融：在 ML 中用 Scheme 编程
 - #link("https://okmij.org/ftp/Scheme/closure-eqv.html")[“可变”闭包的等价性]（已收入本文集的《“可变”闭包的等价性，以及 Scheme 代码中避免捕获的自由变量改名》），以及避免捕获的自由变量改名
@@ -66,7 +66,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/monadic-io.txt")[展示这种单子式方案的 USENET 文章]（已收入本文集的《Scheme 中的单子式 I/O》）（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/monadic-io.txt")[展示这种单子式方案的 USENET 文章]（已收入本文集的《Scheme 中的单子式输入输出》）（纯文本文件） \
 文章“Monadic scheme of I/O”，1998 年 3 月 29 日星期日 21:45:07 GMT 贴在新闻组 `comp.lang.scheme`、`comp.lang.lisp`、`comp.lang.functional` 上
 
 #link("https://okmij.org/ftp/Scheme/util.html#myenv")[我自己的标准前奏]（已收入本文集的《Scheme 实用函数》） \
@@ -128,7 +128,7 @@ Philip Wadler, How to Declare an Imperative - ACM Computing Surveys, 1997, v. 29
 Database as-a (OO)P language: late binding, delegation, inheritance, and the Fragile Base Class problem \
 查找关键字参数的值，是最简单的一种数据库查询：在符号表中搜索，查询函数的环境。这篇论文认为，形形色色的面向对象“物种”，都源于底层的数据库兼环境的结构各不相同——数据及其标号就存放在这些数据库兼环境中。反过来，对这些数据库的查询怎样表述、怎样执行，与相应的面向对象系统有多强大、多有表达力，关系极大。
 
-#link("https://okmij.org/ftp/Scheme/Request-Language.html")[请求气象产品的一门委托语言及其解释方案]（已收入本文集） \
+#link("https://okmij.org/ftp/Scheme/Request-Language.html")[请求气象产品的委托语言及其解释方案]（已收入本文集） \
 一个生产系统的例子，它建立在多层默认值和各种范围、各种一般程度的配置之上。
 
 == 关于闭包的两个误解
@@ -241,7 +241,7 @@ Common Lisp/Scheme 系统内置的求值器不止一个，而是四个。除了�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/lambda-calculi-of-Scheme.txt")[Lambda-calculi of four built-in CL/Scheme evaluators]（已收入本文集的《CL 与 Scheme 内建的四个求值器各是什么 lambda 演算》）（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/lambda-calculi-of-Scheme.txt")[Lambda-calculi of four built-in CL/Scheme evaluators]（已收入本文集的《CL 与 Scheme 的四个内建求值器各是哪种 lambda 演算》）（纯文本文件） \
 1999 年 7 月 11 日星期日 22:33:16 GMT 贴在新闻组 `comp.lang.functional`、`comp.lang.lisp`、`comp.lang.scheme` 上的文章
 
 == Scheme 中的惰性 Fibonacci #emph[流]：值还是宏
@@ -332,7 +332,7 @@ Nicolas Pouillard：#link("http://gallium.inria.fr/~pouillar/")[ocamlbuild] \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/curry-fold.txt")[Re: Currying and Uncurrying in Scheme]（已收入本文集的《柯里化、反柯里化与 fold》）（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/curry-fold.txt")[Re: Currying and Uncurrying in Scheme]（已收入本文集的《柯里化、去柯里化与 fold》）（纯文本文件） \
 2000 年 9 月 2 日星期六 00:55:21 GMT 贴在新闻组 `comp.lang.scheme` 上的文章
 
 == 自我传播的（#emph[有传染性]的）Lisp 代码

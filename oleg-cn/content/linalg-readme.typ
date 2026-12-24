@@ -598,7 +598,7 @@ main()
 
 - 改进了可移植性：LinAlg 现在能用 gcc 2.8.1、Visual C++ 和 Metrowerks C++ 编译。听说 SGI 的本地编译器也接受 LinAlg 4.3。
 - 软件包现在完整了：SVD 和 FFT 终于从 3.2 版移植过来。
-- 真正的 lambda 抽象：见 `vzeroin.cc` 和 `vfminbr.cc`（已收入本文集的《C++ 与 Scheme 中的 lambda 抽象之比较》）。
+- 真正的 lambda 抽象：见 `vzeroin.cc` 和 `vfminbr.cc`（已收入本文集的《C++ 与 Scheme 的 lambda 抽象比较》）。
 - `MinMax` 类（在 `LinAlg.h` 中）增加了累积最小值和最大值的方法；用法的例子见 `svd.cc`。
 - 在 `LinAlg.h` 中引入 `IRange` 和 `IRangeStride` 类。
 - 增加了对惰性矩阵与表达式模板两种风格的差别的解释。见上文。

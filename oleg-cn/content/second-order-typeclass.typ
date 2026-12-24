@@ -2,7 +2,7 @@
 
 = 按类型类重载的函数：带回溯的二阶类型类编程 <oleg-second-order-typeclass>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/poly2.txt")[Type-class overloaded functions: second-order typeclass programming with backtracking]，2006 年 11 月 19 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#poly2")[Type-class overloaded functions: second-order typeclass programming with backtracking]（已收入本文集的《拓展类型类》）。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/poly2.txt")[Type-class overloaded functions: second-order typeclass programming with backtracking]，2006 年 11 月 19 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#poly2")[Type-class overloaded functions: second-order typeclass programming with backtracking]（已收入本文集的《把类型类用到极致》）。]
 
 函数可以对一整类类型多态。这样的函数（称为 2-多态函数）的每个实例，都用普通的 1-多态方法，以泛型的方式处理许多类型的值，只要这些类型属于该 2-实例的类型类。这样一来，类型类约束就能当作一等的东西来操作。本文还说明怎样写出带回溯的类型类实例：如果一个实例不适用，类型检查器就选“下一个”实例，这里“下一个”有精确的含义。代码只用到 Haskell 的稳定扩展（不可判定的实例和重叠的实例），在 GHC 6.4.1 至 6.8.2 下测试通过。
 

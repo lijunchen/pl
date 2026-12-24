@@ -12,7 +12,7 @@ Phil Quirk 在 2000 年 7 月 21 日发在 comp.lang.functional 上的文章“R
 
 本页给出一个简单的类型系统，对这个问题作出肯定的回答。这个类型系统实现了 Peano 算术，并略为推广到负数。这个系统中的某些类型表示数码。对这些类型数码的加法、减法乃至除法等算术运算，表达为由编译器执行的类型归约规则。一个值得注意的特点是，除以零成了类型错误——编译器也正是把它作为类型错误报告的。
 
-一进制类型算术的另一种实现，把加法、乘法和乘方实现为可逆的三元关系，任意两个运算数决定第三个——它甚至支持对数——见#link("https://okmij.org/ftp/Haskell/types.html#peano-arithm")[一个 Haskell 类型（类）程序]（已收入本文集的《拓展类型类》）。
+一进制类型算术的另一种实现，把加法、乘法和乘方实现为可逆的三元关系，任意两个运算数决定第三个——它甚至支持对数——见#link("https://okmij.org/ftp/Haskell/types.html#peano-arithm")[一个 Haskell 类型（类）程序]（已收入本文集的《把类型类用到极致》）。
 
 相关的网页 #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[Number-parameterized types]（已收入本文集的《以数为参数的类型》）演示了#emph[十进制]和二进制的类型算术及其应用：对数组连接作静态类型检查，保证类似设备驱动的低层代码的安全。
 
@@ -294,7 +294,7 @@ C++ 编译器就会说：
 
 #link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[Number-parameterized types and decimal type arithmetics]（已收入本文集的《以数为参数的类型》）
 
-#link("https://okmij.org/ftp/Haskell/types.html#peano-arithm")[Class-parameterized classes, and the type-level logarithm]（已收入本文集的《拓展类型类》）
+#link("https://okmij.org/ftp/Haskell/types.html#peano-arithm")[Class-parameterized classes, and the type-level logarithm]（已收入本文集的《把类型类用到极致》）
 
 #link("https://okmij.org/ftp/Haskell/types.html")[Binary type arithmetic]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）
 

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 带有标签参数的宏和过程 <oleg-keyword-arg-macro>
+= 带标签参数的宏和过程 <oleg-keyword-arg-macro>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/keyword-arg-macro.txt")[Macros and procedures with labeled arguments]，2004 年 5 月 2 日发布在新闻组 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/macros.html#keyword-args")[Macros with keyword (labeled) arguments]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）。]
 

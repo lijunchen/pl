@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= C++ 与 Scheme 中的 lambda 抽象之比较 <oleg-lambda-cpp>
+= C++ 与 Scheme 的 lambda 抽象比较 <oleg-lambda-cpp>
 
 #note[原文：#link("https://okmij.org/ftp/cpp-digest/Lambda-CPP-more.html")[Lambda abstractions in C++ vs. Scheme]，作者最后更新于 2004 年 9 月 5 日。]
 

@@ -2,7 +2,7 @@
 
 = USENIX 2002 年度技术会议报告摘要 <oleg-usenix02>
 
-#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX02-impressions.txt")[USENIX02-impressions]，1.0 版，2002 年 8 月 23 日。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix02")[Limitations of threads, and other summaries from USENIX 2002]（已收入本文集的《我对会议、报告和论文的评论、印象与综述》）。]
+#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX02-impressions.txt")[USENIX02-impressions]，1.0 版，2002 年 8 月 23 日。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix02")[Limitations of threads, and other summaries from USENIX 2002]（已收入本文集的《会议、报告与论文：评论、印象与综述》）。]
 
 == 概况
 

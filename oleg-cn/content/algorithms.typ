@@ -12,19 +12,19 @@
 - #link("https://okmij.org/ftp/Algorithms/secure-count.html")[安全计数]（已收入本文集的《安全计数与投票》）：数出一个子集有多少个成员，而不泄露他们的身份
 - #link("https://okmij.org/ftp/Computation/lambda-calc.html")[把 lambda 项的正规序求值看作自底向上的语法分析]（已收入本文集的《Lambda 演算与 lambda 演算器》）
 - #link("https://okmij.org/ftp/Haskell/misc.html#perfect-shuffle")[可证明完美的随机洗牌]（已收入本文集的《可证明完美的随机洗牌及其纯函数式实现》）及其纯函数式实现
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#iterated-zipping")[反复做 zip 的谜题]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#iterated-zipping")[反复做 zip 的谜题]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#tree-annot")[事后给树加注]（已收入本文集的《用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/Algorithms/BFN.html")[广度优先标号]（已收入本文集）
 - 埃拉托色尼筛法及其他数筛
 - #link("https://okmij.org/ftp/tagless-final/course/Boehm-Berarducci.html#cdr-fstream")[怎样取函数式流的 `tail`]（已收入本文集的《超越 Church 编码：代数数据类型与多态 lambda 项的 Böhm–Berarducci 同构》）
 - 动态认知逻辑谜题
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html")[并行地做 fold]（已收入本文集的《幺半群与并行之乐》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
+- #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html")[并行地做 fold]（已收入本文集的《幺半群的并行之乐》）
 - 用动态规划使文本两端对齐得最好
 - 推导计算所有大小为 N 的子集的快速函数
 - #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样把两个 fold 做 zip]（已收入本文集的《流与增量处理》）：以 fold 表示列表的一套完整的库
 - 表示关于知识的知识：“S 先生与 P 先生”谜题
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[左 fold 与右 fold：理论与实践]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[左 fold 与右 fold：理论与实践]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/Scheme/PostL-paper.html")[用应用序的项重写系统生成高效的中值滤波器]（已收入本文集的《用于代码生成的应用序项重写系统及其终止性分析》）
 - #link("https://okmij.org/ftp/Scheme/xml.html#Papers")[累积式的树遍历，一种更好的树 fold]（已收入本文集的《XML 与 Scheme》），及其在 XML 解析中的应用
 - #link("https://okmij.org/ftp/Algorithms/grasping-all-apples-at-once.html")[一把抓起“所有苹果”]（已收入本文集）
@@ -35,14 +35,14 @@
 - #link("https://okmij.org/ftp/Scheme/xml.html#parent-ptr")[谈树中的父指针]（已收入本文集的《XML 与 Scheme》）
 - #link("https://okmij.org/ftp/Computation/dynamic-binding.html#tree-outline")[打印剪枝后的树的大纲]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 - 序列的笛卡儿积
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#FTCQueue")[出奇简单的快速类型对齐队列]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#FTCQueue")[出奇简单的快速类型对齐队列]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/Scheme/misc.html#meta-lang")[证明优先队列的一种实现的复杂度]（已收入本文集的《Scheme 小小奇趣》）
 - #link("https://okmij.org/ftp/Scheme/index.html#treaps")[树堆]（已收入本文集的《Scheme 杂集》）：一种基于随机化搜索树的有序字典数据结构
 - 一趟选出树中一个随机节点：从证明到代码
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#pure-cyclic-list")[纯函数式、无变更、高效的双向链表]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#pure-cyclic-list")[纯函数式、无变更、高效的双向链表]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - 带环图的纯函数式变换：#link("https://okmij.org/ftp/Scheme/misc.html#lazy-flattener")[病毒式展平]与#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#ccard-transform")[信用卡变换]（已收入本文集的《带环图的纯函数式变换与信用卡变换》）
 - #link("https://okmij.org/ftp/cpp-digest/index.html#sched")[国际象棋比赛的赛程安排]（已收入本文集的《C++ 帖子选集》）
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#random-term")[生成有趣的 lambda 项]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#random-term")[生成有趣的 lambda 项]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 
 == 表示关于知识的知识：“S 先生与 P 先生”谜题
 

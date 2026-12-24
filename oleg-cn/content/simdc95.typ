@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 在海军 SPAWAR 中心站产品显示环境中分发压缩的卫星图像 <oleg-simdc95>
+= 海军 SPAWAR 中心站产品显示环境中的压缩卫星图像分发 <oleg-simdc95>
 
 #note[原文：#link("https://okmij.org/ftp/SIMDC95/Paper_Summary.html")[Dissemination of compressed Satellite imagery within the Navy SPAWAR Central Site Product Display environment]，页面未注明最后更新日期。论文发表于 1995 年的 NASA 研讨会，会议录信息见本文集所收的《图像压缩论文与札记》。]
 

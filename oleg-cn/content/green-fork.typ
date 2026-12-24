@@ -14,7 +14,7 @@
 #link("https://okmij.org/ftp/ML/puzzle.ml")[`puzzle.ml`]（6K） \
 解这道谜题的完整 OCaml 代码，带注释，含简单非确定性库的两种实现
 
-#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-paper")[Delimited Control in OCaml, Abstractly and Concretely: System description]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
+#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-paper")[Delimited Control in OCaml, Abstractly and Concretely: System description]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》） \
 在 FLOPS 2010 的报告中，这道谜题用作 delimcc 库的入门例子。
 
 == 谜题

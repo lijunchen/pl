@@ -321,7 +321,7 @@ TIFF 库
 #link("https://okmij.org/ftp/Haskell/Iteratee/TiffTest.hs")[`TiffTest.hs`]（8K） \
 TIFF 库的一个样例应用
 
-#link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[Binary IO and the TIFF library in Scheme]（已收入本文集的《二进制 I/O 及其应用》）
+#link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[Binary IO and the TIFF library in Scheme]（已收入本文集的《二进制输入输出及其应用》）
 
 == iteratee 的并行组合：一个源，多个汇
 
@@ -931,7 +931,7 @@ many f z i = return z `choice` i >>= \a -> many f (f z a) i
 
 === 参考文献
 
-#link("https://okmij.org/ftp/papers/LL3-collections-enumerators.txt")[`LL3-collections-enumerators.txt`]（已收入本文集的《走向最佳的汇集 API》）（23K） \
+#link("https://okmij.org/ftp/papers/LL3-collections-enumerators.txt")[`LL3-collections-enumerators.txt`]（已收入本文集的《探寻最佳的汇集 API》）（23K） \
 Towards the best collection API: an extended abstract \
 #link("https://okmij.org/ftp/papers/LL3-collections-talk.pdf")[`LL3-collections-talk.pdf`]（55K） \
 在 Lightweight Languages 2003（LL3）研讨会上的扩展摘要和海报展示。2003 年 11 月 8 日，MIT，马萨诸塞州剑桥。

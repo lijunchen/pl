@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/polyvariadic.html")[Polyvariadic functions and keyword arguments: pattern-matching on the type of the context]，作者最后更新于 2015 年 6 月 9 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe functional formatted IO]（已收入本文集的《类型安全的函数式格式化 IO》）；#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#print-show")[Generic polyvariadic printf in Haskell98]（已收入本文集的《类型安全的函数式格式化 IO》）。]
+#note[相关文章：#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe functional formatted IO]（已收入本文集的《类型安全的函数式格式化输入输出》）；#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#print-show")[Generic polyvariadic printf in Haskell98]（已收入本文集的《类型安全的函数式格式化输入输出》）。]
 
 == 引言
 
@@ -91,7 +91,7 @@ HList 论文《Strongly typed heterogeneous collections》附带的源代码演�
 
 后文“非正则类型 `(Int->)`#super[`n`] `([]`#super[`n`] `e)->...` 的多变元函数”一节
 
-#link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html#Ex4")[Lambda abstractions in C++ vs. Scheme. Currying]（已收入本文集的《C++ 与 Scheme 中的 lambda 抽象之比较》） \
+#link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html#Ex4")[Lambda abstractions in C++ vs. Scheme. Currying]（已收入本文集的《C++ 与 Scheme 的 lambda 抽象比较》） \
 出乎意料的是，在 Haskell 中实现的参数个数不限、类型各异的函数，与五年前开发的 C++ 中“柯里化”的实现几乎一模一样。
 
 == 真正的关键字参数
@@ -516,11 +516,11 @@ HList 论文第 7 节描述了以类型为索引的积（TIP）。TIPTransform �
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/categorical-maxn.lhs")[`categorical-maxn.lhs`]（已收入本文集的《范畴论者会喜欢的深度去柯里化的积》）（7K） \
+#link("https://okmij.org/ftp/Haskell/categorical-maxn.lhs")[`categorical-maxn.lhs`]（已收入本文集的《深度去柯里化的积：范畴论者会喜欢的写法》）（7K） \
 文学式 Haskell 代码，含完整的描述和实现 \
 它以“Deeply uncurried products, as categorists might like them”为题，于 2003 年 4 月 30 日发布在 Haskell 邮件列表上。
 
-#link("https://okmij.org/ftp/Haskell/categorical-max3.txt")[`categorical-max3.txt`]（已收入本文集的《积与 max3：Haskell 中的范畴论乘积》）（4K） \
+#link("https://okmij.org/ftp/Haskell/categorical-max3.txt")[`categorical-max3.txt`]（已收入本文集的《积与 max3：Haskell 中范畴意义上的积》）（4K） \
 一种较早的方法 \
 它最初以“Re: On products and max3”为题，于 2001 年 4 月 12 日（星期四）02:14:27 +0000 发布在新闻组 comp.lang.functional 上。
 

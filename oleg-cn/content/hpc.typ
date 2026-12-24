@@ -8,7 +8,7 @@
 - #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]（已收入本文集）
 - #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[几经周折优化 AXPY]（已收入本文集）
 - #link("https://okmij.org/ftp/NumMath.html#FFT-generation")[生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系]（已收入本文集的《数值数学与科学计算》）
-- #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html#nga.gen")[为嵌套的分组与聚合生成并行的 map-reduce]（已收入本文集的《幺半群与并行之乐》）
+- #link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html#nga.gen")[为嵌套的分组与聚合生成并行的 map-reduce]（已收入本文集的《幺半群的并行之乐》）
 - 沟通分阶段程序设计语言的理论与高性能计算的实践
 - 分阶段与高性能计算：理论与实践
 - 给生成式程序设计的湘南挑战
@@ -481,7 +481,7 @@ Takayuki Muranushi: PDE challenge \
 #link("https://okmij.org/ftp/meta-programming/shift/stencil.ml")[`stencil.ml`]（28K） \
 挑战题解答的 MetaOCaml 代码 \
 文件逐步开发了模板计算的 EDSL，有大量生成的示例代码和数值测试。 \
-代码需要 MetaOCaml 和 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）。
+代码需要 MetaOCaml 和 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）。
 
 #link("https://okmij.org/ftp/meta-programming/shift/bounded.mli")[`bounded.mli`]（3K） \
 #link("https://okmij.org/ftp/meta-programming/shift/bounded.ml")[`bounded.ml`]（5K） \

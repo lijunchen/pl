@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/dynamic-binding.html")[Dynamic binding, binding evaluation contexts, and (delimited) control effects]，作者最后更新于 2025 年 7 月 1 日。原页面是一组短文的合集，各节注明了各自的版本。]
 
-#note[原页面的目录还链接了以下几篇别处的文章：#link("https://okmij.org/ftp/continuations/stack-env.html")[Implementing lexical binding in terms of dynamic binding]（通过捕获动态环境，用动态绑定实现词法绑定；已收入本文集的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》）；#link("https://okmij.org/ftp/Computation/var-effect/index.html#paper")[Free Variable as Effect, in Practice]（在函数定义处对应用求值，借助动态绑定实现词法绑定）。“作为效应的 lambda”，即词法绑定与动态绑定的对偶，见本文集所收的《产生效应》。]
+#note[原页面的目录还链接了以下几篇别处的文章：#link("https://okmij.org/ftp/continuations/stack-env.html")[Implementing lexical binding in terms of dynamic binding]（通过捕获动态环境，用动态绑定实现词法绑定；已收入本文集的《以栈作变量绑定环境：借动态绑定实现严格与惰性的词法绑定》）；#link("https://okmij.org/ftp/Computation/var-effect/index.html#paper")[Free Variable as Effect, in Practice]（在函数定义处对应用求值，借助动态绑定实现词法绑定）。“作为效应的 lambda”，即词法绑定与动态绑定的对偶，见本文集所收的《产生效应》。]
 
 沿用 Moreau（HOSC 1998）的说法，#emph[动态变量]是这样的变量：它与值的关联，只存在于某个表达式的动态范围之内，即控制仍停留在该表达式内部的期间。如果同一变量同时存在多个关联，则最新的那个起作用。这样的关联称为#emph[动态绑定]。说到具有动态范围的变量的不定作用域时，用#emph[动态作用域]一词较为方便。动态变量的例子有异常处理器和效应 handler、`stdin`，以及（对移动代码而言的）`hostname`。有了这个抽象的规格说明，动态绑定可以用许多方式实现：给每个函数添加一个环境参数（所谓环境传递风格）、使用全局可变单元（浅绑定）、代数效应，等等。
 
@@ -90,7 +90,7 @@ Scheme48 专用的代码。它实现的 shift/reset，就 Scheme48 原生的动�
 
 应用：
 
-- #link("https://okmij.org/ftp/continuations/stack-env.html")[Implementing lexical binding in terms of dynamic binding]（已收入本文集的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》）
+- #link("https://okmij.org/ftp/continuations/stack-env.html")[Implementing lexical binding in terms of dynamic binding]（已收入本文集的《以栈作变量绑定环境：借动态绑定实现严格与惰性的词法绑定》）
 - #link("https://okmij.org/ftp/tagless-final/cookbook.html#simple-staging")[A surprisingly simple implementation of staging]（已收入本文集的《tagless-final 风格：应用与例子》）
 
 === 参考文献

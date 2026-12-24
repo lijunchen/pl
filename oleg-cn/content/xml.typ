@@ -42,7 +42,7 @@
 
 == 论文与报告
 
-#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")[SXML 简介]（已收入本文集的《XML 与 Scheme：一个微型报告》） \
+#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")[SXML 简介]（已收入本文集的《XML 与 Scheme：微型报告》） \
 2000 年 9 月 17 日在蒙特利尔举行的 Workshop on Scheme and Functional Programming 2000 上的一个微型报告。
 
 A better XML parser through functional programming \

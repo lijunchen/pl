@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 从几个不大常见的角度看矩阵与矩阵相乘 <oleg-matmul>
+= 换几个不大常见的角度看矩阵乘法 <oleg-matmul>
 
 #note[原文：#link("https://okmij.org/ftp/Algorithms/matmul.html")[Matrix-matrix multiplication, from less conventional points of view]，作者最后更新于 2026 年 4 月 7 日。]
 

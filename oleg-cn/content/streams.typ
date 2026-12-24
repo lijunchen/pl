@@ -243,7 +243,7 @@ zip 的实现也解决了“并行循环”的问题。可以把 fold 看作一�
 
 ==== 参考文献
 
-#link("https://okmij.org/ftp/Haskell/zip-folds.lhs")[`zip-folds.lhs`]（已收入本文集的《怎样把 fold 拉链式地合并：一个 fold 变换器库》）（13K） \
+#link("https://okmij.org/ftp/Haskell/zip-folds.lhs")[`zip-folds.lhs`]（已收入本文集的《怎样像拉链那样合并 fold：一个 fold 变换器库》）（13K） \
 完整的文学式 Haskell 代码 \
 较早的版本发表在 Haskell 邮件列表上，2005 年 10 月 11 日星期二 17:25:24 -0700 (PDT)。那个版本借助递归类型实现 zip。现在的版本受到单中杰一个问题的启发，不引入额外的数据类型，不用递归，而是依靠已经定义好的函数来解构 fold。1.6 版添加了两个例子，用 fold 出奇简单地表达列表的 intersperse 和斐波那契数列。
 

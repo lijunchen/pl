@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 类型安全的函数式格式化 IO <oleg-typed-formatting>
+= 类型安全的函数式格式化输入输出 <oleg-typed-formatting>
 
 #note[原文：#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html")[Type-safe functional formatted IO]，作者最后更新于 2014 年 1 月 1 日。原页面的目录还链接了 #link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[Delimited continuations with answer-type modification and polymorphism]，其主要例子就是类型安全的 `printf`。]
 

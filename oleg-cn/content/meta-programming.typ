@@ -22,7 +22,7 @@
 - #link("https://okmij.org/ftp/Scheme/macros.html#Macro-CPS-programming")[系统的宏程序设计]（已收入本文集的《Scheme 中的低层和高层宏程序设计》）
 - #link("https://okmij.org/ftp/meta-programming/Quines.html")[引用自身的不动点]（已收入本文集的《自我引用的不动点：Scheme 与 MetaOCaml 中的 quine》）：用 Scheme 和 MetaOCaml 写自复制程序
 - #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]（已收入本文集的《把半隐式的成批远程代码执行看作分阶段》）：把半隐式的、成批的远程代码执行看作分阶段
-- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[tagless-final 风格中显然保持类型的有效部分求值]（已收入本文集）
+- #link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[tagless-final 风格的部分求值：切实有效，类型保持一望而知]（已收入本文集）
 - 编者的话：《Higher-Order and Symbolic Computation》的 PEPM 2012 专刊
 - 类型（类）导向的符号微分
 - 已编译数值函数的符号微分与优化
@@ -399,7 +399,7 @@ test1'' = test1f'' (10.0::Float) -- 2.0
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/differentiation/Diff.txt")[`Diff.txt`]（已收入本文集的《对（已编译）函数作有类型的符号微分》）（8K） \
+#link("https://okmij.org/ftp/Haskell/differentiation/Diff.txt")[`Diff.txt`]（已收入本文集的《（已编译）函数的符号微分：Jones 最优且有类型》）（8K） \
 这封信解释了最优性，还给出了更多的例子。最初以 #emph[Jones-optimal, typed, symbolic differentiation of (compiled) functions] 为题，于 2006 年 12 月 3 日（星期日）17:56:27 -0800（PST）发表在 Haskell 邮件列表上。
 
 #link("https://okmij.org/ftp/Haskell/differentiation/Diff.hs")[`Diff.hs`]（9K） \

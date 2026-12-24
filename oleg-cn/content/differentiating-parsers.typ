@@ -16,7 +16,7 @@
 
 本节的例子是 OCaml 标准库中的 `Genlex.make_lexer`。还用到了 `Stream.iter`、`Stream.from` 以及其他 OCaml 库函数，同样是原样使用，即标准库中编译后的形式。OCaml 系统的任何部分都#emph[没有]修改。下面给出完整的代码和一次增量式分析的示例会话。
 
-这个例子以交互的方式逐步写成：把定义和表达式提交给 OCaml 解释器（顶层），观察它的响应。在下面的记录中，响应是缩进的，其中总有为表达式或定义推断出的类型。这里假定 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）已经安装好了。
+这个例子以交互的方式逐步写成：把定义和表达式提交给 OCaml 解释器（顶层），观察它的响应。在下面的记录中，响应是缩进的，其中总有为表达式或定义推断出的类型。这里假定 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）已经安装好了。
 
 === 预备：一个非增量式的示例分析器
 
@@ -248,4 +248,4 @@ Dan Doel. ANNOUNCE: CC-delcont-0.1; Delimited continuations for Haskell \
 #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[Purely Functional Lazy Non-deterministic Programming]（已收入本文集的《LogicT 与公平回溯：带非确定性的单子变换器》）
 
 ［delimcc］ \
-#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[The delimcc library: delimited continuations in OCaml]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[The delimcc library: delimited continuations in OCaml]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）

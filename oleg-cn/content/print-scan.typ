@@ -2,7 +2,7 @@
 
 = 共用同一格式说明的有类型 sprintf 与 sscanf <oleg-print-scan>
 
-#note[原文：#link("https://okmij.org/ftp/typed-formatting/PrintScanI.txt")[The initial view on typed sprintf and sscanf] 与 #link("https://okmij.org/ftp/typed-formatting/PrintScanF.txt")[The final view on typed sprintf and sscanf]。两篇先后于 2008 年 8 月 31 日和 9 月 2 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[Formatted IO as an embedded DSL: the initial view]（已收入本文集的《类型安全的函数式格式化 IO》）。]
+#note[原文：#link("https://okmij.org/ftp/typed-formatting/PrintScanI.txt")[The initial view on typed sprintf and sscanf] 与 #link("https://okmij.org/ftp/typed-formatting/PrintScanF.txt")[The final view on typed sprintf and sscanf]。两篇先后于 2008 年 8 月 31 日和 9 月 2 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[Formatted IO as an embedded DSL: the initial view]（已收入本文集的《类型安全的函数式格式化输入输出》）。]
 
 == initial 的观点
 

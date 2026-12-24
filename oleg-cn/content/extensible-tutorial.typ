@@ -1,10 +1,10 @@
 #import "../common.typ": *
 
-= 可扩展效应：理解、实现与使用——一份教程 <oleg-extensible-tutorial>
+= 可扩展效应教程：理解、实现与使用 <oleg-extensible-tutorial>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/extensible/tutorial.html")[Extensible Effects: understanding them, implementing them, using them. A Tutorial]，作者最后更新于 2017 年 12 月 11 日。原页面目录中的“事务内存”“Gloss 游戏”“概率单子”“通过控制日志实现模块化回滚”几项尚未写成；“迭代器：增量输入处理”一项链接到 #link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee] 页面。]
 
-#note[相关文章：本文集所收的《产生效应》《可扩展效应：单子变换器的替代方案》《不用单子的效应：非确定性——回到元语言》《自由单子与 freer 单子：把单子收回柜子里》。]
+#note[相关文章：本文集所收的《产生效应》《可扩展效应：单子变换器的替代方案》《不用单子的效应：让非确定性回到元语言》《自由单子与 freer 单子：把单子收回柜子里》。]
 
 #emph[效应]是副作用的一种模型：把副作用看作程序与 handler 之间的交互，handler 掌管资源，接收程序的请求并据此行动。有了效应，就能在纯计算中表示副作用。哪些副作用可能发生，哪些不可能，交代得明明白白；处理是局部的，交互与封装都受到控制，推理起来也简便。因此，即使在本来就能产生副作用的不纯语言中，效应也很有用。
 

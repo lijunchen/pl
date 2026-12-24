@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 静动结合地保持平衡的多态二叉树 <oleg-stanamic-trees>
+= 静动结合的多态平衡二叉树 <oleg-stanamic-trees>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/stanamically-balanced-trees.lhs")[A datatype of polymorphic stanamically balanced binary trees]，1.5 版，2003 年 4 月 26 日。标题中的 stanamically 是作者用 statically（静态地）和 dynamically（动态地）合成的词。索引页条目见 #link("https://okmij.org/ftp/Haskell/types.html#stanamic-AVL")[Polymorphic stanamically balanced AVL trees]（已收入本文集的《Haskell 程序设计：引人入胜的类型》）。]
 

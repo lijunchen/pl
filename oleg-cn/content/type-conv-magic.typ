@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 在 C++ 中把 `(char *)` 神奇地转换成 Pascal 字符串 <oleg-type-conv-magic>
+= C++ 魔法：把 `(char *)` 变成 Pascal 字符串 <oleg-type-conv-magic>
 
 #note[原文：#link("https://okmij.org/ftp/cpp-digest/type_conv_magic.txt")["Magical" conversion from (char \*) to Pascal string in C++]，1994 年 5 月 31 日发布在新闻组 comp.sys.mac.programmer 上。索引页条目见 #link("https://okmij.org/ftp/cpp-digest/#type_conv_magic")[Transparent incorporation of MacOS data structures into C++]（已收入本文集的《C++ 帖子选集》）。]
 

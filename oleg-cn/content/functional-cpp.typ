@@ -207,7 +207,7 @@ LinAlg 的验证代码里还有许多闭包的例子。
 
 #link("https://okmij.org/ftp/papers/CPPLambda.ps.gz")[本次展示的一页摘要]（`.ps.gz`，6K）
 
-#link("https://okmij.org/ftp/cpp-digest/Lambda-CPP-more.html")[Lambda abstractions in C++ vs. Scheme]（已收入本文集的《C++ 与 Scheme 中的 lambda 抽象之比较》） \
+#link("https://okmij.org/ftp/cpp-digest/Lambda-CPP-more.html")[Lambda abstractions in C++ vs. Scheme]（已收入本文集的《C++ 与 Scheme 的 lambda 抽象比较》） \
 又举了四个例子，说明 C++ 中的 lambda 表达式、闭包和柯里化。
 
 `LinAlg`：一个数值数学类库 \

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 在嵌入式 DSL 中实现显式共享与发现隐式共享 <oleg-tf-sharing>
+= 嵌入式 DSL 中的共享：实现显式的，找出隐式的 <oleg-tf-sharing>
 
 #note[原文：#link("https://okmij.org/ftp/tagless-final/sharing/")[Implementing Explicit and Finding Implicit Sharing in Embedded DSLs]，作者最后更新于 2020 年 6 月 1 日。]
 

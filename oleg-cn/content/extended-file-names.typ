@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 文件名里有什么：文件与“文件”的大大扩展 <oleg-extended-file-names>
+= 文件名里有什么：大大扩展对文件与“文件”的处理 <oleg-extended-file-names>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/extended_file_names.txt")[Way extended handling of files and "files"]，1999 年 2 月 21 日发布在新闻组 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/web.html#validate-url")[Validating a URL]（已收入本文集的《Scheme 中的 Web 与 CGI 程序设计》）。]
 

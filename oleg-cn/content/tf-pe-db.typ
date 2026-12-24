@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= tagless-final 风格中显然保持类型的有效部分求值 <oleg-tf-pe-db>
+= tagless-final 风格的部分求值：切实有效，类型保持一望而知 <oleg-tf-pe-db>
 
 #note[原文：#link("https://okmij.org/ftp/tagless-final/course/PE-dB.html")[Manifestly type-preserving, effective partial evaluation in the tagless-final style]，作者最后更新于 2014 年 11 月 9 日。]
 

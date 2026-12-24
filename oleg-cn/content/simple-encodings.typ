@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 简单类型编码：把 PCF 看作一种表达力出人意料的程序设计语言 <oleg-simple-encodings>
+= 简单类型编码：PCF 的表达力出人意料 <oleg-simple-encodings>
 
 #note[原文：#link("https://okmij.org/ftp/Computation/simple-encodings.html")[Simply-typed encodings: PCF considered as unexpectedly expressive programming language]，作者最后更新于 2022 年 1 月 1 日。原页面目录中还列有“树”“堆、闭包与命令式程序”“对象”“一般的（含逆变出现的）递归类型”几节，但尚未写成。]
 

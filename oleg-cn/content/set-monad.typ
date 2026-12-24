@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 如何限制一个单子而不破坏它 <oleg-set-monad>
+= 怎样限制单子而不破坏它 <oleg-set-monad>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/set-monad.html")[How to restrict a monad without breaking it]，作者最后更新于 2013 年 7 月 4 日。]
 

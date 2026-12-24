@@ -2,7 +2,7 @@
 
 = 全的流处理器，以及在无穷多个无穷流上的量化 <oleg-stream-peval>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/StreamPEval.lhs")[Total stream processors and quantification over infinite number of infinite streams]，2007 年 10 月 2 日。索引页条目见 #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[Total stream processors and their applications to all infinite streams]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/StreamPEval.lhs")[Total stream processors and quantification over infinite number of infinite streams]，2007 年 10 月 2 日。索引页条目见 #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[Total stream processors and their applications to all infinite streams]（已收入本文集的《再用 Haskell 讲算法与数据结构》）。]
 
 Martín Escardó 最近有一篇文章，讨论全的可计算谓词在所有 Cantor 数上的可满足性。本文用显式的流和限定深度的深度优先搜索，来重新表述那篇文章。从这个不同的角度，也许更容易看出，为什么可满足性问题是可判定的。本文还说明怎样给流谓词加上透明的记忆化：#emph[不改变谓词的代码]，就能让谓词先应用于现有的部分数据，并产生剩余的谓词。对于稠密的谓词，我们的代码比 Martín Escardó 最精巧的代码大约快 9 倍。在报告不可满足时，我们的方法尤其快。
 

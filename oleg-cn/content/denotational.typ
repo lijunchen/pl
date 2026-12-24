@@ -29,7 +29,7 @@
 - #link("https://okmij.org/ftp/Computation/variables-effects.html")[Free Variables and Free Effects:]（已收入本文集） \
   为含自由变量的项指派指称的两种不同方式
 - #link("https://okmij.org/ftp/tagless-final/semantics.html")[Evaluators, Normalizers, Reducers: from denotational to operational semantics]（已收入本文集的《求值器、正规化器、归约器：从指称语义到操作语义》）
-- #link("https://okmij.org/ftp/gengo/poly-event/")[Polynomial Event Semantics: Non-Montagovian Proper Treatment of Quantifiers]（已收入本文集的《多项式事件语义：一种无变量的事件语义》） \
+- #link("https://okmij.org/ftp/gengo/poly-event/")[Polynomial Event Semantics: Non-Montagovian Proper Treatment of Quantifiers]（已收入本文集的《多项式事件语义：不用变量的事件语义》） \
   为带量词的句子构造模型
 - #link("https://okmij.org/ftp/Streams.html#strymonas")[Stream Fusion, to Completeness]（已收入本文集的《流与增量处理》） \
   作为 normalization by evaluation 的流融合
@@ -149,4 +149,4 @@ Eff 在 OCaml 中的形式化：从 Core Eff 到 Core Delimcc 的翻译，作为
 The Eff language \
 #link("http://www.eff-lang.org/")
 
-#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[`delimcc`:]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）适用于 OCaml 字节码与原生码的定界 continuation 的直接实现
+#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[`delimcc`:]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）适用于 OCaml 字节码与原生码的定界 continuation 的直接实现

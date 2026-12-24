@@ -7,12 +7,12 @@
 - 生成最优的 FFT 代码，揭示 FFTW 与分裂基算法的联系
 - 快速且可向量化的 atan
 - #link("https://okmij.org/ftp/meta-programming/tutorial/daxpy.html")[几经周折优化 AXPY]（已收入本文集）
-- #link("https://okmij.org/ftp/Algorithms/matmul.html")[从几个不大常见的角度看矩阵与矩阵相乘]（已收入本文集）
+- #link("https://okmij.org/ftp/Algorithms/matmul.html")[换几个不大常见的角度看矩阵乘法]（已收入本文集）
 - #link("https://okmij.org/ftp/meta-programming/HPC.html#GE-generation")[生成高效而又高度特化的高斯消去代码]（已收入本文集的《高性能计算中的程序生成》）
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Smolyak")[稀疏网格]：多维插值、逼近与积分（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Smolyak")[稀疏网格]：多维插值、逼近与积分（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/ML/powser.html")[认真对待幂级数]（已收入本文集的《严格乐器上的流之乐》）
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Bernoulli")[快速计算伯努利数]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#basewidth")[任意底数下大数的高效整数对数]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#Bernoulli")[快速计算伯努利数]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#basewidth")[任意底数下大数的高效整数对数]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - 程序设计语言对新兴存储器技术的支持：第 181 届湘南研讨会
 - #link("https://okmij.org/ftp/Streams.html#sdr-bench")[高性能信号处理]：用软件实时接收调频广播（已收入本文集的《流与增量处理》）
 - LinAlg：基本线性代数与优化类库

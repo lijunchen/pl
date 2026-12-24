@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= CL 与 Scheme 内建的四个求值器各是什么 lambda 演算 <oleg-lambda-calculi-of-scheme>
+= CL 与 Scheme 的四个内建求值器各是哪种 lambda 演算 <oleg-lambda-calculi-of-scheme>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/lambda-calculi-of-Scheme.txt")[Lambda-calculi of four built-in CL/Scheme evaluators]，1999 年 7 月 11 日发布在新闻组 comp.lang.functional、comp.lang.lisp 和 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/misc.html#bottom-terms")[Four evaluators of CL/Scheme and their bottom terms]（已收入本文集的《Scheme 小小奇趣》）。]
 

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 请求气象产品的一门委托语言及其解释方案 <oleg-request-language>
+= 请求气象产品的委托语言及其解释方案 <oleg-request-language>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/Request-Language.html")[A delegation language to request weather products and a scheme of its interpretation]，作者最后更新于 1998 年 10 月 9 日。]
 

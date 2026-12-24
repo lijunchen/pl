@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 用 Haskell 讲更多的算法与数据结构 <oleg-algorithms-h1>
+= 再用 Haskell 讲算法与数据结构 <oleg-algorithms-h1>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[More Algorithms and Data Structures, using Haskell]，作者最后更新于 2022 年 8 月 8 日。原页面是“用 Haskell 演示的通用算法与数据结构”的第二部分；其目录中的 Reflection without Remorse 一项即本文集所收的《把概念上的序列变成实在而高效的数据结构》，第一部分见 #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[AlgorithmsH.html]。]
 

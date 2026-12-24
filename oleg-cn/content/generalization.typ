@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= OCaml 类型检查器如何工作——兼谈多态与垃圾回收的共通之处 <oleg-generalization>
+= OCaml 类型检查器怎样工作：兼谈多态与垃圾回收的相通之处 <oleg-generalization>
 
 #note[原文：#link("https://okmij.org/ftp/ML/generalization.html")[How OCaml type checker works -- or what polymorphism and garbage collection have in common]，当前版本为 2013 年 2 月，作者最后更新于 2022 年 1 月 9 日。]
 

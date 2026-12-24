@@ -2,7 +2,7 @@
 
 = 读取 TIFF 文件 <oleg-tiff>
 
-#note[原文：#link("https://okmij.org/ftp/Scheme/tiff.txt")[\[ANN\] Reading TIFF files]，2003 年 10 月 7 日发布在新闻组 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[Handling a TIFF file]（已收入本文集的《二进制 I/O 及其应用》）。]
+#note[原文：#link("https://okmij.org/ftp/Scheme/tiff.txt")[\[ANN\] Reading TIFF files]，2003 年 10 月 7 日发布在新闻组 comp.lang.scheme 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/binary-io.html#tiff")[Handling a TIFF file]（已收入本文集的《二进制输入输出及其应用》）。]
 
 现在宣布一个用来读取和分析 TIFF 图像文件的 Scheme 库。可以用这个库取得 TIFF 图像的尺寸、名称和说明、分辨率以及其他元数据，然后可以载入像素矩阵或颜色表。附带的程序 tiff-prober 以原始的和修饰过的两种格式打印 TIFF 字典。
 

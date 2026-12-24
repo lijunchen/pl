@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 幺半群与并行之乐 <oleg-map-monoid-reduce>
+= 幺半群的并行之乐 <oleg-map-monoid-reduce>
 
 #note[原文：#link("https://okmij.org/ftp/Algorithms/map-monoid-reduce.html")[Parallel Fun with Monoids]，作者最后更新于 2026 年 10 月 7 日。]
 

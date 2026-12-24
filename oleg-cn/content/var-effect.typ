@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/var-effect/")[Free Variable as Effect, in Practice]，作者最后更新于 2024 年 1 月 1 日。本页基本上是论文和附带代码的索引。]
 
-#note[相关文章：本文集所收的《产生效应》《自由变量与自由效应——代数效应与 handler 浅说》。原页面的目录还链接了 #link("https://okmij.org/ftp/tagless-final/Compiler/")[Compilers: Incrementally and Extensibly]：这里介绍的方法如今正用于一个真实程序设计语言的真实编译器。]
+#note[相关文章：本文集所收的《产生效应》《自由变量与自由效应：代数效应与 handler 浅说》。原页面的目录还链接了 #link("https://okmij.org/ftp/tagless-final/Compiler/")[Compilers: Incrementally and Extensibly]：这里介绍的方法如今正用于一个真实程序设计语言的真实编译器。]
 
 本页给出一篇论文及其完整的附带代码，说明把变量引用当作效应的实际好处。代码还演示了解释器或编译器的增量开发：一个一个地加入新特性，而不修改甚至不触碰较早的代码。
 

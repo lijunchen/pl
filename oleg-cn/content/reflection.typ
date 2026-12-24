@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/Reflection.html")[A Conceptual Sequence as a Tangible and Efficient Data Structure]（页面标题 Reflection without Remorse），作者最后更新于 2018 年 12 月 31 日。]
 
-#note[原页面的目录还链接了本文集所收的《用 Haskell 讲更多的算法与数据结构》中“出奇简单的快速类型对齐队列”一节。]
+#note[原页面的目录还链接了本文集所收的《再用 Haskell 讲算法与数据结构》中“出奇简单的快速类型对齐队列”一节。]
 
 一连串的列表拼接，或者对许多单子而言一连串的单子绑定，在左结合时算法性能更差。众所周知，continuation 传递风格（CPS）能治好性能对结合方式的这种严重依赖。但如果这一串拼接或绑定做到一半，必须检查或修改中间结果才能继续，CPS 的优势就会减弱甚至消失。这样的检查常常是需要的，例如在非确定性单子中控制搜索。
 

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 拓展类型类 <oleg-stretching-typeclasses>
+= 把类型类用到极致 <oleg-stretching-typeclasses>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/TypeClass.html")[Stretching Type Classes]（页面标题 Attractive Type Classes），作者最后更新于 2015 年 2 月 4 日。]
 

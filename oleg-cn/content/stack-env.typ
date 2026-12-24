@@ -1,10 +1,10 @@
 #import "../common.typ": *
 
-= 以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的 <oleg-stack-env>
+= 以栈作变量绑定环境：借动态绑定实现严格与惰性的词法绑定 <oleg-stack-env>
 
 #note[原文：#link("https://okmij.org/ftp/continuations/stack-env.html")[Stack as the variable binding environment: lexical binding via dynamic binding, strict and lazy]，作者最后更新于 2023 年 7 月 19 日。]
 
-#note[相关文章：本文集所收的《动态绑定、绑定求值上下文与（定界）控制效应》《自由变量与自由效应——代数效应与 handler 浅说》。]
+#note[相关文章：本文集所收的《动态绑定、绑定求值上下文与（定界）控制效应》《自由变量与自由效应：代数效应与 handler 浅说》。]
 
 本文说明怎样用动态绑定来实现词法绑定。这样一来，就可以把词法作用域的高阶函数原样引入现有的一阶语言，不必为了处理变量绑定环境而重写它的编译器或解释器。这种方法对严格求值和惰性求值都适用，对定界动态绑定尤其有启发。它的应用包括可扩展的解释器和编译器，以及分阶段。
 

@@ -116,7 +116,7 @@
 #link("https://okmij.org/ftp/cpp-digest/Functional-Cpp.html")[Functional Style in C++: Closures, Late Binding, and Lambda Abstractions]（已收入本文集的《C++ 中的函数式风格：闭包、晚绑定和 lambda 抽象》） \
 ICFP'98 上的海报展示，还演示了用 C++ 做函数式程序设计的另外几个要素。
 
-#link("https://okmij.org/ftp/cpp-digest/Lambda-CPP-more.html")[Lambda abstractions in C++ vs. Scheme]（已收入本文集的《C++ 与 Scheme 中的 lambda 抽象之比较》） \
+#link("https://okmij.org/ftp/cpp-digest/Lambda-CPP-more.html")[Lambda abstractions in C++ vs. Scheme]（已收入本文集的《C++ 与 Scheme 的 lambda 抽象比较》） \
 又举了四个例子，说明 C++ 中的 lambda 表达式、闭包和柯里化。
 
 == 把指针看作闭包
@@ -294,7 +294,7 @@ MacHack'95 会刊：Proc. MacHack'95，Expotech Inc.，Grosse Pointe Park，MI�
 
 == #link("https://okmij.org/ftp/cpp-digest/type_conv_magic.txt")[把 MacOS 的数据结构透明地纳入 C++]
 
-全文已收入本文集的《在 C++ 中把 `(char *)` 神奇地转换成 Pascal 字符串》 \
+全文已收入本文集的《C++ 魔法：把 `(char *)` 变成 Pascal 字符串》 \
 关键词：Pascal 字符串、Rectangle、C++、类库 \
 日期：1994 年 5 月 31 日（星期二）09:30:42 CDT \
 新闻组：comp.sys.mac.programmer

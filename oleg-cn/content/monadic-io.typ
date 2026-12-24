@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= Scheme 中的单子式 I/O <oleg-monadic-io>
+= Scheme 中的单子式输入输出 <oleg-monadic-io>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/monadic-io.txt")[Monadic scheme of I/O]，1998 年 3 月 29 日发布在新闻组 comp.lang.scheme、comp.lang.lisp 和 comp.lang.functional 上。索引页条目见 #link("https://okmij.org/ftp/Scheme/misc.html#monadic-io")[Monads, Scheme, and IO]（已收入本文集的《Scheme 小小奇趣》）。]
 

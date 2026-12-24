@@ -9,7 +9,7 @@
 - #link("https://okmij.org/ftp/Computation/monads.html")[回溯、continuation、随机、区域等单子]（已收入本文集的《Haskell 等语言中的单子》）
 - #link("https://okmij.org/ftp/Haskell/extensible/")[可扩展效应：单子变换器的替代方案]（已收入本文集）
 - #link("https://okmij.org/ftp/Haskell/Iteratee/")[Iteratee IO]（已收入本文集的《增量的多层输入处理与汇集枚举》）：处理输入时，除了 Handle 和惰性 IO，还有这种实用又安全的选择
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[算法与数据结构]和#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[第二部分]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[算法与数据结构]和#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[第二部分]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/Computation/lambda-calc.html#lambda-calculator-haskell")[嵌入 Haskell 的实用 lambda 演算器]（已收入本文集的《Lambda 演算与 lambda 演算器》）
 - #link("https://okmij.org/ftp/Haskell/AlgorithmsH.html#teval")[把类型解释为抽象值]（已收入本文集的《把类型解释为抽象值：Hindley–Milner 类型推断教程》）：Hindley–Milner 类型推断教程
 - #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html#Poly-variadic")[多变元不动点组合子]（已收入本文集的《不动点组合子的多副面孔》）

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= tagless-final 风格中模块化的、可组合的、有类型的优化 <oleg-tf-optimizations>
+= tagless-final 风格的优化：模块化、可组合、有类型 <oleg-tf-optimizations>
 
 #note[原文：#link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[Modular, composable, typed optimizations in the tagless-final style]，作者最后更新于 2025 年 1 月 1 日。]
 

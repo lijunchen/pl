@@ -54,7 +54,7 @@ Alain Frisch and Jacques Garrigue: First-class modules and composable signatures
 
 Patricia Johann and Neil Ghani: Foundations for Structured Programming with GADT. POPL 2008.
 
-#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[Formatted IO as an embedded DSL: the initial view]（已收入本文集的《类型安全的函数式格式化 IO》） \
+#link("https://okmij.org/ftp/typed-formatting/FPrintScan.html#DSL-In")[Formatted IO as an embedded DSL: the initial view]（已收入本文集的《类型安全的函数式格式化输入输出》） \
 这篇文章演示了共用同一个格式描述符的有类型 printf 和 scanf，它们实现为用 GADT 定义的 DSL 的解释器。我们把那段 Haskell 代码用 OCaml 重新实现了一遍。
 
 后文“GADT”一节

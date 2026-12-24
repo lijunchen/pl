@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 较简单类型语言中的高级多态 <oleg-extra-polymorphism>
+= 在类型较简单的语言中实现高级多态 <oleg-extra-polymorphism>
 
 #note[原文：#link("https://okmij.org/ftp/Computation/extra-polymorphism.html")[Advanced Polymorphism in Simpler-Typed Languages]，作者最后更新于 2019 年 4 月 9 日。]
 
@@ -247,10 +247,10 @@ Daniel Fridlender and Mia Indrika: Do We Need Dependent Types? J. Functional Pro
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/TypeClass.html#poly2")[Type-class overloaded functions:] second-order typeclass programming with backtracking（已收入本文集的《拓展类型类》） \
+#link("https://okmij.org/ftp/Haskell/TypeClass.html#poly2")[Type-class overloaded functions:] second-order typeclass programming with backtracking（已收入本文集的《把类型类用到极致》） \
 使用解释器 `Apply` 的一个更大的例子
 
-#link("https://okmij.org/ftp/Haskell/TypeClass.html#Haskell1")[Haskell with only one typeclass]（已收入本文集的《拓展类型类》） \
+#link("https://okmij.org/ftp/Haskell/TypeClass.html#Haskell1")[Haskell with only one typeclass]（已收入本文集的《把类型类用到极致》） \
 `Apply`（在那段代码中称为 `C`）的另一个大规模的例子
 
 == Leibniz 相等可以做成单射的
@@ -592,10 +592,10 @@ caml-list 上的讨论串 "map"-ing parameterized class types，2015 年 10 月�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/TypeClass.html#poly2")[Type-class overloaded functions:] second-order typeclass programming with backtracking（已收入本文集的《拓展类型类》） \
+#link("https://okmij.org/ftp/Haskell/TypeClass.html#poly2")[Type-class overloaded functions:] second-order typeclass programming with backtracking（已收入本文集的《把类型类用到极致》） \
 `Apply` 的一个更大的例子
 
-#link("https://okmij.org/ftp/Haskell/types.html#peano-arithm")[Class-parameterized classes, and the type-level logarithm]（已收入本文集的《拓展类型类》） \
+#link("https://okmij.org/ftp/Haskell/types.html#peano-arithm")[Class-parameterized classes, and the type-level logarithm]（已收入本文集的《把类型类用到极致》） \
 以类型类为参数对类型类作参数化的一个例证
 
 #link("https://okmij.org/ftp/Computation/fixed-point-combinators.html")[Many faces of the fixed-point combinator]（已收入本文集）

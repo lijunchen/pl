@@ -2,7 +2,7 @@
 
 = Haskell98 中真正的 shift/reset <oleg-genuine-shift-reset>
 
-#note[原文：#link("https://okmij.org/ftp/continuations/genuine-shift-reset.txt")[Genuine shift/reset in Haskell98]，2007 年 12 月 12 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[Delimited continuations with effect typing, full soundness, answer-type modification and polymorphism]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）。]
+#note[原文：#link("https://okmij.org/ftp/continuations/genuine-shift-reset.txt")[Genuine shift/reset in Haskell98]，2007 年 12 月 12 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/continuations/implementations.html#genuine-shift")[Delimited continuations with effect typing, full soundness, answer-type modification and polymorphism]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）。]
 
 本文宣布 Asai 和 Kameyama 的多态定界 continuation 的 Haskell98 实现。它有效应类型，有完全的可靠性（良类型的项不会引发任何运行时异常），支持回答类型修改和多态。借助参数化单子，这个实现就是把演算的规则直接翻译过来。看来，参数化单子已经证明，它们有资格享有语法糖。
 

@@ -17,7 +17,7 @@
   - 高阶有类型 DSL 的保持类型的嵌入
   - 反序列化与类型检查
 - 后续课程
-  - #link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[模块化的、可组合的、有类型的优化]（已收入本文集的《tagless-final 风格中模块化的、可组合的、有类型的优化》）
+  - #link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[模块化的、可组合的、有类型的优化]（已收入本文集的《tagless-final 风格的优化：模块化、可组合、有类型》）
   - #link("https://okmij.org/ftp/tagless-final/course2/index.html")[从代数与语义两方面看 tagless-final 优化]（已收入本文集）
 - #link("https://okmij.org/ftp/tagless-final/cookbook.html")[tagless-final 食谱：应用与例子]（已收入本文集的《tagless-final 风格：应用与例子》）
 
@@ -123,7 +123,7 @@ final–initial 同构，以及用它来实现对 tagless-final 项的任意模�
 #link("http://www.comlab.ox.ac.uk/ralf.hinze/SSGIP10/Slides.pdf") \
 Ralf Hinze 在他的春季学校课程的第 7 部分中，从范畴论的角度严格、一般而优雅地导出了这个‘initial–final’同构。在一阶的情形下，‘initial’与‘final’是同一个初始代数的左视图和右视图，而‘final’视图就是普通的 Böhm–Berarducci 编码。
 
-#link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[Modular, composable, typed optimizations]（已收入本文集的《tagless-final 风格中模块化的、可组合的、有类型的优化》） \
+#link("https://okmij.org/ftp/tagless-final/course/optimizations.html")[Modular, composable, typed optimizations]（已收入本文集的《tagless-final 风格的优化：模块化、可组合、有类型》） \
 #link("https://okmij.org/ftp/tagless-final/course2/index.html")[Tagless-final optimizations, algebraically and semantically]（已收入本文集的《从代数与语义两方面看 tagless-final 优化》） \
 支持对 tagless-final 项做任意变换的一般而系统的方法。
 

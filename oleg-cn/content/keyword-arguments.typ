@@ -150,4 +150,4 @@ print subtr (to=> 1)'
 
 这篇“Database as a (OO) language”最后不了了之。上面提到的多级默认值和配置的系统，已经在生产环境中实际使用：
 
-#link("https://okmij.org/ftp/Scheme/Request-Language.html")（已收入本文集的《请求气象产品的一门委托语言及其解释方案》）
+#link("https://okmij.org/ftp/Scheme/Request-Language.html")（已收入本文集的《请求气象产品的委托语言及其解释方案》）

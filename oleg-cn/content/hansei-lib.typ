@@ -109,7 +109,7 @@ HANSEI 语言浅嵌入 OCaml，因而就是一个普通的 OCaml 库。代码如
 #link("https://okmij.org/ftp/kakuritu/pMap.mli")[`pMap.mli`]（5K） \
 依赖项：PMap——多态映射，作者 Xavier Leroy、Nicolas Cannasse 和 Markus Mottl。原代码中添加了函数 `insert_with`
 
-依赖项：#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[Delimited continuations in OCaml]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+依赖项：#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[Delimited continuations in OCaml]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 
 #link("https://okmij.org/ftp/kakuritu/Makefile")[`Makefile`]（3K） \
 怎样编译这个库，怎样运行测试和例子

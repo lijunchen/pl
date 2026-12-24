@@ -19,7 +19,7 @@
 - `AND-LET*`：带局部绑定的 `AND`，一种有守卫的 `LET*` 特殊形式
 - 枚举器 `ANY?`
 - #link("https://okmij.org/ftp/Scheme/parsing.html")[输入解析]（已收入本文集的《理清输入流》）
-- #link("https://okmij.org/ftp/Scheme/binary-io.html#reading-FP")[读取 IEEE 二进制浮点数]（已收入本文集的《二进制 I/O 及其应用》）
+- #link("https://okmij.org/ftp/Scheme/binary-io.html#reading-FP")[读取 IEEE 二进制浮点数]（已收入本文集的《二进制输入输出及其应用》）
 - #link("https://okmij.org/ftp/Scheme/OS-interf.html")[文件、目录、网络及其他 OS/POSIX 接口]（已收入本文集）
 
 == 一套#emph[标准前奏]
@@ -124,7 +124,7 @@ SRFI-12: Exception Handling. By William Clinger, R. Kent Dybvig, Matthew Flatt, 
 #link("https://okmij.org/ftp/Scheme/tests/vsrfi-12.scm")[vsrfi-12.scm]（5K） \
 验证代码：SRFI-12 中的全部例子，外加更多
 
-#link("https://okmij.org/ftp/Scheme/srfi-12.txt")[Resurrect exception handling SRFI (SRFI-12)]（已收入本文集的《让异常处理的 SRFI-12 复活》）（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/srfi-12.txt")[Resurrect exception handling SRFI (SRFI-12)]（已收入本文集的《让异常处理提案 SRFI-12 复活》）（纯文本文件） \
 2001 年 11 月 18 日星期日 13:00:16 -0800 贴在新闻组 `comp.lang.scheme` 上的文章。文章给出了几个 SRFI-12 的用例，还展示了 SRFI-12 与这些 Scheme 系统结合到了什么程度。
 
 == `define-opt`：一种简明的 `define` 形式，允许可选参数

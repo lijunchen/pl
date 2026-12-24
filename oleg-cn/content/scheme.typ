@@ -58,7 +58,7 @@
 #link("https://okmij.org/ftp/Scheme/web.html#parsing.query-string")[`CGI:url-unquote`]（已收入本文集的《Scheme 中的 Web 与 CGI 程序设计》）：供 #emph[CGI 脚本]解析 `QUERY_STRING` 的实用工具 \
 #link("https://okmij.org/ftp/Scheme/xml.html#XML-parser")[解析 XML 文档的函数式框架]（已收入本文集的《XML 与 Scheme》）
 
-#strong[#link("https://okmij.org/ftp/Scheme/binary-io.html")[二进制解析]（已收入本文集的《二进制 I/O 及其应用》）]
+#strong[#link("https://okmij.org/ftp/Scheme/binary-io.html")[二进制解析]（已收入本文集的《二进制输入输出及其应用》）]
 
 - 经过优化的#emph[宽范围]比特读取器
 - 处理 TIFF 文件。一个 `tiff-prober`
@@ -106,13 +106,13 @@
 #link("https://okmij.org/ftp/continuations/index.html#impromptu-shift")[定界 continuation 操作符 `control`、`shift0`、`control0` 等]（已收入本文集的《Continuation 与定界控制》） \
 用 `shift`/`reset` 所作的最简单的实现。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#generic-control")[从 `control0` 经 `control` 到 `shift`]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
+#link("https://okmij.org/ftp/continuations/implementations.html#generic-control")[从 `control0` 经 `control` 到 `shift`]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》） \
 Friedman–Felleisen 的四个 `F` 操作符的一个通用的 R5RS 实现。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-scheme")[R5RS Scheme 中的多提示符定界控制]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》） \
+#link("https://okmij.org/ftp/continuations/implementations.html#delimcc-scheme")[R5RS Scheme 中的多提示符定界控制]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》） \
 把多提示符的 shift 特化，就得到了在 R5RS Scheme 中实现普通 shift/reset 的一个新办法。即便底层的 call/cc 复制整个栈，这个办法的内存效率也很高。
 
-#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+#link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 
 #link("https://okmij.org/ftp/Scheme/enumerators-callcc.html")[遍历汇集的一般方法]（已收入本文集） \
 最复杂的一种情形：只枚举汇集的一个子集，所做的动作还取决于先前遍历过的节点。我们还讨论 Python、Icon、Scheme 中的生成器，比较游标和惰性表。
@@ -148,7 +148,7 @@ Scheme 中的元程序设计，阶段数任意，支持跨阶段持久性。也�
 - #link("https://okmij.org/ftp/Scheme/util.html#env")[又一种#emph[环境]]（已收入本文集的《Scheme 实用函数》），类似于 Smalltalk 中的共享字典（pool dictionary）或 Forth 中的词表
 - #link("https://okmij.org/ftp/Scheme/OS-interf.html#enhanced-port-io")[`write-substring` 和 `port-copy`]（已收入本文集的《文件、目录、网络及其他 OS/POSIX 接口》），有极高效的快速路径代码
 
-#strong[#link("https://okmij.org/ftp/Scheme/Request-Language.html")[请求气象产品的一门委托语言及其解释方案]（已收入本文集）]
+#strong[#link("https://okmij.org/ftp/Scheme/Request-Language.html")[请求气象产品的委托语言及其解释方案]（已收入本文集）]
 
 一门小小的领域专用语言，由一个 Scheme 解释器解释。
 
@@ -157,7 +157,7 @@ Scheme 中的元程序设计，阶段数任意，支持跨阶段持久性。也�
 
 后文“有序树（项）上的非线性匹配与高效的（循环）合一”一节
 
-#link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html")[C++ 与 Scheme 中的 lambda 抽象之比较]（已收入本文集） \
+#link("https://okmij.org/ftp/c++-digest/Lambda-CPP-more.html")[C++ 与 Scheme 的 lambda 抽象比较]（已收入本文集） \
 C++ 中的 lambda 表达式、闭包和柯里化的例子。
 
 #link("https://okmij.org/ftp/Perl/Perl.html#Scheme-Perl")[Perl 中的 Scheme，或者说把 Perl 当作 Scheme]（已收入本文集的《Perl 杂篇》）

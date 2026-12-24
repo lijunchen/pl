@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 不用单子的效应：非确定性——回到元语言 <oleg-nondet-effect>
+= 不用单子的效应：让非确定性回到元语言 <oleg-nondet-effect>
 
 #note[原文：#link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[Effects Without Monads: Non-determinism Back to the Meta Language]，作者最后更新于 2019 年 7 月 1 日。]
 
@@ -62,7 +62,7 @@ Conference Record of the Fifth Annual ACM Symposium on Principles of Programming
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Haskell/set-monad.html#introduction")[The origins of non-determinism]（已收入本文集的《如何限制一个单子而不破坏它》）
+#link("https://okmij.org/ftp/Haskell/set-monad.html#introduction")[The origins of non-determinism]（已收入本文集的《怎样限制单子而不破坏它》）
 
 本文集所收的《产生效应》
 

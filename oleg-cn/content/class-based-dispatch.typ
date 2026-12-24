@@ -2,7 +2,7 @@
 
 = 按类型类作动态分派 <oleg-class-based-dispatch>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/class-based-dispatch.lhs")[Type-class-based dispatch]，2003 年 3 月 23 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#class-based-dispatch")[Dynamic dispatch on a class of a type]（已收入本文集的《拓展类型类》）。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/class-based-dispatch.lhs")[Type-class-based dispatch]，2003 年 3 月 23 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#class-based-dispatch")[Dynamic dispatch on a class of a type]（已收入本文集的《把类型类用到极致》）。]
 
 本文举例说明 Haskell 中的动态类型#emph[类]转换。我们希望根据类型所属的类来分派，而不是根据类型本身来分派。换句话说，我们想模拟 `IsInstanceOf`。这个问题最初是 Hal Daume III 于 2003 年 3 月 20 日在 Haskell 邮件列表的帖子“simulating dynamic dispatch”中提出的：
 

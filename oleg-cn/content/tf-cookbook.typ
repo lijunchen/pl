@@ -8,8 +8,8 @@
 
 - 简单得出人意料的分阶段实现
 - 从 lambda 到 SKI：换个角度看老翻译
-- #link("https://okmij.org/ftp/tagless-final/sharing/index.html")[表达共享]（已收入本文集的《在嵌入式 DSL 中实现显式共享与发现隐式共享》）
-- #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：非确定性]（已收入本文集的《不用单子的效应：非确定性——回到元语言》）——嵌入带效应的 DSL
+- #link("https://okmij.org/ftp/tagless-final/sharing/index.html")[表达共享]（已收入本文集的《嵌入式 DSL 中的共享：实现显式的，找出隐式的》）
+- #link("https://okmij.org/ftp/tagless-final/nondet-effect.html")[不用单子的效应：非确定性]（已收入本文集的《不用单子的效应：让非确定性回到元语言》）——嵌入带效应的 DSL
 - #link("https://okmij.org/ftp/meta-programming/tutorial/")[兼顾抽象与高性能：MetaOCaml 的做法]（已收入本文集）
 - #link("https://okmij.org/ftp/ML/index.html#DSLs")[以 tagless-final 风格嵌入 OCaml 的 DSL 索引]（已收入本文集的《ML 程序设计》）
 - #link("https://okmij.org/ftp/tagless-final/Compiler/index.html")[编译器：逐步构造，完全采用 tagless-final 风格]（已收入本文集的《逐步构造可扩展的编译器》）
@@ -18,7 +18,7 @@
 - #link("https://okmij.org/ftp/tagless-final/datatypes.html")[代数数据类型与模式匹配]（已收入本文集）
 - #link("https://okmij.org/ftp/tagless-final/datatypes.html#data-type")[度量严格性]（已收入本文集的《代数数据类型与模式匹配》），或者说 fold 的性能
 - 数学排版
-- 作为嵌入式 DSL 的#link("https://okmij.org/ftp/typed-formatting/index.html#DSL-FIn")[类型安全的格式化 IO（printf 与 scanf）]（已收入本文集的《类型安全的函数式格式化 IO》）：final 的视角
+- 作为嵌入式 DSL 的#link("https://okmij.org/ftp/typed-formatting/index.html#DSL-FIn")[类型安全的格式化 IO（printf 与 scanf）]（已收入本文集的《类型安全的函数式格式化输入输出》）：final 的视角
 - 代数效应与 handler 的 DSL
 - #link("https://okmij.org/ftp/meta-programming/implementations.html#meta-haskell")[Tagless-Staged：迈向 MetaHaskell 的一步]（已收入本文集的《分阶段程序设计的语言与系统：设计与实现》）
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#refined-classif")[用可变单元生成类型安全、作用域安全的代码]（已收入本文集的《细化的环境分类器：用可变单元生成类型安全、作用域安全的代码》）：一个分阶段演算的 tagless-final OCaml 嵌入，该演算的类型系统相当复杂，类似 MLF

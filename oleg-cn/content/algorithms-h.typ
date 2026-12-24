@@ -2,7 +2,7 @@
 
 = 用 Haskell 讲算法与数据结构 <oleg-algorithms-h>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[Algorithms and Data Structures, using Haskell]，作者最后更新于 2013 年 11 月 5 日。原页面前三节已分别收入本文集，这里只保留标题和指向这些文章的链接。第二部分见本文集所收的《用 Haskell 讲更多的算法与数据结构》。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/AlgorithmsH.html")[Algorithms and Data Structures, using Haskell]，作者最后更新于 2013 年 11 月 5 日。原页面前三节已分别收入本文集，这里只保留标题和指向这些文章的链接。第二部分见本文集所收的《再用 Haskell 讲算法与数据结构》。]
 
 用 Haskell 演示的通用算法与数据结构
 
@@ -19,7 +19,7 @@
 - 指令调度与命令式的函数式程序设计的相似之处
 - 受控的记忆化
 - 一份省字符的 Mastermind 游戏代码
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[*更多……*]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html")[*更多……*]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 
 == 可证明完美的随机洗牌及其纯函数式实现
 

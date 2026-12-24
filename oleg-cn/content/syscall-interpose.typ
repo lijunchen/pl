@@ -235,7 +235,7 @@ int open(const char *filename, const int mode, const int mask)
   演示怎样在 `fstream` 和 `fopen()` 中使用扩展文件名
 - #link("https://okmij.org/ftp/Scheme/tests/vext-io.scm")[一段 Scheme 代码]（`.scm`，6K） \
   展示并验证扩展文件名，以及单向、双向和类似 `"tcp://"`、`"ltcp://"` 的管道
-- #link("https://okmij.org/ftp/Scheme/extended_file_names.txt")[Way extended handling of files and "files"]（已收入本文集的《文件名里有什么：文件与“文件”的大大扩展》）（纯文本文件） \
+- #link("https://okmij.org/ftp/Scheme/extended_file_names.txt")[Way extended handling of files and "files"]（已收入本文集的《文件名里有什么：大大扩展对文件与“文件”的处理》）（纯文本文件） \
   1999 年 2 月 21 日（星期日）22:57:26 GMT 发表在 comp.lang.scheme 新闻组上的一篇文章
 - #link("https://okmij.org/ftp/Haskell/misc.html#sys_open")[Haskell 中的扩展文件名]（已收入本文集的《Haskell 程序设计杂篇》），附有与 `sort` 双向通信的例子（`sort` 代表那些并非专为交互使用而设计的程序）
 - #link("https://okmij.org/ftp/HTTP-VFS.html")[Extensible virtual/network file system over HTTP]（已收入本文集的《HTTP 虚拟文件系统》）

@@ -125,7 +125,7 @@ The Stanford Encyclopedia of Philosophy, Edward N. Zalta (ed.) \
 
 === 参考文献
 
-#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[Delimited continuations in OCaml]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+#link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[Delimited continuations in OCaml]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 
 == 把 C 当作概率程序设计语言
 

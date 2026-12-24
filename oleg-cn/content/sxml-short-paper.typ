@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= XML 与 Scheme：一个微型报告 <oleg-sxml-short-paper>
+= XML 与 Scheme：微型报告 <oleg-sxml-short-paper>
 
 #note[原文：#link("https://okmij.org/ftp/Scheme/SXML-short-paper.html")[XML and Scheme]，作者最后更新于 2001 年 3 月 4 日。]
 

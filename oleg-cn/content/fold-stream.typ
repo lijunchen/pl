@@ -6,7 +6,7 @@
 
 访问汇集（不论是文件、数据库还是生成函数）有两种基本方法。一种依靠 enumerator（又名 fold），另一种基于惰性列表（又名游标、流）。给定一个流，总能构造出相应的 enumerator。也许不太为人所知的是，给定一个左 fold enumerator，也总能构造出相应的流：可以机械地把 enumerator 里外翻转过来。有人论证过［\*］，enumerator 的方法更胜一筹，从管理数据库连接等稀缺资源的角度看，尤其如此。设计汇集的接口时，选择 enumerator 作为原语，看来是个好主意。如果真的需要流，总能得到它。
 
-［\*］ #link("https://okmij.org/ftp/papers/LL3-collections-enumerators.txt")（已收入本文集的《走向最佳的汇集 API》）
+［\*］ #link("https://okmij.org/ftp/papers/LL3-collections-enumerators.txt")（已收入本文集的《探寻最佳的汇集 API》）
 
 ［\*］中介绍的机械翻转过程有一点美中不足：它依赖 shift/reset（或者 call/cc 加可变单元，这是一回事）。在 Haskell 中怎样作这样的翻转呢？可以引入右 fold enumerator，它更便于作这类变换；也可以用 continuation 单子来模拟 shift/reset。本文演示第三种方法，即非递归的左 fold。在我看来，这样的左 fold 是汇集的最佳接口。的确，有了非递归的左 fold，就可以：
 

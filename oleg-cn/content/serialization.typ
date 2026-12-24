@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 并发的与可串行化的计算 <oleg-serialization>
+= 并发计算与可串行化计算 <oleg-serialization>
 
 #note[原文：#link("https://okmij.org/ftp/Computation/serialization.html")[Concurrent and serializable computations]，作者最后更新于 2000 年 4 月 7 日。]
 

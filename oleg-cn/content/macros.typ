@@ -630,7 +630,7 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在倒�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/map-set.txt")[给出更多例子和实现的 USENET 文章]（已收入本文集的《怎样映射 set!》）（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/map-set.txt")[给出更多例子和实现的 USENET 文章]（已收入本文集的《怎样 map 一个 set!》）（纯文本文件） \
 题为 How to map a set! \[Was: How to play with the first arg of set! ?\]，发表于 comp.lang.scheme 新闻组，2002 年 6 月 23 日（星期日）19:03:25。
 
 == 带关键字参数（带标号的参数）的宏
@@ -680,7 +680,7 @@ Scheme 的顶层的确规定得不够清楚，处处是陷阱。好在现在倒�
 
 === 参考文献
 
-#link("https://okmij.org/ftp/Scheme/keyword-arg-macro.txt")[给出更多例子和自足的实现的 USENET 文章]（已收入本文集的《带有标签参数的宏和过程》）（纯文本文件） \
+#link("https://okmij.org/ftp/Scheme/keyword-arg-macro.txt")[给出更多例子和自足的实现的 USENET 文章]（已收入本文集的《带标签参数的宏和过程》）（纯文本文件） \
 全部代码都符合 R5RS，在 Petite Chez Scheme 6.0a、scheme48 和 SCM 上测试过。 \
 题为 Macros and procedures with labeled arguments，发表于 comp.lang.scheme 新闻组，2004 年 5 月 2 日（星期日）16:14:04 -0700。
 

@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 怎样把 fold 拉链式地合并：一个 fold 变换器库 <oleg-zip-folds>
+= 怎样像拉链那样合并 fold：一个 fold 变换器库 <oleg-zip-folds>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/zip-folds.lhs")[How to zip folds: A library of fold transformers]，2005 年 10 月 11 日发布在 Haskell 邮件列表上，2008 年 6 月 16 日更新。索引页条目见 #link("https://okmij.org/ftp/Streams.html#zip-folds")[How to zip folds: A library of fold transformers (streams)]（已收入本文集的《流与增量处理》）。]
 

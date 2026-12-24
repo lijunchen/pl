@@ -2,7 +2,7 @@
 
 = 只有一个类型类的 Haskell <oleg-haskell1>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/Haskell1/Haskell1.txt")[Haskell with only one typeclass]，2007 年 2 月 28 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#Haskell1")[Haskell with only one typeclass]（已收入本文集的《拓展类型类》）。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/Haskell1/Haskell1.txt")[Haskell with only one typeclass]，2007 年 2 月 28 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#Haskell1")[Haskell with only one typeclass]（已收入本文集的《把类型类用到极致》）。]
 
 人们认为，定义新的类型类是 Haskell 编程的重要部分，是引入重载函数的正规途径。本文说明，即使不能定义类型类，表达力也分毫无损。即使 Haskell 只有一个预定义的、只含一个方法的类型类，我们照样可以做通常的 Haskell 编程：有标准的和用户定义的重载数值函数，有单子，有单子变换器，等等。只有一个类型类的 Haskell，能表达 Haskell98 类型类编程的所有惯用法，包括构造子类；还能表达多参数类型类和某些函数依赖。如果再允许把 `TypeCast` 作为预定义约束，其余的函数依赖也都能表达。本文不仅阐明了类型类在 Haskell 中的角色是方法包，还提出了一种重载解析的模型，比 Hall 等人的模型更简单。或许 Haskell' 委员会会对它感兴趣。
 
@@ -16,7 +16,7 @@
 
 本文所述的完整代码见
 
-#link("https://okmij.org/ftp/Haskell/TypeClass.html#Haskell1")（已收入本文集的《拓展类型类》）
+#link("https://okmij.org/ftp/Haskell/TypeClass.html#Haskell1")（已收入本文集的《把类型类用到极致》）
 
 首先亮出我们唯一的类型类：
 

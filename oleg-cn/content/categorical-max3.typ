@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 积与 max3：Haskell 中的范畴论乘积 <oleg-categorical-max3>
+= 积与 max3：Haskell 中范畴意义上的积 <oleg-categorical-max3>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/categorical-max3.txt")[Re: On products and max3]，2001 年 4 月 11 日发布在新闻组 comp.lang.functional 上。索引页条目见 #link("https://okmij.org/ftp/Haskell/polyvariadic.html#categorical-max3")[Categorical products in Haskell]（已收入本文集的《多变元函数与关键字参数：对上下文的类型做模式匹配》）。]
 

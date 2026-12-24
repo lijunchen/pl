@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 对（已编译）函数作有类型的符号微分 <oleg-symbolic-diff-th>
+= （已编译）函数的符号微分：Jones 最优且有类型 <oleg-symbolic-diff-th>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/differentiation/Diff.txt")[Jones-optimal, typed, symbolic differentiation of (compiled) functions]，2006 年 12 月 3 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/meta-programming/#diff-th")[Symbolic differentiation and optimization of compiled numeric functions]（已收入本文集的《分阶段、程序生成与元程序设计》）。]
 

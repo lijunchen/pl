@@ -10,7 +10,7 @@
   - 用迭代函数系统、有限自动机和零树做压缩
   - 1995 年数据压缩会议札记
   - 1996 年数据压缩会议札记
-- 在海军 SPAWAR 中心站产品显示环境中分发压缩的卫星图像
+- 海军 SPAWAR 中心站产品显示环境中的压缩卫星图像分发
 
 == 静止图像与活动图像的多分辨率压缩／分形压缩
 
@@ -92,12 +92,12 @@ Culik 博士的网站上有 WFA（加权有限自动机）压缩的例子和他�
 
 #link("https://okmij.org/ftp/image/compression/DCC96Impressions.pdf")[`DCC96Impressions.pdf`]（83K）
 
-== 在海军 SPAWAR 中心站产品显示环境中分发压缩的卫星图像
+== 海军 SPAWAR 中心站产品显示环境中的压缩卫星图像分发
 
 这个报告是一个案例研究，讲的是怎样把压缩技术集成到一个实际使用的战术气象信息分发系统的卫星图像通信部件里。论文叙述了项目的来历和需求，讨论了信息流、请求／应答协议、错误处理，尤其是系统集成的问题。我们陈述了对卫星图像做#emph[非均匀]压缩的理由，并演示了它的实现。我们特别注意的是，把系统转向标准的、非专有的协议（smtp 和 http）有些什么难处。
 
 === 参考文献
 
-#link("https://okmij.org/ftp/SIMDC95/Paper_Summary.html")[论文]（已收入本文集的《在海军 SPAWAR 中心站产品显示环境中分发压缩的卫星图像》），发表于 NASA Science Information Management and Data Compression Workshop SIMDCW'95 会议录，James C. Tilton 编，第 123--130 页。（NASA Conference publication 3315）
+#link("https://okmij.org/ftp/SIMDC95/Paper_Summary.html")[论文]（已收入本文集的《海军 SPAWAR 中心站产品显示环境中的压缩卫星图像分发》），发表于 NASA Science Information Management and Data Compression Workshop SIMDCW'95 会议录，James C. Tilton 编，第 123--130 页。（NASA Conference publication 3315）
 
 在 NASA 研讨会上作的#link("https://okmij.org/ftp/SIMDC95/")[报告]，是一组网页。我当真是在浏览器（Netscape）里讲这篇论文的。那是 1995 年，Web 还是个新鲜事物。

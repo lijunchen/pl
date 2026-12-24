@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Computation/typeclass.html")[Implementing, and Understanding Type Classes]，初版于 2007 年 3 月 8 日发表在 Caml 邮件列表上，作者最后更新于 2021 年 5 月 3 日。]
 
-#note[相关文章：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]，把（类型类）重载解析看作逻辑程序设计（已收入本文集）；#link("https://okmij.org/ftp/Haskell/TypeClass.html")[Stretching Type Classes]（已收入本文集的《拓展类型类》），Haskell 类型类的非常规应用以及关于类型类的讨论。]
+#note[相关文章：#link("https://okmij.org/ftp/ML/canonical.html")[Canonical structures]，把（类型类）重载解析看作逻辑程序设计（已收入本文集）；#link("https://okmij.org/ftp/Haskell/TypeClass.html")[Stretching Type Classes]（已收入本文集的《把类型类用到极致》），Haskell 类型类的非常规应用以及关于类型类的讨论。]
 
 == 引言
 

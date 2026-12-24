@@ -2,7 +2,7 @@
 
 = USENIX 2006 笔记 <oleg-usenix06>
 
-#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX06-impressions.txt")[Notes on USENIX 2006]。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix06")[Software development at Pixar, relevance of academia to industry, and other summaries from USENIX 2006]（已收入本文集的《我对会议、报告和论文的评论、印象与综述》）。]
+#note[原文：#link("https://okmij.org/ftp/Computation/Impressions/USENIX06-impressions.txt")[Notes on USENIX 2006]。原文为提纲形式。索引页条目见 #link("https://okmij.org/ftp/Computation/Impressions/#Usenix06")[Software development at Pixar, relevance of academia to industry, and other summaries from USENIX 2006]（已收入本文集的《会议、报告与论文：评论、印象与综述》）。]
 
 == 概况
 

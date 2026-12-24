@@ -698,5 +698,5 @@ Name, size 16     (32, 32)                (100, 100)
 #link("https://okmij.org/ftp/tagless-final/lists.ml")[`lists.ml`]（19K） \
 本文附带的完整代码，带更多例子
 
-#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[Left fold vs. right fold: theory vs. practice]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》） \
+#link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#foldl")[Left fold vs. right fold: theory vs. practice]（已收入本文集的《再用 Haskell 讲算法与数据结构》） \
 一篇分析左 fold 和右 fold 的旧文

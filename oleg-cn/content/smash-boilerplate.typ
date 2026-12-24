@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 粉碎样板代码，不用类，也不用 Typeable <oleg-smash-boilerplate>
+= 不用类和 Typeable，照样粉碎样板代码 <oleg-smash-boilerplate>
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/smash-first.txt")[Smash your boiler-plate without class and Typeable]，2006 年 8 月 10 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/generics.html#Smash")[Smash along your boilerplate]（已收入本文集的《Haskell 中的数据泛型与数据可扩展程序设计》）。]
 

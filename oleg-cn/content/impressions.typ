@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= 我对会议、报告和论文的评论、印象与综述 <oleg-impressions>
+= 会议、报告与论文：评论、印象与综述 <oleg-impressions>
 
 #note[原文：#link("https://okmij.org/ftp/Computation/Impressions/")[My Comments, Impressions, Summaries of conferences, talks, and papers]（页面标题 Summaries and Reviews），作者最后更新于 2026 年 8 月 6 日。]
 

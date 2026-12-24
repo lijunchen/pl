@@ -34,7 +34,7 @@
 
 === 参考文献
 
-#link("https://okmij.org/ftp/tagless-final/course/optimizations.html#circuit-tut")[Modular, composable, typed optimizations in the tagless-final style]（已收入本文集的《tagless-final 风格中模块化的、可组合的、有类型的优化》） \
+#link("https://okmij.org/ftp/tagless-final/course/optimizations.html#circuit-tut")[Modular, composable, typed optimizations in the tagless-final style]（已收入本文集的《tagless-final 风格的优化：模块化、可组合、有类型》） \
 关于 tagless-final 优化的早先课程（CUFP 2015，2016 年元程序设计暑期学校） \
 本课程是它的一个变体，而不是重复。虽然用的是同一个组合电路 DSL，但现在进度更快，展开得也更多。最主要的是，本课程阐述的是语义的而非语法的方法，着眼于指称而非项重写。
 

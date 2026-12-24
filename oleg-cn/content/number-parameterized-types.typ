@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://okmij.org/ftp/Haskell/number-parameterized-types.html")[Number-parameterized types]，作者最后更新于 2015 年 8 月 9 日。]
 
-#note[相关文章：本文集所收的《类型算术》。原页面的目录还链接了 #link("https://okmij.org/ftp/Haskell/TypeClass.html#peano-arithm")[Complete arithmetic on unary type-level numerals]（已收入本文集的《拓展类型类》）：一进制类型层面数码上的完整算术，包括对数、n 次方根和阶乘的逆。]
+#note[相关文章：本文集所收的《类型算术》。原页面的目录还链接了 #link("https://okmij.org/ftp/Haskell/TypeClass.html#peano-arithm")[Complete arithmetic on unary type-level numerals]（已收入本文集的《把类型类用到极致》）：一进制类型层面数码上的完整算术，包括对数、n 次方根和阶乘的逆。]
 
 == 类型中的十进制数
 

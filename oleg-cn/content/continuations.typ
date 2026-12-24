@@ -7,7 +7,7 @@
 原页面的目录列出了以下各项：
 
 - 用 shift 和 reset 编程入门
-- #link("https://okmij.org/ftp/continuations/implementations.html")[#strong[OCaml、Haskell 和 Scheme 中定界控制的实现]]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- #link("https://okmij.org/ftp/continuations/implementations.html")[#strong[定界控制在 OCaml、Haskell 和 Scheme 中的实现]]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 - 定界 continuation 的一个子结构类型系统
 - #link("https://okmij.org/ftp/Streams.html")[流与 Iteratee]（已收入本文集的《流与增量处理》）
 - 怎样去掉动态提示符：静态与动态定界 continuation 操作符的表达力相同
@@ -19,7 +19,7 @@
 - #link("https://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding")[动态绑定与定界控制效应]（已收入本文集的《动态绑定、绑定求值上下文与（定界）控制效应》）
 - 轻轻松松修改回答类型：有类型的定界控制操作符的提示符传递风格翻译
 - #link("https://okmij.org/ftp/continuations/undelimited.html#iter-recur")[由迭代得到递归]（已收入本文集的《不定界 continuation 是余值而不是函数》）：一道程序推导练习
-- #link("https://okmij.org/ftp/continuations/map-story.html")[一个时间旅行的故事]（已收入本文集）
+- #link("https://okmij.org/ftp/continuations/map-story.html")[时间旅行的故事]（已收入本文集）
 - #link("https://okmij.org/ftp/Computation/monads.html#LogicT")[LogicT：公平而表达力强的回溯单子变换器]（已收入本文集的《Haskell 等语言中的单子》）
 - #link("https://okmij.org/ftp/Computation/monads.html#lazy-sharing-nondet")[纯函数式的惰性非确定性程序设计]（已收入本文集的《Haskell 等语言中的单子》）
 - #link("https://okmij.org/ftp/ML/myawk/index.html")[shell 管道的本质]（已收入本文集的《在 OCaml 中写类似 shell、AWK、Perl 的脚本》），或者说，CPS 也可以用起来很方便
@@ -28,7 +28,7 @@
 - 带嵌套事务的 CGI 程序设计所用的可持久化的定界 continuation
 - #link("https://okmij.org/ftp/Streams.html#zip-folds")[怎样 zip 两个 fold]（已收入本文集的《流与增量处理》）：一个完整的列表库，列表表示为两个 continuation
 - 带定界控制（提示符有类型）的简单类型 lambda 演算不是强正规化的
-- #link("https://okmij.org/ftp/continuations/implementations.html#denot")[多提示符定界控制的可执行的直接指称语义]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- #link("https://okmij.org/ftp/continuations/implementations.html#denot")[多提示符定界控制的可执行的直接指称语义]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 - 借助定界 continuation 得到一般递归类型
 - #link("https://okmij.org/ftp/ML/ML.html#amb")[OCaml 中的非确定性选择（amb）]（已收入本文集的《ML 程序设计》）
 - 从有类型的 prompt/control 得到不动点组合子
@@ -38,7 +38,7 @@
 - #link("https://okmij.org/ftp/meta-programming/index.html#let-insert")[插入 let，无须痛苦、害怕或内疚]（已收入本文集的《分阶段、程序生成与元程序设计》）
 - #link("https://okmij.org/ftp/meta-programming/calculi.html#circle-shift")[带定界控制的分阶段]（已收入本文集的《可靠的代码生成：定义、模型、挑战》）
 - #link("https://okmij.org/ftp/meta-future/")[有类型的分阶段 future]（已收入本文集的《把半隐式的成批远程代码执行看作分阶段》）：把半隐式的成批远程代码执行看作分阶段
-- #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）
+- #link("https://okmij.org/ftp/continuations/implementations.html#dynamic-wind")[定界 continuation 也能做 dynamic-wind]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）
 - #link("https://okmij.org/ftp/Haskell/polyvariadic.html")[多变元函数与关键字参数：对上下文的类型作模式匹配]（已收入本文集）
 - #link("https://okmij.org/ftp/ML/ML.html#poly-exn")[把提示符看作局部异常]（已收入本文集的《ML 程序设计》）
 - ML 中的#link("https://okmij.org/ftp/ML/ML.html#resumable-exn")[可恢复异常]（已收入本文集的《ML 程序设计》）
@@ -48,9 +48,9 @@
 - 按名调用的有类型 shift/reset 演算
 - #link("https://okmij.org/ftp/gengo/index.html#hier")[Continuation 层级与量词辖域]（已收入本文集的《自然语言语义学》）：灵活的 continuation 层级
 - #link("https://okmij.org/ftp/continuations/undelimited.html#fix-callcc")[自应用是 call/cc 的不动点]（已收入本文集的《不定界 continuation 是余值而不是函数》）
-- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《用 Haskell 讲更多的算法与数据结构》）
+- #link("https://okmij.org/ftp/Haskell/AlgorithmsH1.html#total-sp")[全的流处理器及其在所有无穷流上的应用]（已收入本文集的《再用 Haskell 讲算法与数据结构》）
 - #link("https://okmij.org/ftp/meta-programming/Generative.html#bti")[为什么用 CPS 写的程序特化得更好]（已收入本文集的《分阶段、程序生成与元程序设计》）
-- #link("https://okmij.org/ftp/continuations/stack-env.html")[以栈作变量绑定环境]（已收入本文集的《以栈作变量绑定环境：借动态绑定实现词法绑定，严格的与惰性的》）
+- #link("https://okmij.org/ftp/continuations/stack-env.html")[以栈作变量绑定环境]（已收入本文集的《以栈作变量绑定环境：借动态绑定实现严格与惰性的词法绑定》）
 - #link("https://okmij.org/ftp/gengo/")[自然语言语义中的定界 continuation]（已收入本文集的《自然语言语义学》）
 
 == 用 shift 和 reset 编程入门
@@ -237,7 +237,7 @@ PDF 本身就有叠层，或者说转场，不过除 Acrobat 之外，似乎很�
 === 参考文献
 
 #link("https://okmij.org/ftp/continuations/slide_effect.ml")[`slide_effect.ml`]（13K） \
-本文的 OCaml 代码，附测试和求值跟踪。其中一部分需要 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《OCaml、Haskell 和 Scheme 中定界控制的实现》）。
+本文的 OCaml 代码，附测试和求值跟踪。其中一部分需要 #link("https://okmij.org/ftp/continuations/implementations.html#caml-shift")[delimcc 库]（已收入本文集的《定界控制在 OCaml、Haskell 和 Scheme 中的实现》）。
 
 #link("https://okmij.org/ftp/kakuritu/Hansei.html")[Hansei]（已收入本文集的《嵌入式概率领域专用语言 HANSEI：离散分布、重要性采样、嵌套推断》）：OCaml 中的嵌入式概率程序设计 \
 这门嵌入式概率程序设计语言的关键就在于用了（可多次调用的）定界控制。

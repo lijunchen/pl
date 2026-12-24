@@ -1,6 +1,6 @@
 #import "../common.typ": *
 
-= Konrad Zuse 理应得到更多的赞誉 <oleg-zuse>
+= Konrad Zuse 理应得到更多赞誉 <oleg-zuse>
 
 #note[原文：#link("https://okmij.org/ftp/Computation/Zuse-accolades.txt")[Konrad Zuse deserves even more credit]，2000 年 8 月 28 日写给 Dr. Dobb's Journal 编辑的信。索引页条目见 #link("https://okmij.org/ftp/Computation/#Zuse-predicated")[Konrad Zuse as the inventor of predicated execution]（已收入本文集的《程序设计与计算》）。]
 

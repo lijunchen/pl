@@ -2,7 +2,7 @@
 
 = 以类为参数的类，以及类型层面的对数 <oleg-peano-arithm>
 
-#note[原文：#link("https://okmij.org/ftp/Haskell/PeanoArithm.lhs")[Class-parameterized classes, and the type-level logarithm]，2006 年 2 月 2 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#peano-arithm")[Class-parameterized classes, and the type-level logarithm]（已收入本文集的《拓展类型类》）。]
+#note[原文：#link("https://okmij.org/ftp/Haskell/PeanoArithm.lhs")[Class-parameterized classes, and the type-level logarithm]，2006 年 2 月 2 日发布在 Haskell 邮件列表上。索引页条目见 #link("https://okmij.org/ftp/Haskell/TypeClass.html#peano-arithm")[Class-parameterized classes, and the type-level logarithm]（已收入本文集的《把类型类用到极致》）。]
 
 类型层面的 Peano 数码上，可以定义三元的加法、乘法和乘方关系，它们可逆而且终止，#emph[任何]两个运算数都决定第三个。我们还给出可逆的阶乘关系。这样就有了 Peano 数码上的全部常见算术运算，包括以 n 为底的离散对数、n 次方根和阶乘的逆。求逆的方法可以用于（类型层面的）数码的任何表示，不论是二进制还是十进制。
 
