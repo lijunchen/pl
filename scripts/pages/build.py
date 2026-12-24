@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL, ATAPL, MPRI, MPRI exams, CwC, Oleg, EaC and SSA readers with Typst and Python. Run from the repository root."""
+"""Build the Chinese TAPL, ATAPL, MPRI, MPRI exams, CwC, Oleg, EaC, SSA and matklad readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import hashlib
@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 
+import matklad_site
 import oleg_targets
 
 SOURCE = Path("tapl-cn")
@@ -735,6 +736,8 @@ def main():
         build_eac(Path(temp), site / "eac-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_ssa(Path(temp), site / "ssa-cn")
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        matklad_site.build(Path(temp), site / "matklad-cn", compile_chapter)
     css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]
     catalog = (TEMPLATE / "index.html").read_text()
     (site / "index.html").write_text(catalog.replace('href="tapl-cn/reader.css"', f'href="tapl-cn/reader.css?v={css}"'))

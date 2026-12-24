@@ -1,0 +1,25 @@
+/* 原站的 main.css 不改动；这里只补上中文字体和译稿特有的元素。 */
+html { font-family: "EB Garamond", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif; }
+h1, h2, h3, .meta, aside.block > .title {
+    font-family: "Open Sans", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+code, kbd {
+    font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", monospace;
+}
+/* 汉字不用斜体：强调与术语中的汉字改用黑体。 */
+.heiti {
+    font-family: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-style: normal;
+}
+.hl-comment .han, figcaption.title { font-style: normal; }
+h1, h2, h3 { line-height: 1.25; }
+.meta { font-weight: 300; }
+/* Typst 不给列表项和提示框中单独的一段加 <p>，补上原站段落的对齐方式。 */
+aside.admn > div, blockquote, li, dd { text-align: justify; }
+aside.admn > div > *, blockquote > * { margin-bottom: var(--line-height); }
+aside.admn > div > :last-child, blockquote > :last-child { margin-bottom: 0; }
+dd { margin-bottom: 0.5rem; }
+section[role="doc-endnotes"] { margin-top: 2rem; font-size: 0.9em; }
+.glossary table { width: 100%; max-width: none; table-layout: fixed; border: none; }
+.glossary td { border: none; border-bottom: 1px solid #dedede; padding: 0.3em 0.625em; overflow-wrap: anywhere; }
+.glossary td:nth-child(3) { width: 9em; font-size: 0.8em; }
