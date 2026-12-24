@@ -4,9 +4,9 @@
 
 #note[原文：#link("https://matklad.github.io/2020/12/28/csdi.html")[Call Site Dependency Injection]，2020 年 12 月 28 日发布。]
 
-本文介绍调用处依赖注入模式。它是一个相当低层的品种，与企业级的依赖注入没有多大关系。这个模式有几分 Rust 特色。
+本文介绍调用处依赖注入模式。它相当底层，与企业级的依赖注入没有多大关系。这个模式有几分 Rust 特色。
 
-通常，在实现一个需要用户提供某种功能的类型时，首先想到的是在构造函数中提供它：
+实现一个类型时，如果需要用户提供某种功能，通常首先想到的是通过构造函数传进来：
 
 ```rust
 struct Engine {
@@ -35,7 +35,7 @@ impl Engine {
 }
 ```
 
-在 Rust 中，后者（调用处注入）有时能更好地与生命周期配合。来看例子！
+在 Rust 中，后者（调用处注入）有时与生命周期配合得更好。来看例子！
 
 == 惰性字段
 
@@ -86,7 +86,7 @@ impl Widget {
 
 == 间接散列表
 
-下一个例子是把自定义的散列函数接入散列表。在 Rust 的标准库中，这只能在类型层面做到，即为类型实现 `Hash` trait。更一般的设计，是在运行时用散列函数把散列表参数化。C++ 就是这样做的。但在 Rust 中，这样还不够一般。
+下一个例子是把自定义的散列函数接入散列表。在 Rust 的标准库中，这只能在类型层面做到，即为类型实现 `Hash` trait。更通用的设计，是把散列函数作为运行时的参数传给散列表。C++ 就是这样做的。但在 Rust 中，这样还不够通用。
 
 考虑一个字符串驻留器，它把字符串存放在向量中，并额外维护一个基于散列的索引：
 
@@ -106,7 +106,7 @@ impl Interner {
 
 用闭包来构造 `set` 行不通，原因与 `Lazy` 行不通相同：这会产生自引用的结构。在 C++ 中有变通办法：可以把 `vec` 装箱，让 `Interner` 与闭包共享一个稳定的指针。在 Rust 中，这会产生别名，使人无法使用 `&mut Vec`。
 
-奇怪的是，用有序的 vec 代替散列，在 std 的 API 中就行得通：
+奇怪的是，如果不用散列，而用有序的 vec，std 的 API 就能胜任：
 
 ```rust
 struct Interner {
@@ -140,9 +140,9 @@ hashbrown crate 通过 #link("https://docs.rs/hashbrown/0.9.1/hashbrown/hash_map
 
 == 每个容器的分配器
 
-第三个例子来自 Zig 程序设计语言。与 Rust 不同，Zig 没有钦定的全局分配器。Zig 中的容器有两种风格。“Managed”风格把分配器作为构造函数的参数，并把它存为字段（#link("https://github.com/ziglang/zig/blob/1590ed9d6aea95e5a21e3455e8edba4cdb374f2c/lib/std/array_list.zig#L36-L43")[源代码]）。“Unmanaged”风格则给每个方法加上 `allocator` 参数（#link("https://github.com/ziglang/zig/blob/1590ed9d6aea95e5a21e3455e8edba4cdb374f2c/lib/std/array_list.zig#L436-L440")[源代码]）。
+第三个例子来自 Zig 程序设计语言。与 Rust 不同，Zig 没有官方指定的全局分配器。Zig 中的容器有两种风格。“Managed”风格把分配器作为构造函数的参数，并把它存为字段（#link("https://github.com/ziglang/zig/blob/1590ed9d6aea95e5a21e3455e8edba4cdb374f2c/lib/std/array_list.zig#L36-L43")[源代码]）。“Unmanaged”风格则给每个方法加上 `allocator` 参数（#link("https://github.com/ziglang/zig/blob/1590ed9d6aea95e5a21e3455e8edba4cdb374f2c/lib/std/array_list.zig#L436-L440")[源代码]）。
 
-第二种做法更节俭：可以用一个分配器引用来管理许多容器。
+第二种做法更节俭：许多容器可以共用一个分配器引用。
 
 == 胖指针
 
@@ -172,7 +172,7 @@ impl<implicit a: &mut Allocator, T> Drop for Vec<T>
 
 #divider
 
-最后，我想分享一个例子，其中调用处依赖注入的思路帮助我发现了更好的应用层架构。
+最后，我想分享一个例子：调用处依赖注入的思路，帮助我找到了更好的应用层架构。
 
 rust-analyzer 的许多行为都是可以配置的。内嵌提示有开关，补全可以调整，还有一些功能会因编辑器而异。最初的实现是把一个全局的 `Config` 结构体与其余的分析状态存放在一起。然后，各个子系统读取这个 `Config` 中的一部分。为了避免通过这个共享的结构体把互不相干的功能耦合在一起，配置的键是动态的：
 

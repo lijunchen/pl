@@ -44,7 +44,7 @@ Alex Kladov（网名 matklad）是 IntelliJ Rust 和 rust-analyzer 的最初作�
 - #link(<matklad-stopping-a-rust-worker>)[《停止 Rust 工作线程》]：在 Rust 中取消一件事，最干净的办法就是 drop 它：丢弃 Sender 即可让工作线程停下；
 - #link(<matklad-encapsulating-lifetime-of-the-field>)[《封装字段的生命周期》]：结构体字段的生命周期会泄漏到外层类型的接口上；用 trait 对象可以勉强把它藏起来；
 - #link(<matklad-typed-key-pattern>)[《有类型的键》]：把类型附着在字符串键上，从弱类型的映射中类型安全地取值；
-- #link(<matklad-newtype-index-pattern>)[《newtype 索引模式》]：用 newtype 包装整数索引来管理有环的数据结构，并借此讲解 Rust 的相干性规则；
+- #link(<matklad-newtype-index-pattern>)[《newtype 下标模式》]：用 newtype 包装整数下标来管理有环的数据结构，并借此讲解 Rust 的相干性规则；
 - #link(<matklad-rust-course-retrospective>)[《Rust 课程回顾》]：一门 Rust 课程的教学总结：模块系统最难教，Send 与 Sync 没讲清楚；
 - #link(<matklad-unsafe-as-a-type-system>)[《把 unsafe 看作人工辅助的类型系统》]：逐块检查 unsafe 与逐个表达式检查类型相似，都由局部检查得到全局保证，只不过前者由人来作；
 - #link(<matklad-why-rust-is-loved>)[《为什么 Rust 是最受喜爱的程序设计语言？》]：不谈大道理，只列举 Rust 在命名、语法、枚举、crate 与标准库等小细节上的讨喜之处；
@@ -148,7 +148,7 @@ Alex Kladov（网名 matklad）是 IntelliJ Rust 和 rust-analyzer 的最初作�
 
 == 语言与理论
 
-- #link(<matklad-another-generic-dilemma>)[《又一个泛型的两难困境》]：任何语言迟早都会有参数多态，而参数多态又会打开复杂性的闸门；没有约束量化的多态语言是否实用？；
+- #link(<matklad-another-generic-dilemma>)[《又一个泛型的两难困境》]：任何语言迟早都会有参数多态，而参数多态又会打开复杂性的闸门；没有有界量化的多态语言是否实用；
 - #link(<matklad-why-sat-is-hard>)[《为什么 SAT 很难》]：SAT 为什么是 NP 完全的：它的公式足以编码图灵机的 N 步，因而能替代任何暴力搜索的循环体；
 - #link(<matklad-primitive-recursive-functions>)[《写给在职程序员的原始递归函数》]：从有限状态机、图灵机讲到原始递归函数：非图灵完全并不保证很快终止，配置语言真正需要的是别的性质；
 - #link(<matklad-memory-safety-is>)[《内存安全是……》]：内存安全是实现的性质，而不是语言或机器的性质；由此批评几种流行定义，并借反向模拟给出一个定义；

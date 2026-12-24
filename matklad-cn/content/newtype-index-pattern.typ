@@ -1,10 +1,10 @@
 #import "../common.typ": *
 
-= newtype 索引模式 <matklad-newtype-index-pattern>
+= newtype 下标模式 <matklad-newtype-index-pattern>
 
 #note[原文：#link("https://matklad.github.io/2018/06/04/newtype-index-pattern.html")[Newtype Index Pattern]，2018 年 6 月 4 日发布。]
 
-与#link("https://matklad.github.io/2018/05/24/typed-key-pattern.html")[前一篇文章]类似，我们要再一次给没有类型也照样能用的 Rust 代码加上类型。这一次，要改进的是一个随处可见的模式：用索引来管理有环的数据结构。
+与#link("https://matklad.github.io/2018/05/24/typed-key-pattern.html")[前一篇文章]类似，我们要再一次给没有类型也照样能用的 Rust 代码加上类型。这一次，要改进的是一个随处可见的模式：用下标来管理有环的数据结构。
 
 == 问题
 
@@ -16,11 +16,11 @@ Rust 往往会把隐蔽的问题以编译期错误的形式暴露出来，所以
 
 - 引用计数，见 #link("https://github.com/nrc/r4cppp/blob/master/graphs/README.md#rcrefcellnode")[nrc] 的讲解；
 - arena 加真正的循环引用，见 #link("https://exyr.org/2018/rust-arenas-vs-dropck/")[simonsapin] 的讲解（这一种真的很巧妙！）；
-- arena 加整数索引，见 #link("http://smallcultfollowing.com/babysteps/blog/2015/04/06/modeling-graphs-in-rust-using-vector-indices/")[nikomatsakis] 的讲解。
+- arena 加整数下标，见 #link("http://smallcultfollowing.com/babysteps/blog/2015/04/06/modeling-graphs-in-rust-using-vector-indices/")[nikomatsakis] 的讲解。
 
 （看来，把 Haskell 的单子教程用 Rust 重写一遍，得到的就是讲图的博客文章。）
 
-我个人最喜欢索引的做法。不过，它在可读性上带来了一个有意思的难题。用引用时，`foo` 的类型是 `&Foo`，一看就知道这个 `foo` 是什么、能拿它做什么。而用索引时，只有 `foo: usize`，看不出能想办法由它得到一个 `Foo`。更糟的是，如果有两类对象（如 `Foo` 和 `Bar`）都用索引，最后就可能出现 `thing: usize`。用 `usize` 写代码其实相当顺利（我好像从来没有用错过索引类型），但日后阅读就比较费劲，因为 `usize` 对“能做什么”的提示要少得多。
+我个人最喜欢下标的做法。不过，它在可读性上带来了一个有意思的难题。用引用时，`foo` 的类型是 `&Foo`，一看就知道这个 `foo` 是什么、能拿它做什么。而用下标时，只有 `foo: usize`，看不出能想办法由它得到一个 `Foo`。更糟的是，如果有两类对象（如 `Foo` 和 `Bar`）都用下标，最后就可能出现 `thing: usize`。用 `usize` 写代码其实相当顺利（我好像从来没有用错过下标类型），但日后阅读就比较费劲，因为 `usize` 对“能做什么”的提示要少得多。
 
 == newtype 技巧
 
@@ -43,7 +43,7 @@ impl Arena {
 }
 ```
 
-在这里，“应当用 `FooIdx` 来索引 `Vec<Foo>`”仍然只是约定。Rust 很棒的一点是，我们可以把这个约定变成在类型检查时验证的性质。只要加上适当的 impl，就应该能直接用 `FooIdx` 索引 `Vec<Foo>`：
+在这里，“应当用 `FooIdx` 作 `Vec<Foo>` 的下标”仍然只是约定。Rust 很棒的一点是，我们可以把这个约定变成在类型检查时验证的性质。只要加上适当的 impl，就应该能直接用 `FooIdx` 作 `Vec<Foo>` 的下标：
 
 ```rust
 #[test]
@@ -93,7 +93,7 @@ impl ops::Index<FooIdx> for Arena { ... }
 impl ops::Index<BarIdx> for Arena { ... }
 ```
 
-为 newtype 索引定义算术运算和转换也很有用。我写了一个 #link("https://crates.io/crates/typed_index_derive")[`typed_index_derive`] crate，用过程宏自动生成这些样板代码，最终结果如下：
+为 newtype 下标定义算术运算和转换也很有用。我写了一个 #link("https://crates.io/crates/typed_index_derive")[`typed_index_derive`] crate，用过程宏自动生成这些样板代码，最终结果如下：
 
 ```rust
 #[macro_use]
@@ -107,7 +107,7 @@ struct Spam(String);
 
     TypedIndex
 )]
-#[typed_index(Spam)] // 用来索引 `&[Spam]`
+#[typed_index(Spam)] // 用作 `&[Spam]` 的下标
 struct SpamIdx(usize); // 也可以用 `u32` 代替 `usize`
 
 fn main() {
@@ -117,17 +117,17 @@ fn main() {
     let idx: SpamIdx = 1.into();
     assert_eq!(usize::from(idx), 1);
 
-    // 用 `SpamIdx` 索引 `Vec<Spam>`；`IndexMut` 也可以
+    // 用 `SpamIdx` 作 `Vec<Spam>` 的下标；`IndexMut` 也可以
     assert_eq!(&spams[idx].0, "bar");
 
-    // 索引 `Vec<usize>` 理所当然地被禁止
+    // 用它作 `Vec<usize>` 的下标，理所当然地不允许
     // vec![1, 2, 3][idx]
     // error: slice indices are of type `usize` or ranges of `usize`
 
-    // 索引可以加减 `usize`
+    // 下标可以加减 `usize`
     assert_eq!(&spams[idx - 1].0, "foo");
 
-    // 两个索引之差是 `usize`
+    // 两个下标之差是 `usize`
     assert_eq!(idx - idx, 0usize);
 }
 ```

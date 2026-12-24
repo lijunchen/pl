@@ -8,7 +8,7 @@
 
 == 问题
 
-我使用 NixOS 和 Rust。链接 Rust 代码时，我很想使用 LLVM 的链接器 lld，因为它快得多。可惜，这常常导致在运行所得的二进制文件时出错：
+我使用 NixOS 和 Rust。链接 Rust 代码时，我很想使用 LLVM 的链接器 lld，因为它快得多。可惜，这样得到的二进制文件，运行时常常会出错：
 
 ```
 error while loading shared libraries: libbla.so.92:
@@ -21,7 +21,7 @@ cannot open shared object file: No such file or directory
 
 我们用 `evdev-rs` 作为贯穿全文的例子。它是 Linux 上 evdev 共享库的绑定。首先，用默认的链接器构建它，这直接就能用（哈哈，才不是呢，这可是 NixOS）。
 
-获取这个 crate：
+先获取这个 crate：
 
 ```console
 $ git clone git@github.com:ndesh26/evdev-rs.git
@@ -48,7 +48,7 @@ error: failed to run custom build command for `evdev-sys`
 <---SNIP--->
 ```
 
-这当然不会直接就能用，而是吐出巨长的错误信息，其中包含一行重要的内容：我们缺少 `libevdev` 库。由于这是 NixOS，我们不会野蛮地把它安装到全局，而是用 `nix-shell` 创建一个隔离的环境：
+这当然不会直接就能用，而是吐出一大堆错误信息，其中有一行很重要：我们缺少 `libevdev` 库。既然这是 NixOS，我们就不会野蛮地把它安装到全局，而是用 `nix-shell` 创建一个隔离的环境：
 
 #listing(cap: [shell.nix])[
 ```nix
@@ -88,7 +88,7 @@ pkgconfig
 
 `libevdev.so.2.3.0` 文件是真正的动态库。那些符号链接是 C 包管理器的另一小部分，实现了大致的 semver：版本要求 `libevdev.so.2` 解析为版本 `libevdev.so.2.3.0`。
 
-总之，这已足够好用，使我们终于能运行示例了：
+总之，有了这些，终于可以运行示例了：
 
 ```console
 $ cargo run --example evtest
@@ -160,7 +160,7 @@ $ pkg-config --libs libevdev
 
 `libevdev.so` 深藏在散列值之后。所以，在编译时，需要 `pkg-config` 二进制文件，由 `libevdev` 这个名字得到实际的位置。
 
-然而，由于这是动态库，我们不仅在编译时需要它，在运行时也需要它。在运行时，加载器（也称为动态链接器（它的二进制文件名大概是 `ld-linux-x86-64.so`，但尽管有 `.so` 后缀，它却是可执行文件（我没开玩笑，这东西确实就是这么令人困惑）））会加载可执行文件连同它所需的共享库。通常，加载器在众所周知的位置查找库，如上面提到的 `/usr/lib` 或 `LD_LIBRARY_PATH`。所以，我们需要#emph[某种东西]来告诉加载器，`libevdev` 位于 `/nix/store/$HASH/lib`。
+然而，由于这是动态库，不仅编译时需要它，运行时也需要它。在运行时，加载器（也称为动态链接器（它的二进制文件名大概是 `ld-linux-x86-64.so`，但尽管有 `.so` 后缀，它却是可执行文件（我没开玩笑，这东西确实就是这么令人困惑）））会加载可执行文件连同它所需的共享库。通常，加载器在众所周知的位置查找库，如上面提到的 `/usr/lib` 或 `LD_LIBRARY_PATH`。所以，我们需要#emph[某种东西]来告诉加载器，`libevdev` 位于 `/nix/store/$HASH/lib`。
 
 这某种东西就是 rpath（也称为 RUNPATH），它大体上就是 `LD_LIBRARY_PATH`，只不过硬编码在可执行文件中。可以用 `readelf` 来查看程序的 rpath。
 
@@ -192,9 +192,9 @@ $ readelf -d target/debug/examples/evtest | rg PATH
 
 - 不论用 `ld` 还是 `lld`，编译时都没有问题，因为 `pkg-config` 帮助编译器找到了库。
 - 在运行时，用 `lld` 链接的程序找不到共享库，而用 `ld` 链接的程序能正常工作。
-- 两个二进制文件的区别，在于二进制文件自身中 rpath 的值。`ld` 不知怎的设法把包含库路径的 rpath 加了进去。正是这个 rpath，使加载器能在运行时定位到库。
+- 两个二进制文件的区别，在于自身的 rpath 不同。`ld` 不知怎的，加进了一个包含库路径的 rpath。正是靠这个 rpath，加载器才能在运行时找到库。
 
-一个有意思的观察：NixOS 上的动态链接并不#emph[完全]是动态的。因为可执行文件预期在特定的、以库自身的散列值标记的位置找到共享库，所以不可能#emph[只]升级磁盘上的 `.so`，就让所有二进制文件都用上它。
+一个有意思的观察：NixOS 上的动态链接并不#emph[完全]是动态的。可执行文件要到特定的位置去找共享库，而这个位置带有库自身的散列值，所以不可能#emph[只]升级磁盘上的 `.so`，就让所有二进制文件都用上它。
 
 == 谁来设置 rpath？
 
@@ -204,7 +204,7 @@ $ readelf -d target/debug/examples/evtest | rg PATH
 
 为什么其中一个二进制文件里会有那个神奇的 rpath？答案很简单：要设置 rpath，就在编译时把 `-rpath /nix/store/...` 标志传给链接器。然后，链接器就直接把指定的字符串作为 rpath 字段嵌入可执行文件，并不对它作任何检查。
 
-神奇的、hack 的部分就在这里：把 `-rpath` 参数加到链接器命令行的，是 NixOS 的包装脚本！也就是说，NixOS 上的 `ld` 不是真正的 ld，而是一个 shell 脚本，它在各处作一些额外的手脚，其中就包括 rpath：
+神奇的、hack 的部分就在这里：把 `-rpath` 参数加到链接器命令行的，是 NixOS 的包装脚本！也就是说，NixOS 上的 `ld` 不是真正的 ld，而是一个 shell 脚本，它在各处额外做一些手脚，其中就包括 rpath：
 
 ```console
 $ cat (which ld)
@@ -237,7 +237,7 @@ declare -a libDirs
     ${extraAfter+"${extraAfter[@]}"}
 ```
 
-这个包装脚本里的内容很多，但就我的理解，与我们有关的是：在编译时以 `-L` 传入的一切，都会嵌入二进制文件的 rpath，这样在运行时也能使用。
+这个包装脚本里的内容很多，但据我理解，与我们有关的只有一点：编译时凡是以 `-L` 传入的，都会写进二进制文件的 rpath，这样运行时也能使用。
 
 现在，来看看 `lld` 的包装：
 

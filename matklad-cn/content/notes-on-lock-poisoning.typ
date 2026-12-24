@@ -29,7 +29,7 @@ Midori 的错误模型明确区分两类错误：
 
 在我看来，更好的设计是让这些 API 默认 `panic`。有时，同步点恰好也是故障隔离的边界。对于这些特殊情形，可以使用更啰嗦的、返回结果的 `catching_lock`、`catching_join`、`catching_send`。
 
-假如 `std::Mutex` 确实实现了锁中毒，但 `lock` 方法返回 `LockGuard<T>` 而不是 `Result<LockGuard<T>, PoisonError>`，那么我们就不会在 Rust 书的每个互斥锁例子中讨论中毒，也不会考虑改变现状。同时，我们还能保留锁中毒“更安全的”语义。
+假如 `std::Mutex` 确实实现了锁中毒，但 `lock` 方法返回 `LockGuard<T>` 而不是 `Result<LockGuard<T>, PoisonError>`，那么 Rust 书就不必在每个互斥锁例子中都讨论中毒，也不会有人考虑改变现状。同时，我们还能保留锁中毒“更安全的”语义。
 
 这里还有一个要考虑的因素。在单线程程序中，panic 的传播是线性的。一个 panic 沿着一串栈帧展开。如果在某个 `Drop` 中发生第二个 panic，结果就是进程中止。
 
@@ -37,7 +37,7 @@ Midori 的错误模型明确区分两类错误：
 
 == 差一点的 UnwindSafe
 
-与锁中毒密切相关的一个主题是展开安全性：`UnwindSafe` 和 `RefUnwindSafe` trait。我想分享一个有趣的故事，讲这套机制怎样差一点就救了我，但终究没有。
+与锁中毒密切相关的一个主题是展开安全性：`UnwindSafe` 和 `RefUnwindSafe` trait。我想分享一个有趣的故事，讲这套机制差一点就救了我，却终究没有救成。
 
 rust-analyzer 通过栈展开来实现取消。用户输入内容、有新代码需要处理之后，我们会设置一个全局标志。语法高亮之类长时间运行的后台任务会读取这个标志，如果已经设置，就带着 `struct Cancelled` 这个载荷 panic。我们使用 `resume_unwind` 而不是 `panic`，以免打印栈回溯。栈展开之后，就可以开始处理新代码了。
 
@@ -67,7 +67,7 @@ struct Db {
 
 `std::Mutex` 与 `parking_lot::Mutex` 的区别之一就是锁中毒。这意味着 `std::Mutex` 是展开安全的（因为它只是会中毒），而 `parking_lot::Mutex` 不是。chalk 内部使用了一些 `RefCell`，所以它不是展开安全的。因此，加入 chalk 之后，整个 `Db` 就不再是 `UnwindSafe` 的了。#emph[但是]，由于有那个手工的 `impl UnwindSafe for Db`，我们没有注意到这一点。
 
-这就导致了一个海森堡 bug。如果取消发生在 trait 求解期间，展开就会越过 `ChalkSolver`。由于它没有严格的异常安全保证，这就弄乱了它的内部问题。于是，#emph[下一次] trait 求解查询就会看到非常奇怪的错误，如 chalk 内部的下标越界。
+这就导致了一个海森堡 bug。如果取消发生在 trait 求解期间，展开就会越过 `ChalkSolver`。由于它没有严格的异常安全保证，内部状态就给弄乱了。于是，#emph[下一次] trait 求解查询就会看到非常奇怪的错误，如 chalk 内部的下标越界。
 
 解决办法是：
 
@@ -76,6 +76,6 @@ struct Db {
 - 把 `parking_lot::Mutex` 换成 `std::Mutex`，以获得展开安全性；
 - 修改对 `.lock` 的调用，以传播取消。
 
-最后一点很有意思，它意味着在这种情形下，我们需要支持可恢复的中毒。我们需要知道另一个线程在操作中途被取消了（所以 chalk 的状态可能不一致）。而且还需要带着#emph[特定的]载荷，即 `Cancelled` 结构体，重新引发 panic。这是因为这种情形并不是 bug。
+最后一点很有意思，它意味着在这种情形下，我们需要支持可恢复的中毒。我们需要知道另一个线程在操作中途遭到取消（所以 chalk 的状态可能不一致）。而且还需要带着#emph[特定的]载荷，即 `Cancelled` 结构体，重新引发 panic。这是因为这种情形并不是 bug。
 
 讨论见 #link("https://old.reddit.com/r/rust/comments/kbnphb/blog_post_notes_on_lock_poisoning/")[/r/rust]。

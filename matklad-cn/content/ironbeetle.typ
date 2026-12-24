@@ -4,7 +4,7 @@
 
 #note[原文：#link("https://matklad.github.io/2023/11/16/IronBeetle.html")[IronBeetle]，2023 年 11 月 16 日发布。]
 
-嘿，我正在尝试 Twitch 这个东西，每周四 17:00 UTC 直播“关于 TigerBeetle 的东西”。形式是没有脚本、不加剪辑的“边直播边聊”，所以信息密度不算特别高，但很有趣（至少对我来说）：
+嘿，我正在尝试 Twitch 这个东西，每周四 17:00 UTC 直播“关于 TigerBeetle 的东西”。形式是没有脚本、不加剪辑的“边直播边聊”，所以信息密度不算特别高，但很好玩（至少对我来说）：
 
 #link("https://www.twitch.tv/tigerbeetle")
 

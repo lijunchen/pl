@@ -4,17 +4,17 @@
 
 #note[原文：#link("https://matklad.github.io/2020/09/20/why-not-rust.html")[Why Not Rust?]，2020 年 9 月 20 日发布。]
 
-我最近读了一篇批评 Rust 的文章，它虽然提出了一些很好的观点，我却读得并不愉快：它太容易反驳了。总的说来，我觉得没有哪篇批评 Rust 的文章是我可以推荐的。这很可惜：正视缺点很重要，而驳倒那些敷衍的、不了解情况的批评，可悲地会使人对真正好的论据产生免疫力。
+我最近读了一篇批评 Rust 的文章，它虽然提出了一些很好的观点，我却读得并不愉快：它太容易反驳了。总的说来，我觉得没有哪篇批评 Rust 的文章是我可以推荐的。这很可惜：正视缺点很重要，而驳倒那些敷衍的、不了解情况的批评，可悲的是，会使人对真正好的论据也有了免疫力。
 
-所以，下面是我#emph[反对] Rust 的尝试：
+所以，下面我自己来试着#emph[反对]一下 Rust：
 
 / 并非所有编程都是系统编程: Rust 是一门系统程序设计语言。它能精确控制数据布局和代码的运行时行为，带来最大的性能和灵活性。与其他系统程序设计语言不同，它还提供内存安全：有 bug 的程序会以良定义的方式终止，而不会释放出（可能危及安全的）未定义行为。
 
   然而，在许多（大多数）情形下，人们并不需要极致的性能，也不需要控制硬件资源。对于这些情形，Kotlin 或 Go 之类的现代托管语言速度不错，#link("https://qconlondon.com/london-2017/system/files/presentation-slides/highperformancemanagedlanguages.pdf")[达到性能所需的时间]令人羡慕，而且由于用垃圾回收器来管理动态内存，它们是内存安全的。
 
-/ 复杂性: 程序员的时间很宝贵，如果选择 Rust，就要预期花一些时间来入门。Rust 社区投入了大量时间来制作高质量的教学资料，但 Rust 语言#emph[的确]很大。即使 Rust 的实现会给你带来价值，你也可能没有资源投入到培养这门语言的专长中。
+/ 复杂性: 程序员的时间很宝贵，如果选择 Rust，就要预期花一些时间来入门。Rust 社区投入了大量时间来制作高质量的教学资料，但 Rust 语言#emph[的确]很大。即使用 Rust 来实现会给你带来价值，你也可能没有余力去精通这门语言。
 
-  Rust 为更好的控制付出的代价，是选择的诅咒：
+  Rust 能实现更好的控制，代价是选择的诅咒：
 
   ```rust
   struct Foo     { bar: Bar         }
@@ -35,9 +35,9 @@
 
   在#link("https://research.swtch.com/generic")[泛型的两难困境]中，Rust 有意选择了慢的编译器。这未必是世界末日（由此带来的运行时性能提升是真实的），但它确实意味着，在较大的项目中，你得竭尽全力才能争取到合理的构建时间。
 
-  `rustc` 实现了很可能是生产级编译器中最先进的#link("https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation.html")[增量编译]算法，但这感觉有点像在与语言的编译模型搏斗。
+  `rustc` 实现了很可能是生产级编译器中最先进的#link("https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation.html")[增量编译]算法，但这感觉有点像在与语言的编译模型较劲。
 
-  与 C++ 不同，Rust 的构建并不是极易并行的；并行的程度受限于依赖图中关键路径的长度。如果你有 40 多个核心用来编译，这一点就会显现出来。
+  与 C++ 不同，Rust 的构建并不是极易并行的，能并行到什么程度，受限于依赖图中关键路径的长度。如果你有 40 多个核心用来编译，这一点就很明显。
 
   Rust 也没有与 #link("https://en.cppreference.com/w/cpp/language/pimpl")[pimpl] 惯用法对应的东西，这意味着更改一个 crate 之后，需要重新编译（而不仅仅是重新链接）它的所有反向依赖。
 
@@ -61,27 +61,27 @@
 
 / 工具: Rust 的工具有好有坏。基本的工具，即编译器和构建系统（#link("https://doc.rust-lang.org/cargo/index.html")[cargo]），常常被誉为同类最佳。
 
-  但是，例如，一些与运行时有关的工具（最突出的是堆剖析）干脆就不存在：如果没有运行时，就很难反映程序的运行时情况！此外，IDE 支持虽然不错，但远远达不到 Java 那种程度的可靠。今天，在 Rust 中还不可能对数百万行的程序作自动化的复杂重构。
+  但是，例如，一些与运行时有关的工具（最突出的是堆剖析）干脆就不存在：没有运行时，就很难观察程序运行时的情况！此外，IDE 支持虽然不错，但远远达不到 Java 那种程度的可靠。今天，在 Rust 中还不可能对数百万行的程序作自动化的复杂重构。
 
 / 集成: 不管 Rust 承诺了什么，现实就是，今天的系统编程世界说的是 C 语言，居住着 C 和 C++。Rust 有意不去模仿这些语言：它不使用 C++ 风格的类，也不使用 C ABI。
 
   这意味着，两个世界之间的集成需要显式的桥梁。它们并不是无缝的：它们是 `unsafe` 的，不总是完全零成本的，而且需要在两种语言之间保持同步。虽然#link("http://adventures.michaelfbryan.com/posts/how-to-riir/")[逐块集成]的总体承诺是成立的，#link("https://github.com/dtolnay/cxx")[工具]也在迎头赶上，但一路上会有偶然的复杂性。
 
-  有一个具体的陷阱是，Cargo 那种固执己见的世界观（对纯 Rust 项目来说#emph[的确]是福音）可能使它更难与更大的构建系统集成。
+  有一个具体的陷阱是，Cargo 那种固执己见的世界观（对纯 Rust 项目来说，这#emph[的确]是福音），可能使它更难与更大的构建系统集成。
 
-/ 性能: “使用 LLVM”并不是解决所有性能问题的万能办法。虽然我不知道有什么大规模比较 C++ 与 Rust 性能的基准测试，但不难列出一些情形，其中 Rust 相对于 C++ 损失了一些性能。
+/ 性能: “使用 LLVM”并不是解决所有性能问题的万能办法。虽然我不知道有什么大规模比较 C++ 与 Rust 性能的基准测试，但不难列出一些情形，Rust 在其中的性能不如 C++。
 
   最大的一项，很可能是 Rust 的移动语义基于值（在机器代码层面是 `memcpy`）。相反，C++ 的语义使用可以从中窃取数据的特殊引用（在机器代码层面是指针）。理论上，编译器应当能看穿一连串的复制；实践中却往往做不到：#link("https://github.com/rust-lang/rust/issues/57077")[\#57077]。一个相关的问题是没有 placement new：Rust 有时需要把字节复制到栈上或从栈上复制出来，而 C++ 可以就地构造。
 
-  有点好笑的是，Rust 的默认 ABI（为了尽可能高效，它是不稳定的）有时比 C 的还差：#link("https://github.com/rust-lang/rust/issues/26494#issuecomment-619506345")[\#26494]。
+  有点好笑的是，Rust 的默认 ABI（它是不稳定的，正是为了尽可能高效）有时比 C 的还差：#link("https://github.com/rust-lang/rust/issues/26494#issuecomment-619506345")[\#26494]。
 
   最后，虽然理论上 Rust 代码由于有丰富得多的别名信息，应当更高效，但启用与别名有关的优化，会触发 LLVM 的 bug 和错误编译：#link("https://github.com/rust-lang/rust/issues/54878")[\#54878]。
 
-  不过，重申一遍，这些都是精心挑选的例子，有时形势会倒向另一边。例如，`std::unique_ptr` #link("https://www.youtube.com/watch?v=rHIkrotSwcc&feature=youtu.be&t=1261")[有一个性能问题]，而 Rust 的 `Box` 没有。
+  不过，重申一遍，这些都是精心挑选的例子，有时优势在另一边。例如，`std::unique_ptr` #link("https://www.youtube.com/watch?v=rHIkrotSwcc&feature=youtu.be&t=1261")[有一个性能问题]，而 Rust 的 `Box` 没有。
 
   一个可能更大的问题是，Rust 的泛型在定义时检查，表达能力不如 C++。所以，某些追求高性能的 C++ #link("http://eigen.tuxfamily.org/index.php?title=Expression_templates")[模板技巧]无法在 Rust 中用优美的语法表达。
 
-/ Unsafe 的含义: 对 Rust 来说，也许有一个想法比所有权和借用更核心，那就是 `unsafe` 边界。也就是说，把所有危险的操作都划到 `unsafe` 块和函数之后，并坚持为它们提供安全的高层接口，就可能创造出一个系统，它既是
+/ Unsafe 的含义: 对 Rust 来说，也许有一个想法比所有权和借用更核心，那就是 `unsafe` 边界。也就是说，把所有危险的操作都划到 `unsafe` 块和函数之后，并坚持为它们提供安全的高层接口，就可以造出这样的系统，它既是
 
   + 可靠的（非 `unsafe` 代码不会引起未定义行为），
   + 又是模块化的（可以单独检查不同的 `unsafe` 块）。
@@ -94,13 +94,13 @@
 
   #emph[第二]，还有人观察到，`unsafe` 块其实并不是模块化的。足够强大的 `unsafe` 块实际上可以扩展语言。两个这样的扩展单独使用时可能没有问题，同时使用时却会导致未定义行为：#link("https://smallcultfollowing.com/babysteps/blog/2016/10/02/observational-equivalence-and-unsafe-code/")[Observational equivalence and unsafe code]。
 
-  最后，还有#link("https://github.com/rust-lang/rust/issues?q=is%3Aopen+label%3AI-unsound+sort%3Aupdated-desc")[编译器中的 bug]，明明白白。
+  最后，还有明明白白的#link("https://github.com/rust-lang/rust/issues?q=is%3Aopen+label%3AI-unsound+sort%3Aupdated-desc")[编译器 bug]。
 
 #divider
 
 下面是我有意没有列入清单的一些事：
 
-- 经济方面（“更难雇到 Rust 程序员”）：我觉得“成熟度”一节已经抓住了它的本质中不能归结为先有鸡还是先有蛋的那部分。
+- 经济方面（“更难雇到 Rust 程序员”）：这有一部分是先有鸡还是先有蛋的问题，除此之外的实质，我觉得“成熟度”一节已经说到了。
 - 依赖（“标准库太小 / 什么东西都有太多依赖”）：考虑到 Cargo 和语言的相关部分有多好，我个人不认为这是问题。
 - 动态链接（“Rust 应当有稳定的 ABI”）：我不认为这是有力的论据。单态化与动态链接在根本上相当不相容，而且如果真的需要，还有 C ABI。我确实认为这方面的状况可以改进，#link("https://internals.rust-lang.org/t/a-stable-modular-abi-for-rust/12347/10?u=matklad")[但我不认为改进需要是 Rust 专有的]。
 

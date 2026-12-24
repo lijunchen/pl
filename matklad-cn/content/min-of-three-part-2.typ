@@ -203,7 +203,7 @@ fn dtw(xs: &[f64], ys: &[f64]) -> f64 {
 
 首先，这里看不到任何向量化的指令，代码执行的操作与前一版大致相同。此外，开头还多出一大堆分支指令。这些是这次没能消除的边界检查。有它们真是太好了：要是把我实现对角线下标时犯的“差一”错误全加起来，准会整数溢出！尽管如此，我们还是得到了一些提速。
 
-能不能更进一步，在这里用上 SIMD 指令？目前 Rust 还没有显式生成 SIMD 指令的稳定办法（#link("https://internals.rust-lang.org/t/getting-explicit-simd-on-stable-rust/4380")[总有一天会变]）（更新：现在#link("https://doc.rust-lang.org/core/arch/index.html")[稳定版已有 SIMD] 了！），所以唯一的选择是不断调整源代码，直到 LLVM 看到向量化的机会。
+能不能更进一步，在这里用上 SIMD 指令？目前 Rust 还没有显式生成 SIMD 指令的稳定办法（#link("https://internals.rust-lang.org/t/getting-explicit-simd-on-stable-rust/4380")[总有一天会变]）（更新：现在#link("https://doc.rust-lang.org/core/arch/index.html")[稳定版已有 SIMD] 了！），所以只能不断调整源代码，直到 LLVM 看到向量化的机会。
 
 == SIMD
 

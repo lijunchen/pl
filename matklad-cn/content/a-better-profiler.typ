@@ -110,8 +110,8 @@ for _ in 0..100 {
 }
 ```
 
-我不知道这该怎样实现。我想，有一个基于 perf 的、只支持 Linux 的实现，我就满意了。Jim Blandy（《Programming Rust》的合著者）的 #link("https://github.com/jimblandy/perf-event")[perf-event] crate 很不错。
+我不知道这该怎样实现。我想，哪怕只是一个基于 perf、只支持 Linux 的实现，我也会很满意。Jim Blandy（《Programming Rust》的合著者）的 #link("https://github.com/jimblandy/perf-event")[perf-event] crate 很不错。
 
-我是不是漏掉了什么？这个工具是不是已经存在？还是由于某种原因不可能做到？
+我是不是漏掉了什么？这个工具是不是已经有了？还是说，由于某种原因根本做不出来？
 
 讨论见 #link("https://old.reddit.com/r/rust/comments/lgqs35/blog_post_i_want_a_better_rust_profiler/")[/r/rust]。

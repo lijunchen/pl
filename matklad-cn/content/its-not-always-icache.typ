@@ -4,13 +4,13 @@
 
 #note[原文：#link("https://matklad.github.io/2021/07/10/its-not-always-icache.html")[It's Not Always ICache]，2021 年 7 月 10 日发布。]
 
-本文是#link("https://matklad.github.io/2021/07/09/inline-in-rust.html")[前一篇文章]的后续，那一篇专讲 Rust 中的 `#[inline]`。这一篇更一般一些，牢骚也更多一些。读者当心！
+本文是#link("https://matklad.github.io/2021/07/09/inline-in-rust.html")[前一篇文章]的后续，那一篇专讲 Rust 中的 `#[inline]`。这一篇更泛一些，牢骚也更多一些。读者当心！
 
 讨论内联展开这种优化时，几乎总会提到下面这句话：“内联展开也可能使代码变慢，#emph[因为]它增加了代码大小，撑爆指令缓存，导致缓存未命中”。
 
-我自己多次见到这种说法以各种形式重复出现。我也见过许多基准测试，其中审慎地去掉内联标注确实提高了性能。但是，我从未见过有哪一次把性能提升具体追溯到指令缓存。至少在我看来，这种解释似乎没有根据：人们知道该怪指令缓存，是因为别人这样说，而不是因为有一个大家都引用的基准测试。这并不意味着指令缓存的解释是错的，只是我个人没有证据相信它比其他任何解释更好。
+我自己多次见到这种说法以各种形式出现。我也见过许多基准测试，明智地去掉一些内联标注之后，性能确实提高了。但是，我从未见过有哪一次把性能提升具体追溯到指令缓存。至少在我看来，这种解释似乎没有根据：人们知道该怪指令缓存，是因为别人这样说，而不是因为有一个大家都引用的基准测试。这并不意味着指令缓存的解释是错的，只是我个人没有证据相信它比其他解释更好。
 
-总之，我决定看一个具体的例子：我知道其中 `#[inline]` 会导致可观察到的变慢，想弄清楚为什么会这样。注意，这里的目标不是解释 `#[inline]` 在现实世界中的影响，这个基准测试是人为的。首要目标是进一步了解可以用来解释结果的工具。次要目标是，要么在实践中观察到指令缓存的效应，要么为“去掉内联展开为什么能加快速度”提供另一种假说。
+总之，我决定看一个具体的例子。我知道，其中的 `#[inline]` 会使代码明显变慢，我想弄清楚为什么。注意，这里的目标不是解释 `#[inline]` 在现实世界中的影响，这个基准测试是人为的。首要的目标，是进一步了解可以用哪些工具来解释结果。次要的目标，是要么在实践中观察到指令缓存的效应，要么为“去掉内联展开为什么能加快速度”提出另一种假说。
 
 这个基准测试以我的 Rust 库 #link("https://github.com/matklad/once_cell")[once\_cell] 为基础。这个库提供一个类似于#link("https://en.wikipedia.org/wiki/Double-checked_locking")[双重检查锁定]的原语。其中有一个函数是这样的：
 
@@ -30,7 +30,7 @@ where
 }
 ```
 
-我知道，如果 `initialize` 函数不内联展开，性能会显著提高。情况会是这样，多少有些显而易见（所以说这个基准测试是人造的，现实世界的例子讲的是我们不知道是否需要 `inline` 的情形）。但不清楚的是，把 `initialize` 内联展开#emph[究竟]为什么会导致代码变慢。
+我知道，如果 `initialize` 函数不内联展开，性能会显著提高。这多少有些显而易见（所以说这个基准测试是人造的；在现实世界中，往往不知道需不需要 `inline`）。但不清楚的是，把 `initialize` 内联展开，#emph[究竟]为什么会使代码变慢。
 
 为了作这个实验，我写了一个简单的高层基准测试，在循环中调用 `get_or_try_init`：
 
@@ -52,7 +52,7 @@ fn go(i: usize) {
 }
 ```
 
-我还加上了编译时的开关，来强制或禁止内联展开：
+我还加上了编译时的开关，用来强制或禁止内联展开：
 
 ```rust
 #[cfg_attr(feature = "inline_always", inline(always))]
@@ -62,7 +62,7 @@ fn initialize() { ... }
 
 完整的基准测试见这个提交：#link("https://github.com/matklad/once_cell/commit/a741d5f2ca7cd89125ef1c70ee2e5fe660271050")[matklad/once\_cell\@a741d5f]。
 
-运行两个版本，表明 `#[inline(never)]` 确实快得可以测量出来：
+分别运行两个版本，可以测出，`#[inline(never)]` 确实更快：
 
 ```console
 $ cargo run -q --example bench  --release --features inline_always
@@ -73,7 +73,7 @@ $ cargo run -q --example bench  --release --features inline_never
 ```
 
 #aside[
-注意，我们在这里没有使用花哨的统计。尽管所寻找的效应非常低层，用 `/usr/bin/time` 就足以凭肉眼看出差别。因此有一条通用的建议：如果你测量的是相对差别（而不是绝对性能），就不必费心作纳秒级精度的计时，而应当让基准测试循环足够多次，使变化能为人所感知。
+注意，我们在这里没有使用花哨的统计。虽然要找的效应非常低层，但用 `/usr/bin/time` 就足以凭肉眼看出差别。因此有一条通用的建议：如果你测量的是相对差别（而不是绝对性能），就不必费心作纳秒级精度的计时，而应当让基准测试循环足够多次，直到人能感觉到差别。
 ]
 
 怎样解释这个差别？第一步是把 cargo 排除在外，制作两个二进制文件来比较：
@@ -85,7 +85,7 @@ $ cargo build --example bench --release --features inline_always
 $ cp ./target/release/examples/bench always
 ```
 
-在 Linux 上，要快速评估任何程序的性能，最好的工具是 `perf stat`。它运行程序，并显示一批 CPU 层面的性能计数器，也许可以解释发生了什么。由于我们怀疑可能要怪指令缓存，就把缓存的计数器也包括进来：
+在 Linux 上，要快速评估任何程序的性能，最好的工具是 `perf stat`。它运行程序，并显示一批 CPU 层面的性能计数器，也许可以解释发生了什么。由于我们怀疑问题在指令缓存，就把缓存的计数器也包括进来：
 
 ```console
 $ perf stat -e instructions,cycles,\
@@ -121,9 +121,9 @@ $ perf stat -e instructions,cycles,\
          1,675      cache-misses:u
 ```
 
-`L1-icache-load-misses` 有一些差别，但 `instructions` 也有令人意外的差别。而且，`L1-icache-load-misses` 的差别很难评估，因为不清楚 `L1-icache-loads` 是什么。作为合理性检查，`dcache` 的统计数据相同，正如我们所料。
+`L1-icache-load-misses` 有一些差别，但 `instructions` 也有差别，这倒令人意外。而且，`L1-icache-load-misses` 的差别很难评估，因为不清楚 `L1-icache-loads` 是什么。`dcache` 的统计数据则相同，正如我们所料，可见数据大体可信。
 
-`perf` 从 CPU 获取真实的数据，而另一种方法是在模拟环境中运行程序。这就是 `cachegrind` 工具所做的事。有趣的事实：cachegrind 的主要作者是 #link("https://github.com/nnethercote")[\@nnethercote]，其 #link("https://nnethercote.github.io/perf-book/")[Rust Performance Book] 我们在上一篇文章中见过。来看看 `cachegrind` 怎样看待这个基准测试。
+`perf` 从 CPU 获取真实的数据，而另一种方法是在模拟环境中运行程序，这就是 `cachegrind` 所做的事。顺便说一件趣事：cachegrind 的主要作者是 #link("https://github.com/nnethercote")[\@nnethercote]，上一篇文章提到的 #link("https://nnethercote.github.io/perf-book/")[Rust Performance Book] 也出自其手。来看看 `cachegrind` 怎样看待这个基准测试。
 
 ```console
 $ valgrind --tool=cachegrind ./always
@@ -163,9 +163,9 @@ $ valgrind --tool=cachegrind ./never
  LL miss rate:            0.0%
 ```
 
-注意，由于 `cachegrind` 模拟程序，它运行得慢得多。在这里，我们没有看到指令缓存未命中（I1 是第一级指令缓存，LLi 是最后一级指令缓存）有多大差别。我们确实看到指令缓存的引用次数有差别。注意，CPU 访问指令缓存的次数，应当与它执行的指令数相对应。把这个数字与 `perf` 交叉核对，可以看到 `perf` 和 `cachegrind` 在所执行的指令数上是一致的。它们也都认为 `inline_always` 版本执行了更多的指令。仍然很难说 perf 的 `sL1-icache-loads` 是什么意思。从名字来看，它应当对应于 `cachegrind` 的 `I refs`，但并不是。
+注意，`cachegrind` 是在模拟程序，所以运行得慢得多。在这里，我们没有看到指令缓存未命中（I1 是第一级指令缓存，LLi 是最后一级指令缓存）有多大差别。有差别的是指令缓存的引用次数。注意，CPU 访问指令缓存的次数，应当与它执行的指令数相对应。把这个数字与 `perf` 交叉核对，可以看到 `perf` 和 `cachegrind` 在所执行的指令数上是一致的。它们也都认为 `inline_always` 版本执行了更多的指令。仍然很难说 perf 的 `sL1-icache-loads` 是什么意思。从名字来看，它应当对应于 `cachegrind` 的 `I refs`，但并不是。
 
-总之，似乎有一件事值得进一步研究：为什么内联展开会改变所执行的指令数？内联展开其实并不改变 CPU 所运行的代码，所以指令数应当保持不变。那就来看看汇编吧！这里合适的工具是 #link("https://github.com/gnzlbg/cargo-asm")[cargo-asm]。
+总之，似乎有一件事值得进一步研究：为什么内联展开会改变所执行的指令数？CPU 运行的代码其实并没有因此改变，指令数应当保持不变才对。那就来看看汇编吧！这里合适的工具是 #link("https://github.com/gnzlbg/cargo-asm")[cargo-asm]。
 
 再列一次，这是我们要考察的函数：
 
@@ -296,28 +296,28 @@ fn go(tid: usize) {
 ```
 ]
 
-我稍微编辑了代码，并高亮了构成基准测试主体的热循环。
+我稍微编辑了代码，并高亮了热循环，基准测试的时间大部分都花在那里。
 
 观察汇编，可以看到以下几点：
 
 - 代码大得多：确实内联展开了！
-- 函数序言更大，编译器把更多由被调用者保存的寄存器压栈
-- 函数尾声更大，编译器需要恢复更多寄存器
+- 函数序言更长：编译器要把更多由被调用者保存的寄存器压栈
+- 函数尾声更长：编译器要恢复更多寄存器
 - 栈帧更大
 - 编译器把 `initialize` 的一些代码提到了循环之前
 - 在两种情形下，核心循环都非常紧凑，只有寥寥几条指令
 - 核心循环是向上计数而不是向下计数，多出了一条 `cmp` 指令
 
-注意，指令缓存极不可能影响正在运行的代码，因为它只是内存中彼此相邻的一小撮指令。另一方面，多出来的那条带有大立即数的 `cmp`，恰好说明了我们所观察到的额外指令数（循环运行 800\_000\_000 次）。
+注意，正在运行的代码极不可能受指令缓存影响，因为它只是内存中彼此相邻的一小撮指令。另一方面，我们观察到的额外指令数，恰好就是多出来的那条带有大立即数的 `cmp`（循环运行 800\_000\_000 次）。
 
 == 结论
 
-要设计出能展示两种方案差别的基准测试，已经够难了。要解释这个差别就更难：可能有许多#link("https://en.wikipedia.org/wiki/Availability_heuristic")[唾手可得]的解释，但它们未必是真的。尽管如此，如今我们有大量有用的工具。两个突出的例子是 #link("https://perf.wiki.kernel.org/index.php/Tutorial")[perf] 和 #link("https://valgrind.org/docs/manual/quick-start.html")[valgrind]。工具并不总是正确的，最好让不同的工具相互核对，并与对问题的常识性理解相核对。
+要设计出能展示两种方案差别的基准测试，已经够难了，要解释这个差别就更难：#link("https://en.wikipedia.org/wiki/Availability_heuristic")[唾手可得]的解释可能有许多，但未必是真的。好在如今我们有大量有用的工具，突出的例子有 #link("https://perf.wiki.kernel.org/index.php/Tutorial")[perf] 和 #link("https://valgrind.org/docs/manual/quick-start.html")[valgrind]。工具并不总是正确的，最好让不同的工具相互核对，再用对问题的常识来检验。
 
-就内联展开而言，我们找到了把 `S` 内联展开到 `C` 中可能导致变慢的下列原因：
+就内联展开而言，我们找到了几条原因，可以解释为什么把 `S` 内联展开到 `C` 中会变慢：
 
-+ 内联展开可能使 `C` 使用更多寄存器。这意味着序言和尾声中会多出 push/pop 指令，它们还要使用栈内存。不内联展开时，这些指令藏在 `S` 中，只有当 `C` 真的调用 `S` 时才要为之付出代价，而不是每次调用 `C` 本身时都要付出。
++ 内联展开可能使 `C` 使用更多寄存器。这意味着序言和尾声中会多出 push/pop 指令，它们还要使用栈内存。不内联展开时，这些指令藏在 `S` 中，只有当 `C` 真的调用 `S` 时才要付出代价，而不是每次调用 `C` 都要付出。
 + 把第一点推广开来：如果 `S` 是在循环或 `if` 中调用的，编译器可能会把 `S` 的一些指令提到分支之前，从冷路径移到热路径。
-+ 由于栈帧中有更多的局部变量和控制流需要应付，编译器可能会意外地劣化热循环。
++ 栈帧中的局部变量和控制流更多了，编译器顾此失彼，可能会意外地拖慢热循环。
 
-如果你好奇在什么条件下指令缓存真的会成为问题，#link("https://www.scylladb.com/2017/07/06/scyllas-approach-improve-performance-cpu-bound-workloads/")[这篇极好的文章]讲了一个这样的例子。
+如果你好奇，指令缓存在什么条件下真的会成为问题，#link("https://www.scylladb.com/2017/07/06/scyllas-approach-improve-performance-cpu-bound-workloads/")[这篇极好的文章]讲了一个这样的例子。

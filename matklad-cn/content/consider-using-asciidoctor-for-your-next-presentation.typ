@@ -24,7 +24,7 @@
 
 我试过的工具，没有一个完全符合要求。
 
-TeX 虽然适合排公式，但 LaTeX 用来描述文档的结构却相当差劲。出色的 Emacs 模式部分地解决了这个问题，但 `\begin{itemize}` 对一个项目列表来说还是太复杂了。此外，实现的质量也不完美：Unicode 支持需要主动开启，构建过程也很麻烦。
+TeX 虽然适合排公式，但用 LaTeX 来描述文档的结构却相当差劲。出色的 Emacs 模式部分地解决了这个问题，但 `\begin{itemize}` 对一个项目列表来说还是太复杂了。此外，实现的质量也不完美：Unicode 支持需要主动开启，构建过程也很麻烦。
 
 如果想要所见即所得，#link("http://slides.google.com/")[Google Docs] 和 #link("https://slides.com/")[Slides.com] 是相当可靠的选择。事实上，在用 AsciiDoctor 之前，我主要用的就是这两个工具。不过，所见即所得以及随之而来的灵活性不足，是明显的缺点。
 
@@ -160,7 +160,7 @@ Asciidoctor.js PDF 正是在这里登场的：只要提供一个函数式风格�
 
 #link("https://github.com/matklad/rust-course/blob/0fe5fea215514f4aaff6ae61bca5ac033fcfe348/lectures/template.js#L1-L63")[https:\//github.com/matklad/rust-course/blob/master/lectures/template.js]
 
-与 reveal.js 不同，我对生成的 HTML 和 CSS 有完全的控制。由于不需要跨浏览器支持，也不需要复杂的动画，我可以写出相对简单的、自己看得懂的现代 CSS。
+与 reveal.js 不同，我可以完全掌控生成的 HTML 和 CSS。由于不需要跨浏览器支持，也不需要复杂的动画，我可以写出相对简单的、自己看得懂的现代 CSS。
 
 == 零零碎碎
 

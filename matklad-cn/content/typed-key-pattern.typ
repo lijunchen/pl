@@ -81,7 +81,7 @@ let foo = config.get::<Foo>(FOO)?;
 
 == 加上类型
 
-不过，如果把类型与字符串常量关联起来，上面这个模式就会变得强大得多，也有趣得多。想法是把“`"foo"` 键可以用来取出类型为 `Foo` 的对象”编码下来，使它不可能用于（比如说）`Vec<String>`。为此，需要加一小撮 #link("https://doc.rust-lang.org/beta/std/marker/struct.PhantomData.html")[`PhantomData`]：
+不过，如果把类型与字符串常量关联起来，上面这个模式就会变得强大得多，也有趣得多。想法是，把“用 `"foo"` 键可以取出类型为 `Foo` 的对象”这件事写进类型，使它不可能用来取（比如说）`Vec<String>`。为此，需要加一小撮 #link("https://doc.rust-lang.org/beta/std/marker/struct.PhantomData.html")[`PhantomData`]：
 
 ```rust
 pub struct Key<T> {

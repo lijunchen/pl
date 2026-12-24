@@ -4,9 +4,9 @@
 
 #note[原文：#link("https://matklad.github.io/2021/07/30/shell-injection.html")[; echo "Shell Injection"]，2021 年 7 月 30 日发布。]
 
-本文是对 #link("https://en.wikipedia.org/wiki/Code_injection#Shell_injection")[shell 注入]的入门介绍，这是一种安全漏洞，使攻击者能在用户的机器上执行任意代码。这个问题已得到充分研究，也有简单而高效的解决办法。把库的 API 设计得能保护应用程序开发者免受 shell 注入之害，是相对容易的。
+本文是对 #link("https://en.wikipedia.org/wiki/Code_injection#Shell_injection")[shell 注入]的入门介绍，这是一种安全漏洞，使攻击者能在用户的机器上执行任意代码。人们对这个问题已有充分的研究，也有简单而高效的解决办法。要让库的 API 保护应用程序开发者免受 shell 注入之害，也相对容易。
 
-我写这篇文章有两个原因。第一，今年我已经在#link("https://old.reddit.com/r/rust/comments/ls096k/rust_cmd_lib_v010_to_write_shellscript_like_tasks/goqlv3m/")[三个]#link("https://lobste.rs/s/9yu5sl/after_discussion_here_i_created_lib_for#c_ckkova")[不同的]#link("https://lobste.rs/s/p1hict/zxpy_tool_for_shell_scripting_python#c_zuaapx")[库]中指出过这个问题。看来，这个问题虽然已得到充分研究，却并不广为人知，所以把一些事情重复一遍也许会有帮助。第二，我最近报告了 VS Code 某个 API 的一个相关问题，我想把本文用作一条扩展的 GitHub 评论 :-)
+我写这篇文章有两个原因。第一，今年我已经在#link("https://old.reddit.com/r/rust/comments/ls096k/rust_cmd_lib_v010_to_write_shellscript_like_tasks/goqlv3m/")[三个]#link("https://lobste.rs/s/9yu5sl/after_discussion_here_i_created_lib_for#c_ckkova")[不同的]#link("https://lobste.rs/s/p1hict/zxpy_tool_for_shell_scripting_python#c_zuaapx")[库]中指出过这个问题。看来，这个问题虽然研究得很充分，却并不广为人知，所以把一些事情重复一遍也许会有帮助。第二，我最近报告了 VS Code 某个 API 的一个相关问题，我想把本文用作一条扩展的 GitHub 评论 :-)
 
 == 脚本被攻陷奇案
 
@@ -63,7 +63,7 @@ $ node curl-all.js < urls.txt
 }
 ```
 
-但如果使用稍微更有想象力的输入呢？
+但如果输入稍微更有想象力一些呢？
 
 ```console
 $ node main.js < malice_in_the_wonderland.txt
@@ -80,7 +80,7 @@ $ node main.js < malice_in_the_wonderland.txt
 
 == 启动进程
 
-要理解刚才发生了什么，需要稍微了解一下启动进程一般是怎样工作的。这一节有些 UNIX 特有的内容，在 Windows 上，实现方式有点不同。不过，总体的结论在那里同样成立。
+要理解刚才发生了什么，需要稍微了解一下启动进程一般是怎样工作的。这一节有些 UNIX 特有的内容，在 Windows 上，实现方式有点不同。不过，总体的结论也同样成立。
 
 以命令行参数运行程序的主要 API 是 `exec` 函数族。例如，这是 `execve`：
 
@@ -244,6 +244,6 @@ export class ShellExecution {
 
 于是，我重构代码，改用第二个构造函数，结果 🥁 🥁 🥁，行为完全一样！原来，这个 API 接受参数数组之后，只是把它们拼接起来，除非我显式地说明每个参数都需要转义。
 
-我抱怨的#emph[正是这一点]：这个 API 看起来对不可信的用户输入是安全的，其实不然。这是在抗拒“防误用”。
+我抱怨的#emph[正是这一点]：这个 API 看起来对不可信的用户输入是安全的，其实不然。人家讲究“防误用”，它却在“防‘防误用’”。
 
 就是这些，感谢阅读！
