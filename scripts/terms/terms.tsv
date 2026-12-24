@@ -12,6 +12,7 @@ access path	访问路径
 accumulating map	累积映射	
 accumulator-passing style	累加器传递风格	
 activation record	活动记录	
+active rule	活动规则	
 ad-hoc polymorphism	特设多态	
 adequacy	充分性	
 administrative redex	管理性的可约式	
@@ -80,6 +81,7 @@ bounded type operator	有界类型算子
 bounds checking	边界检查	
 boxed value	装箱的值	
 branch prediction	分支预测	
+brand	烙印	
 branding	打烙印	
 breadth-first	广度优先	
 bunched type		保留英文；“bunched 类型”
@@ -106,6 +108,7 @@ carrier set	载体集
 cascading optimization	级联优化	
 cast	类型转换	
 catamorphism		保留英文
+catch-all	兜底	如兜底的实例
 categorial grammar	范畴语法	
 category theory	范畴论	
 catenable queue	可拼接队列	
@@ -200,6 +203,7 @@ covariant	协变
 coverage condition	覆盖条件	
 CPS (continuation-passing style)		保留英文
 CPS conversion	CPS 转换	
+credit card transform	信用卡变换	
 critical edge	关键边	
 critical path	关键路径	
 critical section	临界区	
@@ -237,6 +241,7 @@ defunctionalization	去函数化
 delegation	委托	
 delimited continuation	定界 continuation	
 delimited dynamic binding	定界动态绑定	
+delta-encoding	差分编码	
 denotable value	可指称值	
 denotational semantics	指称语义	
 deoptimization	去优化	
@@ -260,6 +265,7 @@ dictionary passing	字典传递
 difference list	差异表	
 differentiation (of a function)	求导	
 direct style	直接风格	
+dirty read	脏读	
 discriminated union	加以区分的并	
 disequality constraint	不相等约束	
 disjoint union	不交并	
@@ -275,6 +281,7 @@ dope vector	内情向量
 dotted list	点表	
 double buffering	双重缓冲	
 downcast	向下转换	
+duct	管道	I/O 框架中的抽象；pipe 为进程管道
 dynamic binding	动态绑定	
 dynamic dispatch	动态分派	
 dynamic extent	动态范围	
@@ -292,6 +299,7 @@ emergent property	涌现性质
 encapsulation	封装	
 entailment	蕴涵	
 enumerated type	枚举类型	
+enumerator	枚举器	与 iteratee 配对时保留英文
 environment	环境	
 environment-passing		保留英文
 equality coercion	相等强制转换	
@@ -395,6 +403,7 @@ ground type		保留英文
 ground typing		保留英文
 groundness	基性	
 grouping and aggregation	分组与聚合	
+guard	守卫	
 guarded abstract data types		保留英文
 guarded recursive kinds		保留英文
 halo (stencil computation)	外缘	
@@ -462,6 +471,7 @@ instance variable	实例变量
 instantiation	实例化	
 instruction scheduling	指令调度	
 instruction selection	指令选择	
+intensional analysis	内涵分析	
 intensional equivalence	内涵等价	
 intensional polymorphism	内涵多态	
 intensional type analysis	内涵类型分析	
@@ -472,6 +482,7 @@ intermediate language	中间语言
 intermediate representation	中间表示	
 internal choice	内部选择	
 internal language	内部语言	
+interpose	介入	如介入库函数
 interprocedural analysis	过程间分析	
 intersection type	交类型	
 interval graph	区间图	
@@ -482,6 +493,7 @@ inverse linking	逆向联结
 inversion	反演	
 inversion lemma	反演引理	
 inversion of control	控制反转	
+inverter	求逆器	指求逆的程序
 iso-existential type		保留英文
 iso-recursive	同构递归	
 isolated (type constructor)	孤立的	
@@ -524,7 +536,7 @@ least upper bound	最小上界
 left factoring	提取左公因子	
 left Kan extension	左 Kan 扩张	
 left recursion	左递归	
-left-fold enumerator	左 fold 枚举器	
+left-fold enumerator	左 fold enumerator	
 Leibniz equality	Leibniz 相等	
 let binding	let 绑定	
 let-directional typing		保留英文
@@ -571,6 +583,7 @@ lost-copy problem	丢失复制问题
 machine code	机器码	
 macro-express	宏表达	
 macro-expressiveness	宏表达能力	
+macro-lambda	宏 lambda	
 magic set rewriting	魔集重写	
 manifest type		保留英文；“manifest 类型”
 many-sorted algebra	多类别代数	
@@ -699,6 +712,7 @@ partial occurs check	部分出现检查
 partial order	偏序	
 partial redundancy	部分冗余	
 partial redundancy elimination	部分冗余消除	
+partial signature	部分签名	
 partial template specialization	部分特化	
 partial type inference	部分类型推断	
 partial-trace semantics	部分轨迹语义	
@@ -737,6 +751,7 @@ positive subtyping	正子类型
 postcondition	后置条件	
 postdominance	后支配	
 power type	幂类型	
+pre-stream	前流	
 precondition	前置条件	
 predecessor	前驱	
 predicate	谓词	
@@ -767,6 +782,7 @@ program dependence graph	程序依赖图
 program equivalence	程序等价	
 progress	进展性	
 progress theorem	进展性定理	
+promise (C++)	许诺	与 committed choice（承诺选择）区分
 promotion		保留英文
 proof assistant	证明辅助工具	
 proof theory	证明论	
@@ -778,6 +794,7 @@ propositions as types	命题即类型
 pruned SSA	剪枝 SSA	
 pruning	剪枝	
 pseudo-operation	伪操作	
+pseudo-pointer	伪指针	
 pull (generator, stream)	拉取式	拉取生成器、拉取流
 pure lambda-calculus	纯 λ 演算	
 pure type system	纯类型系统	
@@ -791,6 +808,7 @@ race condition	竞争条件
 ramified theory of types	分支类型论	
 range analysis	范围分析	
 rank-2 polymorphism	秩 2 多态	
+read-time application	读时应用	
 rebindable syntax	可重绑定语法	
 record	记录	
 recursive type	递归类型	
@@ -826,10 +844,13 @@ reifier	具体化器
 relaxed value restriction	放宽的值限制	
 relevant type	相关类型	
 rematerialization	重物质化	
+repeatable read	可重复读	
 replay debugging	重放调试	
 representation independence	表示独立性	
 resolved		保留英文
 resolved form		保留英文
+restartable sequence	可重启序列	
+restricted datatype	受限数据类型	
 restricted monad	受限单子	
 retargeting	重定目标	
 retract	收缩核	
@@ -857,6 +878,7 @@ saturated set	饱和集
 scalar optimization	标量优化	
 scalar promotion	标量提升	
 scanner	词法分析器	
+scheduler activations	调度器激活	
 schematic variable	模式变量	
 scope	作用域	
 scope extrusion	作用域挤出	
@@ -876,8 +898,12 @@ serializable	可串行化的
 session types	会话类型	
 shadowing	遮蔽	
 shallow binding	浅绑定	
+shape	形状	
 sharing	共享	
+sharing by construction	用构造来共享	
+sharing by specification	用规约来共享	
 sharing constraint	共享约束	
+shortcut	简写	视语境
 side effect	副作用	
 signature	签名	
 signature ascription	签名归属	
@@ -894,6 +920,7 @@ Skolem function	Skolem 函数
 small kind		保留英文
 small-step semantics	小步语义	
 smart constructor	智能构造子	
+soft typing	软类型	
 software-defined radio	软件定义无线电	
 solved form		保留英文
 sort (of an algebra)	类别	
@@ -902,6 +929,7 @@ space complexity	空间复杂度
 span-dependent instruction	跨度相关指令	
 sparse analysis	稀疏分析	
 sparse grid	稀疏网格	
+sparse predicate	稀疏谓词	
 spilling	溢出	
 SSA destruction	SSA 消解	
 SSA form	SSA 形式	
@@ -965,6 +993,7 @@ surjective pairing	满射配对
 swap problem	交换问题	
 symbol table	符号表	
 symbolic evaluation	符号求值	
+symmetric difference	对称差	
 symmetric relation	对称关系	
 syntactic category	语法类别	
 syntactic control of interference		保留英文
@@ -1009,6 +1038,7 @@ translucent functor	半透明函子
 translucent sum	半透明和	
 translucent type	半透明类型	
 transparent ascription		保留英文
+treap	树堆	
 tree-height balancing	树高平衡	
 tree-pattern matching	树模式匹配	
 trilean	三值逻辑值	
@@ -1028,6 +1058,7 @@ type application	类型应用
 type ascription		保留英文
 type case analysis	类型分情形分析	
 type class	类型类	
+type closure	类型闭包	
 type code	类型代码	
 type constructor	类型构造子	
 type containment		保留英文
@@ -1097,6 +1128,7 @@ universal type	全称类型
 unrestricted comprehension	不受限的集合概括	
 untyped arithmetic expression	无类型算术表达式	
 untyped lambda-calculus	无类型 λ 演算	
+upcall	上行调用	
 upcast	向上转换	
 upward-exposed use	向上暴露的使用	
 vanilla SSA	基本 SSA	
