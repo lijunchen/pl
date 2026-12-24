@@ -5,10 +5,12 @@ Run from the repository root after editing terms.tsv:
     python3 scripts/terms/generate.py
 
 It writes tapl-cn/content/appendix-d.typ, mpri-cn/content/terms.typ, cwc-cn/content/terms.typ,
-oleg-cn/content/terms.typ, eac-cn/content/terms.typ, atapl-cn/content/terms.typ and ssa-cn/content/terms.typ.
+oleg-cn/content/terms.typ, eac-cn/content/terms.typ, atapl-cn/content/terms.typ, ssa-cn/content/terms.typ
+and matklad-cn/content/terms.typ.
 For each term it also records which books use it, by searching each book's text for the Chinese rendering
 (or, for a term kept in English, for the English word).
 """
+import functools
 from pathlib import Path
 import re
 
@@ -31,13 +33,21 @@ def load():
     return rows
 
 
+lowercase = functools.cache(str.lower)
+
+
 def used_in(text, english, chinese):
     if chinese:
         return chinese in text or chinese.removesuffix("的") in text
     word = re.sub(r"\s*[（(].*", "", english).split(" / ")[0]
-    for form in (word, word[:11]):
-        if re.search(r"(?<![A-Za-z])" + re.escape(form), text, re.I):
-            return True
+    # A case-insensitive regex over every book takes minutes; look the word up in the lowercased text instead.
+    lower = lowercase(text)
+    for form in (word.lower(), word[:11].lower()):
+        at = lower.find(form)
+        while at >= 0:
+            if at == 0 or not ("a" <= lower[at - 1] <= "z"):
+                return True
+            at = lower.find(form, at + 1)
     return False
 
 
@@ -47,9 +57,9 @@ def string(value):
 
 INTRO = (
     "本表收录《类型与程序设计语言》（TAPL）、《程序设计语言的类型系统》（MPRI 讲义）、"
-    "《用 continuation 编译》（CwC）、Oleg 文集、《编译器设计》（EaC）、《类型与程序设计语言高级专题》（ATAPL）"
-    "与《基于 SSA 的编译器设计》（SSA）七部译稿共用的术语译名，各书均按此表统一用词。"
-    "表中按英文字母顺序排列；译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪几部译稿（PDF 中依次缩写为 T、M、C、O、E、A、S）。"
+    "《用 continuation 编译》（CwC）、Oleg 文集、《编译器设计》（EaC）、《类型与程序设计语言高级专题》（ATAPL）、"
+    "《基于 SSA 的编译器设计》（SSA）与 matklad 文集八部译稿共用的术语译名，各书均按此表统一用词。"
+    "表中按英文字母顺序排列；译名一栏注明“保留英文”的，正文沿用英文原词。末栏标明该术语见于哪几部译稿（PDF 中依次缩写为 T、M、C、O、E、A、S、K）。"
 )
 
 TABLE = r"""
@@ -77,7 +87,7 @@ TABLE = r"""
         let name = if zh == "" { text(fill: luma(90), style: "italic")[保留英文] } else { zh }
         let shown = if note == "" or note == "保留英文" { name } else { [#name#linebreak()#text(size: 7.5pt, fill: luma(90), note.trim("保留英文；", at: start))] }
         // Paper columns are narrow, so print the books as T / M / C; the web page has room for the names.
-        let books = context if target() == "html" { books } else { books.split(" ").filter(b => b != "").map(b => b.first()).join(" ") }
+        let books = context if target() == "html" { books } else { books.split(" ").filter(b => b != "").map(b => if b == "matklad" { "K" } else { b.first() }).join(" ") }
         (text(lang: "en", en), shown, text(size: 7pt, fill: luma(110), books))
       }).flatten(),
     )
@@ -104,6 +114,7 @@ def main():
         ("EaC", book_text("eac-cn")),
         ("ATAPL", book_text("atapl-cn")),
         ("SSA", book_text("ssa-cn")),
+        ("matklad", book_text("matklad-cn")),
     ]
     header = "// 由 scripts/terms/generate.py 依据 scripts/terms/terms.tsv 生成；请勿直接修改。\n"
     (ROOT / "tapl-cn/content/appendix-d.typ").write_text(
@@ -120,7 +131,9 @@ def main():
         header + render("= 附录 B　翻译术语表 <atapl-terms>", rows, books))
     (ROOT / "ssa-cn/content/terms.typ").write_text(
         header + render("= 翻译术语表 <ssa-terms>", rows, books))
-    print(f"{len(rows)} terms written to all seven books")
+    (ROOT / "matklad-cn/content/terms.typ").write_text(
+        header + render("#heading(level: 1, numbering: none)[翻译术语表] <matklad-terms>", rows, books))
+    print(f"{len(rows)} terms written to all eight books")
 
 
 if __name__ == "__main__":
