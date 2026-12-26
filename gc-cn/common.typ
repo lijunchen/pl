@@ -175,3 +175,6 @@
   let pic = box(width: 7.6pt, height: 7.6pt, stroke: 0.5pt + luma(12%), stack(dir: ltr, ..s.clusters().map(c => rect(width: 7.6pt / s.len(), height: 7.6pt, fill: colors.at(c), stroke: none))))
   context if target() == "html" { box(html.frame(pic)) } else { box(baseline: 0.6pt, pic) }
 }
+
+// 带编号的公式：#eq("19.1", $…$)。
+#let eq(num, body) = math.equation(block: true, numbering: _ => "(" + num + ")", number-align: right + horizon, body.body)
