@@ -1,4 +1,4 @@
-"""Build the Chinese TAPL, ATAPL, MPRI, MPRI exams, CwC, Oleg, EaC, SSA and matklad readers with Typst and Python. Run from the repository root."""
+"""Build the Chinese TAPL, ATAPL, MPRI, MPRI exams, CwC, Oleg, EaC, SSA, GC and matklad readers with Typst and Python. Run from the repository root."""
 
 import argparse
 import hashlib
@@ -475,8 +475,11 @@ def render_oleg_index(source, titles, output):
     (output / "translations.html").write_text(report.replace("<!-- sections -->", "\n".join(sections)))
 
 
-def build_ssa(project, output):
-    source = Path("ssa-cn")
+def build_labelled(project, output, book, title, credit, premise):
+    """Build a reader (SSA, GC) whose label links are routed between pages by the exported anchors."""
+    source = Path(f"{book}-cn")
+    tag = book.upper()
+    presentation = SSA_ENTRY.replace('"ssa-"', f'"{book}-"')
     shutil.copytree(source / "content", project / "content")
     shutil.copy(source / "common.typ", project)
     shutil.copy(TEMPLATE / "style.typ", project)
@@ -493,7 +496,7 @@ def build_ssa(project, output):
     groups = {"cover": "", "translator-note": ""}
     paths = ["content/cover.typ", "content/translator-note.typ"]
     group = ""
-    for line in (source / "ssa-cn.typ").read_text().splitlines():
+    for line in (source / f"{book}-cn.typ").read_text().splitlines():
         if line.startswith("= "):
             group = line[2:]
         include = CHAPTER.fullmatch(line)
@@ -508,13 +511,13 @@ def build_ssa(project, output):
     for path in paths:
         name = chapter_name(Path(path))
         entry = project / f"{name}.typ"
-        entry.write_text(f'{SSA_ENTRY}#include "{path}"\n')
+        entry.write_text(f'{presentation}#include "{path}"\n')
         head, body = compile_chapter(entry)
         chapters[name] = body.replace('<section role="doc-endnotes">',
                                       '<section role="doc-endnotes"><h2>注释</h2>')
-        for anchor in re.findall(r'\bid="(ssa-[^"]+)"', body):
+        for anchor in re.findall(rf'\bid="({book}-[^"]+)"', body):
             if anchor in targets:
-                raise ValueError(f"Duplicate SSA anchor {anchor} in {name} and {targets[anchor]}")
+                raise ValueError(f"Duplicate {tag} anchor {anchor} in {name} and {targets[anchor]}")
             targets[anchor] = name
 
     # Typst compiles each reader page separately. Route label links using the exported anchors.
@@ -523,13 +526,22 @@ def build_ssa(project, output):
             anchor = match[1]
             target = targets.get(anchor)
             if target is None:
-                raise ValueError(f"Missing SSA anchor {anchor} linked from {name}")
+                raise ValueError(f"Missing {tag} anchor {anchor} linked from {name}")
             prefix = "" if target == name else f"{target}.html"
             return f'href="{prefix}#{anchor}"'
 
-        chapters[name] = re.sub(r'\bhref="#(ssa-[^"]+)"', link, body)
-    render_reader(head, chapters, "基于 SSA 的编译器设计", "Fabrice Rastello 等 著 · 中文译稿", output,
-                  groups=groups, premise="SSA-based Compiler Design", tag="SSA")
+        chapters[name] = re.sub(rf'\bhref="#({book}-[^"]+)"', link, body)
+    render_reader(head, chapters, title, credit, output, groups=groups, premise=premise, tag=tag)
+
+
+def build_ssa(project, output):
+    build_labelled(project, output, "ssa", "基于 SSA 的编译器设计", "Fabrice Rastello 等 著 · 中文译稿",
+                   "SSA-based Compiler Design")
+
+
+def build_gc(project, output):
+    build_labelled(project, output, "gc", "垃圾回收手册", "Richard Jones、Antony Hosking、Eliot Moss 著 · 第 2 版中文译稿",
+                   "The Garbage Collection Handbook")
 
 
 def build_exams(project, output):
@@ -736,6 +748,8 @@ def main():
         build_eac(Path(temp), site / "eac-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         build_ssa(Path(temp), site / "ssa-cn")
+    with tempfile.TemporaryDirectory(dir=site) as temp:
+        build_gc(Path(temp), site / "gc-cn")
     with tempfile.TemporaryDirectory(dir=site) as temp:
         matklad_site.build(Path(temp), site / "matklad-cn", compile_chapter)
     css = hashlib.sha256((TEMPLATE / "reader.css").read_bytes()).hexdigest()[:10]

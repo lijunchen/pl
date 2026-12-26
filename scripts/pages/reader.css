@@ -411,6 +411,7 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .book-index > p { margin: .1em 0; line-height: 1.55; }
 @media (min-width: 60rem) { .book-index { columns: 2; column-gap: 2.5rem; } .book-index > h2, .book-index > p:first-of-type { column-span: all; } }
 .book-index > p:has(> .idx-sub) { padding-inline-start: 1.6em; font-size: .96em; }
+.book-index > p:has(> .idx-sub + .idx-sub) { padding-inline-start: 3.2em; }
 
 /* ── EaC semantic blocks (abstract, margins, digressions, reviews, algorithms, panels) ── */
 
@@ -485,6 +486,19 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 }
 .eac-algo .algo-line { padding-inline-start: calc(var(--indent, 0) * 1.4em); white-space: pre-wrap; }
 .eac-algo .algo-gap { height: .45em; }
+/* GC: numbered pseudocode with trailing comments, and the original book's page numbers inline. */
+.gc-algo .algo-line { position: relative; margin-inline-start: 1.9em; }
+.gc-algo .gc-ln {
+  position: absolute; inset-inline-start: -2.6em; width: 2em; text-align: right;
+  font-size: .74em; line-height: 2.35; color: var(--muted); user-select: none;
+}
+.sl-markdown-content .gc-algo .algo-line > code { background: none; padding: 0; }
+.gc-algo .gc-cm { font-size: .92em; color: var(--muted); }
+.gc-eq { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+.gc-op::before {
+  content: attr(data-page); margin-inline: .15em; vertical-align: super;
+  font-size: .62em; line-height: 0; color: var(--muted); opacity: .75;
+}
 
 .eac-panels {
   display: grid;
