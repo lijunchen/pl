@@ -61,4 +61,5 @@
 #include "content/ch10.typ"
 #include "content/ch11.typ"
 #include "content/ch12.typ"
+#include "content/ch13.typ"
 #include "content/references.typ"
