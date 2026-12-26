@@ -214,4 +214,4 @@
 #let mono(body) = text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.85em, body)
 
 // 插图封装：按原书版心（390pt 宽）的比例缩放。
-#let pic(w, h, body) = diagram(w, h, { set text(font: ("New Computer Modern", "SimSun"), lang: "zh"); body }, width: calc.min(100%, calc.max(w / 390 * 100%, 40%)))
+#let pic(w, h, k: 1, body) = diagram(w, h, { set text(font: ("New Computer Modern", "SimSun"), lang: "zh"); body }, width: calc.min(100%, calc.max(w / 390 * 100%, 40%)) * k)
