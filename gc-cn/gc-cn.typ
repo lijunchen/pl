@@ -68,4 +68,6 @@
 #include "content/ch17.typ"
 #include "content/ch18.typ"
 #include "content/ch19.typ"
+#include "content/ch20.typ"
+#include "content/ch21.typ"
 #include "content/references.typ"
