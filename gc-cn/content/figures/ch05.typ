@@ -144,7 +144,7 @@
   pth(black, none, "M118.1 300.5 L121 296 L121.2 298.3 L123.3 299.3 L118.1 300.5")
   pth(none, 0.5pt, "M172.3 356.1 L204.3 356.1")
   pth(black, none, "M207.8 356.1 L202.9 358.2 L204 356.1 L202.9 354.1 L207.8 356.1")
-  pth(none, (thickness: 0.5pt, paint: white), "M172.3 356.1 L204.3 356.1")
+  pth(none, (thickness: 0.5pt, paint: white), "M172.3 356.1 L182 356.1")
   pth(none, 0.5pt, "M253.3 311.1 C240.6 333.1 222.6 344.8 185.6 347.1")
   pth(black, none, "M182.1 347.4 L186.9 345 L185.9 347.1 L187.2 349.1 L182.1 347.4")
   pth(none, (thickness: 0.5pt, paint: white), "M253.3 311.1 C240.6 333.1 222.6 344.8 185.6 347.1")

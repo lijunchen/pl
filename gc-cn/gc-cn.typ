@@ -49,6 +49,8 @@
 #show heading.where(level: 4): set text(size: 1.0em)
 #show outline.entry.where(level: 1): it => { v(0.5em, weak: true); strong(it) }
 
+#include "content/front.typ"
+#include "content/preface.typ"
 #include "content/ch01.typ"
 #include "content/ch02.typ"
 #include "content/ch03.typ"
@@ -70,4 +72,7 @@
 #include "content/ch19.typ"
 #include "content/ch20.typ"
 #include "content/ch21.typ"
+#include "content/glossary.typ"
+#include "content/terms.typ"
 #include "content/references.typ"
+#include "content/index.typ"

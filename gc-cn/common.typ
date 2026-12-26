@@ -28,10 +28,12 @@
 // 参考文献引用。正文写 #cr("dijkstra-1976")[Dijkstra 等, 1976]，链接到参考文献中的条目。
 #let cr(key, body) = link(label("gc-ref-" + key), body)
 
-// 原书页码标记：#op(20) 表示原书第 20 页从此处开始。PDF 在页边排出原书页码，网页版只留锚点；索引据此跳转。
+// 原书页码标记：#op(20) 表示原书第 20 页从此处开始。PDF 在页边排出原书页码，网页版在行内以灰色小字标出；索引据此跳转。
 #let op(n) = {
   [#metadata(n)#label("gc-op-" + str(n))]
-  context if target() != "html" {
+  context if target() == "html" {
+    html.elem("span", attrs: (id: "gc-op-" + str(n), class: "gc-op", "data-page": str(n)))[]
+  } else {
     let p = here().position()
     box(place(dx: 170mm - p.x - 13mm, dy: -0.62em, text(size: 7pt, fill: luma(55%), style: "normal", weight: "regular", str(n))))
   }
@@ -148,11 +150,12 @@
 // 章末“需要考虑的问题”等处的引文。
 #let quote-box(body) = block(width: 100%, inset: (x: 1.5em, y: 0.3em), body)
 
-// 索引：#pg(20, 23) 给出原书页码并链接到正文中相应的标记；范围写 #pg("20–23")。
-#let pg(..ps) = ps.pos().map(p => {
-  let first = if type(p) == int { p } else { int(p.split("–").at(0)) }
+// 索引：#pg(20) 给出原书页码并链接到正文中相应的标记；范围写 #pg("20–23")。
+// 某些原书页整页都是算法或插图，正文中没有它的标记，这时用 at 指明前面最近的标记。
+#let pg(p, at: none) = {
+  let first = if at != none { at } else if type(p) == int { p } else { p.split("–").at(0) }
   link(label("gc-op-" + str(first)), str(p))
-}).join("、")
+}
 
 // LaTeX 原书中的括号除非显式放大，否则保持常规大小；Typst 会按内容自动放大配对括号，
 // 连下标、撇号、上划线、向量箭头也会让括号略微变大。内容不明显高于常规括号时，取消这种自动放大。
@@ -177,4 +180,13 @@
 }
 
 // 带编号的公式：#eq("19.1", $…$)。
-#let eq(num, body) = math.equation(block: true, numbering: _ => "(" + num + ")", number-align: right + horizon, body.body)
+#let eq(num, body) = context {
+  if target() == "html" {
+    html.elem("div", attrs: (class: "gc-eq"), {
+      math.equation(block: true, body.body)
+      html.elem("span", attrs: (class: "gc-eq-no"), "(" + num + ")")
+    })
+  } else {
+    math.equation(block: true, numbering: _ => "(" + num + ")", number-align: right + horizon, body.body)
+  }
+}

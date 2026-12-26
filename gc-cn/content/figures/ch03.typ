@@ -1,4 +1,5 @@
 #import "drawing.typ": *
+#import "../../common.typ": it, b
 
 // 第 3 章插图，按原书矢量图重绘，坐标单位 pt。
 

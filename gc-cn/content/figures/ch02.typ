@@ -1,4 +1,5 @@
 #import "drawing.typ": *
+#import "../../common.typ": it, b
 
 // 第 2 章插图，按原书矢量图重绘，坐标单位 pt。
 
@@ -11,7 +12,7 @@
   pth(none, (thickness: 0.5pt, paint: white, dash: (1.8pt, 1.8pt,)), "M174.8 30.1 L174.8 49.9")
   pth(none, 0.5pt, "M208.2 40.5 L226.9 70.1")
   pth(black, none, "M228.8 73 L224.4 69.9 L226.8 69.8 L227.9 67.8 L228.8 73")
-  pth(none, (thickness: 0.5pt, paint: white), "M163.2 40.5 L101.5 70.4 M208.2 40.5 L226.9 70.1")
+  pth(none, (thickness: 0.5pt, paint: white), "M163.2 40.5 L151.4 46.2 M208.2 40.5 L215.4 51.8")
   pth(luma(82%), none, "M164.4 97.5 L96.3 97.5 L96.3 74.8 L164.4 74.8 L164.4 97.5")
   pth(none, 0.8pt, "M164.4 97.5 L164.4 74.8 L96.3 74.8 L96.3 97.5 Z")
   pth(none, (thickness: 0.5pt, paint: black, dash: (1.8pt, 1.8pt,)), "M119.3 76.1 L119.3 95.9 M141.3 76.1 L141.3 95.9")
@@ -97,7 +98,7 @@
   pth(none, 0.5pt, "M260.5 65 L248.5 87")
   pth(black, none, "M246.8 90.1 L247.4 84.8 L248.7 86.8 L251 86.7 L246.8 90.1")
   pth(none, (thickness: 0.5pt, paint: white, dash: (1.8pt, 1.8pt,)), "M229 19.8 L229 37.8 M238 20 L238 38")
-  pth(none, (thickness: 0.5pt, paint: white), "M224.5 29 L196.5 52 M242.5 29 L246.5 51")
+  pth(none, (thickness: 0.5pt, paint: white), "M224.5 29 L220 32.7 M242.5 29 L244.2 38")
   lb(40, 160.1, [标记栈])
   lb(155, 66.8, mono("add()"))
   lb(229.4, 134.8, mono("remove()"))
