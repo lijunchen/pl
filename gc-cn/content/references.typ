@@ -1033,7 +1033,7 @@
 
 #par[Darko Stefanović, Matthew Hertz, Stephen Blackburn, Kathryn McKinley and J. Eliot Moss. Older-first garbage collection in practice: Evaluation in a Java virtual machine. In #emph[Workshop on Memory System Performance], Berlin, Germany, June 2002, pages 25–36. ACM SIGPLAN Notices 38(2 supplement), ACM Press. doi: #link("https://doi.org/10.1145/773146.773042")[10.1145/773146.773042];.] <gc-ref-stefanovic-etal-2002>
 
-#par[V. Stenning. On-the-fly garbage collection. Unpublished notes, cited by Gries \[1977\], 1976.] <gc-ref-stenning-1977>
+#par[V. Stenning. On-the-fly garbage collection. Unpublished notes, cited by Gries \[1977\], 1976.] <gc-ref-stenning-1976>
 
 #par[C.J. Stephenson. New methods of dynamic storage allocation (fast fits). In #emph[9th ACM SIGOPS Symposium on Operating Systems Principles], Bretton Woods, NH, October 1983, pages 30–32. ACM SIGOPS Operating Systems Review 17(5), ACM Press. doi: #link("https://doi.org/10.1145/800217.806613")[10.1145/800217.806613];.] <gc-ref-stephenson-1983>
 
