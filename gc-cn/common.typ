@@ -168,3 +168,10 @@
   let ink = { set text(top-edge: "bounds", bottom-edge: "bounds"); $display(#inner)$ }
   if measure(ink).height <= 1.45em.to-absolute() { ch.join() } else { it }
 }
+
+// 块的着色状态小方块（第 14 章）：w 空，g 灰，b 黑；多个字母表示从左到右各占一部分。
+#let blk(s) = {
+  let colors = (w: white, g: luma(65%), b: luma(12%))
+  let pic = box(width: 7.6pt, height: 7.6pt, stroke: 0.5pt + luma(12%), stack(dir: ltr, ..s.clusters().map(c => rect(width: 7.6pt / s.len(), height: 7.6pt, fill: colors.at(c), stroke: none))))
+  context if target() == "html" { box(html.frame(pic)) } else { box(baseline: 0.6pt, pic) }
+}
