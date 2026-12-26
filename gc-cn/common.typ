@@ -1,0 +1,162 @@
+// 各章共用的记法与中文字体约定（字体约定与 ssa-cn/common.typ 相同；网页阅读器沿用 eac-cn 的样式类名）。
+//
+// 正文汉字用宋体（SimSun），强调、加粗与标题中的汉字用直立的黑体（SimHei）。两者都只有常规字重，
+// Typst 不会伪造粗体，所以强调与加粗中的汉字看上去相同。所用字体见 README。
+#let heiti-font = "SimHei"
+
+#let upright-han(body, weight: 500) = {
+  show regex("[\\p{Han}、。〈〉《》「」『』【】〔〕（）［］，．：；？！“”—…]+"): it => context {
+    if lower(repr(text.font)).contains("math") {
+      it
+    } else if target() == "html" {
+      html.elem("span", attrs: (class: "heiti"), it)
+    } else {
+      text(font: heiti-font, style: "normal", weight: weight, it)
+    }
+  }
+  body
+}
+
+// 原书的强调与术语用斜体：西文照排斜体，汉字改用黑体（见上）。
+#let b(body) = strong(body)
+#let it(body) = emph(body)
+// 正文中的程序片段（标识符、关键字等）。
+#let tt(body) = raw(if type(body) == str { body } else { body.text })
+// 小型大写（算法名、集合名等）。
+#let sc(body) = smallcaps(body)
+
+// 参考文献引用。正文写 #cr("dijkstra-1976")[Dijkstra 等, 1976]，链接到参考文献中的条目。
+#let cr(key, body) = link(label("gc-ref-" + key), body)
+
+// 原书页码标记：#op(20) 表示原书第 20 页从此处开始。PDF 在页边排出原书页码，网页版只留锚点；索引据此跳转。
+#let op(n) = {
+  [#metadata(n)#label("gc-op-" + str(n))]
+  context if target() != "html" {
+    let p = here().position()
+    box(place(dx: 170mm - p.x - 13mm, dy: -0.62em, text(size: 7pt, fill: luma(55%), style: "normal", weight: "regular", str(n))))
+  }
+}
+
+// 伪代码。正文写 #alg("2.1", [标题], ```…```)；关键字加粗，/* … */ 注释排在行尾，行号同原书。
+// start 为首行行号；breakable 用于一页排不下的长算法。
+#let gc-keywords = regex("\b(if|else|return|for|each|in|not|while|atomic|shared|loop|continue|until|repeat|break|do|goto|to|local|coroutine)\b")
+#let code-line(txt) = {
+  show gc-keywords: it => text(weight: "bold", it)
+  text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.84em, ligatures: false, txt)
+}
+#let comment-text(txt) = text(size: 0.9em, fill: rgb("#2a3f8f"), txt.split("`").enumerate().map(((i, s)) => if calc.odd(i) { raw(s) } else { s }).join())
+#let pseudo(code, first: 1, numbered: true) = context {
+  let web = target() == "html"
+  let rows = code.text.split("\n").enumerate().map(((i, l)) => {
+    let trimmed = l.trim(" ", at: start)
+    let indent = l.len() - trimmed.len()
+    let at = trimmed.position("/*")
+    let (c, m) = if at == none { (trimmed, none) } else { (trimmed.slice(0, at).trim(" ", at: end), trimmed.slice(at)) }
+    (i + first, indent, c, m)
+  })
+  if web {
+    html.elem("div", attrs: (class: "eac-algo gc-algo"), {
+      for (n, indent, c, m) in rows {
+        if c == "" and m == none {
+          html.elem("div", attrs: (class: "algo-gap"))[]
+        } else {
+          html.elem("div", attrs: (class: "algo-line", style: "--indent:" + str(indent * 0.42)), {
+            html.elem("span", attrs: (class: "gc-ln"), if numbered { str(n) } else { "" })
+            if c != "" {
+              html.elem("code", {
+                show gc-keywords: it => html.elem("b", it)
+                c
+              })
+            }
+            if m != none { [ ]; html.elem("span", attrs: (class: "gc-cm"), comment-text(m)) }
+          })
+        }
+      }
+    })
+  } else {
+    block(width: 100%, breakable: true, inset: (x: 0.3em, y: 0.55em), stroke: (y: 0.6pt + luma(40%)), {
+      set align(left)
+      set par(first-line-indent: 0pt, leading: 0.5em, spacing: 0.3em, justify: false)
+      grid(
+        columns: (1.6em, 1fr), column-gutter: 0.6em, row-gutter: 0.46em,
+        ..rows.map(((n, indent, c, m)) => (
+          align(right, text(size: 0.6em, fill: luma(45%), if numbered { str(n) } else { "" })),
+          pad(left: indent * 0.44em, {
+            if c != "" { code-line(c) }
+            if m != none { h(1fr); box(comment-text(m)) } else if c == "" { sym.zws }
+          }),
+        )).flatten(),
+      )
+    })
+  }
+}
+#let gc-alg-block(num, caption, body, long: false) = [#show figure.caption: set align(center)
+#set figure.caption(position: top)
+#show figure: set block(breakable: long)
+#figure(
+  body,
+  placement: if long { none } else { auto },
+  caption: [算法 #num　#caption],
+  kind: "gc-alg",
+  numbering: none,
+  supplement: none,
+) #label("gc-alg-" + num)]
+#let alg(num, caption, ..codes, start: 1) = {
+  let cs = codes.pos()
+  let lines = cs.map(c => if type(c) == content and c.func() == raw { c.text.split("\n").len() } else { 1 }).sum()
+  gc-alg-block(num, caption, long: lines > 44, {
+    for c in cs { if type(c) == content and c.func() == raw { pseudo(c, first: start) } else { c } }
+  })
+}
+// 正文中不编号的代码片段。
+#let codebox(code) = block(width: 100%, inset: (left: 1.2em), pseudo(code, numbered: false))
+
+// 编号插图与表格；引用写 #fig-ref("2.1")、#tab-ref("1.1")、#alg-ref("2.1")。
+#let gc-fig(num, caption, body) = [#figure(
+  body,
+  placement: auto,
+  caption: [图 #num　#caption],
+  numbering: none,
+  supplement: none,
+) #label("gc-fig-" + num)]
+#let gc-tab(num, caption, body) = [#set figure.caption(position: top)
+#figure(
+  body,
+  placement: auto,
+  caption: [表 #num　#caption],
+  kind: "gc-tab",
+  numbering: none,
+  supplement: none,
+) #label("gc-tab-" + num)]
+#let fig-ref(num, sub: none) = link(label("gc-fig-" + num))[图 #num#if sub != none [(#sub)]]
+#let tab-ref(num) = link(label("gc-tab-" + num))[表 #num]
+#let alg-ref(num, sub: none) = link(label("gc-alg-" + num))[算法 #num#if sub != none [(#sub)]]
+// 章节引用：#ch-ref(3) 排作“第 3 章”，#sec-ref("2.6") 排作“2.6 节”。
+#let ch-ref(n) = link(label("gc-ch" + str(n)))[第 #n 章]
+#let sec-ref(num) = link(label("gc-sec-" + num.replace(".", "-")))[#num 节]
+
+// 带名目的条目（原书的 description 列表）。
+#let item(name, body) = block(inset: (left: 1.6em), above: 0.8em, below: 0.8em, par(hanging-indent: 0em)[#h(-1.6em)*#name*　#body])
+// 章末“需要考虑的问题”等处的引文。
+#let quote-box(body) = block(width: 100%, inset: (x: 1.5em, y: 0.3em), body)
+
+// 索引：#pg(20, 23) 给出原书页码并链接到正文中相应的标记；范围写 #pg("20–23")。
+#let pg(..ps) = ps.pos().map(p => {
+  let first = if type(p) == int { p } else { int(p.split("–").at(0)) }
+  link(label("gc-op-" + str(first)), str(p))
+}).join("、")
+
+// LaTeX 原书中的括号除非显式放大，否则保持常规大小；Typst 会按内容自动放大配对括号，
+// 连下标、撇号、上划线、向量箭头也会让括号略微变大。内容不明显高于常规括号时，取消这种自动放大。
+#let natural-delims(it) = context {
+  // 显式给定大小的（如 lr(size: 120%, …)）保持不变。
+  if it.size != 100% { return it }
+  // lr(⟦ … ⟧) 内部的配对括号本身又成一层 lr。
+  if it.body.func() == math.lr { return it.body }
+  let ch = if it.body.has("children") { it.body.children } else { () }
+  if ch.len() < 3 { return it }
+  let inner = ch.slice(1, -1).join()
+  // 按墨迹上下界量高：常规括号约 1em，行间分数约 1.8em，求和号约 2em。
+  let ink = { set text(top-edge: "bounds", bottom-edge: "bounds"); $display(#inner)$ }
+  if measure(ink).height <= 1.45em.to-absolute() { ch.join() } else { it }
+}
