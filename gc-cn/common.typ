@@ -119,6 +119,14 @@
   numbering: none,
   supplement: none,
 ) #label("gc-fig-" + num)]
+// 跨页插图的后半部分。
+#let gc-fig-cont(num, caption, body) = figure(
+  body,
+  placement: auto,
+  caption: [图 #num（续）　#caption],
+  numbering: none,
+  supplement: none,
+)
 #let gc-tab(num, caption, body) = [#set figure.caption(position: top)
 #figure(
   body,
