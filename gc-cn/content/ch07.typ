@@ -34,7 +34,7 @@ sequentialAllocate(n):
 - 它很简单。
 - 它很高效，不过 Blackburn 等 \[#cr("blackburn-etal-2004a")[2004a]\] 表明，对于某个 Java 系统，顺序分配与分离适应的空闲链表分配（见 #sec-ref("7.4")）的根本性能差别，大约只有总执行时间的 1%。
 - 它的缓存局部性似乎比空闲链表分配更好，特别是对于移动式回收器中对象的初次分配 \[#cr("blackburn-etal-2004a")[Blackburn 等, 2004a]\]。
-- 对于不移动对象的回收器，它可能不如空闲链表分配合适，因为未回收的对象可能把较大的空间块割裂开来，结果可供顺序分配的是许多小块，而不是一个或少数几个大块。#footnote[但也有例外，例如#ch-ref(10);描述的 immix 回收器 Blackburn 和 McKinley \[#cr("blackburn-mckinley-2008")[2008]\]。]
+- 对于不移动对象的回收器，它可能不如空闲链表分配合适，因为未回收的对象可能把较大的空间块割裂开来，结果可供顺序分配的是许多小块，而不是一个或少数几个大块。#footnote[但也有例外，例如#ch-ref(10);描述的 Blackburn 和 McKinley \[#cr("blackburn-mckinley-2008")[2008]\] 的 immix 回收器。]
 
 == 7.2　空闲链表分配 <gc-sec-7-2>
 
