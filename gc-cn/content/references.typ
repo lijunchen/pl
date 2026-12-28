@@ -446,7 +446,7 @@
 
 #par[Benjamin Goldberg and Michael Gloger. Polymorphic type reconstruction for garbage collection without tags. In #link(<gc-ref-proc-lfp-1992>)[LFP 1992], pages 53–65. doi: #link("https://doi.org/10.1145/141471.141504")[10.1145/141471.141504];.#cited(181, 183)] <gc-ref-goldberg-gloger-1992>
 
-#par[Marcelo J.R. Gonca̧lves and Andrew W. Appel. Cache performance of fast-allocating programs. In #emph[Conference on Functional Programming and Computer Architecture], La Jolla, CA, June 1995, pages 293–305. ACM Press. doi: #link("https://doi.org/10.1145/224164.224219")[10.1145/224164.224219];.#cited(175,)] <gc-ref-goncalves-appel-1995>
+#par[Marcelo J.R. Gonçalves and Andrew W. Appel. Cache performance of fast-allocating programs. In #emph[Conference on Functional Programming and Computer Architecture], La Jolla, CA, June 1995, pages 293–305. ACM Press. doi: #link("https://doi.org/10.1145/224164.224219")[10.1145/224164.224219];.#cited(175,)] <gc-ref-goncalves-appel-1995>
 
 #par[David Goodell, Pavan Balaji, Darius Buntinas, Gábor Dózsa, William Gropp, Sameer Kumar, Bronis R. de Supinski and Rajeev Thakur. Minimizing MPI resource contention in multithreaded multicore environments. In #emph[2010 IEEE International Conference on Cluster Computing], 2010, pages 1–8. doi: #link("https://doi.org/10.1109/CLUSTER.2010.11")[10.1109/CLUSTER.2010.11];.#cited(167,)] <gc-ref-goodell-etal-2010>
 
