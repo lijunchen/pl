@@ -200,3 +200,80 @@ document.addEventListener("keydown", (event) => {
   }
 });
 addEventListener("resize", () => opened && place(opened));
+
+// The search page: look for every word of the query in the plain text of each section.
+const results = document.querySelector(".search-results");
+if (results) {
+  const query = new URLSearchParams(location.search).get("q")?.trim() ?? "";
+  const status = document.querySelector(".search-status");
+  for (const box of document.querySelectorAll('.book-search input')) box.value = query;
+  if (query) search(query);
+  else document.querySelector("main .book-search input").focus();
+
+  async function search(query) {
+    status.textContent = "正在搜索……";
+    let corpus;
+    try {
+      const reply = await fetch("search.json");
+      if (!reply.ok) throw new Error(reply.status);
+      corpus = await reply.json();
+    } catch {
+      status.textContent = "无法读取搜索索引。";
+      return;
+    }
+    const words = [...new Set(query.toLowerCase().split(/\s+/))];
+    const hits = [];
+    for (const [page, title, sections] of corpus) {
+      for (const [anchor, heading, text] of sections) {
+        const low = text.toLowerCase(), head = heading.toLowerCase();
+        if (!words.every((word) => low.includes(word) || head.includes(word))) continue;
+        const count = words.reduce((sum, word) => sum + low.split(word).length - 1, 0);
+        const inHead = words.filter((word) => head.includes(word)).length;
+        hits.push({ page, title, anchor, heading, text, count, score: inHead * 20 + Math.min(count, 19) });
+      }
+    }
+    hits.sort((a, b) => b.score - a.score);
+    const shown = hits.slice(0, 60);
+    status.textContent = !hits.length ? `没有找到“${query}”。`
+      : `找到 ${hits.length} 处小节或条目` + (hits.length > shown.length ? `，列出最相关的 ${shown.length} 处。` : "。");
+    results.replaceChildren(...shown.map((hit) => item(hit, words)));
+  }
+
+  function item({ page, title, anchor, heading, text, count }, words) {
+    const li = document.createElement("li"), link = document.createElement("a"), where = document.createElement("span");
+    link.href = `${page}.html${anchor && "#" + anchor}`;
+    link.textContent = heading;
+    where.className = "search-where";
+    where.textContent = (heading === title ? "" : title) + (count > 1 ? `　${count} 次` : "");
+    li.append(link, where);
+    // Quote the lines that hold the most words of the query.
+    const lines = text.split("\n").map((line) => [words.filter((w) => line.toLowerCase().includes(w)).length, line])
+      .filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 2);
+    if (!lines.length && text) lines.push([0, text.split("\n")[0]]);  // found by its heading alone
+    for (const [, line] of lines) li.append(quote(line, words));
+    return li;
+  }
+
+  function quote(line, words) {
+    const low = line.toLowerCase(), p = document.createElement("p");
+    const first = Math.min(...words.map((w) => low.indexOf(w)).filter((i) => i >= 0));  // Infinity if none
+    const start = first > 45 && first < low.length ? first - 35 : 0, end = Math.min(line.length, start + 130);
+    if (start) p.append("……");
+    for (let i = start; i < end;) {
+      const word = words.find((w) => low.startsWith(w, i));
+      if (word) {
+        const mark = document.createElement("mark");
+        mark.textContent = line.slice(i, i + word.length);
+        p.append(mark);
+        i += word.length;
+      } else {
+        let j = i + 1;
+        while (j < end && !words.some((w) => low.startsWith(w, j))) j++;
+        p.append(line.slice(i, j));
+        i = j;
+      }
+    }
+    if (end < line.length) p.append("……");
+    return p;
+  }
+}

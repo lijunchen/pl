@@ -748,6 +748,35 @@ def decorate(content, book):
                   r'<h\1\2><span class="section-number">\3</span>', content)
 
 
+def search_entries(title, content):
+    """Split a page into [anchor, heading, text] by section, as plain text for the search page."""
+    content = re.sub(r'<(svg|nav|script)\b.*?</\1>|<sup role="doc-[^"]*">.*?</sup>', "", content, flags=re.S)
+    content = re.sub(r'(<span class="section-number">[^<]*)</span>', r"\1　</span>", content)
+    def plain(markup):
+        markup = re.sub(r"</(?:p|li|div|figcaption|td|tr|h\d)>|<br>", "\n", markup)
+        text = html.unescape(re.sub(r"<[^>]*>", "", markup)).replace("\u2060", "")
+        return re.sub(r"\s*\n\s*", "\n", re.sub(r"[ \t]+", " ", text)).strip()
+    def authors(entry):
+        names = re.split(r"(?<!\b[A-Z])\. ", entry)[0]
+        return names if names.count(", ") < 3 else names.split(", ")[0] + " 等"
+    # Glossary and bibliography entries are found one by one.
+    items = [[anchor, plain(name), plain(text)] for anchor, name, text in
+             re.findall(r'<p id="(gc-gloss-\d+)"><strong>(.*?)</strong>(.*?)</p>', content, re.S)]
+    items += [[anchor, authors(plain(text)), plain(text)] for anchor, text in
+              re.findall(r'<div id="(gc-ref-[^"]+)"><p>(.*?)</p></div>', content, re.S)]
+    if items:
+        return items
+    parts = re.split(r"<h([2-5])([^>]*)>(.*?)</h\1>", content, flags=re.S)
+    entries = []
+    for i, (before, attrs, heading, text) in enumerate(zip(parts[0::4], parts[2::4], parts[3::4], parts[4::4])):
+        # The first heading is the page's title. Other anchors sit on the heading, on the element around it,
+        # or, for the notes, on the first note.
+        anchor = i and (re.search(r'\bid="([^"]+)"', attrs) or re.search(r'<div id="([^"]+)">\s*$', before)
+                        or re.match(r'\s*<ol[^>]*>\s*<li id="([^"]+)"', text))
+        entries.append([anchor[1] if anchor else "", plain(heading).replace("\n", " ") if i else title, plain(text)])
+    return entries
+
+
 def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag="", contents_name="index",
                   follow=False):
     """Write the pages. With follow, the contents menu indents subsections and keeps the current section in view."""
@@ -784,7 +813,9 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
 
     def page(name, heading, nav, content, sections=""):
         markup = head.replace("</head>", f"<title>{heading}</title></head>")
-        sidebar = (f'<nav class="book-sidebar{" follow" if follow else ""}" aria-label="全书目录"><details open>'
+        search = ('<form class="book-search" role="search" action="search.html"><input type="search" name="q" '
+                  'placeholder="搜索全书" aria-label="搜索全书"></form>') if follow and name != "search" else ""
+        sidebar = (f'<nav class="book-sidebar{" follow" if follow else ""}" aria-label="全书目录">{search}<details open>'
                    '<summary>全书目录</summary>' + chapter_items(name, sections) + '</details></nav>')
         markup += (f'<body>{sidebar}<div class="reading-column"><nav class="page-nav">{nav}</nav>'
                    f'<main class="sl-markdown-content">{content}</main></div>'
@@ -796,6 +827,7 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         catalog += '<a href="index.html">首页索引</a>'
     contents = f'<a href="{contents_name}.html">全书目录</a>'
     names = list(chapters)
+    corpus = []
     for i, (name, content) in enumerate(chapters.items()):
         sections = []
 
@@ -830,11 +862,19 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
             nav.append(f'<a rel="prev" href="{names[i-1]}.html">上一章</a>')
         if i + 1 < len(names):
             nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
+        if follow and name not in ("cover", "terms", "book-index"):
+            corpus.append([name, plain, search_entries(plain, content)])
         if follow:  # Chapters are long: repeat the way on, by title, at the end.
             ends = [f'<a rel="{rel}" href="{names[j]}.html">{labels[names[j]]}</a>'
                     for rel, j in (("prev", i - 1), ("next", i + 1)) if 0 <= j < len(names)]
             content += f'<nav class="page-end" aria-label="前后章">{"".join(ends)}</nav>'
         page(name, plain + " · " + title, "".join(nav), content, "".join(sections))
+    if follow:
+        (output / "search.json").write_text(json.dumps(corpus, ensure_ascii=False, separators=(",", ":")))
+        page("search", "搜索 · " + title, catalog + contents,
+             '<h2>搜索全书</h2><form class="book-search" role="search"><input type="search" name="q" aria-label="搜索全书">'
+             '</form><p class="search-status" role="status">可输入多个词，以空格分隔；中英文皆可。</p>'
+             '<ol class="search-results"></ol>')
     # The title page reads as an inference rule: the original title over the bar, the translation below.
     page(contents_name, title, catalog,
          f'<header class="book-title"><div class="inference-head"><p class="premise" lang="en">{premise}</p>'

@@ -99,6 +99,19 @@ a:hover { color: var(--rule); }
 .book-sidebar ul ul a:hover { color: var(--type); }
 .book-sidebar ul ul .sub a { padding-inline-start: 2.1rem; font-size: .94em; }
 .book-sidebar ul ul a[aria-current="location"] { color: var(--type); background: var(--wash); }
+.book-search { margin: 0 0 .5rem; padding-inline: .6rem .1rem; }
+.book-search input {
+  box-sizing: border-box; width: 100%; padding: .35rem .6rem; font: inherit; color: var(--ink);
+  background: var(--raised); border: 1px solid var(--line); border-radius: 3px;
+}
+.book-search input:focus-visible { outline: 2px solid var(--type); outline-offset: 1px; }
+main .book-search { padding: 0; max-width: 28rem; }
+.search-status { color: var(--muted); }
+.sl-markdown-content .search-results { list-style: none; padding: 0; }
+.search-results li { margin-block: 1.2em; }
+.search-results p { margin: .25em 0 0; font-size: .94em; }
+.search-where { margin-inline-start: .8em; font-size: .88em; color: var(--muted); }
+.search-results mark { color: inherit; background: var(--rule-wash); box-shadow: 0 1px var(--rule); }
 .part-title {
   margin: 1.3rem 0 .3rem; padding: .5rem .6rem 0;
   border-top: 1px solid var(--line);
