@@ -393,8 +393,11 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
   .rule-box .rule-row { flex-direction: column; align-items: center; }
 }
 @media print {
-  .book-sidebar, .page-nav, .page-end { display: none; }
+  .book-sidebar, .page-nav, .page-end, .note-pop, main .gc-letters { display: none; }
+  html { font-size: 10.5pt; background: none; }
   body { display: block; max-width: none; background: none; }
+  h2, h3, h4, h5, figcaption { break-after: avoid; }
+  pre, svg, tr, .eac-algo { break-inside: avoid; }
 }
 
 /* ── Highlights: "new in this system" (grey) and MPRI's green/red marks ── */
