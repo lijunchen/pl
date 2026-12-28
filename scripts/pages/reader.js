@@ -145,11 +145,25 @@ async function preview(ref) {
     box.className = "preview sl-markdown-content";
     box.append(copy);
     close();
+    if (here) mark(target, ref);
+    const lines = mark(copy, ref);
     show(ref, jump(ref, "转到原处"), box);
+    if (lines.length) pop.scrollTop = lines[0].offsetTop - pop.clientHeight / 2;
   } catch {
     pages.delete(address);
     location.href = ref.href;
   }
+}
+
+// Mark the lines of an algorithm that a reference such as “第 16～17 行” names (data-lines="16-17").
+function mark(algorithm, ref) {
+  const named = ref.closest("[data-lines]")?.dataset.lines.split(",").map((part) => part.split("-").map(Number)) ?? [];
+  const lines = [...algorithm.querySelectorAll(".algo-line")];
+  for (const line of lines) {
+    const number = Number(line.querySelector(".gc-ln")?.textContent);
+    line.classList.toggle("named", named.some(([from, to = from]) => from <= number && number <= to));
+  }
+  return lines.filter((line) => line.classList.contains("named"));
 }
 
 function inView(id) {
@@ -183,7 +197,14 @@ document.addEventListener("click", (event) => {
   const plain = !event.ctrlKey && !event.metaKey && !event.shiftKey;
   const source = plain && event.target.closest('main a[href^="references.html#gc-ref-"]');
   const exhibit = plain && event.target.closest('main a:is([href*="#gc-alg-"], [href^="#gc-fig-"], [href^="#gc-tab-"])');
-  if (source || (exhibit && !inView(decodeURIComponent(exhibit.hash.slice(1))))) {
+  const id = exhibit && decodeURIComponent(exhibit.hash.slice(1));
+  if (exhibit && exhibit.closest("[data-lines]") && inView(id)) {
+    event.preventDefault();
+    close();
+    mark(document.getElementById(id), exhibit);
+    return;
+  }
+  if (source || (exhibit && !inView(id))) {
     event.preventDefault();
     if ((source || exhibit) === opened) close();
     else if (source) cite(source);

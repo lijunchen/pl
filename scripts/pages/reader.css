@@ -531,6 +531,11 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 /* The first mention of a glossary term in a chapter: a quiet dotted line, so that it does not compete with other links. */
 a.gc-term { color: inherit; text-decoration: underline dotted 1px var(--muted); text-underline-offset: .3em; }
 a.gc-term:hover, a.gc-term[aria-expanded="true"] { color: var(--type); text-decoration-color: currentColor; }
+/* A reference to lines of an algorithm, and those lines once it is followed. */
+.sl-markdown-content .gc-lines a { color: inherit; text-decoration: underline 1px var(--muted); text-underline-offset: .3em; }
+.sl-markdown-content .gc-lines a:is(:hover, [aria-expanded="true"]) { color: var(--type); text-decoration-color: currentColor; }
+.gc-algo .algo-line.named { background: var(--rule-wash); box-shadow: 0 0 0 .1em var(--rule-wash); }
+.gc-algo .algo-line.named .gc-ln { color: var(--rule); font-weight: 700; }
 .note-pop p { margin: 0 0 .3em; }
 .note-pop .preview figure { margin-block: .4em 0; }
 .note-pop .preview .gc-algo { margin-block: .6em 0; }

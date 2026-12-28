@@ -145,6 +145,11 @@
 #let fig-ref(num, sub: none) = link(label("gc-fig-" + num))[图 #num#if sub != none [(#sub)]]
 #let tab-ref(num) = link(label("gc-tab-" + num))[表 #num]
 #let alg-ref(num, sub: none) = link(label("gc-alg-" + num))[算法 #num#if sub != none [(#sub)]]
+// 算法的行：#line-ref("2.2", "16-17")[第 16～17 行] 链接到该算法，网页版还会标出这些行。
+#let line-ref(num, lines, body) = context {
+  let to = link(label("gc-alg-" + num), body)
+  if target() == "html" { html.elem("span", attrs: (class: "gc-lines", data-lines: lines), to) } else { to }
+}
 // 章节引用：#ch-ref(3) 排作“第 3 章”，#sec-ref("2.6") 排作“2.6 节”。
 #let ch-ref(n) = link(label("gc-ch" + str(n)))[第 #n 章]
 #let sec-ref(num) = link(label("gc-sec-" + num.replace(".", "-")))[#num 节]
