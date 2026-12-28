@@ -110,7 +110,10 @@ main .book-search { padding: 0; max-width: 28rem; }
 .sl-markdown-content .search-results { list-style: none; padding: 0; }
 .search-results li { margin-block: 1.2em; }
 .search-results p { margin: .25em 0 0; font-size: .94em; }
+.sl-markdown-content .search-results p a { color: inherit; text-decoration: none; }
+.sl-markdown-content .search-results p a:hover { text-decoration: underline; text-decoration-color: var(--muted); }
 .search-where { margin-inline-start: .8em; font-size: .88em; color: var(--muted); }
+::target-text { color: inherit; background: var(--rule-wash); }
 .search-results mark { color: inherit; background: var(--rule-wash); box-shadow: 0 1px var(--rule); }
 .part-title {
   margin: 1.3rem 0 .3rem; padding: .5rem .6rem 0;

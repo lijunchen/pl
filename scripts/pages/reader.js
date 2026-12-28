@@ -250,12 +250,39 @@ if (results) {
     const lines = text.split("\n").map((line) => [words.filter((w) => line.toLowerCase().includes(w)).length, line])
       .filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 2);
     if (!lines.length && text) lines.push([0, text.split("\n")[0]]);  // found by its heading alone
-    for (const [, line] of lines) li.append(quote(line, words));
+    for (const [n, line] of lines) {
+      const p = document.createElement("p"), to = document.createElement("a");
+      to.href = link.getAttribute("href") + (n ? textFragment(line, words, anchor) : "");
+      to.append(...quote(line, words));
+      p.append(to);
+      li.append(p);
+    }
     return li;
   }
 
+  // Scroll to the clause that holds the first match; a browser that cannot find it goes to the section.
+  function textFragment(line, words, anchor) {
+    const low = line.toLowerCase();
+    const at = Math.min(...words.map((w) => low.indexOf(w)).filter((i) => i >= 0));
+    const stop = /[，。；：！？、（）“”]/;
+    let from = at, to = at;
+    const widen = () => {
+      while (from > 0 && !stop.test(line[from - 1])) from--;
+      while (to < line.length && !stop.test(line[to])) to++;
+    };
+    widen();
+    // A clause of a word or two could be found anywhere on the page: take in its neighbours.
+    while (to - from < 10 && (from > 0 || to < line.length)) {
+      from = Math.max(0, from - 1);
+      to = Math.min(line.length, to + 1);
+      widen();
+    }
+    const clause = line.slice(from, to).trim();
+    return clause ? `${anchor ? "" : "#"}:~:text=${encodeURIComponent(clause).replaceAll("-", "%2D")}` : "";
+  }
+
   function quote(line, words) {
-    const low = line.toLowerCase(), p = document.createElement("p");
+    const low = line.toLowerCase(), p = document.createDocumentFragment();
     const first = Math.min(...words.map((w) => low.indexOf(w)).filter((i) => i >= 0));  // Infinity if none
     const start = first > 45 && first < low.length ? first - 35 : 0, end = Math.min(line.length, start + 130);
     if (start) p.append("……");
@@ -274,6 +301,16 @@ if (results) {
       }
     }
     if (end < line.length) p.append("……");
-    return p;
+    return [p];
   }
 }
+
+// "/" goes to the search box.
+document.addEventListener("keydown", (event) => {
+  const box = document.querySelector(".book-search input");
+  if (event.key !== "/" || !box || event.ctrlKey || event.metaKey || event.altKey
+      || event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  event.preventDefault();
+  box.focus();
+  box.select();
+});

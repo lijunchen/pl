@@ -617,6 +617,15 @@ def build_labelled(project, output, book, title, credit, premise):
         icon = re.compile(r'<svg (style="overflow: visible; width: 0\.\d+em; height: 0\.\d+em;")')
         chapters = {name: icon.sub(r'<svg class="true-icon" \1', body.replace('<div class="eac-figure">', '<div class="eac-figure true-colour">'))
                     for name, body in chapters.items()}
+        # The little pictures of a block's slots in chapter 14: black, grey and empty parts, from the start of the block.
+        parts = {"#1f1f1f": "黑", "#a6a6a6": "灰", "#ffffff": "空"}
+
+        def name_icon(match):
+            fills = [parts[f] for f in re.findall(r'<path fill="(#\w+)"', match[0]) if f in parts]
+            label = f"{'、'.join(fills)}的块" if len(fills) > 1 else f"全{fills[0]}的块"
+            return match[0].replace("<svg ", f'<svg role="img" aria-label="{label}" ', 1)
+        chapters = {name: re.sub(r'<svg class="true-icon"(?:(?!</svg>).)*</svg>', name_icon, body, flags=re.S)
+                    for name, body in chapters.items()}
 
     if book == "gc":  # Give each drawing its caption as the text for screen readers.
         figure = re.compile(r'<figure>(?:(?!</figure>).)*</figure>', re.S)
