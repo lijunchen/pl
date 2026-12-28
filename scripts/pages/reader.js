@@ -94,6 +94,29 @@ function define(ref) {
   return show(ref, text, more);
 }
 
+// A citation shows its entry in place. The bibliography is one long page, so fetch it once, on first use;
+// if that fails, follow the link as usual.
+let bibliography = null;
+async function cite(ref) {
+  try {
+    bibliography ??= fetch(ref.href.split("#")[0]).then((reply) => {
+      if (!reply.ok) throw new Error(reply.status);
+      return reply.text();
+    }).then((text) => new DOMParser().parseFromString(text, "text/html"));
+    const entry = (await bibliography).getElementById(decodeURIComponent(ref.hash.slice(1)));
+    const text = document.importNode(entry.closest("p") ?? entry.querySelector("p") ?? entry, true);
+    for (const el of [text, ...text.querySelectorAll("[id]")]) el.removeAttribute("id");
+    const more = document.createElement("a");
+    more.href = ref.href;
+    more.textContent = "在参考文献中查看";
+    close();
+    show(ref, text, more);
+  } catch {
+    bibliography = null;
+    location.href = ref.href;
+  }
+}
+
 function open(ref) {
   if (ref.matches(".gc-term")) return define(ref);
   const note = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
@@ -115,6 +138,13 @@ document.addEventListener("click", (event) => {
     close();
     if (!same && open(ref)) event.preventDefault();
     else if (same) event.preventDefault();
+    return;
+  }
+  const source = event.target.closest('main a[href^="references.html#gc-ref-"]');
+  if (source && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    event.preventDefault();
+    if (source === opened) close();
+    else cite(source);
     return;
   }
   if (opened && !pop.contains(event.target)) close();
