@@ -513,6 +513,8 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 a.gc-term { color: inherit; text-decoration: underline dotted 1px var(--muted); text-underline-offset: .3em; }
 a.gc-term:hover, a.gc-term[aria-expanded="true"] { color: var(--type); text-decoration-color: currentColor; }
 .note-pop p { margin: 0 0 .3em; }
+.note-pop .preview figure { margin-block: .4em 0; }
+.note-pop .preview .gc-algo { margin-block: .6em 0; }
 @media print { a.gc-term { text-decoration: none; } }
 /* Letter headings and the row of letters above them (glossary, index). */
 .gc-letters {
