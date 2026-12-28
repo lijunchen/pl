@@ -565,3 +565,6 @@ p:has(> [id^="gc-idx-"]:target), p:has([id^="gc-term-"]:target) { background: va
 @media (max-width: 45em) {
   .eac-panels { grid-template-columns: 1fr; }
 }
+
+/* An apostrophe in a Latin word, set apart from the Chinese closing quote. */
+.latin { font-family: "Helvetica Neue", Arial, "Liberation Sans", Roboto, "DejaVu Sans", sans-serif; }

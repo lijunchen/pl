@@ -645,6 +645,10 @@ def build_labelled(project, output, book, title, credit, premise):
 
     if book == "gc":
         link_glossary(chapters)
+        # An apostrophe in a Latin word must not come from the Chinese font, where it is as wide as a character.
+        apostrophe = re.compile(r"(<(svg|script|math|code)\b.*?</\2>|<[^>]*>)|(?<=[A-Za-z])’|’(?=[A-Za-z0-9])", re.S)
+        for name, body in chapters.items():
+            chapters[name] = apostrophe.sub(lambda m: m[1] or '<span class="latin">’</span>', body)
         targets.update((anchor, "glossary") for anchor in re.findall(r'\bid="(gc-gloss-\d+)"', chapters["glossary"]))
 
     # Typst compiles each reader page separately. Route label links using the exported anchors.
