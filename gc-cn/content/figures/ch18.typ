@@ -3,9 +3,15 @@
 
 // 第 18 章插图，按原书矢量图重绘，坐标单位 pt。
 
-#let fig-18-1 = pic(330, 84, {
-  let c(x, y, s) = at(x, y, text(size: 9pt, raw(s))); at(20, 0, text(size: 9pt)[_线程 1_　`Write(o,i,x)`]); at(190, 0, text(size: 9pt)[_线程 2_　`Write(o,i,y)`])
-  c(20, 18, "addReference(x)"); c(190, 18, "addReference(y)"); c(20, 33, "old ← o[i]"); c(190, 33, "old ← o[i]"); c(20, 48, "deleteReference(old)"); c(190, 48, "deleteReference(old)"); c(20, 63, "o[i] ← x"); c(190, 63, "o[i] ← y")
+#let fig-18-1 = pic(330, 78, {
+  let c(x, y, s) = lb(x, y, mono(s), size: 9, al: left)
+  lb(30, 6, [*线程 1*　#mono("Write(o,i,x)")], size: 9, al: left)
+  lb(180, 6, [*线程 2*　#mono("Write(o,i,y)")], size: 9, al: left)
+  pth(none, 0.5pt, "M24 14 L306 14")
+  for (n, l) in ("addReference(#)", "old ← o[i]", "deleteReference(old)", "o[i] ← #").enumerate() {
+    c(30, 23 + 14 * n, l.replace("#", "x"))
+    c(180, 23 + 14 * n, l.replace("#", "y"))
+  }
 })
 
 #let fig-18-2 = pic(324.1, 104.4, {
@@ -45,16 +51,16 @@
   pth(luma(58%), none, "M201 82.8 L196.9 79.4 L199.3 79.5 L200.5 77.5 L201 82.8")
   pth(none, 0.5pt, "M173 30.3 L147.2 79.9")
   pth(black, none, "M145.6 83.1 L146.1 77.7 L147.4 79.7 L149.7 79.6 L145.6 83.1")
-  lb(299, 81, [某个线程的])
-  lb(299, 88, [日志])
-  lb(79, 89.1, [B])
-  lb(196, 89.1, [C])
-  lb(142, 89.1, [D])
-  lb(20, 35, [回收器的])
-  lb(20, 42, [日志])
-  lb(151, 24.7, [A])
-  lb(132.3, 54.4, [X], size: 12.3, fill: luma(58%))
-  lb(185.8, 54.4, [X], size: 12.3, fill: luma(58%))
+  lb(299, 79.6, [某个线程的])
+  lb(299, 88.6, [日志])
+  lb(79, 88.8, [B])
+  lb(196, 88.8, [C])
+  lb(142, 88.8, [D])
+  lb(20, 33.6, [回收器的])
+  lb(20, 42.6, [日志])
+  lb(151, 24.3, [A])
+  lb(132.3, 53.9, [X], size: 12.3, fill: luma(58%))
+  lb(185.8, 53.9, [X], size: 12.3, fill: luma(58%))
 })
 
 #let fig-18-3 = pic(284.9, 150, {
@@ -108,9 +114,9 @@
   pth(none, (thickness: 0.3pt, paint: black, dash: (4pt, 1.8pt,)), "M31.3 70.5 C25.7 102.3 37 113.3 52.7 131.1")
   pth(black, none, "M55.1 133.8 L50.2 131.4 L52.6 131 L53.3 128.7 L55.1 133.8")
   pth(black, none, "M31.9 67.5 C32.1 69 32.7 70.9 33.5 72.1 L31.3 70.9 L28.8 71.3 C29.9 70.4 31.1 68.8 31.9 67.5")
-  lb(136.9, 60, [Y])
-  lb(136.9, 6, [Z])
-  lb(21.1, 60.4, [X])
-  lb(97.4, 64.5, [X], size: 18, fill: luma(65%))
+  lb(136.9, 61.2, [Y])
+  lb(136.9, 7.2, [Z])
+  lb(21.1, 61.6, [X])
+  lb(97.4, 67.4, [X], size: 18, fill: luma(65%))
   lb(36.9, 134.2, [日志], angle: -90deg)
 })

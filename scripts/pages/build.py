@@ -520,6 +520,41 @@ def build_labelled(project, output, book, title, credit, premise):
                 raise ValueError(f"Duplicate {tag} anchor {anchor} in {name} and {targets[anchor]}")
             targets[anchor] = name
 
+    if book == "gc":  # Keep each footnote mark, and the punctuation around a formula, off the wrong line.
+        note = (r'<span id="[^"]*" style="display:inline-block;width:0em"></span>'
+                r'<sup role="doc-noteref">(?:(?!</sup>).)*</sup>')
+        mark = re.compile(r'([^\s<>&;]{1,2}' + note + ')', re.S)
+        formula = re.compile(r'([（“]?<span class="tapl-math"[^>]*><span class="math-semantic"><math>(?:(?!</math>).)*</math>'
+                             r'</span><span class="math-ink"[^>]*>(?:(?!</svg>).)*</svg></span></span>(?:[，。、；：！？）”]+(?:'
+                             + note + ')?|' + note + r')|（<svg(?:(?!</svg>).)*</svg>）)', re.S)
+        nobr = r'<span class="nobr">\1</span>'
+        chapters = {name: mark.sub(nobr, formula.sub(nobr, body)) for name, body in chapters.items()}
+        # On a phone, scroll wide figures and tables instead of shrinking them or breaking cells after every character.
+        cell = re.compile(r'(<td[^>]*>|<br>)([^<>]{2,6}|\w+ → \w+)(?=<br>|</td>)')
+        wide = re.compile(r'(<div class="eac-figure"><svg style=")([^"]*" viewBox="0 0 (?:4[3-9]|[5-9]\d)\d[ .])')
+        chapters = {name: wide.sub(r'\1min-width: 36em; \2', cell.sub(r'\1<span class="nobr">\2</span>', body))
+                    for name, body in chapters.items()}
+        # The text speaks of black, grey and white objects, so the dark theme must not invert the drawings.
+        icon = re.compile(r'<svg (style="overflow: visible; width: 0\.\d+em; height: 0\.\d+em;")')
+        chapters = {name: icon.sub(r'<svg class="true-icon" \1', body.replace('<div class="eac-figure">', '<div class="eac-figure true-colour">'))
+                    for name, body in chapters.items()}
+
+    if book == "gc":  # Give each drawing its caption as the text for screen readers.
+        figure = re.compile(r'<figure>(?:(?!</figure>).)*</figure>', re.S)
+        drawing = re.compile(r'(<div class="eac-figure[^"]*">)<svg ')
+        for name, body in chapters.items():
+            label = ""
+
+            def describe(match):
+                nonlocal label
+                caption = re.search(r'<figcaption[^>]*>(.*?)</figcaption>', match[0], re.S)
+                if caption:
+                    label = re.sub(r'\s+', ' ', re.sub(r'<svg.*?</svg>|<[^>]*>', '', caption[1], flags=re.S)).strip().replace('"', "&quot;")
+                text = label if caption else label + "（续）"
+                return drawing.sub(lambda m: f'{m[1]}<svg role="img" aria-label="{text}" ', match[0]) if label else match[0]
+
+            chapters[name] = figure.sub(describe, body)
+
     # Typst compiles each reader page separately. Route label links using the exported anchors.
     for name, body in chapters.items():
         def link(match):

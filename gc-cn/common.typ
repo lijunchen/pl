@@ -47,14 +47,18 @@
   text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 0.84em, ligatures: false, txt)
 }
 #let comment-text(txt) = text(size: 0.9em, fill: rgb("#2a3f8f"), txt.split("`").enumerate().map(((i, s)) => if calc.odd(i) { raw(s) } else { s }).join())
-#let pseudo(code, first: 1, numbered: true) = context {
+// gap：行距。行数略多于一页的算法收紧行距，使它排在一页之内。
+#let pseudo(code, first: 1, numbered: true, gap: 0.46em) = context {
   let web = target() == "html"
-  let rows = code.text.split("\n").enumerate().map(((i, l)) => {
+  let src = code.text.split("\n")
+  let rows = src.enumerate().map(((i, l)) => {
+    // 单独一个“~”表示不编号的空行：原书在此换页，没有空行，连排时须把两个过程隔开。
+    if l == "~" { return ("", 0, "", none) }
     let trimmed = l.trim(" ", at: start)
     let indent = l.len() - trimmed.len()
     let at = trimmed.position("/*")
     let (c, m) = if at == none { (trimmed, none) } else { (trimmed.slice(0, at).trim(" ", at: end), trimmed.slice(at)) }
-    (i + first, indent, c, m)
+    (i + first - src.slice(0, i).filter(x => x == "~").len(), indent, c, m)
   })
   if web {
     html.elem("div", attrs: (class: "eac-algo gc-algo"), {
@@ -76,11 +80,11 @@
       }
     })
   } else {
-    block(width: 100%, breakable: true, inset: (x: 0.3em, y: 0.55em), stroke: (y: 0.6pt + luma(40%)), {
+    block(width: 100%, breakable: true, inset: (x: 0.3em, y: if gap < 0.25em { 0.4em } else { 0.55em }), stroke: (y: 0.6pt + luma(40%)), {
       set align(left)
       set par(first-line-indent: 0pt, leading: 0.5em, spacing: 0.3em, justify: false)
       grid(
-        columns: (1.6em, 1fr), column-gutter: 0.6em, row-gutter: 0.46em,
+        columns: (1.6em, 1fr), column-gutter: 0.6em, row-gutter: gap,
         ..rows.map(((n, indent, c, m)) => (
           align(right, text(size: 0.6em, fill: luma(45%), if numbered { str(n) } else { "" })),
           pad(left: indent * 0.44em, {
@@ -106,8 +110,8 @@
 #let alg(num, caption, ..codes, start: 1) = {
   let cs = codes.pos()
   let lines = cs.map(c => if type(c) == content and c.func() == raw { c.text.split("\n").len() } else { 1 }).sum()
-  gc-alg-block(num, caption, long: lines > 44, {
-    for c in cs { if type(c) == content and c.func() == raw { pseudo(c, first: start) } else { c } }
+  gc-alg-block(num, caption, long: lines > 56, {
+    for c in cs { if type(c) == content and c.func() == raw { pseudo(c, first: start, gap: if lines <= 44 or lines > 56 { 0.46em } else if lines <= 50 { 0.37em } else if lines <= 53 { 0.29em } else { 0.24em }) } else { c } }
   })
 }
 // 正文中不编号的代码片段。

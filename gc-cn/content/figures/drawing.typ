@@ -202,10 +202,10 @@
   place(top + left, curve(fill: fill, stroke: stroke, ..elems))
 }
 
-// 图中文字：以 (x, y) 为中心（al 为 left／right 时以该侧中点为准）。
+// 图中文字：以 (x, y) 为中心（al 为 left／right 时以该侧中点为准）；宽度取自身宽度，比画布宽时也不折行。
 #let lb(x, y, body, size: 8, al: center, w: auto, angle: 0deg, fill: black) = context {
   let it = text(size: size * 1pt, fill: fill, body)
-  let b = if w == auto { box(it) } else { box(width: w * 1pt, { set par(justify: false, leading: 0.55em); align(al, it) }) }
+  let b = if w == auto { box(width: measure(box(it)).width + 0.01pt, it) } else { box(width: w * 1pt, { set par(justify: false, leading: 0.55em); align(al, it) }) }
   let r = if angle == 0deg { b } else { rotate(angle, reflow: true, b) }
   let s = measure(r)
   let dx = if al == left { 0pt } else if al == right { s.width } else { s.width / 2 }

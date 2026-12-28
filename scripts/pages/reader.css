@@ -453,6 +453,13 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 @media (prefers-color-scheme: dark) {
   .eac-figure > svg { filter: invert(.9) hue-rotate(180deg); }
 }
+/* Drawings whose black, grey and white carry meaning keep their colours, on a light sheet in the dark theme. */
+.sl-markdown-content .eac-figure.true-colour { overflow-x: auto; padding: .7em .9em; }
+@media (prefers-color-scheme: dark) {
+  .sl-markdown-content .eac-figure.true-colour { background: #fff; border-radius: 4px; }
+  .eac-figure.true-colour > svg { filter: none; }
+  svg.true-icon { outline: 1px solid #a8a8b0; }
+}
 
 .eac-digression {
   margin: 1.6em 0; padding: .85em 1.2em;
