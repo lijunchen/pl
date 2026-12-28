@@ -121,7 +121,7 @@ Wilson 把针对 D2/T2 变更的解决办法称为#it[起始快照]（snapshot-a
 
 仅有的其他动作，即把对象恢复为白色，或者不经扫描就把对象置为黑色，会破坏不变式。#alg-ref("15.1") 和#alg-ref("15.2") 列举了并发回收的各种经典屏障技术。我们按照 Hellyer 等 \[#cr("hellyer-etal-2010")[2010]\] 的做法，把屏障标为 `atomic`，但只要谨慎，也可以放宽这一要求。对于每种处理器类型（内存模型），实现者都需要确定在哪里使用单独的原子操作，或在哪里放置栅栏，以免内存访问的次序出错。
 
-#alg("15.1", [灰色赋值器屏障\ #text(size: 0.85em)[Hellyer 等 \[#cr("hellyer-etal-2010")[2010]\]，doi: `10.1145/1806651.1806666` \ © 2010 Association for Computing Machinery, Inc. 经许可转载]], [*(a)* Steele \[#cr("steele-1975")[1975], #cr("steele-1976")[1976]\] 屏障], ```
+#alg("15.1", [灰色赋值器屏障\ #text(size: 0.85em)[Hellyer 等 \[#cr("hellyer-etal-2010")[2010]\]，doi: #link("https://doi.org/10.1145/1806651.1806666")[`10.1145/1806651.1806666`] \ © 2010 Association for Computing Machinery, Inc. 经许可转载]], [*(a)* Steele \[#cr("steele-1975")[1975], #cr("steele-1976")[1976]\] 屏障], ```
 atomic Write(src, i, ref):
    src[i] ← ref
    if isBlack(src)
@@ -139,7 +139,7 @@ atomic Write(src, i, ref):
       shade(ref)
 ```)
 
-#alg("15.2", [黑色赋值器屏障\ #text(size: 0.85em)[Hellyer 等 \[#cr("hellyer-etal-2010")[2010]\]，doi: `10.1145/1806651.1806666` \ © 2010 Association for Computing Machinery, Inc. 经许可转载]], [*(a)* Baker \[#cr("baker-1978")[1978]\] 屏障], ```
+#alg("15.2", [黑色赋值器屏障\ #text(size: 0.85em)[Hellyer 等 \[#cr("hellyer-etal-2010")[2010]\]，doi: #link("https://doi.org/10.1145/1806651.1806666")[`10.1145/1806651.1806666`] \ © 2010 Association for Computing Machinery, Inc. 经许可转载]], [*(a)* Baker \[#cr("baker-1978")[1978]\] 屏障], ```
 atomic Read(src, i):
    ref ← src[i]
    if isGrey(src)

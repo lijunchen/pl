@@ -97,6 +97,8 @@ a:hover { color: var(--rule); }
 }
 .book-sidebar ul ul a { color: var(--muted); padding-block: .22rem; }
 .book-sidebar ul ul a:hover { color: var(--type); }
+.book-sidebar ul ul .sub a { padding-inline-start: 2.1rem; font-size: .94em; }
+.book-sidebar ul ul a[aria-current="location"] { color: var(--type); background: var(--wash); }
 .part-title {
   margin: 1.3rem 0 .3rem; padding: .5rem .6rem 0;
   border-top: 1px solid var(--line);
@@ -502,6 +504,18 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .sl-markdown-content .gc-algo .algo-line > code { background: none; padding: 0; }
 .gc-algo .gc-cm { font-size: .92em; color: var(--muted); }
 .gc-eq { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+/* Letter headings and the row of letters above them (glossary, index). */
+.gc-letters {
+  position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; column-span: all;
+  margin: 1em 0; padding: .35em 0; background: var(--paper); border-block: 1px solid var(--line);
+}
+main:has(.gc-letters) { overflow-x: clip; } /* a scroll container would keep the row from sticking */
+.gc-letters a { padding: .1em .42em; text-decoration: none; font-weight: 600; }
+.gc-letters a:hover { background: var(--type-wash); }
+.sl-markdown-content .gc-letter { column-span: all; margin: 1.3em 0 .4em; font-size: 1.15em; scroll-margin-top: 3.6rem; }
+[id^="gc-idx-"], [id^="gc-term-"] { scroll-margin-top: 4.5rem; }
+p:has(> [id^="gc-idx-"]:target), p:has([id^="gc-term-"]:target) { background: var(--type-wash); }
+@media (max-width: 40rem) { .gc-letters { position: static; } .sl-markdown-content .gc-letter { scroll-margin-top: 1rem; } }
 .gc-op::before {
   content: attr(data-page); margin-inline: .15em; vertical-align: super;
   font-size: .62em; line-height: 0; color: var(--muted); opacity: .75;

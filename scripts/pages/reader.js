@@ -7,6 +7,41 @@ function fitMenu() { if (menu) menu.open = desktop.matches; }
 fitMenu();
 desktop.addEventListener("change", fitMenu);
 
+// In the long book's menu, mark the section being read and keep it in view.
+const follow = document.querySelector(".book-sidebar.follow");
+if (follow) {
+  const items = [...follow.querySelectorAll('ul ul a[href^="#"]')]
+    .map((link) => [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))])
+    .filter(([, target]) => target);
+  let current = null, waiting = false;
+  function reveal(link) {
+    if (!desktop.matches || !link) return;
+    const box = follow.getBoundingClientRect(), item = link.getBoundingClientRect();
+    if (item.top < box.top + 40 || item.bottom > box.bottom - 40) {
+      follow.scrollTop += item.top - box.top - box.height / 3;
+    }
+  }
+  function track() {
+    waiting = false;
+    const line = innerHeight / 4;
+    let next = null;
+    for (const [link, target] of items) {
+      if (target.getBoundingClientRect().top > line) break;
+      next = link;
+    }
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    current = next;
+    reveal(next);
+  }
+  reveal(follow.querySelector('[aria-current="page"]'));
+  track();
+  addEventListener("scroll", () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(track); }
+  }, { passive: true });
+}
+
 const pop = document.createElement("aside");
 pop.className = "note-pop";
 pop.id = "note-pop";

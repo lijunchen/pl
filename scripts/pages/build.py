@@ -566,7 +566,8 @@ def build_labelled(project, output, book, title, credit, premise):
             return f'href="{prefix}#{anchor}"'
 
         chapters[name] = re.sub(rf'\bhref="#({book}-[^"]+)"', link, body)
-    render_reader(head, chapters, title, credit, output, groups=groups, premise=premise, tag=tag)
+    render_reader(head, chapters, title, credit, output, groups=groups, premise=premise, tag=tag,
+                  follow=book == "gc")
 
 
 def build_ssa(project, output):
@@ -664,7 +665,9 @@ def decorate(content, book):
                   r'<h\1\2><span class="section-number">\3</span>', content)
 
 
-def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag="", contents_name="index"):
+def render_reader(head, chapters, title, credit, output, groups=None, premise="", tag="", contents_name="index",
+                  follow=False):
+    """Write the pages. With follow, the contents menu indents subsections and keeps the current section in view."""
     output.mkdir(parents=True, exist_ok=True)
     # Pages caches assets for ten minutes; a content hash makes each deploy load its own CSS and JS.
     version = {asset: hashlib.sha256((TEMPLATE / asset).read_bytes()).hexdigest()[:10]
@@ -698,7 +701,7 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
 
     def page(name, heading, nav, content, sections=""):
         markup = head.replace("</head>", f"<title>{heading}</title></head>")
-        sidebar = ('<nav class="book-sidebar" aria-label="全书目录"><details open>'
+        sidebar = (f'<nav class="book-sidebar{" follow" if follow else ""}" aria-label="全书目录"><details open>'
                    '<summary>全书目录</summary>' + chapter_items(name, sections) + '</details></nav>')
         markup += (f'<body>{sidebar}<div class="reading-column"><nav class="page-nav">{nav}</nav>'
                    f'<main class="sl-markdown-content">{content}</main></div>'
@@ -723,7 +726,8 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
             if level == "2" and not anchor_ref:
                 return match[0]
             if int(level) > 2:
-                sections.append(f'<li><a href="#{anchor}">{toc_label(heading)}</a></li>')
+                sub = ' class="sub"' if follow and int(level) > 3 else ""
+                sections.append(f'<li{sub}><a href="#{anchor}">{toc_label(heading)}</a></li>')
             if existing:
                 return match[0]
             if mark:
@@ -734,7 +738,9 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
         content = re.sub(rf'<h({levels})\b([^>]*)>(.*?)</h\1>', section_link, content, flags=re.S)
         content = decorate(content, "tapl" if groups else "mpri")
         if name == "book-index":
-            content = f'<div class="book-index">{content}</div>'
+            # The row of letters stays in view while scrolling, so it cannot sit inside the columns.
+            intro, letters, entries = content.rpartition("</nav>")
+            content = f'{intro}{letters}<div class="book-index">{entries}</div>'
         plain = re.sub("<[^>]+>", "", labels[name]).strip()
         nav = [catalog, contents]
         if i:

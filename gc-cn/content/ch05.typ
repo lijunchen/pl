@@ -77,7 +77,7 @@ deleteReference(ref):
 
 大多数高性能引用计数系统（例如 Shahriyar 等 \[#cr("shahriyar-etal-2013")[2013]\] 或 Zhao 等 \[#cr("zhao-etal-2022a")[2022a], #cr("zhao-etal-2022b")[2022b]\] 的系统）都使用#it[延迟引用计数]。绝大多数指针加载都是针对局部变量和临时变量的，也就是针对寄存器或栈槽。很久以前，Deutsch 和 Bobrow \[#cr("deutsch-bobrow-1976")[1976]\] 就说明了怎样让这些加载不必操作引用计数：只有在把指针存入#op(67);堆对象时才调整计数。#fig-ref("5.1") 是延迟引用计数的抽象视图，其中对堆对象的操作立即执行，而涉及栈或寄存器的操作则推迟执行。当然，这是有代价的。如果忽略对局部变量的引用计数操作，计数就不再准确，因此不能再单凭引用计数为零就回收对象。为了能够回收垃圾，延迟引用计数必须定期利用全局停顿来修正计数。幸好，与标记-清扫之类的追踪式回收器相比，这种停顿很可能较短 \[#cr("ungar-1984")[Ungar, 1984]\]。
 
-#gc-fig("5.1", [延迟引用计数示意图，表明指针加载或存储时的引用计数操作是应当推迟，还是应当立即执行。箭头表示所加载或存储的指针的源和目标。\ #text(size: 0.85em)[Blackburn 和 McKinley \[#cr("blackburn-mckinley-2003")[2003]\]，doi: `10.1145/949305.949336` \ © 2003 Association for Computing Machinery, Inc. 经许可转载]], figs.fig-5-1)
+#gc-fig("5.1", [延迟引用计数示意图，表明指针加载或存储时的引用计数操作是应当推迟，还是应当立即执行。箭头表示所加载或存储的指针的源和目标。\ #text(size: 0.85em)[Blackburn 和 McKinley \[#cr("blackburn-mckinley-2003")[2003]\]，doi: #link("https://doi.org/10.1145/949305.949336")[`10.1145/949305.949336`] \ © 2003 Association for Computing Machinery, Inc. 经许可转载]], figs.fig-5-1)
 
 #alg("5.2", [延迟引用计数], ```
 New():

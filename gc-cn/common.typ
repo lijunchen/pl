@@ -176,6 +176,19 @@
   if measure(ink).height <= 1.45em.to-absolute() { ch.join() } else { it }
 }
 
+// 术语表和索引的字母标题；网页版在开头另排一行字母，供跳转。prefix 区分两处的锚点。
+#let letter-id(prefix, l) = "gc-" + prefix + "-" + if l == "符号" { "symbols" } else { lower(l) }
+#let letter-mark(prefix, l, size: 1.1em, ..spacing) = context if target() == "html" {
+  html.elem("p", attrs: (class: "gc-letter", id: letter-id(prefix, l)), strong(l))
+} else {
+  block(sticky: true, ..spacing, text(size: size, strong(l)))
+}
+#let letter-bar(prefix, letters) = context if target() == "html" {
+  html.elem("nav", attrs: (class: "gc-letters", aria-label: "按字母跳转"), for l in letters {
+    html.elem("a", attrs: (href: "#" + letter-id(prefix, l)), l)
+  })
+}
+
 // 块的着色状态小方块（第 14 章）：w 空，g 灰，b 黑；多个字母表示从左到右各占一部分。
 #let blk(s) = {
   let colors = (w: white, g: luma(65%), b: luma(12%))

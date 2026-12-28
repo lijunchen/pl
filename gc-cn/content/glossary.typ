@@ -15,11 +15,13 @@
     }
     body
   }]
-  #let letter(l) = block(above: 1.1em, below: 0.5em, sticky: true, text(size: 1.1em, strong(l)))
+  #let letter(l) = letter-mark("glossary", l, above: 1.1em, below: 0.5em)
   #set par(first-line-indent: 0pt, spacing: 0.62em, leading: 0.68em)
   #set text(size: 0.94em)
 
-  #letter[A]
+  #letter-bar("glossary", "ABCDEFGHIJKLMNOPQRSTUVWYZ".clusters())
+
+  #letter("A")
   #term[ABA 问题][ABA problem][两次从某个内存位置读到相同的值，可能是因为“什么也没有改变”，也可能是因为其他线程在第一次读之后改变了该值，又在第二次读之前把它改了回来；某些原子操作不能区分这两种情况。]
   #term[精确的][accurate][见“类型精确的”。]
   #term[活动记录][activation record][保存计算状态和方法的返回地址的记录，也称为（栈）帧。]
@@ -38,7 +40,7 @@
   #term[非对称多核处理器][asymmetric multicore processor][各个核为异构的多核处理器，差别通常在于处理能力（和能耗），也可能在于指令集。]
   #term[原子的][atomic][原语操作的一种性质，即相对于其他原语操作，它看来是不可分割地、瞬时地执行的。]
   #term[原子的加、递减、交换和递增][atomic add, decrement, exchange and increment][使用所指明的操作来原子地修改内存位置的原语；另见“比较并交换”“比较并设置”“取出并相加”“取出并或”“加载链接／条件存储”“测试并设置”。]
-  #letter[B]
+  #letter("B")
   #term[（读、写等）屏障][barrier (read, write, etc.)][在访问对象时居中执行的动作（通常是编译器发出的一段代码）；另见“读屏障”“写屏障”“栈屏障”“加载屏障”“存储屏障”。]
   #term[带][belt][Beltway 回收器使用的一组增量段。]
   #term[最佳适应分配][best-fit allocation][一种空闲链表分配策略，它把对象放在堆中与该对象的大小最匹配的单元中。]
@@ -62,7 +64,7 @@
   #term[缓冲引用计数][buffered reference counting][引用计数的一种形式，其中赋值器把引用计数操作放入缓冲区，随后把它们送交回收器执行。]
   #term[碰撞指针分配][bump pointer allocation][见“顺序分配”。]
   #term[字节图][byte map][见“位图”。]
-  #letter[C]
+  #letter("C")
   #term[缓存][cache][快速存储器，存放频繁访问的内存位置的数据副本。]
   #term[缓存块][cache block][见“缓存行”。]
   #term[缓存相干性][cache coherence][两个或更多缓存就内存内容达成一致的程度。]
@@ -110,7 +112,7 @@
   #term[临界区][critical section][线程操作共享资源的一段代码；另见“互斥”。]
   #term[跨越映射][crossing map][一种映射，从中可以得知对象怎样跨越各个区域（通常是卡）。]
   #term[环状数据结构][cyclic data structure][自引用的数据结构。]
-  #letter[D]
+  #letter("D")
   #term[悬空指针][dangling pointer][指针所指向的对象已由内存管理器回收，这样的指针就是悬空指针。]
   #term[死亡][dead][如果在赋值器将来的执行中，在任何时候都不能访问某个对象，它就是死亡的；通常用对象不可达来近似。]
   #term[释放][deallocation][释放已分配的单元的动作。]
@@ -126,7 +128,7 @@
   #term[双端队列][double-ended queue (deque)][在前端（头）和后端（尾）都可以添加和移除的数据结构。]
   #term[耐久性][durability][对持久堆的改变不会因故障而丢失，并能在程序执行结束之后继续存在。]
   #term[动态电压频率调节][dynamic voltage and frequency scaling (DVFS)][在处理器运行时调整它的电压和时钟频率，通常用于控制速度与能耗之间的权衡。]
-  #letter[E]
+  #letter("E")
   #term[积极引用计数][eager reference counting][采用积极引用计数的内存管理器立即执行引用计数的递增和递减，而不推迟；另见“缓冲引用计数”“合并引用计数”“延迟引用计数”“惰性引用计数”。]
   #term[积极清扫][eager sweeping][立即清扫，与惰性清扫相对。]
   #term[伊甸区][eden][见“新生区”。]
@@ -136,7 +138,7 @@
   #term[迁移][evacuating][把对象从待回收空间移动到它（在目标空间中）的新位置；见“复制式回收”和“标记-整理回收”。]
   #term[显式释放][explicit deallocation][由程序员控制，而不是自动进行的释放动作。]
   #term[外部碎片化][external fragmentation][在任何单元之外浪费的空间；另见“内部碎片化”。]
-  #letter[F]
+  #letter("F")
   #term[假指针][false pointer][误以为是指向对象的指针的值；见“保守式回收”。]
   #term[伪共享][false sharing][不同的处理器访问恰好位于同一缓存行中的不同内存位置，导致缓存相干性流量增加。]
   #term[快速（慢速）路径][fast (slow) path][大多数内存管理器都注意优化分配或屏障的常见情况（快速路径）；快速路径通常是内联的代码，不太常见的情况（慢速路径）则用过程调用来处理。]
@@ -163,7 +165,7 @@
   #term[空闲链表分配][free-list allocation][一种顺序适应分配策略，使用数据结构来记录空闲单元的位置和大小。]
   #term[源空间][fromspace][复制式回收从中复制对象的半空间。]
   #term[源空间不变式][fromspace invariant][赋值器只持有源空间引用这一不变式。]
-  #letter[G]
+  #letter("G")
   #term[垃圾][garbage][不存活、但其空间尚未回收的对象。]
   #term[垃圾回收][garbage collection (GC)][一种自动的内存管理方法，它回收程序（赋值器）不再使用的对象所占用的内存。]
   #term[垃圾回收器][garbage collector][见“回收器”。]
@@ -181,7 +183,7 @@
   #term[灰色][grey][如果回收器已确定某个对象是可达的，但尚未处理完它，该对象就是灰色的（引申而言，如果赋值器可以访问白色对象，该赋值器就是灰色的）；另见“三色抽象”。]
   #term[灰包][grey packet][用于负载均衡的回收器工作单位，含有固定数目的灰色对象供回收器处理；另见“三色抽象”。]
   #term[警戒页][guard page][映射为禁止访问的页，如果访问超出允许的界限，就会引起陷阱，因此不需要显式地检查界限。]
-  #letter[H]
+  #letter("H")
   #term[句柄][handle][保存对象引用的结构，也可以附加一些状态信息；通常，回收器不移动句柄，但可能会移动它的目标对象。]
   #term[握手][handshake][赋值器线程和回收器线程在垃圾回收阶段边界会合的协议。]
   #term[先发生于][happens-before][对内存操作发生次序的要求。]
@@ -194,7 +196,7 @@
   #term[堆引用图][heap reference graph][堆的紧凑表示，通常旨在更适合由 GPU 处理。]
   #term[小堆][heaplet][堆的子集，含有只能由单个线程访问的对象。]
   #term[超线程][hyperthreading][见“同时多线程”。]
-  #letter[I]
+  #letter("I")
   #term[即刻性][immediacy][回收器在垃圾死亡后不久就回收它的程度；与“及时性”相关。]
   #term[不可变的][immutable][不会改变的数据，与“可变的”相对。]
   #term[增量段；增量][increment][（1）Beltway 回收器中的回收单位；（2）见“增量回收”。]
@@ -206,13 +208,13 @@
   #term[集成 GPU][integrated GPU][GPU 与 CPU 构建在同一晶片上的系统，与独立 GPU 相对。]
   #term[内部指针][interior pointer][指向对象字段的派生指针。]
   #term[内部碎片化][internal fragmentation][单元内部浪费的空间，例如由于向上舍入所请求的大小；另见“外部碎片化”。]
-  #letter[J]
+  #letter("J")
   #term([JVM], none)[用于 Java 语言的虚拟机。]
-  #letter[K]
+  #letter("K")
   #term[内核][kernel][（1）在 GPU 上执行的过程；（2）操作系统中具有特权的控制代码。]
   #term[KiB][kibibyte][标准用法的单位，表示 $2^10$ 字节；另见“KB”。]
   #term[KB][kilobyte][常见用法的单位，表示 $2^10$ 字节；另见“KiB”。]
-  #letter[L]
+  #letter("L")
   #term[大对象空间][large object space (LOS)][为大于给定阈值的对象保留的空间，通常由非移动式回收器来管理。]
   #term[后进先出][last-in, first-out (LIFO)][见“栈”。]
   #term[延迟][latency][从某个动作开始到它完成所经过的时间，通常是从向应用提交请求到应用作出响应为止。]
@@ -239,7 +241,7 @@
   #term[无锁的][lock-free][保证全系统能取得进展，不过个别线程可能不能取得进展；蕴涵无障碍；另见“非阻塞的”。]
   #term[日志][log][（1）对数据结构（例如持久堆）所作改变的记录，往往是顺序的，另见“重做日志”和“撤销日志”；（2）与记忆集、缓冲引用计数等有关的记录。]
   #term[对象丢失问题][lost object problem][交错执行时可能出现的一种情况：赋值器使某些引用对回收器隐藏起来，结果回收器错误地回收了存活对象。]
-  #letter[M]
+  #letter("M")
   #term[主要回收][major collection][既回收老年代、又回收年轻代的回收；另见“分代回收”。]
   #term([malloc], none)[C 标准库中在堆中分配内存的函数。]
   #term[托管代码][managed code][在托管运行时上运行的应用代码。]
@@ -279,7 +281,7 @@
   #term[赋值器][mutator][用户程序；之所以这样称呼，是因为在回收器看来，它所做的只是变更对象图。]
   #term[赋值器利用率][mutator utilisation][CPU 时间中由赋值器（而不是回收器）使用的比例。]
   #term[互斥][mutual exclusion][避免并发地使用共享资源的一种方法；另见“临界区”。]
-  #letter[N]
+  #letter("N")
   #term[裙带关系][nepotism][待回收空间中本应死亡的对象，因为受到未回收空间中死亡对象的引用而保留下来的情况。]
   #term[新空间][newspace][在其中分配对象的空间。]
   #term[下次适应分配][next-fit allocation][一种空闲链表分配策略，它把对象放在堆中能容纳它的下一个单元中。]
@@ -290,7 +292,7 @@
   #term[尚未沿其标记][Not-Marked-Through (NMT)][引用的一种状态，表明 Pauseless/C4 回收器尚未沿该引用进行追踪，以确保已标记它的目标对象。]
   #term[空][null][不引用任何对象的一个特别的引用值。]
   #term[新生区][nursery][在其中创建对象的空间，通常由分代回收器使用。]
-  #letter[O]
+  #letter("O")
   #term[对象][object][为供应用使用而分配的单元。]
   #term[对象内联][object inlining][一种优化技术，用唯一对象的各个字段来代替对该对象的引用；另见“标量替换”。]
   #term[对象表][object table][引用对象的句柄的表。]
@@ -299,7 +301,7 @@
   #term[老年代][old generation][对象晋升到其中的空间。]
   #term[栈上替换][on-stack replacement][在方法仍有活跃的调用时，用新代码来替换该方法的代码的技术。]
   #term[即时回收][on-the-fly collection][一种并发回收技术，每次最多停止一个赋值器线程。]
-  #letter[P]
+  #letter("P")
   #term[填充][padding][分配器为满足对齐约束而插入的额外空间。]
   #term[页][page][虚拟内存的块。]
   #term[换页][paging][在虚拟内存系统中，在主存与辅助存储器之间传送内存（也称为交换）；如果过度活跃，就称为颠簸。]
@@ -327,9 +329,9 @@
   #term[多产类型][prolific type][有许多实例的对象类型。]
   #term[晋升][promote][在分代回收器中，把对象移动到老年代；或在线程局部回收器中，把它移动到祖先小堆。]
   #term[及时性][promptness][回收器在每个回收周期中回收所有垃圾的程度；与“即刻性”相关。]
-  #letter[Q]
+  #letter("Q")
   #term[队列][queue][先进先出的数据结构，允许在后端（尾）添加，从前端（头）移除。]
-  #letter[R]
+  #letter("R")
   #term[参差握手][ragged handshake][对每个赋值器独立执行的握手，与为了握手而同时停止所有赋值器相对。]
   #term[裸指针][raw pointer][普通的指针（与智能指针相对）。]
   #term[可达的][reachable][对象的一种性质，即可以从一组赋值器根开始，跟随引用链来访问它；通常用作对存活的安全近似。]
@@ -362,7 +364,7 @@
   #term[根][root][赋值器可以#it[直接];访问、而不需要经过其他对象的引用。]
   #term[根对象][root object][堆中由根直接引用的对象。]
   #term[运行时系统][run-time system][支持程序执行的代码，提供内存管理和线程调度等服务。]
-  #letter[S]
+  #letter("S")
   #term[安全性][safety][回收器的一种性质，即它绝不回收存活对象。]
   #term[标量][scalar][非引用的值。]
   #term[标量字段][scalar field][含有标量值的字段。]
@@ -423,7 +425,7 @@
   #term[清扫][sweeping][在对堆（或其子集）的一次线性扫描中，回收未标记的（死亡的）对象。]
   #term[对称多处理器][symmetric multiprocessor (SMP)][由若干相同而独立的处理器和共享内存（可能是非一致访问的）组成的多处理器。]
   #term[合成基准测试][synthetic benchmark][仅为评估系统而人为构造的基准测试；虽然合成基准测试的行为可以是随机的，但它们可能不会重现真实程序中的交互，或者工作集可能太小，表现不出真实程序的局部性效应。]
-  #letter[T]
+  #letter("T")
   #term[带标签的指针][tagged pointer][一种指针，其中有些位用作标签，指明该指针或其引用目标的某种属性，例如它引用哪个空间；有时称为#it[着色指针]。]
   #term[任务][task][由进程或线程执行的工作单位，通常是在实时系统中。]
   #term[TiB][tebibyte][标准用法的单位，表示 $2^40$ 字节；另见“TB”。]
@@ -457,19 +459,19 @@
   #term[三色抽象][tricolour abstraction][对垃圾回收器工作的一种刻画，它把对象划分为白色的（尚未访问）和黑色的（不需要重新访问），并用灰色来表示余下的工作（要重新访问）。]
   #term[类型精确的][type-accurate][垃圾回收器的一种性质，即它可以精确地识别含有指针的每个槽或根。]
   #term[类型安全的][type-safe][在本书中，如果一种编程语言不能从非引用类型造出引用值，就称它是类型安全的。]
-  #letter[U]
+  #letter("U")
   #term[Ulterior 引用计数][ulterior reference counting][一种引用计数方案，用复制来管理年轻对象，用引用计数来管理较老的对象，用于同名的回收器。]
   #term[撤销日志][undo log][对数据结构所作改变的记录，使系统可以把该数据结构回滚到先前的状态；另见“日志”和“重做日志”。]
   #term[单处理器][uniprocessor][提供单个处理器的计算机；与多处理器相对。]
   #term[唯一指针][unique pointer][一种智能指针，它通过指针独占一个对象的所有权，并在自己离开作用域时销毁该对象（之所以称为唯一的，是因为两个不同的唯一指针不能管理同一个对象）；为 C++（`unique_ptr`）和 Rust（`Box`）定义。]
-  #letter[V]
+  #letter("V")
   #term[向量加载][vector load][在单个操作中加载若干个字；另见“向量存储”。]
   #term[向量存储][vector store][在单个操作中存储若干个字；另见“向量加载”。]
   #term[虚拟地址][virtual address][虚拟内存中的地址。]
   #term[虚拟机][virtual machine][把底层硬件和操作系统的细节抽象掉的运行时系统。]
   #term[虚拟内存][virtual memory][对给定机器上实际可用的物理内存的理想化抽象；虚拟内存中的页映射到物理内存中的实际页，后者不一定是连续的；在任何时候，都可能有些虚拟页的内容存放在文件存储器中，而不在物理内存中。]
   #term[易失性的][volatile][（1）可能由其他线程改变的；（2）在讨论持久性时，指会因故障而丢失，或者不能在程序执行结束之后继续存在的，与“耐久的”相反。]
-  #letter[W]
+  #letter("W")
   #term[无等待的][wait-free][既保证全系统的进展（无锁），又保证每个线程的进展，因此线程会在有界的步数之内完成它的操作；另见“非阻塞的”。]
   #term[波面；波前][wavefront][（1）由（仍要处理的）灰色对象组成的边界，它把（已处理的）黑色对象与（尚未处理的）白色对象分隔开来；（2）OpenCL 术语，指分配给一个计算单元的、以锁步方式执行的一组工作项，CUDA 术语为 #it[warp]。]
   #term[弱一致性][weak consistency][任何把每个原子操作都看作完全内存栅栏的一致性模型。]
@@ -487,9 +489,9 @@
   #term[最坏情况执行时间][worst-case execution time (WCET)][操作在特定的硬件平台上可能花费的最长时间；要对硬实时系统进行可调度性分析，必须知道最坏情况执行时间。]
   #term[写屏障][write barrier][赋值器的引用存储操作上的屏障；另见“存储屏障”。]
   #term[写缓冲区][write buffer][处理器中保存对内存的待完成写操作的硬件缓冲区，也称为存储缓冲区（不要与顺序存储缓冲区相混淆）。]
-  #letter[Y]
+  #letter("Y")
   #term[年轻代][young generation][见“新生区”。]
-  #letter[Z]
+  #letter("Z")
   #term[零计数表][zero count table (ZCT)][引用计数为零的对象的表。]
   #term[零复制传送][zero-copy transfer][把数据从一个内存区域传送到另一个内存区域、但不必实际复制的操作，通常要求 CPU 和 GPU 共享统一的地址空间；对持久堆的访问也会用到这个概念。]
 ]
