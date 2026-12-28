@@ -475,6 +475,85 @@ def render_oleg_index(source, titles, output):
     (output / "translations.html").write_text(report.replace("<!-- sections -->", "\n".join(sections)))
 
 
+# Glossary terms short enough to look like everyday words but always technical in the GC book.
+SHORT_TERMS = set("翻转 复活 晋升 颠簸 句柄 闭包 钉住 置灰 波面 余量 预取 拾取 迁移 纪元 活锁 小堆 灰包 桶队 终结".split())
+# Longer ones too general to link, or usually an ordinary phrase.
+PLAIN_TERMS = set("处理器 寄存器 调度器 虚拟机 安全性 直接回收 间接回收 主要回收 计算单元 任意整理 原子的加".split())
+# A term is not a term when it is the head or tail of another word: 对象表|示, 更|新空间.
+TERM_TAIL = {"对象表": "示明达", "工作组": "织", "对象片": "段", "标记位": "于图置", "大小类": "似", "缓存行": "为", "栈分配": "器",
+             "预取": "出", "迁移": "率", "半空间复制": "到"}
+TERM_HEAD = {"新空间": "更重／", "指针字段": "非", "托管代码": "非", "多线程": "更许", "小堆": "最缩", "对象表": "首", "终结": "未"}
+
+
+def link_glossary(chapters):
+    """Link the first mention of each glossary term in a chapter to its entry, with the definition as the tooltip."""
+    entries = {}
+    redirects = {}
+    count = 0
+
+    def entry(match):
+        nonlocal count
+        count += 1
+        anchor = f"gc-gloss-{count}"
+        names = html.unescape(re.sub("<[^>]+>", "", match[1]))
+        text = re.sub(r"[ \n]+", " ", html.unescape(re.sub("<[^>]+>", "", match[2])))
+        english, definition = (part.strip() for part in text.split("　", 1))
+        only = re.fullmatch("见“([^”]+)”。", definition)
+        for name in re.split("[、；]", names):
+            name = name.removesuffix("的").strip()
+            if only:
+                redirects[name] = only[1]
+            else:
+                entries.setdefault(name, (anchor, names, english + definition))
+        return f'<p id="{anchor}"><strong>{match[1]}</strong>{match[2]}</p>'
+
+    chapters["glossary"] = re.sub(r"<p><strong>(.*?)</strong>(（.*?|　.*?)</p>", entry, chapters["glossary"], flags=re.S)
+    for name, target in redirects.items():
+        if target.removesuffix("的") in entries:
+            entries.setdefault(name, entries[target.removesuffix("的")])
+    names = [name for name in entries if re.search("[一-鿿]", name) and name not in PLAIN_TERMS
+             and (len(name) > 2 or name in SHORT_TERMS) and not re.search("[（）]", name)]
+    names.sort(key=len, reverse=True)
+
+    def pattern(name):
+        head, tail = TERM_HEAD.get(name), TERM_TAIL.get(name)
+        return (f"(?<![{head}])" if head else "") + re.escape(name) + (f"(?![{tail}])" if tail else "")
+
+    # “并发回收器” is linked as a whole to “并发回收”.
+    term = re.compile("(" + "|".join(map(pattern, names)) + ")(?:(?<=回收)器)?")
+    skip = {"a", "code", "figure", "svg", "math", "table", "section", "h1", "h2", "h3", "h4", "h5", "sup"}
+    for chapter, body in chapters.items():
+        if not re.fullmatch(r"ch\d+", chapter):
+            continue
+        seen = set()
+
+        def mark(match):
+            anchor, title, definition = entries[match[1]]
+            if anchor in seen:
+                return match[0]
+            seen.add(anchor)
+            return (f'<a class="gc-term" href="#{anchor}" data-term="{html.escape(title)}" '
+                    f'title="{html.escape(definition)}">{match[0]}</a>')
+
+        out = []
+        depth = paragraph = 0
+        cut = False  # A page mark can fall inside a term: 顺序|存储缓冲区.
+        for piece in re.split(r"(<[^>]+>)", body):
+            tag = re.match(r"<(/?)([a-z0-9]+)", piece)
+            if tag:
+                cut = cut or 'class="gc-op"' in piece
+                step = -1 if tag[1] else 1
+                if tag[2] in skip:
+                    depth += step
+                elif tag[2] in ("p", "li"):
+                    paragraph += step
+            elif not depth and paragraph:
+                piece = term.sub(lambda m: m[0] if cut and not m.start() else mark(m), piece)
+                cut = cut and not piece
+            out.append(piece)
+        chapters[chapter] = "".join(out)
+
+
 def build_labelled(project, output, book, title, credit, premise):
     """Build a reader (SSA, GC) whose label links are routed between pages by the exported anchors."""
     source = Path(f"{book}-cn")
@@ -554,6 +633,10 @@ def build_labelled(project, output, book, title, credit, premise):
                 return drawing.sub(lambda m: f'{m[1]}<svg role="img" aria-label="{text}" ', match[0]) if label else match[0]
 
             chapters[name] = figure.sub(describe, body)
+
+    if book == "gc":
+        link_glossary(chapters)
+        targets.update((anchor, "glossary") for anchor in re.findall(r'\bid="(gc-gloss-\d+)"', chapters["glossary"]))
 
     # Typst compiles each reader page separately. Route label links using the exported anchors.
     for name, body in chapters.items():

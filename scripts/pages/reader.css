@@ -504,6 +504,11 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
 .sl-markdown-content .gc-algo .algo-line > code { background: none; padding: 0; }
 .gc-algo .gc-cm { font-size: .92em; color: var(--muted); }
 .gc-eq { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+/* The first mention of a glossary term in a chapter: a quiet dotted line, so that it does not compete with other links. */
+a.gc-term { color: inherit; text-decoration: underline dotted 1px var(--muted); text-underline-offset: .3em; }
+a.gc-term:hover, a.gc-term[aria-expanded="true"] { color: var(--type); text-decoration-color: currentColor; }
+.note-pop p { margin: 0 0 .3em; }
+@media print { a.gc-term { text-decoration: none; } }
 /* Letter headings and the row of letters above them (glossary, index). */
 .gc-letters {
   position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; column-span: all;

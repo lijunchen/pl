@@ -50,7 +50,7 @@ pop.hidden = true;
 document.body.append(pop);
 let opened = null;
 
-for (const ref of document.querySelectorAll('[role="doc-noteref"] a')) {
+for (const ref of document.querySelectorAll('[role="doc-noteref"] a, a.gc-term')) {
   ref.setAttribute("aria-controls", "note-pop");
   ref.setAttribute("aria-expanded", "false");
 }
@@ -75,7 +75,27 @@ function place(ref) {
   pop.style.top = `${(above ? r.top - 8 - height : r.bottom + 8) + scrollY}px`;
 }
 
+function show(ref, ...content) {
+  pop.replaceChildren(...content);
+  pop.hidden = false;
+  ref.setAttribute("aria-expanded", "true");
+  opened = ref;
+  place(ref);
+  return true;
+}
+
+// A glossary term carries its definition in the tooltip; show it in place, with a link to the entry.
+function define(ref) {
+  const name = document.createElement("b"), text = document.createElement("p"), more = document.createElement("a");
+  name.textContent = ref.dataset.term;
+  text.append(name, "　", ref.title);
+  more.href = ref.href;
+  more.textContent = "在术语表中查看";
+  return show(ref, text, more);
+}
+
 function open(ref) {
+  if (ref.matches(".gc-term")) return define(ref);
   const note = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
   if (!note) return false;
   const body = note.cloneNode(true);
@@ -84,17 +104,13 @@ function open(ref) {
   const number = document.createElement("span");
   number.className = "note-pop-number";
   number.textContent = ref.textContent;
-  pop.replaceChildren(number, ...body.childNodes);
-  pop.hidden = false;
-  ref.setAttribute("aria-expanded", "true");
-  opened = ref;
-  place(ref);
-  return true;
+  return show(ref, number, ...body.childNodes);
 }
 
 document.addEventListener("click", (event) => {
-  const ref = event.target.closest('[role="doc-noteref"] a');
+  const ref = event.target.closest('[role="doc-noteref"] a, a.gc-term');
   if (ref) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     const same = ref === opened;
     close();
     if (!same && open(ref)) event.preventDefault();
