@@ -115,8 +115,13 @@ a:hover { color: var(--rule); }
 .page-nav a { color: var(--muted); text-decoration: none; }
 .page-nav a:hover { color: var(--type); }
 .page-nav a:not([rel]) + a[rel] { margin-inline-start: auto; }
-.page-nav a[rel="prev"]::before { content: "← "; font-family: var(--mono); color: var(--rule); }
-.page-nav a[rel="next"]::after { content: " →"; font-family: var(--mono); color: var(--rule); }
+.page-end { display: flex; justify-content: space-between; gap: 1.5rem; margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
+@media (max-width: 40rem) { .page-end { flex-direction: column; gap: .4rem; } }
+.page-end a { text-decoration: none; }
+.page-end a:hover { text-decoration: underline; }
+.page-end a[rel="next"] { margin-inline-start: auto; text-align: end; }
+:is(.page-nav, .page-end) a[rel="prev"]::before { content: "← "; font-family: var(--mono); color: var(--rule); }
+:is(.page-nav, .page-end) a[rel="next"]::after { content: " →"; font-family: var(--mono); color: var(--rule); }
 /* Oleg has separate topic and contents pages. Keep both page turns together on phones. */
 @media (max-width: 32rem) {
   .page-nav:has(a[href="contents.html"]) {
@@ -372,7 +377,7 @@ section[role="doc-endnotes"] [role="doc-backlink"] { margin-inline-end: .6em; fo
   .rule-box .rule-row { flex-direction: column; align-items: center; }
 }
 @media print {
-  .book-sidebar, .page-nav { display: none; }
+  .book-sidebar, .page-nav, .page-end { display: none; }
   body { display: block; max-width: none; background: none; }
 }
 

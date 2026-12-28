@@ -508,7 +508,7 @@ $ Delta tau = m(t)/P dot Q_T/C_T $
 #eq("19.15", $ alpha^* (Delta tau_i) = i Q_W $)
 
 
-增大时间区间，不会减小该时间中的最大分配量，因此 $alpha^*(Delta tau)$ 单调递增。所以 $Delta tau_i > Delta tau_(i-1)$，因而方程 (19.15) 可以用迭代方法来求解。设 $k$ 是满足以下条件的最大整数：
+增大时间区间，不会减小该时间中的最大分配量，因此 $alpha^*(Delta tau)$ 单调递增。所以 $Delta tau_i > Delta tau_(i-1)$，因而方程 #eq-ref("19.15"); 可以用迭代方法来求解。设 $k$ 是满足以下条件的最大整数：
 
 #eq("19.16", $ k d + Delta tau_k <= Delta t $)
 

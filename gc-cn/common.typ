@@ -199,11 +199,17 @@
 // 带编号的公式：#eq("19.1", $…$)。
 #let eq(num, body) = context {
   if target() == "html" {
-    html.elem("div", attrs: (class: "gc-eq"), {
+    html.elem("div", attrs: (class: "gc-eq", id: "gc-eq-" + num.replace(".", "-")), {
       math.equation(block: true, body.body)
       html.elem("span", attrs: (class: "gc-eq-no"), "(" + num + ")")
     })
   } else {
     math.equation(block: true, numbering: _ => "(" + num + ")", number-align: right + horizon, body.body)
   }
+}
+// 公式引用：#eq-ref("6.1") 排作“(6.1)”。
+#let eq-ref(num) = context {
+  let id = "gc-eq-" + num.replace(".", "-")
+  if target() == "html" { html.elem("a", attrs: (href: "#" + id), "(" + num + ")") }
+  else { link(query(math.equation).find(e => e.block and type(e.numbering) == function and (e.numbering)(1) == "(" + num + ")").location())[(#num)] }
 }

@@ -605,7 +605,7 @@ def build_labelled(project, output, book, title, credit, premise):
         mark = re.compile(r'([^\s<>&;]{1,2}' + note + ')', re.S)
         formula = re.compile(r'([（“]?<span class="tapl-math"[^>]*><span class="math-semantic"><math>(?:(?!</math>).)*</math>'
                              r'</span><span class="math-ink"[^>]*>(?:(?!</svg>).)*</svg></span></span>(?:[，。、；：！？）”]+(?:'
-                             + note + ')?|' + note + r')|（<svg(?:(?!</svg>).)*</svg>）)', re.S)
+                             + note + ')?|' + note + r')|（\u2060?<svg(?:(?!</svg>).)*</svg>）)', re.S)
         nobr = r'<span class="nobr">\1</span>'
         chapters = {name: mark.sub(nobr, formula.sub(nobr, body)) for name, body in chapters.items()}
         # On a phone, scroll wide figures and tables instead of shrinking them or breaking cells after every character.
@@ -830,6 +830,10 @@ def render_reader(head, chapters, title, credit, output, groups=None, premise=""
             nav.append(f'<a rel="prev" href="{names[i-1]}.html">上一章</a>')
         if i + 1 < len(names):
             nav.append(f'<a rel="next" href="{names[i+1]}.html">下一章</a>')
+        if follow:  # Chapters are long: repeat the way on, by title, at the end.
+            ends = [f'<a rel="{rel}" href="{names[j]}.html">{labels[names[j]]}</a>'
+                    for rel, j in (("prev", i - 1), ("next", i + 1)) if 0 <= j < len(names)]
+            content += f'<nav class="page-end" aria-label="前后章">{"".join(ends)}</nav>'
         page(name, plain + " · " + title, "".join(nav), content, "".join(sections))
     # The title page reads as an inference rule: the original title over the bar, the translation below.
     page(contents_name, title, catalog,
