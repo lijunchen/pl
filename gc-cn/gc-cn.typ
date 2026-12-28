@@ -25,8 +25,9 @@
 #show math.lr: natural-delims
 // 西文中的撇号保留西文字体。
 #show regex("[A-Za-z]’|’[A-Za-z0-9]"): set text(font: "New Computer Modern")
-// 短横（页码与年份范围、人名并列）和撇号在宋体中占全角，改用西文字体。
-#show regex("[–′]"): set text(font: "New Computer Modern")
+// 短横（页码与年份范围、人名并列）和撇号在宋体中占全角，改用西文字体；正文字体没有撇号，取公式字体的。
+#show "–": set text(font: "New Computer Modern")
+#show "′": set text(font: "New Computer Modern Math")
 // “C++”不拆到两行
 #show "C++": it => box(it)
 #show regex("D[12]/T[12]"): it => box(it)
