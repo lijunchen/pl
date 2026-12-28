@@ -244,14 +244,13 @@ if (results) {
       status.textContent = "无法读取搜索索引。";
       return;
     }
-    const words = [...new Set(query.toLowerCase().split(/\s+/))];
+    const words = [...new Set(query.toLowerCase().split(/\s+/))].map(pattern);
     const hits = [];
     for (const [page, title, sections] of corpus) {
       for (const [anchor, heading, text] of sections) {
-        const low = text.toLowerCase(), head = heading.toLowerCase();
-        if (!words.every((word) => low.includes(word) || head.includes(word))) continue;
-        const count = words.reduce((sum, word) => sum + low.split(word).length - 1, 0);
-        const inHead = words.filter((word) => head.includes(word)).length;
+        if (!words.every((word) => text.search(word) >= 0 || heading.search(word) >= 0)) continue;
+        const count = words.reduce((sum, word) => sum + (text.match(word)?.length ?? 0), 0);
+        const inHead = words.filter((word) => heading.search(word) >= 0).length;
         hits.push({ page, title, anchor, heading, text, count, score: page === "references" ? 0 : inHead * 20 + Math.min(count, 19) });
       }
     }
@@ -261,6 +260,16 @@ if (results) {
       : `找到 ${hits.length} 处小节或条目` + (hits.length > shown.length ? `，列出最相关的 ${shown.length} 处。` : "。");
     results.replaceChildren(...shown.map((hit) => item(hit, words)));
     translate(query.toLowerCase(), corpus);
+  }
+
+  // “标记清扫” also finds “标记-清扫”, and “G1回收器” finds “G1 回收器”.
+  function pattern(word) {
+    const han = (c) => /\p{Script=Han}/u.test(c), chars = [...word];
+    return new RegExp(chars.map((c, i) => {
+      const next = chars[i + 1], self = c === "-" && i && next ? "[- ]?" : c.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
+      if (!next || c === "-" || next === "-") return self;
+      return self + (han(c) && han(next) ? "-?" : han(c) !== han(next) ? " ?" : "");
+    }).join(""), "giu");
   }
 
   // The book is in Chinese: for an English term, offer to search for its translation.
@@ -294,7 +303,7 @@ if (results) {
     where.textContent = (heading === title ? "" : title) + (count > 1 ? `　${count} 次` : "");
     li.append(link, where);
     // Quote the lines that hold the most words of the query.
-    const lines = text.split("\n").map((line) => [words.filter((w) => line.toLowerCase().includes(w)).length, line])
+    const lines = text.split("\n").map((line) => [words.filter((w) => line.search(w) >= 0).length, line])
       .filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 2);
     if (!lines.length && text) lines.push([0, text.split("\n")[0]]);  // found by its heading alone
     for (const [n, line] of lines) {
@@ -309,8 +318,7 @@ if (results) {
 
   // Scroll to the clause that holds the first match; a browser that cannot find it goes to the section.
   function textFragment(line, words, anchor) {
-    const low = line.toLowerCase();
-    const at = Math.min(...words.map((w) => low.indexOf(w)).filter((i) => i >= 0));
+    const at = Math.min(...words.map((w) => line.search(w)).filter((i) => i >= 0));
     const stop = /[，。；：！？、（）“”]/;
     let from = at, to = at;
     const widen = () => {
@@ -329,24 +337,22 @@ if (results) {
   }
 
   function quote(line, words) {
-    const low = line.toLowerCase(), p = document.createDocumentFragment();
-    const first = Math.min(...words.map((w) => low.indexOf(w)).filter((i) => i >= 0));  // Infinity if none
-    const start = first > 45 && first < low.length ? first - 35 : 0, end = Math.min(line.length, start + 130);
+    const p = document.createDocumentFragment();
+    const found = words.flatMap((w) => [...line.matchAll(w)]).sort((a, b) => a.index - b.index || b[0].length - a[0].length);
+    // Math letters take two code units: do not cut one in half.
+    const whole = (at) => /[\uDC00-\uDFFF]/.test(line[at] ?? "") ? at - 1 : at;
+    const start = found.length && found[0].index > 45 ? whole(found[0].index - 35) : 0;
+    const end = whole(Math.min(line.length, start + 130));
     if (start) p.append("……");
-    for (let i = start; i < end;) {
-      const word = words.find((w) => low.startsWith(w, i));
-      if (word) {
-        const mark = document.createElement("mark");
-        mark.textContent = line.slice(i, i + word.length);
-        p.append(mark);
-        i += word.length;
-      } else {
-        let j = i + 1;
-        while (j < end && !words.some((w) => low.startsWith(w, j))) j++;
-        p.append(line.slice(i, j));
-        i = j;
-      }
+    let i = start;
+    for (const match of found) {
+      if (match.index < i || match.index >= end) continue;
+      const mark = document.createElement("mark");
+      mark.textContent = match[0];
+      p.append(line.slice(i, match.index), mark);
+      i = match.index + match[0].length;
     }
+    p.append(line.slice(i, end));
     if (end < line.length) p.append("……");
     return [p];
   }
