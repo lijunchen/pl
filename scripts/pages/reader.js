@@ -198,13 +198,15 @@ document.addEventListener("click", (event) => {
   const source = plain && event.target.closest('main a[href^="references.html#gc-ref-"]');
   const exhibit = plain && event.target.closest('main a:is([href*="#gc-alg-"], [href^="#gc-fig-"], [href^="#gc-tab-"])');
   const id = exhibit && decodeURIComponent(exhibit.hash.slice(1));
-  if (exhibit && exhibit.closest("[data-lines]") && inView(id)) {
+  const local = exhibit && document.getElementById(id);
+  const lines = local && exhibit.closest("[data-lines]") ? mark(local, exhibit) : [];
+  const seen = (line) => line.getBoundingClientRect().top >= 0 && line.getBoundingClientRect().bottom <= innerHeight;
+  if (lines.length && lines.every(seen)) {
     event.preventDefault();
     close();
-    mark(document.getElementById(id), exhibit);
     return;
   }
-  if (source || (exhibit && !inView(id))) {
+  if (source || (exhibit && (lines.length || !inView(id)))) {
     event.preventDefault();
     if ((source || exhibit) === opened) close();
     else if (source) cite(source);
