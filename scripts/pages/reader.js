@@ -229,7 +229,7 @@ if (results) {
         if (!words.every((word) => low.includes(word) || head.includes(word))) continue;
         const count = words.reduce((sum, word) => sum + low.split(word).length - 1, 0);
         const inHead = words.filter((word) => head.includes(word)).length;
-        hits.push({ page, title, anchor, heading, text, count, score: inHead * 20 + Math.min(count, 19) });
+        hits.push({ page, title, anchor, heading, text, count, score: page === "references" ? 0 : inHead * 20 + Math.min(count, 19) });
       }
     }
     hits.sort((a, b) => b.score - a.score);
@@ -237,6 +237,30 @@ if (results) {
     status.textContent = !hits.length ? `没有找到“${query}”。`
       : `找到 ${hits.length} 处小节或条目` + (hits.length > shown.length ? `，列出最相关的 ${shown.length} 处。` : "。");
     results.replaceChildren(...shown.map((hit) => item(hit, words)));
+    translate(query.toLowerCase(), corpus);
+  }
+
+  // The book is in Chinese: for an English term, offer to search for its translation.
+  function translate(query, corpus) {
+    const plain = (term) => term.toLowerCase().replaceAll("-", " ").replace(/s$/, "");
+    if (!/^[a-z][a-z0-9 -]{2,}$/.test(query)) return;
+    const found = [];
+    for (const [, name, text] of corpus.find(([page]) => page === "glossary")?.[2] ?? []) {
+      const english = text.match(/^（([^）]+)）/)?.[1];
+      if (!english || !/[\u4e00-\u9fff]/.test(name)) continue;
+      const term = plain(english), wanted = plain(query);
+      const rank = term === wanted ? 0 : term.startsWith(wanted + " ") ? 1 : ` ${term} `.includes(` ${wanted} `) ? 2 : 3;
+      if (rank < 3) found.push([rank, name, english]);
+    }
+    if (!found.length) return;
+    found.sort((a, b) => a[0] - b[0]);
+    status.append(document.createElement("br"), "本书译名：");
+    found.slice(0, 6).forEach(([, name, english], i) => {
+      const link = document.createElement("a");
+      link.href = "?q=" + encodeURIComponent(name.replace(/（.*?）/g, "").split("；")[0]);
+      link.textContent = name;
+      status.append(i ? "、" : "", link, `（${english}）`);
+    });
   }
 
   function item({ page, title, anchor, heading, text, count }, words) {
