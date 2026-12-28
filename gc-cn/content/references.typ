@@ -3,7 +3,7 @@
 
 = 参考文献 <gc-references>
 
-条目保留原文，按原书顺序排列，只改正了少数能够查实的错误。#footnote[译者依据 Crossref 等的登记信息改正了以下条目（以第一作者和发表年份表示）。页码：Blackburn 和 McKinley 2003、Celis 1985、Printezis 2002、Robson 1974、Rodrigues 1998、Sleator 1985；卷期：Kalibera 2011、Stamos 1984、Vuillemin 1980；会议与年份：Palacz 2002（原书作 1994）；人名或题名：Gidra 2015、McGachey 2008、Pizlo 2007、White 1990；DOI 或链接：Bacon 2005、Boehm 2004、Chase 1987、Onozawa 2021、Park 1988、Reinking 2021、ISMM 2002，以及五处误作 DOI 的 Handle 编号。——译者注]条目末尾括号中是正文引用该文献之处的原书页码，可点击跳转；会议论文集条目以缩写列目（如 ISMM 2002），其他条目以“In ISMM 2002”的形式引用。
+条目保留原文，按原书顺序排列，只改正了少数能够查实的错误。#footnote[译者依据 Crossref 等的登记信息改正了以下条目（以第一作者和发表年份表示）。页码：Blackburn 和 McKinley 2003、Celis 1985、Printezis 2002、Robson 1974、Rodrigues 1998、Sleator 1985；卷期：Kalibera 2011、Stamos 1984、Vuillemin 1980；会议与年份：Palacz 2002（原书作 1994）；人名或题名：Blackburn 2006b、Gidenstam 2009、Gidra 2015、McGachey 2008、Pizlo 2007、Robertz 2003、White 1990、Wilhelm 2008；DOI 或链接：Bacon 2005、Boehm 2004、Chase 1987、Onozawa 2021、Park 1988、Reinking 2021、ISMM 2002，以及五处误作 DOI 的 Handle 编号。——译者注]条目末尾括号中是正文引用该文献之处的原书页码，可点击跳转；会议论文集条目以缩写列目（如 ISMM 2002），其他条目以“In ISMM 2002”的形式引用。
 
 #set par(first-line-indent: 0pt, hanging-indent: 1.6em, spacing: 0.62em, justify: false)
 #set text(size: 0.9em)
@@ -162,7 +162,7 @@
 
 #par[Stephen M. Blackburn, Robin Garner, Chris Hoffman, Asjad M. Khan, Kathryn S. McKinley, Rotem Bentzur, Amer Diwan, Daniel Feinberg, Daniel Frampton, Samuel Z. Guyer, Martin Hirzel, Antony Hosking, Maria Jump, Han Lee, J. Eliot B. Moss, Aashish Phansalkar, Darko Stefanović, Thomas VanDrunen, Daniel von Dincklage and Ben Wiedermann. The DaCapo benchmarks: Java benchmarking development and analysis. In #emph[ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications], Portland, OR, October 2006a, pages 169–190. ACM SIGPLAN Notices 41(10), ACM Press. doi: #link("https://doi.org/10.1145/1167473.1167488")[10.1145/1167473.1167488];.#cited(11,)] <gc-ref-blackburn-etal-2006a>
 
-#par[Stephen M. Blackburn, Robin Garner, Chris Hoffmann, Asjad M. Khan, Kathryn S. McKinley, Rotem Bentzur, Amer Diwan, Daniel Feinberg, Daniel Frampton, Samuel Z. Guyer, Martin Hirzel, Antony Hosking, Maria Jump, Han Lee, J. Eliot B. Moss, Aashish Phansalkar amd Darko Stefanović, Thomas VanDrunen, Daniel von Dincklage and Ben Wiedermann. The DaCapo benchmarks: Java benchmarking development and analysis (extended version). Technical report, The DaCapo Group, 2006b. #link("http://dacapobench.sourceforge.net/dacapo-TR-CS-06-01.pdf");.#cited(64, 120, 131)] <gc-ref-blackburn-etal-2006b>
+#par[Stephen M. Blackburn, Robin Garner, Chris Hoffmann, Asjad M. Khan, Kathryn S. McKinley, Rotem Bentzur, Amer Diwan, Daniel Feinberg, Daniel Frampton, Samuel Z. Guyer, Martin Hirzel, Antony Hosking, Maria Jump, Han Lee, J. Eliot B. Moss, Aashish Phansalkar, Darko Stefanović, Thomas VanDrunen, Daniel von Dincklage and Ben Wiedermann. The DaCapo benchmarks: Java benchmarking development and analysis (extended version). Technical report, The DaCapo Group, 2006b. #link("http://dacapobench.sourceforge.net/dacapo-TR-CS-06-01.pdf");.#cited(64, 120, 131)] <gc-ref-blackburn-etal-2006b>
 
 #par[Stephen M. Blackburn, Matthew Hertz, Kathryn S. Mckinley, J. Eliot B. Moss and Ting Yang. Profile-based pretenuring. #emph[ACM Transactions on Programming Languages and Systems], 29(1):1–57, 2007. doi: #link("https://doi.org/10.1145/1180475.1180477")[10.1145/1180475.1180477];.#cited(116, 138)] <gc-ref-blackburn-etal-2007>
 
@@ -430,7 +430,7 @@
 
 #par[Andy Georges, Dries Buytaert and Lieven Eeckhout. Statistically rigorous Java performance evaluation. In #emph[ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications], Montréal, Canada, October 2007, pages 57–76. ACM SIGPLAN Notices 42(10), ACM Press. doi: #link("https://doi.org/10.1145/1297027.1297033")[10.1145/1297027.1297033];.#cited(11, 12)] <gc-ref-georges-etal-2007>
 
-#par[Anders Gidenstam, Marina Papatriantafilou, Høakan Sundell and Philippas Tsigas. Efficient and reliable lock-free memory reclamation based on reference counting. #emph[IEEE Transactions on Parallel and Distributed Systems], 20(8), 2009. doi: #link("https://doi.org/10.1109/TPDS.2008.167")[10.1109/TPDS.2008.167];.#cited(422,)] <gc-ref-gidenstam-etal-2009>
+#par[Anders Gidenstam, Marina Papatriantafilou, Håkan Sundell and Philippas Tsigas. Efficient and reliable lock-free memory reclamation based on reference counting. #emph[IEEE Transactions on Parallel and Distributed Systems], 20(8), 2009. doi: #link("https://doi.org/10.1109/TPDS.2008.167")[10.1109/TPDS.2008.167];.#cited(422,)] <gc-ref-gidenstam-etal-2009>
 
 #par[Lokesh Gidra, Gaël Thomas, Julien Sopena and Marc Shapiro. A study of the scalability of stop-the-world garbage collectors on multicores. In #emph[Proceedings of the Eighteenth International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)], Houston, Texas, 2013, pages 229–240. ACM Press. doi: #link("https://doi.org/10.1145/2451116.2451142")[10.1145/2451116.2451142];.#cited(314,)] <gc-ref-gidra-etal-2013>
 
@@ -920,7 +920,7 @@
 
 #par[Carl G. Ritson, Tomoharu Ugawa and Richard Jones. Exploring garbage collection with Haswell hardware transactional memory. In #link(<gc-ref-proc-ismm-2014>)[ISMM 2014], pages 105–115. doi: #link("https://doi.org/10.1145/2602988.2602992")[10.1145/2602988.2602992];.#cited("xxxiii", 286, 287, 382)] <gc-ref-ritson-etal-2014>
 
-#par[Sven Gestegøard Robertz and Roger Henriksson. Time-triggered garbage collection: Robust and adaptive real-time GC scheduling for embedded systems. In #link(<gc-ref-proc-lctes-2003>)[LCTES 2003], pages 93–102. doi: #link("https://doi.org/10.1145/780732.780745")[10.1145/780732.780745];.#cited(464,)] <gc-ref-robertz-henriksson-2003>
+#par[Sven Gestegård Robertz and Roger Henriksson. Time-triggered garbage collection: Robust and adaptive real-time GC scheduling for embedded systems. In #link(<gc-ref-proc-lctes-2003>)[LCTES 2003], pages 93–102. doi: #link("https://doi.org/10.1145/780732.780745")[10.1145/780732.780745];.#cited(464,)] <gc-ref-robertz-henriksson-2003>
 
 #par[J.M. Robson. An estimate of the store size necessary for dynamic storage allocation. #emph[Journal of the ACM], 18(3):416–423, July 1971. doi: #link("https://doi.org/10.1145/321650.321658")[10.1145/321650.321658];.#cited(33,)] <gc-ref-robson-1971>
 
@@ -1140,7 +1140,7 @@
 
 #par[Seth J. White and David J. Dewitt. A performance study of alternative object faulting and pointer swizzling strategies. In #emph[18th International Conference on Very Large Data Bases], Vancouver, British Columbia, Canada, October 1992.#cited(477,)] <gc-ref-white-dewitt-1992>
 
-#par[Reinhard Wilhelm, Jakob Engblom, Andreas Ermedahl, Niklas Holsti, Stephan Thesing, David B. Whalley, Guillem Bernat, Christian Ferdinand, Reinhold Heckmann, Tulika Mitra, Frank Mueller, Isabelle Puaut, Peter P. Puschner, Jan Staschulat and Per Stenstrøm. The worst-case execution-time problem — overview of methods and survey of tools. #emph[ACM Transactions on Embedded Computer Systems], 7(3), April 2008. doi: #link("https://doi.org/10.1145/1347375.1347389")[10.1145/1347375.1347389];.#cited(464,)] <gc-ref-wilhelm-etal-2008>
+#par[Reinhard Wilhelm, Jakob Engblom, Andreas Ermedahl, Niklas Holsti, Stephan Thesing, David B. Whalley, Guillem Bernat, Christian Ferdinand, Reinhold Heckmann, Tulika Mitra, Frank Mueller, Isabelle Puaut, Peter P. Puschner, Jan Staschulat and Per Stenström. The worst-case execution-time problem — overview of methods and survey of tools. #emph[ACM Transactions on Embedded Computer Systems], 7(3), April 2008. doi: #link("https://doi.org/10.1145/1347375.1347389")[10.1145/1347375.1347389];.#cited(464,)] <gc-ref-wilhelm-etal-2008>
 
 #par[Jesper Wilhelmsson. #emph[Efficient Memory Management for Message-Passing Concurrency — part I: Single-threaded execution];. Licentiate thesis, Uppsala University, May 2005.#cited(152,)] <gc-ref-wilhelmsson-2005>
 
@@ -1188,7 +1188,7 @@
 
 #par[Albert Mingkun Yang and Tobias Wrigstad. Deep dive into ZGC: A modern garbage collector in OpenJDK. #emph[ACM Transactions on Programming Languages and Systems], 44(4): 1–34, 2022. doi: #link("https://doi.org/10.1145/3538532")[10.1145/3538532];.#cited("xxxiii", 83, 396, 399)] <gc-ref-yang-wrigstad-2022>
 
-#par[Albert Mingkun Yang, Erik Osterlund and Tobias Wrigstad.Ïmproving program locality in the GC using hotness. In #emph[ACM SIGPLAN Conference on Programming Language Design and Implementation], London, June 2020. ACM Press. doi: #link("https://doi.org/10.1145/3385412.3385977")[10.1145/3385412.3385977];.#cited(398,)] <gc-ref-yang-etal-2020>
+#par[Albert Mingkun Yang, Erik Österlund and Tobias Wrigstad. Improving program locality in the GC using hotness. In #emph[ACM SIGPLAN Conference on Programming Language Design and Implementation], London, June 2020. ACM Press. doi: #link("https://doi.org/10.1145/3385412.3385977")[10.1145/3385412.3385977];.#cited(398,)] <gc-ref-yang-etal-2020>
 
 #par[Ting Yang, Emery D. Berger, Matthew Hertz, Scott F. Kaplan and J. Eliot B. Moss. Autonomic heap sizing: Taking real memory into account. In #link(<gc-ref-proc-ismm-2004>)[ISMM 2004], pages 61–72. doi: #link("https://doi.org/10.1145/1029873.1029881")[10.1145/1029873.1029881];.#cited(221,)] <gc-ref-yang-etal-2004>
 
