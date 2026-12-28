@@ -763,7 +763,8 @@ def decorate(content, book):
 
 def search_entries(title, content):
     """Split a page into [anchor, heading, text] by section, as plain text for the search page."""
-    content = re.sub(r'<(svg|nav|script)\b.*?</\1>|<sup role="doc-[^"]*">.*?</sup>', "", content, flags=re.S)
+    content = re.sub(r'<(svg|nav|script)\b.*?</\1>|<sup role="doc-[^"]*">.*?</sup>|<span class="gc-ln">\d*</span>',
+                     "", content, flags=re.S)
     content = re.sub(r'(<span class="section-number">[^<]*)</span>', r"\1　</span>", content)
     def plain(markup):
         markup = re.sub(r"</(?:p|li|div|figcaption|td|tr|h\d)>|<br>", "\n", markup)
